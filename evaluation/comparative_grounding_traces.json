@@ -1,0 +1,1464 @@
+{
+  "runtime": "6ec080ed",
+  "offset": {
+    "text": "Ellen has six more balls than Marin.",
+    "initial_cues": [
+      {
+        "surface": "has",
+        "span": [
+          6,
+          9
+        ],
+        "candidates": [
+          {
+            "role": "function",
+            "value": "has"
+          }
+        ]
+      },
+      {
+        "surface": "six",
+        "span": [
+          10,
+          13
+        ],
+        "candidates": [
+          {
+            "role": "number",
+            "value": 6
+          }
+        ]
+      },
+      {
+        "surface": "more",
+        "span": [
+          14,
+          18
+        ],
+        "candidates": [
+          {
+            "role": "operator",
+            "value": "greater"
+          }
+        ]
+      },
+      {
+        "surface": "than",
+        "span": [
+          25,
+          29
+        ],
+        "candidates": [
+          {
+            "role": "operator",
+            "value": "reference"
+          },
+          {
+            "role": "function",
+            "value": "than"
+          }
+        ]
+      }
+    ],
+    "meaning": [
+      {
+        "type": "Atom",
+        "predicate": "measure_constraint",
+        "roles": [
+          [
+            "test",
+            {
+              "type": "Atom",
+              "predicate": "compute:eq",
+              "roles": [
+                [
+                  "left",
+                  {
+                    "type": "Atom",
+                    "predicate": "cardinality_of",
+                    "roles": [
+                      [
+                        "item",
+                        {
+                          "type": "Ref",
+                          "name": "balls",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "right",
+                  {
+                    "type": "Atom",
+                    "predicate": "compute:add",
+                    "roles": [
+                      [
+                        "left",
+                        {
+                          "type": "Atom",
+                          "predicate": "cardinality_of",
+                          "roles": [
+                            [
+                              "item",
+                              {
+                                "type": "Ref",
+                                "name": "balls",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u1r1:s1:e2",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "right",
+                        {
+                          "type": "Number",
+                          "value": {
+                            "fraction": "6"
+                          },
+                          "unit": ""
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "before": [
+      {
+        "question": "How many balls does Ellen have?",
+        "query": {
+          "type": "Atom",
+          "predicate": "count",
+          "roles": [
+            [
+              "count",
+              {
+                "type": "Var",
+                "name": "count",
+                "sort": "number"
+              }
+            ],
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "balls",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "status": "unknown",
+        "complete": false,
+        "bindings": [],
+        "query_gap": null,
+        "measurement": {
+          "reason": "measurement_missing",
+          "reference": {
+            "type": "Atom",
+            "predicate": "cardinality_of",
+            "roles": [
+              [
+                "item",
+                {
+                  "type": "Ref",
+                  "name": "balls",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e2",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "question": "How many balls does Marin have?",
+          "evidence": [
+            "scene:1:296"
+          ]
+        },
+        "sources": [],
+        "verified": false
+      },
+      {
+        "question": "Does Marin have fewer balls than Ellen?",
+        "query": {
+          "type": "Atom",
+          "predicate": "measure_constraint",
+          "roles": [
+            [
+              "test",
+              {
+                "type": "Atom",
+                "predicate": "compute:lt",
+                "roles": [
+                  [
+                    "left",
+                    {
+                      "type": "Atom",
+                      "predicate": "cardinality_of",
+                      "roles": [
+                        [
+                          "item",
+                          {
+                            "type": "Ref",
+                            "name": "balls",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:u1r1:s1:e2",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "right",
+                    {
+                      "type": "Atom",
+                      "predicate": "cardinality_of",
+                      "roles": [
+                        [
+                          "item",
+                          {
+                            "type": "Ref",
+                            "name": "balls",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:u1r1:s1:e1",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "status": "supported",
+        "complete": true,
+        "bindings": [],
+        "query_gap": null,
+        "measurement": null,
+        "sources": [
+          {
+            "id": "scene:1:296",
+            "source": "scene",
+            "text": "Ellen has six more balls than Marin.",
+            "step": 1,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": []
+          }
+        ],
+        "verified": true
+      },
+      {
+        "question": "How many more balls does Ellen have than Marin?",
+        "query": {
+          "type": "Atom",
+          "predicate": "collection_calculation",
+          "roles": [
+            [
+              "count",
+              {
+                "type": "Var",
+                "name": "count",
+                "sort": "number"
+              }
+            ],
+            [
+              "item",
+              {
+                "type": "Ref",
+                "name": "balls",
+                "sort": "kind"
+              }
+            ],
+            [
+              "left",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "operation",
+              {
+                "type": "Ref",
+                "name": "sub",
+                "sort": "operation"
+              }
+            ],
+            [
+              "right",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e2",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "status": "supported",
+        "complete": true,
+        "bindings": [
+          {
+            "count": {
+              "type": "Number",
+              "value": {
+                "fraction": "6"
+              },
+              "unit": ""
+            }
+          }
+        ],
+        "query_gap": null,
+        "measurement": null,
+        "sources": [
+          {
+            "id": "scene:1:296",
+            "source": "scene",
+            "text": "Ellen has six more balls than Marin.",
+            "step": 1,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": []
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "clarification": "How many balls does Marin have?",
+    "after": {
+      "question": "How many balls does Ellen have?",
+      "query": {
+        "type": "Atom",
+        "predicate": "count",
+        "roles": [
+          [
+            "count",
+            {
+              "type": "Var",
+              "name": "count",
+              "sort": "number"
+            }
+          ],
+          [
+            "object",
+            {
+              "type": "Ref",
+              "name": "balls",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e1",
+              "sort": "entity"
+            }
+          ]
+        ]
+      },
+      "status": "supported",
+      "complete": true,
+      "bindings": [
+        {
+          "count": {
+            "type": "Number",
+            "value": {
+              "fraction": "15"
+            },
+            "unit": ""
+          }
+        }
+      ],
+      "query_gap": null,
+      "measurement": null,
+      "sources": [
+        {
+          "id": "scene:2:297",
+          "source": "scene",
+          "text": "Marin has nine balls.",
+          "step": 2,
+          "phase": 0,
+          "rule": "source_meaning",
+          "dependencies": [],
+          "input": "u2r1",
+          "interpretation": []
+        },
+        {
+          "id": "scene:1:296",
+          "source": "scene",
+          "text": "Ellen has six more balls than Marin.",
+          "step": 1,
+          "phase": 0,
+          "rule": "source_meaning",
+          "dependencies": [],
+          "input": "u1r1",
+          "interpretation": []
+        }
+      ],
+      "verified": true
+    }
+  },
+  "gain": {
+    "text": "Marin gets three more balls.",
+    "initial_cues": [
+      {
+        "surface": "marin",
+        "span": [
+          0,
+          5
+        ],
+        "candidates": [
+          {
+            "role": "identity",
+            "value": "marin"
+          }
+        ]
+      },
+      {
+        "surface": "gets",
+        "span": [
+          6,
+          10
+        ],
+        "candidates": [
+          {
+            "role": "relation",
+            "value": "acquire_state"
+          },
+          {
+            "role": "collection_change",
+            "value": "gain"
+          }
+        ]
+      },
+      {
+        "surface": "three",
+        "span": [
+          11,
+          16
+        ],
+        "candidates": [
+          {
+            "role": "number",
+            "value": 3
+          }
+        ]
+      },
+      {
+        "surface": "more",
+        "span": [
+          17,
+          21
+        ],
+        "candidates": [
+          {
+            "role": "operator",
+            "value": "greater"
+          }
+        ]
+      }
+    ],
+    "meaning": [
+      {
+        "type": "Atom",
+        "predicate": "count_gain",
+        "roles": [
+          [
+            "destination",
+            {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e2",
+              "sort": "entity"
+            }
+          ],
+          [
+            "item",
+            {
+              "type": "Ref",
+              "name": "balls",
+              "sort": "kind"
+            }
+          ],
+          [
+            "quantity",
+            {
+              "type": "Number",
+              "value": {
+                "fraction": "3"
+              },
+              "unit": ""
+            }
+          ]
+        ]
+      }
+    ],
+    "after": [
+      {
+        "question": "How many balls does Marin have?",
+        "query": {
+          "type": "Atom",
+          "predicate": "count",
+          "roles": [
+            [
+              "count",
+              {
+                "type": "Var",
+                "name": "count",
+                "sort": "number"
+              }
+            ],
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "balls",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e2",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "status": "supported",
+        "complete": true,
+        "bindings": [
+          {
+            "count": {
+              "type": "Number",
+              "value": {
+                "fraction": "12"
+              },
+              "unit": ""
+            }
+          }
+        ],
+        "query_gap": null,
+        "measurement": null,
+        "sources": [
+          {
+            "id": "scene:3:299",
+            "source": "scene",
+            "text": "Marin gets three more balls.",
+            "step": 3,
+            "phase": 0,
+            "rule": "frame_effect:count_gain",
+            "dependencies": [
+              "scene:3:298",
+              "scene:2:297",
+              "scene:1:296"
+            ],
+            "input": "u3r1",
+            "interpretation": []
+          },
+          {
+            "id": "scene:1:296",
+            "source": "scene",
+            "text": "Ellen has six more balls than Marin.",
+            "step": 1,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": []
+          },
+          {
+            "id": "scene:2:297",
+            "source": "scene",
+            "text": "Marin has nine balls.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": []
+          },
+          {
+            "id": "scene:3:298",
+            "source": "scene",
+            "text": "Marin gets three more balls.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": []
+          }
+        ],
+        "verified": true
+      },
+      {
+        "question": "How many balls does Ellen have?",
+        "query": {
+          "type": "Atom",
+          "predicate": "count",
+          "roles": [
+            [
+              "count",
+              {
+                "type": "Var",
+                "name": "count",
+                "sort": "number"
+              }
+            ],
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "balls",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "status": "supported",
+        "complete": true,
+        "bindings": [
+          {
+            "count": {
+              "type": "Number",
+              "value": {
+                "fraction": "15"
+              },
+              "unit": ""
+            }
+          }
+        ],
+        "query_gap": null,
+        "measurement": null,
+        "sources": [
+          {
+            "id": "scene:2:297",
+            "source": "scene",
+            "text": "Marin has nine balls.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": []
+          },
+          {
+            "id": "scene:1:296",
+            "source": "scene",
+            "text": "Ellen has six more balls than Marin.",
+            "step": 1,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": []
+          }
+        ],
+        "verified": true
+      }
+    ]
+  },
+  "bound": {
+    "text": "Marin has more than three balls.",
+    "initial_cues": [
+      {
+        "surface": "has",
+        "span": [
+          6,
+          9
+        ],
+        "candidates": [
+          {
+            "role": "function",
+            "value": "has"
+          }
+        ]
+      },
+      {
+        "surface": "more",
+        "span": [
+          10,
+          14
+        ],
+        "candidates": [
+          {
+            "role": "operator",
+            "value": "greater"
+          }
+        ]
+      },
+      {
+        "surface": "than",
+        "span": [
+          15,
+          19
+        ],
+        "candidates": [
+          {
+            "role": "operator",
+            "value": "reference"
+          },
+          {
+            "role": "function",
+            "value": "than"
+          }
+        ]
+      },
+      {
+        "surface": "three",
+        "span": [
+          20,
+          25
+        ],
+        "candidates": [
+          {
+            "role": "number",
+            "value": 3
+          }
+        ]
+      }
+    ],
+    "meaning": [
+      {
+        "type": "Atom",
+        "predicate": "measure_constraint",
+        "roles": [
+          [
+            "test",
+            {
+              "type": "Atom",
+              "predicate": "compute:gt",
+              "roles": [
+                [
+                  "left",
+                  {
+                    "type": "Atom",
+                    "predicate": "cardinality_of",
+                    "roles": [
+                      [
+                        "item",
+                        {
+                          "type": "Ref",
+                          "name": "balls",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "right",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "3"
+                    },
+                    "unit": ""
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "after": [
+      {
+        "question": "How many balls does Marin have?",
+        "query": {
+          "type": "Atom",
+          "predicate": "count",
+          "roles": [
+            [
+              "count",
+              {
+                "type": "Var",
+                "name": "count",
+                "sort": "number"
+              }
+            ],
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "balls",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "status": "unknown",
+        "complete": false,
+        "bindings": [],
+        "query_gap": null,
+        "measurement": {
+          "reason": "measurement_missing",
+          "reference": {
+            "type": "Atom",
+            "predicate": "cardinality_of",
+            "roles": [
+              [
+                "item",
+                {
+                  "type": "Ref",
+                  "name": "balls",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "question": "How many balls does Marin have?",
+          "evidence": [
+            "scene:1:295"
+          ]
+        },
+        "sources": [],
+        "verified": false
+      },
+      {
+        "question": "Does Marin have more than three balls?",
+        "query": {
+          "type": "Atom",
+          "predicate": "measure_constraint",
+          "roles": [
+            [
+              "test",
+              {
+                "type": "Atom",
+                "predicate": "compute:gt",
+                "roles": [
+                  [
+                    "left",
+                    {
+                      "type": "Atom",
+                      "predicate": "cardinality_of",
+                      "roles": [
+                        [
+                          "item",
+                          {
+                            "type": "Ref",
+                            "name": "balls",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:u1r1:s1:e1",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "right",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "3"
+                      },
+                      "unit": ""
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "status": "supported",
+        "complete": true,
+        "bindings": [],
+        "query_gap": null,
+        "measurement": null,
+        "sources": [
+          {
+            "id": "scene:1:295",
+            "source": "scene",
+            "text": "Marin has more than three balls.",
+            "step": 1,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": []
+          }
+        ],
+        "verified": true
+      }
+    ]
+  },
+  "native_mass": {
+    "relation": {
+      "type": "Atom",
+      "predicate": "measure_constraint",
+      "roles": [
+        [
+          "test",
+          {
+            "type": "Atom",
+            "predicate": "compute:eq",
+            "roles": [
+              [
+                "left",
+                {
+                  "type": "Atom",
+                  "predicate": "property_of",
+                  "roles": [
+                    [
+                      "property",
+                      {
+                        "type": "Ref",
+                        "name": "mass",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "right",
+                {
+                  "type": "Atom",
+                  "predicate": "compute:add",
+                  "roles": [
+                    [
+                      "left",
+                      {
+                        "type": "Atom",
+                        "predicate": "property_of",
+                        "roles": [
+                          [
+                            "property",
+                            {
+                              "type": "Ref",
+                              "name": "mass",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u2r1:s2:e1",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "right",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "500"
+                        },
+                        "unit": "g"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "after": {
+      "question": {
+        "type": "Atom",
+        "predicate": "state",
+        "roles": [
+          [
+            "dimension",
+            "mass"
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e1",
+              "sort": "entity"
+            }
+          ],
+          [
+            "value",
+            {
+              "type": "Var",
+              "name": "value",
+              "sort": "number"
+            }
+          ]
+        ]
+      },
+      "query": {
+        "type": "Atom",
+        "predicate": "state",
+        "roles": [
+          [
+            "dimension",
+            "mass"
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e1",
+              "sort": "entity"
+            }
+          ],
+          [
+            "value",
+            {
+              "type": "Var",
+              "name": "value",
+              "sort": "number"
+            }
+          ]
+        ]
+      },
+      "status": "supported",
+      "complete": true,
+      "bindings": [
+        {
+          "value": {
+            "type": "Number",
+            "value": {
+              "fraction": "5/2"
+            },
+            "unit": "kg"
+          }
+        }
+      ],
+      "query_gap": null,
+      "measurement": null,
+      "sources": [
+        {
+          "id": "scene:4:297",
+          "source": "scene",
+          "text": "native observation",
+          "step": 4,
+          "phase": 0,
+          "rule": "source_meaning",
+          "dependencies": [],
+          "input": "u4r1",
+          "interpretation": []
+        },
+        {
+          "id": "scene:3:296",
+          "source": "scene",
+          "text": "native observation",
+          "step": 3,
+          "phase": 0,
+          "rule": "source_meaning",
+          "dependencies": [],
+          "input": "u3r1",
+          "interpretation": []
+        }
+      ],
+      "verified": true
+    }
+  },
+  "collections": {
+    "text": "She has 6 fewer yellow envelopes than blue envelopes.",
+    "initial_cues": [
+      {
+        "surface": "she",
+        "span": [
+          0,
+          3
+        ],
+        "candidates": [
+          {
+            "role": "function",
+            "value": "she"
+          }
+        ]
+      },
+      {
+        "surface": "has",
+        "span": [
+          4,
+          7
+        ],
+        "candidates": [
+          {
+            "role": "function",
+            "value": "has"
+          }
+        ]
+      },
+      {
+        "surface": "6",
+        "span": [
+          8,
+          9
+        ],
+        "candidates": [
+          {
+            "role": "number",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "surface": "fewer",
+        "span": [
+          10,
+          15
+        ],
+        "candidates": [
+          {
+            "role": "operator",
+            "value": "less"
+          }
+        ]
+      },
+      {
+        "surface": "yellow",
+        "span": [
+          16,
+          22
+        ],
+        "candidates": [
+          {
+            "role": "property",
+            "value": [
+              "color",
+              {
+                "name": "yellow",
+                "sort": "color",
+                "type": "Ref"
+              }
+            ]
+          },
+          {
+            "role": "modifier",
+            "value": "property"
+          }
+        ]
+      },
+      {
+        "surface": "than",
+        "span": [
+          33,
+          37
+        ],
+        "candidates": [
+          {
+            "role": "operator",
+            "value": "reference"
+          },
+          {
+            "role": "function",
+            "value": "than"
+          }
+        ]
+      },
+      {
+        "surface": "blue",
+        "span": [
+          38,
+          42
+        ],
+        "candidates": [
+          {
+            "role": "property",
+            "value": [
+              "color",
+              {
+                "name": "blue",
+                "sort": "color",
+                "type": "Ref"
+              }
+            ]
+          },
+          {
+            "role": "modifier",
+            "value": "property"
+          }
+        ]
+      }
+    ],
+    "meaning": [
+      {
+        "type": "Atom",
+        "predicate": "measure_constraint",
+        "roles": [
+          [
+            "test",
+            {
+              "type": "Atom",
+              "predicate": "compute:eq",
+              "roles": [
+                [
+                  "left",
+                  {
+                    "type": "Atom",
+                    "predicate": "cardinality_of",
+                    "roles": [
+                      [
+                        "item",
+                        {
+                          "type": "Ref",
+                          "name": "yellow envelopes",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "right",
+                  {
+                    "type": "Atom",
+                    "predicate": "compute:sub",
+                    "roles": [
+                      [
+                        "left",
+                        {
+                          "type": "Atom",
+                          "predicate": "cardinality_of",
+                          "roles": [
+                            [
+                              "item",
+                              {
+                                "type": "Ref",
+                                "name": "blue envelopes",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u1r1:s1:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "right",
+                        {
+                          "type": "Number",
+                          "value": {
+                            "fraction": "6"
+                          },
+                          "unit": ""
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "after": {
+      "question": "How many yellow envelopes does Kiera have?",
+      "query": {
+        "type": "Atom",
+        "predicate": "count",
+        "roles": [
+          [
+            "count",
+            {
+              "type": "Var",
+              "name": "count",
+              "sort": "number"
+            }
+          ],
+          [
+            "object",
+            {
+              "type": "Ref",
+              "name": "yellow envelopes",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e1",
+              "sort": "entity"
+            }
+          ]
+        ]
+      },
+      "status": "supported",
+      "complete": true,
+      "bindings": [
+        {
+          "count": {
+            "type": "Number",
+            "value": {
+              "fraction": "8"
+            },
+            "unit": ""
+          }
+        }
+      ],
+      "query_gap": null,
+      "measurement": null,
+      "sources": [
+        {
+          "id": "scene:1:295",
+          "source": "scene",
+          "text": "Kiera has 14 blue envelopes.",
+          "step": 1,
+          "phase": 0,
+          "rule": "source_meaning",
+          "dependencies": [],
+          "input": "u1r1",
+          "interpretation": []
+        },
+        {
+          "id": "scene:2:296",
+          "source": "scene",
+          "text": "She has 6 fewer yellow envelopes than blue envelopes.",
+          "step": 2,
+          "phase": 0,
+          "rule": "source_meaning",
+          "dependencies": [],
+          "input": "u2r1",
+          "interpretation": [
+            "discourse:she",
+            "discourse:she:matrix_focus:u1r1:scene:u1r1:s1:e1"
+          ]
+        }
+      ],
+      "verified": true
+    },
+    "full_question": {
+      "question": "How many envelopes does Kiera have in all?",
+      "query": null,
+      "status": "unknown",
+      "complete": false,
+      "bindings": null,
+      "query_gap": "count_query_unresolved",
+      "measurement": null,
+      "sources": [],
+      "verified": false
+    },
+    "source_gaps": [
+      {
+        "text": "She has 3 times as many green envelopes as yellow envelopes.",
+        "reason": "nominal_budget"
+      }
+    ]
+  }
+}
