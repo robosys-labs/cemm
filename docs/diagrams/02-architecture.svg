@@ -40,5 +40,5 @@
 <text x="642" y="352" class="head">Category acquisition</text>
 <text x="642" y="381" class="body">Candidate source units</text>
 <text x="642" y="404" class="body">Validated dependency chain</text>
-<text x="40" y="480" class="small">Acquisition uses caller-supplied text; the runtime does not fetch web pages or authenticate publishers.</text>
+<text x="40" y="480" class="small">The acquisition process draws on documents supplied to the engine.</text>
 </svg>

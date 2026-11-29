@@ -37,5 +37,5 @@
 <text x="332" y="367" class="head">State history</text>
 <text x="332" y="396" class="body">Offline → online</text>
 <text x="332" y="419" class="body">Same instance; later turn</text>
-<text x="40" y="495" class="small">The category edge is source-backed; the document hash identifies supplied text, not its truth.</text>
+<text x="40" y="495" class="small">The acquired classification remains connected to its source.</text>
 </svg>

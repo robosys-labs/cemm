@@ -27,6 +27,6 @@
 <text x="962" y="162" class="head">Retain evidence</text>
 <text x="962" y="191" class="body">Source meaning and gaps</text>
 <text x="962" y="214" class="body">Decoding trace</text>
-<text x="40" y="320" class="small">The trace records attempted and rejected constructions; it is not an independent proof of translation.</text>
+<text x="40" y="320" class="small">The trace records the constructions considered during decoding.</text>
 <text x="40" y="349" class="small">The category of “workstation” may remain open even when its offline state is retained.</text>
 </svg>

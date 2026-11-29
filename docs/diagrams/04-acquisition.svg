@@ -33,5 +33,5 @@
 <text x="357" y="357" class="head">Unresolved or conflicting evidence</text>
 <text x="357" y="386" class="body">Keep the question open; no guessed classification is admitted.</text>
 <text x="40" y="464" class="small">Current autonomous acquisition is limited to positive conceptual classifications.</text>
-<text x="40" y="491" class="small">Document IDs, text hashes and source units provide provenance, not publisher authentication.</text>
+<text x="40" y="491" class="small">Document IDs, text hashes and source units connect learned knowledge to its source.</text>
 </svg>

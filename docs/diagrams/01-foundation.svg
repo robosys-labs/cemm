@@ -27,6 +27,6 @@
 <text x="962" y="167" class="head">Outcome</text>
 <text x="962" y="196" class="body">Supported claim</text>
 <text x="962" y="219" class="body">or open dependency</text>
-<text x="40" y="315" class="small">A source statement is evidence in the model; the runtime does not establish that its source is true.</text>
-<text x="40" y="344" class="small">A conditional hypothesis or rehearsal does not assert an actual event.</text>
+<text x="40" y="315" class="small">Source statements provide evidence for the developing model.</text>
+<text x="40" y="344" class="small">Hypothetical scenarios can be explored without changing the episode.</text>
 </svg>
