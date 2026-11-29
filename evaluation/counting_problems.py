@@ -45,7 +45,7 @@ def probe(body, question, expected):
         }
 
 
-def asdiv_cases(raw, exclusions, grade_three=False):
+def asdiv_cases(raw, exclusions, held_out_grade=None):
     assert hashlib.sha256(raw).hexdigest() == 'ef8904068482919ac48c8eeaaf6df344b8a308ba66d048c2d4d87eab82dc4929'
     def normalized(text):
         return ' '.join(re.findall(r'[a-z0-9]+', text.lower()))
@@ -53,16 +53,17 @@ def asdiv_cases(raw, exclusions, grade_three=False):
     types = {'Addition','Subtraction','Common-Division','Sum','Difference','Comparison',
              'TVQ-Final','TVQ-Change','TVQ-Initial','Surplus','Floor-Division'}
     problems = ET.fromstring(raw).findall('.//Problem')
-    grades = {'3'} if grade_three else {'1','2'}
-    if grade_three:
-        seen.update(normalized(p.findtext('Body') or '') for p in problems if p.attrib['Grade'] in {'1','2'})
+    grades = {str(held_out_grade)} if held_out_grade else {'1','2'}
+    if held_out_grade:
+        seen.update(normalized(p.findtext('Body') or '') for p in problems
+                    if p.attrib['Grade'].isdigit() and int(p.attrib['Grade']) < held_out_grade)
     for problem in problems:
         if problem.attrib['Grade'] not in grades or problem.findtext('Solution-Type') not in types:
             continue
         answer = re.fullmatch(r'\s*(\d+)(?:\s*\([^()]*\))?\s*', problem.findtext('Answer') or '')
         body = problem.findtext('Body') or ''
         if answer and normalized(body) not in seen:
-            if grade_three:
+            if held_out_grade:
                 seen.add(normalized(body))
             yield {'ID':problem.attrib['ID'], 'Body':body, 'Question':problem.findtext('Question'),
                    'Answer':int(answer[1])}
@@ -74,14 +75,17 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--unseen', action='store_true', help='All SVAMP cases outside the development set')
     parser.add_argument('--exclude-svamp', type=Path, help='Exclude matching SVAMP bodies from ASDiv')
-    parser.add_argument('--grade-three', action='store_true',
-                        help='Grade 3 only, deduplicated against SVAMP, earlier grades and within the set')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--held-out-grade', type=int, choices=[3,4],
+                       help='Exclude SVAMP, all earlier grades, and duplicates within this grade')
+    group.add_argument('--grade-three', action='store_const', const=3, dest='held_out_grade',
+                       help=argparse.SUPPRESS)
     args = parser.parse_args()
-    if args.grade_three and not args.exclude_svamp:
-        parser.error('--grade-three requires --exclude-svamp')
+    if args.held_out_grade and not args.exclude_svamp:
+        parser.error('--held-out-grade requires --exclude-svamp')
     raw = args.dataset.read_bytes()
     if args.exclude_svamp:
-        sample = asdiv_cases(raw, args.exclude_svamp, args.grade_three)
+        sample = asdiv_cases(raw, args.exclude_svamp, args.held_out_grade)
     elif args.dataset.name == 'counting_stories.json':
         sample = [{'ID':name,'Body':body,'Question':query,'Answer':answer}
                   for name,body,query,answer in json.loads(raw)]

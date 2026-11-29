@@ -27,10 +27,11 @@ def relative_statement(g, words, text, cues, *, query=False):
         if boundary <= verb+1:
             return None
         adj = low[boundary-1]
-        spec = g.w.seed.get('measured_adjectives', {}).get(adj)
-        if not spec:
+        spec = g.w.seed.get('comparatives', {}).get(adj)
+        if not spec or 'unit' not in g.w.seed['dimensions'].get(spec[0], {}):
             return None
-        prop, op = spec
+        prop, direction = spec
+        op = {'increase':'gt', 'decrease':'lt'}[direction]
         directions = [(boundary-1, boundary, op)]
     if len(directions) != 1:
         return None

@@ -956,6 +956,8 @@
     "expired"
   ],
   "comparatives": {
+    "heavier": ["mass", "increase"],
+    "lighter": ["mass", "decrease"],
     "bigger": [
       "size",
       "increase"
@@ -3363,16 +3365,6 @@
     ],
     "not": [
       "negation"
-    ]
-  },
-  "measured_adjectives": {
-    "heavier": [
-      "mass",
-      "gt"
-    ],
-    "lighter": [
-      "mass",
-      "lt"
     ]
   }
 >>>>>>> b1bd2a38 (Track counted collections through transfers and equal sharing):cemm_grounded/language_en.json

@@ -66,6 +66,34 @@ class RelativeMeasures(unittest.TestCase):
                 e.read('Tao has 4 beads.')
                 self.assertFalse(e.ask('How many beads does Ren have?').get('bindings'))
 
+    def test_strict_order_without_magnitudes(self):
+        with Engine(chronological=True) as e:
+            e.read('Uma has more beads than Kai. Kai has more beads than Ada.')
+            for question, status in [('Does Ada have fewer beads than Uma?', 'supported'),
+                                     ('Does Kai have more beads than Uma?', 'denied')]:
+                a = e.ask(question)
+                self.assertEqual(a['status'], status)
+                self.assertTrue(e.verify(a))
+            self.assertFalse(e.ask('How many beads does Kai have?')['complete'])
+            e.read('Ada has more beads than Uma.')
+            for question in ('Does Ada have fewer beads than Uma?', 'How many beads does Uma have?'):
+                a = e.ask(question)
+                self.assertFalse(a['complete'])
+                self.assertEqual(a['measurement']['reason'], 'conflicting_measurements')
+
+    def test_unordered_reading_accumulates_evidence_without_replacing_it(self):
+        with Engine() as e:
+            e.read('Neri has 2 more spindles than Luca. Luca has 8 spindles.')
+            self.number(e,'How many spindles does Neri have?',10)
+            e.read('Luca has 5 spindles.')
+            a = e.ask('How many spindles does Neri have?')
+            self.assertEqual(a['measurement']['reason'],'conflicting_measurements')
+            self.assertFalse(a['complete'])
+            self.assertTrue(e.verify(e.ask('How many spindles does Neri have?', at=2)))
+        with Engine() as e:
+            e.read('Beta is 1 kg heavier than Alpha. Alpha has a mass of 2 kg.')
+            self.number(e,'What is the mass of Beta?',3)
+
     def test_difference_and_order_before_an_absolute_measurement(self):
         with Engine(chronological=True) as e:
             e.read('Dara has 1 more spindle than Jo. Lin has 2 fewer spindles than Dara.')

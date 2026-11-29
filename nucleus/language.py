@@ -2495,7 +2495,7 @@ class Grounder:
     def _decode_words(self,words,text,query=False):
         if not words or len(words)>80:raise Gap('token_budget')
         low=[x.lower() for x in words]
-        if self.w.chronological and 'count_transfer' in self.w.seed['frames']:
+        if 'count_transfer' in self.w.seed['frames']:
             from .collection_language import count_question, collection_clause, ordered_changes
             from .comparative_language import relative_statement, relative_question, property_question
             cues = getattr(self, 'cues', None)
@@ -2508,10 +2508,12 @@ class Grounder:
                     relation = relative_question(self, words, text)
                     if relation is not None:
                         return relation, False
-                meaning = property_question(self, words, text) or count_question(self, words, text)
+                meaning = property_question(self, words, text)
+                if meaning is None and (self.w.chronological or cues and cues.positions('reference')):
+                    meaning = count_question(self, words, text)
                 if meaning is not None:
                     return meaning, False
-            else:
+            elif self.w.chronological:
                 ordered = ordered_changes(self, words, text)
                 if ordered is not None:
                     return ordered, False

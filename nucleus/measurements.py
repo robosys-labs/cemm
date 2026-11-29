@@ -79,6 +79,8 @@ def current_constraint(world, claim, step, at):
     parsed = operands(world, claim)
     if parsed is None:
         return False
+    if not world.chronological:
+        return True
     for term in (parsed[0], parsed[2]):
         key = address(world, term)
         if key is None:
@@ -104,7 +106,42 @@ def query_measure(world, query):
     return None
 
 
-def resolution(world, query, at, *, relative_to=None):
+def observations(world, term, at):
+    owner, slot, _ = address(world, term)
+    if world.chronological or term.predicate != 'cardinality_of':
+        return world.values(owner, slot, at)
+    # Unordered prose retains all assertions, including competing counts.
+    from .collections import observation
+    rows = []
+    for step, claim, source in world.assertions:
+        count = observation(claim) if step <= at else None
+        if count and count[:2] == (owner, slot):
+            rows.append((count[2], source))
+    return rows
+
+
+def increasing_path(graph, start, end):
+    """Find a source path that includes at least one strict increase."""
+    initial = (start, False)
+    queue, previous = deque([initial]), {initial: None}
+    while queue:
+        state = queue.popleft()
+        key, increased = state
+        if key == end and increased:
+            sources = []
+            while previous[state] is not None:
+                state, source = previous[state]
+                sources.append(source)
+            return sources
+        for other, strict, source in graph.get(key, ()):
+            next_state = (other, increased or strict)
+            if next_state not in previous:
+                previous[next_state] = (state, source)
+                queue.append(next_state)
+    return []
+
+
+def resolution(world, query, at, *, relative_to=None, order=None):
     """Solve current connected offsets, keeping comparisons without a scale open."""
     target = query_measure(world, query)
     if target is None or address(world, target[0]) is None:
@@ -115,6 +152,8 @@ def resolution(world, query, at, *, relative_to=None):
     from bisect import bisect_right
     snapshots = {}
     def version(term, position):
+        if not world.chronological and term not in snapshots:
+            snapshots[term] = [], {(0,0): observations(world, term, at)}
         if term not in snapshots:
             owner, slot, _ = address(world, term)
             writes = defaultdict(list)
@@ -126,7 +165,7 @@ def resolution(world, query, at, *, relative_to=None):
             for step, value, trace in world.history.get((owner,slot), ()):
                 if step <= at:
                     writes[step,world.traces[trace].phase].append((value, trace))
-            observations, previous = {}, set()
+            measured_values, previous = {}, set()
             start = (0,0)
             for point in sorted(boundaries | writes.keys()):
                 rows = writes.get(point, [])
@@ -137,14 +176,14 @@ def resolution(world, query, at, *, relative_to=None):
                     previous = set()
                 if rows:
                     previous = values
-                    observations[start] = rows
-            snapshots[term] = sorted(boundaries), observations
+                    measured_values[start] = rows
+            snapshots[term] = sorted(boundaries), measured_values
         boundaries, _ = snapshots[term]
         index = bisect_right(boundaries, position)
         return term, boundaries[index-1] if index else (0,0)
 
     goal, result_role = target
-    edges, restrictions = defaultdict(list), defaultdict(list)
+    edges, restrictions, increasing = defaultdict(list), defaultdict(list), defaultdict(list)
     denied = {n.args[0] for t,n,_ in world.assertions if t <= at and getattr(n,'op',None) == 'not'}
     for step, claim, trace in world.assertions:
         if step > at or not isinstance(claim, Atom) or claim.predicate != 'measure_constraint' or claim in denied:
@@ -157,6 +196,10 @@ def resolution(world, query, at, *, relative_to=None):
         left = version(left, point)
         if isinstance(right, Atom):
             right = version(right, point)
+        if op == 'lt' or op == 'eq' and delta.value <= 0:
+            increasing[left].append((right, op == 'lt' or delta.value < 0, trace))
+        if op == 'gt' or op == 'eq' and delta.value >= 0:
+            increasing[right].append((left, op == 'gt' or delta.value > 0, trace))
         if op == 'eq' and not isinstance(right, Number):
             edges[left].append((right, -delta.value, trace))
             edges[right].append((left, delta.value, trace))
@@ -216,12 +259,21 @@ def resolution(world, query, at, *, relative_to=None):
                 a, b = offsets[left], offsets[right]
             if a is not None and b is not None and not calculate(op, Number(a), Number(b)):
                 incompatible = True
+    cycle = increasing_path(increasing, goal_key, goal_key) if restrictions else []
+    if cycle:
+        incompatible = True
+        origins.extend(cycle)
     deps = tuple(dict.fromkeys(origins))
     if incompatible or len(bases) > 1:
         return None, {'reason':'conflicting_measurements','evidence':list(deps)}
     if relative_to is not None:
         reference_key = version(relative_to, (at, float('inf')))
         if reference_key not in offsets:
+            if order in {'lt', 'gt'}:
+                for relation, source, destination in [('lt',goal_key,reference_key), ('gt',reference_key,goal_key)]:
+                    path = increasing_path(increasing, source, destination)
+                    if path:
+                        return (relation == order, tuple(path), 'measured_comparison'), None
             return None, None
         difference = Number(-offsets[reference_key], address(world, goal)[2])
         return (difference, deps, 'measured_comparison'), None
@@ -275,8 +327,7 @@ def scalar(world, term, at):
     if derived:
         node, origins, _ = derived
         return (dict(node.roles)[query_measure(world, query)[1]], origins), None
-    owner, slot, _ = address(world, term)
-    rows = world.values(owner, slot, at)
+    rows = observations(world, term, at)
     values = {v for v,_ in rows}
     if len(values) == 1 and isinstance(rows[0][0], Number):
         return (rows[0][0], tuple(tr for _,tr in rows)), None
@@ -292,12 +343,12 @@ def check_comparison(world, query, at):
         return None, None
     left, operation, right, delta = parsed
     if isinstance(right, Atom):
-        solved, issue = resolution(world, scalar_query(world, left), at, relative_to=right)
+        solved, issue = resolution(world, scalar_query(world, left), at, relative_to=right, order=operation)
         if issue:
             return None, issue
         if solved:
             difference, deps, rule = solved
-            truth = calculate(operation, difference, delta)
+            truth = difference if isinstance(difference, bool) else calculate(operation, difference, delta)
             return (query if truth else negate(query), deps, rule), None
     a, issue_a = scalar(world, left, at)
     b, issue_b = scalar(world, right, at)
