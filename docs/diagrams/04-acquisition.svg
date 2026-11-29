@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="530" viewBox="0 0 1200 530" role="img" aria-labelledby="title desc">
+<title id="title">Bounded conceptual acquisition</title><desc id="desc">A caller supplies a corpus; the engine searches it for an open category.</desc>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#16263d}.title{font-size:29px;font-weight:700}.sub{font-size:16px;fill:#54667d}.head{font-size:19px;font-weight:700}.body{font-size:16px}.small{font-size:15px;fill:#54667d}.label{font-size:14px;font-weight:600;fill:#49617b}</style><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#73849a"/></marker></defs>
+<rect width="1200" height="530" rx="20" fill="#f6f8fc"/>
+<text x="36" y="48" class="title">Bounded conceptual acquisition</text>
+<text x="36" y="76" class="sub">A caller supplies a corpus; the engine searches it for an open category.</text>
+<path d="M290 194 L340 194" fill="none" stroke="#73849a" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M595 194 L645 194" fill="none" stroke="#73849a" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M895 194 L945 194" fill="none" stroke="#73849a" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M770 263 L770 320" fill="none" stroke="#73849a" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="35" y="125" width="255" height="138" rx="12" fill="white" stroke="#3b82c4" stroke-width="2"/>
+<rect x="35" y="125" width="255" height="7" rx="3" fill="#3b82c4"/>
+<text x="52" y="162" class="head">Open category</text>
+<text x="52" y="191" class="body">Clarification queue</text>
+<text x="52" y="214" class="body">Select a category target</text>
+<rect x="340" y="125" width="255" height="138" rx="12" fill="white" stroke="#4f76b6" stroke-width="2"/>
+<rect x="340" y="125" width="255" height="7" rx="3" fill="#4f76b6"/>
+<text x="357" y="162" class="head">Retrieve and decode</text>
+<text x="357" y="191" class="body">Find candidate units</text>
+<text x="357" y="214" class="body">Decode classifications</text>
+<rect x="645" y="125" width="250" height="138" rx="12" fill="white" stroke="#198979" stroke-width="2"/>
+<rect x="645" y="125" width="250" height="7" rx="3" fill="#198979"/>
+<text x="662" y="162" class="head">Validate chain</text>
+<text x="662" y="191" class="body">Resolve unknown parents</text>
+<text x="662" y="214" class="body">Check scope and conflicts</text>
+<rect x="945" y="125" width="220" height="138" rx="12" fill="white" stroke="#c18a39" stroke-width="2"/>
+<rect x="945" y="125" width="220" height="7" rx="3" fill="#c18a39"/>
+<text x="962" y="162" class="head">Journal and replay</text>
+<text x="962" y="191" class="body">Admit a valid chain</text>
+<text x="962" y="214" class="body">Retain source metadata</text>
+<rect x="340" y="320" width="555" height="94" rx="12" fill="white" stroke="#d07d5d" stroke-width="2"/>
+<rect x="340" y="320" width="555" height="7" rx="3" fill="#d07d5d"/>
+<text x="357" y="357" class="head">Unresolved or conflicting evidence</text>
+<text x="357" y="386" class="body">Keep the question open; no guessed classification is admitted.</text>
+<text x="40" y="464" class="small">Current autonomous acquisition is limited to positive conceptual classifications.</text>
+<text x="40" y="491" class="small">Document IDs, text hashes and source units provide provenance, not publisher authentication.</text>
+</svg>

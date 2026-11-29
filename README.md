@@ -15,6 +15,34 @@ with Engine(chronological=True) as e:
 
 `acquire_from` supports category learning only; other open questions are returned. It does not fetch URLs or certify source truth. `grounding_report` marks projected document passages partial; `assess_turn` remains about dialogue input, not the external acquisition records. Profile 37 requires replay of older journals.
 
+## Foundational principles
+
+CEMM represents source-relative meaning as entities, states, relations and their scope. It checks candidates against native kinds and frame contracts, keeps unresolved dependencies open, and treats simulation as a noncommitting rehearsal.
+
+![Foundational path from source text through meaning structure and native constraints to supported claims or open dependencies](docs/diagrams/01-foundation.svg)
+
+## Architecture and data flow
+
+The journal stores episode inputs and acquisition records; the world is rebuilt from active evidence. The native world supports questions, clarification and rehearsal. Autonomous acquisition receives documents from the caller.
+
+![Architecture connecting inputs, language adapter, native world, reasoning, episode journal and category acquisition](docs/diagrams/02-architecture.svg)
+
+## Meaning decoding
+
+The adapter retains source spans and composes possible meanings from the available context. Grounding checks can leave a category unresolved while preserving other source-relative information. `decoding_trace` records execution, not independently verified translation.
+
+![Meaning decoding of a workstation statement through source context, candidate construction, grounding and evidence](docs/diagrams/03-decoding.svg)
+
+## Bounded learning and continuity
+
+`acquire_from` searches caller-approved documents for an open category. It validates a positive classification and any parent dependencies before admitting the chain; conflicting or incomplete evidence leaves the question open. The current autonomous path is limited to conceptual classifications.
+
+![Category acquisition from an open question through retrieval, validation and journaling, with an unresolved branch](docs/diagrams/04-acquisition.svg)
+
+In the example above, the acquired `workstation → computer` classification can be reused while later statements continue to refer to the same episode participant. The classification records source provenance; it does not authenticate the publisher or establish that the source is true.
+
+![Source-backed workstation category and the same workstation instance across offline and online statements](docs/diagrams/05-concept-continuity.svg)
+
 ## Previous milestone documentation (M36)
 
 # CEMM Grounded Nucleus — Milestone 36

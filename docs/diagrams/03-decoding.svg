@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="395" viewBox="0 0 1200 395" role="img" aria-labelledby="title desc">
+<title id="title">Meaning decoding</title><desc id="desc">Example: “My workstation is offline.”</desc>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#16263d}.title{font-size:29px;font-weight:700}.sub{font-size:16px;fill:#54667d}.head{font-size:19px;font-weight:700}.body{font-size:16px}.small{font-size:15px;fill:#54667d}.label{font-size:14px;font-weight:600;fill:#49617b}</style><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#73849a"/></marker></defs>
+<rect width="1200" height="395" rx="20" fill="#f6f8fc"/>
+<text x="36" y="48" class="title">Meaning decoding</text>
+<text x="36" y="76" class="sub">Example: “My workstation is offline.”</text>
+<path d="M290 195 L340 195" fill="none" stroke="#73849a" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M595 195 L645 195" fill="none" stroke="#73849a" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M895 195 L945 195" fill="none" stroke="#73849a" stroke-width="2.3" marker-end="url(#arrow)"/>
+<rect x="35" y="125" width="255" height="140" rx="12" fill="white" stroke="#3b82c4" stroke-width="2"/>
+<rect x="35" y="125" width="255" height="7" rx="3" fill="#3b82c4"/>
+<text x="52" y="162" class="head">Source and context</text>
+<text x="52" y="191" class="body">Speaker, addressee</text>
+<text x="52" y="214" class="body">Token and character spans</text>
+<rect x="340" y="125" width="255" height="140" rx="12" fill="white" stroke="#4f76b6" stroke-width="2"/>
+<rect x="340" y="125" width="255" height="7" rx="3" fill="#4f76b6"/>
+<text x="357" y="162" class="head">Build candidates</text>
+<text x="357" y="191" class="body">Reference and property</text>
+<text x="357" y="214" class="body">A workstation; offline</text>
+<rect x="645" y="125" width="250" height="140" rx="12" fill="white" stroke="#198979" stroke-width="2"/>
+<rect x="645" y="125" width="250" height="7" rx="3" fill="#198979"/>
+<text x="662" y="162" class="head">Check grounding</text>
+<text x="662" y="191" class="body">Known kinds and states</text>
+<text x="662" y="214" class="body">Unresolved category</text>
+<rect x="945" y="125" width="220" height="140" rx="12" fill="white" stroke="#c18a39" stroke-width="2"/>
+<rect x="945" y="125" width="220" height="7" rx="3" fill="#c18a39"/>
+<text x="962" y="162" class="head">Retain evidence</text>
+<text x="962" y="191" class="body">Source meaning and gaps</text>
+<text x="962" y="214" class="body">Decoding trace</text>
+<text x="40" y="320" class="small">The trace records attempted and rejected constructions; it is not an independent proof of translation.</text>
+<text x="40" y="349" class="small">The category of “workstation” may remain open even when its offline state is retained.</text>
+</svg>
