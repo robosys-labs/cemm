@@ -5,25 +5,29 @@ from .model import Atom, Form, Number, Ref, Var, atom
 from .world import Gap
 
 
-def item_ref(g, owner, words):
-    known = {unquote(slot[6:]) for ref, slot in g.w.history
-             if ref == owner and slot.startswith('count/')}
-    # A measured collection may have a name before anyone knows its size.
+def named_collections(world):
+    """Item names supplied by observations and by still-unmeasured relations."""
+    from .collections import observation
     from .measurements import operands
-    mentioned = set()
-    for _, claim, _ in g.w.assertions:
+    names = {(ref, unquote(slot[6:])) for ref, slot in world.history if slot.startswith('count/')}
+    for _, claim, _ in world.assertions:
+        stock = observation(claim)
+        if stock is not None:
+            names.add((stock[0], unquote(stock[1][6:])))
         if not isinstance(claim, Atom) or claim.predicate != 'measure_constraint':
             continue
-        parts = operands(g.w, claim)
-        if parts is None:
-            continue
-        for term in (parts[0], parts[2]):
-            if isinstance(term, Atom) and term.predicate == 'cardinality_of':
-                roles = dict(term.roles)
-                mention = roles['item'].name
-                mentioned.add(mention)
-                if roles['subject'] == owner:
-                    known.add(mention)
+        parts = operands(world, claim)
+        if parts is not None:
+            for term in (parts[0], parts[2]):
+                if isinstance(term, Atom) and term.predicate == 'cardinality_of':
+                    roles = dict(term.roles)
+                    names.add((roles['subject'], roles['item'].name))
+    return names
+
+
+def item_ref(g, owner, words):
+    named = named_collections(g.w)
+    known = {name for ref, name in named if ref == owner}
     if not words or words == ['the', 'rest']:
         if len(known) != 1:
             raise Gap('counted_collection_unresolved', {'candidates': sorted(known)})
@@ -38,8 +42,7 @@ def item_ref(g, owner, words):
     if name not in known:
         # A transfer uses the same item kind at both ends, including "1 apple"
         # at one end and "2 apples" at the other.
-        known.update(mentioned)
-        known.update(unquote(slot[6:]) for _, slot in g.w.history if slot.startswith('count/'))
+        known.update(label for _, label in named)
     if name not in known:
         matches = {k for k in known if k == name + 's' or name == k + 's'}
         if len(matches) == 1:

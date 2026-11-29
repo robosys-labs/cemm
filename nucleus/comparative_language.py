@@ -1,9 +1,24 @@
 """Bind lexical direction, reference, and magnitude to native measurements."""
-from .collection_language import item_ref, participant
+from .collection_language import item_ref, participant, named_collections
 from .measurements import measured, constraint
-from .model import Number, Ref, Var, atom
+from .model import Number, Ref, Var, atom, encode
 from .quantities import canonical
 from .world import Gap
+
+
+def comparison_reference(g, words, text, owner, label, counted, query):
+    # The reference can name a bearer or a different measurement of this bearer.
+    surface = ' '.join(w.lower() for w in words)
+    collection = surface.removeprefix('the ')
+    if counted and (owner, collection) in named_collections(g.w):
+        stock = measured(owner, Ref(collection,'kind'), counted=True)
+        entities = g.w.candidates(collection)
+        if entities:
+            candidates = [stock, *(measured(ref, label, counted=True) for ref, _, _ in entities)]
+            raise Gap('comparison_reference_ambiguous', {'candidates':[encode(c) for c in candidates]})
+        return stock
+    reference = participant(g, words, text, query=query)
+    return measured(reference, label, counted=counted)
 
 
 def relative_statement(g, words, text, cues, *, query=False):
@@ -70,9 +85,8 @@ def relative_statement(g, words, text, cues, *, query=False):
         tail = tail[:-1]
     owner = participant(g, words[:verb], text, query=query)
     label = item_ref(g, owner, item_words) if counted else Ref(prop, 'kind')
-    reference = participant(g, tail, text, query=query)
     left = measured(owner, label, counted=counted)
-    right = measured(reference, label, counted=counted)
+    right = comparison_reference(g, tail, text, owner, label, counted, query)
     if amount is None:
         return constraint(left, op, right)
     operator = 'compute:add' if op == 'gt' else 'compute:sub'

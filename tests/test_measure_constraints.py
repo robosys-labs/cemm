@@ -66,6 +66,22 @@ class RelativeMeasures(unittest.TestCase):
                 e.read('Tao has 4 beads.')
                 self.assertFalse(e.ask('How many beads does Ren have?').get('bindings'))
 
+    def test_reference_can_be_another_collection_of_the_same_owner(self):
+        for chrono in (True, False):
+            with self.subTest(chronological=chrono), Engine(chronological=chrono) as e:
+                e.read('Pia has 14 blue pegs. She has 6 fewer yellow pegs than blue pegs.')
+                self.number(e,'How many yellow pegs does Pia have?',8)
+        with Engine(chronological=True) as e:
+            e.read('Pia has 10 red pegs. Pia has 3 blue pegs.')
+            e.read('Pia has 2 more yellow pins than red bananas.')
+            self.assertFalse(e.ask('How many yellow pins does Pia have?')['complete'])
+            self.assertTrue(e.w.gaps)
+            e.introduce('red pegs','entity')
+            e.read('Pia has 2 more yellow pins than red pegs.')
+            gap = e.w.gaps[-1]
+            self.assertEqual(gap['reason'], 'comparison_reference_ambiguous')
+            self.assertEqual(len(gap['detail']['candidates']), 2)
+
     def test_strict_order_without_magnitudes(self):
         with Engine(chronological=True) as e:
             e.read('Uma has more beads than Kai. Kai has more beads than Ada.')

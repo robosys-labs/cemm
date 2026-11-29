@@ -76,7 +76,7 @@ def main():
     parser.add_argument('--unseen', action='store_true', help='All SVAMP cases outside the development set')
     parser.add_argument('--exclude-svamp', type=Path, help='Exclude matching SVAMP bodies from ASDiv')
     group = parser.add_mutually_exclusive_group()
-    group.add_argument('--held-out-grade', type=int, choices=[3,4],
+    group.add_argument('--held-out-grade', type=int, choices=[3,4,5],
                        help='Exclude SVAMP, all earlier grades, and duplicates within this grade')
     group.add_argument('--grade-three', action='store_const', const=3, dest='held_out_grade',
                        help=argparse.SUPPRESS)
