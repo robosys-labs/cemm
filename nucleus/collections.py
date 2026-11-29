@@ -83,4 +83,3 @@ def collection_effects(roles, read):
         writes.append((roles['source'], portion_slot(roles), portion))
     return [(owner, dimension, value, tuple(dict.fromkeys(dependencies)))
             for owner, dimension, value in writes]
-

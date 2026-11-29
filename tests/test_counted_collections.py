@@ -71,4 +71,3 @@ class CountedCollections(unittest.TestCase):
             e.observe(atom('count_transfer',source=src,destination=dst,item=item,quantity=Number(2)), occurrence=True)
             for owner, quantity in [(src, 7), (dst, 6)]:
                 self.assertTrue(e.verify(e.ask_meaning(atom('count',subject=owner,object=item,count=Number(quantity)))))
-
