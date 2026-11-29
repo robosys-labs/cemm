@@ -12,7 +12,7 @@ class DemonstrativeReference(unittest.TestCase):
                 answer = engine.ask('What is a vema?')
                 self.assertTrue(engine.verify(answer), answer)
                 motion = atom('motion', subject=Ref('heat','kind'), route=Ref('space','kind'))
-                self.assertEqual(answer['bindings'][0]['answer'], encode(motion))
+                self.assertEqual([r['answer'] for r in answer['bindings']], [encode(motion)])
                 self.assertEqual({row['step'] for row in answer['trace'].values()}, {1,2})
                 engine.withdraw(1)
                 self.assertFalse(engine.ask('What is a vema?')['complete'])

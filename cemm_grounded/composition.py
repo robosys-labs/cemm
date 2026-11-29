@@ -921,7 +921,7 @@ def named_situation_question(g, noun):
     unqualified = [m for m in matches if set(dict(m.roles)) == {'subject','label'}]
     if len(unqualified) != 1:
         return None
-    situation = atom('situation', id=next(iter(refs)), content=Var('answer','meaning'),mode=Var('@mode','text'))
+    situation = atom('situation_content', id=next(iter(refs)), content=Var('answer','meaning'))
     return Form('and', (unqualified[0], situation))
 
 

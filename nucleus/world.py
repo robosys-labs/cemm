@@ -806,6 +806,16 @@ class World:
             blocked.update(root for root,children in self.compositions.items() if blocked.intersection(children))
             out=[row for row in out if not blocked.intersection(row[1])]
 
+        # A name for a situation denotes its complete source content. Project it
+        # before deriving weaker statements that omit optional frame roles.
+        from .grounding import atoms
+        if query is not None and any(term.predicate=='situation_content' for term in atoms(query)):
+            for node, deps, rule in tuple(out):
+                if rule=='situation_identity':
+                    roles=dict(node.roles)
+                    out.append((atom('situation_content',id=roles['id'],content=roles['content']),
+                                deps,'situation_source_content'))
+
         from .situations import scoped_projections
         out.extend((part,tr,'scoped_request_projection') for node,tr,_ in tuple(out) for part in scoped_projections(node))
         from .situations import positive_link_components
