@@ -179,6 +179,18 @@ def test_echo_query_and_canonical_query_are_same_family():
     assert canonical[0].captures["target"] == echo[0].captures["target"]
 
 
+def test_exhausted_search_budget_retains_nonexecutable_partial_evidence():
+    matcher = AtomicGraphMatcher((designation_schema(),), max_matches=8, state_budget=2)
+    target, predicate, binder, force = atoms()
+    matches = matcher.matches(
+        lattice((force, binder, target, predicate)),
+        context={"addressee_ref": "participant:system"},
+    )
+    assert matches
+    assert all(not match.coverage.executable for match in matches)
+    assert all(match.diagnostics["search_states"] > 2 for match in matches)
+
+
 def test_missing_binder_and_target_are_typed_projections():
     matcher = AtomicGraphMatcher((designation_schema(),), max_matches=16)
     target, predicate, _, force = atoms(force_kind="punctuation")

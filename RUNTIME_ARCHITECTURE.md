@@ -78,6 +78,12 @@ schema ports
 
 Required ports must be a subset of provided ports. Dynamic ports must be bounded sequences; malformed features are architecture errors.
 
+The bounded matcher ranks fallback partial assignments until a search path reaches
+the end; if the search budget expires first, those partials remain available for
+diagnostic coverage. Recursive composition orders consumed unit
+references before hashing the coverage receipt, removing their set iteration
+order as a source of cross-process receipt differences.
+
 ## 6. Residual classification
 
 A grounded contribution with `contribution_kind=predicate` is predicate-critical when unassigned, even if no language-pack `predicate=true` feature existed. This prevents learned predicates from being silently treated as harmless anchors.

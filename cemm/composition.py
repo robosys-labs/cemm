@@ -1062,7 +1062,7 @@ class RecursiveCompositionChart:
                     continue
         coverage = CoveragePolicy.build(
             original,
-            expanded,
+            sorted(expanded),
             role_by_unit_ref=merged_roles,
             required_semantic_roles=(),
             required_semantic_slots=(),

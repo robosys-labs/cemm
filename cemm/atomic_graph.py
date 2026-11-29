@@ -822,7 +822,9 @@ class AtomicGraphMatcher:
             states += 1
             if states > self.state_budget:
                 return
-            remember_partial(assigned, score)
+            # A terminal search path makes the fallback partial ranking unused.
+            if not raw_results:
+                remember_partial(assigned, score)
             if index >= len(ordered_slots):
                 raw_results.append((dict(assigned), score))
                 return
