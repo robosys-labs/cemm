@@ -1,0 +1,407 @@
+--- a/cemm_grounded/audit.py
++++ b/cemm_grounded/audit.py
+@@ -66,6 +66,12 @@
+         for term in atoms(node):
+             state=dict(term.roles);dimension=state.get('dimension')
+             relation=world.seed.get('relations',{}).get(term.predicate,{})
++            if term.predicate=='example_of':
++                if (set(state)!={'subject','kind','frequency'} or
++                        any(not isinstance(state[k],Ref) or state[k].sort!='kind' for k in ('subject','kind')) or
++                        not isinstance(state['frequency'],Ref) or state['frequency'].sort!='frequency' or
++                        state['frequency'].name not in relation.get('role_values',{}).get('frequency',())):
++                    errors.append('invalid_example_classification')
+             # Independently check typed declarative domain invariants, including
+             # nested description terms. These are not executable state writes.
+             for role,dim in relation.get('enum_roles',{}).items():
+--- a/cemm_grounded/composition.py
++++ b/cemm_grounded/composition.py
+@@ -345,6 +345,8 @@
+             except Gap as exc:
+                 if started:raise exc
+     if not query and anchor is None and not g.w.chronological:
++        examples=g.example_classification(words,text)
++        if examples is not None:return examples
+         quantity=qualitative_existence(g,words,text)
+         if quantity is not None:return quantity
+         topical=topical_description(g,words,text)
+--- a/cemm_grounded/concepts.py
++++ b/cemm_grounded/concepts.py
+@@ -641,7 +641,7 @@
+     from .grounding import digest
+     from .transitions import role_types,occurrence_bearers
+     from .relational import kind_evidence
+-    from .model import Var,Number
++    from .model import Var,Number,atom
+     from .world import Gap
+     if not verify_transitions(world)['valid']:raise Gap('simulation_source_audit_failed')
+     roots,provenance=world.projected();out={};reasoner=None
+@@ -663,7 +663,12 @@
+         elif isinstance(n,Atom) and n.predicate=='function':
+             r=dict(n.roles);controller=r.get('subject');operation=unwrap(r.get('content'));mode='function'
+         else:continue
+-        if controller!=concept:continue
++        inherited=controller!=concept
++        if inherited:
++            if not isinstance(controller,Ref) or controller.sort!='kind':continue
++            status,category_evidence=kind_evidence(world,concept,controller.name,world.step)
++            if status is not True:continue
++        else:category_evidence=()
+         domains={}
+         while isinstance(operation,Form) and operation.op=='exists':
+             if operation.var in domains or not isinstance(operation.domain,Ref) or operation.domain.sort!='kind':break
+@@ -681,6 +686,16 @@
+         if reasoner is None:reasoner=Reasoner(roots,max_work=16000)
+         proof=reasoner.query(n)
+         if proof.status!='supported' or not proof.complete or not proof.proof or not all(reasoner.verify(p) for p in proof.proof):continue
++        inheritance=None
++        if inherited:
++            classification=atom('isa',subject=concept,kind=controller)
++            category_proof=reasoner.query(classification)
++            if category_proof.status!='supported' or not category_proof.complete or not category_proof.proof or not all(reasoner.verify(p) for p in category_proof.proof):continue
++            category_trace=world.explain_trace(category_evidence)
++            if any(str(v).startswith('provisional:') for t in category_trace.values() for v in t['interpretation']):continue
++            inheritance={'source_controller':controller,'candidate_controller':concept,
++                         'classification':classification,'classification_proof':category_proof.proof,
++                         'classification_trace':category_trace,'status':'hypothesis'}
+         addressable={k for k,_ in occurrence_bearers(roles,spec)}
+         role_domains={};ready=True
+         for role,value in roles.items():
+@@ -688,6 +703,10 @@
+             elif isinstance(value,Ref) and value.sort=='kind':domain=value;required=role in addressable or role not in spec.get('concept_roles',()) and role not in spec.get('constant_roles',{})
+             elif isinstance(value,Number) or role in spec.get('constant_roles',{}):continue
+             else:ready=False;continue
++            # A specialized controller is not a replacement for other roles
++            # with the same category. Those keep their original domains.
++            if inherited and role==spec.get('surface_subject','subject'):
++                domain=concept;required=True
+             # Role constraints are requirements, not acquired type evidence.
+             status,evidence=kind_evidence(world,domain,types[role],world.step)
+             role_domains[role]={'domain':domain,'required':required,'expected':types[role],'grounded':status is True,'evidence':list(evidence),'variable':value if isinstance(value,Var) else None}
+@@ -696,14 +715,15 @@
+         resource_evidence=[];resource_grounded=True
+         if resource is not None:
+             status,evidence=kind_evidence(world,resource,'entity',world.step);ready &= status is True;resource_grounded=status is True;resource_evidence=list(evidence)
+-        out[key]={'id':digest(n),'mode':mode,'description':n,'operation':operation,'resource':resource,
++        out[key]={'id':digest([n,concept]) if inherited else digest(n),'mode':mode,'description':n,'operation':operation,'resource':resource,
++                  'inheritance':inheritance,'applicability':'hypothesis' if inherited else 'source_description',
+                   'role_domains':role_domains,'distinct_roles':spec.get('distinct',[]),'resource_type_evidence':resource_evidence,'resource_grounded':resource_grounded,'grounded':bool(ready),'source_trace':trace,'source_projection':provenance[root.id],
+                   'source_proof':proof.proof,'effect_policy':'explicit hypothetical execution only; no inferred rate or enabling law'}
+         if len(out)>128:raise Gap('simulation_model_budget')
+     return list(out.values())
+ 
+ 
+-def rehearse_function(world, concept, model_id, *, participants, bindings, initial=(), assume_execution=False):
++def rehearse_function(world, concept, model_id, *, participants, bindings, initial=(), assume_execution=False, assume_applicability=False):
+     """Bind a selected acquired description to a hypothetical execution.
+ 
+     Calls the existing sequence simulator. Unbound roles or unsupported
+@@ -712,13 +732,17 @@
+     from .model import atom
+     from .relational import kind_evidence
+     from .world import Gap
+-    if type(assume_execution) is not bool or not isinstance(participants,dict) or len(participants)>32 or not isinstance(bindings,dict) or len(bindings)>16:raise Gap('simulation_function_arguments')
++    if type(assume_execution) is not bool or type(assume_applicability) is not bool or not isinstance(participants,dict) or len(participants)>32 or not isinstance(bindings,dict) or len(bindings)>16:raise Gap('simulation_function_arguments')
+     model=next((m for m in functional_models(world,concept) if m['id']==model_id),None)
+     if model is None:raise Gap('simulation_function_source_unavailable')
+     result={'model':encode(model),'actual_occurrence':False,'committed':False,'execution_assumed':assume_execution,
+-            'resource_availability':'not_evaluated','status':'underdetermined','questions':[]}
++            'resource_availability':'not_evaluated','status':'underdetermined','questions':[],
++            'applicability_assumed':bool(model['inheritance'] and assume_applicability)}
+     if not assume_execution:
+         result['questions'].append({'reason':'hypothetical_execution_not_selected'});return result
++    if model['inheritance'] and not assume_applicability:
++        result['questions'].append({'reason':'inherited_function_applicability_unconfirmed',
++                                    'classification':encode(model['inheritance']['classification'])});return result
+     domains=model['role_domains'];roles=dict(model['operation'].roles);questions=result['questions'];variables={}
+     if not set(bindings)<=domains.keys():raise Gap('simulation_function_unknown_role')
+     if not model['grounded']:
+--- a/cemm_grounded/core_seed.json
++++ b/cemm_grounded/core_seed.json
+@@ -1163,6 +1163,7 @@
+       "effects": []
+     },
+     "use": {
++      "intersective_subject": true,
+       "roles": {
+         "subject": "entity",
+         "object": "entity"
+@@ -2143,6 +2144,12 @@
+     }
+   },
+   "relations": {
++    "example_of": {
++      "roles": {"subject": "sort:kind", "kind": "sort:kind", "frequency": "sort:frequency"},
++      "returns": "entity",
++      "classification": ["subject", "kind"],
++      "role_values": {"frequency": ["common", "unspecified"]}
++    },
+     "property_of": {
+       "roles": {
+         "property": "property dimension",
+--- a/cemm_grounded/inspection.py
++++ b/cemm_grounded/inspection.py
+@@ -30,7 +30,7 @@
+         for f in (frame,*alternate_frames(seed,surface,frame)):add(surface,'relation',f)
+     for spec in seed.get('complement_operators',{}).values():
+         for surface in spec['forms']:add(surface,'operator',{'relation':spec['relation'],'content':spec['content']})
+-    for table,role in [('properties','property'),('nominal_modifiers','modifier'),('qualitative_verbs','change'),('comparatives','comparison'),('phase_descriptors','phase'),('activity_forms','activity'),('numbers','number'),('quantity_surfaces','unit'),('quantity_scales','scale'),('intent_forms','intent'),('modal_forms','modality'),('predicate_phrases','surface_relation')]:
++    for table,role in [('properties','property'),('nominal_modifiers','modifier'),('nominal_resource_modifiers','modifier'),('classification_examples','classification'),('example_qualifiers','qualifier'),('qualitative_verbs','change'),('comparatives','comparison'),('phase_descriptors','phase'),('activity_forms','activity'),('numbers','number'),('quantity_surfaces','unit'),('quantity_scales','scale'),('intent_forms','intent'),('modal_forms','modality'),('predicate_phrases','surface_relation')]:
+         data=seed.get(table,{})
+         for surface in data:add(surface,role,data[surface] if isinstance(data,dict) else surface)
+     for surface in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN|{'not','my','your','his','her','its','our','their','where','what','when','how','why','please'}:
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -350,6 +350,66 @@
+         roles={spec['value_role']:value,spec['complement_role']:operand}
+         for qualifier in qualifiers:roles.update({k:decode(v) for k,v in spec['qualifiers'][qualifier].items()})
+         return atom(spec['relation'],**roles)
++    @traced('classification_group','words')
++    def example_classification(self,words,text):
++        """Explicit category examples introduce labels, not scene witnesses.
++
++        The adapter supplies agreement and enumeration; the native classifier
++        handles distribution. A stated count describes the listed examples,
++        not the total number of subtypes in the category.
++        """
++        if self.w.chronological:return None
++        low=[w.lower() for w in words];forms=self.w.seed.get('classification_examples',{})
++        matches=[i for i in range(1,len(low)-2) if low[i] in forms and low[i+1]=='of']
++        if len(matches)!=1:return None
++        i=matches[0];cuts=[j for j in range(1,i) if low[j] in {'is','are'}]
++        if len(cuts)!=1:return None
++        cut=cuts[0];qualifiers=low[cut+1:i];count=None;frequency='unspecified'
++        if qualifiers and qualifiers[0] in {'a','an'}:qualifiers=qualifiers[1:];count=1
++        elif qualifiers and self.number(qualifiers[0]) is not None:count=self.number(qualifiers[0]);qualifiers=qualifiers[1:]
++        if len(qualifiers)==1 and qualifiers[0] in self.w.seed.get('example_qualifiers',{}):
++            frequency=self.w.seed['example_qualifiers'][qualifiers[0]];qualifiers=[]
++        if qualifiers:return None # includes negation; never assert its body
++        plural=forms[low[i]]=='plural'
++        if plural!=(low[cut]=='are'):return None
++        chunks=[];start=0
++        for j in [k for k in range(cut) if low[k] in {'and',','}]+[cut]:
++            if j>start:chunks.append(words[start:j])
++            elif j==cut or low[j]!='and' or low[j-1]!=',':raise Gap('example_member_missing')
++            start=j+1
++        if not chunks or len(chunks)>8 or (count is not None and count!=len(chunks)) or not plural and len(chunks)!=1:
++            raise Gap('example_cardinality_mismatch')
++        if plural and len(chunks)<2:raise Gap('example_member_scope_unresolved')
++        members=[]
++        for chunk in chunks:
++            bare=chunk[1:] if chunk[0].lower() in ARTICLE else chunk
++            if not bare or any(w.lower() in PRONOUN|FUNCTION_WORDS|BE|HAVE|AUX|{'not'} for w in bare):
++                raise Gap('example_category_unresolved')
++            label=self.kind(chunk,allow_label=True)
++            known=label in self.w.seed['kinds'] or Ref(label,'kind') in self.w.kind_edges()
++            if not known and chunk[0].lower() not in {'a','an'} and (not plural or all(w[:1].isupper() for w in chunk)):
++                raise Gap('example_category_identity_unresolved')
++            if self.w.candidates(label) or self.w.candidates(' '.join(w.lower() for w in chunk)):
++                raise Gap('example_instance_scope_unresolved')
++            # Bare plural agreement plus an explicit category enumeration
++            # licenses the regular noun inflection, not a general rewrite of
++            # unknown singular labels. Known irregular/exact labels win.
++            if plural and chunk[0].lower() not in ARTICLE and label not in self.w.seed['kinds'] and Ref(label,'kind') not in self.w.kind_edges():
++                parts=label.split();head=parts[-1]
++                if head==chunk[-1].lower() and self.singular(head)!=head and not head.endswith(('ies','ses','xes','zes','ches','shes')):
++                    parts[-1]=self.singular(head);label=' '.join(parts)
++                elif not (head in self.w.seed['kinds'] or Ref(label,'kind') in self.w.kind_edges()):
++                    raise Gap('example_plural_identity_unresolved')
++            if plural and chunk[0].lower() not in ARTICLE and self.singular(chunk[-1].lower())==chunk[-1].lower():
++                raise Gap('example_plural_identity_unresolved')
++            members.append(Ref(label,'kind'))
++        target=self.np(words[i+2:],text,as_kind=True,concept=True,allow_new=False)
++        from .relational import classify
++        collection=members[0] if len(members)==1 else atom('collection',content=Form('and',tuple(atom('member',subject=m) for m in members)))
++        node=classify(self.w,collection,target,example_frequency=Ref(frequency,'frequency'))
++        self.w.focus=target if isinstance(target,Ref) else None
++        return node,False
++
+     @traced('nominal_application','words')
+     def nominal_classification(self,s,words,text,query=False):
+         """Apply the shared nominal builder to a classification's bearer."""
+--- a/cemm_grounded/language_en.json
++++ b/cemm_grounded/language_en.json
+@@ -650,6 +650,13 @@
+     "detected",
+     "cooled"
+   ],
++  "example_qualifiers": {"common": "common"},
++  "classification_examples": {
++    "example": "singular", "examples": "plural"
++  },
++  "nominal_resource_modifiers": {
++    "electric": {"resource": "electricity", "domain": "device", "frame": "use"}
++  },
+   "nominal_modifiers": {
+     "scientific": "domain",
+     "navigational": {
+--- a/cemm_grounded/reading.py
++++ b/cemm_grounded/reading.py
+@@ -167,6 +167,13 @@
+             if len(relations)>1:raise Gap('ambiguous_genitive_relation')
+             return atom('possessed',subject=nominal(bare[i+2:]),owner=owner)
+         if len(bare)>1:
++            resource=g.w.seed.get('nominal_resource_modifiers',{}).get(lows[0])
++            if resource:
++                bearer=nominal(bare[1:]);value=Ref(resource['resource'],'kind')
++                if g.w.compatibility(bearer,resource['domain']) is True:
++                    condition=atom(resource['frame'],subject=bearer,object=value)
++                    g.w.check_frame(condition)
++                    return atom('restricted',subject=bearer,content=condition)
+             phases=g.w.seed.get('phase_descriptors',{})
+             if 'prefix' in phases.get(lows[0],()):
+                 return atom('physical_form',subject=nominal(bare[1:]),form=Ref(g.w.seed['dimensions']['phase'].get('aliases',{}).get(lows[0],lows[0]),g.w.seed['dimensions']['phase']['sort']))
+@@ -718,6 +725,13 @@
+                     owner=r.get('object')
+                     if isinstance(r.get('subject'),Ref) and r['subject'].sort=='kind':raise Gap('generic_object_restrictor_unresolved')
+                     if 'and' in low[i+1:] or 'or' in low[i+1:]:raise Gap('relative_coordination_attachment_unresolved')
++            if owner is None and isinstance(n,Form) and n.op=='and' and not o:
++                from .composition import subject
++                # A positive intersective classification has a single owner.
++                # Do not pull a controller out of a negative or modal claim.
++                candidate=subject(n)
++                if isinstance(candidate,Ref) and any(a.predicate=='isa' and dict(a.roles).get('subject')==candidate for a in atoms(n)):
++                    owner=candidate
+             if not isinstance(owner,Ref):raise Gap('relative_restrictor_unresolved')
+             tail=words[i+1:]
+         before=g.w.fork()
+--- a/cemm_grounded/relational.py
++++ b/cemm_grounded/relational.py
+@@ -325,7 +325,7 @@
+     return descriptive and any(contract(world,n) and 'head' in contract(world,n) or node.predicate=='definition' and n.predicate in {'unresolved_fragment','unresolved_action','unresolved_nominal'} for n in atoms(node))
+ 
+ 
+-def classify(world, subject, operand):
++def classify(world, subject, operand, *, example_frequency=None):
+     """Apply an explicitly owned nominal state to its classified subject.
+ 
+     Rebind only the condition's bearer role. An identical reference in an
+@@ -335,9 +335,37 @@
+     from .grounding import condition_bearer
+     from .nominals import is_pending
+     from .world import Gap
++    # Additive class lists distribute classification, but alternatives do not.
++    # The same operation works for any lexical adapter supplying a collection.
++    if isinstance(subject,Atom) and subject.predicate=='collection':
++        body=dict(subject.roles).get('content')
++        if not isinstance(body,Form) or body.op!='and' or not all(
++                isinstance(m,Atom) and m.predicate=='member' and set(dict(m.roles))=={'subject'} for m in body.args):
++            raise Gap('classification_collection_shape')
++        members=[dict(m.roles)['subject'] for m in body.args]
++        if len(set(members))!=len(members):raise Gap('classification_duplicate_member')
++        return Form('and',tuple(classify(world,m,operand,example_frequency=example_frequency) for m in members))
++    if example_frequency is not None:
++        if not all(isinstance(v,Ref) and v.sort=='kind' for v in (subject,operand)):
++            raise Gap('example_category_unresolved')
++        return atom('example_of',subject=subject,kind=operand,frequency=example_frequency)
+     if isinstance(operand,Ref) and operand.sort=='kind' or is_pending(operand):
+         return atom('isa',subject=subject,kind=operand)
+     spec=contract(world,operand) or {};rule=spec.get('state_condition')
++    if isinstance(operand,Atom) and operand.predicate=='restricted':
++        roles=dict(operand.roles);bearer=roles.get('subject');body=roles.get('content')
++        # Only an explicitly declared intersective relation may be applied.
++        # Relative descriptions, quantifiers, and occurrence scopes cannot be
++        # flattened by recursively replacing equal references.
++        frame=world.seed['frames'].get(body.predicate,{}) if isinstance(body,Atom) else {}
++        from .transitions import role_shape,role_types
++        if (frame.get('intersective_subject') and isinstance(bearer,Ref) and bearer.sort=='kind'
++                and dict(body.roles).get('subject')==bearer and report(world,operand)[0] is True
++                and role_shape(frame,dict(body.roles)) and all(
++                    kind_evidence(world,v,role_types(frame)[r],world.step)[0] is True
++                    for r,v in body.roles)):
++            content=atom(body.predicate,**{**dict(body.roles),'subject':subject})
++            return Form('and',(classify(world,subject,bearer),content))
+     if rule:
+         roles=dict(operand.roles);bearer=roles.get(rule['bearer']);condition=roles.get(rule['role'])
+         # Do not discard an open bearer dependency while rebinding its state.
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/28'
++    PROFILE = 'grounded-episode/29'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+@@ -1026,7 +1026,7 @@
+         if ref.sort!='kind':raise Gap('concept_handle_requires_kind')
+         return encode(functional_models(world,ref))
+ 
+-    def rehearse_function(self,label,model_id,*,participants,bindings,initial=(),assume_execution=False,at=None):
++    def rehearse_function(self,label,model_id,*,participants,bindings,initial=(),assume_execution=False,assume_applicability=False,at=None):
+         """Hypothetical execution of a selected source-backed description."""
+         if not self._current():raise Gap('stale_session_reopen')
+         if self.cursor<len(self.records):raise Gap('replay_pending')
+@@ -1035,7 +1035,7 @@
+         world=self.w if at is None else self._reconstruct(at)
+         ref=label if isinstance(label,Ref) else Ref(label.casefold(),'kind')
+         if ref.sort!='kind':raise Gap('concept_handle_requires_kind')
+-        return rehearse_function(world,ref,model_id,participants=participants,bindings=bindings,initial=initial,assume_execution=assume_execution)
++        return rehearse_function(world,ref,model_id,participants=participants,bindings=bindings,initial=initial,assume_execution=assume_execution,assume_applicability=assume_applicability)
+ 
+     def rehearse(self,assumptions,queries,*,at=None,max_work=4096):
+         """Evaluate source-acquired conditional relationships under explicit hypotheses."""
+--- /dev/null
++++ b/tests/test_compositional_models29.py
+@@ -0,0 +1,60 @@
++"""Source-grounded taxonomy, owned modifiers and provisional reuse."""
++import unittest
++from cemm_grounded import Engine, Ref, Number, Gap, Form, atom
++from cemm_grounded.relational import classify
++from test_relational_models27 import snapshot, values
++K=lambda n:Ref(n,'kind')
++R=Ref
++BASE='A narl is a container. A velt is a container. A narl uses electricity to transfer 500 mL to a velt.'
++DOE='Heat pumps move heat from one place to another using electricity. Air conditioners and refrigerators are two common examples of heat pumps.'
++def isa(a,b):return atom('isa',subject=K(a),kind=K(b))
++def use(a,b):return atom('use',subject=K(a),object=K(b))
++class CompositionalModels(unittest.TestCase):
++    def test_external_enumeration(self):
++        with Engine() as e:
++            e.read(DOE);self.assertFalse(e.w.entities or e.w.events or e.w.gaps)
++            for a in ('air conditioner','refrigerator'):
++                self.assertTrue(e.ask_meaning(isa(a,'heat pump'))['proof_verified'])
++                self.assertNotEqual(e.ask_meaning(isa('heat pump',a))['status'],'supported')
++                m=e.functional_models(a)[0];self.assertEqual(m['applicability'],'hypothesis');self.assertTrue(m['inheritance']['classification_proof'])
++    def test_count_and_alternatives_do_not_assert_members(self):
++        for text in ('Machines and devices are three examples of artifacts.', 'Machines or devices are examples of artifacts.', 'Alice is an example of a person.', 'James and Bob are examples of people.'):
++            with self.subTest(text=text),Engine() as e:
++                e.read(text);self.assertTrue(e.w.gaps);self.assertFalse(e.w.entities or e.w.events or e.w.assertions)
++    def test_owned_resource_modifier(self):
++        with Engine() as e:
++            e.read('A narl is an electric machine.')
++            self.assertFalse(e.w.gaps or e.w.entities or e.w.events)
++            self.assertTrue(e.ask_meaning(isa('narl','machine'))['proof_verified'])
++            self.assertTrue(e.ask_meaning(use('narl','electricity'))['proof_verified'])
++            self.assertNotEqual(e.ask_meaning(use('machine','electricity'))['status'],'supported')
++    def test_no_rebinding_unsupported_or_wrong_bearer(self):
++        with Engine() as e:
++            for body in (use('person','electricity'),use('machine','unknowndatum'),atom('use',subject=K('machine'))):
++                operand=atom('restricted',subject=K('machine'),content=body)
++                with self.assertRaises(Gap):classify(e.w,K('narl'),operand)
++    def test_inherited_rehearsal_is_explicit_and_conservative(self):
++        with Engine() as e:
++            e.read(BASE+' A glorp is a narl.');before=snapshot(e)
++            m=e.functional_models('glorp')[0];direct=e.functional_models('narl')[0]
++            self.assertEqual(m['applicability'],'hypothesis');self.assertNotEqual(m['id'],direct['id']);self.assertTrue(m['source_proof'] and m['inheritance']['classification_proof'])
++            self.assertEqual(m['role_domains']['source']['domain'],{'type':'Ref','name':'glorp','sort':'kind'})
++            kw=dict(participants={'a':'glorp','b':'velt'},bindings={'source':'a','destination':'b'},initial=[(R('a'),'volume',Number(2,'L')),(R('b'),'volume',Number(0,'L'))],assume_execution=True)
++            r=e.rehearse_function('glorp',m['id'],**kw);self.assertEqual(r['status'],'underdetermined');self.assertEqual(r['questions'][0]['reason'],'inherited_function_applicability_unconfirmed')
++            r=e.rehearse_function('glorp',m['id'],assume_applicability=True,**kw);self.assertEqual(r['status'],'compatible');self.assertTrue(r['applicability_assumed']);self.assertEqual(values(r['simulation']),{('a','volume'):Number('3/2','L'),('b','volume'):Number('1/2','L')});self.assertEqual(before,snapshot(e))
++    def test_recursive_taxonomy_reuse_and_withdrawal(self):
++        with Engine() as e:
++            e.read(BASE+' A glorp is a narl. A zerp is a glorp.')
++            m=e.functional_models('zerp')[0];self.assertTrue(m['inheritance']['classification_proof']);self.assertFalse(e.functional_models('zerp',at=3))
++            e.withdraw(4);self.assertFalse(e.functional_models('zerp'));self.assertFalse(e.functional_models('glorp'));self.assertTrue(e.functional_models('narl'))
++            with self.assertRaises(Gap):e.rehearse_function('zerp',m['id'],participants={},bindings={},assume_execution=True,assume_applicability=True)
++    def test_unrelated_category_not_a_model(self):
++        with Engine() as e:
++            e.read(BASE+' A glorp is a container.');self.assertFalse(e.functional_models('glorp'))
++    def test_scoped_roles_keep_independent_identity(self):
++        with Engine() as e:
++            e.read(DOE);m=e.functional_models('refrigerator')[0]
++            self.assertEqual(m['role_domains']['subject']['domain'],{'type':'Ref','name':'refrigerator','sort':'kind'})
++            for role in ('origin','destination'):
++                self.assertEqual(m['role_domains'][role]['domain'],{'type':'Ref','name':'place','sort':'kind'})
++            self.assertNotEqual(m['role_domains']['origin']['variable'],m['role_domains']['destination']['variable'])

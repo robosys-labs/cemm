@@ -1,0 +1,339 @@
+--- /dev/null
++++ b/cemm_grounded/external_learning.py
+@@ -0,0 +1,118 @@
++"""Bounded, goal-directed acquisition from caller-approved prose documents.
++
++Retrieval proposes units, never meanings. Only native, positive conceptual
++classifications are admitted. No source can answer a situated observation.
++"""
++import hashlib
++import re
++from .model import Atom, Form, Ref, decode, encode
++from .world import Gap
++from .relational import kind_evidence
++from .reading import split_units
++
++
++def category_claims(world, text, subject):
++    from .language import Grounder
++    if len(text)>4096 or len(split_units(text))!=1:raise Gap('category_definition_requires_one_unit')
++    view=world.fork();view.chronological=False;view.speaker=view.addressee=None
++    view.decoding_observer=None
++    node,occ=Grounder(view).decode(text)
++    if occ or view.entities!=world.entities or view.claims!=world.claims or view.history!=world.history:
++        raise Gap('external_nonconceptual_source')
++    def visit(n,positive=True):
++        if isinstance(n,Atom):
++            r=dict(n.roles)
++            if n.predicate=='qualified' and set(r)=={'content','occurrence'} and r['occurrence'] is False:
++                yield from visit(r['content'],positive)
++            elif n.predicate=='isa' and set(r)=={'subject','kind'} and r['subject']==subject and isinstance(r['kind'],Ref) and r['kind'].sort=='kind':
++                yield positive,n
++        elif isinstance(n,Form):
++            if positive and n.op in {'and','contrast'}:
++                for child in n.args:yield from visit(child)
++            elif n.op=='not' and len(n.args)==1 and isinstance(n.args[0],Atom) and n.args[0].predicate=='isa':
++                yield from visit(n.args[0],False)
++    return [(positive,claim,claim!=node) for positive,claim in visit(node)]
++
++
++def grounded(world,parent):
++    return parent.name in world.seed['kinds'] or any(r.name in world.seed['kinds'] for r in world.type_paths(parent))
++
++
++def validate(world,subject,parent,requirements):
++    if not grounded(world,parent):raise Gap('category_prerequisite_unknown')
++    if subject==parent or subject.name in world.ancestors(parent.name):raise Gap('classification_cycle')
++    if kind_evidence(world,subject,parent.name,world.step)[0] is False:raise Gap('category_contract_conflict')
++    if any(kind_evidence(world,parent,r['expected'],world.step)[0] is not True for r in requirements):
++        raise Gap('category_requirement_not_proven')
++
++
++def acquire(engine,documents,*,max_rounds=8,max_candidates=64):
++    if not engine._current():raise Gap('stale_session_reopen')
++    if engine.cursor<len(engine.records):raise Gap('replay_pending')
++    if type(max_rounds) is not int or not 0<=max_rounds<=32 or type(max_candidates) is not int or not 0<=max_candidates<=256:
++        raise Gap('invalid_acquisition_budget')
++    if not isinstance(documents,list) or len(documents)>64:raise Gap('document_budget')
++    units=[];seen=set();size=0
++    for doc in documents:
++        if not isinstance(doc,dict) or set(doc)!={'id','text'} or not isinstance(doc['id'],str) or not 0<len(doc['id'])<=2048 or doc['id'] in seen or not isinstance(doc['text'],str):
++            raise Gap('invalid_document')
++        seen.add(doc['id']);size+=len(doc['text'])
++        if size>262144:raise Gap('document_size_budget')
++        sha=hashlib.sha256(doc['text'].encode()).hexdigest()
++        for i,unit in enumerate(split_units(doc['text']),1):
++            if len(unit)>4096:raise Gap('input_size')
++            units.append((unit,{'document':doc['id'],'sha256':sha,'unit':i}))
++            if len(units)>2048:raise Gap('document_unit_budget')
++    attempts=[];committed=[];remaining=max_candidates;blocked=set()
++    def plan(subject,requirements,world,rows,stack,question):
++        nonlocal remaining
++        if subject in stack:raise Gap('classification_cycle')
++        if len(stack)>=8:raise Gap('dependency_depth_budget')
++        # This is only retrieval. Exact semantic subject ownership and scope
++        # are checked by the native decoder, never by substring matching.
++        pattern=re.compile(r'(?<!\w)'+re.escape(subject.name)+r'(?!\w)',re.I)
++        candidates=[];negative=[]
++        for text,source in units:
++            if not pattern.search(text):continue
++            if remaining<=0:raise Gap('candidate_budget')
++            remaining-=1
++            try:claims=category_claims(world,text,subject)
++            except Gap as exc:
++                attempts.append({'subject':subject.name,'source':source,'result':str(exc)});continue
++            attempts.append({'subject':subject.name,'source':source,'result':'candidate' if claims else 'no_asserted_classification'})
++            for positive,node,projected in claims:
++                parent=dict(node.roles)['kind']
++                if positive:candidates.append((parent,text,source,projected))
++                else:negative.append(parent)
++        if not candidates:raise Gap('no_grounded_source_candidate')
++        parents={c[0] for c in candidates}
++        # Conservative: competing categories need context, not a first-hit win.
++        if len(parents)!=1 or negative:raise Gap('competing_source_meanings')
++        parent,text,source,projected=min(candidates,key=lambda c:(c[3],c[2]['document'],c[2]['unit']))
++        if not grounded(world,parent):plan(parent,[],world,rows,stack|{subject},question)
++        validate(world,subject,parent,requirements)
++        index=len(engine.records)+len(rows)+1
++        if index>engine.MAX_UNITS:raise Gap('step_budget')
++        row={'id':f'u{index}r1','revision':1,'active':True,'kind':'external_category','text':text,'speaker':None,'addressee':None,
++             'subject':encode(subject),'parent':parent.name,'external_source':source,'projected':projected,'learning_question':question,'requirements':requirements}
++        engine._process(world,row)
++        if kind_evidence(world,subject,parent.name,world.step)[0] is not True:raise Gap('external_admission_unverified')
++        rows.append(row)
++    for _ in range(max_rounds):
++        queue=engine.clarifications(limit=engine.MAX_UNITS)
++        targets=[q for q in queue if q['kind']=='category' and q['id'] not in blocked]
++        if not targets or not remaining:break
++        target=min(targets,key=lambda q:(-len(q['targets']),-len(q['requirements']),q['id']))
++        rows=[];trial=engine.w.fork()
++        try:plan(decode(target['subject']),target['requirements'],trial,rows,set(),target['question'])
++        except Gap as exc:
++            attempts.append({'target':target['id'],'question':target['question'],'result':str(exc)});blocked.add(target['id']);continue
++        # Atomic append of a verified dependency chain; no speculative evidence
++        # is published, and reconstruction uses the same native source decoder.
++        engine._append('append',rows);engine.resume()
++        committed.extend({'step':len(engine.records)-len(rows)+i+1,'subject':r['subject'],'parent':r['parent'],
++                          'source':r['external_source'],'projected':r['projected'],'text':r['text']} for i,r in enumerate(rows))
++        blocked.clear()
++    queue=engine.clarifications(limit=engine.MAX_UNITS)
++    return {'committed':committed,'attempts':attempts,'remaining_candidates':remaining,'open_questions':queue,
++            'status':'open' if queue else 'no_detected_gap','certifies_truth':False,'authorizes_action':False}
+--- a/cemm_grounded/inspection.py
++++ b/cemm_grounded/inspection.py
+@@ -183,7 +183,9 @@
+         # A fragment is retained meaning but not a supported assertion.
+         has_structure=bool(cs or rs or any(g['detail'].get('meaning') for g in gs))
+         status='grounded' if (cs or rs) and not gs and not qs else 'partial' if has_structure else 'unresolved'
+-        rows.append({'input':key,'text':record['text'],'status':status,'claims':cs,'recovered_claims':rs,'resolved_gaps':resolved_gaps.get(key,[]),'gaps':gs,
++        external=record.get('external_source')
++        if external and record['projected'] and status=='grounded':status='partial'
++        rows.append({**({'external_source':external,'projection_only':record['projected']} if external else {}),'input':key,'text':record['text'],'status':status,'claims':cs,'recovered_claims':rs,'resolved_gaps':resolved_gaps.get(key,[]),'gaps':gs,
+                      'step':step,'clarification_ids':qs,
+                      **({'lexical':lexical_anchors(world,record['text'],index),
+                          'source_coverage':source_coverage(world,record['text'],index),
+@@ -194,7 +196,7 @@
+ 
+ def assess_turn(engine, from_step, budget):
+     """Project the existing source/gap/question lifecycle, without new beliefs."""
+-    current=report(engine,lexical=False);rows=current['sources'];queue=current['clarifications']
++    current=report(engine,lexical=False);rows=[r for r in current['sources'] if not r.get('external_source')];queue=current['clarifications']
+     rows=[r for r in rows if r['step']>=from_step] if from_step is not None else rows[-1:]
+     selected={r['input'] for r in rows}
+     relevant=[q for q in queue if any(ev['input'] in selected for ev in q['evidence'])]
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/36'
++    PROFILE = 'grounded-episode/37'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+@@ -222,9 +222,17 @@
+             if record.get('kind')=='introduce':
+                 trial.introduce(record['label'],record['entity_kind'],text=unit,named=False)
+                 world.__dict__.update(trial.__dict__);return
+-            if record.get('kind')=='category_definition':
+-                from .clarification import category_definition
+-                node=category_definition(trial,unit,decode(record['subject']))
++            if record.get('kind') in {'category_definition','external_category'}:
++                subject=decode(record['subject'])
++                if record['kind']=='external_category':
++                    from .external_learning import category_claims,validate
++                    claims=category_claims(trial,unit,subject)
++                    matches=[n for positive,n,projected in claims if positive and dict(n.roles)['kind']==Ref(record['parent'],'kind') and projected==record['projected']]
++                    if len(matches)!=1 or any(not positive or dict(n.roles)['kind']!=Ref(record['parent'],'kind') for positive,n,_ in claims):raise Gap('external_category_changed')
++                    node=matches[0];validate(trial,subject,Ref(record['parent'],'kind'),record['requirements'])
++                else:
++                    from .clarification import category_definition
++                    node=category_definition(trial,unit,subject)
+                 if dict(node.roles)['kind']!=Ref(record['parent'],'kind'):raise Gap('category_definition_changed')
+                 parent=record['parent']
+                 if parent not in trial.seed['kinds'] and not any(ref.name in trial.seed['kinds'] for ref in trial.type_paths(Ref(parent,'kind'))):raise Gap('category_prerequisite_unknown',{'category':parent})
+@@ -383,7 +391,7 @@
+         if addressee is not None:row['addressee']=addressee.strip()
+         row.update(id=f'u{step}r{row["revision"]}',active=text is not None,text=row['text'] if text is None else text.strip())
+         if text is not None:
+-            for key in ('label','entity_kind','meaning','occurrence'):row.pop(key,None)
++            for key in ('label','entity_kind','meaning','occurrence','subject','parent','external_source','projected','learning_question','requirements'):row.pop(key,None)
+             row['kind']='text'
+         self._append('replace',{'index':step-1,'record':row});self.w=self._blank()
+         return self.resume(max_units)
+@@ -419,6 +427,10 @@
+                 values=self.w.values(subject,slot,at)
+                 if not values or any(self.w.traces[tr].step<=decision['step'] for _,tr in values):out[decision['id']]=deepcopy(decision)
+         if out:answer['learning_evidence']=out
++        if any(r.get('external_source') for r in self.records):
++            inputs={t['input'] for t in answer.get('trace',{}).values()}
++            sources={r['id']:{**r['external_source'],'projected':r['projected'],'text':r['text']} for r in self.records if r['active'] and r['id'] in inputs and r.get('external_source')}
++            if sources:answer['external_evidence']=sources
+         provisional=[v for v in out.values() if v.get('status')=='tentative']
+         if provisional:
+             answer['tentative']=True;answer['model_complete']=answer.get('complete',False);answer['complete']=False
+@@ -637,6 +649,11 @@
+         if from_step is not None and (type(from_step) is not int or not 1<=from_step<=len(self.records)):raise Gap('unknown_input')
+         from .inspection import assess_turn
+         return assess_turn(self,from_step,question_budget)
++
++    def acquire_from(self,documents,*,max_rounds=8,max_candidates=64):
++        """Seek grounded conceptual evidence in a bounded, approved text corpus."""
++        from .external_learning import acquire
++        return acquire(self,documents,max_rounds=max_rounds,max_candidates=max_candidates)
+ 
+     def respond(self,target,reply,*,max_units=None):
+         """Apply an explicit clarification, replay, and revisit retained queries."""
+--- /dev/null
++++ b/evaluation/external_learning37.py
+@@ -0,0 +1,41 @@
++"""Shared mixed published-excerpt diagnostic; purposive, not blind holdout.
++Run from root: PYTHONPATH=. python evaluation/external_learning37.py output.json
++"""
++import json,sys
++from pathlib import Path
++from cemm_grounded import Engine, Ref, atom
++
++# Unedited short published excerpts. Documents are fixed for every episode;
++# the runtime is not told which excerpt answers a particular question.
++ROWS=[
++ ('mailbox','folder','I opened a mailbox.','It is closed.','open',False,'https://support.apple.com/en-sg/104971','A mailbox is a folder that you can use to organise your email messages.'),
++ ('workstation','computer','My workstation is offline.','It is online.','online',True,'https://www.collinsdictionary.com/dictionary/english/workstation','A workstation is a computer.'),
++ ('scanner','device','My scanner is offline.','It is online.','online',True,'https://www.rit.edu/ntid/sea/node/259','A scanner is a device that allows you to convert an image to a digital format.'),
++ ('modem','device','My modem is offline.','It is online.','online',True,'https://rosap.ntl.bts.gov/view/dot/86782/dot_86782_DS1.pdf','A modem is a device that transmits and receives information over a communications line.'),
++ ('chromebook','computer','My Chromebook is offline.','It is online.','online',True,'https://cbsupport.wcpss.net/faq/','A Chromebook is a laptop, but with a different operating system.'),
++ ('laptop','computer','My laptop is offline.','It is online.','online',True,'https://www.wgu.edu/blog/it-glossary-tech-tools-kids2001.html','A laptop is a portable computer with a built-in screen, keyboard, touchpad, and battery.'),
++ ('passphrase','password','I received a passphrase.','It is invalid.','valid',False,'https://handbook.login.gov/articles/glossary.html','A passphrase is a password with spaces in it.'),
++ ('receipt','document','I received a receipt.','It is invalid.','valid',False,'https://stripe.com/resources/more/is-an-invoice-a-receipt','A receipt is a document issued after payment is made.')]
++# Extra distractor is an authored test sentence, not attributed to a public source.
++DOCS=[{'id':r[6],'text':r[7]} for r in ROWS]+[{'id':'authored:distractor','text':'A user sends a message. A computer is a device. A password is required to access an account.'}]
++K=lambda s:Ref(s,'kind')
++def checked(e,node):
++    a=e.ask_meaning(node);return {'verified':a['status']=='supported' and e.verify(a),'answer':a}
++
++def run():
++    results=[]
++    for term,parent,utterance,followup,dim,value,url,text in ROWS:
++        with Engine(chronological=True,diagnostics=False) as e:
++            q=atom('isa',subject=K(term),kind=K(parent))
++            e.read(utterance,speaker='customer',addressee='helper')
++            refs=[r for r,ent in e.w.entities.items() if ent.kind==term]
++            if not refs:refs=[r for r,ent in e.w.entities.items() if ent.label==term]
++            before=checked(e,q);initial=e.assess_turn()
++            learned=e.acquire_from(DOCS);after=checked(e,q);final=e.assess_turn()
++            e.read(followup,speaker='customer',addressee='helper')
++            reuse=checked(e,atom('state',subject=refs[0],dimension=dim,value=value)) if len(refs)==1 else {'verified':False,'reason':'no_unique_original_entity'}
++            results.append({'term':term,'source':url,'before':before,'initial_turn':initial,'acquisition':learned,'after':after,'resolved_turn':final,'same_entity_followup':reuse,'followup_turn':e.assess_turn()})
++    return {'corpus':DOCS,'cases':results,'summary':{'total':len(results),'before_verified':sum(r['before']['verified'] for r in results),'after_verified':sum(r['after']['verified'] for r in results),'resolved_original_turn':sum(r['resolved_turn']['status']=='no_detected_gap' for r in results),'verified_reuse_among_learned':sum(r['after']['verified'] and r['same_entity_followup']['verified'] for r in results),'unresolved_with_questions':sum(not r['after']['verified'] and bool(r['acquisition']['open_questions']) for r in results)}}
++if __name__=='__main__':
++    r=run();Path(sys.argv[1]).write_text(json.dumps(r,indent=2,ensure_ascii=False));print(json.dumps(r['summary'],indent=2))
++    for row in r['cases']:print(row['term'],row['before']['verified'],row['after']['verified'],row['same_entity_followup']['verified'],row['resolved_turn']['status'])
+--- /dev/null
++++ b/tests/test_external_learning37.py
+@@ -0,0 +1,85 @@
++"""Autonomous evidence selection; independent native proof and lifecycle checks."""
++import tempfile
++import unittest
++from pathlib import Path
++from cemm_grounded import Engine, Ref, atom, Gap
++
++K=lambda s:Ref(s,'kind')
++def isa(e,s,p):return e.ask_meaning(atom('isa',subject=K(s),kind=K(p)))
++def verified(e,s,p):
++    a=isa(e,s,p);return a['status']=='supported' and e.verify(a)
++def docs(*texts):return [{'id':f'doc:{i}','text':t} for i,t in enumerate(texts)]
++def customer(e,text):e.read(text,speaker='customer',addressee='helper')
++
++class ExternalLearning(unittest.TestCase):
++    def test_select_and_reuse_from_mixed_corpus(self):
++        with Engine(chronological=True) as e:
++            customer(e,'I received a zindle.');original=dict(e.w.events[0].meaning.roles)['object']
++            source=docs('A workstation is a computer. A zindle is a password. A user receives a message.')
++            self.assertFalse(verified(e,'zindle','password'))
++            r=e.acquire_from(source)
++            self.assertEqual(len(r['committed']),1);self.assertFalse(r['open_questions'])
++            a=isa(e,'zindle','password');self.assertTrue(e.verify(a));self.assertEqual(a['status'],'supported')
++            self.assertEqual(next(iter(a['external_evidence'].values()))['unit'],2)
++            self.assertFalse(verified(e,'workstation','computer'))
++            customer(e,'It is invalid.')
++            a=e.ask_meaning(atom('state',subject=original,dimension='valid',value=False))
++            self.assertTrue(e.verify(a));self.assertEqual(a['status'],'supported');self.assertEqual(len(e.w.events),1)
++            seq=e.seq;self.assertFalse(e.acquire_from(source)['committed']);self.assertEqual(seq,e.seq)
++
++    def test_chain_replay_and_dependency_withdrawal(self):
++        with tempfile.TemporaryDirectory() as d:
++            path=Path(d)/'episode.db'
++            with Engine(path,chronological=True) as e:
++                customer(e,'I received a zindle.')
++                r=e.acquire_from(docs('A zindle is a glorp. A glorp is a password.'))
++                self.assertEqual([x['parent'] for x in r['committed']],['password','glorp'])
++                self.assertTrue(verified(e,'zindle','password'))
++                a=isa(e,'zindle','password');self.assertEqual(len(a['external_evidence']),2)
++            with Engine(path) as e:
++                self.assertTrue(verified(e,'zindle','password'));self.assertEqual(e.assess_turn()['status'],'no_detected_gap')
++                e.withdraw(2);self.assertFalse(verified(e,'zindle','password'));self.assertEqual(e.assess_turn()['status'],'needs_clarification')
++
++    def test_partial_definition_does_not_assert_unparsed_remainder(self):
++        with Engine(chronological=True) as e:
++            customer(e,'I opened a mailbox.')
++            r=e.acquire_from(docs('A mailbox is a folder that you can use to organise your email messages.'))
++            self.assertEqual(len(r['committed']),1);self.assertTrue(r['committed'][0]['projected'])
++            self.assertTrue(verified(e,'mailbox','folder'));self.assertEqual(len(e.w.events),1)
++            source=e.grounding_report()['sources'][-1]
++            self.assertEqual(source['status'],'partial');self.assertTrue(source['projection_only'])
++            self.assertEqual(e.assess_turn()['status'],'no_detected_gap')
++
++    def test_competing_and_negative_sources_abstain(self):
++        for text in ['A zindle is a password. A zindle is a person.', 'A zindle is a password. A zindle is not a password.']:
++            with self.subTest(text=text),Engine(chronological=True) as e:
++                customer(e,'I received a zindle.');seq=e.seq
++                r=e.acquire_from(docs(text));self.assertFalse(r['committed']);self.assertEqual(e.seq,seq)
++                self.assertEqual(r['attempts'][-1]['result'],'competing_source_meanings');self.assertTrue(r['open_questions'])
++
++    def test_scoped_or_unrelated_source_is_not_a_fact(self):
++        with Engine(chronological=True) as e:
++            customer(e,'I received a zindle.');seq=e.seq
++            r=e.acquire_from(docs('If a zindle is a password, a user receives a message.','A zindle is a password or a message.','A workstation is a computer.'))
++            self.assertFalse(r['committed']);self.assertEqual(e.seq,seq);self.assertTrue(r['open_questions'])
++
++    def test_budget_and_cycles_never_commit_partial_chain(self):
++        for text,budget in [('A zindle is a glorp. A glorp is a password.',1),('A zindle is a glorp. A glorp is a zindle.',20),('A zindle is a password. A zindle is a person.',1)]:
++            with self.subTest(text=text,budget=budget),Engine(chronological=True) as e:
++                customer(e,'I received a zindle.');seq=e.seq
++                r=e.acquire_from(docs(text),max_candidates=budget);self.assertFalse(r['committed']);self.assertEqual(e.seq,seq)
++                self.assertTrue(r['open_questions'])
++
++    def test_documentation_cannot_answer_customer_observation(self):
++        with Engine(chronological=True) as e:
++            customer(e,'My printer is offline.');customer(e,'I restarted it.');seq=e.seq
++            r=e.acquire_from(docs('The printer is online.'));self.assertFalse(r['committed']);self.assertEqual(e.seq,seq)
++            self.assertEqual(e.assess_turn()['status'],'needs_observation')
++
++    def test_invalid_corpus_is_atomic(self):
++        with Engine(chronological=True) as e:
++            customer(e,'I received a zindle.');seq=e.seq
++            with self.assertRaises(Gap):e.acquire_from(docs('A zindle is a password.')+[{'id':'doc:0','text':'Other.'}])
++            self.assertEqual(e.seq,seq)
++
++if __name__=='__main__':unittest.main()

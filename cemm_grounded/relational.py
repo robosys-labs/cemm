@@ -1,0 +1,689 @@
+"""Typed relational operands use the existing immutable term algebra.
+A contract describes required groundings, not facts about its operands.
+Unknown prerequisites remain open; only a fully licensed description projects.
+"""
+from .model import Atom, Form, Ref, Var, Number, atom, encode
+
+
+def descriptor(g,words,text,query=False):
+    """Bind seeded relational noun roles; values stay native descriptions."""
+    if not words:return None
+    low=[w.lower() for w in words]
+    if low[0] in {'a','an','the'}:words=words[1:];low=low[1:]
+    if not low:return None
+    from .world import Gap
+    if low[0] in g.w.seed.get('group_descriptors',{}):
+        spec=g.w.seed['group_descriptors'][low[0]]
+        kind=g.np(words[1:],text,query=query,concept=True,as_kind=True,allow_new=False)
+        return atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
+    specs=g.w.seed.get('relational_descriptors',{})
+    chosen=None;prefix=[]
+    for i in range(min(3,len(low))):
+        spec=specs.get(low[i])
+        if spec and all(x in spec.get('qualifiers',{}) for x in low[:i]):chosen=(i,spec);prefix=low[:i];break
+    if chosen is None:return None
+    i,spec=chosen;tail=words[i+1:];lows=low[i+1:];roles={k:Ref(v['name'],v['sort']) for k,v in spec.get('defaults',{}).items()}
+    # A noun can have several valencies (change in X / change of state).
+    # The declared separator selects this sense; its head alone does not.
+    first=spec['pattern'][0] if spec.get('pattern') else None
+    if isinstance(first,list) and (not lows or lows[0] not in first):return None
+    for qualifier in prefix:
+        for k,v in spec['qualifiers'][qualifier].items():roles[k]=Ref(v['name'],v['sort'])
+    pattern=spec['pattern'];pos=0
+    for j,part in enumerate(pattern):
+        if isinstance(part,list):
+            if pos>=len(tail) or lows[pos] not in part:raise Gap('descriptive_relation_separator')
+            pos+=1;continue
+        following=pattern[j+1] if j+1<len(pattern) else None
+        end=len(tail)
+        if isinstance(following,list):
+            ends=[k for k in range(pos,len(tail)) if lows[k] in following]
+            if len(ends)!=1:raise Gap('descriptive_relation_boundary')
+            end=ends[0]
+        chunk=tail[pos:end]
+        label=' '.join(w.lower() for w in chunk)
+        roles[part]=g.np(chunk,text,query=query,as_kind=not g.w.chronological and not g.w.candidates(label),concept=True,allow_new=False)
+        pos=end
+    if pos!=len(tail):raise Gap('descriptive_relation_unconsumed')
+    return atom(spec['predicate'],**roles)
+
+
+def contract(world, value):
+    return world.seed.get('relations', {}).get(value.predicate) if isinstance(value, Atom) else None
+
+
+def kind_evidence(world, value, expected, at):
+    """Positive, time-bounded category evidence, not discourse expectations."""
+    from .nominals import pending_compatibility
+    pending=pending_compatibility(value,expected)
+    if pending is not NotImplemented:return pending, ()
+    if isinstance(value, Var):return None, ()
+    if expected=='meaning':return isinstance(value,(Atom,Form)), ()
+    if expected=='quantity':
+        from .quantities import quantity_unit
+        if isinstance(value,Number):return quantity_unit(value) is not None, ()
+    if expected=='reference':return isinstance(value,Ref), ()
+    if expected.startswith('sort:'):return isinstance(value,Ref) and value.sort==expected[5:], ()
+    if not isinstance(value, Ref):return False, ()
+    graph=world.kind_edges(at)
+    if value.sort=='kind':
+        paths=world.type_paths(value,at,graph);known={value,*paths}
+        registered=value.name in world.seed['kinds'] or bool(paths)
+    elif value in world.entities and not world.entities[value].provisional:
+        paths=world.type_paths(value,at,graph);known=set(paths)
+        registered=world.traces[world.entities[value].introduction].step<=at
+    else:return None, ()
+    target=Ref(expected,'kind')
+    if not registered:return None, ()
+    names={x.name for x in known};wanted={expected,*[r.name for r in world.type_paths(target,at,graph)]}
+    if any((a in names and b in wanted) or (b in names and a in wanted) for a,b in world.seed['disjoint']):return False, ()
+    # A contradictory classification along a positive ancestry route cannot
+    # license the operand. Keep conflicts open, rather than trusting either.
+    for step,node,_ in world.assertions:
+        if step>at or not isinstance(node,Form) or node.op!='not':continue
+        n=node.args[0]
+        if isinstance(n,Atom) and n.predicate=='isa':
+            r=dict(n.roles);sub=r.get('subject');parent=r.get('kind')
+            if isinstance(sub,Ref) and (sub==value or sub in known) and (parent in known or parent in world.type_paths(sub,at,graph)):return None, ()
+    if expected=='entity':
+        deps=paths.get(target) or next(iter(paths.values()),())
+        if value in world.entities:deps=(world.entities[value].introduction,)+deps
+        return True, deps
+    if target not in known:return None, ()
+    return True, paths.get(target,())
+
+
+def head_relations(world,head):
+    return [name for name,spec in world.seed.get('relations',{}).items() if 'head' in spec
+            and kind_evidence(world,head,spec['roles'][spec['head']],world.step)[0] is True]
+
+
+def result_evidence(world,spec,roles,expected,at):
+    if expected=='meaning':return True,()
+    if spec.get('member_domain'):
+        # The group is an operand with individually constrained members, not
+        # a manufactured physical individual or an assertion of membership.
+        body=roles[spec['member_domain']]
+        if not isinstance(body,Form) or body.op not in {'and','or'}:return False,()
+        states=[];deps=[]
+        for member in body.args:
+            if not isinstance(member,Atom) or member.predicate!='member' or set(dict(member.roles))!={'subject'}:return False,()
+            value=dict(member.roles)['subject'];nested=contract(world,value)
+            state,proof=result_evidence(world,nested,dict(value.roles),expected,at) if nested else kind_evidence(world,value,expected,at)
+            states.append(state);deps.extend(proof)
+        return (False if False in states else None if None in states else True),tuple(dict.fromkeys(deps))
+    if 'returns_from' in spec:
+        operand=roles[spec['returns_from']];nested=contract(world,operand)
+        if nested:return result_evidence(world,nested,dict(operand.roles),expected,at)
+        return kind_evidence(world,operand,expected,at)
+    paths=world.type_paths(Ref(spec['returns'],'kind'),at);target=Ref(expected,'kind')
+    return expected==spec['returns'] or target in paths,paths.get(target,())
+
+
+def result_type(world,spec,roles,expected):
+    return result_evidence(world,spec,roles,expected,world.step)[0]
+
+
+def property_dimension(world,value,at=None,depth=0):
+    """Follow declared property heads; labels never supply a physical value."""
+    if depth>16:return None
+    at=world.step if at is None else at
+    if isinstance(value,Ref):
+        if kind_evidence(world,value,'property dimension',at)[0] is not True:return None
+        if value.sort=='kind':return value
+        candidates={kind for kind in world.type_paths(value,at) if kind.name!='property dimension'
+                    and kind_evidence(world,kind,'property dimension',at)[0] is True}
+        specific=[kind for kind in candidates if not any(kind!=other and kind in world.type_paths(other,at) for other in candidates)]
+        return specific[0] if len(specific)==1 else None
+    spec=contract(world,value)
+    role=spec.get('dimension_role') if spec else None
+    return property_dimension(world,dict(value.roles).get(role),at,depth+1) if role else None
+
+def property_unit(world,value,at=None):
+    """Resolve a unit from licensed quantitative ancestry, not a word suffix."""
+    at=world.step if at is None else at
+    dimension=property_dimension(world,value,at)
+    if dimension is None:return None
+    table=world.seed.get('property_units',{})
+    units={table[r.name] for r in {dimension,*world.type_paths(dimension,at)} if r.name in table}
+    return next(iter(units)) if len(units)==1 else None
+
+def report(world, value, at=None, depth=0):
+    """Three-valued recursive contract check with evidence and open roles.
+    Only declared relational terms are checked here; ordinary propositions
+    continue through the existing frame validator and truth algebra.
+    """
+    at=world.step if at is None else at
+    if depth>16:return False, (), [{'role':'depth','expected':'bounded meaning'}]
+    from .nominals import is_pending, pending_compatibility
+    if is_pending(value):
+        state=pending_compatibility(value,'entity')
+        return state, (), [{'role':'nominal','operand':encode(value),'expected':'resolved nominal meaning',
+                            'status':'incompatible' if state is False else 'unknown'}]
+    spec=contract(world,value)
+    if not spec:return True, (), []
+    roles=dict(value.roles)
+    if set(roles)!=set(spec['roles']):return False, (), [{'role':'shape','expected':sorted(spec['roles'])}]
+    missing=[];deps=[];invalid=False;role_states={}
+    if spec.get('member_domain'):
+        content=roles[spec['member_domain']]
+        if not isinstance(content,Form) or content.op!=spec['member_operator'] or any(not isinstance(m,Atom) or m.predicate!='member' or set(dict(m.roles))!={'subject'} for m in content.args):
+            return False,(),[{'role':spec['member_domain'],'expected':'typed nominal members'}]
+    for role,expected in spec['roles'].items():
+        v=roles[role];nested=contract(world,v)
+        if nested:
+            state,proof,gaps=report(world,v,at,depth+1)
+            if state is not False:
+                compatible,return_deps=result_evidence(world,nested,dict(v.roles),expected,at)
+                deps.extend(return_deps)
+                if compatible is False:state=False
+                elif compatible is None and state is True:state=None
+            missing.extend(gaps)
+        else:
+            state,proof=kind_evidence(world,v,expected,at)
+        deps.extend(proof);role_states[role]=state
+        if state is not True:
+            invalid|=state is False
+            missing.append({'role':role,'operand':encode(v),'expected':expected,'status':'incompatible' if state is False else 'unknown'})
+    from .transitions import state_value
+    from .world import Gap
+    for role,dimension in spec.get('enum_roles',{}).items():
+        value=roles[role]
+        if isinstance(value,Var):continue
+        try:state_value(world.seed,dimension,value)
+        except Gap:
+            invalid=True;missing.append({'role':role,'operand':encode(value),'expected':dimension,'status':'incompatible'})
+    state_condition=spec.get('state_condition')
+    if state_condition:
+        from .grounding import condition_bearer
+        bearer=roles[state_condition['bearer']];condition=roles[state_condition['role']]
+        if not isinstance(condition,Var) and condition_bearer(condition)!=bearer:
+            invalid=True;missing.append({'role':state_condition['role'],'expected':'state of the same bearer','status':'incompatible'})
+    binding=spec.get('participant_binding')
+    if binding:
+        from .transitions import role_shape, role_types
+        body=roles[binding['meaning']];slot=roles[binding['role']];owner=roles[binding['bearer']]
+        frame=world.seed['frames'].get(body.predicate,{}) if isinstance(body,Atom) else {}
+        operands=dict(body.roles) if isinstance(body,Atom) else {}
+        if (not frame or not isinstance(slot,Ref) or slot.sort!='role'
+                or slot.name not in frame['roles'] or frame['roles'][slot.name]=='meaning'
+                or operands.get(slot.name)!=owner or not role_shape(frame,operands)):
+            invalid=True;missing.append({'role':binding['meaning'],'expected':'native frame with the specified bearer in its declared role','status':'incompatible'})
+        else:
+            for r,expected in role_types(frame).items():
+                if r not in operands:continue
+                operand=operands[r];nested=contract(world,operand)
+                if nested:
+                    state,proof=result_evidence(world,nested,dict(operand.roles),expected,at)
+                    actual,proof2,_=report(world,operand,at,depth+1);proof+=proof2
+                    if actual is False:state=False
+                    elif actual is None and state is True:state=None
+                else:state,proof=kind_evidence(world,operand,expected,at)
+                deps.extend(proof)
+                if state is not True:
+                    invalid|=state is False
+                    missing.append({'role':r,'operand':encode(operand),'expected':expected,'status':'incompatible' if state is False else 'unknown'})
+            if any(operands.get(a)==operands.get(b) for a,b in frame.get('distinct',()) if a in operands and b in operands):
+                invalid=True;missing.append({'role':binding['meaning'],'expected':'distinct participants','status':'incompatible'})
+    state_domain=spec.get('state_domain')
+    if state_domain:
+        owner=roles[state_domain['bearer']];domain=roles[state_domain['role']]
+        try:
+            if not isinstance(domain,Form) or domain.op!='or' or len(domain.args)>16:raise Gap('state_domain_shape')
+            dimensions=set();values=set()
+            for term in domain.args:
+                if not isinstance(term,Atom) or term.predicate!='state':raise Gap('state_domain_shape')
+                row=dict(term.roles)
+                if set(row)!={'subject','dimension','value'} or row['subject']!=owner:raise Gap('state_domain_bearer')
+                dim=row['dimension'];value=row['value']
+                if not isinstance(dim,str) or world.seed['dimensions'].get(dim,{}).get('type')!='enum':raise Gap('state_domain_dimension')
+                dimensions.add(dim);values.add(state_value(world.seed,dim,value))
+            if len(dimensions)!=1 or len(values)<2:raise Gap('state_domain_cardinality')
+        except Gap:
+            invalid=True;missing.append({'role':state_domain['role'],'expected':'distinct valid states of the same bearer and dimension','status':'incompatible'})
+    for role,allowed in spec.get('role_values',{}).items():
+        value=roles[role]
+        if isinstance(value,Var):continue
+        if not isinstance(value,Ref) or value.name not in allowed:
+            invalid=True;missing.append({'role':role,'operand':encode(value),'expected':allowed,'status':'incompatible'})
+    dimensions=[property_dimension(world,roles[role],at) for role in spec.get('same_dimension',())]
+    if dimensions:
+        if any(d is None for d in dimensions):
+            missing.append({'role':'dimension','expected':'grounded property dimensions','status':'unknown'})
+        elif len(set(dimensions))!=1:
+            invalid=True;missing.append({'role':'dimension','expected':'matching property dimensions','status':'incompatible'})
+    interval=spec.get('quantity_interval')
+    if interval:
+        from .quantities import interval_compatible
+        unit=property_unit(world,roles[interval['property']],at)
+        state=interval_compatible(unit,roles[interval['lower']],roles[interval['upper']])
+        if state is not True:
+            invalid|=state is False
+            missing.append({'role':'interval','expected':'ordered dimensionally compatible quantity bounds',
+                            'status':'incompatible' if state is False else 'unknown'})
+    if spec.get('numeric_power'):
+        exponent=roles['right']
+        if not isinstance(exponent,Number) or exponent.unit or exponent.value.denominator!=1 or not 1<=exponent.value<=8:
+            invalid=True;missing.append({'role':'right','expected':'bounded positive integer power','status':'incompatible'})
+    if spec.get('numeric_relation'):
+        from .grounding import atoms
+        for operand in (roles['left'],roles['right']):
+            leaves=[a for a in atoms(operand) if a.predicate=='property_of']
+            if not leaves or any(not property_unit(world,a,at) for a in leaves):
+                missing.append({'role':'expression','expected':'owned quantitative property','status':'unknown'})
+    rate=spec.get('rate_quantity')
+    if rate:
+        from .quantities import canonical, quantity_unit
+        unit=property_unit(world,roles[rate['property']],at)
+        delta,duration=roles[rate['delta']],roles[rate['duration']]
+        if not unit:missing.append({'role':'property','expected':'grounded quantitative dimension','status':'unknown'})
+        elif (not isinstance(delta,Number) or quantity_unit(delta)!=unit or not delta.value
+              or not isinstance(duration,Number) or quantity_unit(duration)!='s' or canonical(duration).value<=0):
+            invalid=True;missing.append({'role':'rate','expected':'nonzero dimensionally consistent delta and positive elapsed time','status':'incompatible'})
+    ordered=spec.get('ordered_change')
+    if ordered and isinstance(roles[ordered['direction']],Ref) and roles[ordered['direction']].name in ordered['values']:
+        dimension=property_dimension(world,roles[ordered['property']],at)
+        state,proof=kind_evidence(world,dimension,ordered['kind'],at) if dimension else (None,())
+        deps.extend(proof)
+        if state is not True:
+            invalid|=state is False
+            missing.append({'role':ordered['property'],'operand':encode(dimension or roles[ordered['property']]),
+                            'expected':ordered['kind'],'status':'incompatible' if state is False else 'unknown'})
+    for rule in spec.get('conditional_roles',()):
+        applies,proof=kind_evidence(world,roles[rule['condition_role']],rule['condition_kind'],at)
+        if applies is not True or role_states[rule['role']] is False:continue
+        deps.extend(proof);v=roles[rule['role']];expected=rule['expected'];nested=contract(world,v)
+        state,proof=result_evidence(world,nested,dict(v.roles),expected,at) if nested else kind_evidence(world,v,expected,at)
+        deps.extend(proof)
+        if state is not True:
+            invalid|=state is False
+            missing.append({'role':rule['role'],'operand':encode(v),'expected':expected,'status':'incompatible' if state is False else 'unknown'})
+    # Dependent roles constrain composition by the category of one operand
+    # and the kind of another. Unknown membership is an open dependency,
+    # never evidence against a novel relationship.
+    for rule in spec.get('dependent_roles',()):
+        trigger=roles[rule['when_operand']]
+        if role_states[rule['when_operand']] is False:continue
+        # Transparent descriptive wrappers preserve the underlying role constraints.
+        for _ in range(16):
+            wrapper=contract(world,trigger)
+            if not wrapper or 'returns_from' not in wrapper:break
+            trigger=dict(trigger.roles).get(wrapper['returns_from'])
+        if not isinstance(trigger,Atom) or trigger.predicate!=rule['predicate']:continue
+        matched=dict(trigger.roles).get(rule['match_role']);operand=roles[rule['operand_role']]
+        licenses=[]
+        for category,allowed in rule['allowed_by_category'].items():
+            state,proof=kind_evidence(world,operand,category,at)
+            if state is not True:continue
+            for k in allowed:
+                compatible,activity_proof=kind_evidence(world,matched,k,at)
+                if compatible is True:licenses.append(proof+activity_proof)
+        if licenses:deps.extend(min(licenses,key=lambda p:(len(p),p)))
+        elif not any(m.get('operand')==encode(operand) for m in missing):
+            missing.append({'role':rule['operand_role'],'operand':encode(operand),'expected':'property compatible with '+getattr(matched,'name','activity'),'status':'unknown'})
+    return (False if invalid else None if missing else True),tuple(dict.fromkeys(deps)),missing
+
+
+def compatibility(world, value, expected):
+    from .nominals import pending_compatibility
+    pending=pending_compatibility(value,expected)
+    if pending is not NotImplemented:return pending
+    spec=contract(world,value)
+    if not spec:return NotImplemented
+    state=report(world,value)[0]
+    if state is False:return False
+    result=result_type(world,spec,dict(value.roles),expected)
+    return False if result is False else None if state is None or result is None else True
+
+
+def bind(world, head, complement, *, relation=None):
+    """Bind the open role of a relational head. No compound dictionary.
+    A typed but unresolved candidate is returned to the caller for retention.
+    """
+    from .world import Gap
+    choices=[]
+    for name,spec in world.seed.get('relations',{}).items():
+        if 'head' not in spec or relation is not None and name!=relation:continue
+        h,c=spec['head'],spec['complement']
+        node=atom(name,**{h:head,c:complement})
+        state,_,_=report(world,node)
+        if state is not False:choices.append((state,node))
+    grounded=[n for s,n in choices if s is True]
+    if len(grounded)==1:return grounded[0]
+    if len(grounded)>1 or len(choices)!=1:raise Gap('ambiguous_relational_binding')
+    return choices[0][1]
+
+
+def description_report(world,node,at=None):
+    from .grounding import atoms
+    states=[];deps=[];gaps=[]
+    for term in atoms(node):
+        if term.predicate=='unresolved_nominal':
+            state,proof,missing=report(world,term,at)
+            states.append(state);deps.extend(proof);gaps.extend(missing);continue
+        if term.predicate in {'unresolved_fragment','unresolved_action','unresolved_property'}:
+            states.append(None);gaps.append({'role':'description','operand':encode(term),'expected':'resolved meaning','status':'unknown'});continue
+        if not contract(world,term):continue
+        state,proof,missing=report(world,term,at)
+        states.append(state);deps.extend(proof);gaps.extend(missing)
+    return (False if False in states else None if None in states else True),tuple(dict.fromkeys(deps)),gaps
+
+
+def deferred(node,world):
+    from .grounding import atoms
+    if any((contract(world,n) or {}).get('grounding_required') for n in atoms(node)):return True
+    if not isinstance(node,Atom):return False
+    roles=dict(node.roles);subject=roles.get('subject')
+    descriptive=node.predicate in {'function','definition'} or isinstance(subject,Ref) and subject.sort=='kind' and not world.chronological and not world.seed['frames'].get(node.predicate,{}).get('effects')
+    return descriptive and any(contract(world,n) and 'head' in contract(world,n) or node.predicate=='definition' and n.predicate in {'unresolved_fragment','unresolved_action','unresolved_nominal'} for n in atoms(node))
+
+
+def classify(world, subject, operand, *, example_frequency=None):
+    """Apply an explicitly owned nominal state to its classified subject.
+
+    Rebind only the condition's bearer role. An identical reference in an
+    object or other argument can denote something else and is left intact.
+    Other descriptive relations require their own native binding contract.
+    """
+    from .grounding import condition_bearer
+    from .nominals import is_pending
+    from .world import Gap
+    # Additive class lists distribute classification, but alternatives do not.
+    # The same operation works for any lexical adapter supplying a collection.
+    if isinstance(subject,Atom) and subject.predicate=='collection':
+        body=dict(subject.roles).get('content')
+        if not isinstance(body,Form) or body.op!='and' or not all(
+                isinstance(m,Atom) and m.predicate=='member' and set(dict(m.roles))=={'subject'} for m in body.args):
+            raise Gap('classification_collection_shape')
+        members=[dict(m.roles)['subject'] for m in body.args]
+        if len(set(members))!=len(members):raise Gap('classification_duplicate_member')
+        return Form('and',tuple(classify(world,m,operand,example_frequency=example_frequency) for m in members))
+    if example_frequency is not None:
+        if not all(isinstance(v,Ref) and v.sort=='kind' for v in (subject,operand)):
+            raise Gap('example_category_unresolved')
+        return atom('example_of',subject=subject,kind=operand,frequency=example_frequency)
+    if isinstance(operand,Ref) and operand.sort=='kind' or is_pending(operand):
+        return atom('isa',subject=subject,kind=operand)
+    spec=contract(world,operand) or {};rule=spec.get('state_condition')
+    if isinstance(operand,Atom) and operand.predicate=='restricted':
+        roles=dict(operand.roles);bearer=roles.get('subject');body=roles.get('content')
+        # Only an explicitly declared intersective relation may be applied.
+        # Relative descriptions, quantifiers, and occurrence scopes cannot be
+        # flattened by recursively replacing equal references.
+        frame=world.seed['frames'].get(body.predicate,{}) if isinstance(body,Atom) else {}
+        from .transitions import role_shape,role_types
+        if (frame.get('intersective_subject') and isinstance(bearer,Ref) and bearer.sort=='kind'
+                and dict(body.roles).get('subject')==bearer and report(world,operand)[0] is True
+                and role_shape(frame,dict(body.roles)) and all(
+                    kind_evidence(world,v,role_types(frame)[r],world.step)[0] is True
+                    for r,v in body.roles)):
+            content=atom(body.predicate,**{**dict(body.roles),'subject':subject})
+            return Form('and',(classify(world,subject,bearer),content))
+    if rule:
+        roles=dict(operand.roles);bearer=roles.get(rule['bearer']);condition=roles.get(rule['role'])
+        # Do not discard an open bearer dependency while rebinding its state.
+        # Independent projection through a partially grounded restriction is
+        # deliberately uncertified, even for an intersective property.
+        if (set(roles)==set(spec['roles']) and bearer is not None
+                and condition_bearer(condition)==bearer and report(world,operand)[0] is True):
+            def rebind(node):
+                if isinstance(node,Form) and node.op in {'not','and','or'}:
+                    return Form(node.op,tuple(rebind(child) for child in node.args))
+                if isinstance(node,Atom) and condition_bearer(node)==bearer:
+                    return atom(node.predicate,**{**dict(node.roles),'subject':subject})
+                raise Gap('classification_descriptor_unresolved',{'descriptor':encode(operand)})
+            return Form('and',(classify(world,subject,bearer),rebind(condition)))
+    raise Gap('classification_descriptor_unresolved',{'descriptor':encode(operand)})
+
+
+def description_parts(body):
+    """Only independently described parts. Conditions are retained as
+    context, not promoted to effects or universal assertions."""
+    if isinstance(body,Form) and body.op=='and':
+        for child in body.args:yield from description_parts(child)
+    elif isinstance(body,Atom) and body.predicate=='qualified':
+        yield from description_parts(dict(body.roles)['content'])
+    elif isinstance(body,Form) and body.op in {'because','means'}:
+        for child in body.args:yield from description_parts(child)
+    elif isinstance(body,Form) and body.op in {'while','during','purpose'}:yield from description_parts(body.args[0])
+    elif isinstance(body,Form) and body.op=='if':yield from description_parts(body.args[1])
+    else:yield body
+
+
+def description_operands(world,node,depth=0):
+    """Visit typed operands without crossing a proposition's scope.
+
+    A relation may explicitly describe its whole meaning-valued role. That
+    does not make subclauses inside negation, reports or modalities available
+    as independent descriptions. Only entity-valued operands are transparent.
+    """
+    if depth>16 or not isinstance(node,Atom):return
+    yield node
+    spec=contract(world,node) or world.seed['frames'].get(node.predicate,{})
+    from .transitions import role_types
+    types=role_types(spec) if spec else {}
+    for role,value in node.roles:
+        expected=types.get(role)
+        if expected and expected not in {'meaning','reference'} and not expected.startswith('sort:'):
+            yield from description_operands(world,value,depth+1)
+
+
+def owned_description_rows(world,context,traces,at):
+    """Source-backed descriptions of typed roles, not free-standing facts.
+
+    Visit only positive descriptive clauses and their explicitly owned
+    operands. The original parent is retained as context even when its
+    predicate is unknown; no uncertain action or actual event is projected.
+    """
+    from .grounding import conceptual_operand
+    from .reasoning import free_vars
+    from .transitions import role_types
+    def leaves(node):
+        if isinstance(node,Atom) and node.predicate=='qualified':
+            r=dict(node.roles)
+            if r.get('occurrence') is False:yield from leaves(r['content'])
+        elif isinstance(node,Form) and node.op=='and':
+            for child in node.args:yield from leaves(child)
+        elif isinstance(node,Atom) and (node.predicate=='unresolved_action' or node.predicate in world.seed['frames']):yield node
+    def owned(value,depth=0):
+        if depth>16 or not isinstance(value,Atom):return
+        spec=contract(world,value) or {};roles=dict(value.roles)
+        if value.predicate in {'participant_description','located'} and conceptual_operand(world,value) and not free_vars(value):
+            yield value
+        if 'returns_from' in spec:yield from owned(roles.get(spec['returns_from']),depth+1)
+    seen=set()
+    for leaf in leaves(context):
+        spec=world.seed['frames'].get(leaf.predicate)
+        types=role_types(spec) if spec else {'subject':'entity','object':'entity'}
+        for role,value in leaf.roles:
+            if role not in types or types[role] in {'meaning','reference'} or types[role].startswith('sort:'):continue
+            for term in owned(value):
+                if term in seen:continue
+                seen.add(term)
+                state,deps,_=description_report(world,term,at)
+                if state is not True:continue
+                # This row means the source describes this participant,
+                # not that a predicate in that description is universally true.
+                yield atom('described_part',content=term,context=context),tuple(dict.fromkeys(traces+deps)),'owned_source_description'
+
+
+def validate_projection(world,rows,at):
+    """Project typed descriptions only with evidence for their operands.
+    Incomplete definitions retain independently known scoped components.
+    """
+    for content,traces,rule in rows:
+        state,deps,_=description_report(world,content,at)
+        if state is not False:
+            yield from owned_description_rows(world,content,traces,at)
+        if state is True:
+            yield content,tuple(dict.fromkeys(traces+deps)),rule if not deps else 'grounded_relation:'+rule
+            spec=contract(world,content) or {}
+            if spec.get('symmetric_roles'):
+                a,b=spec['symmetric_roles'];roles=dict(content.roles)
+                if roles[a]!=roles[b]:
+                    yield atom(content.predicate,**{**roles,a:roles[b],b:roles[a]}),tuple(dict.fromkeys(traces+deps)),'symmetric_relation'
+            if spec.get('value_projection'):
+                roles=dict(content.roles)
+                yield atom(spec['value_projection'],**{k:roles[k] for k in ('subject','value','mode')}),tuple(dict.fromkeys(traces+deps)),'refined_description_value'
+            if isinstance(content,Atom):
+                source_spec=world.seed['frames'].get(content.predicate,{})
+                terms=description_operands(world,content) if source_spec.get('describe_nested') else (content,)
+                for term in terms:
+                    item=contract(world,term) or {};roles=dict(term.roles)
+                    for role in item.get('describes_roles',()):
+                        if isinstance(roles[role],(Atom,Form)):
+                            yield atom('described_part',content=roles[role],context=content),tuple(dict.fromkeys(traces+deps)),'scoped_description_part'
+        if state is not False and isinstance(content,Atom) and content.predicate=='definition':
+            r=dict(content.roles);body=r['content']
+            for part in description_parts(body):
+                grounded,proof,_=description_report(world,part,at)
+                if grounded is True:
+                    yield atom('definition_part',subject=r['subject'],content=part,context=body),tuple(dict.fromkeys(traces+proof)),'scoped_definition_projection'
+                    from .transitions import frame_projections
+                    for view in frame_projections(world.seed,part):
+                        yield atom('definition_part',subject=r['subject'],content=view,context=body),tuple(dict.fromkeys(traces+proof)),'scoped_argument_projection'
+                    if isinstance(part,Atom):
+                        roles=dict(part.roles);origin=world.seed['frames'].get(part.predicate,{}).get('transition_origin')
+                        if isinstance(roles.get(origin),Ref) and roles[origin].sort=='kind':
+                            view=atom(part.predicate,**{k:(roles[origin] if k=='subject' else roles[k]) for k in world.seed['frames'][part.predicate]['roles']})
+                            yield atom('definition_part',subject=r['subject'],content=view,context=body),tuple(dict.fromkeys(traces+proof)),'scoped_transition_origin_projection'
+        # Projection of an explicitly stated function's known action is safe
+        # even if its object is unresolved. Never descend through modal scopes.
+        spec=contract(world,content)
+        if state is not False and spec and spec.get('action_projection'):
+            roles=dict(content.roles);action=roles.get('content')
+            if isinstance(action,Atom) and action.predicate in world.seed['frames']:
+                projected=atom(spec['action_projection'],subject=roles['subject'],action=Ref(action.predicate,'action'))
+                if description_report(world,projected,at)[0] is True:
+                    yield projected,traces,'descriptive_action_projection'
+
+
+def gap_resolved(world,gap,at=None):
+    from .model import decode
+    return gap['reason']=='open_relational_grounding' and description_report(world,decode(gap['detail']['meaning']),at)[0] is True
+
+
+def evaluate_property(world, term, inputs):
+    """Optional, pure quantitative grounding. The formula is seed knowledge,
+    not a prerequisite for understanding a qualitative property expression.
+    Inputs are supplied by the caller; no observation is invented or written.
+    """
+    from .world import Gap
+    from .model import decode, Number
+    from .quantities import canonical
+    from .computation import evaluate
+    spec=contract(world,term)
+    if not spec or not spec.get('head') or report(world,term)[0] is not True:raise Gap('ungrounded_property_expression')
+    head=dict(term.roles)[spec['head']]
+    program=world.seed.get('property_programs',{}).get(head.name) if isinstance(head,Ref) else None
+    if not program:raise Gap('property_program_missing')
+    if not isinstance(inputs,dict) or set(inputs)!=set(program['inputs']):raise Gap('property_program_inputs')
+    values={}
+    for role,requirement in program['inputs'].items():
+        value=inputs[role]
+        if not isinstance(value,Number) or canonical(value).unit!=requirement['unit']:raise Gap('property_program_unit:'+role)
+        value=canonical(value)
+        if requirement.get('positive') and value.value<=0 or requirement.get('nonnegative') and value.value<0:raise Gap('property_program_domain:'+role)
+        values[role]=value
+    result=evaluate(decode(program['expression']),bindings=values,max_work=128)
+    if not isinstance(result,Number) or canonical(result).unit!=program['returns']:raise Gap('property_program_result_type')
+    return canonical(result)
+
+
+def active_gaps(world, at=None):
+    from .grounding import digest
+    at=world.step if at is None else at
+    existing=[g for g in world.gaps if g['step']<=at]
+    from .concepts import role_conflicts
+    existing.extend(gap for _,gap in role_conflicts(world,at))
+    targets={g['detail'].get('target') for g in existing}
+    for tr,(node,_) in world.claims.items():
+        # Composite claims are already checked through their admitted scoped
+        # children; rechecking the parent would ask twice about one operand.
+        if tr in world.compositions:continue
+        source=world.traces[tr]
+        if source.step>at or not deferred(node,world):continue
+        state,_,missing=description_report(world,node,at)
+        key=digest([source.input_id,encode(node)])
+        if state is not True and key not in targets:
+            existing.append({'step':source.step,'input':source.input_id,'text':source.text,
+                             'reason':'open_relational_grounding',
+                             'detail':{'meaning':encode(node),'missing':missing,'target':key}})
+            targets.add(key)
+    return existing
+
+
+def descriptive_operand(g,words,text,*,query,as_kind,allow_new,relation):
+    """Bind an implicit activity as the bearer of a measured property.
+    Surface patterns expose a candidate; the native head/activity contract
+    licenses it or retains missing grounding. No event or participant is instantiated.
+    Examples and contextual restrictions remain attached to the operand.
+    """
+    low=[w.lower() for w in words];seed=g.w.seed
+    if low[0] in {'a','an','the'}:words=words[1:];low=low[1:]
+    if not low:return None
+    from .world import Gap
+    # A seeded activity genitive binds the participant role of a nominalized
+    # action. No concrete helper, event or source fact is manufactured.
+    if len(low)>2 and low[1]=='of' and low[0] in seed.get('activity_genitives',{}):
+        kind=seed['activity_genitives'][low[0]]
+        bearer=g.np(words[2:],text,query=query,as_kind=True,concept=True,allow_new=False)
+        return atom('activity',kind=Ref(kind,'kind'),subject=bearer,aspect=Ref('generic','aspect'))
+    # A delimited example attaches to the preceding description, not to an
+    # arbitrary subject. Only simple nominal illustrations are supported.
+    for i in range(1,len(low)-3):
+        if low[i:i+3] not in ([',','such','as'],[',','for','example']):continue
+        base=g.np(words[:i],text,query=query,allow_new=allow_new,concept=True,as_kind=as_kind,relation=relation)
+        if not isinstance(base,Atom) or base.predicate!='property_of':raise Gap('example_attachment_unresolved')
+        chunks=[];start=i+3
+        joins={w for w in low[start:] if w in {'and','or'}}
+        if len(joins)>1:raise Gap('example_list_scope_ambiguous')
+        for j in [k for k in range(start,len(low)) if low[k] in {'and','or',','}]+[len(low)]:
+            if j>start:chunks.append(words[start:j])
+            start=j+1
+        if not chunks or len(chunks)>8:raise Gap('example_budget')
+        r=dict(base.roles);bearer=r['subject']
+        if not isinstance(bearer,Atom) or bearer.predicate!='activity':raise Gap('example_attachment_unresolved')
+        a=dict(bearer.roles);examples=[atom('illustration',subject=Ref(g.kind(chunk),'kind')) for chunk in chunks]
+        a['subject']=atom('illustrated',subject=a['subject'],examples=examples[0] if len(examples)==1 else Form('or' if 'or' in joins else 'and',tuple(examples)))
+        return atom('property_of',property=r['property'],subject=atom('activity',**a))
+    # An activity noun specializes the activity bearer, not the scalar head:
+    # rotation speed of a wheel = speed(activity(rotation, wheel)).
+    if len(low)>3 and low[0] in seed.get('activity_nouns',{}) and low[2]=='of':
+        activity=Ref(seed['activity_nouns'][low[0]],'kind');head=Ref(low[1],'kind')
+        if low[3] in {'the','it','he','she','they','you','i'} or words[3][:1].isupper():raise Gap('activity_bearer_reference_unresolved')
+        bearer=g.np(words[3:],text,query=query,as_kind=True)
+        return bind(g.w,head,atom('activity',kind=activity,subject=bearer,aspect=Ref('generic','aspect')),relation='property_of')
+    # Restriction of the bearer: 'blood pressure in humans'. This is not a
+    # containment assertion, and cannot escape the descriptive scope.
+    if 'in' in low and relation=='property_of' and low.count('in')==1:
+        i=low.index('in')
+        if i>=2 and i<len(low)-1:
+            from copy import deepcopy
+            trial=g.w.fork();gg=type(g)(trial)
+            base=gg.np(words[:i],text,query=query,allow_new=allow_new,concept=True,as_kind=as_kind,relation=relation)
+            if isinstance(base,Atom) and base.predicate=='property_of':
+                if low[i+1] in {'the','it','he','she','they','you','i'} or words[i+1][:1].isupper():raise Gap('property_context_reference_unresolved')
+                r=dict(base.roles);context=gg.np(words[i+1:],text,query=query,as_kind=True)
+                g.w.__dict__.update(trial.__dict__)
+                return atom('property_of',property=r['property'],subject=atom('in_context',subject=r['subject'],context=context))
+    if len(low)<3:return None
+    head=Ref(low[0],'kind');forms=seed.get('activity_forms',{})
+    # The surface identifies an open activity relationship, even if the head
+    # is unknown. The native contract checks its admissibility (and retains
+    # the dependency for later category acquisition).
+    if g.w.chronological or low[0] in {'and','or','which','who','that','not','is','was','are','were'} or g.w.compatibility(head,'property dimension') is False:return None
+    actor=None;activity=None;aspect='generic'
+    if low[1] in forms and low[2]=='by' and len(low)>3 and low[1] in seed.get('activity_participles',()):
+        activity=forms[low[1]];actor=words[3:];aspect='completed_extent'
+    elif len(low)>3 and low[-2] in {'is','are','was','were'} and low[-1] in forms and low[-1].endswith('ing'):
+        activity=forms[low[-1]];actor=words[1:-2];aspect='ongoing' if low[-2] in {'is','are'} else 'past_ongoing'
+    elif low[-1] in forms and low[-1] not in seed.get('activity_participles',()) and not low[-1].endswith('ing'):
+        activity=forms[low[-1]];actor=words[1:-1]
+    if activity is None or not actor:return None
+    # Expository kind descriptions, not actual named/definite participants.
+    # Keep unsupported reference cases as gaps rather than making new kinds.
+    if actor[0].lower() not in {'a','an'} and (actor[0][:1].isupper() or actor[0].lower() in {'the','it','he','she','they','you','i'}):raise Gap('activity_bearer_reference_unresolved')
+    subject=g.np(actor,text,query=query,as_kind=True)
+    if not isinstance(subject,Ref) or subject.sort!='kind':raise Gap('activity_bearer_unresolved')
+    return bind(g.w,head,atom('activity',kind=Ref(activity,'kind'),subject=subject,aspect=Ref(aspect,'aspect')),relation='property_of')

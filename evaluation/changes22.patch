@@ -1,0 +1,1129 @@
+--- a/cemm_grounded/decoding_trace.py
++++ b/cemm_grounded/decoding_trace.py
+@@ -10,9 +10,20 @@
+ from inspect import signature
+ from pathlib import Path
+ import re
+-import traceback
+ 
+ from .model import Atom, Form, Ref, Number, Var, encode
++
++
++def _exception_origin(exc):
++    """Read the actual leaf frame without formatting or loading source lines."""
++    origin = exc.__traceback__
++    if origin is None:
++        return None
++    while origin.tb_next is not None:
++        origin = origin.tb_next
++    code = origin.tb_frame.f_code
++    return {'file': Path(code.co_filename).name, 'function': code.co_name,
++            'line': origin.tb_lineno}
+ 
+ 
+ class SourceToken(str):
+@@ -48,16 +59,18 @@
+             for m in re.finditer(r"[^\W\d_]+(?:-[^\W\d_]+)*|\d+|[^\s]", value)]
+ 
+ 
+-def _terms(value):
++def _terms(value, include_pending=True):
++    if not include_pending and isinstance(value, Atom) and value.predicate == 'unresolved_nominal':
++        return
+     if isinstance(value, (Atom, Form, Ref, Number, Var)):
+         yield value
+     if isinstance(value, Atom):
+         for _, term in value.roles:
+-            yield from _terms(term)
++            yield from _terms(term, include_pending)
+     elif isinstance(value, Form):
+         for term in value.args:
+-            yield from _terms(term)
+-        yield from _terms(value.domain)
++            yield from _terms(term, include_pending)
++        yield from _terms(value.domain, include_pending)
+ 
+ 
+ def _contexts(value, scopes=()):
+@@ -199,10 +212,9 @@
+         event.update(outcome='rejected' if isinstance(exc, Gap) else 'error', reason=str(exc))
+         if getattr(exc, 'detail', None):
+             event['detail'] = encode(exc.detail)
+-        frames = traceback.extract_tb(exc.__traceback__)
+-        if frames:
+-            origin = frames[-1]
+-            event['origin'] = {'file': Path(origin.filename).name, 'function': origin.name, 'line': origin.lineno}
++        origin = _exception_origin(exc)
++        if origin is not None:
++            event['origin'] = origin
+         previous = getattr(exc, '_cemm_decode_trace', None)
+         if previous is not None and previous[0] != id(self):
+             previous = None
+@@ -249,11 +261,9 @@
+                              'origin_event': info[2] if info and info[0] == id(self) else None,
+                              'origin_events': list(info[3]) if info and info[0] == id(self) else []}
+             if not final_failure['origin_events']:
+-                frames = traceback.extract_tb(failure.__traceback__)
+-                if frames:
+-                    origin = frames[-1]
+-                    final_failure['unobserved_origin'] = {
+-                        'file': Path(origin.filename).name, 'function': origin.name, 'line': origin.lineno}
++                origin = _exception_origin(failure)
++                if origin is not None:
++                    final_failure['unobserved_origin'] = origin
+         gaps = [deepcopy(g) for g in world.gaps if g['input'] == self.input_id]
+         by_id = {event['id']: event for event in self.events}
+         faults = []
+@@ -276,10 +286,60 @@
+                 'event_limit': self.limit, 'initial_coverage': self.coverage,
+                 'source_claims': source_claims, 'word_integration': self._integration(terms),
+                 'diagnosis': {'observed_faults': faults,
++                              'pending_operands': self._pending_operands(world, gaps),
+                               'unresolved_meanings': [{'reason': g['reason'], 'detail': g['detail']} for g in gaps],
+                               'policy': 'observed execution failures and retained holes; no guessed root-cause classification'},
+                 'authority': 'diagnostic_only_not_proof_or_translation_certification',
+                 'membership_policy': 'committed means a term retained in its exact source scope, not an independently asserted proposition'}
++
++    def _pending_operands(self, world, gaps):
++        """Locate retained dependencies in their actual parent contracts.
++
++        These are observed open obligations, not guesses about which head or
++        modifier meaning should replace them. Discarded candidates do not enter.
++        """
++        from .model import decode
++        from .nominals import is_pending
++        from .transitions import role_types
++        found = {}
++
++        def visit(value, path=(), requirements=()):
++            if is_pending(value):
++                roles = dict(value.roles)
++                row = found.setdefault(value, {
++                    'operand': encode(value), 'paths': [], 'requirements': [],
++                    'origin_events': [event['id'] for event in self.events
++                                      if event['stage'] == 'nominal'
++                                      and event['disposition'] in {'selected', 'committed'}
++                                      and self.values.get(event['id']) == value],
++                    'status': 'unresolved', 'authority': 'retained_dependency_not_type_evidence'})
++                if list(path) not in row['paths']:
++                    row['paths'].append(list(path))
++                for requirement in requirements:
++                    if requirement not in row['requirements']:
++                        row['requirements'].append(requirement)
++                start, end = roles.get('start'), roles.get('end')
++                if isinstance(start, Number) and isinstance(end, Number):
++                    a, b = int(start.value), int(end.value)
++                    if 0 <= a < b <= len(self.text) and self.text[a:b] == roles['surface']:
++                        row['source_span'] = {'start': a, 'end': b, 'text': self.text[a:b]}
++                return
++            if isinstance(value, Atom):
++                frame = world.seed['frames'].get(value.predicate)
++                types = role_types(frame) if frame else world.seed.get('relations', {}).get(value.predicate, {}).get('roles', {})
++                for role, child in value.roles:
++                    child_path = path+(value.predicate+'.'+role,)
++                    requirement = ({'path': list(child_path), 'predicate': value.predicate,
++                                    'role': role, 'expected': types[role]},) if role in types else ()
++                    visit(child, child_path, requirements+requirement)
++            elif isinstance(value, Form):
++                for index, child in enumerate(value.args):
++                    visit(child, path+(value.op+f'[{index}]',), requirements)
++                visit(value.domain, path+(value.op+'.domain',), requirements)
++
++        for gap in gaps:
++            visit(decode(gap['detail'].get('meaning')))
++        return list(found.values())
+ 
+     def _integration(self, terms):
+         """A conservative lexical-to-native alignment estimate.
+@@ -326,7 +386,9 @@
+ 
+     @staticmethod
+     def _align(candidate, native_value):
+-        terms = set(_terms(native_value))
++        # A scoped definition can retain a hole in its source graph. Its
++        # candidate head and expected type are metadata, not word grounding.
++        terms = set(_terms(native_value, include_pending=False))
+         role, value = candidate['role'], candidate['value']
+         if role in {'kind', 'identity'}:
+             return any(encode(t) == value for t in terms if isinstance(t, Ref))
+--- a/cemm_grounded/grounding.py
++++ b/cemm_grounded/grounding.py
+@@ -80,6 +80,8 @@
+     if depth>16:return False
+     if isinstance(value,Ref):return value.sort=='kind'
+     if not isinstance(value,Atom):return False
++    from .nominals import is_pending, pending_compatibility
++    if is_pending(value):return pending_compatibility(value,'entity') is None
+     from .relational import contract
+     spec=contract(world,value) or {};roles=dict(value.roles)
+     bearer=spec.get('returns_from') or spec.get('complement')
+--- a/cemm_grounded/inspection.py
++++ b/cemm_grounded/inspection.py
+@@ -21,7 +21,8 @@
+         values=index.setdefault(surface,[])
+         if row not in values:values.append(row)
+     graph=world.kind_edges()
+-    kinds=set(seed['kinds'])|{r.name for r in graph if r.sort=='kind' and any(p.name in seed['kinds'] for p in world.type_paths(r,graph=graph))}
++    # Seed kinds are already included; only new kinds need an evidence path.
++    kinds=set(seed['kinds'])|{r.name for r in graph if r.sort=='kind' and r.name not in seed['kinds'] and any(p.name in seed['kinds'] for p in world.type_paths(r,graph=graph))}
+     for label in kinds:add(label,'kind',Ref(label,'kind'))
+     for plural,singular in seed['plurals'].items():
+         if singular in kinds:add(plural,'kind',Ref(singular,'kind'))
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -46,7 +46,7 @@
+ 
+ def unresolved(node):
+     from .grounding import atoms
+-    return any(a.predicate in {'unresolved_action','unresolved_fragment','unresolved_property'} for a in atoms(node))
++    return any(a.predicate in {'unresolved_action','unresolved_fragment','unresolved_property','unresolved_nominal'} for a in atoms(node))
+ 
+ 
+ class Grounder:
+@@ -110,6 +110,9 @@
+         if query and len(words)==1 and words[0].startswith("\0"):
+             return Var(words[0][1:],"any" if concept or subject else "entity")
+         low=[x.lower() for x in words]; phrase=' '.join(low).replace(' ,',',')
++        label_words=low[1:] if low[0] in ARTICLE else low
++        if as_kind and allow_label and label_words[:2] in (['type','of'],['kind','of'],['sort','of']):
++            return Ref(self.kind(words,allow_label=True),'kind')
+         from .relational import descriptor
+         relation_value=descriptor(self,words,text,query)
+         if relation_value is not None:return relation_value
+@@ -209,7 +212,9 @@
+         known_label=bool(self.w.candidates(phrase)) if article is None else False
+         kind=label if (named or known_label) and not as_kind else self.kind(words,allow_label=allow_label)
+         # Kinds are concepts, not individuals. Reading mode is explicitly supplied.
+-        if as_kind or (query and article in ('a','an') and not self.w.chronological):return Ref(kind,'kind')
++        if as_kind or (query and article in ('a','an') and not self.w.chronological):
++            from .nominals import pending
++            return (None if allow_label else pending(self.w,kind,words,expected)) or Ref(kind,'kind')
+         if query and article in ('a','an'):raise Gap('query_existential_unresolved')
+         if article is None and self.w.focus is not None and self.w.focus.sort=='kind' and self.w.focus.name==kind:return self.w.focus
+         if article=='the' and self.w.focus is not None and self.w.focus.sort=='kind' and self.w.focus.name==kind:return self.w.focus
+@@ -245,7 +250,9 @@
+             from .nominals import references
+             if kind in self.w.seed['kinds'] or known in self.w.kind_edges() or any(known in references(n) for n,_ in self.w.claims.values()):return known
+         if article is None and kind in self.w.seed.get('mass_nouns',[]):return Ref(kind,'kind')
+-        if concept and article is None and not named:return Ref(kind,'kind')
++        if concept and article is None and not named:
++            from .nominals import pending
++            return (None if allow_label else pending(self.w,kind,words,expected)) or Ref(kind,'kind')
+         if query or not allow_new and not (named and self.accommodate_named):raise Gap('missing_reference:'+kind)
+         # Accommodation: an explicitly used definite description introduces a
+         # local referent, not a claim of global uniqueness. Bare known nouns
+@@ -337,6 +344,22 @@
+         roles={spec['value_role']:value,spec['complement_role']:operand}
+         for qualifier in qualifiers:roles.update({k:decode(v) for k,v in spec['qualifiers'][qualifier].items()})
+         return atom(spec['relation'],**roles)
++    @traced('nominal_application','words')
++    def nominal_classification(self,s,words,text,query=False):
++        """Apply the shared nominal builder to a classification's bearer."""
++        from .relational import classify
++        low=[w.lower() for w in words]
++        bare=low[1:] if low and low[0] in ARTICLE else low
++        # An explicit category label is source evidence about that exact
++        # identity. It does not require guessing how its words compose.
++        label=bare[:2] in (['type','of'],['kind','of'],['sort','of'])
++        value=self.np(words,text,query=query,as_kind=True,concept=True,allow_new=False,allow_label=label)
++        try:return classify(self.w,s,value)
++        except Gap as exc:
++            if str(exc)!='classification_descriptor_unresolved':raise
++            return atom('unresolved_fragment',subject=s,content=value,
++                        surface=' '.join(words),reason=str(exc))
++
+     @traced('predicate','words')
+     def pred(self,s,words,text,query=False,scoped=False):
+         if not words:raise Gap('missing_predicate')
+@@ -439,8 +462,8 @@
+                 return self.comparison(s,tail,text,query)
+             if rest[:2] in (['used','to'],['used','for']):
+                 return atom('function',subject=s,content=self.function_content(s,tail[2:],text,query))
+-            if isinstance(s,Ref) and s.sort=='kind' and not self.w.chronological and ' '.join(rest) in self.w.seed['kinds']:
+-                return atom('isa',subject=s,kind=Ref(' '.join(rest),'kind'))
++            if ' '.join(rest) in self.w.seed['kinds']:
++                return self.nominal_classification(s,tail,text,query)
+             if rest[0] in self.w.seed.get('gerunds',{}):
+                 ongoing=Form('ongoing',(self.pred(s,[self.w.seed['gerunds'][rest[0]]]+tail[1:],text,query,True),))
+                 return Form('past',(ongoing,)) if head in {'was','were'} else ongoing
+@@ -484,15 +507,19 @@
+                         if not part:raise Gap('empty_kind_conjunct')
+                         kind=self.kind(part)
+                         if (groups and part[0].lower() not in ARTICLE and kind not in self.w.seed['kinds']):raise Gap('coordinated_kind_unresolved')
+-                        groups.append(atom('isa',subject=s,kind=Ref(kind,'kind')))
++                        groups.append(self.nominal_classification(s,part,text,query))
+                     if cut<len(rest):groups.append(self.with_relation(s,tail[cut+1:],text,query,scoped))
+                     return Form('and',tuple(groups))
+-                kind=Ref(self.kind(tail[:cut]),'kind');isa=atom('isa',subject=s,kind=kind)
++                isa=self.nominal_classification(s,tail[:cut],text,query)
+                 if cut<len(rest):return Form('and',(isa,self.with_relation(s,tail[cut+1:],text,query,scoped)))
+                 return isa
+             reserved=ARTICLE|BE|HAVE|AUX|PRONOUN|set(self.w.forms)|set(self.w.seed['modal_forms'])|{'to','of','by','on','at','for','with','from','as','than','and','or','if','unless','which','who','that','not'}
+             if len(rest)==1 and rest[0] not in reserved and all(part.isalpha() for part in rest[0].split('-')) and tail[0]==rest[0]:
+                 return atom('unresolved_property',subject=s,surface=rest[0])
++            if len(rest)>1:
++                # The nominal constructor validates boundaries and preserves
++                # unresolved modifiers inside the classification operand.
++                return self.nominal_classification(s,tail,text,query)
+             raise Gap('copular_complement_unresolved')
+         if head in HAVE:
+             if not tail:raise Gap('missing_object')
+@@ -618,7 +645,7 @@
+             return atom('possessed',subject=item,owner=owner)
+         if words and words[0].lower() in {'a','an'} and not as_kind and (scoped or query and self.w.chronological):
+             value=Var('@argument:'+key,'entity')
+-            domain=Ref(self.kind(words),'kind')
++            domain=self.np(words,text,query=query,as_kind=True,concept=True,allow_new=False)
+             if self.w.compatibility(domain,options.get('expected','entity')) is False:raise Gap('scoped_argument_type')
+             binders.append((value,domain))
+             return value
+@@ -1299,6 +1326,9 @@
+         for cut in cuts:
+             trial=self.w.fork();g=Grounder(trial)
+             try:
++                literal_classification=(low[cut] in {'is','are'} and
++                    (' '.join(low[cut+1:]) in trial.seed['kinds'] or
++                     low[cut+1:cut+4] in (['a','kind','of'],['a','type','of'],['a','sort','of'])))
+                 if low[cut] in {'is','are'}:
+                     prefix=words[:cut];head=prefix[1].lower() if prefix[0].lower() in ARTICLE and len(prefix)>1 else prefix[0].lower()
+                     if head in trial.seed.get('relational_nouns',{}):
+@@ -1365,15 +1395,17 @@
+                     try:
+                         candidate=ng.np(words[:cut],text,as_kind=True,concept=True,allow_new=False)
+                         from .relational import report
+-                        from .nominals import shape
+-                        if isinstance(candidate,Atom) and report(nominal_trial,candidate)[0] is True:
++                        from .nominals import shape, is_pending
++                        if is_pending(candidate) and literal_classification:
++                            is_kind=True
++                        elif isinstance(candidate,Atom) and (is_pending(candidate) or report(nominal_trial,candidate)[0] is True):
+                             descriptor=candidate;trial.__dict__.update(nominal_trial.__dict__)
+                         elif isinstance(candidate,Ref):
+                             structure=shape(trial.seed,candidate.name)
+                             if structure and structure['licensed']:is_kind=True
+                     except Gap:pass
+                 s=descriptor if descriptor is not None else g.np(words[:cut],text,query=query,as_kind=is_kind or described or genitive_kind,subject=True,concept=described or genitive_kind,
+-                       allow_label=is_kind and (low[cut] not in finite or low[cut] in {'is','are'} and low[cut+1:cut+2] in (['a'],['an'])))
++                       allow_label=is_kind and (literal_classification or low[cut] not in finite or low[cut] in {'is','are'} and low[cut+1:cut+2] in (['a'],['an'])))
+                 node,occurrence=g.anchored(s,words[cut:],text,query)
+                 successes.append((node,occurrence,trial))
+             except Gap as e:errors.append(e)
+--- a/cemm_grounded/nominals.py
++++ b/cemm_grounded/nominals.py
+@@ -1,7 +1,7 @@
+ """Bounded nominal composition: lexical head constraints are not synonymy.
+ Unknown modifiers retain a distinct kind and a reviewable head hypothesis.
+ """
+-from .model import Ref, atom, encode
++from .model import Atom, Number, Ref, atom, encode
+ from .grounding import atoms, digest
+ 
+ 
+@@ -37,8 +37,89 @@
+     return None
+ 
+ 
++def is_pending(value):
++    """A nominal dependency is an operand, never a proposed head fact."""
++    return isinstance(value,Atom) and value.predicate=='unresolved_nominal'
++
++
++def pending_compatibility(value, expected):
++    """The nominal's expected category is a requirement, not type evidence.
++
++    Keep semantic categories open while rejecting structural roles that an
++    entity description cannot fill. In particular, an Atom here is not a
++    proposition merely because the native algebra also uses Atom for claims.
++    """
++    if not is_pending(value):return NotImplemented
++    roles=dict(value.roles)
++    required={'identity','head','surface','expected','conceptual'}
++    if (not required<=set(roles)<=required|{'start','end'}
++            or any(not isinstance(roles[k],Ref) or roles[k].sort!='kind' for k in ('identity','head','expected'))
++            or not isinstance(roles['surface'],str) or not roles['surface'] or roles['conceptual'] is not True
++            or ('start' in roles)!=('end' in roles)):
++        return False
++    if 'start' in roles:
++        if (any(not isinstance(roles[k],Number) or roles[k].unit or roles[k].value.denominator!=1 for k in ('start','end'))
++                or roles['start'].value<0 or roles['end'].value<=roles['start'].value):return False
++    if expected in {'meaning','quantity','reference'} or expected.startswith(('quantity:','sort:')):return False
++    return None
++
++
++def pending(world, label, words, expected='entity'):
++    """Retain one bounded nominal before its containing clause closes.
++
++    Surface boundaries come from the existing nominal constructor. Neither
++    the candidate head nor the role's expected category is asserted here.
++    Reviewed lexical or explicit source classification can settle the head.
++    """
++    spec=shape(world.seed,label)
++    if not spec or spec['licensed'] or grounded_head(world,{'reason':'unresolved_nominal_modifier','detail':spec}):return None
++    words=tuple(words)
++    surface=' '.join(str(word) for word in words) or label
++    roles={'identity':Ref(label,'kind'),'head':Ref(spec['head'],'kind'),
++           'surface':surface,'expected':Ref(expected,'kind'),'conceptual':True}
++    if words and all(hasattr(word,'start') and hasattr(word,'end') and hasattr(word,'source') for word in words):
++        source=words[0].source
++        start=min(word.start for word in words);end=max(word.end for word in words)
++        if (all(word.source==source for word in words) and isinstance(source,str)
++                and 0<=start<end<=len(source)):
++            roles.update(surface=source[start:end],start=Number(start),end=Number(end))
++    return atom('unresolved_nominal',**roles)
++
++
++def retain_pending(world, node, value, text):
++    """Use the existing nominal learning target without losing attachment.
++
++    A repeated compound shares one review question. Distinct occurrences keep
++    their native attachments and spans so source coverage remains auditable.
++    """
++    if not is_pending(value):return
++    roles=dict(value.roles);identity=roles['identity'];spec=shape(world.seed,identity.name)
++    if not spec:return
++    target=digest([world.input_id,'nominal',identity.name]);attachment=encode(value)
++    detail={**spec,'meaning':encode(node),'candidate':encode(atom('isa',subject=identity,kind=roles['head'])),
++            'surface':roles['surface'],'attachment':attachment,'attachments':[attachment],
++            'input':world.input_id,'target':target}
++    if 'start' in roles and 'end' in roles:
++        start,end=int(roles['start'].value),int(roles['end'].value)
++        if 0<=start<end<=len(text) and text[start:end]==roles['surface']:
++            detail['source_span']={'start':start,'end':end,'text':text[start:end]}
++            detail['source_spans']=[detail['source_span']]
++    prior=next((g for g in world.gaps if g['detail'].get('target')==target),None)
++    if prior:
++        previous=prior['detail'];previous.update(meaning=encode(node),surface=roles['surface'])
++        attachments=previous.setdefault('attachments',[previous['attachment']] if 'attachment' in previous else [])
++        if attachment not in attachments:attachments.append(attachment)
++        previous.setdefault('attachment',attachment)
++        if 'source_span' in detail:
++            previous.setdefault('source_span',detail['source_span'])
++            spans=previous.setdefault('source_spans',[])
++            if detail['source_span'] not in spans:spans.append(detail['source_span'])
++        return
++    world.gaps.append({'step':world.step,'input':world.input_id,'text':text,'reason':'unresolved_nominal_modifier','detail':detail})
++
++
+ def references(node):
+-    return {r for a in atoms(node) for _,r in a.roles if isinstance(r,Ref) and r.sort=='kind'}
++    return {r for a in atoms(node) if not is_pending(a) for _,r in a.roles if isinstance(r,Ref) and r.sort=='kind'}
+ 
+ 
+ def head_edges(world, at, graph):
+--- a/cemm_grounded/relational.py
++++ b/cemm_grounded/relational.py
+@@ -54,6 +54,9 @@
+ 
+ def kind_evidence(world, value, expected, at):
+     """Positive, time-bounded category evidence, not discourse expectations."""
++    from .nominals import pending_compatibility
++    pending=pending_compatibility(value,expected)
++    if pending is not NotImplemented:return pending, ()
+     if isinstance(value, Var):return None, ()
+     if expected=='meaning':return isinstance(value,(Atom,Form)), ()
+     if expected=='quantity':
+@@ -143,6 +146,11 @@
+     """
+     at=world.step if at is None else at
+     if depth>16:return False, (), [{'role':'depth','expected':'bounded meaning'}]
++    from .nominals import is_pending, pending_compatibility
++    if is_pending(value):
++        state=pending_compatibility(value,'entity')
++        return state, (), [{'role':'nominal','operand':encode(value),'expected':'resolved nominal meaning',
++                            'status':'incompatible' if state is False else 'unknown'}]
+     spec=contract(world,value)
+     if not spec:return True, (), []
+     roles=dict(value.roles)
+@@ -264,6 +272,9 @@
+ 
+ 
+ def compatibility(world, value, expected):
++    from .nominals import pending_compatibility
++    pending=pending_compatibility(value,expected)
++    if pending is not NotImplemented:return pending
+     spec=contract(world,value)
+     if not spec:return NotImplemented
+     state=report(world,value)[0]
+@@ -294,6 +305,9 @@
+     from .grounding import atoms
+     states=[];deps=[];gaps=[]
+     for term in atoms(node):
++        if term.predicate=='unresolved_nominal':
++            state,proof,missing=report(world,term,at)
++            states.append(state);deps.extend(proof);gaps.extend(missing);continue
+         if term.predicate in {'unresolved_fragment','unresolved_action','unresolved_property'}:
+             states.append(None);gaps.append({'role':'description','operand':encode(term),'expected':'resolved meaning','status':'unknown'});continue
+         if not contract(world,term):continue
+@@ -308,7 +322,37 @@
+     if not isinstance(node,Atom):return False
+     roles=dict(node.roles);subject=roles.get('subject')
+     descriptive=node.predicate in {'function','definition'} or isinstance(subject,Ref) and subject.sort=='kind' and not world.chronological and not world.seed['frames'].get(node.predicate,{}).get('effects')
+-    return descriptive and any(contract(world,n) and 'head' in contract(world,n) or node.predicate=='definition' and n.predicate in {'unresolved_fragment','unresolved_action'} for n in atoms(node))
++    return descriptive and any(contract(world,n) and 'head' in contract(world,n) or node.predicate=='definition' and n.predicate in {'unresolved_fragment','unresolved_action','unresolved_nominal'} for n in atoms(node))
++
++
++def classify(world, subject, operand):
++    """Apply an explicitly owned nominal state to its classified subject.
++
++    Rebind only the condition's bearer role. An identical reference in an
++    object or other argument can denote something else and is left intact.
++    Other descriptive relations require their own native binding contract.
++    """
++    from .grounding import condition_bearer
++    from .nominals import is_pending
++    from .world import Gap
++    if isinstance(operand,Ref) and operand.sort=='kind' or is_pending(operand):
++        return atom('isa',subject=subject,kind=operand)
++    spec=contract(world,operand) or {};rule=spec.get('state_condition')
++    if rule:
++        roles=dict(operand.roles);bearer=roles.get(rule['bearer']);condition=roles.get(rule['role'])
++        # Do not discard an open bearer dependency while rebinding its state.
++        # Independent projection through a partially grounded restriction is
++        # deliberately uncertified, even for an intersective property.
++        if (set(roles)==set(spec['roles']) and bearer is not None
++                and condition_bearer(condition)==bearer and report(world,operand)[0] is True):
++            def rebind(node):
++                if isinstance(node,Form) and node.op in {'not','and','or'}:
++                    return Form(node.op,tuple(rebind(child) for child in node.args))
++                if isinstance(node,Atom) and condition_bearer(node)==bearer:
++                    return atom(node.predicate,**{**dict(node.roles),'subject':subject})
++                raise Gap('classification_descriptor_unresolved',{'descriptor':encode(operand)})
++            return Form('and',(classify(world,subject,bearer),rebind(condition)))
++    raise Gap('classification_descriptor_unresolved',{'descriptor':encode(operand)})
+ 
+ 
+ def description_parts(body):
+@@ -387,7 +431,9 @@
+         if state is not False and spec and spec.get('action_projection'):
+             roles=dict(content.roles);action=roles.get('content')
+             if isinstance(action,Atom) and action.predicate in world.seed['frames']:
+-                yield atom(spec['action_projection'],subject=roles['subject'],action=Ref(action.predicate,'action')),traces,'descriptive_action_projection'
++                projected=atom(spec['action_projection'],subject=roles['subject'],action=Ref(action.predicate,'action'))
++                if description_report(world,projected,at)[0] is True:
++                    yield projected,traces,'descriptive_action_projection'
+ 
+ 
+ def gap_resolved(world,gap,at=None):
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/21'
++    PROFILE = 'grounded-episode/22'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+--- a/cemm_grounded/world.py
++++ b/cemm_grounded/world.py
+@@ -147,6 +147,9 @@
+ 
+     def compatibility(self, ref, expected):
+         """True = known compatible, False = known disjoint, None = incomplete knowledge."""
++        from .nominals import pending_compatibility
++        pending=pending_compatibility(ref,expected)
++        if pending is not NotImplemented:return pending
+         if isinstance(ref, Var): return None
+         if expected=='meaning':return isinstance(ref,(Atom,Form))
+         if expected.startswith('quantity:'):
+@@ -197,6 +200,9 @@
+             self.assertions=[r for r in self.assertions if r[2]!=e.introduction]
+             self.claims.pop(e.introduction,None)
+         for a in dict.fromkeys(atoms(node)):
++            if a.predicate=='unresolved_nominal':
++                from .nominals import retain_pending
++                retain_pending(self,node,a,text);continue
+             if a.predicate=='unresolved_property':
+                 r=dict(a.roles);fragment={'meaning':encode(node),'surface':r['surface'],'subject':encode(r['subject']),'input':self.input_id}
+                 fragment['target']=digest(fragment)
+@@ -456,7 +462,7 @@
+         from .grounding import atoms
+         from .nominals import lesson_refs
+         self.interpretation_refs.extend(lesson_refs(self,node))
+-        if any(a.predicate in {'unresolved_action','unresolved_fragment','unresolved_property'} for a in atoms(node)) and not (isinstance(node,Atom) and node.predicate=='definition' and not occurrence):raise Gap('unresolved_meaning_not_assertable')
++        if any(a.predicate in {'unresolved_action','unresolved_fragment','unresolved_property','unresolved_nominal'} for a in atoms(node)) and not (isinstance(node,Atom) and node.predicate=='definition' and not occurrence):raise Gap('unresolved_meaning_not_assertable')
+         from .reasoning import free_vars
+         from .grounding import constraints
+         if free_vars(node) and not (isinstance(node,Atom) and node.predicate=='inquiry' and all(not v.name.startswith('@hole') for v in free_vars(node))): raise Gap('unbound_native_meaning')
+--- a/tests/test_nominal22.py
++++ b/tests/test_nominal22.py
+@@ -0,0 +1,293 @@
++"""Semantic acceptance for retained nominal operands and reviewed composition.
++
++These are constructed mechanism controls, not a new external corpus. A typed
++hole is useful retained structure, but it earns no proposition-comprehension
++credit. Positive checks require source-backed proof as well as replay; foils
++reject globally supported or conflicting assertions.
++"""
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++from cemm_grounded import Engine, Form, Ref, Var, atom
++from cemm_grounded.grounding import atoms
++from cemm_grounded.inspection import source_coverage
++from cemm_grounded.model import Atom, Number, decode
++
++# Reuse the independently exercised source-attribution evaluation boundary.
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'evaluation'))
++try:
++    from diagnose21 import check, source_reasoner
++finally:
++    sys.path.pop(0)
++
++
++K = lambda label: Ref(label, 'kind')
++
++
++def cold(subject):
++    return atom('state', subject=subject, dimension='cold', value=True)
++
++
++def restricted(label):
++    return atom('state_restriction', subject=K(label), condition=cold(K(label)))
++
++
++def motion(subject, route=None):
++    return atom('motion', subject=subject, route=route or K('space'))
++
++
++def source_claims(engine, input_id):
++    return [node for trace, (node, _) in engine.w.claims.items()
++            if engine.w.traces[trace].rule == 'source_meaning'
++            and engine.w.traces[trace].input_id == input_id]
++
++
++def retained_meanings(engine, input_id):
++    return [decode(gap['detail']['meaning']) for gap in engine.w.gaps
++            if gap['input'] == input_id and gap['detail'].get('meaning')]
++
++
++class NominalMeaning(unittest.TestCase):
++    def assert_source(self, engine, input_id, meaning, *, complete=True):
++        result = check(engine, meaning, source_reasoner(engine, input_id))
++        self.assertTrue(result['source_support'], result)
++        if complete:
++            self.assertTrue(result['complete_verified'], result)
++
++    def assert_unsupported(self, engine, meaning):
++        answer = engine.ask_meaning(meaning)
++        self.assertFalse(answer['status'] in {'supported', 'conflict'}
++                         and answer.get('proof_verified'), answer)
++
++    def assert_nominal_pending(self, engine, input_id):
++        retained = retained_meanings(engine, input_id)
++        self.assertTrue(retained, engine.w.gaps)
++        holes = [term for meaning in retained for term in atoms(meaning)
++                 if term.predicate == 'unresolved_nominal']
++        self.assertTrue(holes, retained)
++        self.assertFalse(any(term.predicate == 'unresolved_nominal'
++                             for meaning in source_claims(engine, input_id)
++                             for term in atoms(meaning)))
++        self.assertTrue(any(target['kind'] == 'nominal_head'
++                            and target['gap']['input'] == input_id
++                            for target in engine.learning_targets()))
++        return retained, holes
++
++    def test_incomplete_operands_keep_parent_role_and_exact_source_ownership(self):
++        cases = [
++            ('Blorpy air travels through space.', 'blorpy air', 'air', 'subject'),
++            ('A blorpy machine moves through space.', 'blorpy machine', 'machine', 'subject'),
++            ('Blorpy machines move through space.', 'blorpy machine', 'machine', 'subject'),
++            ('A machine moves through blorpy space.', 'blorpy space', 'space', 'route'),
++        ]
++        for text, label, head, role in cases:
++            with self.subTest(text=text), Engine() as engine:
++                before = source_coverage(engine.w, text)
++                self.assertEqual(before['unknown_words'], 1)
++                self.assertEqual(before['available_words'], before['word_count'] - 1)
++                engine.read(text)
++                input_id = engine.records[-1]['id']
++                retained, holes = self.assert_nominal_pending(engine, input_id)
++                parents = [term for meaning in retained for term in atoms(meaning)
++                           if term.predicate == 'motion'
++                           and isinstance(dict(term.roles).get(role), Atom)
++                           and dict(term.roles)[role].predicate == 'unresolved_nominal']
++                self.assertTrue(parents, retained)
++                hole = dict(parents[0].roles)[role]
++                fields = dict(hole.roles)
++                self.assertEqual(fields['identity'], K(label))
++                self.assertEqual(fields['head'], K(head))
++                self.assertIsInstance(fields['expected'], Ref)
++                self.assertEqual(fields['expected'].sort, 'kind')
++                self.assertIsInstance(fields['start'], Number)
++                self.assertIsInstance(fields['end'], Number)
++                span = (int(fields['start'].value), int(fields['end'].value))
++                self.assertEqual(text[slice(*span)].casefold(), fields['surface'].casefold())
++                self.assertIn('blorpy', fields['surface'].casefold())
++                self.assert_unsupported(engine, atom('isa', subject=K(label), kind=K(head)))
++                guessed = (motion(K(label)) if role == 'subject'
++                           else motion(K('machine'), K(label)))
++                self.assert_unsupported(engine, guessed)
++                self.assertFalse(engine.w.entities)
++                self.assertFalse(engine.w.events)
++                trace = engine.decoding_trace(input_id)
++                self.assertEqual(trace['initial_coverage']['available_words'], before['available_words'])
++                self.assertEqual(trace['word_integration']['integrated_words'], 0)
++
++    def test_property_review_transfers_to_new_head_and_role_then_replays_and_withdraws(self):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / 'episode.sqlite'
++            with Engine(path) as engine:
++                engine.read('Blorpy air travels through space.')
++                first = engine.records[-1]['id']
++                self.assert_nominal_pending(engine, first)
++                self.assert_unsupported(engine, motion(restricted('air')))
++                engine.learn_property('blorpy', 'cold')
++                self.assert_source(engine, first, motion(restricted('air')))
++                self.assert_unsupported(engine, cold(K('air')))
++
++                # No example involving space as a restricted argument or a
++                # device as a copular description was supplied to the lesson.
++                engine.read('A machine moves through blorpy space.')
++                second = engine.records[-1]['id']
++                self.assert_source(engine, second, motion(K('machine'), restricted('space')))
++                self.assert_unsupported(engine, cold(K('space')))
++                engine.read('A machine is a blorpy device.')
++                third = engine.records[-1]['id']
++                self.assert_source(engine, third, atom('isa', subject=K('machine'), kind=K('device')))
++                self.assert_source(engine, third, cold(K('machine')))
++                self.assert_unsupported(engine, cold(K('device')))
++                self.assertFalse(engine.w.events)
++                self.assertFalse(engine.w.entities)
++                source_ids = (first, second, third)
++
++            with Engine(path) as engine:
++                first, second, third = source_ids
++                self.assert_source(engine, first, motion(restricted('air')))
++                self.assert_source(engine, second, motion(K('machine'), restricted('space')))
++                self.assert_source(engine, third, cold(K('machine')))
++                engine.withdraw_lesson('blorpy')
++                for input_id in source_ids:
++                    self.assert_nominal_pending(engine, input_id)
++                for query in (motion(restricted('air')),
++                              motion(K('machine'), restricted('space')),
++                              cold(K('machine'))):
++                    self.assert_unsupported(engine, query)
++                self.assertFalse(engine.w.events)
++
++            # Withdrawal is itself retained evidence, not a transient edit.
++            with Engine(path) as engine:
++                for input_id in source_ids:
++                    self.assert_nominal_pending(engine, input_id)
++                self.assert_unsupported(engine, cold(K('machine')))
++
++    def test_compound_head_confirmation_does_not_teach_an_unknown_modifier(self):
++        with Engine() as engine:
++            engine.read('Blorpy air travels through space.')
++            first = engine.records[-1]['id']
++            self.assert_nominal_pending(engine, first)
++            question = next(q for q in engine.clarifications()
++                            if q['kind'] == 'nominal'
++                            and q.get('proposal', {}).get('surface') == 'blorpy air')
++            engine.respond(question, 'yes')
++            self.assert_source(engine, first, motion(K('blorpy air')))
++            self.assert_unsupported(engine, motion(restricted('air')))
++            self.assert_unsupported(engine, cold(K('air')))
++
++            text = 'Blorpy water travels through space.'
++            self.assertEqual(source_coverage(engine.w, text)['unknown_words'], 1)
++            engine.read(text)
++            second = engine.records[-1]['id']
++            self.assert_nominal_pending(engine, second)
++            self.assert_unsupported(engine, motion(K('blorpy water')))
++            self.assert_unsupported(engine, atom('isa', subject=K('blorpy water'), kind=K('water')))
++            self.assert_unsupported(engine, cold(K('water')))
++
++    def test_known_copular_modifier_describes_its_bearer(self):
++        with Engine() as engine:
++            text = 'A machine is a cold device.'
++            self.assertEqual(source_coverage(engine.w, text)['available_pct'], 100)
++            engine.read(text)
++            input_id = engine.records[-1]['id']
++            self.assert_source(engine, input_id, atom('isa', subject=K('machine'), kind=K('device')))
++            self.assert_source(engine, input_id, cold(K('machine')))
++            self.assert_unsupported(engine, cold(K('device')))
++            self.assertFalse(engine.w.entities)
++            self.assertFalse(engine.w.events)
++
++    def test_explicit_compound_classification_does_not_guess_constituent_meaning(self):
++        with Engine() as engine:
++            text = 'Heat energy is energy.'
++            self.assertEqual(source_coverage(engine.w, text)['available_pct'], 100)
++            engine.read(text)
++            input_id = engine.records[-1]['id']
++            self.assert_source(engine, input_id, atom('isa', subject=K('heat energy'), kind=K('energy')))
++            self.assert_unsupported(engine, atom('isa', subject=K('heat energy'), kind=K('heat')))
++            self.assert_unsupported(engine, atom('isa', subject=K('energy'), kind=K('heat energy')))
++            self.assertFalse(engine.w.entities)
++            self.assertFalse(engine.w.events)
++
++    def test_negative_conditional_and_modal_scope_survive_operand_review(self):
++        movement = motion(restricted('air'))
++        consequence = cold(K('water'))
++        cases = [
++            ('Blorpy air does not travel through space.', Form('not', (movement,)), [movement]),
++            ('If blorpy air travels through space, water is cold.',
++             Form('if', (movement, consequence)), [movement, consequence]),
++            ('Blorpy air might travel through space.', Form('possible', (movement,)), [movement]),
++        ]
++        for text, positive, foils in cases:
++            with self.subTest(text=text), Engine() as engine:
++                before = source_coverage(engine.w, text)
++                self.assertEqual(before['unknown_words'], 1)
++                engine.read(text)
++                input_id = engine.records[-1]['id']
++                self.assert_nominal_pending(engine, input_id)
++                for foil in [positive, *foils, cold(K('air'))]:
++                    self.assert_unsupported(engine, foil)
++                engine.learn_property('blorpy', 'cold')
++                self.assert_source(engine, input_id, positive)
++                for foil in [*foils, cold(K('air'))]:
++                    self.assert_unsupported(engine, foil)
++                self.assertFalse(engine.w.entities)
++                self.assertFalse(engine.w.events)
++                engine.withdraw_lesson('blorpy')
++                self.assert_nominal_pending(engine, input_id)
++                self.assert_unsupported(engine, positive)
++
++    def test_reported_operand_never_becomes_an_asserted_motion(self):
++        with Engine() as engine:
++            speaker = engine.introduce('Ada', 'person')
++            text = 'The person says that blorpy air travels through space.'
++            self.assertEqual(source_coverage(engine.w, text)['unknown_words'], 1)
++            engine.read(text)
++            input_id = engine.records[-1]['id']
++            movement = motion(restricted('air'))
++            report = atom('say', subject=speaker, content=movement)
++            self.assert_nominal_pending(engine, input_id)
++            self.assert_unsupported(engine, report)
++            self.assert_unsupported(engine, movement)
++            engine.learn_property('blorpy', 'cold')
++            self.assert_source(engine, input_id, report)
++            self.assert_unsupported(engine, movement)
++            self.assert_unsupported(engine, cold(K('air')))
++            self.assertEqual(set(engine.w.entities), {speaker})
++            self.assertFalse(engine.w.events)
++
++    def test_purpose_operand_does_not_execute_or_assert_the_goal(self):
++        door = Var('door', 'entity')
++        opening = Form('exists', (atom('open', subject=K('person'), object=door),), door, K('door'))
++        intended = atom('intended', content=atom('qualified', content=opening, occurrence=False))
++        with Engine() as engine:
++            text = 'A person uses a blorpy machine to open a door.'
++            self.assertEqual(source_coverage(engine.w, text)['unknown_words'], 1)
++            engine.read(text)
++            input_id = engine.records[-1]['id']
++            self.assert_nominal_pending(engine, input_id)
++            self.assert_unsupported(engine, opening)
++            self.assertFalse(engine.w.events)
++            engine.learn_property('blorpy', 'cold')
++            self.assert_source(engine, input_id, atom('use', subject=K('person'), object=restricted('machine')))
++            self.assert_source(engine, input_id, intended)
++            self.assert_unsupported(engine, opening)
++            self.assert_unsupported(engine, cold(K('machine')))
++            self.assertFalse(engine.w.entities)
++            self.assertFalse(engine.w.events)
++
++    def test_copular_negation_does_not_assert_a_positive_modifier(self):
++        with Engine() as engine:
++            engine.read('A machine is not a cold device.')
++            input_id = engine.records[-1]['id']
++            description = Form('and', (atom('isa', subject=K('machine'), kind=K('device')),
++                                       cold(K('machine'))))
++            self.assert_source(engine, input_id, Form('not', (description,)))
++            self.assert_unsupported(engine, cold(K('machine')))
++            self.assert_unsupported(engine, cold(K('device')))
++            self.assertFalse(engine.w.entities)
++            self.assertFalse(engine.w.events)
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- a/tests/test_pending_contracts22.py
++++ b/tests/test_pending_contracts22.py
+@@ -0,0 +1,217 @@
++"""Native incomplete operands: type evidence, provenance and scope safety.
++
++These tests exercise the native contracts directly, independently of surface
++recognition. Retained nominal structure must not become a head fact, a physical
++event or a projection with a discarded unresolved dependency.
++"""
++import unittest
++
++from cemm_grounded import Engine, Form, Gap, Ref, atom
++from cemm_grounded.decoding_trace import source_tokens
++from cemm_grounded.grounding import conceptual_operand, constraints
++from cemm_grounded.model import encode
++from cemm_grounded.nominals import is_pending, pending, pending_compatibility
++from cemm_grounded.relational import (classify, description_report, kind_evidence,
++                                     report, validate_projection)
++
++
++K=lambda label:Ref(label,'kind')
++
++
++def supported(engine, meaning):
++    answer=engine.ask_meaning(meaning)
++    return answer['status'] in {'supported','conflict'} and answer['proof_verified']
++
++
++class PendingNominalContracts(unittest.TestCase):
++    def test_expected_category_and_head_are_requirements_without_evidence(self):
++        with Engine() as engine:
++            hole=pending(engine.w,'blorpy air',['blorpy','air'],expected='place')
++            self.assertTrue(is_pending(hole))
++            self.assertTrue(conceptual_operand(engine.w,hole))
++            for expected in ('entity','physical','air','place','person'):
++                with self.subTest(expected=expected):
++                    self.assertIsNone(engine.w.compatibility(hole,expected))
++                    self.assertEqual(kind_evidence(engine.w,hole,expected,engine.w.step),(None,()))
++            self.assertNotIn(K('air'),engine.w.type_paths(K('blorpy air')))
++            self.assertFalse(supported(engine,atom('isa',subject=K('blorpy air'),kind=K('air'))))
++
++    def test_structural_roles_do_not_accept_a_nominal_as_proposition_or_reference(self):
++        with Engine() as engine:
++            hole=pending(engine.w,'blorpy air',['blorpy','air'])
++            for expected in ('meaning','quantity','quantity:length','reference','sort:kind','sort:entity'):
++                with self.subTest(expected=expected):
++                    self.assertIs(engine.w.compatibility(hole,expected),False)
++                    self.assertEqual(kind_evidence(engine.w,hole,expected,engine.w.step),(False,()))
++            malformed=atom('unresolved_nominal',**{**dict(hole.roles),'conceptual':False})
++            self.assertIs(pending_compatibility(malformed,'entity'),False)
++            self.assertIs(report(engine.w,malformed)[0],False)
++            self.assertFalse(conceptual_operand(engine.w,malformed))
++
++    def test_nested_native_result_remains_incomplete(self):
++        with Engine() as engine:
++            hole=pending(engine.w,'blorpy air',['blorpy','air'])
++            operand=atom('physical_form',subject=hole,form=Ref('gas','phase'))
++            meaning=atom('motion',subject=operand,route=K('space'))
++            self.assertTrue(conceptual_operand(engine.w,operand))
++            self.assertIs(report(engine.w,operand)[0],None)
++            self.assertIs(engine.w.compatibility(operand,'physical'),None)
++            self.assertIs(description_report(engine.w,meaning)[0],None)
++            self.assertTrue(constraints(engine.w,meaning))
++            self.assertEqual(list(validate_projection(engine.w,[(meaning,(),'test')],engine.w.step)),[])
++
++    def test_incomplete_operand_cannot_be_admitted_or_used_by_an_event(self):
++        with Engine(chronological=True) as engine:
++            person=engine.introduce('Ada','person')
++            hole=pending(engine.w,'blorpy door',['blorpy','door'])
++            meaning=atom('open',subject=person,object=hole)
++            prior=(dict(engine.w.claims),list(engine.w.assertions),list(engine.w.events))
++            for occurrence in (False,True):
++                with self.subTest(occurrence=occurrence):
++                    with self.assertRaisesRegex(Gap,'unresolved_meaning_not_assertable'):
++                        engine.w.admit(meaning,'Ada opened a blorpy door.',occurrence=occurrence)
++                    self.assertEqual((engine.w.claims,engine.w.assertions,engine.w.events),prior)
++            self.assertFalse(supported(engine,meaning))
++            self.assertNotIn(K('door'),engine.w.type_paths(K('blorpy door')))
++
++    def test_action_projection_cannot_emit_a_hole_as_its_subject(self):
++        with Engine() as engine:
++            hole=pending(engine.w,'blorpy device',['blorpy','device'])
++            meaning=atom('function',subject=hole,
++                         content=atom('open',subject=K('person'),object=K('door')))
++            self.assertEqual(list(validate_projection(engine.w,[(meaning,(),'test')],engine.w.step)),[])
++
++    def test_exact_source_offsets_and_unmapped_fallback_stay_distinct(self):
++        with Engine() as engine:
++            text='  Blorpy  air travels through space.'
++            hole=pending(engine.w,'blorpy air',source_tokens(text,{})[:2])
++            roles=dict(hole.roles)
++            self.assertEqual(roles['surface'],'Blorpy  air')
++            self.assertEqual((int(roles['start'].value),int(roles['end'].value)),(2,13))
++            meaning=atom('motion',subject=hole,route=K('space'))
++            engine.w.keep_fragment(meaning,text,set())
++            detail=engine.w.gaps[-1]['detail']
++            self.assertEqual(detail['source_span'],{'start':2,'end':13,'text':'Blorpy  air'})
++            self.assertEqual(detail['attachment'],encode(hole))
++            self.assertEqual(detail['meaning'],encode(meaning))
++        with Engine() as engine:
++            text='blorpy air travels through space.'
++            hole=pending(engine.w,'blorpy air',['blorpy','air'])
++            self.assertNotIn('start',dict(hole.roles))
++            engine.w.keep_fragment(atom('motion',subject=hole,route=K('space')),text,set())
++            self.assertNotIn('source_span',engine.w.gaps[-1]['detail'])
++        with Engine() as engine:
++            text='Please move blorpy air.'
++            hole=pending(engine.w,'blorpy air',source_tokens('blorpy air',{}))
++            engine.w.keep_fragment(atom('motion',subject=hole,route=K('space')),text,set())
++            # Sliced-source offsets are not offsets in the enclosing source.
++            self.assertNotIn('source_span',engine.w.gaps[-1]['detail'])
++
++    def test_existing_label_gap_is_upgraded_to_full_parent_meaning(self):
++        with Engine() as engine:
++            text='Blorpy air travels through space.'
++            engine.w.introduce('blorpy air','blorpy air',text=text)
++            self.assertEqual(len(engine.w.gaps),1)
++            hole=pending(engine.w,'blorpy air',source_tokens(text,{})[:2])
++            meaning=atom('motion',subject=hole,route=K('space'))
++            engine.w.keep_fragment(meaning,text,set(engine.w.entities))
++            self.assertEqual(len(engine.w.gaps),1)
++            detail=engine.w.gaps[0]['detail']
++            self.assertEqual(detail['meaning'],encode(meaning))
++            self.assertEqual(detail['attachment'],encode(hole))
++            self.assertEqual(detail['surface'],'Blorpy air')
++
++    def test_repeated_phrase_has_one_lesson_target_and_two_owned_spans(self):
++        with Engine() as engine:
++            text='Blorpy air and blorpy air travel through space.'
++            words=source_tokens(text,{})
++            first=pending(engine.w,'blorpy air',words[:2])
++            second=pending(engine.w,'blorpy air',words[3:5])
++            meaning=Form('and',(atom('motion',subject=first,route=K('space')),
++                                atom('motion',subject=second,route=K('space'))))
++            engine.w.keep_fragment(meaning,text,set())
++            engine.w.keep_fragment(meaning,text,set())
++            gaps=[gap for gap in engine.w.gaps if gap['reason']=='unresolved_nominal_modifier']
++            self.assertEqual(len(gaps),1)
++            detail=gaps[0]['detail']
++            self.assertEqual(detail['attachments'],[encode(first),encode(second)])
++            self.assertEqual(detail['source_spans'],[
++                {'start':0,'end':10,'text':'Blorpy air'},
++                {'start':15,'end':25,'text':'blorpy air'}])
++            self.assertEqual(detail['meaning'],encode(meaning))
++
++    def test_explicit_head_evidence_settles_identity_without_synonymy(self):
++        with Engine() as engine:
++            self.assertTrue(is_pending(pending(engine.w,'heat energy',['heat','energy'])))
++            evidence=atom('isa',subject=K('heat energy'),kind=K('energy'))
++            engine.observe(evidence,text='Heat energy is energy.')
++            self.assertIsNone(pending(engine.w,'heat energy',['heat','energy']))
++            self.assertTrue(supported(engine,evidence))
++            self.assertFalse(supported(engine,atom('isa',subject=K('energy'),kind=K('heat energy'))))
++            self.assertFalse(supported(engine,atom('isa',subject=K('heat energy'),kind=K('heat'))))
++
++
++class NativeNominalApplication(unittest.TestCase):
++    def test_known_condition_belongs_to_classified_subject(self):
++        with Engine() as engine:
++            device=K('device');machine=K('machine')
++            restriction=atom('state_restriction',subject=device,
++                             condition=atom('state',subject=device,dimension='cold',value=True))
++            meaning=classify(engine.w,machine,restriction)
++            engine.observe(meaning,text='A machine is a cold device.')
++            self.assertTrue(supported(engine,atom('isa',subject=machine,kind=device)))
++            self.assertTrue(supported(engine,atom('state',subject=machine,dimension='cold',value=True)))
++            self.assertFalse(supported(engine,atom('state',subject=device,dimension='cold',value=True)))
++
++    def test_rebinding_changes_only_explicit_condition_subject_roles(self):
++        with Engine() as engine:
++            device=K('device');machine=K('machine')
++            condition=Form('not',(atom('has',subject=device,object=device),))
++            restriction=atom('state_restriction',subject=device,condition=condition)
++            meaning=classify(engine.w,machine,restriction)
++            rebound=meaning.args[1]
++            self.assertEqual(rebound,Form('not',(atom('has',subject=machine,object=device),)))
++            self.assertEqual(meaning.args[0],atom('isa',subject=machine,kind=device))
++
++    def test_condition_operators_keep_their_scope(self):
++        with Engine() as engine:
++            device=K('device');machine=K('machine')
++            condition=Form('or',(
++                atom('state',subject=device,dimension='cold',value=True),
++                Form('not',(atom('state',subject=device,dimension='hot',value=True),))))
++            restriction=atom('state_restriction',subject=device,condition=condition)
++            meaning=classify(engine.w,machine,restriction)
++            engine.observe(meaning,text='A machine is a device that is cold or not hot.')
++            self.assertTrue(supported(engine,atom('isa',subject=machine,kind=device)))
++            self.assertFalse(supported(engine,atom('state',subject=machine,dimension='cold',value=True)))
++            self.assertFalse(supported(engine,Form('not',(atom('state',subject=machine,dimension='hot',value=True),))))
++            self.assertEqual(meaning.args[1].op,'or')
++            self.assertEqual(meaning.args[1].args[1].op,'not')
++
++    def test_pending_bearer_cannot_be_discarded_by_condition_projection(self):
++        # A known intersective property could be independently entailed, but
++        # this implementation does not certify projection through an unknown
++        # nominal base. Keep that dependency instead of producing a free fact.
++        with Engine() as engine:
++            hole=pending(engine.w,'blorpy device',['blorpy','device'])
++            restriction=atom('state_restriction',subject=hole,
++                             condition=atom('state',subject=hole,dimension='cold',value=True))
++            self.assertIs(report(engine.w,restriction)[0],None)
++            with self.assertRaisesRegex(Gap,'classification_descriptor_unresolved') as raised:
++                classify(engine.w,K('machine'),restriction)
++            self.assertEqual(raised.exception.detail['descriptor'],encode(restriction))
++            self.assertFalse(supported(engine,atom('state',subject=K('machine'),dimension='cold',value=True)))
++
++    def test_unlicensed_descriptor_and_mismatched_owner_stay_unapplied(self):
++        with Engine() as engine:
++            descriptors=(
++                atom('restricted',subject=K('device'),content=atom('has',subject=K('device'),object=K('door'))),
++                atom('state_restriction',subject=K('device'),condition=atom('state',subject=K('door'),dimension='cold',value=True)))
++            for descriptor in descriptors:
++                with self.subTest(descriptor=encode(descriptor)):
++                    with self.assertRaisesRegex(Gap,'classification_descriptor_unresolved') as raised:
++                        classify(engine.w,K('machine'),descriptor)
++                    self.assertEqual(raised.exception.detail['descriptor'],encode(descriptor))
++
++
++if __name__=='__main__':unittest.main()
+--- a/tests/test_pending_trace22.py
++++ b/tests/test_pending_trace22.py
+@@ -0,0 +1,62 @@
++"""Retained dependency diagnostics identify the actual source and native role."""
++import unittest
++
++from cemm_grounded import Engine
++
++
++class PendingTrace(unittest.TestCase):
++    def test_trace_identifies_scoped_dependency_without_assertion_credit(self):
++        text = 'A machine does not move through blorpy space.'
++        with Engine() as engine:
++            engine.read(text)
++            trace = engine.decoding_trace(engine.records[-1]['id'])
++            obligations = trace['diagnosis']['pending_operands']
++            self.assertEqual(len(obligations), 1)
++            dependency = obligations[0]
++            self.assertIn(['not[0]', 'motion.route'], dependency['paths'])
++            span = dependency['source_span']
++            self.assertEqual(text[span['start']:span['end']], 'blorpy space')
++            self.assertEqual(span['text'], 'blorpy space')
++            self.assertTrue(any(item['predicate'] == 'motion' and item['role'] == 'route'
++                                for item in dependency['requirements']))
++            events = {event['id']: event for event in trace['events']}
++            self.assertTrue(dependency['origin_events'])
++            for event_id in dependency['origin_events']:
++                self.assertEqual(events[event_id]['value'], dependency['operand'])
++                self.assertEqual(events[event_id]['disposition'], 'selected')
++            self.assertFalse(trace['source_claims'])
++            self.assertEqual(trace['word_integration']['integrated_words'], 0)
++            dependency['paths'].clear()
++            self.assertTrue(engine.decoding_trace(engine.records[-1]['id'])
++                            ['diagnosis']['pending_operands'][0]['paths'])
++
++    def test_trace_budget_does_not_drop_the_native_dependency(self):
++        text = 'Blorpy air travels through space.'
++        with Engine(trace_limit=1) as engine:
++            engine.read(text)
++            trace = engine.decoding_trace(engine.records[-1]['id'])
++            self.assertTrue(trace['truncated'])
++            dependency = trace['diagnosis']['pending_operands'][0]
++            self.assertEqual(dependency['paths'], [['motion.subject']])
++            self.assertEqual(dependency['source_span']['text'], 'Blorpy air')
++            self.assertEqual(dependency['origin_events'], [])
++            self.assertFalse(trace['source_claims'])
++
++    def test_scoped_definition_does_not_credit_a_candidate_head_as_grounded(self):
++        text = 'A zorb is a process in which blorpy air travels through space.'
++        with Engine() as engine:
++            engine.read(text)
++            trace = engine.decoding_trace(engine.records[-1]['id'])
++            self.assertTrue(trace['source_claims'])  # retained scoped description
++            self.assertTrue(trace['diagnosis']['pending_operands'])
++            words = {row['word']: row for row in trace['word_integration']['words']}
++            self.assertTrue(words['air']['available'])
++            self.assertFalse(words['air']['integrated'])  # only a candidate head
++            self.assertFalse(words['blorpy']['integrated'])
++            self.assertTrue(words['space']['integrated'])  # independently bound route
++            self.assertTrue(words['travels']['integrated'])
++            self.assertFalse(engine.w.events)
++
++
++if __name__ == '__main__':
++    unittest.main()

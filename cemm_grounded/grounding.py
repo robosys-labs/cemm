@@ -1,0 +1,570 @@
+"""Bounded joint binding of native meaning holes. Scores order search, never certify it."""
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+from .model import Atom, Form, Ref, Var, encode
+from .reasoning import substitute, free_vars, semantic_key
+
+
+def digest(value):
+    return sha256(json.dumps(encode(value), sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class Domain:
+    variable: Var
+    label: str
+    expected: str
+    candidates: tuple  # (identity, retrieval score, type compatibility)
+
+
+def atoms(node):
+    if isinstance(node, Atom):
+        yield node
+        for _, v in node.roles:
+            yield from atoms(v)
+    elif isinstance(node, Form):
+        for child in node.args:
+            yield from atoms(child)
+        yield from atoms(node.domain)
+
+
+def select_interpretation(world, candidates, errors, *, missing, ambiguous, collect_failures=False):
+    """Commit one complete semantic alternative, independently of attempt order.
+
+    Candidates are (meaning, occurrence, speculative_world). A failed branch
+    cannot preempt a valid one; unresolved identity/search alternatives cannot
+    be silently discarded. The same gate serves force, clause and valency.
+    Diagnostic observations survive outside these semantic transactions.
+    """
+    from .world import Gap
+    blocking={'ambiguous_reference','binding_budget','composition_depth','token_budget'}
+    pending=[e for e in errors if str(e) in blocking
+             or e.detail.get('resolution_status') in {'ambiguous','exhausted'}]
+    if pending:raise pending[0]
+    if not candidates:
+        # Keep an actual incompatible native participant visible rather than
+        # reporting a generic parse failure from a different rejected branch.
+        conflicts=[e for e in errors if str(e).startswith('literal_kind_mismatch:') and 'frame' in e.detail]
+        if conflicts and len({digest(e.detail) for e in conflicts})==1:raise conflicts[0]
+        if collect_failures and len(errors)>1:
+            failure=Gap(missing,{'rejected_alternatives':[
+                {'reason':str(e),'detail':e.detail} for e in errors]})
+            failure.causes=tuple(errors)
+            raise failure
+        raise errors[0] if errors else Gap(missing)
+    keys={(semantic_key(node),occurrence) for node,occurrence,_ in candidates}
+    def commitments(trial):
+        # Trace provenance and clock phases affect proof/current-state meaning.
+        # Compare the entire semantic world, excluding diagnostic observations.
+        return {k:(frozenset(v) if k=='interpretation_refs' else v)
+                for k,v in trial.__dict__.items()
+                if not k.startswith(('decoding_','_decode_')) and k not in {'diagnostics','trace_limit'}}
+    first=commitments(candidates[0][2])
+    def same(trial):
+        other=commitments(trial)
+        return first.keys()==other.keys() and all(first[k] is other[k] or first[k]==other[k] for k in first)
+    equivalent=all(same(trial) for _,_,trial in candidates[1:])
+    if len(keys)!=1 or not equivalent:
+        raise Gap(ambiguous,{'alternatives':[{'meaning':encode(n),'occurrence':o}
+                                           for n,o,_ in candidates],
+                             'commitments_equivalent':equivalent,
+                             'resolution_status':'ambiguous'})
+    node,occurrence,trial=candidates[0]
+    world.__dict__.update(trial.__dict__)
+    return node,occurrence
+
+
+def conceptual_operand(world, value, depth=0):
+    """Follow native bearer contracts; an Atom is not inherently generic.
+
+    A property/description of an actual entity keeps that entity's scope.
+    This policy controls witness creation, not whether a claim is true.
+    """
+    if depth>16:return False
+    if isinstance(value,Ref):return value.sort=='kind'
+    if not isinstance(value,Atom):return False
+    from .nominals import is_pending, pending_compatibility
+    if is_pending(value):return pending_compatibility(value,'entity') is None
+    from .relational import contract
+    spec=contract(world,value) or {};roles=dict(value.roles)
+    bearer=spec.get('returns_from') or spec.get('complement')
+    if bearer:return conceptual_operand(world,roles.get(bearer),depth+1)
+    if spec.get('member_domain'):
+        body=roles.get(spec['member_domain'])
+        return isinstance(body,Form) and all(isinstance(m,Atom) and
+            conceptual_operand(world,dict(m.roles).get('subject'),depth+1) for m in body.args)
+    return False
+
+
+def condition_bearer(condition):
+    """The bearer of a state condition, irrespective of surface syntax.
+
+    Unknown properties retain their bearer. An arbitrary proposition is not a
+    state condition; query variables do not certify a bearer.
+    """
+    if isinstance(condition,Form) and condition.op=='not':return condition_bearer(condition.args[0])
+    if isinstance(condition,Form) and condition.op in {'and','or'}:
+        bearers={condition_bearer(child) for child in condition.args}
+        return next(iter(bearers)) if len(bearers)==1 else None
+    if isinstance(condition,Atom) and condition.predicate in {'state','unresolved_property','isa','in','has'}:
+        return dict(condition.roles).get('subject')
+    return None
+
+
+def compose_result(world, relation, controller, patient, condition, *, causal=False):
+    """Bind an explicit patient and condition to native frame contracts.
+
+    No source words, execution, lexical guessing or assertion are involved.
+    The two semantic operations (acquisition and maintenance) retain the
+    same patient identity through nested clauses.
+    """
+    from .model import atom
+    from .world import Gap
+    bearer=condition_bearer(condition)
+    if bearer!=patient:raise Gap('state_condition_bearer_mismatch')
+    if causal:
+        effect=compose_result(world,'acquire_state',patient,patient,condition)
+        node=atom(relation,subject=controller,effect=effect)
+    else:
+        spec=world.seed['frames'][relation];patient_role,condition_role=spec['state_complement']
+        if patient_role=='subject' and patient!=controller:raise Gap('state_condition_controller_mismatch')
+        node=atom(relation,**{'subject':controller,patient_role:patient,condition_role:condition})
+    world.check_frame(node)
+    if not constraints(world,node):raise Gap('incompatible_result_condition')
+    return node
+
+
+def result_candidates(world,roles):
+    """Native, typed candidate meanings for a result-shaped action hole.
+
+    Enumerate declared frame contracts and higher-order operators. A matching
+    shape is not an assertion that a new word denotes any of these meanings.
+    """
+    from .world import Gap
+    if set(roles)!={'subject','object','condition'}:return []
+    s,o,c=roles['subject'],roles['object'],roles['condition'];out=[]
+    for frame,spec in world.seed['frames'].items():
+        if spec.get('state_complement')!=['object','condition']:continue
+        try:n=compose_result(world,frame,s,o,c)
+        except Gap:continue
+        out.append({'meaning':encode(n),'definition':spec['forms'][0],'relation':frame})
+    for spec in world.seed.get('complement_operators',{}).values():
+        if spec['content']!='acquire_state':continue
+        try:n=compose_result(world,spec['relation'],s,o,c,causal=True)
+        except Gap:continue
+        out.append({'meaning':encode(n),'definition':spec['forms'][0],'relation':spec['relation']})
+    return out
+
+
+def constraints(world, node, *, occurrence=False):
+    """Literal sort and declared role-distinctness constraints, even inside scope.
+    No entailment from a scoped claim; no closed-world tests on unknown kinds.
+    """
+    def scoped_atoms(value, domains):
+        if isinstance(value,Atom):
+            yield value,domains
+            for _,operand in value.roles:yield from scoped_atoms(operand,domains)
+        elif isinstance(value,Form):
+            local=domains
+            if value.var is not None:
+                # A lexical binder shadows an outer variable even when its
+                # own domain has no directly known kind. Never capture the
+                # outer domain through a reused variable name.
+                known=value.domain if isinstance(value.domain,Ref) and value.domain.sort=='kind' else None
+                local={**domains,value.var:known}
+            for child in value.args:yield from scoped_atoms(child,local)
+            yield from scoped_atoms(value.domain,local)
+    for a,domains in scoped_atoms(node,{}):
+        roles = dict(a.roles)
+        from .relational import contract, report
+        if contract(world,a) and report(world,a)[0] is False:return False
+        if a.predicate=='designation':
+            ref=roles.get('subject')
+            if isinstance(ref,Ref) and ref.sort in {'situation','event'}:
+                from .situations import situation_source
+                if not situation_source(world,ref):return False
+        if a.predicate=='state' and isinstance(roles.get('dimension'),str):
+            dimension=roles['dimension'];value=roles.get('value')
+            spec=world.seed.get('dimensions',{}).get(dimension,{})
+            if spec.get('type')=='enum':
+                if set(roles)!={'subject','dimension','value'}:return False
+                if isinstance(value,Var):
+                    if value.sort not in {spec.get('sort'),'value','any'}:return False
+                else:
+                    from .transitions import state_value
+                    from .world import Gap
+                    try:state_value(world.seed,dimension,value)
+                    except Gap:return False
+        spec = world.seed['frames'].get(a.predicate)
+        if spec:
+            complement=spec.get('state_complement')
+            if complement:
+                patient,condition=(roles.get(r) for r in complement)
+                bearer=condition_bearer(condition)
+                # A meaning-valued query variable is an open slot; explicit
+                # non-state conditions cannot silently bind a different entity.
+                if not isinstance(condition,Var) and (bearer is None or not isinstance(patient,Var) and not isinstance(bearer,Var) and bearer!=patient):return False
+            from .transitions import role_shape, role_types
+            if not role_shape(spec,roles):
+                return False
+            for role, kind in role_types(spec).items():
+                if role not in roles:continue
+                constant=spec.get('constant_roles',{}).get(role)
+                if constant and not isinstance(roles[role],Var):
+                    value=roles[role]
+                    if not isinstance(value,Ref) or value.sort!=constant['sort'] or value.name not in constant['values']:return False
+                value = roles[role]
+                if isinstance(value,Var):value=domains.get(value)
+                if value is not None and world.compatibility(value, kind) is False:
+                    return False
+            distinct = spec.get('distinct', ())
+        elif a.predicate == 'in':
+            if set(roles)!={'subject','object'}:return False
+            distinct = (('subject', 'object'),)
+        else:
+            distinct = ()
+        for left, right in distinct:
+            if left in roles and right in roles and roles[left] == roles[right]:
+                return False
+    # For an asserted, completed event in an ordered scene, proposed location
+    # writes must be compatible with established containment. Never apply this
+    # as a physical law to possibilities, quotations or requests.
+    if occurrence and world.chronological and isinstance(node,Atom):
+        spec=world.seed['frames'].get(node.predicate,{})
+        roles=dict(node.roles)
+        overlay={roles[r]:roles[v[1:]] for r,d,v in spec.get('effects',())
+                 if d=='location' and isinstance(v,str) and v.startswith('$')
+                 and isinstance(roles[r],Ref) and isinstance(roles[v[1:]],Ref)}
+        for ref,parent in overlay.items():
+            seen={ref}
+            while parent is not None:
+                if parent in seen:return False
+                seen.add(parent)
+                if parent in overlay:parent=overlay[parent];continue
+                values={v for v,_ in world.values(parent,'location')}
+                parent=next(iter(values)) if len(values)==1 else None
+    return True
+
+
+def resolve(world, node, *, limit=512, occurrence=False):
+    """Enumerate compatible complete bindings or retain the typed fragment.
+    A budget cutoff is not uniqueness. Query result variables are not holes.
+    """
+    from .world import Gap
+    holes = [world.holes[v] for v in free_vars(node) if v in world.holes]
+    if not holes:
+        if not constraints(world, node, occurrence=occurrence):
+            raise Gap('incompatible_roles')
+        return node
+    holes.sort(key=lambda d: (len(d.candidates), d.variable.name))
+    data = [{'variable': encode(d.variable), 'label': d.label, 'expected': d.expected,
+             'domain': [{'ref': encode(r), 'score': s, 'compatible': c,
+                         'introduced_by': world.entities[r].introduction,
+                         'origin': digest([world.entities[r].label, world.entities[r].kind,
+                                           world.traces[world.entities[r].introduction].text])}
+                        for r, s, c in d.candidates]} for d in holes]
+    fragment = {'meaning': encode(node), 'domains': data, 'input': world.input_id}
+    signature = digest(fragment)
+    solutions = {}; work = 0; exhausted = False
+
+    def search(i, bindings, current):
+        nonlocal work, exhausted
+        if i == len(holes):
+            solutions.setdefault(semantic_key(current), (current, dict(bindings)))
+            return
+        d = holes[i]
+        for ref, _, _ in d.candidates:
+            work += 1
+            if work > limit:
+                exhausted = True
+                return
+            candidate = substitute(current, {d.variable: ref})
+            if constraints(world, candidate, occurrence=occurrence):
+                search(i+1, {**bindings, d.variable.name: ref.name}, candidate)
+                if exhausted:
+                    return
+    search(0, {}, node)
+    alternatives = [{'meaning': encode(n), 'bindings': b} for n, b in solutions.values()]
+    detail = {**fragment, 'target': signature, 'alternatives': alternatives,
+              'work': min(work, limit), 'exhausted': exhausted,
+              'resolution_status':'exhausted' if exhausted else 'ambiguous' if len(solutions)>1 else 'resolved' if solutions else 'incompatible'}
+    if exhausted:
+        raise Gap('binding_budget', detail)
+    selected = world.confirmations.get(signature)
+    if selected is not None:
+        matches = [n for n, b in solutions.values() if b == selected]
+        if len(matches) == 1:
+            world.interpretation_refs.append('clarification:'+signature)
+            return matches[0]
+    if len(solutions) != 1:
+        raise Gap('ambiguous_reference' if solutions else 'incompatible_bindings', detail)
+    return next(iter(solutions.values()))[0]
+
+
+def role_assignments(world, frame, participants, *, order=None, limit=512):
+    """Native role closure over a finite multiset of participants.
+
+    Every occurrence is consumed once. Type compatibility and the same native
+    constraints used by admission eliminate assignments, never token order or
+    a retrieval score. Incomplete search cannot certify uniqueness.
+    """
+    from .world import Gap
+    from .model import atom
+    spec=world.seed['frames'].get(frame)
+    if not spec or len(participants)!=len(spec['roles']):raise Gap('native_role_arity')
+    roles=spec['roles'];choices={r:tuple(i for i,v in enumerate(participants) if world.compatibility(v,k) is not False) for r,k in roles.items()}
+    if order is not None:
+        if len(order)!=len(roles) or set(order)!=set(roles):raise Gap('native_role_order')
+        choices={r:(i,) if i in choices[r] else () for i,r in enumerate(order)}
+    solutions={};work=0
+    def visit(bindings,used):
+        nonlocal work
+        if len(bindings)==len(roles):
+            node=atom(frame,**{r:participants[i] for r,i in bindings.items()})
+            if constraints(world,node):solutions.setdefault(semantic_key(node),node)
+            return
+        remaining={r:tuple(i for i in choices[r] if i not in used) for r in roles if r not in bindings}
+        r=min(remaining,key=lambda k:(len(remaining[k]),k))
+        for i in remaining[r]:
+            work+=1
+            if work>limit:raise Gap('native_role_budget',{'work':limit})
+            visit({**bindings,r:i},used|{i})
+    visit({},set())
+    return tuple(solutions.values())
+
+
+def contract_action_options(world, roles, *, limit=512):
+    """Complete role-shaped candidates from native frame contracts.
+
+    A marked argument is a constraint, not a guessed predicate. Its marker
+    can address only roles declared by the language overlay of that frame.
+    Exact known operands are preserved, including direction and scope.
+    No candidate is admitted or bound to a surface here.
+    """
+    from .model import atom
+    from .transitions import role_shape, role_types
+    supplied=dict(roles);attachment=supplied.pop('attachment',None)
+    if attachment is not None and (not isinstance(attachment,Atom) or attachment.predicate!='marked_argument'):return None
+    options={};work=0
+    for frame,spec in world.seed['frames'].items():
+        if not spec.get('forms'):continue
+        assignments=[supplied]
+        if attachment is not None:
+            args=dict(attachment.roles);marker=args.get('marker');value=args.get('value')
+            markers={role for role,item in spec.get('adjuncts',{}).items() if marker in item.get('markers',())}
+            if marker in spec.get('marked_roles',{}):markers.add(spec['marked_roles'][marker])
+            pattern=spec.get('pattern',())
+            markers.update(pattern[i+1] for i,p in enumerate(pattern[:-1]) if isinstance(p,list) and marker in p and isinstance(pattern[i+1],str))
+            assignments=[{**supplied,role:value} for role in sorted(markers) if role not in supplied and value is not None]
+        for assignment in assignments:
+            work+=1
+            if work>limit:return None  # an unfinished search is not a domain
+            if not role_shape(spec,assignment):continue
+            node=atom(frame,**assignment)
+            if not constraints(world,node):continue
+            types=role_types(spec)
+            known=all(world.compatibility(v,types[r]) is True for r,v in assignment.items())
+            options.setdefault(frame,[]).append({'meaning':encode(node),'all_roles_compatible':known})
+    return options
+
+
+def shared_action_options(world):
+    """Intersect only hypothetical *shared-sense* domains across sources.
+
+    Different uses may be polysemous. An empty intersection or a single
+    surviving frame does not establish a lexical alias. Recompute from the
+    current reviewed taxonomy, without changing history or asserting effects.
+    """
+    from .model import decode
+    grouped={};result={}
+    for gap in world.gaps:
+        if not gap['reason'].startswith('unknown_action:'):continue
+        surface=gap['reason'].split(':',1)[1]
+        root=decode(gap['detail'].get('meaning'))
+        matches={a for a in atoms(root) if a.predicate=='unresolved_action' and dict(a.roles).get('surface')==surface}
+        if len(matches)!=1:continue
+        roles=dict(next(iter(matches)).roles);roles.pop('surface')
+        grouped.setdefault(surface,[]).append((gap,roles))
+    for surface,uses in grouped.items():
+        if len(uses)>16 or len(uses)==1 and 'attachment' not in uses[0][1]:continue
+        domains=[contract_action_options(world,roles) for _,roles in uses]
+        if any(d is None for d in domains):continue
+        common=set.intersection(*(set(d) for d in domains))
+        result[surface]={'assumption':'one shared sense, not established',
+            'occurrences':[{'input':gap['input'],'candidate_frames':sorted(domain)} for (gap,_),domain in zip(uses,domains)],
+            'common_frames':sorted(common),'options':[{'frame':f,'definition':world.seed['frames'][f]['forms'][0],
+                'interpretations':[{'input':gap['input'],'alternatives':domain[f]} for (gap,_),domain in zip(uses,domains)]} for f in sorted(common)]}
+    return result
+
+
+def observed_action_candidates(world, gap):
+    """Suggest known effects from adjacent explicit observations, not causal facts.
+
+    Uses the same typed effect interpreter as native events. The positive root
+    and immediate before/after observations are required; scope, absent prior
+    state, disputed values and intervening events cannot train this hypothesis.
+    """
+    from .model import decode, atom
+    from .transitions import effects,guard_checks,validated_writes,actual_instance
+    from .world import Gap
+    detail=gap['detail'];node=decode(detail.get('meaning'))
+    step=gap['step']
+    if not world.chronological or not isinstance(node,Atom) or node.predicate!='unresolved_action' or step<=1 or step>=world.step:return []
+    roles=dict(node.roles);roles.pop('surface',None)
+    result=[]
+    for frame,spec in world.seed['frames'].items():
+        if spec.get('stative') or not spec['effects'] or set(roles)!=set(spec['roles']):continue
+        if not constraints(world,atom(frame,**roles)):continue
+        completed=[s for s in spec['forms'] if s in world.seed['completed_forms']]
+        if not completed:continue
+        guards=guard_checks(spec,roles,lambda r,d:world.values(r,d,step-1))
+        if any(g['status']=='violated' for g in guards):continue
+        read=lambda r,d:world.values(r,d,step-1)
+        try:
+            writes=validated_writes(world.seed,effects(world.seed,spec,roles,read),lambda r:actual_instance(world,r,step-1),read)
+        except (Gap,KeyError,TypeError,ValueError):continue
+        evidence=[]
+        for ref,slot,value,_ in writes:
+            before=world.values(ref,slot,step-1);after=world.values(ref,slot,step+1)
+            if len({v for v,_ in before})!=1 or len({v for v,_ in after})!=1 or before[0][0]==value or after[0][0]!=value:break
+            if not all(world.traces[t].rule=='source_meaning' and world.traces[t].step==step-1 for _,t in before):break
+            if not all(world.traces[t].rule=='source_meaning' and world.traces[t].step==step+1 for _,t in after):break
+            evidence.append({'entity':encode(ref),'dimension':slot,'before':encode(before[0][0]),'after':encode(value),
+                             'before_traces':[t for _,t in before],'after_traces':[t for _,t in after]})
+        else:
+            if evidence:result.append({'surface':completed[0],'frame':frame,'relation':'effect_match','evidence':'adjacent_state_observations',
+                                       'observations':evidence,'guards':guards,'status':'hypothesis','compatible_roles':True,
+                                       'candidate_meaning':encode(atom(frame,**roles))})
+    return result
+
+
+def current_state_terms(node):
+    """State requirements of a query, excluding quoted/scoped propositions.
+
+    Logical joins, negation and quantification can request current state.
+    An action's meaning-valued argument, capability, function, conditional or
+    historical statement is queried as a proposition; its content is not an
+    additional demand for the corresponding actual present state.
+    """
+    if isinstance(node,Atom):
+        if node.predicate in {'state','in','owner'}:yield node
+    elif isinstance(node,Form) and node.op in {'and','or','not','exists','forall'}:
+        for child in node.args:yield from current_state_terms(child)
+        if node.var is not None:yield from current_state_terms(node.domain)
+
+
+def answer_coverage(world, node, at, projection, trace):
+    """Conservative query-local coverage over the bounded state profile.
+
+    Proven state projections and explicitly scoped descriptions can be
+    independent of a particular gap. No absence/exhaustiveness claims over
+    arbitrary predicates; unknown syntax or role conflicts remain blockers.
+    An open lexical hypothesis is not a closed effect set.
+    """
+    from .model import decode
+    from .relational import active_gaps
+    gaps=active_gaps(world,at)
+    from .concepts import recovered_sources
+    settled={tr for tr,_,_,_ in recovered_sources(world,at)}
+    result={'blocking':[], 'irrelevant':[]}
+    if not gaps:return result
+    body=node.args[0] if isinstance(node,Form) and node.op=='not' else node
+    roles=dict(body.roles) if isinstance(body,Atom) else {}
+    subject=roles.get('subject')
+    allowed={'state_at_time','state_exclusion_at_time','functional_enum_exclusion',
+             'functional_quantity_conflict','location','containment_transitivity'}
+    eligible=(isinstance(body,Atom) and body.predicate in {'state','in'}
+              and subject in world.entities and not world.entities[subject].provisional
+              and bool(projection) and all(p['rule'] in allowed for p in projection.values())
+              and not any(any(str(x).startswith('provisional:') for x in t['interpretation']) for t in trace.values()))
+    # Include all addresses used by the proof, including input dependencies of
+    # computed effects. For location, also include the final reachable parent:
+    # an omitted relocation of that parent could change a where-answer.
+    needed={address for address,rows in world.history.items() if any(tr in trace for _,_,tr in rows)}
+    from .transitions import state_exclusion
+    needed.update((exclusion[0],exclusion[1]) for _,claim,tr in world.assertions if tr in trace
+                  for exclusion in [state_exclusion(world.seed,claim)] if exclusion is not None)
+    if eligible and body.predicate=='state':needed.add((subject,roles['dimension']))
+    if eligible and body.predicate=='in':
+        queue=[subject];seen=set()
+        while queue:
+            ref=queue.pop()
+            if ref in seen:continue
+            seen.add(ref);needed.add((ref,'location'))
+            queue.extend(v for v,_ in world.values(ref,'location',at) if isinstance(v,Ref))
+        eligible=all(not world.entities[r].provisional for r in seen if r in world.entities)
+    scope_ops={'possible','capable','permitted','obligatory','necessary','future','reported','request','question'}
+    for g in gaps:
+        reason=None;detail=g['detail'];fragment=decode(detail.get('meaning'))
+        if g['reason']=='unknown_effect_outcome':
+            # Possible impacts concern current state, not whether an observed
+            # action happened, nor the identities/categories of its participants.
+            footprint={(decode(row['subject']),row['dimension']) for row in detail['footprint']}
+            state_terms=list(current_state_terms(node))
+            addresses=set(needed);unbound=False
+            for term in state_terms:
+                r=dict(term.roles);ref=r.get('subject');slot=r.get('dimension') if term.predicate=='state' else 'location' if term.predicate=='in' else 'owner'
+                if isinstance(ref,Ref) and isinstance(slot,str):addresses.add((ref,slot))
+                else:unbound=True
+            touched={address for address in addresses if address in footprint or (address[0],'*') in footprint}
+            if not state_terms and not needed and projection:reason='outcome_not_required_for_reported_fact'
+            elif not unbound and not touched:reason='disjoint_possible_effects'
+            elif not unbound and projection and touched:
+                boundary=(g['step'],detail['phase']);claim=detail['claim']
+                def fresh(address):
+                    return any(tr in trace and ((world.traces[tr].step,world.traces[tr].phase)>boundary or world.traces[tr].dependencies[:1]==(claim,))
+                               for _,tr in world.values(*address,at)+world.exclusions(*address,at))
+                if all(fresh(address) for address in touched):reason='later_grounded_state'
+        from .nominals import grounded_head
+        if detail.get('retained_trace'):
+            if detail['retained_trace'] in settled:reason='retained_meaning_grounded_by_source'
+        elif grounded_head(world,g,at):reason='head_grounded_by_source'
+        from .relational import gap_resolved
+        if gap_resolved(world,g,at):reason='relation_grounded_by_source'
+        elif g['reason']=='open_relational_grounding' and isinstance(body,Atom) and body.predicate in {'isa','function_action'} and projection:
+            # The retained gap concerns the operand of a scoped description,
+            # not a classification or an asserted effect.
+            reason='descriptive_operand_not_required_for_requested_projection'
+        # A repaired fragment may change the antecedent of a later pronoun.
+        stable_discourse=not any(t['step']>g['step'] and any(str(x).startswith('discourse:') for x in t['interpretation']) for t in trace.values())
+        if g['reason'].startswith(('unresolved_fragment:definition_body:','unresolved_fragment:definition_condition:')) and isinstance(fragment,Atom) and fragment.predicate=='definition' and isinstance(body,Atom) and body.predicate=='isa' and projection:
+            reason='definition_body_not_required_for_explicit_classification'
+        if isinstance(node,Atom) and node.predicate=='isa' and projection and isinstance(subject,Ref) and subject.sort=='kind':
+            # A function is a scoped description, not a condition on the
+            # independently asserted category. Require the same source and
+            # an explicit positive classification of the requested kind.
+            from .situations import grounded_subtrees
+            def bare(n):
+                while isinstance(n,Atom) and n.predicate=='qualified':n=dict(n.roles)['content']
+                return n
+            classified=any(isinstance(n,Atom) and n.predicate=='isa' and dict(n.roles).get('subject')==subject for n in (bare(part) for part,_ in grounded_subtrees(fragment)))
+            local=any(t.get('input')==g['input'] for t in trace.values())
+            scoped_gap=any(a.predicate=='function' and any(c.predicate in {'unresolved_fragment','unresolved_action','unresolved_property'} and dict(c.roles).get('surface')==detail.get('surface') for c in atoms(dict(a.roles).get('content'))) for a in atoms(fragment))
+            if classified and local and scoped_gap:reason='function_body_not_required_for_explicit_classification'
+        if isinstance(node,Form) and node.op=='request' and isinstance(fragment,Form) and fragment.op=='request' and projection:
+            from .situations import grounded_subtrees
+            if any(semantic_key(n)==semantic_key(node) for n,_ in grounded_subtrees(fragment)):
+                reason='requested_action_independent_of_unresolved_purpose'
+        if eligible and stable_discourse:
+            if g['reason'].startswith('unknown_action:') and (
+                    isinstance(fragment,Form) and fragment.op in scope_ops or
+                    isinstance(fragment,Atom) and fragment.predicate in {'goal','inquiry','modal_unspecified'}):
+                reason='nonasserting_scope'
+            elif g['reason'].startswith(('unresolved_effect_input:','effect_constraint:')) and isinstance(fragment,Atom):
+                spec=world.seed['frames'].get(fragment.predicate);r=dict(fragment.roles)
+                if spec and set(r)==set(spec['roles']):
+                    footprint={(r[role],slot) for role,slot,_ in spec['effects']}
+                    if footprint.isdisjoint(needed):reason='disjoint_declared_effects'
+            elif (g['reason'].startswith('unknown_action:') and isinstance(fragment,Atom)
+                  and fragment.predicate=='unresolved_action' and world.chronological
+                  and body.predicate=='state' and not free_vars(node)
+                  and world.traces[world.entities[subject].introduction].step<g['step']
+                  and all(t['step']>g['step'] and t['rule']=='source_meaning' for t in trace.values())):
+                # A later explicit observation of the already identified state
+                # supersedes an earlier unknown action, not its historical truth.
+                reason='later_direct_state_observation'
+        entry={'input':g['input'],'step':g['step'],'gap':g['reason']}
+        if reason:result['irrelevant'].append({**entry,'reason':reason})
+        else:result['blocking'].append(entry)
+    return result

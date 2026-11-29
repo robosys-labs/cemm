@@ -1,0 +1,576 @@
+--- a/cemm_grounded/audit.py
++++ b/cemm_grounded/audit.py
+@@ -93,6 +93,17 @@
+                     source=situation_source(world,ref,t.step)
+                     if not source or 'meaning_reference:'+source not in t.interpretation:
+                         errors.append('invalid_situation_designation')
++            # Independently check the structural identity of the described
++            # role; a later type lesson cannot repair a misbound receipt.
++            binding=relation.get('participant_binding')
++            if binding:
++                content=state.get(binding['meaning']);slot=state.get(binding['role']);owner=state.get(binding['bearer'])
++                schema=world.seed['frames'].get(content.predicate,{}) if isinstance(content,Atom) else {}
++                operands=dict(content.roles) if isinstance(content,Atom) else {}
++                if (set(state)!=set(relation['roles']) or not schema or not isinstance(slot,Ref)
++                        or slot.sort!='role' or slot.name not in schema['roles'] or schema['roles'][slot.name]=='meaning'
++                        or operands.get(slot.name)!=owner or not role_shape(schema,operands)):
++                    errors.append('invalid_participant_description')
+             domain_spec=relation.get('state_domain')
+             if domain_spec:
+                 domain=state.get(domain_spec['role']);owner=state.get(domain_spec['bearer'])
+--- a/cemm_grounded/concepts.py
++++ b/cemm_grounded/concepts.py
+@@ -793,9 +793,15 @@
+             if isinstance(part,Atom) and part.predicate in world.seed['frames']:
+                 row['rehearsal']=interaction(world,part)
+             recovered.append(row)
++    from .relational import active_gaps,owned_description_rows,gap_resolved
+     from .nominals import grounded_head
+-    for gap in world.gaps:
+-        if gap['detail'].get('retained_trace') in settled or not gap['detail'].get('retained_trace') and grounded_head(world,gap):continue
++    descriptions=[]
++    for tr,root in retained_sources(world,world.step):
++        for part,deps,_ in owned_description_rows(world,root,(tr,),world.step):
++            if ref in references(dict(part.roles)['content']):
++                descriptions.append({'input':world.traces[tr].input_id,'meaning':encode(part),'evidence':list(deps)})
++    for gap in active_gaps(world):
++        if gap['detail'].get('retained_trace') in settled or not gap['detail'].get('retained_trace') and (grounded_head(world,gap) or gap_resolved(world,gap)):continue
+         if ref in references(decode(gap['detail'].get('meaning'))):
+             gaps.append({'input':gap['input'],'reason':gap['reason'],'detail':gap['detail']})
+     gaps.extend({'input':g['input'],'reason':g['reason'],'detail':g['detail']} for _,g in role_conflicts(world) if g['detail']['entity']==ref.name)
+@@ -803,7 +809,7 @@
+             'types':[{'kind':encode(k),'evidence':list(proof),
+                       'status':'supported' if kind_evidence(world,ref,k.name,world.step)[0] is True else 'disputed'} for k,proof in paths.items()],
+             'role_requirements':role_requirements(world,ref),
+-            'source_meanings':rows,'recovered_meanings':recovered,'open_dependencies':gaps,
++            'source_meanings':rows,'recovered_meanings':recovered,'scoped_descriptions':descriptions,'open_dependencies':gaps,
+             'scope':'session-relative','actual_entity':False}
+ 
+ 
+@@ -832,12 +838,19 @@
+         if isinstance(n,Ref):return n.sort not in {'entity','event','agent','situation'}
+         if isinstance(n,Atom):
+             roles=dict(n.roles)
+-            return (n.predicate not in {'inquiry','designation','goal','occurred'}
++            return (n.predicate not in {'inquiry','goal','occurred'}
++                    and (n.predicate!='designation' or attached)
+                     and not (n.predicate=='qualified' and roles.get('occurrence'))
+                     and all(safe(v) for v in roles.values()))
+         if isinstance(n,Form):return n.op not in {'past','request','question'} and all(safe(v) for v in n.args) and safe(n.domain)
+         return True
+-    return safe(node) and any(a.predicate=='unresolved_nominal' for a in atoms(node)) and not any(a.predicate in {'unresolved_action','unresolved_fragment','unresolved_property'} for a in atoms(node))
++    predicates={a.predicate for a in atoms(node)}
++    nominal='unresolved_nominal' in predicates and not predicates.intersection({'unresolved_action','unresolved_fragment','unresolved_property'})
++    # Retain a scoped participant graph even when its governing action is
++    # unknown. Recovery cannot promote that action; only licensed descriptions
++    # of its operands may be projected until the missing relation is resolved.
++    attached='unresolved_action' in predicates and bool(predicates.intersection({'participant_description','located'})) and not predicates.intersection({'unresolved_fragment','unresolved_property'})
++    return safe(node) and (nominal or attached)
+ 
+ 
+ def settle_nominals(world, node, graph, at):
+--- a/cemm_grounded/core_seed.json
++++ b/cemm_grounded/core_seed.json
+@@ -2145,10 +2145,22 @@
+   },
+   "relations": {
+     "example_of": {
+-      "roles": {"subject": "sort:kind", "kind": "sort:kind", "frequency": "sort:frequency"},
++      "roles": {
++        "subject": "sort:kind",
++        "kind": "sort:kind",
++        "frequency": "sort:frequency"
++      },
+       "returns": "entity",
+-      "classification": ["subject", "kind"],
+-      "role_values": {"frequency": ["common", "unspecified"]}
++      "classification": [
++        "subject",
++        "kind"
++      ],
++      "role_values": {
++        "frequency": [
++          "common",
++          "unspecified"
++        ]
++      }
+     },
+     "property_of": {
+       "roles": {
+@@ -2330,7 +2342,8 @@
+           "on",
+           "at"
+         ]
+-      }
++      },
++      "grounding_required": true
+     },
+     "illustration": {
+       "roles": {
+@@ -2655,6 +2668,23 @@
+       },
+       "returns_from": "subject",
+       "grounding_required": true
++    },
++    "participant_description": {
++      "roles": {
++        "subject": "entity",
++        "content": "meaning",
++        "role": "sort:role"
++      },
++      "returns_from": "subject",
++      "grounding_required": true,
++      "describes_roles": [
++        "content"
++      ],
++      "participant_binding": {
++        "bearer": "subject",
++        "meaning": "content",
++        "role": "role"
++      }
+     }
+   },
+   "property_programs": {
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -546,6 +546,13 @@
+                 except Gap:pass
+             if len(rest)>2 and rest[1]=='by' and rest[0] in self.w.seed.get('passive_forms',[]):
+                 return self.passive(s,rest[0],tail[2:],text,query,scoped,head in {'was','were'})
++            if (not query and not self.w.chronological and head in {'is','are'} and len(rest)>2
++                    and rest[1]=='by' and rest[0].endswith('ed') and rest[0] not in self.w.forms
++                    and rest[0] not in self.w.seed['properties']):
++                from .grounding import conceptual_operand
++                if conceptual_operand(self.w,s) and self.nominal_boundary(tail[2:],open_label=True):
++                    agent=self.np(tail[2:],text,concept=True,as_kind=True,allow_new=False,allow_label=True)
++                    return atom('unresolved_action',surface=rest[0],subject=agent,object=s)
+             if len(rest)==1 and rest[0] in self.w.seed.get('agentless_passives',{}):
+                 frame=self.w.seed['agentless_passives'][rest[0]];spec=self.w.seed['frames'][frame]
+                 if set(spec['roles'])!={'subject','object'}:raise Gap('passive_roles_unresolved')
+@@ -567,7 +574,11 @@
+             # unknown free adjective still requires its own meaning.
+             if len(rest)==1 and not self.w.chronological and not self.w.candidates(rest[0]):
+                 from .concepts import attestation
+-                if attestation(self.w,Ref(rest[0],'kind')):
++                category=self.nominal_head(rest[0])
++                # A grounded plural complement under plural copula supplies
++                # a category, not an unknown state adjective.
++                if (attestation(self.w,Ref(rest[0],'kind')) or head=='are' and category!=rest[0]
++                        and (category in self.w.seed['kinds'] or Ref(category,'kind') in self.w.kind_edges())):
+                     return self.nominal_classification(s,tail,text,query)
+             if rest[0]=='in':return atom('in',subject=s,object=self.np(tail[1:],text,expected='place',query=query,allow_new=not scoped))
+             if rest[0] in ARTICLE:
+@@ -747,7 +758,8 @@
+         for chunk in chunks:
+             if not chunk:raise Gap('passive_agent_missing')
+             other=chunk[0].lower()=='other';chunk=chunk[1:] if other else chunk
+-            generic=isinstance(patient,Ref) and patient.sort=='kind' and not past and bool(chunk) and not all(w[:1].isupper() for w in chunk)
++            from .grounding import conceptual_operand
++            generic=conceptual_operand(self.w,patient) and not past and bool(chunk) and not all(w[:1].isupper() for w in chunk)
+             agent=self.np(chunk,text,expected=spec['roles']['subject'],query=query,as_kind=generic,allow_new=not scoped,concept=generic)
+             if other:
+                 if not generic or len(prior)!=1 or not isinstance(agent,Ref) or prior[0].sort!='kind':raise Gap('other_group_unresolved')
+@@ -981,7 +993,18 @@
+         if len(low)==1 and low[0] in PRONOUN:return True
+         marked=low[0] in ARTICLE
+         bare=low[1:] if marked else low
+-        if not bare or len(bare)>4:return False
++        if not bare:return False
++        if not self.w.chronological and len(bare)<=10:
++            markers={'in','on','at'}|set(self.w.seed.get('nominal_participant_markers',{}))
++            cuts=[i for i,w in enumerate(low) if 0<i<len(low)-1 and w in markers]
++            passive=[i for i,w in enumerate(low[:-1]) if i>0 and w in self.w.seed.get('passive_forms',()) and low[i+1]=='by' and i+2<len(low)]
++            if len(cuts)==1 and not passive:
++                i=cuts[0]
++                if self.nominal_boundary(words[:i],open_label=open_label) and self.nominal_boundary(words[i+1:],open_label=True):return True
++            if len(passive)==1 and not cuts:
++                i=passive[0]
++                if self.nominal_boundary(words[:i],open_label=open_label) and self.nominal_boundary(words[i+2:],open_label=True):return True
++        if len(bare)>4:return False
+         label=' '.join(bare[:-1]+[self.nominal_head(bare[-1],singular_marked=low[0] in {'a','an'})])
+         if label in self.w.seed['kinds'] or Ref(label,'kind') in self.w.kind_edges() or self.w.candidates(label):return True
+         if not self.w.chronological:
+@@ -1030,7 +1053,7 @@
+             parts=phrase.split()
+             for j in range(len(low)-len(parts)+1):
+                 if low[j:j+len(parts)]==parts:owned.update(range(j,j+len(parts)))
+-        for i in range(1,min(len(words),6)):
++        for i in range(1,min(len(words),12)):
+             if i in owned:continue
+             head=low[i];tail=words[i+1:]
+             if (not head.isalpha() or head in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN|{'not'}
+@@ -1110,9 +1133,17 @@
+                     roles['attachment']=atom('marked_argument',marker=tail[i].lower(),value=value)
+                     self.w.__dict__.update(trial.__dict__)
+                     return atom('unresolved_action',surface=head,**roles)
+-                generic=isinstance(s,Ref) and s.sort=='kind' and not self.w.chronological
++                from .grounding import conceptual_operand
++                generic=conceptual_operand(self.w,s) and not self.w.chronological
+                 roles['object']=self.operand(operand,text,key='object',binders=binders,owner=s,
+                     query=query,scoped=scoped,as_kind=generic,concept=generic,allow_label=True)
++                # A post-verbal spatial PP may describe the action or the
++                # object. Keep the marker unowned until the missing action's
++                # semantics or a clarification selects its role.
++                value=roles['object']
++                if not query and not self.w.chronological and isinstance(value,Atom) and value.predicate=='located' and dict(value.roles)['relation']==Ref('in','spatial'):
++                    location=dict(value.roles);roles['object']=location['subject']
++                    roles['attachment']=atom('marked_argument',marker='in',value=location['location'])
+                 if state_tail:roles['condition']=self.pred(roles['object'],['is']+tail[-n:],text,query,True)
+             return self.bind_arguments(atom('unresolved_action',surface=head,**roles),binders)
+ 
+@@ -1215,6 +1246,15 @@
+             pos=stop
+         if pos!=len(tail):raise Gap('unconsumed_action_arguments:'+frame)
+         node=atom(frame,**roles);self.w.check_frame(node)
++        if not query and not self.w.chronological and not binders:
++            from .situations import qualified
++            for role,value in roles.items():
++                if role=='subject' or not isinstance(value,Atom) or value.predicate!='located':continue
++                loc=dict(value.roles)
++                if loc['relation']!=Ref('in','spatial') or not isinstance(loc['location'],Ref):continue
++                alternate=qualified(atom(frame,**{**roles,role:loc['subject']}),place=loc['location'])
++                return atom('unresolved_fragment',subject=s,content=node,alternative=alternate,
++                            surface=' '.join(str(w) for w in tail),reason='spatial_attachment_ambiguous')
+         return self.bind_arguments(node,binders)
+     def decode(self,text,query=False):
+         if getattr(self.w,'language_adapter','en')=='native':
+@@ -1514,7 +1554,8 @@
+                 # subjects and explicit concept operands. Evidence from its
+                 # contract licenses scope; capitalization alone does not.
+                 descriptor=None
+-                if (not query and not trial.chronological and low[0] not in ARTICLE|PRONOUN
++                structured_subject=low[0]=='the' and any(w in {'in','on','at','by'}|set(trial.seed.get('nominal_participant_markers',{})) for w in low[1:cut])
++                if (not query and not trial.chronological and (low[0] not in ARTICLE|PRONOUN or structured_subject)
+                         and low[cut] not in trial.seed['completed_forms']
+                         and not trial.candidates(' '.join(low[:cut]))
+                         and not all(w[:1].isupper() for w in words[:cut])):
+@@ -1525,7 +1566,7 @@
+                         from .nominals import shape, is_pending
+                         if is_pending(candidate) and literal_classification:
+                             is_kind=True
+-                        elif isinstance(candidate,Atom) and (is_pending(candidate) or report(nominal_trial,candidate)[0] is True):
++                        elif isinstance(candidate,Atom) and (is_pending(candidate) or report(nominal_trial,candidate)[0] is True or candidate.predicate in {'participant_description','located'} and report(nominal_trial,candidate)[0] is not False):
+                             descriptor=candidate;trial.__dict__.update(nominal_trial.__dict__)
+                         elif isinstance(candidate,Ref):
+                             structure=shape(trial.seed,candidate.name)
+--- a/cemm_grounded/language_en.json
++++ b/cemm_grounded/language_en.json
+@@ -650,12 +650,19 @@
+     "detected",
+     "cooled"
+   ],
+-  "example_qualifiers": {"common": "common"},
++  "example_qualifiers": {
++    "common": "common"
++  },
+   "classification_examples": {
+-    "example": "singular", "examples": "plural"
++    "example": "singular",
++    "examples": "plural"
+   },
+   "nominal_resource_modifiers": {
+-    "electric": {"resource": "electricity", "domain": "device", "frame": "use"}
++    "electric": {
++      "resource": "electricity",
++      "domain": "device",
++      "frame": "use"
++    }
+   },
+   "nominal_modifiers": {
+     "scientific": "domain",
+@@ -2768,5 +2775,12 @@
+         "into"
+       ]
+     }
++  },
++  "nominal_participant_markers": {
++    "from": {
++      "frame": "originate",
++      "bearer": "subject",
++      "complement": "source"
++    }
+   }
+ }
+--- a/cemm_grounded/reading.py
++++ b/cemm_grounded/reading.py
+@@ -22,7 +22,7 @@
+     """
+     if not words:return None
+     low=[w.lower() for w in words]
+-    def nominal(tokens):
++    def nominal(tokens, *, open_handle=False):
+         generic=as_kind
+         if not generic and not g.w.chronological:
+             try:
+@@ -30,6 +30,11 @@
+                 named=any(e.label==' '.join(w.lower() for w in tokens) and e.display for e in g.w.entities.values())
+                 generic=not named and (label in g.w.seed['kinds'] or Ref(label,'kind') in g.w.kind_edges())
+             except Gap:pass
++        if open_handle and not g.w.chronological and g.nominal_boundary(tokens,open_label=True):
++            # A delimited noun may be an ungrounded conceptual handle. The
++            # native relation supplies a requirement, never a taxonomy fact.
++            return g.np(tokens,text,query=query,concept=True,as_kind=True,
++                        allow_new=False,allow_label=True)
+         return g.np(tokens,text,query=query,concept=True,as_kind=generic,
+                     allow_new=allow_new,relation=relation)
+     def examples(tokens):
+@@ -84,6 +89,18 @@
+                 return atom('restricted',subject=owner,content=body)
+             except Gap:
+                 g.w.__dict__.update(before.__dict__);raise
++        # Reduced passive describes a participant in a native frame, not
++        # a completed event. Explicit role ownership is validated natively.
++        passives=[i for i in range(1,len(words)-2) if low[i] in g.w.seed.get('passive_forms',()) and low[i+1]=='by']
++        if passives:
++            if len(passives)!=1:raise Gap('nominal_passive_attachment_ambiguous')
++            i=passives[0];owner=nominal(words[:i],open_handle=True)
++            frame=g.w.forms[low[i]];spec=g.w.seed['frames'][frame]
++            if set(spec['roles'])!={'subject','object'}:raise Gap('nominal_passive_roles_unresolved')
++            agent=nominal(words[i+2:],open_handle=True)
++            body=atom(frame,subject=agent,object=owner)
++            g.w.check_frame(body)
++            return atom('participant_description',subject=owner,content=body,role=Ref('object','role'))
+         # A reduced relative owns the complete preceding nominal, including
+         # its alternatives. The predicate is described, never performed.
+         candidates=[]
+@@ -126,11 +143,17 @@
+             return atom('alternatives' if op=='or' else 'collection',content=Form(op,tuple(atom('member',subject=nominal(chunk)) for chunk in chunks)))
+     # These are descriptive restrictions, not updates to a scene's location.
+     if not g.w.chronological and (as_kind or not allow_new):
+-        cuts=[i for i in range(1,len(words)-1) if low[i] in {'on','at'}]
++        markers=g.w.seed.get('nominal_participant_markers',{})
++        cuts=[i for i in range(1,len(words)-1) if low[i] in {'in','on','at'}|set(markers)]
+         if len(cuts)>1:raise Gap('nominal_location_attachment_ambiguous')
+         if cuts:
+             i=cuts[0]
+-            return atom('located',subject=nominal(words[:i]),location=nominal(words[i+1:]),relation=Ref(low[i],'spatial'))
++            marker=low[i];owner=nominal(words[:i],open_handle=True);other=nominal(words[i+1:],open_handle=True)
++            if marker in markers:
++                rule=markers[marker];body=atom(rule['frame'],**{rule['bearer']:owner,rule['complement']:other})
++                g.w.check_frame(body)
++                return atom('participant_description',subject=owner,content=body,role=Ref(rule['bearer'],'role'))
++            return atom('located',subject=owner,location=other,relation=Ref(marker,'spatial'))
+     # Seeded nominal relations give familiar modifiers their native operand
+     # structure. These descriptors stay inside the enclosing meaning scope.
+     if descriptive:
+--- a/cemm_grounded/relational.py
++++ b/cemm_grounded/relational.py
+@@ -190,6 +190,32 @@
+         bearer=roles[state_condition['bearer']];condition=roles[state_condition['role']]
+         if not isinstance(condition,Var) and condition_bearer(condition)!=bearer:
+             invalid=True;missing.append({'role':state_condition['role'],'expected':'state of the same bearer','status':'incompatible'})
++    binding=spec.get('participant_binding')
++    if binding:
++        from .transitions import role_shape, role_types
++        body=roles[binding['meaning']];slot=roles[binding['role']];owner=roles[binding['bearer']]
++        frame=world.seed['frames'].get(body.predicate,{}) if isinstance(body,Atom) else {}
++        operands=dict(body.roles) if isinstance(body,Atom) else {}
++        if (not frame or not isinstance(slot,Ref) or slot.sort!='role'
++                or slot.name not in frame['roles'] or frame['roles'][slot.name]=='meaning'
++                or operands.get(slot.name)!=owner or not role_shape(frame,operands)):
++            invalid=True;missing.append({'role':binding['meaning'],'expected':'native frame with the specified bearer in its declared role','status':'incompatible'})
++        else:
++            for r,expected in role_types(frame).items():
++                if r not in operands:continue
++                operand=operands[r];nested=contract(world,operand)
++                if nested:
++                    state,proof=result_evidence(world,nested,dict(operand.roles),expected,at)
++                    actual,proof2,_=report(world,operand,at,depth+1);proof+=proof2
++                    if actual is False:state=False
++                    elif actual is None and state is True:state=None
++                else:state,proof=kind_evidence(world,operand,expected,at)
++                deps.extend(proof)
++                if state is not True:
++                    invalid|=state is False
++                    missing.append({'role':r,'operand':encode(operand),'expected':expected,'status':'incompatible' if state is False else 'unknown'})
++            if any(operands.get(a)==operands.get(b) for a,b in frame.get('distinct',()) if a in operands and b in operands):
++                invalid=True;missing.append({'role':binding['meaning'],'expected':'distinct participants','status':'incompatible'})
+     state_domain=spec.get('state_domain')
+     if state_domain:
+         owner=roles[state_domain['bearer']];domain=roles[state_domain['role']]
+@@ -415,12 +441,53 @@
+             yield from description_operands(world,value,depth+1)
+ 
+ 
++def owned_description_rows(world,context,traces,at):
++    """Source-backed descriptions of typed roles, not free-standing facts.
++
++    Visit only positive descriptive clauses and their explicitly owned
++    operands. The original parent is retained as context even when its
++    predicate is unknown; no uncertain action or actual event is projected.
++    """
++    from .grounding import conceptual_operand
++    from .reasoning import free_vars
++    from .transitions import role_types
++    def leaves(node):
++        if isinstance(node,Atom) and node.predicate=='qualified':
++            r=dict(node.roles)
++            if r.get('occurrence') is False:yield from leaves(r['content'])
++        elif isinstance(node,Form) and node.op=='and':
++            for child in node.args:yield from leaves(child)
++        elif isinstance(node,Atom) and (node.predicate=='unresolved_action' or node.predicate in world.seed['frames']):yield node
++    def owned(value,depth=0):
++        if depth>16 or not isinstance(value,Atom):return
++        spec=contract(world,value) or {};roles=dict(value.roles)
++        if value.predicate in {'participant_description','located'} and conceptual_operand(world,value) and not free_vars(value):
++            yield value
++        if 'returns_from' in spec:yield from owned(roles.get(spec['returns_from']),depth+1)
++    seen=set()
++    for leaf in leaves(context):
++        spec=world.seed['frames'].get(leaf.predicate)
++        types=role_types(spec) if spec else {'subject':'entity','object':'entity'}
++        for role,value in leaf.roles:
++            if role not in types or types[role] in {'meaning','reference'} or types[role].startswith('sort:'):continue
++            for term in owned(value):
++                if term in seen:continue
++                seen.add(term)
++                state,deps,_=description_report(world,term,at)
++                if state is not True:continue
++                # This row means the source describes this participant,
++                # not that a predicate in that description is universally true.
++                yield atom('described_part',content=term,context=context),tuple(dict.fromkeys(traces+deps)),'owned_source_description'
++
++
+ def validate_projection(world,rows,at):
+     """Project typed descriptions only with evidence for their operands.
+     Incomplete definitions retain independently known scoped components.
+     """
+     for content,traces,rule in rows:
+         state,deps,_=description_report(world,content,at)
++        if state is not False:
++            yield from owned_description_rows(world,content,traces,at)
+         if state is True:
+             yield content,tuple(dict.fromkeys(traces+deps)),rule if not deps else 'grounded_relation:'+rule
+             spec=contract(world,content) or {}
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/29'
++    PROFILE = 'grounded-episode/30'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+--- a/cemm_grounded/world.py
++++ b/cemm_grounded/world.py
+@@ -216,6 +216,13 @@
+                 retained_trace=self.trace(text,'retained_meaning')
+                 self.interpretation_refs.remove(marker)
+         for a in dict.fromkeys(atoms(node)):
++            if retained_trace and a.predicate in {'participant_description','located'}:
++                from .relational import description_report
++                state,_,missing=description_report(self,a)
++                if state is None and missing:
++                    detail={'meaning':encode(a),'missing':missing,'target':digest([self.input_id,encode(a)]),'source_context':encode(node)}
++                    if not any(g['detail'].get('target')==detail['target'] for g in self.gaps):
++                        self.gaps.append({'step':self.step,'input':self.input_id,'text':text,'reason':'open_relational_grounding','detail':detail})
+             if a.predicate=='unresolved_nominal':
+                 from .nominals import retain_pending
+                 retain_pending(self,node,a,text)
+@@ -237,6 +244,7 @@
+             fragment={'meaning':encode(node),'surface':surface,'candidates':candidates,
+                       'participants':{k:encode(v) for k,v in roles.items()},'result_interpretations':result_candidates(self,roles),'input':self.input_id}
+             fragment['target']=digest(fragment)
++            if retained_trace:fragment['retained_trace']=retained_trace
+             self.gaps.append({'step':self.step,'input':self.input_id,'text':text,
+                               'reason':'unknown_action:'+surface,'detail':fragment})
+ 
+@@ -666,6 +674,11 @@
+                    for part in frame_projections(self.seed,node))
+         from .relational import validate_projection
+         out=validate_projection(self,out,at)
++        from itertools import chain
++        from .concepts import retained_sources
++        from .relational import owned_description_rows
++        out=chain(out,(row for tr,raw in retained_sources(self,at)
++                       for row in owned_description_rows(self,raw,(tr,),at)))
+         # Root identifiers are projections; trace dependencies are kept separately.
+         roots=[]; provenance={}
+         for i,(node,tr,rule) in enumerate(out):
+--- /dev/null
++++ b/evaluation/participant_transfer30.py
+@@ -0,0 +1,35 @@
++"""Constructed participant-description recovery after runtime freeze; not external prose."""
++import json,random,sys,inspect,hashlib
++from pathlib import Path
++from cemm_grounded import Engine,Ref,atom
++from cemm_grounded.model import encode
++from cemm_grounded.inspection import source_coverage
++from diagnose21 import source_reasoner,check
++K=lambda n:Ref(n,'kind')
++rng=random.Random(302026)
++def label():return 'z'+''.join(rng.choice('abcdefghijklmnopqrstuvwxyz') for _ in range(7))+'a'
++def owned(b,content,role):return atom('participant_description',subject=K(b),content=content,role=Ref(role,'role'))
++def case(mode,index):
++    name=label()
++    if mode=='origin':
++        base,category=[('water','river'),('air','room'),('heat','machine'),('water','container')][index]
++        rel=atom('originate',subject=K(base),source=K(name));operand=owned(base,rel,'subject');text=f'{base.capitalize()} from a {name} travels through space.';q=atom('motion',subject=operand,route=K('space'));foil=rel
++    elif mode=='production':
++        base,verb,category=[('heat','produced','device'),('water','created','machine'),('heat','created','machine'),('water','produced','device')][index]
++        rel=atom('produce' if verb=='produced' else 'create',subject=K(name),object=K(base));operand=owned(base,rel,'object');text=f'{base.capitalize()} {verb} by a {name} travels through space.';q=atom('motion',subject=operand,route=K('space'));foil=rel
++    else:
++        base,category=[('battery','vehicle'),('device','room'),('machine','building'),('container','room')][index]
++        operand=atom('located',subject=K(base),location=K(name),relation=Ref('in','spatial'));text=f'A {base} in a {name} becomes hot.';q=atom('acquire_state',subject=operand,condition=atom('state',subject=operand,dimension='hot',value=True));foil=atom('state',subject=K(base),dimension='hot',value=True)
++    definition=f'A {name} is a {category}.'
++    with Engine() as e:
++        reads=[]
++        for t in (text,definition):
++            reads.append({'text':t,'before':source_coverage(e.w,t)});e.read(t)
++            if t==text:initial=e.ask_meaning(q);gaps_before=list(e.w.gaps)
++        a=e.ask_meaning(q);evidence={t['input'] for t in a.get('trace',{}).values() if t['rule'] in ('source_meaning','retained_meaning')};positive=check(e,q,source_reasoner(e,'u1r1'));f=e.ask_meaning(foil);no_actual=not(e.w.entities or e.w.events or e.lessons);sim=e.simulate_interaction(q);e.withdraw(2);revoked=e.ask_meaning(q)['status']!='supported'
++        obligations={'initially_unproved':initial['status']!='supported','complete_source_proof':positive['source_support'] and positive['complete_verified'] and {'u1r1','u2r1'}<=evidence,'foil_not_supported':f['status'] not in ('supported','conflict'),'compatible_rehearsal':sim['status']=='compatible','no_actual_instances_or_lessons':no_actual,'withdrawal_revokes':revoked}
++        return dict(mode=mode,reads=reads,query=encode(q),foil=encode(foil),gaps_before=gaps_before,positive=positive,source_inputs=sorted(evidence),simulation=sim,obligations=obligations,passed=all(obligations.values()))
++rows=[case(m,i) for m in ('origin','production','location') for i in range(4)]
++cov=[r['before'] for row in rows for r in row['reads']];s={'sessions':len(rows),'passed':sum(r['passed'] for r in rows),'by_mode':{m:sum(r['passed'] for r in rows if r['mode']==m) for m in ('origin','production','location')},'words':sum(c['word_count'] for c in cov),'available':sum(c['available_words'] for c in cov),'content_words':sum(c['nonfunction_words'] for c in cov),'content_available':sum(c['available_nonfunction_words'] for c in cov)}
++result={'profile':Engine.PROFILE,'evaluation':'constructed nonce-label recovery; native participant_description introduced in M30, thus cross-version capability comparison rather than representation-independent comprehension measure','runtime_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path(inspect.getfile(Engine)).parent.iterdir()) if p.suffix in {'.py','.json'}},'summary':s,'rows':rows}
++Path(sys.argv[1]).write_text(json.dumps(result,ensure_ascii=False,indent=2,default=encode)+'\n');print(s);print('failures',[(r['mode'],r['reads'][0]['text'],r['obligations']) for r in rows if not r['passed']])
+--- /dev/null
++++ b/tests/test_participant_descriptions30.py
+@@ -0,0 +1,44 @@
++"""Native participant descriptions must remain owned, revisable and source-backed."""
++import unittest
++from cemm_grounded import Engine,Ref,Var,Form,atom
++from cemm_grounded.relational import description_report
++from test_relational_models27 import snapshot
++K=lambda n:Ref(n,'kind')
++def owned(b,c,role):return atom('participant_description',subject=K(b),content=c,role=Ref(role,'role'))
++def origin(b,s):return atom('originate',subject=K(b),source=K(s))
++def fragment(b):return atom('described_part',content=b,context=Var('ctx','meaning'))
++def motion(b):return atom('motion',subject=b,route=K('space'))
++def located(b,s):return atom('located',subject=K(b),location=K(s),relation=Ref('in','spatial'))
++class ParticipantDescriptions(unittest.TestCase):
++    def convergence(self,text,definition,q,foil):
++        with Engine() as e:
++            e.read(text);self.assertFalse(e.ask_meaning(q)['proof_verified']);self.assertEqual(e.simulate_interaction(q)['status'],'underdetermined')
++            e.read(definition);a=e.ask_meaning(q);self.assertTrue(e.verify(a));self.assertEqual({t['input'] for t in a['trace'].values() if t['rule'] in ('source_meaning','retained_meaning')},{'u1r1','u2r1'})
++            before=snapshot(e);self.assertEqual(e.simulate_interaction(q)['status'],'compatible');self.assertEqual(before,snapshot(e));self.assertFalse(e.ask_meaning(foil)['proof_verified']);self.assertFalse(e.w.entities or e.w.events)
++            e.withdraw(2);self.assertFalse(e.ask_meaning(q)['proof_verified'])
++    def test_origin_recovery(self):
++        relation=origin('water','narl');self.convergence('Water from a narl travels through space.','A narl is a river.',motion(owned('water',relation,'subject')),relation)
++    def test_passive_recovery(self):
++        relation=atom('produce',subject=K('narl'),object=K('heat'));self.convergence('Heat produced by a narl travels through space.','A narl is a device.',motion(owned('heat',relation,'object')),relation)
++    def test_location_recovery(self):
++        b=located('battery','narl');q=atom('acquire_state',subject=b,condition=atom('state',subject=b,dimension='hot',value=True));self.convergence('A battery in a narl becomes hot.','A narl is a vehicle.',q,atom('state',subject=K('battery'),dimension='hot',value=True))
++    def test_partial_source_origin(self):
++        relation=origin('electricity','solar panels');q=fragment(owned('electricity',relation,'subject'))
++        with Engine() as e:
++            e.read('The electricity from the solar panels charges a battery in the spacecraft.');self.assertFalse(e.ask_meaning(q)['proof_verified']);e.read('Solar panels are devices.');e.read('A spacecraft is a vehicle.')
++            a=e.ask_meaning(q);self.assertTrue(e.verify_support(a));self.assertFalse(e.verify(a));self.assertFalse(e.ask_meaning(relation)['proof_verified']);self.assertFalse(e.ask_meaning(fragment(located('battery','spacecraft')))['proof_verified']);self.assertFalse(e.w.entities or e.w.events);self.assertTrue(any(g['reason']=='unknown_action:charges' for g in e.w.gaps))
++            e.withdraw(2);self.assertFalse(e.ask_meaning(q)['proof_verified'])
++    def test_passive_unknown_main_action(self):
++        relation=atom('create',subject=K('solar arrays'),object=K('power'));q=fragment(owned('power',relation,'object'))
++        with Engine() as e:
++            e.read('Power created by the solar arrays is managed by the power control unit (PCU).');e.read('Power is energy.');e.read('Solar arrays are devices.');a=e.ask_meaning(q);self.assertTrue(e.verify_support(a));self.assertFalse(e.verify(a));self.assertFalse(e.ask_meaning(relation)['proof_verified']);self.assertFalse(e.w.entities or e.w.events);e.withdraw(3);self.assertFalse(e.ask_meaning(q)['proof_verified'])
++    def test_ambiguous_location_not_asserted(self):
++        with Engine() as e:
++            e.read('A person uses a device in a room.');self.assertFalse(e.w.entities or e.w.events or e.w.assertions);self.assertTrue(any('spatial_attachment_ambiguous' in str(g) for g in e.w.gaps));self.assertFalse(e.ask_meaning(fragment(located('device','room')))['proof_verified'])
++    def test_no_universal_projection_under_negation(self):
++        relation=origin('water','river');b=owned('water',relation,'subject')
++        with Engine() as e:
++            e.read('Water from a river does not travel through space.');self.assertFalse(e.ask_meaning(fragment(b))['proof_verified']);self.assertFalse(e.ask_meaning(relation)['proof_verified']);self.assertEqual(e.ask_meaning(motion(b))['status'],'denied')
++    def test_wrong_role_binding(self):
++        with Engine() as e:
++            b=owned('heat',origin('water','river'),'subject');self.assertIs(description_report(e.w,b,e.w.step)[0],False)

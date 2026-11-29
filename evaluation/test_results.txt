@@ -1,0 +1,33 @@
+test_categorical_domain_is_not_a_world_state (test_joint_semantics.JointMeaning.test_categorical_domain_is_not_a_world_state) ... ok
+test_domain_constraints_reject_wrong_bearer_and_values (test_joint_semantics.JointMeaning.test_domain_constraints_reject_wrong_bearer_and_values) ... ok
+test_gloss_is_native_equivalence_not_new_assertion (test_joint_semantics.JointMeaning.test_gloss_is_native_equivalence_not_new_assertion) ... ok
+test_incomplete_condition_does_not_assert_consequence (test_joint_semantics.JointMeaning.test_incomplete_condition_does_not_assert_consequence) ... ok
+test_later_role_resolves_shared_identity (test_joint_semantics.JointMeaning.test_later_role_resolves_shared_identity) ... ok
+test_learning_replays_owned_meaning_hole (test_joint_semantics.JointMeaning.test_learning_replays_owned_meaning_hole) ... ok
+test_lexical_sense_membership_is_not_frame_wide (test_joint_semantics.JointMeaning.test_lexical_sense_membership_is_not_frame_wide) ... ok
+test_restriction_owns_condition (test_joint_semantics.JointMeaning.test_restriction_owns_condition) ... ok
+test_shared_binding_without_unique_solution (test_joint_semantics.JointMeaning.test_shared_binding_without_unique_solution) ... ok
+test_temporal_cataphora_preserves_single_bearer_and_modal_scope (test_joint_semantics.JointMeaning.test_temporal_cataphora_preserves_single_bearer_and_modal_scope) ... ok
+test_ambiguous_situation_not_arbitrarily_named (test_native_convergence.NativeConvergence.test_ambiguous_situation_not_arbitrarily_named) ... ok
+test_designation_owns_real_source_identity (test_native_convergence.NativeConvergence.test_designation_owns_real_source_identity) ... ok
+test_direction_is_not_arrival (test_native_convergence.NativeConvergence.test_direction_is_not_arrival) ... ok
+test_fork_does_not_mutate_live_world (test_native_convergence.NativeConvergence.test_fork_does_not_mutate_live_world) ... ok
+test_intervals_are_unit_aware (test_native_convergence.NativeConvergence.test_intervals_are_unit_aware) ... ok
+test_open_relation_retains_functional_attachment (test_native_convergence.NativeConvergence.test_open_relation_retains_functional_attachment) ... ok
+test_symbolic_scale_is_not_exact_quantity (test_native_convergence.NativeConvergence.test_symbolic_scale_is_not_exact_quantity) ... ok
+test_alias_preserves_polysemy_and_exact_nonenglish_binding (test_semantic_invariants.MeaningInvariants.test_alias_preserves_polysemy_and_exact_nonenglish_binding) ... ok
+test_known_ordered_event_still_writes_state (test_semantic_invariants.MeaningInvariants.test_known_ordered_event_still_writes_state) ... ok
+test_mismatch_rejected_native_and_surface_share_contract (test_semantic_invariants.MeaningInvariants.test_mismatch_rejected_native_and_surface_share_contract) ... ok
+test_native_go_and_transitive_move_distinct (test_semantic_invariants.MeaningInvariants.test_native_go_and_transitive_move_distinct) ... ok
+test_property_hole_preserves_causality (test_semantic_invariants.MeaningInvariants.test_property_hole_preserves_causality) ... ok
+test_report_is_nonasserting_and_read_only (test_semantic_invariants.MeaningInvariants.test_report_is_nonasserting_and_read_only) ... ok
+test_reviewed_learning_reuses_same_native_graph (test_semantic_invariants.MeaningInvariants.test_reviewed_learning_reuses_same_native_graph) ... ok
+test_scope_never_instantiates_embedded_consequence (test_semantic_invariants.MeaningInvariants.test_scope_never_instantiates_embedded_consequence) ... ok
+test_unconfirmed_result_boundary_is_not_fact (test_semantic_invariants.MeaningInvariants.test_unconfirmed_result_boundary_is_not_fact) ... ok
+test_unknown_roles_retained_not_asserted (test_semantic_invariants.MeaningInvariants.test_unknown_roles_retained_not_asserted) ... ok
+test_unsupported_prose_does_not_assert_anchor_relations (test_semantic_invariants.MeaningInvariants.test_unsupported_prose_does_not_assert_anchor_relations) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 2.113s
+
+OK

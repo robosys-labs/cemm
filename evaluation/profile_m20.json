@@ -1,0 +1,243 @@
+{
+  "profile": "grounded-episode/20",
+  "runtime_sha256": {
+    "__init__.py": "918d5481824984aa39f9e96d77dc410625f6507a9b361825a8e59a81f575ae55",
+    "__main__.py": "fa6fafad4d90833499a015e0096d4e6721043bd5ca339507f27f09d504ce359f",
+    "acquisition.py": "765c8bbeb33354a7d1c7e3d91856768f4b6c52fde9b42f69433a8d7bcc8e6c27",
+    "audit.py": "1831d6541e4aad37881a959e997f2d13d46a28d32e0594db04d8922c7ba7c0b4",
+    "clarification.py": "46164b979db257c806a5e9ec835ba5be781746cacbf1181b66117e3f766388fe",
+    "composition.py": "05ae58d439578491ab71480d93201190d44a3dbe833748e7161382acad513cf2",
+    "computation.py": "aea42337dc7790490e35498fe9c0f08921a7acd9fc5b4738435ce1b3f8f4be47",
+    "core_seed.json": "feb8007de60ca5f612a27396621b665d3af9bbd1856003c086d7aa66bad3cf56",
+    "grounding.py": "364132bf15b1aad6cf2854802f3146445f5a9004882f5e8a70de480b065afce0",
+    "hypotheses.py": "3c2364ed6a657f6378df931afd4fa431aedf6cdb008e4c66db2631b93a3d24de",
+    "inspection.py": "7fd8f871b43341b119f3544fa97a805d244524b8a7b13dd13e06869af6aedd1f",
+    "language.py": "e1459ad0dbbe558b8449db8ec7f6341e3227c0b5ffee8c0ab8564a703c8c5927",
+    "language_en.json": "282df14e4d231bedf889b6899570c4c17632df9a016d2fd899c293521467ee5e",
+    "model.py": "0aff86e43fbcc4eb343b1bc0362983c6ec81252c5e32e07ef9e429c25b15636f",
+    "native_pieces.py": "b3cc29a363b0530c52fbc6d57288177147227bafb00f646087bc452217933c42",
+    "nominals.py": "5d98fd6a0f25582c74f4d8087c07a038f0fbd5a269edb7d887b9b6a27c33b6e8",
+    "quantities.py": "8bc056542aae1d077b992195a426b897365cc6c0411f969e91ac81296ae3c06f",
+    "reading.py": "1d2a42575a77cacb374cd60f9638791fb097e956467ce6acffe7378d88138b41",
+    "reasoning.py": "b216950d1c7938f909b64012af8feb09b14a267e100872a480e128bfed3199db",
+    "relational.py": "d219705015c62acbd4654dd1b4363b85462d9be4348ca28c24f21a06b219152e",
+    "seed.py": "1d50cdf412110cd0239552df9fb13a32304c928fd8501e46b67c8d8b4306a328",
+    "session.py": "bd7382a092089f328789c044a60ebfee5c230d485facab3079debf7188b90740",
+    "situations.py": "042896584b575eb94e239541a7d64c2931ef293b21469cddc516745917944d31",
+    "transitions.py": "4e2abff33596a6ecf5b39ea2fd0ccf3cf0526c57685034d5fa75cf5a09d28dfb",
+    "world.py": "7ff527f6bd4726fa5c97755790de2f2db9460e044b0b1db2e5e52df43fa2701c"
+  },
+  "evaluator_sha256": "20e1ca63880bce070b88a7f5be0ab85b8cb3aa7220043de651c7d75a5fa3c10c",
+  "corpus": "unchanged generalization20.EXTERNAL; exposed development sample",
+  "sentences": 12,
+  "repeats": 5,
+  "read_only_timer": true,
+  "initialization_coverage_serialization_excluded": true,
+  "semantic_equality_across_modes": true,
+  "trace_enabled_to_disabled_median_ratio": null,
+  "modes": {
+    "unavailable": {
+      "median_total_read_ms": 44.65,
+      "initial_word_coverage": [
+        {
+          "document": "groundwater",
+          "text": "Generally, water underground is more like water in a sponge.",
+          "all_word_pct": 50.0,
+          "nonfunction_word_pct": 28.57,
+          "word_count": 10,
+          "available_words": 5
+        },
+        {
+          "document": "groundwater",
+          "text": "It occupies the spaces between soil and rock particles.",
+          "all_word_pct": 55.56,
+          "nonfunction_word_pct": 20.0,
+          "word_count": 9,
+          "available_words": 5
+        },
+        {
+          "document": "aquifer",
+          "text": "Groundwater moves very slowly through low permeability materials such as clay and shale.",
+          "all_word_pct": 38.46,
+          "nonfunction_word_pct": 20.0,
+          "word_count": 13,
+          "available_words": 5
+        },
+        {
+          "document": "solar",
+          "text": "The Sun is the largest object in our solar system.",
+          "all_word_pct": 80.0,
+          "nonfunction_word_pct": 60.0,
+          "word_count": 10,
+          "available_words": 8
+        },
+        {
+          "document": "solar",
+          "text": "Its diameter is about 865,000 miles (1.4 million kilometers).",
+          "all_word_pct": 33.33,
+          "nonfunction_word_pct": 14.29,
+          "word_count": 9,
+          "available_words": 3
+        },
+        {
+          "document": "radiation",
+          "text": "Radiation is heat energy that travels through space.",
+          "all_word_pct": 87.5,
+          "nonfunction_word_pct": 80.0,
+          "word_count": 8,
+          "available_words": 7
+        },
+        {
+          "document": "convection",
+          "text": "Warm air naturally rises within a space, while cooler air falls.",
+          "all_word_pct": 81.82,
+          "nonfunction_word_pct": 77.78,
+          "word_count": 11,
+          "available_words": 9
+        },
+        {
+          "document": "valley",
+          "text": "Valley fog is a type of radiation fog.",
+          "all_word_pct": 37.5,
+          "nonfunction_word_pct": 0.0,
+          "word_count": 8,
+          "available_words": 3
+        },
+        {
+          "document": "steam",
+          "text": "Steam fog forms when cold air moves over warm water.",
+          "all_word_pct": 60.0,
+          "nonfunction_word_pct": 55.56,
+          "word_count": 10,
+          "available_words": 6
+        },
+        {
+          "document": "interest",
+          "text": "For credit cards, the interest rates are typically stated as a yearly rate.",
+          "all_word_pct": 53.85,
+          "nonfunction_word_pct": 25.0,
+          "word_count": 13,
+          "available_words": 7
+        },
+        {
+          "document": "interest",
+          "text": "This is called the annual percentage rate (APR).",
+          "all_word_pct": 37.5,
+          "nonfunction_word_pct": 16.67,
+          "word_count": 8,
+          "available_words": 3
+        },
+        {
+          "document": "payment",
+          "text": "A credit balance on your billing statement is an amount that the credit card company owes you.",
+          "all_word_pct": 58.82,
+          "nonfunction_word_pct": 22.22,
+          "word_count": 17,
+          "available_words": 10
+        }
+      ],
+      "runs": [
+        {
+          "total_read_ms": 44.389,
+          "per_sentence_ms": [
+            2.174,
+            2.307,
+            15.273,
+            1.923,
+            2.132,
+            2.896,
+            3.4,
+            3.509,
+            3.039,
+            2.05,
+            0.697,
+            4.99
+          ],
+          "semantic_sha256": "3cb79ab0c8f18f59ef69120d99458e644f0d01be66b6af6c2b26509a475548f6",
+          "trace_events": 0,
+          "trace_json_bytes": 0
+        },
+        {
+          "total_read_ms": 45.565,
+          "per_sentence_ms": [
+            2.035,
+            2.581,
+            15.735,
+            1.914,
+            2.463,
+            2.905,
+            3.57,
+            3.483,
+            3.224,
+            1.756,
+            0.767,
+            5.132
+          ],
+          "semantic_sha256": "3cb79ab0c8f18f59ef69120d99458e644f0d01be66b6af6c2b26509a475548f6",
+          "trace_events": 0,
+          "trace_json_bytes": 0
+        },
+        {
+          "total_read_ms": 44.65,
+          "per_sentence_ms": [
+            2.49,
+            2.507,
+            14.709,
+            1.954,
+            2.177,
+            3.074,
+            3.178,
+            3.541,
+            3.347,
+            1.942,
+            0.729,
+            5.0
+          ],
+          "semantic_sha256": "3cb79ab0c8f18f59ef69120d99458e644f0d01be66b6af6c2b26509a475548f6",
+          "trace_events": 0,
+          "trace_json_bytes": 0
+        },
+        {
+          "total_read_ms": 58.417,
+          "per_sentence_ms": [
+            2.336,
+            2.321,
+            23.859,
+            2.074,
+            2.302,
+            3.247,
+            3.568,
+            3.422,
+            2.855,
+            1.929,
+            4.684,
+            5.82
+          ],
+          "semantic_sha256": "3cb79ab0c8f18f59ef69120d99458e644f0d01be66b6af6c2b26509a475548f6",
+          "trace_events": 0,
+          "trace_json_bytes": 0
+        },
+        {
+          "total_read_ms": 44.312,
+          "per_sentence_ms": [
+            1.825,
+            2.522,
+            14.817,
+            1.797,
+            2.186,
+            3.312,
+            3.207,
+            3.862,
+            2.89,
+            1.771,
+            0.749,
+            5.375
+          ],
+          "semantic_sha256": "3cb79ab0c8f18f59ef69120d99458e644f0d01be66b6af6c2b26509a475548f6",
+          "trace_events": 0,
+          "trace_json_bytes": 0
+        }
+      ]
+    }
+  }
+}

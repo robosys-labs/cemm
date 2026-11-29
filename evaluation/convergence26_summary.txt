@@ -1,0 +1,62 @@
+{
+  "constructed": {
+    "cases": 12,
+    "all_verified_cases": 12,
+    "sentences": 28,
+    "coverage": {
+      "words": 124,
+      "available": 84,
+      "content_words": 80,
+      "content_available": 40
+    },
+    "first_sentence_coverage": {
+      "words": 64,
+      "available": 44,
+      "content_words": 40,
+      "content_available": 20
+    },
+    "initial_verified": 4,
+    "final_verified": 24,
+    "obligations": 24,
+    "mapped": 24,
+    "mapped_foils": 24,
+    "supported_foils": 0,
+    "actual_events": 0,
+    "concrete_entities": 0,
+    "final_status": {
+      "grounded": 20,
+      "partial": 8,
+      "unresolved": 0
+    }
+  },
+  "external": {
+    "cases": 3,
+    "all_verified_cases": 0,
+    "sentences": 5,
+    "coverage": {
+      "words": 60,
+      "available": 39,
+      "content_words": 34,
+      "content_available": 13
+    },
+    "first_sentence_coverage": {
+      "words": 34,
+      "available": 20,
+      "content_words": 21,
+      "content_available": 7
+    },
+    "initial_verified": 0,
+    "final_verified": 0,
+    "obligations": 11,
+    "mapped": 2,
+    "mapped_foils": 2,
+    "supported_foils": 0,
+    "actual_events": 0,
+    "concrete_entities": 0,
+    "final_status": {
+      "grounded": 0,
+      "partial": 0,
+      "unresolved": 5
+    }
+  }
+}

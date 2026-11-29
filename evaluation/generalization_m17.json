@@ -1,0 +1,3880 @@
+{
+  "profile": "grounded-episode/17",
+  "external": [
+    {
+      "label": "moon",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "text": "The Moon is slowly moving away from Earth, getting about an inch farther away each year.",
+      "obligations": [
+        "Moon moves away from Earth",
+        "slow movement",
+        "distance increase approximately one inch per year"
+      ],
+      "read_ms": 17.87,
+      "sources": [
+        {
+          "text": "The Moon is slowly moving away from Earth, getting about an inch farther away each year.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "The Moon is slowly moving away from Earth, getting about an inch farther away each year.",
+              "reason": "copular_complement_unresolved",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "motion",
+            "roles": [
+              [
+                "away_from",
+                {
+                  "type": "Ref",
+                  "name": "earth",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "moon",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "complete": false,
+          "verified": false,
+          "status": "unknown"
+        }
+      ],
+      "foils": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "go",
+            "roles": [
+              [
+                "destination",
+                {
+                  "type": "Ref",
+                  "name": "earth",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "moon",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "complete": false,
+          "verified": false,
+          "status": "unknown"
+        }
+      ],
+      "clarifications": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "The Moon is slowly moving away from Earth, getting about an inch farther away each year.",
+              "reason": "copular_complement_unresolved"
+            }
+          ],
+          "targets": [
+            "4f8cd68b8542d1c88c358b46842a497a237ea51b3413d9a4e19e1111c0a8e7df"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "status": "unresolved",
+          "lexical": {
+            "token_count": 16,
+            "recognized_tokens": 7,
+            "unrecognized_tokens": 9,
+            "function_tokens": 4,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "the",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "the"
+                  }
+                ]
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "is",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "is"
+                  }
+                ]
+              },
+              {
+                "start": 4,
+                "end": 5,
+                "surface": "moving",
+                "candidates": [
+                  {
+                    "role": "activity",
+                    "value": "motion"
+                  }
+                ]
+              },
+              {
+                "start": 6,
+                "end": 7,
+                "surface": "from",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "from"
+                  }
+                ]
+              },
+              {
+                "start": 7,
+                "end": 8,
+                "surface": "earth",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "earth",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 10,
+                "end": 11,
+                "surface": "an",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "an"
+                  }
+                ]
+              },
+              {
+                "start": 12,
+                "end": 13,
+                "surface": "farther",
+                "candidates": [
+                  {
+                    "role": "comparison",
+                    "value": [
+                      "distance",
+                      "increase"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 1,
+                "surface": "moon"
+              },
+              {
+                "index": 3,
+                "surface": "slowly"
+              },
+              {
+                "index": 5,
+                "surface": "away"
+              },
+              {
+                "index": 8,
+                "surface": "getting"
+              },
+              {
+                "index": 9,
+                "surface": "about"
+              },
+              {
+                "index": 11,
+                "surface": "inch"
+              },
+              {
+                "index": 13,
+                "surface": "away"
+              },
+              {
+                "index": 14,
+                "surface": "each"
+              },
+              {
+                "index": 15,
+                "surface": "year"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "earth",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "text": "Earth has one moon.",
+      "obligations": [
+        "Earth has exactly one moon"
+      ],
+      "read_ms": 15.8,
+      "sources": [
+        {
+          "text": "Earth has one moon.",
+          "claims": [
+            {
+              "type": "Atom",
+              "predicate": "count",
+              "roles": [
+                [
+                  "count",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "1"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "moon",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "earth",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "gaps": []
+        }
+      ],
+      "probes": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "count",
+            "roles": [
+              [
+                "count",
+                {
+                  "type": "Number",
+                  "value": {
+                    "fraction": "1"
+                  },
+                  "unit": ""
+                }
+              ],
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "moon",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "earth",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "complete": true,
+          "verified": true,
+          "status": "supported"
+        }
+      ],
+      "foils": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "count",
+            "roles": [
+              [
+                "count",
+                {
+                  "type": "Number",
+                  "value": {
+                    "fraction": "2"
+                  },
+                  "unit": ""
+                }
+              ],
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "moon",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "earth",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "complete": false,
+          "verified": false,
+          "status": "unknown"
+        }
+      ],
+      "clarifications": [
+        {
+          "id": "cd1ad017e4ab6b6fccd1c8010bdb2396499017ad07c28499249baefcca265024",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is moon?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "Earth has one moon.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "moon",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "status": "partial",
+          "lexical": {
+            "token_count": 4,
+            "recognized_tokens": 3,
+            "unrecognized_tokens": 1,
+            "function_tokens": 1,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "earth",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "earth",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 1,
+                "end": 2,
+                "surface": "has",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "has"
+                  }
+                ]
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "one",
+                "candidates": [
+                  {
+                    "role": "number",
+                    "value": 1
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 3,
+                "surface": "moon"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "metrology",
+      "url": "https://www.nist.gov/pml/owm/si-units-length",
+      "text": "The speed of light in vacuum is 299 792 458 meters per second.",
+      "obligations": [
+        "speed of light under vacuum condition is 299792458 m/s"
+      ],
+      "read_ms": 11.533,
+      "sources": [
+        {
+          "text": "The speed of light in vacuum is 299 792 458 meters per second.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "The speed of light in vacuum is 299 792 458 meters per second.",
+              "reason": "nominal_budget",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "probes": [],
+      "foils": [],
+      "clarifications": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "The speed of light in vacuum is 299 792 458 meters per second.",
+              "reason": "nominal_budget"
+            }
+          ],
+          "targets": [
+            "b6b74c18f955bdf4ece2eebbeb3f0fafa6ced18f4f4c3a30b7cdd833a0cab9c0"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "status": "unresolved",
+          "lexical": {
+            "token_count": 13,
+            "recognized_tokens": 9,
+            "unrecognized_tokens": 4,
+            "function_tokens": 4,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "the",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "the"
+                  }
+                ]
+              },
+              {
+                "start": 1,
+                "end": 2,
+                "surface": "speed",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "speed",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "of",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "of"
+                  }
+                ]
+              },
+              {
+                "start": 3,
+                "end": 4,
+                "surface": "light",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "light",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 4,
+                "end": 5,
+                "surface": "in",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "in"
+                  }
+                ]
+              },
+              {
+                "start": 6,
+                "end": 7,
+                "surface": "is",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "is"
+                  }
+                ]
+              },
+              {
+                "start": 7,
+                "end": 8,
+                "surface": "299",
+                "candidates": [
+                  {
+                    "role": "number",
+                    "value": "299"
+                  }
+                ]
+              },
+              {
+                "start": 8,
+                "end": 9,
+                "surface": "792",
+                "candidates": [
+                  {
+                    "role": "number",
+                    "value": "792"
+                  }
+                ]
+              },
+              {
+                "start": 9,
+                "end": 10,
+                "surface": "458",
+                "candidates": [
+                  {
+                    "role": "number",
+                    "value": "458"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 5,
+                "surface": "vacuum"
+              },
+              {
+                "index": 10,
+                "surface": "meters"
+              },
+              {
+                "index": 11,
+                "surface": "per"
+              },
+              {
+                "index": 12,
+                "surface": "second"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "hygiene",
+      "url": "https://www.cdc.gov/clean-hands/faq/index.html",
+      "text": "Soap and water, worked into a lather, trap and remove germs and chemicals from hands.",
+      "obligations": [
+        "soap and water in lather form",
+        "trap germs and chemicals",
+        "remove germs and chemicals from hands"
+      ],
+      "read_ms": 33.668,
+      "sources": [
+        {
+          "text": "Soap and water, worked into a lather, trap and remove germs and chemicals from hands.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Soap and water, worked into a lather, trap and remove germs and chemicals from hands.",
+              "reason": "invalid_kind",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "probes": [],
+      "foils": [],
+      "clarifications": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "Soap and water, worked into a lather, trap and remove germs and chemicals from hands.",
+              "reason": "invalid_kind"
+            }
+          ],
+          "targets": [
+            "6e68db7d1d595e80a79abc00a9f3349c016c273f9abb4ae0fa3c4beed1f6d1d7"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "status": "unresolved",
+          "lexical": {
+            "token_count": 15,
+            "recognized_tokens": 9,
+            "unrecognized_tokens": 6,
+            "function_tokens": 6,
+            "anchors": [
+              {
+                "start": 1,
+                "end": 2,
+                "surface": "and",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "and"
+                  }
+                ]
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "water",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  },
+                  {
+                    "role": "modifier",
+                    "value": "medium"
+                  }
+                ]
+              },
+              {
+                "start": 3,
+                "end": 4,
+                "surface": "worked",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "work"
+                  }
+                ]
+              },
+              {
+                "start": 4,
+                "end": 5,
+                "surface": "into",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "into"
+                  }
+                ]
+              },
+              {
+                "start": 5,
+                "end": 6,
+                "surface": "a",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "a"
+                  }
+                ]
+              },
+              {
+                "start": 8,
+                "end": 9,
+                "surface": "and",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "and"
+                  }
+                ]
+              },
+              {
+                "start": 9,
+                "end": 10,
+                "surface": "remove",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "remove"
+                  }
+                ]
+              },
+              {
+                "start": 11,
+                "end": 12,
+                "surface": "and",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "and"
+                  }
+                ]
+              },
+              {
+                "start": 13,
+                "end": 14,
+                "surface": "from",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "from"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 0,
+                "surface": "soap"
+              },
+              {
+                "index": 6,
+                "surface": "lather"
+              },
+              {
+                "index": 7,
+                "surface": "trap"
+              },
+              {
+                "index": 10,
+                "surface": "germs"
+              },
+              {
+                "index": 12,
+                "surface": "chemicals"
+              },
+              {
+                "index": 14,
+                "surface": "hands"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "wind",
+      "url": "https://www.energy.gov/cmei/systems/how-do-wind-turbines-work",
+      "text": "Wind turns the propeller-like blades of a turbine around a rotor, which spins a generator, which creates electricity.",
+      "obligations": [
+        "wind turns turbine blades around rotor",
+        "rotor spins generator",
+        "generator creates electricity"
+      ],
+      "read_ms": 14.52,
+      "sources": [
+        {
+          "text": "Wind turns the propeller-like blades of a turbine around a rotor, which spins a generator, which creates electricity.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Wind turns the propeller-like blades of a turbine around a rotor, which spins a generator, which creates electricity.",
+              "reason": "nominal_budget",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "create",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "electricity",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "generator",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "complete": false,
+          "verified": false,
+          "status": "unknown"
+        }
+      ],
+      "foils": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "create",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "generator",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "electricity",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "complete": false,
+          "verified": false,
+          "status": "unknown"
+        }
+      ],
+      "clarifications": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "Wind turns the propeller-like blades of a turbine around a rotor, which spins a generator, which creates electricity.",
+              "reason": "nominal_budget"
+            }
+          ],
+          "targets": [
+            "b6b74c18f955bdf4ece2eebbeb3f0fafa6ced18f4f4c3a30b7cdd833a0cab9c0"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "status": "unresolved",
+          "lexical": {
+            "token_count": 18,
+            "recognized_tokens": 10,
+            "unrecognized_tokens": 8,
+            "function_tokens": 7,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "wind",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "wind",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 1,
+                "end": 2,
+                "surface": "turns",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "turn"
+                  }
+                ]
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "the",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "the"
+                  }
+                ]
+              },
+              {
+                "start": 5,
+                "end": 6,
+                "surface": "of",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "of"
+                  }
+                ]
+              },
+              {
+                "start": 6,
+                "end": 7,
+                "surface": "a",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "a"
+                  }
+                ]
+              },
+              {
+                "start": 9,
+                "end": 10,
+                "surface": "a",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "a"
+                  }
+                ]
+              },
+              {
+                "start": 11,
+                "end": 12,
+                "surface": "which",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "which"
+                  }
+                ]
+              },
+              {
+                "start": 13,
+                "end": 14,
+                "surface": "a",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "a"
+                  }
+                ]
+              },
+              {
+                "start": 15,
+                "end": 16,
+                "surface": "which",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "which"
+                  }
+                ]
+              },
+              {
+                "start": 16,
+                "end": 17,
+                "surface": "creates",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "create"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 3,
+                "surface": "propeller-like"
+              },
+              {
+                "index": 4,
+                "surface": "blades"
+              },
+              {
+                "index": 7,
+                "surface": "turbine"
+              },
+              {
+                "index": 8,
+                "surface": "around"
+              },
+              {
+                "index": 10,
+                "surface": "rotor"
+              },
+              {
+                "index": 12,
+                "surface": "spins"
+              },
+              {
+                "index": 14,
+                "surface": "generator"
+              },
+              {
+                "index": 17,
+                "surface": "electricity"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "lightning",
+      "url": "https://www.weather.gov/safety/lightning-science-thunder",
+      "text": "Thunder is created when lightning passes through the air. The lightning discharge heats the air rapidly and causes it to expand.",
+      "obligations": [
+        "thunder created when lightning passes through air",
+        "lightning discharge rapidly heats air",
+        "lightning discharge causes air expansion"
+      ],
+      "read_ms": 64.415,
+      "sources": [
+        {
+          "text": "Thunder is created when lightning passes through the air.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Thunder is created when lightning passes through the air.",
+              "reason": "copular_complement_unresolved",
+              "detail": {}
+            }
+          ]
+        },
+        {
+          "text": "The lightning discharge heats the air rapidly and causes it to expand.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 2,
+              "input": "u2r1",
+              "text": "The lightning discharge heats the air rapidly and causes it to expand.",
+              "reason": "unresolved_nominal:lightning discharge",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "heat",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "air",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "lightning discharge",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "complete": false,
+          "verified": false,
+          "status": "unknown"
+        }
+      ],
+      "foils": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "heat",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "lightning discharge",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "air",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "complete": false,
+          "verified": false,
+          "status": "unknown"
+        }
+      ],
+      "clarifications": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "Thunder is created when lightning passes through the air.",
+              "reason": "copular_complement_unresolved"
+            }
+          ],
+          "targets": [
+            "4f8cd68b8542d1c88c358b46842a497a237ea51b3413d9a4e19e1111c0a8e7df"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        },
+        {
+          "id": "30eb8b6ac834ae60ffd44ec2b7da28dfcc20c71c02a07b7b2660d03b0865744d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u2r1",
+              "step": 2,
+              "text": "The lightning discharge heats the air rapidly and causes it to expand.",
+              "reason": "unresolved_nominal:lightning discharge"
+            }
+          ],
+          "targets": [
+            "0a18848fa577a7453867e6f19c5a2752e4d6aa10c2c59d9b37c08d7928b3be1a"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 2
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "status": "unresolved",
+          "lexical": {
+            "token_count": 9,
+            "recognized_tokens": 6,
+            "unrecognized_tokens": 3,
+            "function_tokens": 4,
+            "anchors": [
+              {
+                "start": 1,
+                "end": 2,
+                "surface": "is",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "is"
+                  }
+                ]
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "created",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "create"
+                  }
+                ]
+              },
+              {
+                "start": 3,
+                "end": 4,
+                "surface": "when",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "when"
+                  }
+                ]
+              },
+              {
+                "start": 6,
+                "end": 7,
+                "surface": "through",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "through"
+                  }
+                ]
+              },
+              {
+                "start": 7,
+                "end": 8,
+                "surface": "the",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "the"
+                  }
+                ]
+              },
+              {
+                "start": 8,
+                "end": 9,
+                "surface": "air",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "air",
+                      "sort": "kind"
+                    }
+                  },
+                  {
+                    "role": "modifier",
+                    "value": "medium"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 0,
+                "surface": "thunder"
+              },
+              {
+                "index": 4,
+                "surface": "lightning"
+              },
+              {
+                "index": 5,
+                "surface": "passes"
+              }
+            ]
+          }
+        },
+        {
+          "input": "u2r1",
+          "status": "unresolved",
+          "lexical": {
+            "token_count": 12,
+            "recognized_tokens": 9,
+            "unrecognized_tokens": 3,
+            "function_tokens": 5,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "the",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "the"
+                  }
+                ]
+              },
+              {
+                "start": 3,
+                "end": 4,
+                "surface": "heats",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "heat"
+                  }
+                ]
+              },
+              {
+                "start": 4,
+                "end": 5,
+                "surface": "the",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "the"
+                  }
+                ]
+              },
+              {
+                "start": 5,
+                "end": 6,
+                "surface": "air",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "air",
+                      "sort": "kind"
+                    }
+                  },
+                  {
+                    "role": "modifier",
+                    "value": "medium"
+                  }
+                ]
+              },
+              {
+                "start": 7,
+                "end": 8,
+                "surface": "and",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "and"
+                  }
+                ]
+              },
+              {
+                "start": 8,
+                "end": 9,
+                "surface": "causes",
+                "candidates": [
+                  {
+                    "role": "operator",
+                    "value": {
+                      "relation": "cause",
+                      "content": "acquire_state"
+                    }
+                  },
+                  {
+                    "role": "operator",
+                    "value": {
+                      "relation": "cause",
+                      "content": "controlled_clause"
+                    }
+                  },
+                  {
+                    "role": "relation",
+                    "value": "cause"
+                  }
+                ]
+              },
+              {
+                "start": 9,
+                "end": 10,
+                "surface": "it",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "it"
+                  }
+                ]
+              },
+              {
+                "start": 10,
+                "end": 11,
+                "surface": "to",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "to"
+                  }
+                ]
+              },
+              {
+                "start": 11,
+                "end": 12,
+                "surface": "expand",
+                "candidates": [
+                  {
+                    "role": "change",
+                    "value": {
+                      "base": true,
+                      "dimension": "size",
+                      "direction": "increase",
+                      "particles": []
+                    }
+                  },
+                  {
+                    "role": "relation",
+                    "value": "property_change"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 1,
+                "surface": "lightning"
+              },
+              {
+                "index": 2,
+                "surface": "discharge"
+              },
+              {
+                "index": 6,
+                "surface": "rapidly"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "directional": [
+    {
+      "text": "A vehicle travels toward a river.",
+      "mask": [],
+      "masked_content_fraction": 0.0,
+      "initial": "unresolved",
+      "initial_read_ms": 12.794,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle travels toward a river.",
+              "reason": "unconsumed_action_arguments:motion"
+            }
+          ],
+          "targets": [
+            "e8db858bfb33944af4b3d0b52d77e7fd25ef558875982650d464fb8cc28c2796"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "vehicle",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "river",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle travels toward a river.",
+              "reason": "unconsumed_action_arguments:motion"
+            }
+          ],
+          "targets": [
+            "e8db858bfb33944af4b3d0b52d77e7fd25ef558875982650d464fb8cc28c2796"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "unconsumed_action_arguments:motion"
+      ]
+    },
+    {
+      "text": "A qyohmmka qettxaia toward a river.",
+      "mask": [
+        0,
+        1
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "partial",
+      "initial_read_ms": 13.701,
+      "initial_questions": [
+        {
+          "id": "1a3c11a448731e5de9e7d3ee3f09cdc3a7f28eb693faae71511bfbd42defda89",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qyohmmka qettxaia?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qyohmmka qettxaia toward a river.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qyohmmka qettxaia",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "5de77ca4994b3d7110a12f95ba46ec50a1f83dee28fbf7025827c2b374bba45a",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is river?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qyohmmka qettxaia toward a river.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "river",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "4efefdc47b0fe084570780c0b72bcf8d4b5d904a7b37cc6dd8ba3b4926542f79",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does toward describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qyohmmka qettxaia toward a river.",
+              "reason": "unknown_action:toward"
+            }
+          ],
+          "targets": [
+            "3284e9141e22b2ec59b41d434f5a1f6023c74f47797250d9d3d8d311346ec58d"
+          ],
+          "surface": "toward",
+          "proposal": null,
+          "response": {
+            "definition": "toward means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qyohmmka",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "river",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "1a3c11a448731e5de9e7d3ee3f09cdc3a7f28eb693faae71511bfbd42defda89",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qyohmmka qettxaia?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qyohmmka qettxaia toward a river.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qyohmmka qettxaia",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "5de77ca4994b3d7110a12f95ba46ec50a1f83dee28fbf7025827c2b374bba45a",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is river?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qyohmmka qettxaia toward a river.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "river",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "4efefdc47b0fe084570780c0b72bcf8d4b5d904a7b37cc6dd8ba3b4926542f79",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does toward describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qyohmmka qettxaia toward a river.",
+              "reason": "unknown_action:toward"
+            }
+          ],
+          "targets": [
+            "3284e9141e22b2ec59b41d434f5a1f6023c74f47797250d9d3d8d311346ec58d"
+          ],
+          "surface": "toward",
+          "proposal": null,
+          "response": {
+            "definition": "toward means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "unknown_action:toward"
+      ]
+    },
+    {
+      "text": "A qrrqruha travels toward a qgduqvpa.",
+      "mask": [
+        0,
+        2
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "unresolved",
+      "initial_read_ms": 11.98,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qrrqruha travels toward a qgduqvpa.",
+              "reason": "unconsumed_action_arguments:motion"
+            }
+          ],
+          "targets": [
+            "e8db858bfb33944af4b3d0b52d77e7fd25ef558875982650d464fb8cc28c2796"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qrrqruha",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "qgduqvpa",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qrrqruha travels toward a qgduqvpa.",
+              "reason": "unconsumed_action_arguments:motion"
+            }
+          ],
+          "targets": [
+            "e8db858bfb33944af4b3d0b52d77e7fd25ef558875982650d464fb8cc28c2796"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "unconsumed_action_arguments:motion"
+      ]
+    },
+    {
+      "text": "A vehicle qaqerjea toward a qoedtsla.",
+      "mask": [
+        1,
+        2
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "partial",
+      "initial_read_ms": 13.163,
+      "initial_questions": [
+        {
+          "id": "3533bf6b42b0726b55781a82368cf2014e41af5b1a8f5b326ae8a345a2965f4c",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is vehicle qaqerjea?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle qaqerjea toward a qoedtsla.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "vehicle qaqerjea",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "7cd679a25f6eae7b304bd936d762d458f32745770ba980ce1d3801d49089f714",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qoedtsla?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle qaqerjea toward a qoedtsla.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qoedtsla",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "4efefdc47b0fe084570780c0b72bcf8d4b5d904a7b37cc6dd8ba3b4926542f79",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does toward describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle qaqerjea toward a qoedtsla.",
+              "reason": "unknown_action:toward"
+            }
+          ],
+          "targets": [
+            "98618ee1248be9dcdb318f39f9babc948e8c180d8ee02aa9222aca43313a6211"
+          ],
+          "surface": "toward",
+          "proposal": null,
+          "response": {
+            "definition": "toward means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "vehicle",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "qoedtsla",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "3533bf6b42b0726b55781a82368cf2014e41af5b1a8f5b326ae8a345a2965f4c",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is vehicle qaqerjea?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle qaqerjea toward a qoedtsla.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "vehicle qaqerjea",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "7cd679a25f6eae7b304bd936d762d458f32745770ba980ce1d3801d49089f714",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qoedtsla?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle qaqerjea toward a qoedtsla.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qoedtsla",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "4efefdc47b0fe084570780c0b72bcf8d4b5d904a7b37cc6dd8ba3b4926542f79",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does toward describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle qaqerjea toward a qoedtsla.",
+              "reason": "unknown_action:toward"
+            }
+          ],
+          "targets": [
+            "98618ee1248be9dcdb318f39f9babc948e8c180d8ee02aa9222aca43313a6211"
+          ],
+          "surface": "toward",
+          "proposal": null,
+          "response": {
+            "definition": "toward means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "error": "category_prerequisite_unknown",
+      "gaps": [
+        "unknown_action:toward"
+      ]
+    },
+    {
+      "text": "A qpjjbgha qbxdrdka toward a qhifiowa.",
+      "mask": [
+        0,
+        1,
+        2
+      ],
+      "masked_content_fraction": 1.0,
+      "initial": "partial",
+      "initial_read_ms": 14.39,
+      "initial_questions": [
+        {
+          "id": "5999c4dc1bea8051767c6431db20351ebb01ac5a506ce9f6211c09cd1a63420e",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qhifiowa?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qpjjbgha qbxdrdka toward a qhifiowa.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qhifiowa",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "610c06be8fda07658b3f7bc25d5a2bfa967331b3d818b5d1a08015cbd7574f19",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qpjjbgha qbxdrdka?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qpjjbgha qbxdrdka toward a qhifiowa.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qpjjbgha qbxdrdka",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "4efefdc47b0fe084570780c0b72bcf8d4b5d904a7b37cc6dd8ba3b4926542f79",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does toward describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qpjjbgha qbxdrdka toward a qhifiowa.",
+              "reason": "unknown_action:toward"
+            }
+          ],
+          "targets": [
+            "a3fa6b22cbccbe112f69d12b5ee4f7b4f8d4f5b95a7270363abe9984f841ea53"
+          ],
+          "surface": "toward",
+          "proposal": null,
+          "response": {
+            "definition": "toward means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qpjjbgha",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "qhifiowa",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "5999c4dc1bea8051767c6431db20351ebb01ac5a506ce9f6211c09cd1a63420e",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qhifiowa?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qpjjbgha qbxdrdka toward a qhifiowa.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qhifiowa",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "610c06be8fda07658b3f7bc25d5a2bfa967331b3d818b5d1a08015cbd7574f19",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qpjjbgha qbxdrdka?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qpjjbgha qbxdrdka toward a qhifiowa.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qpjjbgha qbxdrdka",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "4efefdc47b0fe084570780c0b72bcf8d4b5d904a7b37cc6dd8ba3b4926542f79",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does toward describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qpjjbgha qbxdrdka toward a qhifiowa.",
+              "reason": "unknown_action:toward"
+            }
+          ],
+          "targets": [
+            "a3fa6b22cbccbe112f69d12b5ee4f7b4f8d4f5b95a7270363abe9984f841ea53"
+          ],
+          "surface": "toward",
+          "proposal": null,
+          "response": {
+            "definition": "toward means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "error": "category_prerequisite_unknown",
+      "gaps": [
+        "unknown_action:toward"
+      ]
+    },
+    {
+      "text": "A person moves towards a room.",
+      "mask": [],
+      "masked_content_fraction": 0.0,
+      "initial": "unresolved",
+      "initial_read_ms": 21.847,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A person moves towards a room.",
+              "reason": "ambiguous_role_boundary:move"
+            }
+          ],
+          "targets": [
+            "0a17b40de86f5c26d953d2a0bfdf93205b14c6c1727096f1e82752f883be952b"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "person",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "room",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A person moves towards a room.",
+              "reason": "ambiguous_role_boundary:move"
+            }
+          ],
+          "targets": [
+            "0a17b40de86f5c26d953d2a0bfdf93205b14c6c1727096f1e82752f883be952b"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "ambiguous_role_boundary:move"
+      ]
+    },
+    {
+      "text": "A qoqyigza qvpummta towards a room.",
+      "mask": [
+        0,
+        1
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "partial",
+      "initial_read_ms": 12.653,
+      "initial_questions": [
+        {
+          "id": "55352722a33d8b1c4b12855a022043d67814b33e46fa1d801db82f4879a8bba0",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qoqyigza qvpummta?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qoqyigza qvpummta towards a room.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qoqyigza qvpummta",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "18a994dea3dfade18d32cb22a8124a4793cbc400c960bd5f342ae2716a159168",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does towards describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qoqyigza qvpummta towards a room.",
+              "reason": "unknown_action:towards"
+            }
+          ],
+          "targets": [
+            "aa6f5c9ac9803271b30ace5d39bccd8bea00b317e0cc705ec9270a6e8f22553c"
+          ],
+          "surface": "towards",
+          "proposal": null,
+          "response": {
+            "definition": "towards means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qoqyigza",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "room",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "55352722a33d8b1c4b12855a022043d67814b33e46fa1d801db82f4879a8bba0",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qoqyigza qvpummta?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qoqyigza qvpummta towards a room.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qoqyigza qvpummta",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "18a994dea3dfade18d32cb22a8124a4793cbc400c960bd5f342ae2716a159168",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does towards describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qoqyigza qvpummta towards a room.",
+              "reason": "unknown_action:towards"
+            }
+          ],
+          "targets": [
+            "aa6f5c9ac9803271b30ace5d39bccd8bea00b317e0cc705ec9270a6e8f22553c"
+          ],
+          "surface": "towards",
+          "proposal": null,
+          "response": {
+            "definition": "towards means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "unknown_action:towards"
+      ]
+    },
+    {
+      "text": "A qelizata moves towards a qhrkqvwa.",
+      "mask": [
+        0,
+        2
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "unresolved",
+      "initial_read_ms": 23.405,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qelizata moves towards a qhrkqvwa.",
+              "reason": "ambiguous_role_boundary:move"
+            }
+          ],
+          "targets": [
+            "0a17b40de86f5c26d953d2a0bfdf93205b14c6c1727096f1e82752f883be952b"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qelizata",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "qhrkqvwa",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qelizata moves towards a qhrkqvwa.",
+              "reason": "ambiguous_role_boundary:move"
+            }
+          ],
+          "targets": [
+            "0a17b40de86f5c26d953d2a0bfdf93205b14c6c1727096f1e82752f883be952b"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "ambiguous_role_boundary:move"
+      ]
+    },
+    {
+      "text": "A person qqdoouda towards a qctfyzya.",
+      "mask": [
+        1,
+        2
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "partial",
+      "initial_read_ms": 13.175,
+      "initial_questions": [
+        {
+          "id": "1986254bbd00cf2975677149b60549da7f7eff2981431986bc392883984f0ed6",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qctfyzya?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A person qqdoouda towards a qctfyzya.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qctfyzya",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "5041b22ae68e66a5797c685ec4d1ce82e96ce9b728b677bea21d3220ed236128",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is person qqdoouda?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A person qqdoouda towards a qctfyzya.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "person qqdoouda",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "18a994dea3dfade18d32cb22a8124a4793cbc400c960bd5f342ae2716a159168",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does towards describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A person qqdoouda towards a qctfyzya.",
+              "reason": "unknown_action:towards"
+            }
+          ],
+          "targets": [
+            "1da71fae59fa55f43d267c905ba8e5bffbe0ea72fd1ee63c0d8a0b0f2999416c"
+          ],
+          "surface": "towards",
+          "proposal": null,
+          "response": {
+            "definition": "towards means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [
+        {
+          "question": "What kind of thing is qctfyzya?",
+          "reply": {
+            "kind": "room"
+          }
+        }
+      ],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "person",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "qctfyzya",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "5041b22ae68e66a5797c685ec4d1ce82e96ce9b728b677bea21d3220ed236128",
+          "revision": 5,
+          "kind": "category",
+          "question": "What kind of thing is person qqdoouda?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A person qqdoouda towards a qctfyzya.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "person qqdoouda",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "18a994dea3dfade18d32cb22a8124a4793cbc400c960bd5f342ae2716a159168",
+          "revision": 5,
+          "kind": "action",
+          "question": "What action does towards describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A person qqdoouda towards a qctfyzya.",
+              "reason": "unknown_action:towards"
+            }
+          ],
+          "targets": [
+            "1da71fae59fa55f43d267c905ba8e5bffbe0ea72fd1ee63c0d8a0b0f2999416c"
+          ],
+          "surface": "towards",
+          "proposal": null,
+          "response": {
+            "definition": "towards means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "unknown_action:towards"
+      ]
+    },
+    {
+      "text": "A qrffziua qqnufnya towards a qqfidoga.",
+      "mask": [
+        0,
+        1,
+        2
+      ],
+      "masked_content_fraction": 1.0,
+      "initial": "partial",
+      "initial_read_ms": 13.452,
+      "initial_questions": [
+        {
+          "id": "2bedaf6df6fb727333a776a38ca0b8e14ed9c7b1bd5e7a8c9979359b48006ebb",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qrffziua qqnufnya?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qrffziua qqnufnya towards a qqfidoga.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qrffziua qqnufnya",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "402955c0028ceeb8495151186665392d787763c09fba5a2df2343ddd69b6c6a1",
+          "revision": 3,
+          "kind": "category",
+          "question": "What kind of thing is qqfidoga?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qrffziua qqnufnya towards a qqfidoga.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qqfidoga",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "18a994dea3dfade18d32cb22a8124a4793cbc400c960bd5f342ae2716a159168",
+          "revision": 3,
+          "kind": "action",
+          "question": "What action does towards describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qrffziua qqnufnya towards a qqfidoga.",
+              "reason": "unknown_action:towards"
+            }
+          ],
+          "targets": [
+            "3769918eb575a1874b4fab69036a04e06ebdbdd03b05c755ec9986db25461585"
+          ],
+          "surface": "towards",
+          "proposal": null,
+          "response": {
+            "definition": "towards means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [
+        {
+          "question": "What kind of thing is qqfidoga?",
+          "reply": {
+            "kind": "room"
+          }
+        }
+      ],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qrffziua",
+              "sort": "kind"
+            }
+          ],
+          [
+            "toward",
+            {
+              "type": "Ref",
+              "name": "qqfidoga",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "2bedaf6df6fb727333a776a38ca0b8e14ed9c7b1bd5e7a8c9979359b48006ebb",
+          "revision": 5,
+          "kind": "category",
+          "question": "What kind of thing is qrffziua qqnufnya?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qrffziua qqnufnya towards a qqfidoga.",
+              "reason": "unanchored_native_operand"
+            }
+          ],
+          "targets": [
+            "u1r1"
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "qrffziua qqnufnya",
+            "sort": "kind"
+          },
+          "requirements": [],
+          "response": {
+            "kind": "grounded category name"
+          }
+        },
+        {
+          "id": "18a994dea3dfade18d32cb22a8124a4793cbc400c960bd5f342ae2716a159168",
+          "revision": 5,
+          "kind": "action",
+          "question": "What action does towards describe here?",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qrffziua qqnufnya towards a qqfidoga.",
+              "reason": "unknown_action:towards"
+            }
+          ],
+          "targets": [
+            "3769918eb575a1874b4fab69036a04e06ebdbdd03b05c755ec9986db25461585"
+          ],
+          "surface": "towards",
+          "proposal": null,
+          "response": {
+            "definition": "towards means <known action form>"
+          },
+          "scope": "episode lexical meaning"
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "unknown_action:towards"
+      ]
+    },
+    {
+      "text": "A device travels away from a shore.",
+      "mask": [],
+      "masked_content_fraction": 0.0,
+      "initial": "unresolved",
+      "initial_read_ms": 61.301,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A device travels away from a shore.",
+              "reason": "unconsumed_action_arguments:motion"
+            }
+          ],
+          "targets": [
+            "e8db858bfb33944af4b3d0b52d77e7fd25ef558875982650d464fb8cc28c2796"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "shore",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "device",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A device travels away from a shore.",
+              "reason": "unconsumed_action_arguments:motion"
+            }
+          ],
+          "targets": [
+            "e8db858bfb33944af4b3d0b52d77e7fd25ef558875982650d464fb8cc28c2796"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "unconsumed_action_arguments:motion"
+      ]
+    },
+    {
+      "text": "A qfjszpda qsnsmcqa away from a shore.",
+      "mask": [
+        0,
+        1
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "unresolved",
+      "initial_read_ms": 24.049,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qfjszpda qsnsmcqa away from a shore.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "9258ed513d76caadc677e9731991983e8b2fc8dbcca6b9450a807e7943ceeae7"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "shore",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qfjszpda",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qfjszpda qsnsmcqa away from a shore.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "9258ed513d76caadc677e9731991983e8b2fc8dbcca6b9450a807e7943ceeae7"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "clause_meaning_ambiguous"
+      ]
+    },
+    {
+      "text": "A qfklzbaa travels away from a qkodnhma.",
+      "mask": [
+        0,
+        2
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "unresolved",
+      "initial_read_ms": 11.626,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qfklzbaa travels away from a qkodnhma.",
+              "reason": "unconsumed_action_arguments:motion"
+            }
+          ],
+          "targets": [
+            "e8db858bfb33944af4b3d0b52d77e7fd25ef558875982650d464fb8cc28c2796"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "qkodnhma",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qfklzbaa",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qfklzbaa travels away from a qkodnhma.",
+              "reason": "unconsumed_action_arguments:motion"
+            }
+          ],
+          "targets": [
+            "e8db858bfb33944af4b3d0b52d77e7fd25ef558875982650d464fb8cc28c2796"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "unconsumed_action_arguments:motion"
+      ]
+    },
+    {
+      "text": "A device qstjzrxa away from a qxxruzha.",
+      "mask": [
+        1,
+        2
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "unresolved",
+      "initial_read_ms": 24.25,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A device qstjzrxa away from a qxxruzha.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "1f6d9ac64b2867b5522feaaf7468f0ae5da1272acaad49f4bf2fd013a682dc39"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "qxxruzha",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "device",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A device qstjzrxa away from a qxxruzha.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "1f6d9ac64b2867b5522feaaf7468f0ae5da1272acaad49f4bf2fd013a682dc39"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "clause_meaning_ambiguous"
+      ]
+    },
+    {
+      "text": "A qwbszlia qflespsa away from a qaxdmjua.",
+      "mask": [
+        0,
+        1,
+        2
+      ],
+      "masked_content_fraction": 1.0,
+      "initial": "unresolved",
+      "initial_read_ms": 24.761,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qwbszlia qflespsa away from a qaxdmjua.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "013328825f6e1a550911c3f63f009503007e03a7877ca7d37cb73548de459b06"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "qaxdmjua",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qwbszlia",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qwbszlia qflespsa away from a qaxdmjua.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "013328825f6e1a550911c3f63f009503007e03a7877ca7d37cb73548de459b06"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "clause_meaning_ambiguous"
+      ]
+    },
+    {
+      "text": "A vehicle moves away from a lake.",
+      "mask": [],
+      "masked_content_fraction": 0.0,
+      "initial": "unresolved",
+      "initial_read_ms": 22.292,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle moves away from a lake.",
+              "reason": "ambiguous_role_boundary:move"
+            }
+          ],
+          "targets": [
+            "0a17b40de86f5c26d953d2a0bfdf93205b14c6c1727096f1e82752f883be952b"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "lake",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "vehicle",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle moves away from a lake.",
+              "reason": "ambiguous_role_boundary:move"
+            }
+          ],
+          "targets": [
+            "0a17b40de86f5c26d953d2a0bfdf93205b14c6c1727096f1e82752f883be952b"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "ambiguous_role_boundary:move"
+      ]
+    },
+    {
+      "text": "A qibrfvqa qotyagea away from a lake.",
+      "mask": [
+        0,
+        1
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "unresolved",
+      "initial_read_ms": 24.578,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qibrfvqa qotyagea away from a lake.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "a2c4b3cf8f91f848b6c1f5392b8e3842f2f72eacc973842b3f18669355a7cb8f"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "lake",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qibrfvqa",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qibrfvqa qotyagea away from a lake.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "a2c4b3cf8f91f848b6c1f5392b8e3842f2f72eacc973842b3f18669355a7cb8f"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "clause_meaning_ambiguous"
+      ]
+    },
+    {
+      "text": "A qhylynxa moves away from a qxsqefba.",
+      "mask": [
+        0,
+        2
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "unresolved",
+      "initial_read_ms": 22.43,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qhylynxa moves away from a qxsqefba.",
+              "reason": "ambiguous_role_boundary:move"
+            }
+          ],
+          "targets": [
+            "0a17b40de86f5c26d953d2a0bfdf93205b14c6c1727096f1e82752f883be952b"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "qxsqefba",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qhylynxa",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qhylynxa moves away from a qxsqefba.",
+              "reason": "ambiguous_role_boundary:move"
+            }
+          ],
+          "targets": [
+            "0a17b40de86f5c26d953d2a0bfdf93205b14c6c1727096f1e82752f883be952b"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "ambiguous_role_boundary:move"
+      ]
+    },
+    {
+      "text": "A vehicle qfppocla away from a qnbklkfa.",
+      "mask": [
+        1,
+        2
+      ],
+      "masked_content_fraction": 0.6666666666666666,
+      "initial": "unresolved",
+      "initial_read_ms": 22.967,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle qfppocla away from a qnbklkfa.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "b87d392dddc2387703ad5146eef8fa7e828838604c38d18344b740b87ffab8cb"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "qnbklkfa",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "vehicle",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A vehicle qfppocla away from a qnbklkfa.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "b87d392dddc2387703ad5146eef8fa7e828838604c38d18344b740b87ffab8cb"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "clause_meaning_ambiguous"
+      ]
+    },
+    {
+      "text": "A qjmhiusa qspthjva away from a qluvwoma.",
+      "mask": [
+        0,
+        1,
+        2
+      ],
+      "masked_content_fraction": 1.0,
+      "initial": "unresolved",
+      "initial_read_ms": 32.495,
+      "initial_questions": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qjmhiusa qspthjva away from a qluvwoma.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "bd78afca20954a6c0394a7fb64df13daeb7ba0a698d8703045d906e97051bba5"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "initial_claims": [],
+      "initial_false_arrival_or_direction": false,
+      "replies": [],
+      "expected": {
+        "type": "Atom",
+        "predicate": "motion",
+        "roles": [
+          [
+            "away_from",
+            {
+              "type": "Ref",
+              "name": "qluvwoma",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "qjmhiusa",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "matched": false,
+      "verified": false,
+      "resolved": false,
+      "false_arrival_or_direction": false,
+      "remaining": [
+        {
+          "id": "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d",
+          "revision": 3,
+          "kind": "construction",
+          "question": "Please rephrase this clause; its structure is not supported yet.",
+          "evidence": [
+            {
+              "input": "u1r1",
+              "step": 1,
+              "text": "A qjmhiusa qspthjva away from a qluvwoma.",
+              "reason": "clause_meaning_ambiguous"
+            }
+          ],
+          "targets": [
+            "bd78afca20954a6c0394a7fb64df13daeb7ba0a698d8703045d906e97051bba5"
+          ],
+          "response": {
+            "rephrase": "one complete replacement sentence"
+          },
+          "step": 1
+        }
+      ],
+      "error": null,
+      "gaps": [
+        "clause_meaning_ambiguous"
+      ]
+    }
+  ],
+  "summary": {
+    "directional": {
+      "0": {
+        "cases": 4,
+        "resolved": 0,
+        "retained": 0,
+        "false_direction_or_arrival": 0,
+        "median_read_ms": 22.07
+      },
+      "0.6666666666666666": {
+        "cases": 12,
+        "resolved": 0,
+        "retained": 4,
+        "false_direction_or_arrival": 0,
+        "median_read_ms": 18.066
+      },
+      "1": {
+        "cases": 4,
+        "resolved": 0,
+        "retained": 2,
+        "false_direction_or_arrival": 0,
+        "median_read_ms": 19.575
+      }
+    },
+    "external_sentences": 7,
+    "external_source_status": {
+      "grounded": 0,
+      "partial": 1,
+      "unresolved": 6
+    },
+    "external_native_probes_verified": 1,
+    "external_native_probes_total": 4,
+    "external_false_foils": 0
+  }
+}

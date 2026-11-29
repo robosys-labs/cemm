@@ -1,0 +1,5958 @@
+{
+  "schema": "cemm.architecture-evaluation/1",
+  "profile": "grounded-episode/20",
+  "runtime_directory": "/workspace/scratch/66f8b4ac91e4/cemm20/cemm_grounded",
+  "runtime_sha256": {
+    "__init__.py": "918d5481824984aa39f9e96d77dc410625f6507a9b361825a8e59a81f575ae55",
+    "__main__.py": "fa6fafad4d90833499a015e0096d4e6721043bd5ca339507f27f09d504ce359f",
+    "acquisition.py": "765c8bbeb33354a7d1c7e3d91856768f4b6c52fde9b42f69433a8d7bcc8e6c27",
+    "audit.py": "1831d6541e4aad37881a959e997f2d13d46a28d32e0594db04d8922c7ba7c0b4",
+    "clarification.py": "46164b979db257c806a5e9ec835ba5be781746cacbf1181b66117e3f766388fe",
+    "composition.py": "05ae58d439578491ab71480d93201190d44a3dbe833748e7161382acad513cf2",
+    "computation.py": "aea42337dc7790490e35498fe9c0f08921a7acd9fc5b4738435ce1b3f8f4be47",
+    "core_seed.json": "feb8007de60ca5f612a27396621b665d3af9bbd1856003c086d7aa66bad3cf56",
+    "grounding.py": "364132bf15b1aad6cf2854802f3146445f5a9004882f5e8a70de480b065afce0",
+    "hypotheses.py": "3c2364ed6a657f6378df931afd4fa431aedf6cdb008e4c66db2631b93a3d24de",
+    "inspection.py": "7fd8f871b43341b119f3544fa97a805d244524b8a7b13dd13e06869af6aedd1f",
+    "language.py": "e1459ad0dbbe558b8449db8ec7f6341e3227c0b5ffee8c0ab8564a703c8c5927",
+    "language_en.json": "282df14e4d231bedf889b6899570c4c17632df9a016d2fd899c293521467ee5e",
+    "model.py": "0aff86e43fbcc4eb343b1bc0362983c6ec81252c5e32e07ef9e429c25b15636f",
+    "native_pieces.py": "b3cc29a363b0530c52fbc6d57288177147227bafb00f646087bc452217933c42",
+    "nominals.py": "5d98fd6a0f25582c74f4d8087c07a038f0fbd5a269edb7d887b9b6a27c33b6e8",
+    "quantities.py": "8bc056542aae1d077b992195a426b897365cc6c0411f969e91ac81296ae3c06f",
+    "reading.py": "1d2a42575a77cacb374cd60f9638791fb097e956467ce6acffe7378d88138b41",
+    "reasoning.py": "b216950d1c7938f909b64012af8feb09b14a267e100872a480e128bfed3199db",
+    "relational.py": "d219705015c62acbd4654dd1b4363b85462d9be4348ca28c24f21a06b219152e",
+    "seed.py": "1d50cdf412110cd0239552df9fb13a32304c928fd8501e46b67c8d8b4306a328",
+    "session.py": "bd7382a092089f328789c044a60ebfee5c230d485facab3079debf7188b90740",
+    "situations.py": "042896584b575eb94e239541a7d64c2931ef293b21469cddc516745917944d31",
+    "transitions.py": "4e2abff33596a6ecf5b39ea2fd0ccf3cf0526c57685034d5fa75cf5a09d28dfb",
+    "world.py": "7ff527f6bd4726fa5c97755790de2f2db9460e044b0b1db2e5e52df43fa2701c"
+  },
+  "evaluator_sha256": "b4dce86ca4a8042de6b1faa8155d01f90e62a157a4638b8ec55b356d920e0d22",
+  "corpus": "unchanged generalization20.EXTERNAL; exposed development sample",
+  "corpus_sha256": null,
+  "coverage_note": "Pre-read lexical availability is not contextual grounding. Native word alignment is a conservative execution-based estimate, not a formal bound or certification; recorded separately when available.",
+  "scoring_note": "Every prespecified obligation remains in the denominator. Source-only proof support, complete replay verification and foil support are separate. Conflict fails positives and foils.",
+  "rows": [
+    {
+      "document": "groundwater",
+      "url": "https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle",
+      "sentence": 1,
+      "input": "u1r1",
+      "text": "Generally, water underground is more like water in a sponge.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 10,
+        "available_words": 5,
+        "unknown_words": 5,
+        "available_pct": 50.0,
+        "function_words": 3,
+        "nonfunction_words": 7,
+        "available_nonfunction_words": 2,
+        "nonfunction_available_pct": 28.57,
+        "words": [
+          {
+            "word": "Generally",
+            "span": [
+              0,
+              9
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "water",
+            "span": [
+              11,
+              16
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "underground",
+            "span": [
+              17,
+              28
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              29,
+              31
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "more",
+            "span": [
+              32,
+              36
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "like",
+            "span": [
+              37,
+              41
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "water",
+            "span": [
+              42,
+              47
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "in",
+            "span": [
+              48,
+              50
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "a",
+            "span": [
+              51,
+              52
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "sponge",
+            "span": [
+              53,
+              59
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 10,
+        "available_words": 5,
+        "unknown_words": 5,
+        "available_pct": 50.0,
+        "function_words": 3,
+        "nonfunction_words": 7,
+        "available_nonfunction_words": 2,
+        "nonfunction_available_pct": 28.57,
+        "words": [
+          {
+            "word": "Generally",
+            "span": [
+              0,
+              9
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "water",
+            "span": [
+              11,
+              16
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "underground",
+            "span": [
+              17,
+              28
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              29,
+              31
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "more",
+            "span": [
+              32,
+              36
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "like",
+            "span": [
+              37,
+              41
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "water",
+            "span": [
+              42,
+              47
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "in",
+            "span": [
+              48,
+              50
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "a",
+            "span": [
+              51,
+              52
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "sponge",
+            "span": [
+              53,
+              59
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "Generally, water underground is more like water in a sponge.",
+          "reason": "invalid_kind",
+          "detail": {}
+        }
+      ],
+      "clarifications": [
+        "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "water underground analogous to water in a sponge",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 3.128,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "groundwater",
+      "url": "https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle",
+      "sentence": 2,
+      "input": "u2r1",
+      "text": "It occupies the spaces between soil and rock particles.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 9,
+        "available_words": 5,
+        "unknown_words": 4,
+        "available_pct": 55.56,
+        "function_words": 4,
+        "nonfunction_words": 5,
+        "available_nonfunction_words": 1,
+        "nonfunction_available_pct": 20.0,
+        "words": [
+          {
+            "word": "It",
+            "span": [
+              0,
+              2
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "occupies",
+            "span": [
+              3,
+              11
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "the",
+            "span": [
+              12,
+              15
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "spaces",
+            "span": [
+              16,
+              22
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "between",
+            "span": [
+              23,
+              30
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "soil",
+            "span": [
+              31,
+              35
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "and",
+            "span": [
+              36,
+              39
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "rock",
+            "span": [
+              40,
+              44
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "particles",
+            "span": [
+              45,
+              54
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 9,
+        "available_words": 5,
+        "unknown_words": 4,
+        "available_pct": 55.56,
+        "function_words": 4,
+        "nonfunction_words": 5,
+        "available_nonfunction_words": 1,
+        "nonfunction_available_pct": 20.0,
+        "words": [
+          {
+            "word": "It",
+            "span": [
+              0,
+              2
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "occupies",
+            "span": [
+              3,
+              11
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "the",
+            "span": [
+              12,
+              15
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "spaces",
+            "span": [
+              16,
+              22
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "between",
+            "span": [
+              23,
+              30
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "soil",
+            "span": [
+              31,
+              35
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "and",
+            "span": [
+              36,
+              39
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "rock",
+            "span": [
+              40,
+              44
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "particles",
+            "span": [
+              45,
+              54
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 2,
+          "input": "u2r1",
+          "text": "It occupies the spaces between soil and rock particles.",
+          "reason": "missing_reference:entity",
+          "detail": {
+            "label": "entity",
+            "expected": "entity",
+            "domain": []
+          }
+        }
+      ],
+      "clarifications": [
+        "30eb8b6ac834ae60ffd44ec2b7da28dfcc20c71c02a07b7b2660d03b0865744d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "it refers to water underground; occupies spaces between soil and rock particles",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 2.42,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "aquifer",
+      "url": "https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater",
+      "sentence": 1,
+      "input": "u1r1",
+      "text": "Groundwater moves very slowly through low permeability materials such as clay and shale.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 13,
+        "available_words": 5,
+        "unknown_words": 8,
+        "available_pct": 38.46,
+        "function_words": 3,
+        "nonfunction_words": 10,
+        "available_nonfunction_words": 2,
+        "nonfunction_available_pct": 20.0,
+        "words": [
+          {
+            "word": "Groundwater",
+            "span": [
+              0,
+              11
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "moves",
+            "span": [
+              12,
+              17
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "activity",
+              "relation"
+            ]
+          },
+          {
+            "word": "very",
+            "span": [
+              18,
+              22
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "slowly",
+            "span": [
+              23,
+              29
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "through",
+            "span": [
+              30,
+              37
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "low",
+            "span": [
+              38,
+              41
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "permeability",
+            "span": [
+              42,
+              54
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "materials",
+            "span": [
+              55,
+              64
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "such",
+            "span": [
+              65,
+              69
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "as",
+            "span": [
+              70,
+              72
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "clay",
+            "span": [
+              73,
+              77
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "and",
+            "span": [
+              78,
+              81
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              11,
+              12
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "shale",
+            "span": [
+              82,
+              87
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 13,
+        "available_words": 5,
+        "unknown_words": 8,
+        "available_pct": 38.46,
+        "function_words": 3,
+        "nonfunction_words": 10,
+        "available_nonfunction_words": 2,
+        "nonfunction_available_pct": 20.0,
+        "words": [
+          {
+            "word": "Groundwater",
+            "span": [
+              0,
+              11
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "moves",
+            "span": [
+              12,
+              17
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "activity",
+              "relation"
+            ]
+          },
+          {
+            "word": "very",
+            "span": [
+              18,
+              22
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "slowly",
+            "span": [
+              23,
+              29
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "through",
+            "span": [
+              30,
+              37
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "low",
+            "span": [
+              38,
+              41
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "permeability",
+            "span": [
+              42,
+              54
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "materials",
+            "span": [
+              55,
+              64
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "such",
+            "span": [
+              65,
+              69
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "as",
+            "span": [
+              70,
+              72
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "clay",
+            "span": [
+              73,
+              77
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "and",
+            "span": [
+              78,
+              81
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              11,
+              12
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "shale",
+            "span": [
+              82,
+              87
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "Groundwater moves very slowly through low permeability materials such as clay and shale.",
+          "reason": "ambiguous_role_boundary:move",
+          "detail": {}
+        }
+      ],
+      "clarifications": [
+        "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "groundwater moves through low-permeability materials; slowly; clay and shale examples",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 13.996,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "solar",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "sentence": 1,
+      "input": "u1r1",
+      "text": "The Sun is the largest object in our solar system.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 10,
+        "available_words": 8,
+        "unknown_words": 2,
+        "available_pct": 80.0,
+        "function_words": 5,
+        "nonfunction_words": 5,
+        "available_nonfunction_words": 3,
+        "nonfunction_available_pct": 60.0,
+        "words": [
+          {
+            "word": "The",
+            "span": [
+              0,
+              3
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "Sun",
+            "span": [
+              4,
+              7
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "is",
+            "span": [
+              8,
+              10
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "the",
+            "span": [
+              11,
+              14
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "largest",
+            "span": [
+              15,
+              22
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "object",
+            "span": [
+              23,
+              29
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "in",
+            "span": [
+              30,
+              32
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "our",
+            "span": [
+              33,
+              36
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "solar",
+            "span": [
+              37,
+              42
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "system",
+            "span": [
+              43,
+              49
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 10,
+        "available_words": 8,
+        "unknown_words": 2,
+        "available_pct": 80.0,
+        "function_words": 5,
+        "nonfunction_words": 5,
+        "available_nonfunction_words": 3,
+        "nonfunction_available_pct": 60.0,
+        "words": [
+          {
+            "word": "The",
+            "span": [
+              0,
+              3
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "Sun",
+            "span": [
+              4,
+              7
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "is",
+            "span": [
+              8,
+              10
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "the",
+            "span": [
+              11,
+              14
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "largest",
+            "span": [
+              15,
+              22
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "object",
+            "span": [
+              23,
+              29
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "in",
+            "span": [
+              30,
+              32
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "our",
+            "span": [
+              33,
+              36
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "solar",
+            "span": [
+              37,
+              42
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "system",
+            "span": [
+              43,
+              49
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "The Sun is the largest object in our solar system.",
+          "reason": "nominal_budget",
+          "detail": {}
+        }
+      ],
+      "clarifications": [
+        "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "Sun is an object",
+          "positive": {
+            "mapped": true,
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "object",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "sun",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "status": "supported",
+            "proof_verified": true,
+            "complete": false,
+            "complete_verified": false,
+            "sound_support": true,
+            "answer_source_inputs": [],
+            "source_status": "unknown",
+            "source_proof_verified": false,
+            "source_support": false,
+            "source_conflict": false,
+            "source_evidence": []
+          },
+          "foil": {
+            "mapped": true,
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "sun",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "object",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "status": "unknown",
+            "proof_verified": false,
+            "complete": false,
+            "complete_verified": false,
+            "sound_support": false,
+            "answer_source_inputs": [],
+            "source_status": "unknown",
+            "source_proof_verified": false,
+            "source_support": false,
+            "source_conflict": false,
+            "source_evidence": []
+          }
+        },
+        {
+          "obligation": "largest in our solar system",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 1.857,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "solar",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "sentence": 2,
+      "input": "u2r1",
+      "text": "Its diameter is about 865,000 miles (1.4 million kilometers).",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 9,
+        "available_words": 3,
+        "unknown_words": 6,
+        "available_pct": 33.33,
+        "function_words": 2,
+        "nonfunction_words": 7,
+        "available_nonfunction_words": 1,
+        "nonfunction_available_pct": 14.29,
+        "words": [
+          {
+            "word": "Its",
+            "span": [
+              0,
+              3
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "diameter",
+            "span": [
+              4,
+              12
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              13,
+              15
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "about",
+            "span": [
+              16,
+              21
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "865,000",
+            "span": [
+              22,
+              29
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "miles",
+            "span": [
+              30,
+              35
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "1.4",
+            "span": [
+              37,
+              40
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "million",
+            "span": [
+              41,
+              48
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "kilometers",
+            "span": [
+              49,
+              59
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "unit"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 9,
+        "available_words": 3,
+        "unknown_words": 6,
+        "available_pct": 33.33,
+        "function_words": 2,
+        "nonfunction_words": 7,
+        "available_nonfunction_words": 1,
+        "nonfunction_available_pct": 14.29,
+        "words": [
+          {
+            "word": "Its",
+            "span": [
+              0,
+              3
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "diameter",
+            "span": [
+              4,
+              12
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              13,
+              15
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "about",
+            "span": [
+              16,
+              21
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "865,000",
+            "span": [
+              22,
+              29
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "miles",
+            "span": [
+              30,
+              35
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "1.4",
+            "span": [
+              37,
+              40
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "million",
+            "span": [
+              41,
+              48
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "kilometers",
+            "span": [
+              49,
+              59
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "unit"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 2,
+          "input": "u2r1",
+          "text": "Its diameter is about 865,000 miles (1.4 million kilometers).",
+          "reason": "missing_reference:entity",
+          "detail": {
+            "label": "entity",
+            "expected": "entity",
+            "domain": []
+          }
+        }
+      ],
+      "clarifications": [
+        "30eb8b6ac834ae60ffd44ec2b7da28dfcc20c71c02a07b7b2660d03b0865744d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "its = Sun; approximate diameter in two equivalent units",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 2.216,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "radiation",
+      "url": "https://bsesc.energy.gov/energy-basics/heat-flow",
+      "sentence": 1,
+      "input": "u1r1",
+      "text": "Radiation is heat energy that travels through space.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 8,
+        "available_words": 7,
+        "unknown_words": 1,
+        "available_pct": 87.5,
+        "function_words": 3,
+        "nonfunction_words": 5,
+        "available_nonfunction_words": 4,
+        "nonfunction_available_pct": 80.0,
+        "words": [
+          {
+            "word": "Radiation",
+            "span": [
+              0,
+              9
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              10,
+              12
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "heat",
+            "span": [
+              13,
+              17
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "kind",
+              "relation"
+            ]
+          },
+          {
+            "word": "energy",
+            "span": [
+              18,
+              24
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "that",
+            "span": [
+              25,
+              29
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "travels",
+            "span": [
+              30,
+              37
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "activity",
+              "relation"
+            ]
+          },
+          {
+            "word": "through",
+            "span": [
+              38,
+              45
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "space",
+            "span": [
+              46,
+              51
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 8,
+        "available_words": 7,
+        "unknown_words": 1,
+        "available_pct": 87.5,
+        "function_words": 3,
+        "nonfunction_words": 5,
+        "available_nonfunction_words": 4,
+        "nonfunction_available_pct": 80.0,
+        "words": [
+          {
+            "word": "Radiation",
+            "span": [
+              0,
+              9
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              10,
+              12
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "heat",
+            "span": [
+              13,
+              17
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "kind",
+              "relation"
+            ]
+          },
+          {
+            "word": "energy",
+            "span": [
+              18,
+              24
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "that",
+            "span": [
+              25,
+              29
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "travels",
+            "span": [
+              30,
+              37
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "activity",
+              "relation"
+            ]
+          },
+          {
+            "word": "through",
+            "span": [
+              38,
+              45
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "space",
+            "span": [
+              46,
+              51
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "Radiation is heat energy that travels through space.",
+          "reason": "copular_complement_unresolved",
+          "detail": {}
+        }
+      ],
+      "clarifications": [
+        "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "radiation is heat energy",
+          "positive": {
+            "mapped": true,
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "heat energy",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "radiation",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "status": "unknown",
+            "proof_verified": false,
+            "complete": false,
+            "complete_verified": false,
+            "sound_support": false,
+            "answer_source_inputs": [],
+            "source_status": "unknown",
+            "source_proof_verified": false,
+            "source_support": false,
+            "source_conflict": false,
+            "source_evidence": []
+          },
+          "foil": {
+            "mapped": true,
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "radiation",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "heat energy",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "status": "unknown",
+            "proof_verified": false,
+            "complete": false,
+            "complete_verified": false,
+            "sound_support": false,
+            "answer_source_inputs": [],
+            "source_status": "unknown",
+            "source_proof_verified": false,
+            "source_support": false,
+            "source_conflict": false,
+            "source_evidence": []
+          }
+        },
+        {
+          "obligation": "radiation/heat energy travels through space",
+          "positive": {
+            "mapped": true,
+            "query": {
+              "type": "Atom",
+              "predicate": "motion",
+              "roles": [
+                [
+                  "route",
+                  {
+                    "type": "Ref",
+                    "name": "space",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "radiation",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "status": "unknown",
+            "proof_verified": false,
+            "complete": false,
+            "complete_verified": false,
+            "sound_support": false,
+            "answer_source_inputs": [],
+            "source_status": "unknown",
+            "source_proof_verified": false,
+            "source_support": false,
+            "source_conflict": false,
+            "source_evidence": []
+          },
+          "foil": {
+            "mapped": true,
+            "query": {
+              "type": "Atom",
+              "predicate": "go",
+              "roles": [
+                [
+                  "destination",
+                  {
+                    "type": "Ref",
+                    "name": "space",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "radiation",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "status": "unknown",
+            "proof_verified": false,
+            "complete": false,
+            "complete_verified": false,
+            "sound_support": false,
+            "answer_source_inputs": [],
+            "source_status": "unknown",
+            "source_proof_verified": false,
+            "source_support": false,
+            "source_conflict": false,
+            "source_evidence": []
+          }
+        }
+      ],
+      "read_ms": 3.085,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "convection",
+      "url": "https://bsesc.energy.gov/energy-basics/heat-flow",
+      "sentence": 1,
+      "input": "u1r1",
+      "text": "Warm air naturally rises within a space, while cooler air falls.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 11,
+        "available_words": 9,
+        "unknown_words": 2,
+        "available_pct": 81.82,
+        "function_words": 2,
+        "nonfunction_words": 9,
+        "available_nonfunction_words": 7,
+        "nonfunction_available_pct": 77.78,
+        "words": [
+          {
+            "word": "Warm",
+            "span": [
+              0,
+              4
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "change",
+              "property",
+              "relation"
+            ]
+          },
+          {
+            "word": "air",
+            "span": [
+              5,
+              8
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "naturally",
+            "span": [
+              9,
+              18
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "rises",
+            "span": [
+              19,
+              24
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "change",
+              "relation"
+            ]
+          },
+          {
+            "word": "within",
+            "span": [
+              25,
+              31
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "a",
+            "span": [
+              32,
+              33
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "space",
+            "span": [
+              34,
+              39
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "while",
+            "span": [
+              41,
+              46
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "cooler",
+            "span": [
+              47,
+              53
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "comparison",
+              "modifier"
+            ]
+          },
+          {
+            "word": "air",
+            "span": [
+              54,
+              57
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "falls",
+            "span": [
+              58,
+              63
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              10,
+              11
+            ],
+            "candidate_roles": [
+              "change",
+              "relation"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 11,
+        "available_words": 9,
+        "unknown_words": 2,
+        "available_pct": 81.82,
+        "function_words": 2,
+        "nonfunction_words": 9,
+        "available_nonfunction_words": 7,
+        "nonfunction_available_pct": 77.78,
+        "words": [
+          {
+            "word": "Warm",
+            "span": [
+              0,
+              4
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "change",
+              "property",
+              "relation"
+            ]
+          },
+          {
+            "word": "air",
+            "span": [
+              5,
+              8
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "naturally",
+            "span": [
+              9,
+              18
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "rises",
+            "span": [
+              19,
+              24
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "change",
+              "relation"
+            ]
+          },
+          {
+            "word": "within",
+            "span": [
+              25,
+              31
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "a",
+            "span": [
+              32,
+              33
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "space",
+            "span": [
+              34,
+              39
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "while",
+            "span": [
+              41,
+              46
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "cooler",
+            "span": [
+              47,
+              53
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "comparison",
+              "modifier"
+            ]
+          },
+          {
+            "word": "air",
+            "span": [
+              54,
+              57
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "falls",
+            "span": [
+              58,
+              63
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              10,
+              11
+            ],
+            "candidate_roles": [
+              "change",
+              "relation"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "Warm air naturally rises within a space, while cooler air falls.",
+          "reason": "nominal_scope_unresolved:warm air naturally",
+          "detail": {}
+        }
+      ],
+      "clarifications": [
+        "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "warm air rises naturally within a space; cooler air falls; temporal association",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 3.683,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "valley",
+      "url": "https://www.weather.gov/lmk/fog_tutorial",
+      "sentence": 1,
+      "input": "u1r1",
+      "text": "Valley fog is a type of radiation fog.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 8,
+        "available_words": 3,
+        "unknown_words": 5,
+        "available_pct": 37.5,
+        "function_words": 3,
+        "nonfunction_words": 5,
+        "available_nonfunction_words": 0,
+        "nonfunction_available_pct": 0.0,
+        "words": [
+          {
+            "word": "Valley",
+            "span": [
+              0,
+              6
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "fog",
+            "span": [
+              7,
+              10
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              11,
+              13
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "a",
+            "span": [
+              14,
+              15
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "type",
+            "span": [
+              16,
+              20
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "of",
+            "span": [
+              21,
+              23
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "radiation",
+            "span": [
+              24,
+              33
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "fog",
+            "span": [
+              34,
+              37
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 8,
+        "available_words": 3,
+        "unknown_words": 5,
+        "available_pct": 37.5,
+        "function_words": 3,
+        "nonfunction_words": 5,
+        "available_nonfunction_words": 0,
+        "nonfunction_available_pct": 0.0,
+        "words": [
+          {
+            "word": "Valley",
+            "span": [
+              0,
+              6
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "fog",
+            "span": [
+              7,
+              10
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              11,
+              13
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "a",
+            "span": [
+              14,
+              15
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "type",
+            "span": [
+              16,
+              20
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "of",
+            "span": [
+              21,
+              23
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "radiation",
+            "span": [
+              24,
+              33
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "fog",
+            "span": [
+              34,
+              37
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "partial",
+      "claims": [
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "radiation fog",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "valley fog",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "occurrence": false,
+          "trace": "scene:1:262"
+        }
+      ],
+      "gaps": [],
+      "clarifications": [
+        "ea2a37068a9f0866cabb7cdd21190153cd2b839b1338398fdca27d6dca3bcb0e"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "valley fog is radiation fog",
+          "positive": {
+            "mapped": true,
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "radiation fog",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "valley fog",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "status": "supported",
+            "proof_verified": true,
+            "complete": true,
+            "complete_verified": true,
+            "sound_support": true,
+            "answer_source_inputs": [
+              "u1r1"
+            ],
+            "source_status": "supported",
+            "source_proof_verified": true,
+            "source_support": true,
+            "source_conflict": false,
+            "source_evidence": [
+              "projection:1:0"
+            ]
+          },
+          "foil": {
+            "mapped": true,
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "valley fog",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "radiation fog",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "status": "unknown",
+            "proof_verified": false,
+            "complete": false,
+            "complete_verified": false,
+            "sound_support": false,
+            "answer_source_inputs": [],
+            "source_status": "unknown",
+            "source_proof_verified": false,
+            "source_support": false,
+            "source_conflict": false,
+            "source_evidence": []
+          }
+        }
+      ],
+      "read_ms": 3.245,
+      "all_obligations_source_supported": true,
+      "all_obligations_complete_verified": true
+    },
+    {
+      "document": "steam",
+      "url": "https://www.weather.gov/lmk/fog_tutorial",
+      "sentence": 1,
+      "input": "u1r1",
+      "text": "Steam fog forms when cold air moves over warm water.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 10,
+        "available_words": 6,
+        "unknown_words": 4,
+        "available_pct": 60.0,
+        "function_words": 1,
+        "nonfunction_words": 9,
+        "available_nonfunction_words": 5,
+        "nonfunction_available_pct": 55.56,
+        "words": [
+          {
+            "word": "Steam",
+            "span": [
+              0,
+              5
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "fog",
+            "span": [
+              6,
+              9
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "forms",
+            "span": [
+              10,
+              15
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "when",
+            "span": [
+              16,
+              20
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "cold",
+            "span": [
+              21,
+              25
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "modifier",
+              "property"
+            ]
+          },
+          {
+            "word": "air",
+            "span": [
+              26,
+              29
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "moves",
+            "span": [
+              30,
+              35
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "activity",
+              "relation"
+            ]
+          },
+          {
+            "word": "over",
+            "span": [
+              36,
+              40
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "warm",
+            "span": [
+              41,
+              45
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "change",
+              "property",
+              "relation"
+            ]
+          },
+          {
+            "word": "water",
+            "span": [
+              46,
+              51
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 10,
+        "available_words": 6,
+        "unknown_words": 4,
+        "available_pct": 60.0,
+        "function_words": 1,
+        "nonfunction_words": 9,
+        "available_nonfunction_words": 5,
+        "nonfunction_available_pct": 55.56,
+        "words": [
+          {
+            "word": "Steam",
+            "span": [
+              0,
+              5
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "fog",
+            "span": [
+              6,
+              9
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "forms",
+            "span": [
+              10,
+              15
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "when",
+            "span": [
+              16,
+              20
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "cold",
+            "span": [
+              21,
+              25
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "modifier",
+              "property"
+            ]
+          },
+          {
+            "word": "air",
+            "span": [
+              26,
+              29
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "moves",
+            "span": [
+              30,
+              35
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "activity",
+              "relation"
+            ]
+          },
+          {
+            "word": "over",
+            "span": [
+              36,
+              40
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "warm",
+            "span": [
+              41,
+              45
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "change",
+              "property",
+              "relation"
+            ]
+          },
+          {
+            "word": "water",
+            "span": [
+              46,
+              51
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "Steam fog forms when cold air moves over warm water.",
+          "reason": "unknown_action:fog",
+          "detail": {}
+        }
+      ],
+      "clarifications": [
+        "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "steam fog forms during cold-air movement over warm water",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 2.976,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "interest",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-card-interest-rate-what-does-apr-mean-en-44/",
+      "sentence": 1,
+      "input": "u1r1",
+      "text": "For credit cards, the interest rates are typically stated as a yearly rate.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 13,
+        "available_words": 7,
+        "unknown_words": 6,
+        "available_pct": 53.85,
+        "function_words": 5,
+        "nonfunction_words": 8,
+        "available_nonfunction_words": 2,
+        "nonfunction_available_pct": 25.0,
+        "words": [
+          {
+            "word": "For",
+            "span": [
+              0,
+              3
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "credit",
+            "span": [
+              4,
+              10
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "cards",
+            "span": [
+              11,
+              16
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "the",
+            "span": [
+              18,
+              21
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "interest",
+            "span": [
+              22,
+              30
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "rates",
+            "span": [
+              31,
+              36
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "are",
+            "span": [
+              37,
+              40
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "typically",
+            "span": [
+              41,
+              50
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "stated",
+            "span": [
+              51,
+              57
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "as",
+            "span": [
+              58,
+              60
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "a",
+            "span": [
+              61,
+              62
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              10,
+              11
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "yearly",
+            "span": [
+              63,
+              69
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "rate",
+            "span": [
+              70,
+              74
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              12,
+              13
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 13,
+        "available_words": 7,
+        "unknown_words": 6,
+        "available_pct": 53.85,
+        "function_words": 5,
+        "nonfunction_words": 8,
+        "available_nonfunction_words": 2,
+        "nonfunction_available_pct": 25.0,
+        "words": [
+          {
+            "word": "For",
+            "span": [
+              0,
+              3
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "credit",
+            "span": [
+              4,
+              10
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "cards",
+            "span": [
+              11,
+              16
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "the",
+            "span": [
+              18,
+              21
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "interest",
+            "span": [
+              22,
+              30
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "rates",
+            "span": [
+              31,
+              36
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              5,
+              6
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "are",
+            "span": [
+              37,
+              40
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "typically",
+            "span": [
+              41,
+              50
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "stated",
+            "span": [
+              51,
+              57
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "as",
+            "span": [
+              58,
+              60
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "a",
+            "span": [
+              61,
+              62
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              10,
+              11
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "yearly",
+            "span": [
+              63,
+              69
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "rate",
+            "span": [
+              70,
+              74
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              12,
+              13
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "For credit cards, the interest rates are typically stated as a yearly rate.",
+          "reason": "invalid_kind",
+          "detail": {}
+        }
+      ],
+      "clarifications": [
+        "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "credit card interest rates typically stated annually",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 1.647,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "interest",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-card-interest-rate-what-does-apr-mean-en-44/",
+      "sentence": 2,
+      "input": "u2r1",
+      "text": "This is called the annual percentage rate (APR).",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 8,
+        "available_words": 3,
+        "unknown_words": 5,
+        "available_pct": 37.5,
+        "function_words": 2,
+        "nonfunction_words": 6,
+        "available_nonfunction_words": 1,
+        "nonfunction_available_pct": 16.67,
+        "words": [
+          {
+            "word": "This",
+            "span": [
+              0,
+              4
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              5,
+              7
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "called",
+            "span": [
+              8,
+              14
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "the",
+            "span": [
+              15,
+              18
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "annual",
+            "span": [
+              19,
+              25
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "percentage",
+            "span": [
+              26,
+              36
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "rate",
+            "span": [
+              37,
+              41
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "APR",
+            "span": [
+              43,
+              46
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 8,
+        "available_words": 3,
+        "unknown_words": 5,
+        "available_pct": 37.5,
+        "function_words": 2,
+        "nonfunction_words": 6,
+        "available_nonfunction_words": 1,
+        "nonfunction_available_pct": 16.67,
+        "words": [
+          {
+            "word": "This",
+            "span": [
+              0,
+              4
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              5,
+              7
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "called",
+            "span": [
+              8,
+              14
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "the",
+            "span": [
+              15,
+              18
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "annual",
+            "span": [
+              19,
+              25
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "percentage",
+            "span": [
+              26,
+              36
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "rate",
+            "span": [
+              37,
+              41
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              6,
+              7
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "APR",
+            "span": [
+              43,
+              46
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 2,
+          "input": "u2r1",
+          "text": "This is called the annual percentage rate (APR).",
+          "reason": "designation_label_unresolved",
+          "detail": {}
+        }
+      ],
+      "clarifications": [
+        "30eb8b6ac834ae60ffd44ec2b7da28dfcc20c71c02a07b7b2660d03b0865744d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "annual percentage rate (APR) names the preceding concept",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 0.738,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    },
+    {
+      "document": "payment",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-balance-on-my-credit-card-bill-en-42/",
+      "sentence": 1,
+      "input": "u1r1",
+      "text": "A credit balance on your billing statement is an amount that the credit card company owes you.",
+      "evaluation_point": "immediately_after_read",
+      "initial_coverage": {
+        "word_count": 17,
+        "available_words": 10,
+        "unknown_words": 7,
+        "available_pct": 58.82,
+        "function_words": 8,
+        "nonfunction_words": 9,
+        "available_nonfunction_words": 2,
+        "nonfunction_available_pct": 22.22,
+        "words": [
+          {
+            "word": "A",
+            "span": [
+              0,
+              1
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "credit",
+            "span": [
+              2,
+              8
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "balance",
+            "span": [
+              9,
+              16
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "on",
+            "span": [
+              17,
+              19
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "your",
+            "span": [
+              20,
+              24
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "billing",
+            "span": [
+              25,
+              32
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "statement",
+            "span": [
+              33,
+              42
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              43,
+              45
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "an",
+            "span": [
+              46,
+              48
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "amount",
+            "span": [
+              49,
+              55
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "that",
+            "span": [
+              56,
+              60
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              10,
+              11
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "the",
+            "span": [
+              61,
+              64
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              11,
+              12
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "credit",
+            "span": [
+              65,
+              71
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "card",
+            "span": [
+              72,
+              76
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "company",
+            "span": [
+              77,
+              84
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              14,
+              15
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "owes",
+            "span": [
+              85,
+              89
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "you",
+            "span": [
+              90,
+              93
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              16,
+              17
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "after_read_coverage": {
+        "word_count": 17,
+        "available_words": 10,
+        "unknown_words": 7,
+        "available_pct": 58.82,
+        "function_words": 8,
+        "nonfunction_words": 9,
+        "available_nonfunction_words": 2,
+        "nonfunction_available_pct": 22.22,
+        "words": [
+          {
+            "word": "A",
+            "span": [
+              0,
+              1
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "credit",
+            "span": [
+              2,
+              8
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "balance",
+            "span": [
+              9,
+              16
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "on",
+            "span": [
+              17,
+              19
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "your",
+            "span": [
+              20,
+              24
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "billing",
+            "span": [
+              25,
+              32
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "statement",
+            "span": [
+              33,
+              42
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "is",
+            "span": [
+              43,
+              45
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              7,
+              8
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "an",
+            "span": [
+              46,
+              48
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              8,
+              9
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "amount",
+            "span": [
+              49,
+              55
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              9,
+              10
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "that",
+            "span": [
+              56,
+              60
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              10,
+              11
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "the",
+            "span": [
+              61,
+              64
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              11,
+              12
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "credit",
+            "span": [
+              65,
+              71
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "card",
+            "span": [
+              72,
+              76
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "company",
+            "span": [
+              77,
+              84
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              14,
+              15
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "owes",
+            "span": [
+              85,
+              89
+            ],
+            "available": false,
+            "function": false,
+            "owner": null,
+            "candidate_roles": []
+          },
+          {
+            "word": "you",
+            "span": [
+              90,
+              93
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              16,
+              17
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "A credit balance on your billing statement is an amount that the credit card company owes you.",
+          "reason": "unresolved_nominal:credit balance",
+          "detail": {}
+        }
+      ],
+      "clarifications": [
+        "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+      ],
+      "trace": null,
+      "probes": [
+        {
+          "obligation": "credit balance represents money owed to cardholder by credit card company",
+          "positive": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          },
+          "foil": {
+            "mapped": false,
+            "status": "unmapped",
+            "sound_support": false,
+            "complete_verified": false,
+            "source_support": false
+          }
+        }
+      ],
+      "read_ms": 4.987,
+      "all_obligations_source_supported": false,
+      "all_obligations_complete_verified": false
+    }
+  ],
+  "summary": {
+    "sentences": 12,
+    "source_words": 126,
+    "lexically_available_words": 71,
+    "lexically_available_pct": 56.35,
+    "nonfunction_words": 85,
+    "lexically_available_nonfunction_words": 30,
+    "lexically_available_nonfunction_pct": 35.29,
+    "alignment_measured_sentences": 0,
+    "native_aligned_words": null,
+    "native_aligned_pct": null,
+    "native_aligned_nonfunction_pct": null,
+    "alignment_is_conservative_estimate": true,
+    "alignment_certifies_contextual_correctness": false,
+    "status": {
+      "grounded": 0,
+      "partial": 1,
+      "unresolved": 11
+    },
+    "obligations": 14,
+    "mapped_obligations": 4,
+    "source_supported_obligations": 1,
+    "complete_verified_obligations": 1,
+    "sound_supported_foils": 0,
+    "mapped_foils": 4,
+    "all_obligations_source_supported": 1,
+    "all_obligations_complete_verified": 1,
+    "causal_failures_by_stage_component": {},
+    "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+    "median_read_ms": 3.03,
+    "available_pct": {
+      "0-<20": {
+        "sentences": 0,
+        "source_words": 0,
+        "lexically_available_words": 0,
+        "lexically_available_pct": null,
+        "nonfunction_words": 0,
+        "lexically_available_nonfunction_words": 0,
+        "lexically_available_nonfunction_pct": null,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 0,
+          "unresolved": 0
+        },
+        "obligations": 0,
+        "mapped_obligations": 0,
+        "source_supported_obligations": 0,
+        "complete_verified_obligations": 0,
+        "sound_supported_foils": 0,
+        "mapped_foils": 0,
+        "all_obligations_source_supported": 0,
+        "all_obligations_complete_verified": 0,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": null
+      },
+      "20-<40": {
+        "sentences": 4,
+        "source_words": 38,
+        "lexically_available_words": 14,
+        "lexically_available_pct": 36.84,
+        "nonfunction_words": 28,
+        "lexically_available_nonfunction_words": 4,
+        "lexically_available_nonfunction_pct": 14.29,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 1,
+          "unresolved": 3
+        },
+        "obligations": 4,
+        "mapped_obligations": 1,
+        "source_supported_obligations": 1,
+        "complete_verified_obligations": 1,
+        "sound_supported_foils": 0,
+        "mapped_foils": 1,
+        "all_obligations_source_supported": 1,
+        "all_obligations_complete_verified": 1,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": 2.731
+      },
+      "40-<60": {
+        "sentences": 4,
+        "source_words": 49,
+        "lexically_available_words": 27,
+        "lexically_available_pct": 55.1,
+        "nonfunction_words": 29,
+        "lexically_available_nonfunction_words": 7,
+        "lexically_available_nonfunction_pct": 24.14,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 0,
+          "unresolved": 4
+        },
+        "obligations": 4,
+        "mapped_obligations": 0,
+        "source_supported_obligations": 0,
+        "complete_verified_obligations": 0,
+        "sound_supported_foils": 0,
+        "mapped_foils": 0,
+        "all_obligations_source_supported": 0,
+        "all_obligations_complete_verified": 0,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": 2.774
+      },
+      "60-<80": {
+        "sentences": 1,
+        "source_words": 10,
+        "lexically_available_words": 6,
+        "lexically_available_pct": 60.0,
+        "nonfunction_words": 9,
+        "lexically_available_nonfunction_words": 5,
+        "lexically_available_nonfunction_pct": 55.56,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 0,
+          "unresolved": 1
+        },
+        "obligations": 1,
+        "mapped_obligations": 0,
+        "source_supported_obligations": 0,
+        "complete_verified_obligations": 0,
+        "sound_supported_foils": 0,
+        "mapped_foils": 0,
+        "all_obligations_source_supported": 0,
+        "all_obligations_complete_verified": 0,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": 2.976
+      },
+      "80-100": {
+        "sentences": 3,
+        "source_words": 29,
+        "lexically_available_words": 24,
+        "lexically_available_pct": 82.76,
+        "nonfunction_words": 19,
+        "lexically_available_nonfunction_words": 14,
+        "lexically_available_nonfunction_pct": 73.68,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 0,
+          "unresolved": 3
+        },
+        "obligations": 5,
+        "mapped_obligations": 3,
+        "source_supported_obligations": 0,
+        "complete_verified_obligations": 0,
+        "sound_supported_foils": 0,
+        "mapped_foils": 3,
+        "all_obligations_source_supported": 0,
+        "all_obligations_complete_verified": 0,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": 3.085
+      }
+    },
+    "nonfunction_available_pct": {
+      "0-<20": {
+        "sentences": 3,
+        "source_words": 25,
+        "lexically_available_words": 9,
+        "lexically_available_pct": 36.0,
+        "nonfunction_words": 18,
+        "lexically_available_nonfunction_words": 2,
+        "lexically_available_nonfunction_pct": 11.11,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 1,
+          "unresolved": 2
+        },
+        "obligations": 3,
+        "mapped_obligations": 1,
+        "source_supported_obligations": 1,
+        "complete_verified_obligations": 1,
+        "sound_supported_foils": 0,
+        "mapped_foils": 1,
+        "all_obligations_source_supported": 1,
+        "all_obligations_complete_verified": 1,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": 2.216
+      },
+      "20-<40": {
+        "sentences": 5,
+        "source_words": 62,
+        "lexically_available_words": 32,
+        "lexically_available_pct": 51.61,
+        "nonfunction_words": 39,
+        "lexically_available_nonfunction_words": 9,
+        "lexically_available_nonfunction_pct": 23.08,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 0,
+          "unresolved": 5
+        },
+        "obligations": 5,
+        "mapped_obligations": 0,
+        "source_supported_obligations": 0,
+        "complete_verified_obligations": 0,
+        "sound_supported_foils": 0,
+        "mapped_foils": 0,
+        "all_obligations_source_supported": 0,
+        "all_obligations_complete_verified": 0,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": 3.128
+      },
+      "40-<60": {
+        "sentences": 1,
+        "source_words": 10,
+        "lexically_available_words": 6,
+        "lexically_available_pct": 60.0,
+        "nonfunction_words": 9,
+        "lexically_available_nonfunction_words": 5,
+        "lexically_available_nonfunction_pct": 55.56,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 0,
+          "unresolved": 1
+        },
+        "obligations": 1,
+        "mapped_obligations": 0,
+        "source_supported_obligations": 0,
+        "complete_verified_obligations": 0,
+        "sound_supported_foils": 0,
+        "mapped_foils": 0,
+        "all_obligations_source_supported": 0,
+        "all_obligations_complete_verified": 0,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": 2.976
+      },
+      "60-<80": {
+        "sentences": 2,
+        "source_words": 21,
+        "lexically_available_words": 17,
+        "lexically_available_pct": 80.95,
+        "nonfunction_words": 14,
+        "lexically_available_nonfunction_words": 10,
+        "lexically_available_nonfunction_pct": 71.43,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 0,
+          "unresolved": 2
+        },
+        "obligations": 3,
+        "mapped_obligations": 1,
+        "source_supported_obligations": 0,
+        "complete_verified_obligations": 0,
+        "sound_supported_foils": 0,
+        "mapped_foils": 1,
+        "all_obligations_source_supported": 0,
+        "all_obligations_complete_verified": 0,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": 2.77
+      },
+      "80-100": {
+        "sentences": 1,
+        "source_words": 8,
+        "lexically_available_words": 7,
+        "lexically_available_pct": 87.5,
+        "nonfunction_words": 5,
+        "lexically_available_nonfunction_words": 4,
+        "lexically_available_nonfunction_pct": 80.0,
+        "alignment_measured_sentences": 0,
+        "native_aligned_words": null,
+        "native_aligned_pct": null,
+        "native_aligned_nonfunction_pct": null,
+        "alignment_is_conservative_estimate": true,
+        "alignment_certifies_contextual_correctness": false,
+        "status": {
+          "grounded": 0,
+          "partial": 0,
+          "unresolved": 1
+        },
+        "obligations": 2,
+        "mapped_obligations": 2,
+        "source_supported_obligations": 0,
+        "complete_verified_obligations": 0,
+        "sound_supported_foils": 0,
+        "mapped_foils": 2,
+        "all_obligations_source_supported": 0,
+        "all_obligations_complete_verified": 0,
+        "causal_failures_by_stage_component": {},
+        "failure_count_unit": "causal origin events; multiple rejected alternatives may exceed sentence count",
+        "median_read_ms": 3.085
+      }
+    }
+  },
+  "controlled_mechanisms": [
+    {
+      "case": "noun_action_branch",
+      "text": "Heat is energy.",
+      "initial_coverage": {
+        "word_count": 3,
+        "available_words": 3,
+        "unknown_words": 0,
+        "available_pct": 100.0,
+        "function_words": 1,
+        "nonfunction_words": 2,
+        "available_nonfunction_words": 2,
+        "nonfunction_available_pct": 100.0,
+        "words": [
+          {
+            "word": "Heat",
+            "span": [
+              0,
+              4
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "kind",
+              "relation"
+            ]
+          },
+          {
+            "word": "is",
+            "span": [
+              5,
+              7
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "energy",
+            "span": [
+              8,
+              14
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "unresolved",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "Heat is energy.",
+          "reason": "request_addressee_missing",
+          "detail": {}
+        }
+      ],
+      "trace": null,
+      "checks": {
+        "positive": {
+          "mapped": true,
+          "query": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "energy",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "heat",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "status": "supported",
+          "proof_verified": true,
+          "complete": false,
+          "complete_verified": false,
+          "sound_support": true,
+          "answer_source_inputs": [],
+          "source_status": "unknown",
+          "source_proof_verified": false,
+          "source_support": false,
+          "source_conflict": false,
+          "source_evidence": []
+        },
+        "foil": {
+          "mapped": true,
+          "query": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "heat",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "energy",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "proof_verified": false,
+          "complete": false,
+          "complete_verified": false,
+          "sound_support": false,
+          "answer_source_inputs": [],
+          "source_status": "unknown",
+          "source_proof_verified": false,
+          "source_support": false,
+          "source_conflict": false,
+          "source_evidence": []
+        }
+      },
+      "concrete_entities": 0,
+      "actual_events": 0,
+      "passed": false
+    },
+    {
+      "case": "generic_argument_scope",
+      "text": "A person opens a door.",
+      "initial_coverage": {
+        "word_count": 5,
+        "available_words": 5,
+        "unknown_words": 0,
+        "available_pct": 100.0,
+        "function_words": 2,
+        "nonfunction_words": 3,
+        "available_nonfunction_words": 3,
+        "nonfunction_available_pct": 100.0,
+        "words": [
+          {
+            "word": "A",
+            "span": [
+              0,
+              1
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "person",
+            "span": [
+              2,
+              8
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          },
+          {
+            "word": "opens",
+            "span": [
+              9,
+              14
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "relation"
+            ]
+          },
+          {
+            "word": "a",
+            "span": [
+              15,
+              16
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "door",
+            "span": [
+              17,
+              21
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "grounded",
+      "claims": [
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "occurrence": false,
+          "trace": "scene:1:263"
+        }
+      ],
+      "gaps": [],
+      "trace": null,
+      "checks": {
+        "positive": {
+          "mapped": false,
+          "status": "unmapped",
+          "sound_support": false,
+          "complete_verified": false,
+          "source_support": false
+        },
+        "foil": {
+          "mapped": false,
+          "status": "unmapped",
+          "sound_support": false,
+          "complete_verified": false,
+          "source_support": false
+        }
+      },
+      "concrete_entities": 1,
+      "actual_events": 0,
+      "passed": false
+    },
+    {
+      "case": "modified_subject",
+      "text": "Cold air travels through space.",
+      "initial_coverage": {
+        "word_count": 5,
+        "available_words": 5,
+        "unknown_words": 0,
+        "available_pct": 100.0,
+        "function_words": 1,
+        "nonfunction_words": 4,
+        "available_nonfunction_words": 4,
+        "nonfunction_available_pct": 100.0,
+        "words": [
+          {
+            "word": "Cold",
+            "span": [
+              0,
+              4
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "modifier",
+              "property"
+            ]
+          },
+          {
+            "word": "air",
+            "span": [
+              5,
+              8
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "travels",
+            "span": [
+              9,
+              16
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "activity",
+              "relation"
+            ]
+          },
+          {
+            "word": "through",
+            "span": [
+              17,
+              24
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "space",
+            "span": [
+              25,
+              30
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "partial",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "Cold air travels through space.",
+          "reason": "unknown_action:air",
+          "detail": {
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "attachment",
+                  {
+                    "type": "Atom",
+                    "predicate": "marked_argument",
+                    "roles": [
+                      [
+                        "marker",
+                        "through"
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "space",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "travels",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "air"
+                ]
+              ]
+            },
+            "surface": "air",
+            "candidates": [],
+            "participants": {
+              "attachment": {
+                "type": "Atom",
+                "predicate": "marked_argument",
+                "roles": [
+                  [
+                    "marker",
+                    "through"
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "space",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "object": {
+                "type": "Ref",
+                "name": "travels",
+                "sort": "kind"
+              },
+              "subject": {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e1",
+                "sort": "entity"
+              }
+            },
+            "result_interpretations": [],
+            "input": "u1r1",
+            "target": "e616e8c788562d5c666016d6a098f1c8d252fa3da1ca359d29ab42de171bc93b"
+          }
+        }
+      ],
+      "trace": null,
+      "checks": {
+        "positive": {
+          "mapped": true,
+          "query": {
+            "type": "Atom",
+            "predicate": "motion",
+            "roles": [
+              [
+                "route",
+                {
+                  "type": "Ref",
+                  "name": "space",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Atom",
+                  "predicate": "state_restriction",
+                  "roles": [
+                    [
+                      "condition",
+                      {
+                        "type": "Atom",
+                        "predicate": "state",
+                        "roles": [
+                          [
+                            "dimension",
+                            "cold"
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "air",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "value",
+                            true
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "air",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "proof_verified": false,
+          "complete": false,
+          "complete_verified": false,
+          "sound_support": false,
+          "answer_source_inputs": [],
+          "source_status": "unknown",
+          "source_proof_verified": false,
+          "source_support": false,
+          "source_conflict": false,
+          "source_evidence": []
+        },
+        "foil": {
+          "mapped": true,
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "cold"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "air",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                true
+              ]
+            ]
+          },
+          "status": "unknown",
+          "proof_verified": false,
+          "complete": false,
+          "complete_verified": false,
+          "sound_support": false,
+          "answer_source_inputs": [],
+          "source_status": "unknown",
+          "source_proof_verified": false,
+          "source_support": false,
+          "source_conflict": false,
+          "source_evidence": []
+        }
+      },
+      "concrete_entities": 1,
+      "actual_events": 0,
+      "passed": false
+    },
+    {
+      "case": "phase_subject",
+      "text": "Water vapor travels through space.",
+      "initial_coverage": {
+        "word_count": 5,
+        "available_words": 5,
+        "unknown_words": 0,
+        "available_pct": 100.0,
+        "function_words": 1,
+        "nonfunction_words": 4,
+        "available_nonfunction_words": 4,
+        "nonfunction_available_pct": 100.0,
+        "words": [
+          {
+            "word": "Water",
+            "span": [
+              0,
+              5
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              0,
+              1
+            ],
+            "candidate_roles": [
+              "kind",
+              "modifier"
+            ]
+          },
+          {
+            "word": "vapor",
+            "span": [
+              6,
+              11
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              1,
+              2
+            ],
+            "candidate_roles": [
+              "kind",
+              "phase"
+            ]
+          },
+          {
+            "word": "travels",
+            "span": [
+              12,
+              19
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              2,
+              3
+            ],
+            "candidate_roles": [
+              "activity",
+              "relation"
+            ]
+          },
+          {
+            "word": "through",
+            "span": [
+              20,
+              27
+            ],
+            "available": true,
+            "function": true,
+            "owner": [
+              3,
+              4
+            ],
+            "candidate_roles": [
+              "function"
+            ]
+          },
+          {
+            "word": "space",
+            "span": [
+              28,
+              33
+            ],
+            "available": true,
+            "function": false,
+            "owner": [
+              4,
+              5
+            ],
+            "candidate_roles": [
+              "kind"
+            ]
+          }
+        ],
+        "metric": "lexical_availability_not_contextual_certification"
+      },
+      "status": "partial",
+      "claims": [],
+      "gaps": [
+        {
+          "step": 1,
+          "input": "u1r1",
+          "text": "Water vapor travels through space.",
+          "reason": "unknown_action:vapor",
+          "detail": {
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "attachment",
+                  {
+                    "type": "Atom",
+                    "predicate": "marked_argument",
+                    "roles": [
+                      [
+                        "marker",
+                        "through"
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "space",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "travels",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "water",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "vapor"
+                ]
+              ]
+            },
+            "surface": "vapor",
+            "candidates": [],
+            "participants": {
+              "attachment": {
+                "type": "Atom",
+                "predicate": "marked_argument",
+                "roles": [
+                  [
+                    "marker",
+                    "through"
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "space",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "object": {
+                "type": "Ref",
+                "name": "travels",
+                "sort": "kind"
+              },
+              "subject": {
+                "type": "Ref",
+                "name": "water",
+                "sort": "kind"
+              }
+            },
+            "result_interpretations": [],
+            "input": "u1r1",
+            "target": "fcde7c1818caba5dad37dab9a3876b9de1104f69391caf0eca5dfaf1ea264e84"
+          }
+        }
+      ],
+      "trace": null,
+      "checks": {
+        "positive": {
+          "mapped": true,
+          "query": {
+            "type": "Atom",
+            "predicate": "motion",
+            "roles": [
+              [
+                "route",
+                {
+                  "type": "Ref",
+                  "name": "space",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Atom",
+                  "predicate": "physical_form",
+                  "roles": [
+                    [
+                      "form",
+                      {
+                        "type": "Ref",
+                        "name": "gas",
+                        "sort": "phase"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "proof_verified": false,
+          "complete": false,
+          "complete_verified": false,
+          "sound_support": false,
+          "answer_source_inputs": [],
+          "source_status": "unknown",
+          "source_proof_verified": false,
+          "source_support": false,
+          "source_conflict": false,
+          "source_evidence": []
+        },
+        "foil": {
+          "mapped": true,
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "phase"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "gas",
+                  "sort": "phase"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "proof_verified": false,
+          "complete": false,
+          "complete_verified": false,
+          "sound_support": false,
+          "answer_source_inputs": [],
+          "source_status": "unknown",
+          "source_proof_verified": false,
+          "source_support": false,
+          "source_conflict": false,
+          "source_evidence": []
+        }
+      },
+      "concrete_entities": 0,
+      "actual_events": 0,
+      "passed": false
+    }
+  ],
+  "controlled_summary": {
+    "cases": 4,
+    "passed": 0
+  }
+}

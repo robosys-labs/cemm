@@ -1,0 +1,744 @@
+--- M32/README.md
++++ M33/README.md
+@@ -1,4 +1,25 @@
+-# CEMM Grounded Nucleus — Milestone 32
++# CEMM Grounded Nucleus — Milestone 33
++
++## Native interaction grounding and elapsed-time learning (M33)
++
++M33 grounds three previously incomplete documentation descriptions through shared native interaction contracts and typed nominal composition. Exchange, electric charging and management have bounded participant roles and possible change footprints, not deterministic effects. The electric charging sense licenses locating its patient without projecting that rule onto unrelated actions. Source-scoped participants and disjunctions remain scoped. The same external corpus evaluator maps all ten obligations in both M32 and M33.
++
++Explicit descriptive rates, such as “The volume of a container increases by 1 L every 2 seconds,” become native `rate_change(property, delta, duration)` relationships. `Engine.rehearse_rate` evaluates a verified source relation for complete intervals without committing a state or claiming a causal law. Chronological unknown actions can retain an explicit duration, and the observation learner compares time-dependent rates with the earlier assignment, inversion, addition and scalar-multiplication candidates. Multiple role effects share the initial state and atomic validation. A timed hypothesis is not a known action or a confirmed causal mechanism.
++
++```python
++from cemm_grounded import Engine, Ref, Number, atom
++from cemm_grounded.model import decode
++K = lambda name: Ref(name, 'kind')
++with Engine() as e:
++    e.read('The volume of a container increases by 1 L every 2 seconds.')
++    q = atom('rate_change', property=atom('property_of', property=K('volume'),
++             subject=K('container')), delta=Number(1,'L'), duration=Number(2,'s'))
++    assert e.verify(e.ask_meaning(q))
++    result = e.rehearse_rate(q, initial=Number(4,'L'), elapsed=Number(6,'s'))
++    assert decode(result['final']) == Number(7,'L') and not result['committed']
++```
++
++See `VALIDATION.md` for M33 executed comparisons and limits. Profile 33 requires replay of earlier journals. Previous milestones below are historical descriptions, not claims about the current seed or validation status.
+ 
+ ## Observation-driven mathematical model acquisition (M32)
+ 
+--- M32/cemm_grounded/acquisition.py
++++ M33/cemm_grounded/acquisition.py
+@@ -18,7 +18,7 @@
+     signatures=[];examples=[];rolesets={};objects=set()
+     for sample in samples:
+         roles=sample['participants'];rows=sample['rows']
+-        if set(roles)!={'subject','object'} or not sample['complete_window'] or not rows:return None
++        if set(roles)!={'subject','object'} or sample['duration'] is not None or not sample['complete_window'] or not rows:return None
+         if any(type(a) is not bool or type(b) is not bool for a,b,_,_ in rows.values()):return None
+         objects.add(roles['object'])
+         for role,ref in roles.items():
+@@ -165,11 +165,14 @@
+ def observation_roles(world,node,step):
+     """Direct reported interaction in an ordered episode; NOT an event receipt."""
+     from .transitions import actual_instance
++    from .model import Number
++    from .quantities import canonical
+     if not world.chronological or not isinstance(node,Atom) or node.predicate!='unresolved_action':return None
+-    roles=dict(node.roles);surface=roles.pop('surface',None)
++    roles=dict(node.roles);surface=roles.pop('surface',None);duration=roles.pop('duration',None)
++    if duration is not None and (not isinstance(duration,Number) or canonical(duration).unit!='s' or duration.value<=0):return None
+     if not isinstance(surface,str) or not surface or set(roles) not in ({'subject'},{'subject','object'}):return None
+     if len(set(roles.values()))!=len(roles) or not all(actual_instance(world,r,step-1) for r in roles.values()):return None
+-    return surface,roles
++    return surface,roles,canonical(duration) if duration is not None else None
+ 
+ 
+ def observation_samples(world,surface):
+@@ -183,7 +186,7 @@
+     candidates=[]
+     for tr,node in retained_sources(world,world.step):
+         parts=observation_roles(world,node,world.traces[tr].step)
+-        if parts and parts[0]==surface:candidates.append((tr,parts[1]))
++        if parts and parts[0]==surface:candidates.append((tr,parts[1],parts[2]))
+     if not candidates:return []
+     if len(candidates)>64:raise Gap('observation_sample_budget')
+     by_step=defaultdict(list);blocked={g['step'] for g in world.gaps}
+@@ -208,7 +211,7 @@
+         # not evidence for whichever value happens to be processed last.
+         return {k:(next(iter(v)),tuple(next(iter(v.values())))) for k,v in values.items() if len(v)==1},all(len(v)==1 for v in values.values())
+     samples=[]
+-    for tr,roles in candidates:
++    for tr,roles,duration in candidates:
+         step=world.traces[tr].step
+         # Do not attribute a change to a retained interpretation if another
+         # unresolved clause or a real occurrence shares its source step.
+@@ -231,7 +234,7 @@
+                     if isinstance(a,Ref) and a.sort=='entity' or isinstance(b,Ref) and b.sort=='entity':continue
+                     rows[role,slot]=(a,b,ta,tb);deps.extend(ta+tb)
+             samples.append({'trace':tr,'participants':roles,'types':types,'rows':rows,'dependencies':tuple(dict.fromkeys(deps)),
+-                            'ambiguous_window':not(ok1 and ok2),'complete_window':ok1 and ok2 and before.keys()==after.keys() and bool(rows)})
++                            'ambiguous_window':not(ok1 and ok2),'complete_window':ok1 and ok2 and before.keys()==after.keys() and bool(rows),'duration':duration})
+     return samples
+ 
+ 
+@@ -241,9 +244,9 @@
+     from .model import Number
+     from .quantities import calculate
+     groups=defaultdict(list)
+-    for sample in observation_samples(world,surface):groups[tuple(sorted(sample['types'].items()))].append(sample)
++    for sample in observation_samples(world,surface):groups[(tuple(sorted(sample['types'].items())),sample['duration'] is not None)].append(sample)
+     profiles=[]
+-    for key,samples in groups.items():
++    for (key,timed),samples in groups.items():
+         usable=[s for s in samples if s['rows']]
+         if not usable:continue
+         independent=any(set(a['participants'].values()).isdisjoint(b['participants'].values()) for i,a in enumerate(usable) for b in usable[i+1:])
+@@ -261,22 +264,28 @@
+                     ratios={calculate('div',b,a) for a,b in pairs if a.value}
+                     if len(ratios)==1 and all(calculate('mul',a,next(iter(ratios)))==b for a,b in pairs):choices.append({'op':'mul','value':next(iter(ratios))})
+                 except (ValueError,ArithmeticError):pass
++            if timed and all(isinstance(a,Number) and isinstance(b,Number) for a,b in pairs):
++                try:
++                    rates={calculate('div',calculate('sub',s['rows'][address][1],s['rows'][address][0]),s['duration']) for s in usable if address in s['rows']}
++                    if len(rates)==1:choices.append({'op':'rate','value':next(iter(rates))})
++                except (ValueError,ArithmeticError):pass
+             covered=len(pairs)==len(usable)
+             outcomes.append({'role':role,'dimension':slot,'observations':len(pairs),'all_paired_samples':covered,'alternatives':choices})
+             if covered and len(choices)==1:effects.append({'role':role,'dimension':slot,**choices[0]})
+         if not outcomes:continue
+-        ready=independent and len(effects)==len(outcomes) and all(s['complete_window'] for s in usable) and not any(s['ambiguous_window'] for s in samples)
++        ready=independent and len(usable)==len(samples) and len(effects)==len(outcomes) and all(s['complete_window'] for s in usable) and not any(s['ambiguous_window'] for s in samples)
+         receipts=[{'action_trace':s['trace'],'participants':encode(s['participants']),'complete_window':s['complete_window'],'ambiguous_window':s['ambiguous_window'],
+                    'observations':[{'role':r,'dimension':d,'before':encode(a),'after':encode(b),'before_traces':list(ta),'after_traces':list(tb)} for (r,d),(a,b,ta,tb) in sorted(s['rows'].items())],
+-                   'source_trace':world.explain_trace(s['dependencies'])} for s in samples]
++                   'source_trace':world.explain_trace(s['dependencies']),**({'duration':encode(s['duration'])} if timed else {})} for s in samples]
+         profile={'surface':surface,'roles':encode(dict(key)),'mode':'observational_hypothesis','status':'hypothesis' if ready else 'underdetermined',
+                  'sample_count':len(samples),'paired_samples':len(usable),'independent_participants':independent,
+                  'outcomes':encode(outcomes),'effects':encode(effects) if ready else [],'observations':receipts,
+-                 'rehearsal_ready':ready,'lexically_resolved':False,'candidate_contracts':[],
+-                 'scope':'local observed association; bounded assignment/inversion/addition/multiplication families; causation and complete footprint unestablished'}
++                 **({'temporal':'explicit_duration'} if timed else {}),'rehearsal_ready':ready,'lexically_resolved':False,'candidate_contracts':[],
++                 'scope':'local observed association; bounded assignment/inversion/addition/multiplication/rate families; causation and complete footprint unestablished'}
+         # Question about the largest unresolved dependency; no fabricated proof.
+         missing=next((x for x in outcomes if not x['all_paired_samples'] or len(x['alternatives'])!=1),None)
+         profile['question']=('Which of the conflicting state observations is correct?' if any(s['ambiguous_window'] for s in samples) else
++                             f"What happens to the {missing['role']}'s {missing['dimension']} when its starting value or elapsed time differs?" if missing and timed else
+                              f"What happens to the {missing['role']}'s {missing['dimension']} when its starting value differs?" if missing else
+                              'Can the result be reproduced with independent participants?' if not independent else
+                              'Does this change result from the action itself, and what other states or resources change?')
+--- M32/cemm_grounded/clarification.py
++++ M33/cemm_grounded/clarification.py
+@@ -127,7 +127,7 @@
+                             has_rules=any((parts:=action_rule_parts(raw)) is not None and dict(parts[0].roles).get('surface')==surface for _,raw in retained_sources(world,world.step))
+                             action_profiles[surface]=engine.action_models(surface) if has_rules or world.chronological else []
+                         matches=[p for p in action_profiles[surface] if decode(p['roles'])==roles or
+-                                 p.get('mode')=='observational_hypothesis' and any(decode(s['participants'])==roles for s in p['observations'])]
++                                 p.get('mode')=='observational_hypothesis' and any(decode(s['participants'])=={r:v for r,v in roles.items() if r!='duration'} and bool(p.get('temporal'))==('duration' in roles) for s in p['observations'])]
+                         if len(matches)==1:
+                             profile=matches[0];key=(surface,digest(encode(roles)))
+                             fields['action_model']=profile
+--- M32/cemm_grounded/concepts.py
++++ M33/cemm_grounded/concepts.py
+@@ -3,7 +3,7 @@
+ A handle is not a fact. Its meaning is the accumulated source graph, typed
+ relationships and open dependencies. No new truth store or world witness.
+ """
+-from .model import Atom, Form, Ref, encode, decode
++from .model import Atom, Form, Ref, Number, encode, decode
+ from .grounding import atoms, constraints
+ from .acquisition import observation_roles, observational_models
+ 
+@@ -650,10 +650,12 @@
+     from .quantities import calculate
+     from .world import Gap
+     if not verify_transitions(world)['valid']:raise Gap('simulation_source_audit_failed')
+-    roles=dict(source.roles);surface=roles.pop('surface',None)
++    roles=dict(source.roles);surface=roles.pop('surface',None);duration=roles.pop('duration',None)
++    from .quantities import canonical
+     matches=[m for m in observational_models(world,surface) if m['id']==model_id and m['rehearsal_ready']]
+     if len(matches)!=1:raise Gap('stale_or_unresolved_observational_model')
+     model=matches[0]
++    if bool(model.get('temporal'))!=(duration is not None) or duration is not None and (not isinstance(duration,Number) or canonical(duration).unit!='s' or duration.value<=0):raise Gap('observational_model_duration_mismatch')
+     if set(roles)!=set(decode(model['roles'])) or len(set(roles.values()))!=len(roles) or any(categories.get(ref)!=decode(model['roles'])[role] for role,ref in roles.items()):
+         raise Gap('observational_model_role_mismatch')
+     result={'meaning':encode(source),'status':'underdetermined','actual_occurrence':False,'committed':False,
+@@ -673,6 +675,7 @@
+                 if op=='invert':
+                     if type(initial) is not bool:raise ValueError('boolean_type')
+                     value=not initial
++                elif op=='rate':value=calculate('add',initial,calculate('mul',effect['value'],duration))
+                 else:value=calculate(op,initial,effect['value'])
+             writes.append((ref,slot,value,'prediction:observational_hypothesis'))
+         writes=validated_writes(trial.seed,writes,lambda ref:actual_instance(trial,ref),read)
+--- M32/cemm_grounded/core_seed.json
++++ M33/cemm_grounded/core_seed.json
+@@ -755,6 +755,33 @@
+     ],
+     "spatial participant": [
+       "entity"
++    ],
++    "ground": [
++      "physical",
++      "place"
++    ],
++    "groundwater": [
++      "water",
++      "liquid"
++    ],
++    "panel": [
++      "component"
++    ],
++    "array": [
++      "artifact"
++    ],
++    "spacecraft": [
++      "vehicle",
++      "place"
++    ],
++    "control unit": [
++      "device"
++    ],
++    "power": [
++      "resource"
++    ],
++    "stored energy": [
++      "ordered property"
+     ]
+   },
+   "disjoint": [
+@@ -2065,6 +2092,71 @@
+         "origin",
+         "destination"
+       ]
++    },
++    "exchange": {
++      "roles": {
++        "subject": "entity",
++        "object": "entity",
++        "counterpart": "entity"
++      },
++      "effects": [],
++      "concept_roles": [
++        "object",
++        "counterpart"
++      ],
++      "kind_roles": [
++        "counterpart"
++      ],
++      "distinct": [
++        [
++          "subject",
++          "counterpart"
++        ]
++      ],
++      "may_change": {
++        "subject": [
++          "*"
++        ],
++        "counterpart": [
++          "*"
++        ]
++      }
++    },
++    "charge": {
++      "roles": {
++        "subject": "energy",
++        "object": "device"
++      },
++      "effects": [],
++      "concept_roles": [
++        "object"
++      ],
++      "kind_roles": [
++        "object"
++      ],
++      "may_change": {
++        "object": [
++          "stored energy"
++        ]
++      },
++      "local_patient_roles": [
++        "object"
++      ]
++    },
++    "manage": {
++      "roles": {
++        "subject": "entity",
++        "object": "entity"
++      },
++      "effects": [],
++      "concept_roles": [
++        "object"
++      ],
++      "may_change": {
++        "object": [
++          "*"
++        ]
++      }
+     }
+   },
+   "dimensions": {
+@@ -2684,6 +2776,21 @@
+         "bearer": "subject",
+         "meaning": "content",
+         "role": "role"
++      }
++    },
++    "rate_change": {
++      "roles": {
++        "property": "property expression",
++        "delta": "quantity",
++        "duration": "quantity"
++      },
++      "returns": "process",
++      "grounding_required": true,
++      "concept_operand": true,
++      "rate_quantity": {
++        "property": "property",
++        "delta": "delta",
++        "duration": "duration"
+       }
+     }
+   },
+@@ -2756,6 +2863,9 @@
+     "cool": "process",
+     "open": "process",
+     "close": "process",
+-    "contain": "entity"
++    "contain": "entity",
++    "exchange": "process",
++    "charge": "process",
++    "manage": "process"
+   }
+ }
+--- M32/cemm_grounded/inspection.py
++++ M33/cemm_grounded/inspection.py
+@@ -163,11 +163,12 @@
+         settled.add(tr);key=world.traces[tr].input_id
+         recovered.setdefault(key,[]).extend({'meaning':encode(part),'occurrence':False,'trace':tr,
+                                              'dependencies':list(deps),'rule':'recovered_source_meaning'} for part in leaves)
+-    for gap in world.gaps:
+-        if gap['detail'].get('retained_trace') in settled:
++    from .nominals import grounded_head
++    from .relational import active_gaps, gap_resolved
++    for gap in active_gaps(world):
++        if gap['detail'].get('retained_trace') in settled or (not gap['detail'].get('retained_trace') and grounded_head(world,gap)) or gap_resolved(world,gap):
+             resolved_gaps.setdefault(gap['input'],[]).append(gap)
+         else:gaps.setdefault(gap['input'],[]).append(gap)
+-    for _,gap in role_conflicts(world):gaps.setdefault(gap['input'],[]).append(gap)
+     for question in queue:
+         for evidence in question['evidence']:pending.setdefault(evidence['input'],set()).add(question['id'])
+     rows=[]
+--- M32/cemm_grounded/language.py
++++ M33/cemm_grounded/language.py
+@@ -827,7 +827,7 @@
+         bind the same property operand. Alternatives retain their scope.
+         """
+         low=[w.lower() for w in words];head=low[0]
+-        comparisons=self.w.seed['comparatives'];choices=[];join=None
++        comparisons=self.w.seed['comparatives'];choices=[];join=None;rate_tail=False
+         if self.w.forms.get(head)=='become' and len(low)>1 and low[1] in comparisons:
+             tail=low[1:]
+             for i,word in enumerate(tail):
+@@ -840,7 +840,8 @@
+         else:
+             spec=self.w.seed.get('qualitative_verbs',{}).get(head)
+             if not spec:return None
+-            if low[1:] and low[1:] not in [[x] for x in spec.get('particles',())]:return None
++            rate_tail=low[1:2]==['by'] and 'every' in low[2:]
++            if low[1:] and not rate_tail and low[1:] not in [[x] for x in spec.get('particles',())]:return None
+             choices=[(spec['dimension'],spec['direction'])]
+         from .relational import bind,property_dimension,report
+         known=property_dimension(self.w,subject);nodes=[]
+@@ -855,7 +856,14 @@
+                 if known!=Ref(dimension,'kind'):raise Gap('change_property_dimension_mismatch')
+                 prop=subject
+             else:prop=bind(self.w,Ref(dimension,'kind'),subject,relation='property_of')
+-            node=atom('property_change',property=prop,direction=Ref(direction,'change'))
++            if rate_tail:
++                if low.count('every')!=1:raise Gap('rate_interval_boundary')
++                i=low.index('every');amount=self.quantity(words[2:i]);interval=self.quantity(words[i+1:])
++                from .quantities import canonical
++                if not isinstance(amount,Number) or not isinstance(interval,Number) or amount.value<=0 or direction not in {'increase','decrease'}:raise Gap('rate_quantity_unresolved')
++                amount=canonical(amount);interval=canonical(interval)
++                node=atom('rate_change',property=prop,delta=Number(amount.value if direction=='increase' else -amount.value,amount.unit),duration=interval)
++            else:node=atom('property_change',property=prop,direction=Ref(direction,'change'))
+             if report(self.w,node)[0] is False:raise Gap('change_property_grounding')
+             nodes.append(node)
+         return nodes[0] if len(nodes)==1 else Form(join,tuple(nodes))
+@@ -1096,7 +1104,8 @@
+                 # native nominal/controlled-clause decoder. Do not demand a
+                 # complete noun phrase before allowing that candidate.
+                 marks=[w for w in self.argument_markers(tail)[:-1] if w.lower() in self.open_markers()]
+-                if not result_shaped and not marks:continue
++                timed=self.w.chronological and len(tail)>=3 and tail[-3].lower()=='for' and tail[-1].lower() in self.w.seed['time_units'] and self.number(tail[-2].lower()) is not None and (len(tail)==3 or self.nominal_boundary(tail[:-3],open_label=True))
++                if not result_shaped and not marks and not timed:continue
+             # No evidence for the verb/noun boundary in a bare new phrase.
+             if not tail and low[0] in ARTICLE and not self.nominal_boundary(words[:i]):continue
+             out.append(i)
+@@ -1107,6 +1116,15 @@
+         if not head.isalpha():raise Gap('unknown_action:'+head)
+         # Only a bounded argument shape is retained. Complex unknown syntax
+         # stays unresolved rather than being converted to invented referents.
++        # A duration qualifies the reported interaction, not a noun or an
++        # inferred occurrence. Use the same native quantity algebra for known
++        # and open meanings. Keep temporal scope on the original fragment.
++        duration=None
++        if self.w.chronological and len(tail)>=3 and tail[-3].lower()=='for' and tail[-1].lower() in self.w.seed['time_units']:
++            from .quantities import canonical
++            duration=canonical(self.quantity(tail[-2:]))
++            if not isinstance(duration,Number) or duration.unit!='s' or duration.value<=0:raise Gap('invalid_action_duration')
++            tail=tail[:-3]
+         proposals=[]
+         for c in word_candidates(self.w,head):
+             trial=self.w.fork()
+@@ -1116,7 +1134,7 @@
+                     if isinstance(value,Form) and value.op=='exists':
+                         return Form('exists',(unresolved_action(value.args[0]),),value.var,value.domain)
+                     if not isinstance(value,Atom):raise Gap('unknown_action_scope')
+-                    return atom('unresolved_action',surface=head,**dict(value.roles))
++                    return atom('unresolved_action',surface=head,**dict(value.roles),**({'duration':duration} if duration is not None else {}))
+                 proposals.append((unresolved_action(n),trial))
+             except Gap:pass
+         if proposals:
+@@ -1126,6 +1144,7 @@
+             node,trial=proposals[0];self.w.__dict__.update(trial.__dict__);return node
+         else:
+             roles={'subject':s};binders=[];tail=self.argument_markers(tail)
++            if duration is not None:roles['duration']=duration
+             if tail:
+                 n=2 if len(tail)>1 and tail[-2].lower()=='not' else 1
+                 state_tail=len(tail)>n and tail[-1].lower() in self.w.seed['properties'] and self.nominal_boundary(tail[:-n],open_label=True)
+@@ -1275,7 +1294,7 @@
+         if not query and not self.w.chronological and not binders:
+             from .situations import qualified
+             for role,value in roles.items():
+-                if role=='subject' or not isinstance(value,Atom) or value.predicate!='located':continue
++                if role=='subject' or role in spec.get('local_patient_roles',()) or not isinstance(value,Atom) or value.predicate!='located':continue
+                 loc=dict(value.roles)
+                 if loc['relation']!=Ref('in','spatial') or not isinstance(loc['location'],Ref):continue
+                 alternate=qualified(atom(frame,**{**roles,role:loc['subject']}),place=loc['location'])
+@@ -1580,7 +1599,7 @@
+                 # subjects and explicit concept operands. Evidence from its
+                 # contract licenses scope; capitalization alone does not.
+                 descriptor=None
+-                structured_subject=low[0]=='the' and any(w in {'in','on','at','by'}|set(trial.seed.get('nominal_participant_markers',{})) for w in low[1:cut])
++                structured_subject=low[0]=='the' and any(w in {'in','on','at','by','of'}|set(trial.seed.get('nominal_participant_markers',{})) for w in low[1:cut])
+                 if (not query and not trial.chronological and (low[0] not in ARTICLE|PRONOUN or structured_subject)
+                         and low[cut] not in trial.seed['completed_forms']
+                         and not trial.candidates(' '.join(low[:cut]))
+--- M32/cemm_grounded/language_en.json
++++ M33/cemm_grounded/language_en.json
+@@ -399,7 +399,10 @@
+     "sunlight",
+     "sugar",
+     "ice",
+-    "vapor"
++    "vapor",
++    "electricity",
++    "power",
++    "groundwater"
+   ],
+   "completed_forms": [
+     "put",
+@@ -503,7 +506,10 @@
+     "rose",
+     "fell",
+     "receded",
+-    "transferred"
++    "transferred",
++    "charged",
++    "exchanged",
++    "managed"
+   ],
+   "word_parts": {
+     "safe": "compound",
+@@ -648,7 +654,9 @@
+     "provided",
+     "helped",
+     "detected",
+-    "cooled"
++    "cooled",
++    "charged",
++    "managed"
+   ],
+   "example_qualifiers": {
+     "common": "common"
+@@ -862,6 +870,19 @@
+         "motion",
+         "process",
+         "event"
++      ]
++    },
++    "solar": {
++      "role": "energy source",
++      "domains": [
++        "artifact",
++        "component"
++      ]
++    },
++    "power": {
++      "role": "controlled resource",
++      "domains": [
++        "artifact"
+       ]
+     }
+   },
+@@ -2723,6 +2744,40 @@
+         ],
+         "destination"
+       ]
++    },
++    "exchange": {
++      "forms": [
++        "exchange",
++        "exchanges",
++        "exchanged"
++      ],
++      "pattern": [
++        "object",
++        [
++          "with"
++        ],
++        "counterpart"
++      ]
++    },
++    "charge": {
++      "forms": [
++        "charge",
++        "charges",
++        "charged"
++      ],
++      "pattern": [
++        "object"
++      ]
++    },
++    "manage": {
++      "forms": [
++        "manage",
++        "manages",
++        "managed"
++      ],
++      "pattern": [
++        "object"
++      ]
+     }
+   },
+   "complement_operators": {
+--- M32/cemm_grounded/quantities.py
++++ M33/cemm_grounded/quantities.py
+@@ -14,6 +14,7 @@
+     "m": (Fraction(1), "m"), "mm": (Fraction(1,1000), "m"), "cm": (Fraction(1, 100), "m"), "km": (Fraction(1000), "m"),
+     "kg": (Fraction(1), "kg"), "g": (Fraction(1, 1000), "kg"),
+     "m/s": (Fraction(1), "m/s"), "km/h": (Fraction(5,18), "m/s"),
++    "L/s": (Fraction(1), "L/s"), "kg/s": (Fraction(1), "kg/s"),
+     "L": (Fraction(1), "L"), "l": (Fraction(1), "L"), "ml": (Fraction(1, 1000), "L"), "mL": (Fraction(1, 1000), "L"),
+ }
+ 
+@@ -38,8 +39,12 @@
+         return Number(a.value * b.value, a.unit or b.unit)
+     if operation == "div" and (not b.unit or a.unit == b.unit):
+         return Number(a.value / b.value, "" if a.unit == b.unit else a.unit)
+-    if operation == "div" and (a.unit,b.unit)==("m","s"):
+-        return Number(a.value / b.value,"m/s")
++    if operation == "div" and a.unit in {"m","L","kg"} and b.unit=="s":
++        return Number(a.value / b.value,a.unit+"/s")
++    if operation == "mul":
++        for rate,elapsed in ((a,b),(b,a)):
++            if rate.unit in {"m/s","L/s","kg/s"} and elapsed.unit=="s":
++                return Number(rate.value * elapsed.value,rate.unit[:-2])
+     raise ValueError("Operation outside the bounded scalar profile")
+ 
+ 
+--- M32/cemm_grounded/relational.py
++++ M33/cemm_grounded/relational.py
+@@ -253,6 +253,16 @@
+             invalid|=state is False
+             missing.append({'role':'interval','expected':'ordered dimensionally compatible quantity bounds',
+                             'status':'incompatible' if state is False else 'unknown'})
++    rate=spec.get('rate_quantity')
++    if rate:
++        from .quantities import canonical, quantity_unit
++        dimension=property_dimension(world,roles[rate['property']],at)
++        unit=world.seed.get('property_units',{}).get(dimension.name) if dimension else None
++        delta,duration=roles[rate['delta']],roles[rate['duration']]
++        if not unit:missing.append({'role':'property','expected':'grounded quantitative dimension','status':'unknown'})
++        elif (not isinstance(delta,Number) or quantity_unit(delta)!=unit or not delta.value
++              or not isinstance(duration,Number) or quantity_unit(duration)!='s' or canonical(duration).value<=0):
++            invalid=True;missing.append({'role':'rate','expected':'nonzero dimensionally consistent delta and positive elapsed time','status':'incompatible'})
+     ordered=spec.get('ordered_change')
+     if ordered and isinstance(roles[ordered['direction']],Ref) and roles[ordered['direction']].name in ordered['values']:
+         dimension=property_dimension(world,roles[ordered['property']],at)
+--- M32/cemm_grounded/session.py
++++ M33/cemm_grounded/session.py
+@@ -9,7 +9,7 @@
+ import re
+ import sqlite3
+ from .seed import load_seed
+-from .model import Atom, Form, Ref, Var, atom, decode, encode
++from .model import Atom, Form, Ref, Var, Number, atom, decode, encode
+ from .world import World, Gap
+ from .language import Grounder, unresolved, word_candidates
+ from .grounding import digest, observed_action_candidates
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/32'
++    PROFILE = 'grounded-episode/33'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+@@ -992,6 +992,30 @@
+         if ref.sort!='kind':raise Gap('concept_handle_requires_kind')
+         return profile(world,ref)
+ 
++    def rehearse_rate(self,meaning,*,initial,elapsed,at=None):
++        """Evaluate a verified descriptive rate for complete stated intervals.
++
++        The source relationship is evidence; repeating it in a scenario is an
++        explicit assumption, not an observed occurrence or a causal law.
++        """
++        from .quantities import calculate, canonical, quantity_unit
++        if not isinstance(meaning,Atom) or meaning.predicate!='rate_change':raise Gap('rate_meaning_required')
++        proof=self.ask_meaning(meaning,at=at)
++        if not proof.get('proof_verified') or not proof.get('complete'):raise Gap('rate_source_unverified')
++        roles=dict(meaning.roles)
++        if not isinstance(initial,Number) or not isinstance(elapsed,Number) or quantity_unit(elapsed)!='s' or elapsed.value<0:raise Gap('rate_input_dimension')
++        delta,interval=roles['delta'],roles['duration']
++        try:
++            cycles=calculate('div',elapsed,interval)
++            if cycles.value.denominator!=1:raise Gap('rate_fractional_interval_underdetermined')
++            if quantity_unit(initial)!=quantity_unit(delta):raise Gap('rate_input_dimension')
++            change=calculate('mul',delta,cycles);final=calculate('add',initial,change)
++            if canonical(initial).value<0 or final.value<0:raise Gap('negative_rate_state')
++        except (ValueError,TypeError,ArithmeticError) as exc:raise Gap('rate_input_dimension') from exc
++        return {'status':'compatible','initial':encode(canonical(initial)),'elapsed':encode(canonical(elapsed)),
++                'change':encode(change),'final':encode(final),'source':proof,'committed':False,
++                'assumption_scope':'repeat the stated change for complete intervals; no independent causal or continuous-time claim'}
++
+     def simulate_interaction(self,meaning,*,at=None):
+         """Read-only native feasibility and conditional effects, not truth."""
+         if not self._current():raise Gap('stale_session_reopen')
+--- /dev/null
++++ M33/evaluation/documentation33.py
+@@ -0,0 +1,42 @@
++"""Exposed M27 documentation corpus, M33 development comparison, not a holdout.
++Exact source excerpts; no per-sentence lexical lessons or assumed model bindings.
++All ten gold native obligations mapped below; evaluate baseline with the same probes.
++"""
++import sys,json,hashlib
++from pathlib import Path
++from cemm_grounded import Engine,Ref,Var,Form,atom
++from diagnose21 import external,summarize,fingerprints
++K=lambda n:Ref(n,'kind')
++def isa(a,b):return atom('isa',subject=K(a),kind=K(b))
++def probe(label,q=None,f=None):return {'label':label,'query':q,'foil':f}
++def scoped_transfer(obj):
++    a,b=Var("origin","entity"),Var("destination","entity")
++    return Form("exists",(Form("exists",(atom("transfer",subject=K("heat pump"),object=K(obj),origin=a,destination=b),),b,K("place")),),a,K("place"))
++def owned(b,body,role):return atom('participant_description',subject=K(b),content=body,role=Ref(role,'role'))
++def located(b,p):return atom('located',subject=K(b),location=K(p),relation=Ref('in','spatial'))
++def alternatives(*names):return atom('alternatives',content=Form('or',tuple(atom('member',subject=K(n)) for n in names)))
++def exchange(obj):return atom('exchange',subject=K('ground-source heat pump'),object=K(obj),counterpart=alternatives('ground','groundwater'))
++origin=owned('electricity',atom('originate',subject=K('electricity'),source=K('solar panel')),'subject')
++battery=located('battery','spacecraft')
++charge=atom('charge',subject=origin,object=battery)
++creation=owned('power',atom('create',subject=K('solar array'),object=K('power')),'object')
++manage=atom('manage',subject=K('power control unit'),object=creation)
++CORPUS=[
++ ('DOE geothermal heat pumps','https://www.energy.gov/hgeo/geothermal/geothermal-heat-pumps',
++  'Heat pumps move heat from one place to another using electricity. Air conditioners and refrigerators are two common examples of heat pumps.',
++  [[probe('electricity is the resource used',atom('use',subject=K('heat pump'),object=K('electricity')),atom('use',subject=K('heat pump'),object=K('water'))),probe('heat is moved between distinct unspecified places',scoped_transfer('heat'),scoped_transfer('water'))],
++   [probe('air conditioner is a heat pump',isa('air conditioner','heat pump'),isa('heat pump','air conditioner')),probe('refrigerator is a heat pump',isa('refrigerator','heat pump'),isa('heat pump','refrigerator'))]]),
++ ('DOE geothermal equipment','https://bsesc.energy.gov/energy-basics/hvac-geothermal-heat-pumps',
++  'A ground-source heat pump is an electric heat pump that exchanges heat with the ground or groundwater.',
++  [[probe('ground-source heat pump is a heat pump',isa('ground-source heat pump','heat pump'),isa('heat pump','ground-source heat pump')),probe('electric operation and disjunctive heat exchange',Form('and',(atom('use',subject=K('ground-source heat pump'),object=K('electricity')),exchange('heat'))),exchange('water'))]]),
++ ('NASA spacecraft power','https://spaceplace.nasa.gov/what-powers-a-spacecraft/en/',
++  'The electricity from the solar panels charges a battery in the spacecraft.',
++  [[probe('electricity from solar panels charges battery',charge,atom('charge',subject=origin,object=located('battery','room'))),probe('battery belongs spatially to spacecraft',atom('described_part',content=battery,context=charge),atom('described_part',content=located('battery','room'),context=charge))]]),
++ ('NASA Hubble power control','https://science.nasa.gov/mission/hubble/observatory/design/electrical-power/',
++  'Power created by the solar arrays is managed by the power control unit (PCU).',
++  [[probe('power is produced by solar arrays',atom('described_part',content=creation,context=manage),atom('create',subject=K('power control unit'),object=K('power'))),probe('power is managed by PCU',manage,atom('manage',subject=K('solar array'),object=creation))]])]
++rows=external(CORPUS);result={'profile':Engine.PROFILE,'runtime_sha256':fingerprints(),'evaluator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'evaluation_use':'exposed M27 documentation; complete mapping of existing obligations; exact excerpts; same evaluator for M32 and M33; no per-document teaching; vocabulary seed expanded in M33','summary':summarize(rows),'rows':rows}
++Path(sys.argv[1]).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
++for r in rows:
++ print(r['document'],r['sentence'],r['initial_coverage']['available_pct'],r['initial_coverage']['nonfunction_available_pct'],r['status'],sum(p['positive']['source_support'] and p['positive']['complete_verified'] and not p['foil']['sound_support'] for p in r['probes']),len(r['probes']),[g['reason'] for g in r['gaps']])
++print({k:v for k,v in result['summary'].items() if k in ['source_words','lexically_available_words','nonfunction_words','lexically_available_nonfunction_words','obligations','mapped_obligations','complete_verified_obligations','sound_supported_foils']})
+--- M32/tests/test_participant_descriptions30.py
++++ M33/tests/test_participant_descriptions30.py
+@@ -23,15 +23,15 @@
+     def test_location_recovery(self):
+         b=located('battery','narl');q=atom('acquire_state',subject=b,condition=atom('state',subject=b,dimension='hot',value=True));self.convergence('A battery in a narl becomes hot.','A narl is a vehicle.',q,atom('state',subject=K('battery'),dimension='hot',value=True))
+     def test_partial_source_origin(self):
+-        relation=origin('electricity','solar panels');q=fragment(owned('electricity',relation,'subject'))
++        relation=origin('electricity','narls');q=fragment(owned('electricity',relation,'subject'))
+         with Engine() as e:
+-            e.read('The electricity from the solar panels charges a battery in the spacecraft.');self.assertFalse(e.ask_meaning(q)['proof_verified']);e.read('Solar panels are devices.');e.read('A spacecraft is a vehicle.')
+-            a=e.ask_meaning(q);self.assertTrue(e.verify_support(a));self.assertFalse(e.verify(a));self.assertFalse(e.ask_meaning(relation)['proof_verified']);self.assertFalse(e.ask_meaning(fragment(located('battery','spacecraft')))['proof_verified']);self.assertFalse(e.w.entities or e.w.events);self.assertTrue(any(g['reason']=='unknown_action:charges' for g in e.w.gaps))
++            e.read('The electricity from the narls zorks a battery in the vesh.');self.assertFalse(e.ask_meaning(q)['proof_verified']);e.read('Narls are devices.');e.read('A vesh is a vehicle.')
++            a=e.ask_meaning(q);self.assertTrue(e.verify_support(a));self.assertFalse(e.verify(a));self.assertFalse(e.ask_meaning(relation)['proof_verified']);self.assertFalse(e.ask_meaning(fragment(located('battery','vesh')))['proof_verified']);self.assertFalse(e.w.entities or e.w.events);self.assertTrue(any(g['reason']=='unknown_action:zorks' for g in e.w.gaps))
+             e.withdraw(2);self.assertFalse(e.ask_meaning(q)['proof_verified'])
+     def test_passive_unknown_main_action(self):
+-        relation=atom('create',subject=K('solar arrays'),object=K('power'));q=fragment(owned('power',relation,'object'))
++        relation=atom('create',subject=K('velns'),object=K('nerth'));q=fragment(owned('nerth',relation,'object'))
+         with Engine() as e:
+-            e.read('Power created by the solar arrays is managed by the power control unit (PCU).');e.read('Power is energy.');e.read('Solar arrays are devices.');a=e.ask_meaning(q);self.assertTrue(e.verify_support(a));self.assertFalse(e.verify(a));self.assertFalse(e.ask_meaning(relation)['proof_verified']);self.assertFalse(e.w.entities or e.w.events);e.withdraw(3);self.assertFalse(e.ask_meaning(q)['proof_verified'])
++            e.read('Nerth created by the velns is zorked by the fen control unit (FCU).');e.read('Nerth is energy.');e.read('Velns are devices.');a=e.ask_meaning(q);self.assertTrue(e.verify_support(a));self.assertFalse(e.verify(a));self.assertFalse(e.ask_meaning(relation)['proof_verified']);self.assertFalse(e.w.entities or e.w.events);e.withdraw(3);self.assertFalse(e.ask_meaning(q)['proof_verified'])
+     def test_ambiguous_location_not_asserted(self):
+         with Engine() as e:
+             e.read('A person uses a device in a room.');self.assertFalse(e.w.entities or e.w.events or e.w.assertions);self.assertTrue(any('spatial_attachment_ambiguous' in str(g) for g in e.w.gaps));self.assertFalse(e.ask_meaning(fragment(located('device','room')))['proof_verified'])
+--- /dev/null
++++ M33/tests/test_temporal_prose33.py
+@@ -0,0 +1,50 @@
++"""Descriptive and observed temporal relationships: source proof and reuse."""
++import unittest
++from cemm_grounded import Engine, Ref, Number, atom, Gap
++from cemm_grounded.model import decode
++from test_observation_models32 import episode, model, values, snapshot
++K=lambda n:Ref(n,'kind')
++
++def rate(delta=Number(1,'L'), duration=Number(2,'s')):
++    return atom('rate_change',property=atom('property_of',property=K('volume'),subject=K('container')),delta=delta,duration=duration)
++
++def timed(a,b,x,y,z,w,seconds):
++    return episode(a,b,x,y,z,w).replace(f'{a} zorked {b}.',f'{a} zorked {b} for {seconds} seconds.')
++A=timed('Alpha','Beta','2 L','0 L','1 L','1 L',2)
++B=timed('Gamma','Delta','5 L','1 L','3 L','3 L',4)
++
++def simulate(e,p,a=10,b=1,duration=Number(6,'s')):
++    roles={'surface':'zorked','subject':Ref('a'),'object':Ref('b')}
++    if duration is not None:roles['duration']=duration
++    return e.simulate_sequence([atom('unresolved_action',**roles)],participants={'a':'container','b':'container'},initial=[(Ref('a'),'volume',Number(a,'L')),(Ref('b'),'volume',Number(b,'L'))],observed_model=p['id'])
++
++class TemporalProse(unittest.TestCase):
++    def test_prose_rate_source_and_rehearsal(self):
++        with Engine() as e:
++            e.read('The volume of a container increases by 1 L every 2 seconds.')
++            q=rate();self.assertTrue(e.verify(e.ask_meaning(q)))
++            self.assertFalse(e.ask_meaning(rate(Number(2,'L')))['proof_verified'])
++            before=snapshot(e);r=e.rehearse_rate(q,initial=Number(4,'L'),elapsed=Number(6,'s'))
++            self.assertEqual(decode(r['final']),Number(7,'L'));self.assertFalse(r['committed']);self.assertEqual(before,snapshot(e))
++            with self.assertRaises(Gap):e.rehearse_rate(q,initial=Number(4,'L'),elapsed=Number(3,'s'))
++            e.withdraw(1)
++            with self.assertRaises(Gap):e.rehearse_rate(q,initial=Number(4,'L'),elapsed=Number(6,'s'))
++    def test_rate_dimension_rejection(self):
++        with Engine() as e:
++            e.read('The volume of a container increases by 1 kg every 2 seconds.')
++            self.assertFalse(e.ask_meaning(rate(Number(1,'kg')))['proof_verified'])
++    def test_induce_and_compose_timed_effects(self):
++        with Engine(chronological=True) as e:
++            e.read(A);self.assertFalse(model(e)['rehearsal_ready']);e.read(B)
++            p=model(e);self.assertTrue(p['rehearsal_ready']);self.assertEqual(p['temporal'],'explicit_duration')
++            self.assertEqual({(x['role'],x['op'],x['value']) for x in decode(p['effects'])},{('subject','rate',Number('-1/2','L/s')),('object','rate',Number('1/2','L/s'))})
++            before=snapshot(e);r=simulate(e,p)
++            self.assertEqual(values(r),{('a','volume'):Number(7,'L'),('b','volume'):Number(4,'L')});self.assertEqual(r['status'],'underdetermined');self.assertEqual(before,snapshot(e))
++            r=simulate(e,p,a=1);self.assertEqual(r['status'],'incompatible');self.assertEqual(values(r),{('a','volume'):Number(1,'L'),('b','volume'):Number(1,'L')})
++            with self.assertRaises(Gap):simulate(e,p,duration=None)
++            e.withdraw(12);self.assertFalse(model(e)['rehearsal_ready'])
++    def test_duration_and_state_need_discriminating_evidence(self):
++        with Engine(chronological=True) as e:
++            e.read(A+' '+timed('Gamma','Delta','2 L','0 L','1 L','1 L',2));p=model(e)
++            self.assertFalse(p['rehearsal_ready']);self.assertIn('elapsed time',p['question'])
++            e.read(B.replace('Gamma','Epsilon').replace('Delta','Theta'));self.assertTrue(model(e)['rehearsal_ready'])

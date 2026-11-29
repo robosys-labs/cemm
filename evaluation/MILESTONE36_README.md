@@ -1,0 +1,240 @@
+# CEMM Grounded Nucleus — Milestone 36
+
+Native semantic self-checking, focused clarification, conservative tense ambiguity and conversational concept acquisition. In the exposed 54-turn support assessment, M36 flags 24/24 turns with unmet semantic obligations (M35: 22/24) while maintaining 30/57 verified obligations and removing the previously supported foil. This does not establish unrestricted comprehension. See `VALIDATION.md` for limitations and reproducible receipts.
+
+```python
+from cemm_grounded import Engine
+with Engine(chronological=True) as e:
+    e.read('I received a passcode.', speaker='customer', addressee='helper')
+    r = e.assess_turn()
+    e.respond(r['questions'][0], 'A passcode is a password.')
+    assert e.assess_turn(from_step=1)['status'] == 'no_detected_gap'
+    e.read('It is invalid.', speaker='customer', addressee='helper')
+```
+
+`assess_turn` reports detected blockers, never certifies truth or authorizes actions. `respond` admits a validated exact category definition and reuses earlier native concept identity. Profile 36 requires replay of earlier journals.
+
+## Previous milestone documentation (M35)
+
+# CEMM Grounded Nucleus — Milestone 35
+
+Recursive quantitative meaning, explicit property ownership and temporal progression. Corrected NASA development probes: M34 0/6 -> M35 3/6. Prior documentation 10/10, USGS 6/6, 205/205 regression tests. New published-text diagnostic: 0/3, preserved without tuning. See `VALIDATION.md` for methodology, reproduction commands, source evidence and limitations. Profile 35 requires replay of older journals.
+
+`Engine.rehearse_proportion(meaning, reference=..., scenario=...)` compares two explicit hypothetical assignments to a verified acquired proportional relationship, with exact units and noncommitted output. A later source definition can ground a previously unknown quantitative property. See `tests/test_numeric_grounding35.py` for executable examples; see `evaluation/VALIDATION34.md` for the preceding milestone report.
+
+# Previous milestone documentation (M34)
+
+## Fresh external prose and reusable acquired process definitions (M34)
+
+The M33 runtime was first tested with five previously unused USGS sentences and six fixed source-supported obligations. M33 verified 3/6; M34 verifies 6/6, with zero supported foil queries. Seven elementary world kinds, typed motion roles and native formation interactions repair the exposed omissions. The English adapter distinguishes directional motion from scalar change, retains unresolved abstract concept identities and preserves coordinated causal participants. The additional NASA excerpts selected after the initial runtime freeze expose further gaps (0/6 complete; only three obligations mapped; some mappings require correction). These small purposive samples do not establish unrestricted comprehension.
+
+A source-acquired process definition can now be rehearsed as an explicitly hypothetical, same-bearer phase transition. This uses verified projected source meanings, the native physical-form representation and existing phase validation. Unknown concept labels do not need an alias or predefined model. Missing state, missing definition, conflicting outcomes and measured/predicted discrepancies generate structured questions. These questions are not automatically dispatched to an external search service.
+
+```python
+from cemm_grounded import Engine, Ref
+from cemm_grounded.model import decode
+K = lambda name: Ref(name, 'kind')
+P = lambda name: Ref(name, 'phase')
+with Engine() as e:
+    e.read('Condensation causes clouds to form.')
+    r = e.rehearse_process('condensation', participant=K('water'), initial=P('gas'))
+    assert r['questions'][0]['reason'] == 'definition_missing'
+    e.read('Condensation is the process of water vapor turning back into liquid water.')
+    r = e.rehearse_process('condensation', participant=K('water'), initial=P('gas'))
+    assert decode(r['final']) == P('liquid') and not r['committed']
+    r = e.rehearse_process('condensation', participant=K('water'), initial=P('gas'), observed=P('solid'))
+    assert r['status'] == 'discrepancy'
+```
+
+The physical change is described, not a proof of its sufficient physical conditions. No cloud formation, occurrence, temperature, energy cost or rate is inferred from the phase transition alone. See `VALIDATION.md` for reproducibility, limitations and follow-up priorities. Profile 34 requires replay of older journals; no automatic migration is supplied.
+
+## Native interaction grounding and elapsed-time learning (M33)
+
+M33 grounds three previously incomplete documentation descriptions through shared native interaction contracts and typed nominal composition. Exchange, electric charging and management have bounded participant roles and possible change footprints, not deterministic effects. The electric charging sense licenses locating its patient without projecting that rule onto unrelated actions. Source-scoped participants and disjunctions remain scoped. The same external corpus evaluator maps all ten obligations in both M32 and M33.
+
+Explicit descriptive rates, such as “The volume of a container increases by 1 L every 2 seconds,” become native `rate_change(property, delta, duration)` relationships. `Engine.rehearse_rate` evaluates a verified source relation for complete intervals without committing a state or claiming a causal law. Chronological unknown actions can retain an explicit duration, and the observation learner compares time-dependent rates with the earlier assignment, inversion, addition and scalar-multiplication candidates. Multiple role effects share the initial state and atomic validation. A timed hypothesis is not a known action or a confirmed causal mechanism.
+
+```python
+from cemm_grounded import Engine, Ref, Number, atom
+from cemm_grounded.model import decode
+K = lambda name: Ref(name, 'kind')
+with Engine() as e:
+    e.read('The volume of a container increases by 1 L every 2 seconds.')
+    q = atom('rate_change', property=atom('property_of', property=K('volume'),
+             subject=K('container')), delta=Number(1,'L'), duration=Number(2,'s'))
+    assert e.verify(e.ask_meaning(q))
+    result = e.rehearse_rate(q, initial=Number(4,'L'), elapsed=Number(6,'s'))
+    assert decode(result['final']) == Number(7,'L') and not result['committed']
+```
+
+See `VALIDATION.md` for M33 executed comparisons and limits. Profile 33 requires replay of earlier journals. Previous milestones below are historical descriptions, not claims about the current seed or validation status.
+
+## Observation-driven mathematical model acquisition (M32)
+
+In an explicitly chronological episode, a direct report of an unfamiliar action can retain its existing participant identities without admitting an actual event. Adjacent, explicit before/after state observations supply evidence. `action_models(surface)` projects competing assignment, Boolean inversion, additive and proportional models from these contrasts. Exact role categories and independent participants are required for rehearsal readiness. Contradictions, incomplete state blocks or multiple fitted relationships block selection. Source withdrawal changes the model identity or removes its eligibility. The result is an observational hypothesis, never causal proof or a reviewed lexical alias.
+
+```python
+from cemm_grounded import Engine, Ref, Number, atom
+with Engine(chronological=True) as e:
+    e.read('Alpha is a container. Beta is a container. Alpha has a volume of 2 L. Beta has a volume of 0 L. Alpha zorked Beta. Alpha has a volume of 1500 mL. Beta has a volume of 500 mL.')
+    e.read('Gamma is a container. Delta is a container. Gamma has a volume of 3 L. Delta has a volume of 1 L. Gamma zorked Delta. Gamma has a volume of 2500 mL. Delta has a volume of 1500 mL.')
+    m = next(p for p in e.action_models('zorked') if p['mode']=='observational_hypothesis')
+    assert m['rehearsal_ready']
+    r = e.simulate_sequence([atom('unresolved_action', surface='zorked', subject=Ref('a'), object=Ref('b'))],
+        participants={'a':'container', 'b':'container'},
+        initial=[(Ref('a'),'volume',Number(4,'L')), (Ref('b'),'volume',Number(1,'L'))],
+        observed_model=m['id'])
+    assert r['steps'][0]['modeled_status']=='compatible'
+    assert r['status']=='underdetermined' and r['completed_steps']==0 and not r['committed']
+```
+
+The explicit selection of an observational model is an assumption, not confirmation. Predicted quantities are 3.5 L and 1.5 L, respectively; the rest of the action footprint remains unknown. The shared numerical evaluator and atomic state validator reject invalid values, incompatible units and negative volumes. No real event or lexical lesson is installed. The older reviewed assignment acquisition uses the same observation extraction. The English adapter recognizes explicit owned quantitative properties using the existing native dimension declarations. No seed expansion is needed.
+
+See `VALIDATION.md` for test results, source coverage, comparison and limits. Profile 32 requires replay of earlier journals.
+
+## Acquiring action consequences before lexical closure (M31)
+
+An unfamiliar action can retain a scoped conditional description of its effects before its label has a complete meaning. Source-acquired participant classifications may ground an earlier model. `action_models(surface)` reports exact participant roles, stated consequences, provenance and possible native effect contracts without installing an alias. The unknown action remains an explicit learning target. For an assumed occurrence in a hypothetical scenario, `simulate_sequence` can verify and apply explicitly described state changes using the existing proof engine and native write constraints. The result remains underdetermined because its full effect footprint is unknown; no actual event or state is committed. A plain state conclusion is retained separately and does not become a physical write.
+
+```python
+from cemm_grounded import Engine, Ref, atom
+with Engine() as e:
+    e.read('If a narl zorks a velt, the velt becomes cold.')
+    assert not e.action_models('zorks')
+    e.read('A narl is a device. A velt is a container.')
+    assert e.action_models('zorks')
+    result = e.simulate_sequence([
+        atom('unresolved_action', surface='zorks', subject=Ref('a'), object=Ref('b'))
+    ], participants={'a': 'narl', 'b': 'velt'})
+    assert result['steps'][0]['modeled_status'] == 'compatible'
+    assert result['status'] == 'underdetermined' and not result['committed']
+```
+
+The supported profile is deliberately bounded: direct positive `if` clauses with one open action, exact distinct conceptual role categories, one explicitly bound state/result consequence, and an explicit hypothetical occurrence. Matching source descriptions are applied under a shared-sense assumption. A bare indefinite noun is not a participant identity; ambiguous pronouns, temporal association, modality and unrelated roles cannot authorize a transition. Clarification can append further source evidence rather than force a lexical definition. No arbitrary action semantics, physical-law induction or complete action execution is claimed. See `VALIDATION.md`. Profile 31 requires replay.
+
+## Owned relational descriptions (M30)
+
+An unknown participant may be retained as an open conceptual identity inside a native origin, production or location description. Later prose can supply its type evidence and enable verification of the original source relationship. Descriptions stay scoped to their bearer and original context; unknown surrounding actions are not asserted. `Engine.verify_support(answer)` can verify a partial scoped fragment while `Engine.verify(answer)` still rejects incomplete understanding. `Engine.simulate_interaction` rehearses only the compatible native meaning, with no committed event.
+
+See `VALIDATION.md` for the executed participant transfer experiment, exposed external comprehension, regression suite and remaining limitations. Profile 30 requires journal replay.
+
+
+## Proof-backed category composition and functional reuse (M29)
+
+```python
+from cemm_grounded import Engine, Ref, Number
+with Engine() as e:
+    e.read('A narl is a container. A velt is a container. A narl uses electricity to transfer 500 mL to a velt. A glorp is a narl.')
+    m = e.functional_models('glorp')[0]
+    assert m['applicability'] == 'hypothesis'
+    r = e.rehearse_function('glorp', m['id'],
+        participants={'a':'glorp','b':'velt'},
+        bindings={'source':'a','destination':'b'},
+        initial=[(Ref('a'),'volume',Number(2,'L')),(Ref('b'),'volume',Number(0,'L'))],
+        assume_execution=True, assume_applicability=True)
+    assert r['status'] == 'compatible' and not r['committed']
+```
+
+Category enumeration and intersective owned resource modifiers now use shared native classification. Subtype operations are proposed using replay-verified taxonomy and source proofs, never asserted as guaranteed behaviour. Applicability is a separate hypothesis from execution. See `VALIDATION.md` for 164 passing tests, 12 new constructed model-reuse sessions, the exposed external-prose comparison and outstanding failures. Journal profile 29 requires replay.
+
+## Source-acquired functional models (M28)
+
+```python
+from cemm_grounded import Engine, Ref, Number
+with Engine() as e:
+    e.read('A narl is a container. A velt is a container. A narl uses electricity to transfer 500 mL to a velt.')
+    model = e.functional_models('narl')[0]
+    r = e.rehearse_function('narl', model['id'],
+        participants={'a':'narl','b':'velt'},
+        bindings={'source':'a','destination':'b'},
+        initial=[(Ref('a'),'volume',Number(2,'L')),(Ref('b'),'volume',Number(0,'L'))],
+        assume_execution=True)
+    assert r['status']=='compatible'
+    assert not r['actual_occurrence'] and not r['committed']
+    print(r['simulation']['state'])
+```
+
+The learned description authenticates the operation, not its inevitability. Role identity is explicit; multiple same-kind roles may bind distinct participants. Resource availability is not assumed. Without explicit hypothetical execution, or when a required role/effect is missing, the model asks for information. Models are recomputed from source evidence, including at historical steps. See `VALIDATION.md` for 156 tests, source-backed documentation results and limitations. Journal profile 28 requires replay; older receipts retained.
+
+## Role-bound learned interaction models (M27)
+
+Multi-participant conditional models acquired from prose now use the existing source proof pipeline and native state/effect algebra. Distinct category handles become role identities in a selected hypothetical scenario. One participant per category can bind automatically. When multiple participants have the same category, provide `model_groups` to specify which are related; CEMM does not form all pairwise combinations. Single-bearer models continue to apply to each participant independently.
+
+```python
+from cemm_grounded import Engine, Ref, Number
+with Engine() as e:
+    e.read('A narl is a container. A velt is a container. If a narl is active, it transfers 500 mL to a velt.')
+    a,b = Ref('a'),Ref('b')
+    result = e.simulate_sequence([], learned=True,
+        participants={'a':'narl','b':'velt'},
+        initial=[(a,'active',True),(a,'volume',Number(2,'L')),
+                 (b,'volume',Number(0,'L'))])
+    assert result['status'] == 'compatible'
+    assert not e.w.entities and not e.w.events
+    print(result['state'])  # a: 3/2 L; b: 1/2 L
+```
+
+`model_groups=[{'narl':'a','velt':'b'}, {'narl':'c','velt':'d'}]` selects two independent pairs if the four hypothetical participant names are declared in `participants`. Missing roles/pairings and native effect inputs appear in the learned model receipt; `question_budget` limits recommended questions. A direct state consequent remains logical support, not a physical write. Explicit result assignments may span multiple bearers. A modeled native action under a supported conditional is rehearsed at most once per distinct bound action per scenario; this is an explicit simulation policy, not a learned physical rate or proof of recurrence. Simultaneous overlapping action effects are conservatively disputed, not summed or silently coalesced. This is a bounded scenario model, not arbitrary causal law induction or full physics.
+
+The quantitative adapter adds a role mapping and exact unit-aware operand decoding for an existing native transfer contract; it does not add a second decoder or a special case for the example concept. No runtime dependencies. See VALIDATION.md for the complete results, limitations, and reproducibility.
+
+Run `PYTHONPATH=. python -m unittest discover -s tests -v`, `PYTHONPATH=. python evaluation/relational_transfer27.py evaluation/relational_transfer_m27.json`, and `PYTHONPATH=. python evaluation/documentation27.py evaluation/documentation_m27.json`.
+
+## Self-learning with explicit uncertainty
+
+A missing word is not a missing world. Retain conceptual handles and source-backed fragments; accumulate evidence and resolve dependencies. Distinguish supported knowledge, partial coverage, competing interpretations and conditional predictions. Clarifications are an evidence-acquisition mechanism, not automatically failures. Do not equate lexical availability with contextual comprehension.
+
+M25 extends the existing concept recovery, proof engine and native transition contracts. It does not add a second reasoning engine, another parser, a language seed expansion or external runtime dependencies. A previously encountered constituent may receive a category from a later explicit source classification. The new proof-replay path can verify a supported fragment independently of coverage. Logical rehearsal uses the existing rule engine with explicit hypothetical roots; multi-step physical rehearsal uses the exact native effect programs and an isolated state overlay. Source assumptions and predicted effects cannot enter ordinary proof verification as facts. Missing/disputed state or an incompatible transition stops rehearsal. Existing source state is not used as a certain initial condition if unresolved events make it unreliable.
+
+### API examples
+
+```python
+from cemm_grounded import Engine, Ref, Number, atom
+K = lambda s: Ref(s, 'kind')
+state = lambda d: atom('state', subject=K('narl'), dimension=d, value=True)
+with Engine() as e:
+    e.read('A narl is a device. If a narl is active, it is online. If a narl is online, it is connected.')
+    assert e.ask_meaning(state('connected'))['status'] == 'unknown'
+    result = e.rehearse([state('active')], [state('connected')])
+    assert result['status'] == 'conditional_support'
+    # No actual assertion has been added.
+    e.read('A narl is active.')
+    assert e.verify(e.ask_meaning(state('connected')))
+
+with Engine() as e:
+    e.read('A narl is a container.')
+    a, b = Ref('a'), Ref('b')
+    transfer = lambda q: atom('transfer_volume', source=a, destination=b, quantity=q)
+    scenario = e.simulate_sequence(
+        [transfer(Number(500, 'mL')), transfer(Number('3/2', 'L')), transfer(Number(1, 'L'))],
+        participants={'a':'narl', 'b':'container'},
+        initial=[(a,'volume',Number(2,'L')), (b,'volume',Number(0,'L'))])
+    assert scenario['completed_steps'] == 2
+    assert scenario['status'] == 'incompatible'  # third transfer exceeds available volume
+    assert not e.w.entities and not e.w.events
+
+with Engine() as e:
+    e.read('Radiation is heat energy that travels through space. A machine glazzes a door.')
+    report = e.assess('Where does radiation travel?', question_budget=2)
+    assert report['state'] == 'partial' and report['support_verified']
+    assert not e.verify(report['answer'])  # legacy complete-proof boundary stays strict
+```
+
+`verify_support` is source-relative replay support, not certification of exhaustive answers or current-world truth; read the coverage blockers. `rehearse` accepts explicit typed propositions, not arbitrary executable source. `simulate_sequence` accepts native frames and caller-supplied hypothetical participant categories and state. It is a bounded deterministic rehearsal of existing models, not a numerical physics engine. Its steps stop at the first incompatible or underdetermined action; it does not invent values for unresolved outcomes. It does not imply all members of a kind can perform every type-compatible interaction. Open tentative source assumptions currently block sequence simulation conservatively. `assess` is a query-level relevance heuristic, not optimal information gain or autonomous web retrieval. Source-relative concepts and rule composition are not equivalent to unconstrained verb induction.
+
+### Reproduce
+
+```sh
+PYTHONPATH=. python -m unittest discover -s tests -v
+PYTHONPATH=. python evaluation/demonstrate25.py evaluation/demonstration_m25.json
+PYTHONPATH=. python evaluation/convergence24.py evaluation/convergence_m25.json
+PYTHONPATH=. python evaluation/diagnose22.py evaluation/diagnostic_m25_development.json
+PYTHONPATH=. python evaluation/rehearsal25.py evaluation/fresh_prose_m25.json
+PYTHONPATH=. python evaluation/benchmark.py evaluation/milestone25_results.json
+PYTHONPATH=. python evaluation/run_holdout.py evaluation/holdout25_results.json
+PYTHONPATH=. python evaluation/generalization18.py evaluation/generalization_m25_directional.json
+PYTHONPATH=. python evaluation/generalization19.py evaluation/generalization_m25_lexical.json native
+sha256sum -c evaluation/runtime25.sha256
+```
+
+See VALIDATION.md. The new profile `grounded-episode/25` requires replay of older journals; no automatic migration. Previous milestone reports and evaluation receipts are retained under evaluation/.

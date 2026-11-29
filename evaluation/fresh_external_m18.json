@@ -1,0 +1,1443 @@
+{
+  "profile": "grounded-episode/18",
+  "summary": {
+    "external": {
+      "sentences": 8,
+      "status": {
+        "grounded": 0,
+        "partial": 1,
+        "unresolved": 7
+      },
+      "verified_positive": 0,
+      "positive_total": 2,
+      "verified_foils": 0,
+      "foil_total": 2
+    }
+  },
+  "external": [
+    {
+      "label": "density",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/properties-water",
+      "text": "Ice is less dense than liquid water which is why your ice cubes float in your glass.",
+      "obligations": [
+        "ice less dense than liquid water",
+        "lower density explains floating of ice cubes in glass"
+      ],
+      "read_ms": 6.505748000108724,
+      "sources": [
+        {
+          "text": "Ice is less dense than liquid water which is why your ice cubes float in your glass.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Ice is less dense than liquid water which is why your ice cubes float in your glass.",
+              "reason": "copular_complement_unresolved",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "text": "Ice is less dense than liquid water which is why your ice cubes float in your glass.",
+          "status": "unresolved",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Ice is less dense than liquid water which is why your ice cubes float in your glass.",
+              "reason": "copular_complement_unresolved",
+              "detail": {}
+            }
+          ],
+          "clarification_ids": [
+            "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+          ],
+          "lexical": {
+            "token_count": 17,
+            "recognized_tokens": 13,
+            "unrecognized_tokens": 4,
+            "function_tokens": 8,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "ice",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "ice",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 1,
+                "end": 2,
+                "surface": "is",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "is"
+                  }
+                ]
+              },
+              {
+                "start": 4,
+                "end": 5,
+                "surface": "than",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "than"
+                  }
+                ]
+              },
+              {
+                "start": 5,
+                "end": 6,
+                "surface": "liquid",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "liquid",
+                      "sort": "kind"
+                    }
+                  },
+                  {
+                    "role": "phase",
+                    "value": [
+                      "prefix"
+                    ]
+                  }
+                ]
+              },
+              {
+                "start": 6,
+                "end": 7,
+                "surface": "water",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  },
+                  {
+                    "role": "modifier",
+                    "value": "medium"
+                  }
+                ]
+              },
+              {
+                "start": 7,
+                "end": 8,
+                "surface": "which",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "which"
+                  }
+                ]
+              },
+              {
+                "start": 8,
+                "end": 9,
+                "surface": "is",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "is"
+                  }
+                ]
+              },
+              {
+                "start": 9,
+                "end": 10,
+                "surface": "why",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "why"
+                  }
+                ]
+              },
+              {
+                "start": 10,
+                "end": 11,
+                "surface": "your",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "your"
+                  }
+                ]
+              },
+              {
+                "start": 11,
+                "end": 12,
+                "surface": "ice",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "ice",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 13,
+                "end": 14,
+                "surface": "float",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "float"
+                  }
+                ]
+              },
+              {
+                "start": 14,
+                "end": 15,
+                "surface": "in",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "in"
+                  }
+                ]
+              },
+              {
+                "start": 15,
+                "end": 16,
+                "surface": "your",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "your"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 2,
+                "surface": "less"
+              },
+              {
+                "index": 3,
+                "surface": "dense"
+              },
+              {
+                "index": 12,
+                "surface": "cubes"
+              },
+              {
+                "index": 16,
+                "surface": "glass"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": [],
+      "foils": []
+    },
+    {
+      "label": "atmosphere",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mars/",
+      "text": "Mars has a thin atmosphere composed almost entirely of carbon dioxide.",
+      "obligations": [
+        "Mars has atmosphere",
+        "atmosphere thin",
+        "main composition carbon dioxide"
+      ],
+      "read_ms": 2.439068000057887,
+      "sources": [
+        {
+          "text": "Mars has a thin atmosphere composed almost entirely of carbon dioxide.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Mars has a thin atmosphere composed almost entirely of carbon dioxide.",
+              "reason": "nominal_budget",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "text": "Mars has a thin atmosphere composed almost entirely of carbon dioxide.",
+          "status": "unresolved",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Mars has a thin atmosphere composed almost entirely of carbon dioxide.",
+              "reason": "nominal_budget",
+              "detail": {}
+            }
+          ],
+          "clarification_ids": [
+            "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+          ],
+          "lexical": {
+            "token_count": 11,
+            "recognized_tokens": 4,
+            "unrecognized_tokens": 7,
+            "function_tokens": 3,
+            "anchors": [
+              {
+                "start": 1,
+                "end": 2,
+                "surface": "has",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "has"
+                  }
+                ]
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "a",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "a"
+                  }
+                ]
+              },
+              {
+                "start": 4,
+                "end": 5,
+                "surface": "atmosphere",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "atmosphere",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 8,
+                "end": 9,
+                "surface": "of",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "of"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 0,
+                "surface": "mars"
+              },
+              {
+                "index": 3,
+                "surface": "thin"
+              },
+              {
+                "index": 5,
+                "surface": "composed"
+              },
+              {
+                "index": 6,
+                "surface": "almost"
+              },
+              {
+                "index": 7,
+                "surface": "entirely"
+              },
+              {
+                "index": 9,
+                "surface": "carbon"
+              },
+              {
+                "index": 10,
+                "surface": "dioxide"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": [],
+      "foils": []
+    },
+    {
+      "label": "solar",
+      "url": "https://www.energy.gov/cmei/systems/solar-photovoltaic-performance-and-efficiency-basics",
+      "text": "Not all of the sunlight that reaches a PV cell is converted into electricity. In fact, most of it is lost.",
+      "obligations": [
+        "not all incident sunlight converted into electricity",
+        "most incident sunlight lost",
+        "it refers to incident sunlight"
+      ],
+      "read_ms": 3.61222599985922,
+      "sources": [
+        {
+          "text": "Not all of the sunlight that reaches a PV cell is converted into electricity.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Not all of the sunlight that reaches a PV cell is converted into electricity.",
+              "reason": "unknown_action:all",
+              "detail": {}
+            }
+          ]
+        },
+        {
+          "text": "In fact, most of it is lost.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 2,
+              "input": "u2r1",
+              "text": "In fact, most of it is lost.",
+              "reason": "invalid_kind",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "text": "Not all of the sunlight that reaches a PV cell is converted into electricity.",
+          "status": "unresolved",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Not all of the sunlight that reaches a PV cell is converted into electricity.",
+              "reason": "unknown_action:all",
+              "detail": {}
+            }
+          ],
+          "clarification_ids": [
+            "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+          ],
+          "lexical": {
+            "token_count": 14,
+            "recognized_tokens": 8,
+            "unrecognized_tokens": 6,
+            "function_tokens": 7,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "not",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "not"
+                  }
+                ]
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "of",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "of"
+                  }
+                ]
+              },
+              {
+                "start": 3,
+                "end": 4,
+                "surface": "the",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "the"
+                  }
+                ]
+              },
+              {
+                "start": 4,
+                "end": 5,
+                "surface": "sunlight",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "sunlight",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 5,
+                "end": 6,
+                "surface": "that",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "that"
+                  }
+                ]
+              },
+              {
+                "start": 7,
+                "end": 8,
+                "surface": "a",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "a"
+                  }
+                ]
+              },
+              {
+                "start": 10,
+                "end": 11,
+                "surface": "is",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "is"
+                  }
+                ]
+              },
+              {
+                "start": 12,
+                "end": 13,
+                "surface": "into",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "into"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 1,
+                "surface": "all"
+              },
+              {
+                "index": 6,
+                "surface": "reaches"
+              },
+              {
+                "index": 8,
+                "surface": "pv"
+              },
+              {
+                "index": 9,
+                "surface": "cell"
+              },
+              {
+                "index": 11,
+                "surface": "converted"
+              },
+              {
+                "index": 13,
+                "surface": "electricity"
+              }
+            ]
+          }
+        },
+        {
+          "input": "u2r1",
+          "text": "In fact, most of it is lost.",
+          "status": "unresolved",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 2,
+              "input": "u2r1",
+              "text": "In fact, most of it is lost.",
+              "reason": "invalid_kind",
+              "detail": {}
+            }
+          ],
+          "clarification_ids": [
+            "30eb8b6ac834ae60ffd44ec2b7da28dfcc20c71c02a07b7b2660d03b0865744d"
+          ],
+          "lexical": {
+            "token_count": 7,
+            "recognized_tokens": 4,
+            "unrecognized_tokens": 3,
+            "function_tokens": 4,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "in",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "in"
+                  }
+                ]
+              },
+              {
+                "start": 3,
+                "end": 4,
+                "surface": "of",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "of"
+                  }
+                ]
+              },
+              {
+                "start": 4,
+                "end": 5,
+                "surface": "it",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "it"
+                  }
+                ]
+              },
+              {
+                "start": 5,
+                "end": 6,
+                "surface": "is",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "is"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 1,
+                "surface": "fact"
+              },
+              {
+                "index": 2,
+                "surface": "most"
+              },
+              {
+                "index": 6,
+                "surface": "lost"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": [],
+      "foils": []
+    },
+    {
+      "label": "hygiene",
+      "url": "https://www.cdc.gov/clean-hands/faq/",
+      "text": "Both bar and liquid soap work well to remove germs.",
+      "obligations": [
+        "bar and liquid soap each effective for removing germs"
+      ],
+      "read_ms": 13.629247000153555,
+      "sources": [
+        {
+          "text": "Both bar and liquid soap work well to remove germs.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Both bar and liquid soap work well to remove germs.",
+              "reason": "nominal_budget",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "text": "Both bar and liquid soap work well to remove germs.",
+          "status": "unresolved",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Both bar and liquid soap work well to remove germs.",
+              "reason": "nominal_budget",
+              "detail": {}
+            }
+          ],
+          "clarification_ids": [
+            "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+          ],
+          "lexical": {
+            "token_count": 10,
+            "recognized_tokens": 5,
+            "unrecognized_tokens": 5,
+            "function_tokens": 2,
+            "anchors": [
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "and",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "and"
+                  }
+                ]
+              },
+              {
+                "start": 3,
+                "end": 4,
+                "surface": "liquid",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "liquid",
+                      "sort": "kind"
+                    }
+                  },
+                  {
+                    "role": "phase",
+                    "value": [
+                      "prefix"
+                    ]
+                  }
+                ]
+              },
+              {
+                "start": 5,
+                "end": 6,
+                "surface": "work",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "work"
+                  }
+                ]
+              },
+              {
+                "start": 7,
+                "end": 8,
+                "surface": "to",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "to"
+                  }
+                ]
+              },
+              {
+                "start": 8,
+                "end": 9,
+                "surface": "remove",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "remove"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 0,
+                "surface": "both"
+              },
+              {
+                "index": 1,
+                "surface": "bar"
+              },
+              {
+                "index": 4,
+                "surface": "soap"
+              },
+              {
+                "index": 6,
+                "surface": "well"
+              },
+              {
+                "index": 9,
+                "surface": "germs"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": [],
+      "foils": []
+    },
+    {
+      "label": "rings",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "text": "Earth has no rings.",
+      "obligations": [
+        "Earth has zero rings"
+      ],
+      "read_ms": 1.6225959998337203,
+      "sources": [
+        {
+          "text": "Earth has no rings.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Earth has no rings.",
+              "reason": "possession_or_perfect_unresolved",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "text": "Earth has no rings.",
+          "status": "unresolved",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Earth has no rings.",
+              "reason": "possession_or_perfect_unresolved",
+              "detail": {}
+            }
+          ],
+          "clarification_ids": [
+            "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+          ],
+          "lexical": {
+            "token_count": 4,
+            "recognized_tokens": 2,
+            "unrecognized_tokens": 2,
+            "function_tokens": 1,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "earth",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "earth",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 1,
+                "end": 2,
+                "surface": "has",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "has"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 2,
+                "surface": "no"
+              },
+              {
+                "index": 3,
+                "surface": "rings"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "count",
+            "roles": [
+              [
+                "count",
+                {
+                  "type": "Number",
+                  "value": {
+                    "fraction": "0"
+                  },
+                  "unit": ""
+                }
+              ],
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "ring",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "earth",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "complete": false,
+          "verified": false
+        }
+      ],
+      "foils": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "count",
+            "roles": [
+              [
+                "count",
+                {
+                  "type": "Number",
+                  "value": {
+                    "fraction": "1"
+                  },
+                  "unit": ""
+                }
+              ],
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "ring",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "earth",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "complete": false,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "label": "water",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/text-description-usgs-water-cycle-diagram",
+      "text": "Pools store water.",
+      "obligations": [
+        "pools store water"
+      ],
+      "read_ms": 3.240495999762061,
+      "sources": [
+        {
+          "text": "Pools store water.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Pools store water.",
+              "reason": "unknown_action:store",
+              "detail": {
+                "meaning": {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "store"
+                    ]
+                  ]
+                },
+                "surface": "store",
+                "candidates": [],
+                "participants": {
+                  "object": {
+                    "type": "Ref",
+                    "name": "water",
+                    "sort": "kind"
+                  },
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  }
+                },
+                "result_interpretations": [],
+                "input": "u1r1",
+                "target": "2e7c2597343a856b90e12f70ee10a4d3d7ae1104223d65d74e220142ad54354f"
+              }
+            }
+          ]
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "text": "Pools store water.",
+          "status": "partial",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "Pools store water.",
+              "reason": "unknown_action:store",
+              "detail": {
+                "meaning": {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "store"
+                    ]
+                  ]
+                },
+                "surface": "store",
+                "candidates": [],
+                "participants": {
+                  "object": {
+                    "type": "Ref",
+                    "name": "water",
+                    "sort": "kind"
+                  },
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  }
+                },
+                "result_interpretations": [],
+                "input": "u1r1",
+                "target": "2e7c2597343a856b90e12f70ee10a4d3d7ae1104223d65d74e220142ad54354f"
+              }
+            }
+          ],
+          "clarification_ids": [
+            "c52d575c336bf6b44f761989b0ac93e28382b70840aa556e0c5180583564c75e"
+          ],
+          "lexical": {
+            "token_count": 3,
+            "recognized_tokens": 1,
+            "unrecognized_tokens": 2,
+            "function_tokens": 0,
+            "anchors": [
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "water",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  },
+                  {
+                    "role": "modifier",
+                    "value": "medium"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 0,
+                "surface": "pools"
+              },
+              {
+                "index": 1,
+                "surface": "store"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "store",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "pool",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "complete": false,
+          "verified": false
+        }
+      ],
+      "foils": [
+        {
+          "query": {
+            "type": "Atom",
+            "predicate": "store",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "pool",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "complete": false,
+          "verified": false
+        }
+      ]
+    },
+    {
+      "label": "gases",
+      "url": "https://science.nasa.gov/moon/lunar-atmosphere/",
+      "text": "The Moon’s atmosphere contains about one million billion (10^{15}) times fewer molecules per cubic centimeter than Earth’s does.",
+      "obligations": [
+        "lunar atmosphere has approximately 10^15 times fewer molecules per unit volume than terrestrial atmosphere"
+      ],
+      "read_ms": 2.7183590000277036,
+      "sources": [
+        {
+          "text": "The Moon’s atmosphere contains about one million billion (10^{15}) times fewer molecules per cubic centimeter than Earth’s does.",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "The Moon’s atmosphere contains about one million billion (10^{15}) times fewer molecules per cubic centimeter than Earth’s does.",
+              "reason": "missing_reference:moon",
+              "detail": {}
+            }
+          ]
+        }
+      ],
+      "grounding": [
+        {
+          "input": "u1r1",
+          "text": "The Moon’s atmosphere contains about one million billion (10^{15}) times fewer molecules per cubic centimeter than Earth’s does.",
+          "status": "unresolved",
+          "claims": [],
+          "gaps": [
+            {
+              "step": 1,
+              "input": "u1r1",
+              "text": "The Moon’s atmosphere contains about one million billion (10^{15}) times fewer molecules per cubic centimeter than Earth’s does.",
+              "reason": "missing_reference:moon",
+              "detail": {}
+            }
+          ],
+          "clarification_ids": [
+            "179519d7375c3d2366bc8e87ef8d99624c11f60abbbd6f867f38d6116c87517d"
+          ],
+          "lexical": {
+            "token_count": 21,
+            "recognized_tokens": 13,
+            "unrecognized_tokens": 8,
+            "function_tokens": 3,
+            "anchors": [
+              {
+                "start": 0,
+                "end": 1,
+                "surface": "the",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "the"
+                  }
+                ]
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "surface": "s",
+                "candidates": [
+                  {
+                    "role": "unit",
+                    "value": "s"
+                  }
+                ]
+              },
+              {
+                "start": 3,
+                "end": 4,
+                "surface": "atmosphere",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "atmosphere",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 4,
+                "end": 5,
+                "surface": "contains",
+                "candidates": [
+                  {
+                    "role": "relation",
+                    "value": "contain"
+                  }
+                ]
+              },
+              {
+                "start": 6,
+                "end": 7,
+                "surface": "one",
+                "candidates": [
+                  {
+                    "role": "number",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "start": 9,
+                "end": 10,
+                "surface": "10",
+                "candidates": [
+                  {
+                    "role": "number",
+                    "value": "10"
+                  }
+                ]
+              },
+              {
+                "start": 10,
+                "end": 11,
+                "surface": "15",
+                "candidates": [
+                  {
+                    "role": "number",
+                    "value": "15"
+                  }
+                ]
+              },
+              {
+                "start": 11,
+                "end": 12,
+                "surface": "times",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "time",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 16,
+                "end": 17,
+                "surface": "centimeter",
+                "candidates": [
+                  {
+                    "role": "unit",
+                    "value": "cm"
+                  }
+                ]
+              },
+              {
+                "start": 17,
+                "end": 18,
+                "surface": "than",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "than"
+                  }
+                ]
+              },
+              {
+                "start": 18,
+                "end": 19,
+                "surface": "earth",
+                "candidates": [
+                  {
+                    "role": "kind",
+                    "value": {
+                      "type": "Ref",
+                      "name": "earth",
+                      "sort": "kind"
+                    }
+                  }
+                ]
+              },
+              {
+                "start": 19,
+                "end": 20,
+                "surface": "s",
+                "candidates": [
+                  {
+                    "role": "unit",
+                    "value": "s"
+                  }
+                ]
+              },
+              {
+                "start": 20,
+                "end": 21,
+                "surface": "does",
+                "candidates": [
+                  {
+                    "role": "function",
+                    "value": "does"
+                  }
+                ]
+              }
+            ],
+            "unknown": [
+              {
+                "index": 1,
+                "surface": "moon"
+              },
+              {
+                "index": 5,
+                "surface": "about"
+              },
+              {
+                "index": 7,
+                "surface": "million"
+              },
+              {
+                "index": 8,
+                "surface": "billion"
+              },
+              {
+                "index": 12,
+                "surface": "fewer"
+              },
+              {
+                "index": 13,
+                "surface": "molecules"
+              },
+              {
+                "index": 14,
+                "surface": "per"
+              },
+              {
+                "index": 15,
+                "surface": "cubic"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": [],
+      "foils": []
+    }
+  ]
+}

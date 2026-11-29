@@ -1,30 +1,9 @@
-# Never commit API keys or credentials
-test_nvidia_models.py
-*.env
-.env
-
-# Python/runtime artefacts
+# Local Python artifacts and managed worktrees
 __pycache__/
 *.py[cod]
 .pytest_cache/
-*.sqlite3
-*.sqlite
-*.log
-
-# Documentation cutover rollback backups
-.cemm-v1-foundation-repair/
-.documentation-cutover-backups/
-.phase14_15_backup/
-.phase16_17_backup/
-.phase18_19_backup/
-build/
-cemm.egg-info/
-dist/
-apply_final_fixes_lenient.py
-final-fixes-implementation.md
-tools/check_v351_legacy_boundaries.py
-tools/check_v351_m0_gate.py
-cemm/v350/composition_pre_phase10_backup/
-
+.pytest-*/
+*.egg-info/
 .worktrees/
-
+/archive/
+/hybrid_mvp/

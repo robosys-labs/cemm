@@ -1,0 +1,429 @@
+--- a/cemm_grounded/clarification.py
++++ b/cemm_grounded/clarification.py
+@@ -126,6 +126,10 @@
+             if target['kind'] in {'role_conflict','state_constraint','state_input'}:
+                 kind='evidence';question=target['question']
+             fields={'response':{'rephrase':'one complete replacement sentence'},'step':gap['step']}
++            if reason=='instrumental_attachment_ambiguous':
++                question='Which participant performs the method described after “using”?'
++                fields['response']={'rephrase':'one sentence explicitly attaching the method to its controller'}
++                fields['alternatives']=detail.get('alternatives',[])
+             if reason.startswith('unresolved_fragment:') and detail.get('surface'):
+                 key=(gap['input'],detail['surface'])
+                 question='What does “'+detail['surface']+'” mean within this statement?'
+--- a/cemm_grounded/composition.py
++++ b/cemm_grounded/composition.py
+@@ -4,7 +4,7 @@
+ from copy import deepcopy
+ from datetime import date
+ import re
+-from .model import Atom,Form,Ref,Var,Number,atom
++from .model import Atom,Form,Ref,Var,Number,atom,encode as encode_meaning
+ from .world import Gap
+ from .situations import LINKS,qualified,selection
+ from .reasoning import semantic_key
+@@ -713,6 +713,42 @@
+     if not query:
+         for i in range(2,len(words)-1):
+             op=low[i]; following=low[i+1]
++            # A postposed instrumental participle shares the matrix controller.
++            # Test the complete left operand first; do not turn a noun's
++            # reduced relative into an instrumental action by token matching.
++            if (op=='using' and low[i-1]!='by' or op=='by' and following=='using') and not g.w.chronological and not any(w in {'which','who','that'} for w in low[:i]):
++                trial=g.w.fork();gg=type(g)(trial)
++                try:
++                    left=words[:i-1] if words[i-1]==',' else words[:i]
++                    a,ao=compose(gg,left,text,depth=depth+1,anchor=anchor) or (gg.anchored(anchor,left,text) if anchor is not None else gg.clause(left,text))
++                    body=a
++                    while isinstance(body,Form) and body.op=='exists':body=body.args[0]
++                    owner=dict(body.roles).get(seed['frames'].get(body.predicate,{}).get('surface_subject','subject')) if isinstance(body,Atom) else None
++                    from .language import unresolved
++                    if (ao or not isinstance(body,Atom) or body.predicate not in seed['frames'] or unresolved(a)
++                        or not isinstance(owner,Ref) or owner.sort!='kind' or set(trial.entities)!=set(g.w.entities)):
++                        continue
++                    b=gg.pred(owner,[seed['gerunds']['using']]+words[i+(2 if op=='by' else 1):],text,scoped=True)
++                    from .grounding import resolve
++                    b=resolve(trial,b);trial.holes.clear()
++                    if unresolved(b) or set(trial.entities)!=set(g.w.entities):continue
++                    candidate=Form('means',(qualified(a),qualified(b)))
++                except Gap:continue
++                # Without the explicit 'by' marker, a following participle
++                # may instead restrict a nominal argument. Compare complete
++                # readings transactionally; a plausible nested restriction is
++                # not evidence that the matrix controller performs the method.
++                if op=='using':
++                    other=g.w.fork();og=type(g)(other)
++                    try:
++                        n,o=og.anchored(anchor,words,text) if anchor is not None else og.clause(words,text)
++                    except Gap as exc:
++                        if exc.detail.get('resolution_status') in {'ambiguous','exhausted'}:raise
++                    else:
++                        if not unresolved(n) and semantic_key(n)!=semantic_key(candidate):
++                            raise Gap('instrumental_attachment_ambiguous',{'resolution_status':'ambiguous','alternatives':[{'meaning':encode_meaning(candidate),'occurrence':False},{'meaning':encode_meaning(n),'occurrence':o}]})
++                g.w.__dict__.update(trial.__dict__)
++                return candidate,False
+             # The original modal/intent operator owns its infinitival complement.
+             if op=='to':
+                 prefix=[w for w in low[:i+1] if w!='not']
+--- a/cemm_grounded/concepts.py
++++ b/cemm_grounded/concepts.py
+@@ -629,6 +629,126 @@
+                      'underdetermined' if any(r['status']=='unknown' or not r['search_complete'] or not r['proof_verified'] for r in results) else 'conditional_support'}
+ 
+ 
++def functional_models(world, concept):
++    """Discover positive source descriptions, not occurrence laws.
++
++    Each role has its own domain and identity, including distinct bound
++    variables of the same category. The source proof authenticates the
++    description; it does not certify execution or resource sufficiency.
++    """
++    from .audit import verify_transitions
++    from .reasoning import Reasoner,semantic_key,free_vars
++    from .grounding import digest
++    from .transitions import role_types,occurrence_bearers
++    from .relational import kind_evidence
++    from .model import Var,Number
++    from .world import Gap
++    if not verify_transitions(world)['valid']:raise Gap('simulation_source_audit_failed')
++    roots,provenance=world.projected();out={};reasoner=None
++    def unwrap(value):
++        if isinstance(value,Atom) and value.predicate=='qualified':
++            r=dict(value.roles)
++            if set(r)=={'content','occurrence'} and r['occurrence'] is False:return r['content']
++            return None
++        return value
++    for root in roots:
++        n=root.node;mode=None;context=None;operation=None;controller=None
++        if isinstance(n,Form) and n.op in {'purpose','means'}:
++            a,b=map(unwrap,n.args)
++            context,operation=(a,b) if n.op=='purpose' else (b,a)
++            # The controller must be explicit, not guessed from a target
++            # location, object or independently reported proposition.
++            if not isinstance(context,Atom) or context.predicate!='use':continue
++            controller=dict(context.roles).get('subject');mode=n.op
++        elif isinstance(n,Atom) and n.predicate=='function':
++            r=dict(n.roles);controller=r.get('subject');operation=unwrap(r.get('content'));mode='function'
++        else:continue
++        if controller!=concept:continue
++        domains={}
++        while isinstance(operation,Form) and operation.op=='exists':
++            if operation.var in domains or not isinstance(operation.domain,Ref) or operation.domain.sort!='kind':break
++            domains[operation.var]=operation.domain;operation=operation.args[0]
++        if not isinstance(operation,Atom) or operation.predicate not in world.seed['frames']:continue
++        spec=world.seed['frames'][operation.predicate];roles=dict(operation.roles);types=role_types(spec)
++        controlled=roles.get(spec.get('surface_subject','subject'))
++        if controlled!=controller or any(v not in domains for v in free_vars(operation)):continue
++        if not constraints(world,n):continue
++        deps=provenance[root.id]['dependencies'];trace=world.explain_trace(deps)
++        if not any(t['step'] and t['rule'] in {'source_meaning','retained_meaning'} for t in trace.values()):continue
++        if any(str(v).startswith('provisional:') for t in trace.values() for v in t['interpretation']):continue
++        key=semantic_key(n)
++        if key in out:continue
++        if reasoner is None:reasoner=Reasoner(roots,max_work=16000)
++        proof=reasoner.query(n)
++        if proof.status!='supported' or not proof.complete or not proof.proof or not all(reasoner.verify(p) for p in proof.proof):continue
++        addressable={k for k,_ in occurrence_bearers(roles,spec)}
++        role_domains={};ready=True
++        for role,value in roles.items():
++            if isinstance(value,Var):domain=domains[value];required=True
++            elif isinstance(value,Ref) and value.sort=='kind':domain=value;required=role in addressable or role not in spec.get('concept_roles',()) and role not in spec.get('constant_roles',{})
++            elif isinstance(value,Number) or role in spec.get('constant_roles',{}):continue
++            else:ready=False;continue
++            # Role constraints are requirements, not acquired type evidence.
++            status,evidence=kind_evidence(world,domain,types[role],world.step)
++            role_domains[role]={'domain':domain,'required':required,'expected':types[role],'grounded':status is True,'evidence':list(evidence),'variable':value if isinstance(value,Var) else None}
++            ready &= status is True
++        resource=dict(context.roles).get('object') if context is not None else None
++        resource_evidence=[];resource_grounded=True
++        if resource is not None:
++            status,evidence=kind_evidence(world,resource,'entity',world.step);ready &= status is True;resource_grounded=status is True;resource_evidence=list(evidence)
++        out[key]={'id':digest(n),'mode':mode,'description':n,'operation':operation,'resource':resource,
++                  'role_domains':role_domains,'distinct_roles':spec.get('distinct',[]),'resource_type_evidence':resource_evidence,'resource_grounded':resource_grounded,'grounded':bool(ready),'source_trace':trace,'source_projection':provenance[root.id],
++                  'source_proof':proof.proof,'effect_policy':'explicit hypothetical execution only; no inferred rate or enabling law'}
++        if len(out)>128:raise Gap('simulation_model_budget')
++    return list(out.values())
++
++
++def rehearse_function(world, concept, model_id, *, participants, bindings, initial=(), assume_execution=False):
++    """Bind a selected acquired description to a hypothetical execution.
++
++    Calls the existing sequence simulator. Unbound roles or unsupported
++    resource/role groundings are questions, not default values.
++    """
++    from .model import atom
++    from .relational import kind_evidence
++    from .world import Gap
++    if type(assume_execution) is not bool or not isinstance(participants,dict) or len(participants)>32 or not isinstance(bindings,dict) or len(bindings)>16:raise Gap('simulation_function_arguments')
++    model=next((m for m in functional_models(world,concept) if m['id']==model_id),None)
++    if model is None:raise Gap('simulation_function_source_unavailable')
++    result={'model':encode(model),'actual_occurrence':False,'committed':False,'execution_assumed':assume_execution,
++            'resource_availability':'not_evaluated','status':'underdetermined','questions':[]}
++    if not assume_execution:
++        result['questions'].append({'reason':'hypothetical_execution_not_selected'});return result
++    domains=model['role_domains'];roles=dict(model['operation'].roles);questions=result['questions'];variables={}
++    if not set(bindings)<=domains.keys():raise Gap('simulation_function_unknown_role')
++    if not model['grounded']:
++        if not model['resource_grounded']:questions.append({'reason':'unknown_function_resource','resource':encode(model['resource']),'expected':'entity'})
++        for role,d in domains.items():
++            if not d['grounded']:questions.append({'reason':'unknown_function_role_domain','role':role,'domain':encode(d['domain']),'expected':d['expected']})
++        if not questions:questions.append({'reason':'unresolved_function_grounding'})
++        return result
++    for role,d in domains.items():
++        if role not in bindings:
++            if d['required']:questions.append({'reason':'missing_function_role','role':role,'domain':encode(d['domain'])})
++            continue
++        label=bindings[role]
++        if not isinstance(label,str) or label not in participants:raise Gap('simulation_function_missing_participant')
++        category=participants[label];category=Ref(category,'kind') if isinstance(category,str) else category
++        if not isinstance(category,Ref) or category.sort!='kind' or kind_evidence(world,category,d['domain'].name,world.step)[0] is not True:
++            raise Gap('simulation_function_role_type:'+role)
++        var=d['variable'];ref=Ref(label)
++        if var is not None:
++            if var in variables and variables[var]!=ref:raise Gap('simulation_function_role_identity')
++            variables[var]=ref
++        roles[role]=ref
++    if questions:return result
++    node=atom(model['operation'].predicate,**roles)
++    if not constraints(world,node):result['status']='incompatible';questions.append({'reason':'incompatible_function_roles'});return result
++    simulation=simulate_sequence(world,[node],participants=participants,initial=initial)
++    result.update(status=simulation['status'],simulation=simulation)
++    return result
++
++
+ def profile(world, ref):
+     """Inspect evolving meaning from current source evidence, not a cached gloss."""
+     from .relational import kind_evidence
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -12,7 +12,7 @@
+ HAVE={'have','has','had'}
+ AUX={'do','does','did'}
+ PRONOUN={'i','you','he','she','it','they','him','her','them','me'}
+-FUNCTION_WORDS=ARTICLE|{'and','or','if','unless','until','while','because','although','though','which','who','that','to','of','in','on','at','by','for','with','from','than','as','between','into','through','via','toward','towards','away-from'}
++FUNCTION_WORDS=ARTICLE|{'and','or','if','unless','until','while','because','although','though','which','who','that','to','of','in','on','at','by','for','with','from','than','as','between','into','through','via','toward','towards','away-from','another'}
+ 
+ 
+ def alternate_frames(seed,surface,primary):
+@@ -77,7 +77,7 @@
+         while len(words)>2 and words[:2] in (['type','of'],['kind','of'],['sort','of']):
+             words=words[2:]; allow_label=True; singular_marked=bool(words and words[0] in {'a','an'})
+             if words and words[0] in ARTICLE:words=words[1:]
+-        if words in (['this'],['that'],['these'],['those']):raise Gap('demonstrative_reference_unresolved')
++        if words in (['this'],['that'],['these'],['those'],['another']):raise Gap('demonstrative_reference_unresolved')
+         if not words or any(not all(part.isalpha() for part in x.split('-')) for x in words): raise Gap('invalid_kind')
+         if words[-1] in ARTICLE|BE|HAVE|AUX|PRONOUN|{'not','to','which','who','that','if','because','before','after','although','unless'}:raise Gap('nominal_scope_unresolved:'+' '.join(words))
+         if not allow_label and len(words)==1 and words[0] in self.w.forms and words[0] not in self.w.seed['kinds'] and words[0] not in self.w.learned_kinds:
+@@ -1132,7 +1132,26 @@
+                     meaning,done=compose(self,clause,text,query) or self.clause(clause,text,query)
+                     if set(self.w.entities)!=prior:raise Gap('scoped_clause_witness_unresolved')
+                     roles[part]=Form('past',(meaning,)) if done else meaning
+-            else:roles[part]=self.operand(tail[pos:stop],text,key=part,binders=binders,owner=s,expected=spec['roles'][part],query=query,scoped=scoped,concept=part in spec.get('concept_roles',()),relation=spec.get('relational_arguments',{}).get(part),as_kind=generic and (part in spec.get('kind_roles',()) or scoped and part in spec.get('concept_roles',()) and bool(tail[pos:stop]) and tail[pos].lower() in {'a','an'}))
++            else:
++                chunk=tail[pos:stop];low_chunk=[w.lower() for w in chunk]
++                # Explicit indefinite role pairs are local binders, not two
++                # kinds named 'one place' and 'another'. The native frame
++                # must require the operands to be distinct. No witness is made.
++                if generic and low_chunk[:1]==['one'] and len(chunk)>1 and any(part in pair for pair in spec.get('distinct',())):
++                    if not any(w.lower()=='another' for w in tail[stop:]):raise Gap('unpaired_role_quantifier')
++                    domain=self.np(chunk[1:],text,as_kind=True,concept=True,allow_new=False,query=query)
++                    if self.w.compatibility(domain,spec['roles'][part]) is not True:raise Gap('role_domain_unresolved:'+part)
++                    value=Var('@role:'+part,'entity');binders.append((value,domain));roles[part]=value
++                elif low_chunk[:1]==['another']:
++                    pairs=[(v,d) for v,d in binders if v.name.startswith('@role:') and any(set(pair)=={v.name[6:],part} for pair in spec.get('distinct',()))]
++                    if not generic or len(pairs)!=1:raise Gap('distinct_role_antecedent_unresolved')
++                    prior,domain=pairs[0]
++                    if len(chunk)>1:
++                        other=self.np(chunk[1:],text,as_kind=True,concept=True,allow_new=False,query=query)
++                        if other!=domain:raise Gap('distinct_role_domain_unresolved')
++                    if self.w.compatibility(domain,spec['roles'][part]) is not True:raise Gap('role_domain_unresolved:'+part)
++                    value=Var('@role:'+part,'entity');binders.append((value,domain));roles[part]=value
++                else:roles[part]=self.operand(chunk,text,key=part,binders=binders,owner=s,expected=spec['roles'][part],query=query,scoped=scoped,concept=part in spec.get('concept_roles',()),relation=spec.get('relational_arguments',{}).get(part),as_kind=generic and (part in spec.get('kind_roles',()) or scoped and part in spec.get('concept_roles',()) and bool(chunk) and chunk[0].lower() in {'a','an'}))
+             pos=stop
+         if pos!=len(tail):raise Gap('unconsumed_action_arguments:'+frame)
+         node=atom(frame,**roles);self.w.check_frame(node)
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/27'
++    PROFILE = 'grounded-episode/28'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+@@ -419,6 +419,14 @@
+             n,_=Grounder(trial).decode(text,True)
+             if unresolved(n):raise Gap('query_action_unresolved',{'meaning':encode(n)})
+             answer=world.ask(n)
++            from .situations import fixed_role_query
++            role_query=fixed_role_query(world,n)
++            if role_query is not None and answer['status'] not in {'conflict','denied'}:
++                selected=world.ask(role_query)
++                if selected['status']=='supported' and selected.get('proof_verified'):
++                    answer=selected
++                    answer['query_interpretation']={'kind':'scoped_fixed_role_selection','literal_query':encode(n),'selected_query':answer['query'],
++                        'selection':'source_backed_fixed_roles_without_witnesses'}
+             if answer['status']=='unknown':
+                 from .situations import facet_role_queries
+                 candidates=[]
+@@ -1007,6 +1015,28 @@
+         world=self.w if at is None else self._reconstruct(at)
+         return simulate_sequence(world,actions,participants=participants,initial=initial,max_steps=max_steps,learned=learned,max_rounds=max_rounds,question_budget=question_budget,model_groups=model_groups)
+ 
++    def functional_models(self,label,*,at=None):
++        """Inspect verified source-acquired functional descriptions."""
++        if not self._current():raise Gap('stale_session_reopen')
++        if self.cursor<len(self.records):raise Gap('replay_pending')
++        if at is not None and (type(at) is not int or not 0<=at<=self.w.step):raise Gap('invalid_historical_step')
++        from .concepts import functional_models
++        world=self.w if at is None else self._reconstruct(at)
++        ref=label if isinstance(label,Ref) else Ref(label.casefold(),'kind')
++        if ref.sort!='kind':raise Gap('concept_handle_requires_kind')
++        return encode(functional_models(world,ref))
++
++    def rehearse_function(self,label,model_id,*,participants,bindings,initial=(),assume_execution=False,at=None):
++        """Hypothetical execution of a selected source-backed description."""
++        if not self._current():raise Gap('stale_session_reopen')
++        if self.cursor<len(self.records):raise Gap('replay_pending')
++        if at is not None and (type(at) is not int or not 0<=at<=self.w.step):raise Gap('invalid_historical_step')
++        from .concepts import rehearse_function
++        world=self.w if at is None else self._reconstruct(at)
++        ref=label if isinstance(label,Ref) else Ref(label.casefold(),'kind')
++        if ref.sort!='kind':raise Gap('concept_handle_requires_kind')
++        return rehearse_function(world,ref,model_id,participants=participants,bindings=bindings,initial=initial,assume_execution=assume_execution)
++
+     def rehearse(self,assumptions,queries,*,at=None,max_work=4096):
+         """Evaluate source-acquired conditional relationships under explicit hypotheses."""
+         if not self._current():raise Gap('stale_session_reopen')
+--- a/cemm_grounded/situations.py
++++ b/cemm_grounded/situations.py
+@@ -237,6 +237,27 @@
+             out.append((atom('situation_link',source=x,target=y,kind=kind,facet='when' if kind in {'before','temporal_context'} else 'how' if kind=='method' else 'why'),deps,'explicit_situation_link'))
+         for i,k,v in attrs:
+             x,xd=local[i];out.append((atom('qualifier',id=x,kind=k,value=v),(root,)+xd,'explicit_situation_qualifier'))
++    # Describe fixed roles of existential actions without exposing witnesses.
++    # Only produce this view for frames that have a closed quantified situation;
++    # ordinary source graphs retain their existing lightweight projections.
++    from .reasoning import free_vars
++    from .grounding import constraints
++    scoped=[];plain=[]
++    for node,deps,_ in tuple(out):
++        if not isinstance(node,Atom) or node.predicate!='situation':continue
++        row=dict(node.roles);body=row['content'];bound=set()
++        while isinstance(body,Form) and body.op=='exists':
++            if body.var in bound or not isinstance(body.domain,Ref) or body.domain.sort!='kind':break
++            bound.add(body.var);body=body.args[0]
++        if (not isinstance(body,Atom) or body.predicate not in world.seed['frames']
++                or not free_vars(body)<=bound or not constraints(world,row['content'])):continue
++        if bound and row['mode']=='occurrence':continue
++        (scoped if bound else plain).append((row,body,deps))
++    frames={body.predicate for _,body,_ in scoped}
++    for row,body,deps in scoped+[r for r in plain if r[1].predicate in frames]:
++        out.append((atom('situation_frame',id=row['id'],frame=Ref(body.predicate,'action'),mode=row['mode']),deps,'descriptive_frame_view'))
++        for role,value in body.roles:
++            if not free_vars(value):out.append((atom('situation_role',id=row['id'],role=role,value=value),deps,'fixed_descriptive_role'))
+     # A stated value for a causal description uses the same generic causal
+     # graph as a because-clause. Neither factor nor effect is an occurrence.
+     from .relational import contract,description_report
+@@ -310,3 +331,31 @@
+     for role in spec.get('selection_facets',{}).get(q.get('kind'),()):
+         if role in roles:continue
+         yield role,atom(content.predicate,**{**roles,role:q['value']})
++
++
++def fixed_role_query(world, query):
++    """A present descriptive selection may omit unrequested arguments.
++
++    Keep situation identity, mode and all requested/explicit roles. Only
++    variables inserted by the adapter for missing arguments may be omitted;
++    an unknown witness cannot become an answer or an invented category.
++    """
++    if world.chronological:return None
++    parts=list(query.args) if isinstance(query,Form) and query.op=='and' else [query]
++    changed=False;out=[]
++    for part in parts:
++        if not isinstance(part,Atom) or part.predicate!='situation':out.append(part);continue
++        row=dict(part.roles);body=row.get('content')
++        if (not isinstance(body,Atom) or body.predicate not in world.seed['frames'] or not isinstance(row.get('mode'),Var)):
++            out.append(part);continue
++        roles=dict(body.roles);spec=world.seed['frames'][body.predicate]
++        owner=roles.get(spec.get('surface_subject','subject'))
++        omitted={k for k,v in roles.items() if isinstance(v,Var) and v.name=='@missing:'+k}
++        if not omitted or not isinstance(owner,Ref) or owner.sort!='kind':out.append(part);continue
++        # Do not remove an omitted variable that is shared elsewhere.
++        from .reasoning import free_vars
++        if any(roles[k] in free_vars(other) for k in omitted for other in parts if other is not part):out.append(part);continue
++        out.append(atom('situation_frame',id=row['id'],frame=Ref(body.predicate,'action'),mode=row['mode']))
++        out.extend(atom('situation_role',id=row['id'],role=k,value=v) for k,v in roles.items() if k not in omitted)
++        changed=True
++    return Form('and',tuple(out)) if changed else None
+--- a/cemm_grounded/language_en.json
++++ b/cemm_grounded/language_en.json
+@@ -599,7 +599,8 @@
+     "getting": "get",
+     "seeing": "see",
+     "cooling": "cool",
+-    "floating": "float"
++    "floating": "float",
++    "transferring": "transfer"
+   },
+   "passive_forms": [
+     "invented",
+@@ -1630,20 +1631,29 @@
+     "qualitative_verbs"
+   ],
+   "surface_alternatives": {
+-    "transfer": ["transfer_volume"],
+-    "transfers": ["transfer_volume"],
+-    "transferred": ["transfer_volume"],
++    "transfer": [
++      "transfer_volume"
++    ],
++    "transfers": [
++      "transfer_volume"
++    ],
++    "transferred": [
++      "transfer_volume"
++    ],
+     "move": [
+       "go",
+-      "motion"
++      "motion",
++      "transfer"
+     ],
+     "moves": [
+       "go",
+-      "motion"
++      "motion",
++      "transfer"
+     ],
+     "moved": [
+       "go",
+-      "motion"
++      "motion",
++      "transfer"
+     ]
+   },
+   "quantity_surfaces": {
+@@ -1868,8 +1878,17 @@
+     "transfer_volume": {
+       "forms": [],
+       "surface_subject": "source",
+-      "kind_roles": ["destination"],
+-      "pattern": ["quantity", ["to", "into"], "destination"]
++      "kind_roles": [
++        "destination"
++      ],
++      "pattern": [
++        "quantity",
++        [
++          "to",
++          "into"
++        ],
++        "destination"
++      ]
+     },
+     "guard": {
+       "forms": [
