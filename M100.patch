@@ -1,0 +1,597 @@
+--- a/cemm_grounded/meaning_graph.py
++++ b/cemm_grounded/meaning_graph.py
+@@ -61,6 +61,137 @@
+         if node.predicate=='isa' or 'content' in roles:roles={'subject':roles.get('subject')}
+         return tuple(r for r in roles.values() if isinstance(r,Ref) and r.sort in {'entity','kind','agent'})
+     return tuple(dict.fromkeys(collect(choice.node)))
++
++
++# Attention is a bounded preference over source-owned meanings, not a proof.
++# Keep the same state in graph composition and conversational reference lookup.
++_ATTENTION_DECAY = .5
++_ATTENTION_FLOOR = .05
++_ATTENTION_CAP = 3.
++
++
++def _matrix_atoms(node):
++    """Only positive matrix operations; do not attend to embedded assertions."""
++    if isinstance(node,Form) and node.op in {'and','past'}:
++        for part in node.args:yield from _matrix_atoms(part)
++    elif isinstance(node,Atom):
++        roles=dict(node.roles)
++        if node.predicate=='qualified':
++            if set(roles)=={'content','occurrence'} and roles['occurrence'] is False:yield from _matrix_atoms(roles['content'])
++        elif not node.predicate.startswith('unresolved'):yield node
++
++
++def _direct_attention(choice):
++    """Independent matrix participants and native operation coordinates.
++
++    Dependent references do not reward their own choice. Operation activation
++    is not an operation assertion, alias, or type fact.
++    """
++    if choice.scope_open or not choice.lexical or choice.occurrence:return {}
++    refs=set(mention_refs(choice))-{ref for _,ref in choice.bindings}
++    weights={r:1. for r in refs}
++    for node in _matrix_atoms(choice.node):
++        subject=dict(node.roles).get('subject')
++        weights[('frame',node.predicate)]=.5
++        if subject in refs:
++            weights[subject]=1.4
++            weights[('controller',node.predicate,subject)]=1.
++    return weights
++
++
++def _attend(previous, evidence=()):
++    """Decay once per source unit, then add bounded independent activation."""
++    active={r:v*_ATTENTION_DECAY for r,v in previous.items() if v*_ATTENTION_DECAY>=.01}
++    for r,w in dict(evidence).items():active[r]=min(_ATTENTION_CAP,active.get(r,0.)+w)
++    return active
++
++
++def _relative_attention(active, coordinate, domain, *, scale=2.3, cap=3.):
++    from math import log
++    if len(domain)<2 or coordinate not in domain:return 0.
++    peak=max(active.get(r,0.) for r in domain)
++    return max(-cap,scale*log((_ATTENTION_FLOOR+active.get(coordinate,0.))/(_ATTENTION_FLOOR+peak)))
++
++
++def _attention_cost(world, active, choice, group, seq):
++    """Source-owned relative preference; native legality is evaluated first.
++
++    Compare references within a path, and native operation alternatives only
++    where they own the same source span and controller. Keep all alternatives.
++    """
++    if world.chronological or not active:return 0.
++    refs={r for c in seq for r in mention_refs(c)} if choice.bindings else set()
++    cost=0.
++    for pronoun,ref in choice.bindings:
++        domain={r for c in group for p,r in c.bindings if p==pronoun and r in refs}
++        cost+=_relative_attention(active,ref,domain)
++    # Do not reward inferred, ungrounded or differently scoped operations.
++    # Frame and controller-specific activation jointly favor an already
++    # relevant sense, but cannot introduce a sense missing from the candidates.
++    if choice.lexical and not choice.occurrence and not choice.scope_open:
++        roots=list(_matrix_atoms(choice.node))
++        if len(roots)==1 and roots[0].predicate in world.seed['frames']:
++            root=roots[0];subject=dict(root.roles).get('subject')
++            frames=set()
++            for c in group:
++                if not c.lexical or c.occurrence or c.scope_open or c.selected!=choice.selected or c.bindings!=choice.bindings:continue
++                ns=list(_matrix_atoms(c.node))
++                if len(ns)!=1 or ns[0].predicate not in world.seed['frames']:continue
++                n=ns[0]
++                if dict(n.roles).get('subject')!=subject:continue
++                if isinstance(c.node,Form)!=isinstance(choice.node,Form) or isinstance(c.node,Form) and c.node.op!=choice.node.op:continue
++                if sorted(map(repr,dict(n.roles).values()))!=sorted(map(repr,dict(root.roles).values())):continue
++                frames.add(n.predicate)
++            cost+=_relative_attention(active,('frame',root.predicate),{('frame',f) for f in frames},scale=.3,cap=.35)
++            cost+=_relative_attention(active,('controller',root.predicate,subject),{('controller',f,subject) for f in frames},scale=.4,cap=.65)
++    return max(-3.,cost)
++
++
++def attention_receipt(active):
++    return [{'coordinate':encode(r),'activation':round(v,6)} for r,v in sorted(active.items(),key=lambda x:(-x[1],repr(x[0])))]
++
++
++def _source_evidence(row):
++    """Weak independent source anchors, even when no proposition survives."""
++    from .model import decode
++    evidence={}
++    chart=row.get('source_activation',{})
++    for m in chart.get('mentions',()):
++        if 'delimited_nominal' in m['reasons'] or 'lexical_kind' in m['reasons'] or 'contextual_nominal' in m['reasons']:
++            evidence[decode(m['reference'])]=.35
++    for f in chart.get('open_contracts',()):evidence[('frame',f['frame'])]=.2
++    return evidence
++
++
++def _merge_attention(weak, direct):
++    # Multiple representations of the same source evidence are not repeated
++    # independent observations. Take the stronger weight, never their sum.
++    return {**weak,**{r:max(weak.get(r,0.),v) for r,v in direct.items()}}
++
++
++def _source_attention(groups,source_rows):
++    """Pre-clause attention: lexical mentions plus common independent matrix roles.
++
++    Source mentions are weak evidence; only roles common to all alternatives
++    receive the higher matrix activation. This does not manufacture a path.
++    """
++    from .model import decode
++    by_unit={row['index']:row for row in source_rows};active={};start=0
++    # The prior source receipt is the prefix state BEFORE that unit. Reuse
++    # it only in the normal contiguous reader prefix, otherwise replay.
++    if groups and len(source_rows)==len(groups) and source_rows[-1]['index']==len(groups)-1:
++        prior=source_rows[-1].get('source_activation',{}).get('prior_attention')
++        if prior is not None:
++            active={decode(r['coordinate']):r['activation'] for r in prior};start=len(groups)-1
++    for i in range(start,len(groups)):
++        group=groups[i]
++        evidence=_source_evidence(by_unit.get(i,{}))
++        if group:
++            direct=[_direct_attention(c) for c in group]
++            for r in set.intersection(*(set(d) for d in direct)):
++                evidence[r]=max(evidence.get(r,0.),min(d[r] for d in direct))
++        active=_attend(active,evidence)
++    return active
+ 
+ 
+ def reference_hints(world,groups,source_rows=()):
+@@ -99,7 +230,7 @@
+             if not all(isinstance(v,Ref) and v.sort=='kind' for v in (sub,kind)):continue
+             entry=category_sources.setdefault(kind,{})
+             entry.setdefault(sub,[]).append({'unit':i,'span':list(group[0].selected),'category':encode(kind)})
+-    return {'@category_sources':{k:tuple(v.items()) for k,v in category_sources.items()},'@nominal':tuple(sorted(nominal,key=repr)), '@nominal_sources':nominal, '@activation_sources':activation_sources, '@group_sources':group_sources,
++    return {'@attention':_source_attention(groups,source_rows), '@category_sources':{k:tuple(v.items()) for k,v in category_sources.items()},'@nominal':tuple(sorted(nominal,key=repr)), '@nominal_sources':nominal, '@activation_sources':activation_sources, '@group_sources':group_sources,
+             'it':tuple(r for r in refs if world.compatibility(r,'person') is not True),
+             'he':tuple(r for r in refs if world.compatibility(r,'living thing') is not False),
+             'she':tuple(r for r in refs if world.compatibility(r,'living thing') is not False),
+@@ -200,7 +331,7 @@
+     return nxt,fit,causal,tuple((r,d,v) for r,d,v,_ in writes),footprint
+ 
+ 
+-def solve(world,groups,*,observed_after=(),limit=512,_frontier=None):
++def solve(world,groups,*,observed_after=(),limit=512,_frontier=None,source_rows=()):
+     """Search ordered alternatives. Bounds are hard: exhaustion => no winner.
+ 
+     Missing groups remain open. Unknown senses need independent final-state
+@@ -210,25 +341,31 @@
+     if not 1<=limit<=4096:raise Gap('graph_budget')
+     groups=tuple(tuple(g) for g in groups)
+     if len(groups)>32:raise Gap('graph_group_budget')
++    if source_rows and len(source_rows)!=len(groups):raise Gap('graph_attention_source_alignment')
++    weak=tuple(_source_evidence(row) for row in source_rows) if source_rows and not world.chronological else tuple({} for _ in groups)
+     observations=[]
+     for obs in observed_after:
+         rows=state_rows(world.normalize(obs))
+         if rows is None or any(not actual_instance(world,r) for r,_,_ in rows):raise Gap('graph_observation')
+         observations.extend(rows)
+     if len(observations)>16 or len({(r,d) for r,d,_ in observations})!=len(observations):raise Gap('graph_observation_budget')
+-    attempted=0;rejected={};paths=[((),{},0.,{},frozenset(),())];exhausted=False
++    attempted=0;rejected={};paths=[((),{},0.,{},frozenset(),(),{},0.)];exhausted=False
+     base_graph=world.kind_edges();static={}
+     start=0
+-    if _frontier is not None and _frontier.get("world") is world and _frontier.get("limit")==limit and groups[:len(_frontier["groups"])]==_frontier["groups"]:
++    if _frontier is not None and _frontier.get("world") is world and _frontier.get("limit")==limit and groups[:len(_frontier["groups"])]==_frontier["groups"] and weak[:len(_frontier["groups"])]==_frontier.get("weak"):
+         start=len(_frontier["groups"]);paths=_frontier["paths"];attempted=_frontier["attempted"];rejected=dict(_frontier["rejected"]);exhausted=_frontier["exhausted"];static=_frontier["static"];base_graph=_frontier["base_graph"]
+     prior_attempted=attempted
+     # Track unknown-write ownership per address by replay-free delta diff.
+     # A known later guard supplies evidence only if it reads that write.
+-    for group in groups[start:]:
++    for group,source_evidence in zip(groups[start:],weak[start:]):
+         if exhausted:break
+-        if not group:continue
++        if not group:
++            paths=[(seq,delta,score,owners,explained,typing,_attend(active,source_evidence),attention_score)
++                   for seq,delta,score,owners,explained,typing,active,attention_score in paths]
++            continue
+         next_paths=[]
+-        for seq,delta,score,owners,explained,typing in paths:
++        for seq,delta,score,owners,explained,typing,active,attention_score in paths:
++            feasible=[]
+             for c in group:
+                 if attempted>=limit:exhausted=True;break
+                 attempted+=1
+@@ -237,6 +374,10 @@
+                     d,fit,causal,writes,footprint=_advance(world,delta,c,typing,base_graph,static)
+                 except (Gap,ValueError,TypeError,KeyError,WorkLimit) as exc:
+                     k=str(exc);rejected[k]=rejected.get(k,0)+1;continue
++                feasible.append((c,d,fit,causal,writes,footprint))
++            if exhausted:break
++            domain=tuple(row[0] for row in feasible)
++            for c,d,fit,causal,writes,footprint in feasible:
+                 # Only later lexical guards on unknown-written addresses
+                 # can add explanatory support; unrelated effects do not.
+                 u=dict(owners);e=set(explained)
+@@ -250,16 +391,18 @@
+                 for r,s,v in writes:
+                     u.pop((r,s),None)
+                     if not c.lexical and {x for x,_ in _read(world,delta,r,s)}!={v}:u[r,s]=len(seq)
+-                next_paths.append((seq+(c,),d,score+c.score+fit,u,frozenset(e),tuple(dict.fromkeys((*typing,*_positive_types(c.node))))))
++                preference=_attention_cost(world,active,c,domain,seq)
++                updated=_attend(active,_merge_attention(source_evidence,_direct_attention(c)))
++                next_paths.append((seq+(c,),d,score+c.score+fit,u,frozenset(e),tuple(dict.fromkeys((*typing,*_positive_types(c.node)))),updated,attention_score+preference))
+             if exhausted:break
+         if exhausted:break
+         paths=next_paths
+         if not paths:break
+     if _frontier is not None:
+-        _frontier.update(world=world,limit=limit,groups=groups,paths=paths,attempted=attempted,rejected=dict(rejected),exhausted=exhausted,static=static,base_graph=base_graph)
++        _frontier.update(world=world,limit=limit,groups=groups,weak=weak,paths=paths,attempted=attempted,rejected=dict(rejected),exhausted=exhausted,static=static,base_graph=base_graph)
+     ranked={};pending={}
+     if not exhausted:
+-        for seq,delta,score,owners,explained,typing in paths:
++        for seq,delta,score,owners,explained,typing,active,attention_score in paths:
+             if not seq:continue
+             agreements=set();contradictions=0
+             for r,d,v in observations:
+@@ -272,7 +415,7 @@
+             missing=required-({owners[a] for a in agreements if a in owners}|set(explained))
+             key=tuple((semantic_key(c.node),c.occurrence) for c in seq)
+             old=(pending if missing else ranked).get(key)
+-            row={'choices':seq,'delta':delta,'score':round(score,6),'observed_agreement':len(agreements),'observed_contradictions':contradictions,'causal_explanations':len(explained)}
++            row={'choices':seq,'delta':delta,'score':round(score+attention_score,6),'native_score':round(score,6),'attention_score':round(attention_score,6),'attention':attention_receipt(active), 'observed_agreement':len(agreements),'observed_contradictions':contradictions,'causal_explanations':len(explained)}
+             if missing:row['unresolved_sense_indices']=tuple(sorted(missing))
+             if old is None or row['score']>old['score']:(pending if missing else ranked)[key]=row
+     rows=sorted(ranked.values(),key=lambda r:(-r['score'],repr(r['choices'])))
+@@ -906,46 +1049,27 @@
+     return [replace(choice,node=Form('and',(choice.node,qualified(node))),anchors=mention_refs(choice),deferred=tuple(dict.fromkeys((*choice.deferred,(tokens[begin].start,tokens[begin+len(wanted)-1].end))))) for node,_,_ in candidates.values()]
+ 
+ 
+-def discourse_weights(world, choices):
+-    """Soft activation of source-owned kind referents, not new type facts.
+-
+-    Last mention decays across source units. Same-unit references are tied;
+-    recency never crosses a missing unit in the caller's full-path check.
+-    """
+-    from math import exp
+-    last={}
+-    for i,c in enumerate(choices):
+-        if not c.lexical or c.scope_open or c.occurrence:continue
+-        for ref in mention_refs(c):
+-            if ref.sort=='kind' and world.compatibility(ref,'person') is not True:last[ref]=i
+-    if not last:return []
+-    latest=max(last.values());weights=[(r,exp(1.5*(i-latest))) for r,i in last.items()]
++def discourse_weights(world, choices, *, attention=None):
++    """Read the same pre-question activation used by graph composition."""
++    from .model import decode
++    if attention is None:
++        active={}
++        for c in choices:active=_attend(active,_direct_attention(c))
++    else:active={decode(row['coordinate']):row['activation'] for row in attention}
++    weights=[(r,w) for r,w in active.items() if isinstance(r,Ref) and r.sort=='kind' and world.compatibility(r,'person') is not True]
+     total=sum(w for _,w in weights)
+-    return [(r,w/total) for r,w in weights]
++    return [(r,w/total) for r,w in weights] if total else []
+ 
+ 
+ def pragmatic_paths(graph,count,*,limit=16):
+-    """Relative activation of the *existing* complete native graph paths.
+-
+-    No extra semantic assertions or score-based admission. Source-side
+-    binding priors do not depend on a later question or its answer. Missing
+-    coverage, search exhaustion or too many paths withholds this projection.
++    """Read path weights fixed during native composition, before any question.
++
++    Scores are heuristic; all surviving paths remain available to verification.
+     """
+     from math import exp
+     paths=graph['ranked']+graph['pending_hypotheses']
+     if graph['exhausted'] or not paths or len(paths)>limit or any(len(p['choices'])!=count for p in paths):return []
+-    scores=[]
+-    # The graph's own scores measure source fit, not calibrated likelihood.
+-    # Add a bounded recency preference only when a pronoun has alternatives.
+-    for path in paths:
+-        score=path['score'];choices=path['choices']
+-        for i,c in enumerate(choices):
+-            for pronoun,ref in c.bindings:
+-                if pronoun!='it':continue
+-                last={r:j for j,prior in enumerate(choices[:i]) if prior.lexical and not prior.scope_open and not prior.occurrence for r in mention_refs(prior) if r.sort=='kind'}
+-                if ref in last:
+-                    latest=max(last.values());score+=max(-6.,1.5*(last[ref]-latest))
+-        scores.append(score)
++    scores=[p['score'] for p in paths]
+     peak=max(scores);weights=[exp(s-peak) for s in scores];total=sum(weights)
+     return [(p,w/total) for p,w in zip(paths,weights)]
+ 
+--- a/cemm_grounded/meaning_search.py
++++ b/cemm_grounded/meaning_search.py
+@@ -72,6 +72,9 @@
+     context=context or {};prior=context.get('@nominal_sources',{});group_sources=context.get('@group_sources',{})
+     prior_labels={r.name:r for r in prior}
+     category_sources=context.get('@category_sources',{})
++    attention=context.get('@attention',{})
++    from .meaning_graph import attention_receipt
++    out['prior_attention']=attention_receipt(attention)
+     def span(a,b):return (ts[a].start,ts[b-1].end)
+     def label(a,b):return text[ts[a].start:ts[b-1].end]
+     def alpha(w):return bool(w) and all(x.isalpha() for x in w.split('-'))
+@@ -181,10 +184,14 @@
+                             markers.update(k for k,v in world.seed.get('topology_surfaces',{}).items() if v=='inside' and ' ' not in k)
+                         marker=before[-1] if before and before[-1] in markers else None
+                         row={'reference':encode(r),'span':m['span'],'fit':fit,'marker':marker,'prior_units':m.get('prior_units',[]),
+-                             'reference_sources':m.get('reference_sources',[]),'basis':m['reasons']}
++                             'reference_sources':m.get('reference_sources',[]),'basis':m['reasons'],'prior_activation':round(attention.get(r,0.),6)}
+                         candidates.append((not bool(marker) if markers else False,distance,fit is not True,repr(r),row))
+-                roles[role]={'requires':expected,'candidates':[v[-1] for v in sorted(candidates,key=lambda v:v[:4])[:4]],'open':True}
+-            out['open_contracts'].append({'frame':f,'span':span(i,i+1),'roles':roles,'asserted':False})
++                # Preserve M99's bounded candidate universe. Attention orders the
++                # retained compatible alternatives; it does not silently prune.
++                retained=sorted(candidates,key=lambda v:v[:4])[:4]
++                retained.sort(key=lambda v:(*v[:3],-v[-1]['prior_activation'],v[3]))
++                roles[role]={'requires':expected,'candidates':[v[-1] for v in retained],'open':True,'candidate_count':len(candidates)}
++            out['open_contracts'].append({'frame':f,'span':span(i,i+1),'roles':roles,'asserted':False,'prior_activation':round(attention.get(('frame',f),0.),6)})
+     # Known descriptive restrictions inside a definite, positive matrix NP
+     # are already semantic material. They need not wait for the matrix's
+     # unknown predicate/value. Keep the complete remaining bearer label,
+--- a/cemm_grounded/continuous_meaning.py
++++ b/cemm_grounded/continuous_meaning.py
+@@ -437,7 +437,7 @@
+         for path,mass in paths:
+             if path.get('unresolved_sense_indices') or any(c.occurrence or not c.lexical or c.scope_open for c in path['choices']):
+                 unknown_mass+=mass;continue
+-            refs=discourse_weights(self.base,path['choices']) if pronouns else [(None,1.)]
++            refs=discourse_weights(self.base,path['choices'],attention=path.get('attention')) if pronouns else [(None,1.)]
+             if not refs:unknown_mass+=mass;continue
+             try:view=fork_graph(self.base,path)
+             except (Gap,WorkLimit,ValueError,TypeError,KeyError):unknown_mass+=mass;continue
+@@ -498,7 +498,7 @@
+                     if isinstance(source,str) and source.startswith(prefix) and source[len(prefix):].isdigit():row['source_units'].add(int(source[len(prefix):]))
+         ranked=sorted(outcomes.values(),key=lambda r:-r['weight'])
+         for r in ranked:r['source_units']=sorted(r['source_units'])
+-        receipt={'weight_model':'relative_native_score_and_discourse_recency_uncalibrated','unknown_weight':unknown_mass,'checks':checks,
++        receipt={'weight_model':'relative_native_score_and_continuous_attention_uncalibrated','unknown_weight':unknown_mass,'checks':checks,
+                  'alternatives':[{'referent':r['referent'],'query_meaning':r['query_meaning'],'answer_status':r['answer_status'],'bindings':r['bindings'],'weight':r['weight'],'proof_weight':r['proof_weight'],'source_units':r['source_units']} for r in ranked]}
+         if not ranked or ranked[0]['weight']<.65 or ranked[0]['weight']-max(unknown_mass,ranked[1]['weight'] if len(ranked)>1 else 0.)<.20:
+             # Structural agreement of competing WH bindings, not an
+@@ -753,7 +753,7 @@
+             for receipt in identity_review['hypotheses']:
+                 i=receipt['unit'];rows[i].setdefault('identity_hypotheses',[]).append(receipt)
+                 rows[i]['alternatives'].append(_record(decode(receipt['meaning']),'native_inflection',occurrence=False,lexical=False,deferred=(receipt['source_span'],)))
+-        graph=solve(self.base,groups,observed_after=observed_after,limit=self.limit,_frontier=self._frontier if self.incremental else None)
++        graph=solve(self.base,groups,observed_after=observed_after,limit=self.limit,_frontier=self._frontier if self.incremental else None,source_rows=rows if self.relational_composition else ())
+         if any(not g for g in groups) or any(r['graph_exhausted'] for r in rows):
+             graph.update(winner=None,status='open_source_continuity')
+         worlds=[];segments=[];generated_start=start
+@@ -778,7 +778,7 @@
+             for i in range(len(groups)+1):
+                 if i==len(groups) or not groups[i]:
+                     if start<i:
+-                        local=solve(self.base,groups[start:i],limit=self.limit)
++                        local=solve(self.base,groups[start:i],limit=self.limit,source_rows=rows[start:i] if self.relational_composition else ())
+                         retain(local,list(range(start,i)))
+                     start=i+1
+         result={'units':rows,'graph':deepcopy(graph) if self.incremental else graph,'segments':segments,'hypothetical_worlds':worlds,
+--- /dev/null
++++ b/tests/test_continuous_attention.py
+@@ -0,0 +1,83 @@
++"""Attention is preference, not an independent assertion or proof."""
++import unittest
++from cemm_grounded import Engine, Ref, atom
++from cemm_grounded.model import decode
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.meaning_graph import Choice, solve, pragmatic_paths
++
++
++def reader(e,text):
++    s=ContinuousMeaning(e,relational_composition=True,incremental=True)
++    s.append(text);return s
++
++
++def paths(s):
++    g=s.inspect()['graph'];return pragmatic_paths(g,len(g['source_indices']))
++
++
++class ContinuousAttention(unittest.TestCase):
++    def test_topic_preference_is_prequestion_and_not_certification(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e,'A dog had a bone. A child had a box. A dog went home. He went to a room.')
++            g=s.inspect()['graph'];p=paths(s)
++            self.assertGreater(len(p),1)
++            self.assertEqual(g['winner']['choices'][-1].bindings,(('he',Ref('dog','kind')),))
++            q='Did the dog go to a room?'
++            self.assertEqual(s.converse(q)['status'],'probable')
++            self.assertEqual(s.ask(q)['status'],'unknown')
++            self.assertEqual(s.inspect()['graph']['ranked'],g['ranked'])
++            self.assertFalse(e.w.events)
++
++    def test_incremental_attention_is_replay_equivalent(self):
++        with Engine(diagnostics=False) as e:
++            parts=['A device is gray.','A container is blue.','It is warm.','A device is open.','It is cold.']
++            s=reader(e,parts[0])
++            for part in parts[1:]:s.append(part)
++            a=s.inspect()['graph'];b=reader(e,' '.join(parts)).inspect()['graph']
++            self.assertEqual(a['ranked'],b['ranked'])
++            self.assertEqual(s.inspect()['work']['units_generated'],0)
++            self.assertEqual(s.inspect()['work']['new_graph_attempts'],0)
++            self.assertFalse(e.w.events)
++
++    def test_operation_preference_is_controller_specific_and_reversible(self):
++        with Engine(diagnostics=False) as e:
++            who,water=Ref('child','kind'),Ref('water','kind')
++            nodes={f:atom(f,subject=who,object=water) for f in ('eat','drink')}
++            candidates=tuple(Choice(n,False,0.,source='An ambiguous action',selected=((0,19),)) for n in nodes.values())
++            for f,n in nodes.items():
++                root=Choice(n,False,0.,source='Earlier operation')
++                result=solve(e.w,[(root,),candidates])
++                self.assertEqual(len(result['ranked']),2)
++                self.assertEqual(result['ranked'][0]['choices'][-1].node,n)
++                self.assertFalse(result['support_verified'])
++            self.assertFalse(e.w.events)
++
++    def test_source_anchors_reactivate_the_same_path_state(self):
++        with Engine(diagnostics=False) as e:
++            who=Ref("dog","kind");obj=Ref("bone","kind");place=Ref("room","kind")
++            first=Choice(atom("has",subject=who,object=obj),False,0.)
++            choices=tuple(Choice(atom("go",subject=r,destination=place),False,0.,bindings=(("he",r),)) for r in (who,obj))
++            # No proposition in this middle source unit, just a weak mention.
++            source=[{}, {"source_activation":{"mentions":[{"reference":{"type":"Ref","name":"dog","sort":"kind"},"reasons":["lexical_kind"]}]}}, {}]
++            base=solve(e.w,[(first,),(),choices]);active=solve(e.w,[(first,),(),choices],source_rows=source)
++            a={r["choices"][-1].bindings[0][1]:r for r in base["ranked"]};b={r["choices"][-1].bindings[0][1]:r for r in active["ranked"]}
++            self.assertEqual(set(a),set(b))
++            self.assertLess(b[obj]["attention_score"],a[obj]["attention_score"])
++            self.assertFalse(active["support_verified"])
++            self.assertFalse(e.w.events)
++
++    def test_failed_source_can_activate_without_claim_or_dependent_self_reward(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e,'A dog blarked a norvel. A child had norvel.')
++            active={decode(x['coordinate']):x['activation'] for x in s.inspect()['units'][1]['source_activation']['prior_attention']}
++            self.assertIn(Ref('norvel','kind'),active)
++            self.assertEqual(s.ask('Is a norvel a device?')['status'],'unknown')
++            s=reader(e,'A dog had a bone. A child had a box. He went to a room.')
++            p=paths(s)
++            # No hypothesis earns an independent controller boost for merely
++            # selecting its own pronoun antecedent.
++            for path,_ in p:
++                ref=path['choices'][-1].bindings[0][1]
++                active={decode(x['coordinate']):x['activation'] for x in path['attention']}
++                self.assertNotIn(('controller','go',ref),active)
++            self.assertFalse(e.w.events)
+--- /dev/null
++++ b/evaluation/attention100.py
+@@ -0,0 +1,54 @@
++"""Paired attention observations. No benchmark score or fixed weight is a gate."""
++import json,sys
++from pathlib import Path
++from cemm_grounded import Engine, Ref, atom
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.meaning_graph import Choice, solve, pragmatic_paths
++from cemm_grounded.model import encode
++
++CASES=[
++('recency','A device is gray. A container is blue. It is warm.',['Is the container warm?','Is the device warm?']),
++('controller','A device has a container. It is warm.',['Is the device warm?','Is the container warm?']),
++('actor_shift','A dog had a bone. A child had a box. He went to a room.',['Did the child go to a room?','Did the dog go to a room?']),
++('topic_return','A dog had a bone. A child had a box. A dog went home. He went to a room.',['Did the dog go to a room?','Did the child go to a room?']),
++('gap','A dog had a bone. Blark zorn. He went to a room.',['Did the dog go to a room?','Did the bone go to a room?']),
++('accumulated_topic','A device is gray. A device is warm. A container is blue. It is open.',['Is the container open?','Is the device open?'])]
++
++def path_rows(graph):
++    rows=[]
++    for path,weight in sorted(pragmatic_paths(graph,len(graph['source_indices'])),key=lambda x:-x[1]):
++        rows.append({'last_root':encode(path['choices'][-1].node),'last_bindings':encode(path['choices'][-1].bindings),
++                     'score':path['score'],'native_score':path.get('native_score'),'attention_score':path.get('attention_score'),
++                     'attention':path.get('attention'),'relative_weight':weight})
++    return rows
++
++def observe(text,questions):
++    with Engine(diagnostics=False) as e:
++        s=ContinuousMeaning(e,relational_composition=True,incremental=True);r=s.append(text);g=r['graph']
++        rows=path_rows(g)
++        ans=[{'question':q,'strict':s.ask(q),'graded':s.converse(q)} for q in questions]
++        return {'text':text,'graph_status':g['status'],'paths':rows,'answers':ans,'events':len(e.w.events),
++                'prior_attention':[u.get('source_activation',{}).get('prior_attention') for u in r['units']],
++                'query_independent_rank':rows==path_rows(s.inspect()['graph'])}
++rows=[{'id':key,**observe(text,qs)} for key,text,qs in CASES]
++# Native controls deliberately supply candidate meanings to isolate selection
++# from language parsing. They are not language-comprehension successes.
++operations=[]
++with Engine(diagnostics=False) as e:
++    who,water=Ref('child','kind'),Ref('water','kind')
++    nodes={f:atom(f,subject=who,object=water) for f in ('eat','drink')}
++    choices=tuple(Choice(n,False,0.,source='Ambiguous action',selected=((0,16),)) for n in nodes.values())
++    for f,n in nodes.items():
++        result=solve(e.w,[(Choice(n,False,0.,source='Prior operation'),),choices])
++        operations.append({'prior_frame':f,'graph_status':result['status'],'paths':path_rows(result),'verified':result['support_verified']})
++manifest=json.loads(Path(__file__).with_name('realistic91_manifest.json').read_text())
++external=[]
++for c in manifest:
++    with Engine(diagnostics=False) as e:
++        s=ContinuousMeaning(e,relational_composition=True,incremental=True)
++        for p in c['paragraphs']:s.append(p)
++        r=s.inspect();g=r['graph'];external.append({'id':c['id'],'graph_status':g['status'],'paths':path_rows(g),
++            'unit_candidates':[{'text':u['text'],'alternatives':[a for a in u['alternatives'] if a['provider']=='native_graph'],'prior_attention':u.get('source_activation',{}).get('prior_attention')} for u in r['units']]})
++Path(sys.argv[1]).write_text(json.dumps(encode({'language_diagnostics':rows,'native_operation_controls':operations,'external':external}),indent=2,ensure_ascii=False)+'\n')
++for c in rows:print(c['id'],c['graph_status'],[(a['graded']['status'],a['graded'].get('answer_status'),a['strict']['status']) for a in c['answers']],[(r['last_bindings'],round(r['relative_weight'],3)) for r in c['paths']],flush=True)
++for c in operations:print('native',c['prior_frame'],c['graph_status'],[(p['last_root']['predicate'],round(p['relative_weight'],3)) for p in c['paths']],flush=True)
+--- a/README.md
++++ b/README.md
+@@ -698,3 +698,11 @@
+ ## M68 experimental connected meaning search
+ 
+ See `MEANING_GRAPH_README.md` and `VALIDATION.md`. Default ingestion remains unchanged.
++
++### Milestone 100 — continuous active attention
++
++A source-owned, path-local attention state is now part of native graph
++selection and conversational focus. Source fragments can reactivate earlier
++context through incomplete units. Native constraints precede attention;
++preference does not imply proof. See `VALIDATION_M100.md` for the paired
++selection experiments, unchanged realistic prose score, and learning results.
+--- a/CONTINUOUS_MEANING_README.md
++++ b/CONTINUOUS_MEANING_README.md
+@@ -512,3 +512,18 @@
+ ### M96 — narrative continuity and temporal qualification
+ 
+ Positive historical descriptions retain discourse referents while their factual relationships remain past-scoped. Native place-selection facets support bounded unmarked destinations; unresolved adverb-like fragments remain open. Reviewed target category acquisition accepts bare-subject definitions when identity and native classification constraints are satisfied. See [VALIDATION_M96.md](VALIDATION_M96.md) for paired results, reproduction and limits.
++
++### M100: continuous native attention
++
++The graph path carries a sparse attention state across source units, including
++weak source mentions/operation anchors from undecodable units. Independent
++matrix roles and native predicate/controller coordinates strengthen this state.
++Native-compatible choices compete using the accumulated state before question
++readout; all retained paths remain available to verification. Inspect graph
++`ranked`/`pending_hypotheses` rows for `native_score`, `attention_score` and
++`attention`, and source charts for `prior_attention`. Attention coordinates are
++native references or tagged native predicate/controller coordinates, never new
++world facts. Incremental replay preserves this state; source-anchor evidence
++is part of the cache prefix. See `VALIDATION_M100.md` for paired results and
++limitations. This does not resolve missing candidate construction, establish
++calibrated probability, or change the admission and durable learning rules.
+--- /dev/null
++++ b/VALIDATION_M100.md
+@@ -0,0 +1,51 @@
++# M100 — Continuous native attention
++
++## Objective and implementation
++M99 is the unchanged baseline. M100 moves contextual preference from the post-search conversational readout into the native graph path computation. A sparse attention state follows each surviving path; the same state supports conversational focus. Source-owned lexical mentions and active operation anchors contribute weak activation even when no proposition survives. Positive independent matrix controllers, other participants, native predicates and controller/predicate coordinates contribute stronger activation. The same source evidence is merged by maximum rather than summed across representations. Each source unit decays activation; repeated independent mentions reactivate it. A dependent pronoun binding does not reinforce its own controller identity. Existing native validity/role checks run before relative attention is computed over feasible choices. The state is cached in the graph frontier; weak source evidence participates in the prefix cache key. The source activation chart also consumes attention from the prior unit, using the same recurrence, and reports prior role and frame activation. The preexisting role-domain cap remains; attention only reorders retained compatible roles. It does not prune graph paths or alter verification/learning admission. No new seed words, native predicates or runtime modules.
++
++Heuristic parameters: per-unit decay 0.5, floor 0.05, cap 3; source nominal activation 0.35, source operation activation 0.2, matrix controller 1.4, other independent participant 1, native predicate 0.5, controller/predicate coordinate 1. Reference competition uses a bounded log ratio (scale 2.3, cap 3); same-span, same-controller, same-participant native operation alternatives can receive a smaller frame/owner preference (combined penalty at most 1). These are experimental weights, not learned probabilities. No new proof is licensed by attention. No backward smoothing or independent instance identity is implemented.
++
++## Paired selection observations
++`evaluation/attention100.py` was run using the M99 source and the final M100 implementation. Six authored language diagnostic scenarios (not independently sourced, nor unambiguous truth labels) and two manually supplied native operation competitions isolate selection from candidate generation.
++
++| Scenario | M99 weight of preferred candidate | M100 | Graded readout M99 -> M100 |
++|---|---:|---:|---|
++| Recent container (`it` after two descriptions) | 0.818 | 0.820 | probable -> probable |
++| Device as controller (`A device has a container. It is warm.`) | 0.500 | 0.678 | unknown -> probable |
++| Child as recent actor (`he`) | 0.440 | 0.770 | unknown -> probable |
++| Dog reactivated before next `he` | 0.416 | 0.842 | unknown -> probable |
++| Dog across an undecoded source unit | 0.881 | 0.938 | probable -> probable |
++| Repeated earlier device versus recent container | 0.818 for container | 0.654 | probable -> probable |
++
++All corresponding strict queries remain unknown. These are proportions over retained graph alternatives, not estimates of factual correctness. The controller case remains below the native graph winner margin despite a probable conversational answer. The operation controls use supplied `eat` and `drink` candidates with the same subject/object, not an external-language ambiguity test. Both were tied 0.5/0.5 in M99. M100 prefers the earlier matching native operation with relative weight 0.731 in both controls, retaining the alternative and withholding verification. Rank receipts are generated before questions and remain unchanged after them.
++
++## Frozen external corpus
++Manifest unchanged. Results of the final rerun:
++
++| Metric | M99 | M100 |
++|---|---:|---:|
++| Graded correct | 6/25 | 6/25 |
++| Strict correct | 4/25 | 4/25 |
++| Graded missed | 18/25 | 18/25 |
++| Graded scorer-incorrect | 1/25 | 1/25 |
++| Appropriate abstentions | 10/10 | 10/10 |
++| Source units with lexical graph candidates | 11/40 | 11/40 |
++| Units with active contracts and no graph candidate | 15 | 15 |
++
++The scorer-incorrect beaver purpose response remains structurally correct on the earlier manual review; do not change the frozen score. Actual Aesop passage: the relative weight of the dog as antecedent of `He went sadly home` increases from 0.881 to 0.993 because dog is mentioned repeatedly in undecoded source units. The other retained candidate is `nice piece`; the other dog in the story is not independently individuated, and `sadly` remains an unresolved scope dependency. Therefore the conditional path is not a verified answer, and the natural-language benchmark question `Did the dog return home?` remains unknown. The operation-sense gap for return-to-place is not corrected. This is a meaningful ranking change, not a new correct external answer.
++
++## Integrity, learning, cost
++68/68 active integrity tests pass (63 inherited, 5 new). The new tests check pre-question preference versus proof, incremental/replay equivalence, native operation competition, source reactivation across missing units without new assertions, and avoidance of antecedent self-reinforcement. On the tested unchanged incremental read, zero units regenerate and zero new graph attempts execute. Adaptive92: 5/6 learning/correction/transfer/retention, 2/2 approved-source acquisitions; Adaptive93: 4/4 acquisition/correction/transfer/retention, zero stale effects, unconditional positives or executed events in the test episodes. Final frozen and adaptive suites rerun after the source-path integration. No retired construction-specific tests reinstated. Net runtime growth: 131 lines over three existing modules. No performance improvement claimed; scoring adds bounded competition work and per-path attention storage. Benchmark timings were collected concurrently and should not be interpreted as comparable speed measurements.
++
++## Remaining issue and next decisive experiment
++M100 validates continuous attention for selection, but attention currently does not create missing candidate meanings. Fifteen external units already activate native contracts with no graph candidate; attention cannot choose a candidate that does not exist. Source activation and path scores now share recurrence and weak anchors, but the existing serial providers still construct candidate groups before joint search. Next experiment: inject active native roles and open constraints into the ordinary generation frontier and compose/revise the smallest source-owned semantic fragments incrementally. Use attention to allocate bounded work, not to silently remove alternatives or certify assertions. Measure recovery on unchanged actual external failures and information acquired per correction. Avoid new construction-specific fallback rules.
++
++## Reproduce
++```
++PYTHONPATH=. python -m unittest discover -s tests -v
++PYTHONPATH=. python evaluation/attention100.py evaluation/attention100_replay.json
++PYTHONPATH=. python evaluation/realistic91.py evaluation/realistic100_replay.json
++PYTHONPATH=. python evaluation/activation98.py evaluation/activation100_replay.json
++PYTHONPATH=. python evaluation/adaptive92.py evaluation/adaptive92_replay.json
++PYTHONPATH=. python evaluation/adaptive93.py evaluation/adaptive93_replay.json
++```

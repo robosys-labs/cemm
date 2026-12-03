@@ -1,0 +1,263 @@
+{
+  "source": "A child eats and opens a box. The child closes the box.",
+  "identities": [
+    {
+      "introduced": [
+        {
+          "unit": 0,
+          "span": [
+            2,
+            7
+          ],
+          "kind": {
+            "type": "Ref",
+            "name": "child",
+            "sort": "kind"
+          },
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:2:s1:e1",
+            "sort": "entity"
+          }
+        },
+        {
+          "unit": 0,
+          "span": [
+            25,
+            28
+          ],
+          "kind": {
+            "type": "Ref",
+            "name": "box",
+            "sort": "kind"
+          },
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:25:s2:e1",
+            "sort": "entity"
+          }
+        }
+      ],
+      "resumed": [],
+      "status": "precomposition_instances",
+      "role_addresses": [
+        {
+          "role": "subject",
+          "span": [
+            2,
+            7
+          ],
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:2:s1:e1",
+            "sort": "entity"
+          },
+          "anchor": [
+            8,
+            12
+          ]
+        },
+        {
+          "role": "object",
+          "span": [
+            25,
+            28
+          ],
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:25:s2:e1",
+            "sort": "entity"
+          },
+          "anchor": [
+            17,
+            22
+          ]
+        },
+        {
+          "role": "subject",
+          "span": [
+            2,
+            7
+          ],
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:2:s1:e1",
+            "sort": "entity"
+          },
+          "anchor": [
+            17,
+            22
+          ]
+        }
+      ],
+      "scope_open": false,
+      "partial_network": true,
+      "open_lanes": [
+        {
+          "anchor": [
+            8,
+            12
+          ],
+          "frame": "eat",
+          "open_roles": {
+            "object": "physical"
+          },
+          "attachment": []
+        }
+      ],
+      "operation_count": 2
+    },
+    {
+      "introduced": [],
+      "resumed": [
+        {
+          "unit": 1,
+          "span": [
+            4,
+            9
+          ],
+          "kind": {
+            "type": "Ref",
+            "name": "child",
+            "sort": "kind"
+          },
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:2:s1:e1",
+            "sort": "entity"
+          }
+        },
+        {
+          "unit": 1,
+          "span": [
+            21,
+            24
+          ],
+          "kind": {
+            "type": "Ref",
+            "name": "box",
+            "sort": "kind"
+          },
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:25:s2:e1",
+            "sort": "entity"
+          }
+        }
+      ],
+      "status": "precomposition_instances",
+      "role_addresses": [
+        {
+          "role": "object",
+          "span": [
+            21,
+            24
+          ],
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:25:s2:e1",
+            "sort": "entity"
+          }
+        },
+        {
+          "role": "subject",
+          "span": [
+            4,
+            9
+          ],
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:2:s1:e1",
+            "sort": "entity"
+          }
+        }
+      ],
+      "scope_open": false
+    }
+  ],
+  "work": {
+    "units_generated": 1,
+    "units_reused": 1,
+    "new_graph_attempts": 2,
+    "knowledge_revision": 1,
+    "knowledge_rebased": false
+  },
+  "answer": {
+    "question": "Does the child close the box?",
+    "support_verified": false,
+    "committed": false,
+    "status": "supported",
+    "evidence_level": "closed_agreement",
+    "referent": null,
+    "native_answer": {
+      "status": "supported",
+      "complete": true,
+      "coverage": {
+        "blocking": [],
+        "irrelevant": []
+      },
+      "modal_sense_unresolved": false,
+      "transition_audit": {
+        "valid": true,
+        "errors": [],
+        "claims": 3,
+        "writes": 0,
+        "events": 0,
+        "profile": "typed-boolean/reference/scalar/enum-effects"
+      },
+      "query": {
+        "type": "Atom",
+        "predicate": "close",
+        "roles": [
+          [
+            "object",
+            {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:25:s2:e1",
+              "sort": "entity"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:2:s1:e1",
+              "sort": "entity"
+            }
+          ]
+        ]
+      },
+      "bindings": [],
+      "proof_verified": true,
+      "projection": {
+        "projection:3:2": {
+          "rule": "asserted",
+          "dependencies": [
+            "scene:3:307"
+          ]
+        }
+      },
+      "trace": {
+        "scene:3:307": {
+          "source": "scene",
+          "text": "The child closes the box.",
+          "step": 3,
+          "phase": 0,
+          "rule": "source_meaning",
+          "dependencies": [],
+          "input": "hypothetical:consensus:1",
+          "interpretation": []
+        }
+      },
+      "gaps": [],
+      "scope": "source-relative",
+      "at": 3
+    },
+    "source_units": [
+      1
+    ],
+    "grounding_dependencies": []
+  },
+  "durable_entities": 0,
+  "durable_events": 0
+}

@@ -1,0 +1,3051 @@
+{
+  "arm": "baseline",
+  "group": "original",
+  "id": "dog_shadow",
+  "ingest_seconds": 2.4018772689996695,
+  "reference_cycles": [],
+  "questions": [
+    {
+      "text": "Did the dog have meat?",
+      "expected": "supported",
+      "facet": "event",
+      "strict": {
+        "question": "Did the dog have meat?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "meat",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "meat",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "conversational": {
+        "question": "Did the dog have meat?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "meat",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "meat",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "native_target_route": "actual_english_decoder",
+      "native_target": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "meat",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "evidence_band": "unknown",
+      "same_native_query": {
+        "question": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "meat",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "meat",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        }
+      },
+      "native_evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Did the dog have meat?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "meat",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "meat",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.503848
+    },
+    {
+      "text": "Was the water clear?",
+      "expected": "supported",
+      "facet": "property",
+      "strict": {
+        "question": "Was the water clear?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "water",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "clear"
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "conversational": {
+        "question": "Was the water clear?",
+        "status": "partial_description",
+        "evidence_level": "source_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "bindings": [
+          {}
+        ],
+        "opposing_bindings": [],
+        "binding_references": [],
+        "source_units": [
+          4
+        ],
+        "source_interpretations": [
+          {
+            "unit": 4,
+            "source": "As the water was still and clear, he stopped to take a look at it.",
+            "meaning": {
+              "type": "Form",
+              "op": "past",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_property",
+                  "roles": [
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "clear"
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "root": {
+              "type": "Form",
+              "op": "and",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "while",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "qualified",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "unresolved_fragment",
+                            "roles": [
+                              [
+                                "end",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "65"
+                                  },
+                                  "unit": ""
+                                }
+                              ],
+                              [
+                                "reason",
+                                "matrix_reference_dependency_open"
+                              ],
+                              [
+                                "start",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "34"
+                                  },
+                                  "unit": ""
+                                }
+                              ],
+                              [
+                                "surface",
+                                "he stopped to take a look at it"
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "occurrence",
+                          false
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "qualified",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Form",
+                            "op": "past",
+                            "args": [
+                              {
+                                "type": "Form",
+                                "op": "and",
+                                "args": [
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "unresolved_property",
+                                    "roles": [
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "water",
+                                          "sort": "kind"
+                                        }
+                                      ],
+                                      [
+                                        "surface",
+                                        "still"
+                                      ]
+                                    ]
+                                  },
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "unresolved_property",
+                                    "roles": [
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "water",
+                                          "sort": "kind"
+                                        }
+                                      ],
+                                      [
+                                        "surface",
+                                        "clear"
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                "var": null,
+                                "domain": null
+                              }
+                            ],
+                            "var": null,
+                            "domain": null
+                          }
+                        ],
+                        [
+                          "occurrence",
+                          false
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                },
+                {
+                  "type": "Form",
+                  "op": "past",
+                  "args": [
+                    {
+                      "type": "Form",
+                      "op": "and",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_property",
+                          "roles": [
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "water",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "still"
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_property",
+                          "roles": [
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "water",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "clear"
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "native_path": [
+              "args",
+              1,
+              "args",
+              0,
+              "args",
+              1
+            ],
+            "bindings": {},
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                65
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          }
+        ],
+        "ambiguous": false,
+        "identity_resolved": true,
+        "source_restrictions": [],
+        "answer_scope": "owned_source",
+        "reference_dependencies": [],
+        "conditional_on_interpretation": true,
+        "unresolved_meaning": true,
+        "matches_description": true,
+        "conflicting_descriptions": false,
+        "conflict_conditional_on_interpretation": false,
+        "support_verified": false,
+        "committed": false
+      },
+      "native_target_route": "actual_english_decoder",
+      "native_target": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "unresolved_property",
+            "roles": [
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "surface",
+                "clear"
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "evidence_band": "partial_matching",
+      "same_native_query": {
+        "question": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "water",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "clear"
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "status": "partial_description",
+        "evidence_level": "source_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "bindings": [
+          {}
+        ],
+        "opposing_bindings": [],
+        "binding_references": [],
+        "source_units": [
+          4
+        ],
+        "source_interpretations": [
+          {
+            "unit": 4,
+            "source": "As the water was still and clear, he stopped to take a look at it.",
+            "meaning": {
+              "type": "Form",
+              "op": "past",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_property",
+                  "roles": [
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "clear"
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "root": {
+              "type": "Form",
+              "op": "and",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "while",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "qualified",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "unresolved_fragment",
+                            "roles": [
+                              [
+                                "end",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "65"
+                                  },
+                                  "unit": ""
+                                }
+                              ],
+                              [
+                                "reason",
+                                "matrix_reference_dependency_open"
+                              ],
+                              [
+                                "start",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "34"
+                                  },
+                                  "unit": ""
+                                }
+                              ],
+                              [
+                                "surface",
+                                "he stopped to take a look at it"
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "occurrence",
+                          false
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "qualified",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Form",
+                            "op": "past",
+                            "args": [
+                              {
+                                "type": "Form",
+                                "op": "and",
+                                "args": [
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "unresolved_property",
+                                    "roles": [
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "water",
+                                          "sort": "kind"
+                                        }
+                                      ],
+                                      [
+                                        "surface",
+                                        "still"
+                                      ]
+                                    ]
+                                  },
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "unresolved_property",
+                                    "roles": [
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "water",
+                                          "sort": "kind"
+                                        }
+                                      ],
+                                      [
+                                        "surface",
+                                        "clear"
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                "var": null,
+                                "domain": null
+                              }
+                            ],
+                            "var": null,
+                            "domain": null
+                          }
+                        ],
+                        [
+                          "occurrence",
+                          false
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                },
+                {
+                  "type": "Form",
+                  "op": "past",
+                  "args": [
+                    {
+                      "type": "Form",
+                      "op": "and",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_property",
+                          "roles": [
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "water",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "still"
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_property",
+                          "roles": [
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "water",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "clear"
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "native_path": [
+              "args",
+              1,
+              "args",
+              0,
+              "args",
+              1
+            ],
+            "bindings": {},
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                65
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          }
+        ],
+        "ambiguous": false,
+        "identity_resolved": true,
+        "source_restrictions": [],
+        "answer_scope": "owned_source",
+        "reference_dependencies": [],
+        "conditional_on_interpretation": true,
+        "unresolved_meaning": true,
+        "matches_description": true,
+        "conflicting_descriptions": false,
+        "conflict_conditional_on_interpretation": false,
+        "support_verified": false,
+        "committed": false
+      },
+      "native_evidence_band": "partial_matching",
+      "frozen_route": {
+        "question": "Was the water clear?",
+        "status": "partial_description",
+        "evidence_level": "source_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "bindings": [
+          {}
+        ],
+        "opposing_bindings": [],
+        "binding_references": [],
+        "source_units": [
+          4
+        ],
+        "source_interpretations": [
+          {
+            "unit": 4,
+            "source": "As the water was still and clear, he stopped to take a look at it.",
+            "meaning": {
+              "type": "Form",
+              "op": "past",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_property",
+                  "roles": [
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "clear"
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "root": {
+              "type": "Form",
+              "op": "and",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "while",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "qualified",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "unresolved_fragment",
+                            "roles": [
+                              [
+                                "end",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "65"
+                                  },
+                                  "unit": ""
+                                }
+                              ],
+                              [
+                                "reason",
+                                "matrix_reference_dependency_open"
+                              ],
+                              [
+                                "start",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "34"
+                                  },
+                                  "unit": ""
+                                }
+                              ],
+                              [
+                                "surface",
+                                "he stopped to take a look at it"
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "occurrence",
+                          false
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "qualified",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Form",
+                            "op": "past",
+                            "args": [
+                              {
+                                "type": "Form",
+                                "op": "and",
+                                "args": [
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "unresolved_property",
+                                    "roles": [
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "water",
+                                          "sort": "kind"
+                                        }
+                                      ],
+                                      [
+                                        "surface",
+                                        "still"
+                                      ]
+                                    ]
+                                  },
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "unresolved_property",
+                                    "roles": [
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "water",
+                                          "sort": "kind"
+                                        }
+                                      ],
+                                      [
+                                        "surface",
+                                        "clear"
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                "var": null,
+                                "domain": null
+                              }
+                            ],
+                            "var": null,
+                            "domain": null
+                          }
+                        ],
+                        [
+                          "occurrence",
+                          false
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                },
+                {
+                  "type": "Form",
+                  "op": "past",
+                  "args": [
+                    {
+                      "type": "Form",
+                      "op": "and",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_property",
+                          "roles": [
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "water",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "still"
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_property",
+                          "roles": [
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "water",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "clear"
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "native_path": [
+              "args",
+              1,
+              "args",
+              0,
+              "args",
+              1
+            ],
+            "bindings": {},
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                65
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          }
+        ],
+        "ambiguous": false,
+        "identity_resolved": true,
+        "source_restrictions": [],
+        "answer_scope": "owned_source",
+        "reference_dependencies": [],
+        "conditional_on_interpretation": true,
+        "unresolved_meaning": true,
+        "matches_description": true,
+        "conflicting_descriptions": false,
+        "conflict_conditional_on_interpretation": false,
+        "support_verified": false,
+        "committed": false
+      },
+      "frozen_grade": "partial",
+      "question_seconds": 0.316679
+    },
+    {
+      "text": "Where did the meat fall?",
+      "expected": "binding",
+      "accept": [
+        "bottom of the stream",
+        "stream"
+      ],
+      "facet": "cross-sentence event",
+      "strict": {
+        "question": "Where did the meat fall?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "motion",
+                "roles": [
+                  [
+                    "direction",
+                    {
+                      "type": "Ref",
+                      "name": "down",
+                      "sort": "direction"
+                    }
+                  ],
+                  [
+                    "location",
+                    {
+                      "type": "Var",
+                      "name": "answer",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "meat",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "motion",
+              "roles": [
+                [
+                  "direction",
+                  {
+                    "type": "Ref",
+                    "name": "down",
+                    "sort": "direction"
+                  }
+                ],
+                [
+                  "location",
+                  {
+                    "type": "Var",
+                    "name": "answer",
+                    "sort": "any"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "meat",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "conversational": {
+        "question": "Where did the meat fall?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "motion",
+                "roles": [
+                  [
+                    "direction",
+                    {
+                      "type": "Ref",
+                      "name": "down",
+                      "sort": "direction"
+                    }
+                  ],
+                  [
+                    "location",
+                    {
+                      "type": "Var",
+                      "name": "answer",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "meat",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "motion",
+              "roles": [
+                [
+                  "direction",
+                  {
+                    "type": "Ref",
+                    "name": "down",
+                    "sort": "direction"
+                  }
+                ],
+                [
+                  "location",
+                  {
+                    "type": "Var",
+                    "name": "answer",
+                    "sort": "any"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "meat",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "native_target_route": "actual_english_decoder",
+      "native_target": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "motion",
+            "roles": [
+              [
+                "direction",
+                {
+                  "type": "Ref",
+                  "name": "down",
+                  "sort": "direction"
+                }
+              ],
+              [
+                "location",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "any"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "meat",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "evidence_band": "unknown",
+      "same_native_query": {
+        "question": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "motion",
+              "roles": [
+                [
+                  "direction",
+                  {
+                    "type": "Ref",
+                    "name": "down",
+                    "sort": "direction"
+                  }
+                ],
+                [
+                  "location",
+                  {
+                    "type": "Var",
+                    "name": "answer",
+                    "sort": "any"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "meat",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "motion",
+                "roles": [
+                  [
+                    "direction",
+                    {
+                      "type": "Ref",
+                      "name": "down",
+                      "sort": "direction"
+                    }
+                  ],
+                  [
+                    "location",
+                    {
+                      "type": "Var",
+                      "name": "answer",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "meat",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        }
+      },
+      "native_evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Where did the meat fall?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "motion",
+                "roles": [
+                  [
+                    "direction",
+                    {
+                      "type": "Ref",
+                      "name": "down",
+                      "sort": "direction"
+                    }
+                  ],
+                  [
+                    "location",
+                    {
+                      "type": "Var",
+                      "name": "answer",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "meat",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "motion",
+              "roles": [
+                [
+                  "direction",
+                  {
+                    "type": "Ref",
+                    "name": "down",
+                    "sort": "direction"
+                  }
+                ],
+                [
+                  "location",
+                  {
+                    "type": "Var",
+                    "name": "answer",
+                    "sort": "any"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "meat",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.422067
+    },
+    {
+      "text": "Why did the dog open his mouth?",
+      "expected": "binding",
+      "accept": [
+        "snap",
+        "get the meat",
+        "catch the meat"
+      ],
+      "facet": "causal/intention",
+      "strict": {
+        "question": "Why did the dog open his mouth?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "conversational": {
+        "question": "Why did the dog open his mouth?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Why did the dog open his mouth?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.140016
+    },
+    {
+      "text": "Did the dog return home?",
+      "expected": "supported",
+      "facet": "event",
+      "strict": {
+        "question": "Did the dog return home?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "return_to",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "home",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "return_to",
+              "roles": [
+                [
+                  "destination",
+                  {
+                    "type": "Ref",
+                    "name": "home",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "conversational": {
+        "question": "Did the dog return home?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "return_to",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "home",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "return_to",
+              "roles": [
+                [
+                  "destination",
+                  {
+                    "type": "Ref",
+                    "name": "home",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "native_target_route": "actual_english_decoder",
+      "native_target": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "return_to",
+            "roles": [
+              [
+                "destination",
+                {
+                  "type": "Ref",
+                  "name": "home",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "evidence_band": "unknown",
+      "same_native_query": {
+        "question": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "return_to",
+              "roles": [
+                [
+                  "destination",
+                  {
+                    "type": "Ref",
+                    "name": "home",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "return_to",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "home",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        }
+      },
+      "native_evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Did the dog return home?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "return_to",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "home",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "return_to",
+              "roles": [
+                [
+                  "destination",
+                  {
+                    "type": "Ref",
+                    "name": "home",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.48149
+    },
+    {
+      "text": "Did the dog have a blue collar?",
+      "expected": "unknown",
+      "facet": "unmentioned",
+      "strict": {
+        "question": "Did the dog have a blue collar?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Atom",
+                      "predicate": "state_restriction",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "color"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "collar",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "value",
+                                {
+                                  "type": "Ref",
+                                  "name": "blue",
+                                  "sort": "color"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "collar",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Atom",
+                    "predicate": "state_restriction",
+                    "roles": [
+                      [
+                        "condition",
+                        {
+                          "type": "Atom",
+                          "predicate": "state",
+                          "roles": [
+                            [
+                              "dimension",
+                              "color"
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "collar",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "type": "Ref",
+                                "name": "blue",
+                                "sort": "color"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "collar",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "conversational": {
+        "question": "Did the dog have a blue collar?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Atom",
+                      "predicate": "state_restriction",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "color"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "collar",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "value",
+                                {
+                                  "type": "Ref",
+                                  "name": "blue",
+                                  "sort": "color"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "collar",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Atom",
+                    "predicate": "state_restriction",
+                    "roles": [
+                      [
+                        "condition",
+                        {
+                          "type": "Atom",
+                          "predicate": "state",
+                          "roles": [
+                            [
+                              "dimension",
+                              "color"
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "collar",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "type": "Ref",
+                                "name": "blue",
+                                "sort": "color"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "collar",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "native_target_route": "actual_english_decoder",
+      "native_target": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "state_restriction",
+                  "roles": [
+                    [
+                      "condition",
+                      {
+                        "type": "Atom",
+                        "predicate": "state",
+                        "roles": [
+                          [
+                            "dimension",
+                            "color"
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "collar",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "value",
+                            {
+                              "type": "Ref",
+                              "name": "blue",
+                              "sort": "color"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "collar",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "evidence_band": "unknown",
+      "same_native_query": {
+        "question": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Atom",
+                    "predicate": "state_restriction",
+                    "roles": [
+                      [
+                        "condition",
+                        {
+                          "type": "Atom",
+                          "predicate": "state",
+                          "roles": [
+                            [
+                              "dimension",
+                              "color"
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "collar",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "type": "Ref",
+                                "name": "blue",
+                                "sort": "color"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "collar",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Atom",
+                      "predicate": "state_restriction",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "color"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "collar",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "value",
+                                {
+                                  "type": "Ref",
+                                  "name": "blue",
+                                  "sort": "color"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "collar",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        }
+      },
+      "native_evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Did the dog have a blue collar?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 0,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Atom",
+                      "predicate": "state_restriction",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "color"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "collar",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "value",
+                                {
+                                  "type": "Ref",
+                                  "name": "blue",
+                                  "sort": "color"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "collar",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "query_meaning": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Atom",
+                    "predicate": "state_restriction",
+                    "roles": [
+                      [
+                        "condition",
+                        {
+                          "type": "Atom",
+                          "predicate": "state",
+                          "roles": [
+                            [
+                              "dimension",
+                              "color"
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "collar",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "type": "Ref",
+                                "name": "blue",
+                                "sort": "color"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "collar",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:baa47fcb5481554ebdf49a847e552b93",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "frozen_grade": "appropriate_abstention",
+      "question_seconds": 0.41725
+    },
+    {
+      "text": "Was the meat definitely stolen?",
+      "expected": "unknown",
+      "facet": "reported uncertainty",
+      "strict": {
+        "question": "Was the meat definitely stolen?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "conversational": {
+        "question": "Was the meat definitely stolen?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Was the meat definitely stolen?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "frozen_grade": "appropriate_abstention",
+      "question_seconds": 0.177316
+    }
+  ],
+  "query_seconds": 2.9610030589997223,
+  "knowledge": {
+    "profile": "grounded-episode/65",
+    "base_digest": "df852adee4a4463d26ae7204bbb20e3a59a1e7725f8eb2675c93cc2b78c1a14f",
+    "evidence": [],
+    "action_definitions": [],
+    "omitted": []
+  },
+  "source_preserved": true,
+  "graphs": 6,
+  "durable_entities": 0,
+  "durable_events": 0,
+  "elapsed_seconds": 5.689284855000096
+}

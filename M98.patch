@@ -1,0 +1,531 @@
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,9 @@
++# M98 — Source-owned contextual activation
++
++Current entrypoint: [VALIDATION_M98.md](VALIDATION_M98.md) and [continuous reader guide](CONTINUOUS_MEANING_README.md). Frozen graded external comprehension 5/25 (M97 4/25); 61/61 active integrity tests passed. No seed changes. Source activation is provisional, not a complete role-composition solver. Run `PYTHONPATH=. python -m unittest discover -s tests -v`; paired diagnostic: `PYTHONPATH=. python evaluation/activation98.py evaluation/activation98_replay.json`.
++
++---
++
+ # M97 — Persistent contextual meaning
+ 
+ Current entrypoint: [VALIDATION_M97.md](VALIDATION_M97.md) and [continuous reader guide](CONTINUOUS_MEANING_README.md).
+--- a/CONTINUOUS_MEANING_README.md
++++ b/CONTINUOUS_MEANING_README.md
+@@ -1,3 +1,9 @@
++# M98 — Contextual activation before proposition construction
++
++With the continuous relational reader, `inspect()['units'][i]['source_activation']` exposes source-owned `mentions`, lexical `anchors`, `open_contracts`, `reference_hypotheses` and bounded `nominal_constraints`. Open contracts contain native role requirements and compatible candidate references; `asserted` is false. Candidate nouns from prior units are available to subsequent native composition even if their first source unit could not be decoded. The role inventory itself does not certify propositions or create events. Exact reference spans and prior source units remain inspectable. Historical WH queries over a narrated kind relation can now retrieve the native relation with the past wrapper. See [VALIDATION_M98.md](VALIDATION_M98.md) for the paired replay and explicit limitations.
++
++---
++
+ # M97 — Source-addressed contextual continuity
+ 
+ A missing source unit no longer necessarily prevents a conditional conversational answer about an earlier referent. The `consensus.discourse_frontier` inspection field retains original source indices, antecedent alternatives and open-unit dependencies. Relative scores are conditional on retained paths, not calibrated probabilities; unseen antecedent weight is `None`. `ask()` (strict) does not promote these contextual hypotheses to proofs. `converse()` and ordinary native `ask_meaning()` can use the provisional fallback.
+--- /dev/null
++++ b/VALIDATION_M98.md
+@@ -0,0 +1,52 @@
++# M98 — Source-owned contextual activation
++
++## Scope
++
++M97 source and realistic corpus are the baseline. Source-owned lexical senses, nominal hypotheses, and typed role candidates are activated before full proposition search. This breaks the dependency on previous successfully composed propositions for some contextual noun evidence. It does not solve generalized joint semantic composition. All activation records are nonasserting. Existing native graph/proof pathways remain responsible for usable answers. The historical concept-level WH query now targets the native historical relation with an appropriate variable sort instead of requiring an executed situation.
++
++Changes: `meaning_search.py`, `meaning_graph.py`, `continuous_meaning.py`, `composition.py`. Net runtime +210 lines (222 additions, 12 removals). No new seed vocabulary, runtime modules or dependencies. The English activation pass is bounded to 96 tokens and nominal spans of up to four words; each native role retains at most four candidate operands. Source spans are local to each unit. The lexical index is cached and invalidated on knowledge revision; no new persistent knowledge is introduced by activation itself. The existing reviewed journal and full passage rebase are retained.
++
++## Frozen realistic evaluation
++
++Same manifest SHA256 `3d7e90e303695f100af63de12ba2af8e8883c174882c3f0920a929ed182c5dea`, same questions and scorer. Five public-source passages, 40 source units, 25 answerable questions and 10 unanswerable controls.
++
++| Metric | M97 | M98 |
++|---|---:|---:|
++| Correct frozen graded | 4/25 | 5/25 |
++| Correct strict | 3/25 | 4/25 |
++| Missed graded | 20/25 | 19/25 |
++| Scorer incorrect | 1/25 | 1/25 |
++| Appropriate abstention | 10/10 | 10/10 |
++| Source units with lexical graph candidates | 8/40 | 9/40 |
++
++The unchanged scorer-incorrect beaver purpose response structurally represents increasing the depth of water; manual inspection counts 5/25 -> 6/25, not a change to the frozen score. The additional correct answer is the inner core's solid state. Dog, Peter Rabbit and spending passage scores remain zero. Activation cannot be counted as comprehension: 38/40 M98 units have nominal hypotheses, 22/40 have open contracts, 17/40 have open contracts but no native graph candidate at all. M97 did not expose the same chart so these chart counts do not establish paired coverage improvement by themselves.
++
++## Direct observations
++
++`evaluation/activation98.py` runs identical cases against both versions and captures full source rows, questions and learning receipts:
++
++* `A dog blarked a norvel. A child had norvel.` — M97 unknown, M98 partial agreement on historical possession. Source-only noun mention from unit 0 survives and helps unit 1. A reviewed definition `Norvel is a device.` grounds the existing reader, and withdrawal returns it to partial agreement without source mutation. No present-tense fact or actual event is inferred.
++* `Rabbits lived in a sand-bank.` — the M97 English historical WH query fails; M98 retrieves `sand-bank` via source-relative native proof. No executed event is introduced. Present location remains unknown.
++* `The warm, weathered interior wall is flarn.` — M98 retrieves the partial nominal state. Negative, modal, fictional, disjunctive and competing-description controls do not produce positive answers in the selected tests. This projection is a deliberately bounded definite affirmative matrix nominal property heuristic, not general scope induction.
++* The actual rabbit passage produces a counted nominal hypothesis `little rabbits` (count 4) in unit 0, then a contextual subject candidate for `live` in unit 1, with the marked location `sand-bank`. No complete proposition, group membership, or location answer is produced.
++* In the actual beaver coordination unit, `live` and `eat` contracts both have `beavers` as a source-supported possible subject. The place/object remain open. No full coordinated meaning is achieved.
++
++## Learning and integrity
++
++Final active suite: 61/61 passed (57 inherited, 4 new); `evaluation/tests98_active.txt`. Four new tests protect source ownership, nonassertion, historical retrieval, correction/withdrawal and selected scope contrasts. No retired gates reinstated. Adaptive92: 5/6 interactive lessons, corrections, transfers and restart retention; 2/2 approved source acquisition/transfer/restart; no stale positives in tested controls. Adaptive93: 4/4 consequence acquisition, corrections, transfers and retained models; no incorrect scope, stale effects, unconditional positives or actual events. All final scripts exited zero. No latency improvement claimed; runtime timings in receipts were obtained during concurrent local test runs and are not comparable performance measurements.
++
++## Reproduction
++
++From milestone root:
++```
++PYTHONPATH=. python -m unittest discover -s tests -v
++PYTHONPATH=. python evaluation/realistic91.py evaluation/realistic98_replay.json
++PYTHONPATH=. python evaluation/activation98.py evaluation/activation98_replay.json
++PYTHONPATH=. python evaluation/adaptive92.py evaluation/adaptive92_replay.json
++PYTHONPATH=. python evaluation/adaptive93.py evaluation/adaptive93_replay.json
++```
++For M97 paired activation replay use absolute `PYTHONPATH` pointing to the extracted M97 directory, run the M98 evaluation script from a neutral directory. Receipts included. M98.patch includes source/tests/evaluation script/docs, not generated receipts.
++
++## Limitations and next experiment
++
++Source preactivation consumes nominal familiarity and supports bounded property projection, but the open-role inventory is still diagnostic/provisional; a generalized joint constraint solver does not yet consume all its candidates to produce connected meanings. Nominal hypotheses are generated by existing lexical recognition plus bounded delimiters; they can contain unresolved or incorrectly attached tokens. Exact shorter definite-reference suffixes are local hypotheses, not independently identified instances or acquired synonyms. The plural count hypothesis is not a proven group or entity count. Contextual reference evidence and role ordering remain heuristic and may miss valid senses. Guarded property projection uses a bounded set of scope exclusions, not a complete guarantee against arbitrary embedded scope. Unknown native operation senses and lexical mappings persist. The question correction covers historical kind-level WH queries, not general interrogative/declarative unification. No broad performance or generalization claim. The next foundational experiment must feed activated native contracts into a common joint role/scope constraint computation using existing graphs, then test on the same unmodified failing narrative paragraphs before adding more language handling.
+--- a/cemm_grounded/composition.py
++++ b/cemm_grounded/composition.py
+@@ -1204,7 +1204,17 @@
+             signed=n.args[0] if isinstance(n,Form) and n.op=='not' else n
+             owner=subject(signed)
+             current=facet in {'why','how'} and aux in {'is','are','am'} and isinstance(owner,Ref) and owner.sort!='kind'
+-            candidate=selection(n,facet,mode=mode,current=current)
++            # In a descriptive source, past information is represented by
++            # the native past wrapper, not an executed situation occurrence.
++            # Select the exact role under that wrapper. Actual scene/event
++            # queries retain the original situation selector.
++            if (past and not occ and not g.w.chronological and isinstance(n,Atom)
++                    and facet in {'who','what','where'} and q in {'who','what','where'}
++                    and any(isinstance(v,Ref) and v.sort=='kind' for _,v in n.roles)
++                    and not any(isinstance(v,Ref) and v.sort in {'entity','agent'} for _,v in n.roles)
++                    and any(v.name=='answer' for v in free_vars(n))):
++                candidate=Form('past',(atom(n.predicate,**{k:Var(v.name,'any') if isinstance(v,Var) and v.sort=='entity' else v for k,v in n.roles}),))
++            else:candidate=selection(n,facet,mode=mode,current=current)
+             successes.append((candidate,trial))
+             if opt in options:exact.append((candidate,trial))
+         except Gap:continue
+--- a/cemm_grounded/continuous_meaning.py
++++ b/cemm_grounded/continuous_meaning.py
+@@ -110,7 +110,7 @@
+         self.operations=operations;progressive=progressive or operations
+         self.progressive=progressive;unified=unified or progressive
+         self.unified=unified;self.contextual=contextual or unified;self.incremental=incremental;self.native_completion=native_completion or unified
+-        self._cache=None;self._frontier={};self._index=None
++        self._cache=None;self._frontier={};self._index=None;self._lexical_index=None
+ 
+     def _sync_learning(self):
+         """Rebase on a complete reviewed journal revision, never stale paths."""
+@@ -122,7 +122,7 @@
+         self._engine_revision=e.seq
+         if e.w is self._engine_world:return False
+         self._engine_world=e.w;self.base=e.w.fork()
+-        self._cache=None;self._frontier.clear();self._index=None
++        self._cache=None;self._frontier.clear();self._index=None;self._lexical_index=None
+         return True
+ 
+     def _learning_targets(self,result):
+@@ -600,8 +600,14 @@
+                     if candidates:
+                         surface_hints[surface]=tuple(f for f,_ in candidates)
+                         hints.append({'surface':surface,'neighbors':candidates})
+-            refs=reference_hints(self.base,groups) if self.contextual else None
+-            try:group,exhausted,diag=propose_unit(self.base,text,surface_hints=surface_hints,references=refs,ordered_lexical=self.unified,category_wrappers=self.progressive,reference_scope=self.convergence)
++            refs=reference_hints(self.base,groups,rows if self.relational_composition else ()) if self.contextual else None
++            activation=None
++            if self.relational_composition and not self.base.chronological:
++                from .meaning_search import activate_source
++                from .inspection import lexical_index
++                if self._lexical_index is None:self._lexical_index=lexical_index(self.base)
++                activation=activate_source(self.base,text,self._lexical_index,context=refs)
++            try:group,exhausted,diag=propose_unit(self.base,text,surface_hints=surface_hints,references=refs,ordered_lexical=self.unified,category_wrappers=self.progressive,reference_scope=self.convergence,activation=activation)
+             except (Gap,WorkLimit):group,exhausted,diag=(),True,{'generation':'budget_or_gap'}
+             if self.native_completion and not exhausted:
+                 group,completion=complete_native_island(self.base,text,group,refs,partial=self.unified)
+@@ -714,6 +720,7 @@
+                          **({'operand_evidence':operand_evidence} if operand_evidence is not None else {}),
+                          **({'open_operation':encode(open_operation)} if open_operation is not None else {}),
+                          **({'scoped_operation':scoped_operation} if scoped_operation is not None else {}),
++                         **({'source_activation':activation} if activation is not None else {}),
+                          **({'fragment_evidence':fragment_evidence} if fragment_evidence is not None else {})})
+         # Solve the complete graph when possible, retain incomplete hypotheses
+         # separately. A missing source unit may invalidate temporal continuity.
+--- a/cemm_grounded/meaning_graph.py
++++ b/cemm_grounded/meaning_graph.py
+@@ -63,7 +63,7 @@
+     return tuple(dict.fromkeys(collect(choice.node)))
+ 
+ 
+-def reference_hints(world,groups):
++def reference_hints(world,groups,source_rows=()):
+     # Candidate universe from earlier source groups, not from guessed new
+     # world entities. Do not cap silently: proposal budget handles overflow.
+     refs=tuple(dict.fromkeys(r for group in groups for c in group for r in mention_refs(c)))
+@@ -74,7 +74,20 @@
+         if group and all(c.lexical and not c.scope_open and not c.occurrence for c in group):
+             for ref in set.intersection(*(set(mention_refs(c)) for c in group)):
+                 if ref.sort=='kind':nominal.setdefault(ref,[]).append(i)
+-    return {'@nominal':tuple(sorted(nominal,key=repr)), '@nominal_sources':nominal,
++    # Surface familiarity is independent of a successfully composed root.
++    # Only source-delimited operands are reused, not arbitrary lexical matches
++    # or inferred existence. The original source address is retained.
++    from .model import decode
++    activation_sources={};group_sources={}
++    for row in source_rows:
++        for m in row.get('source_activation',{}).get('mentions',()):
++            if 'delimited_nominal' not in m['reasons']:continue
++            ref=decode(m['reference']);i=row['index']
++            if i not in nominal.setdefault(ref,[]):nominal[ref].append(i)
++            receipt={'unit':i,'span':m['span']}
++            activation_sources.setdefault(ref,[]).append(receipt)
++            if m.get('count_hypothesis',0)>1:group_sources.setdefault(ref,[]).append({**receipt,'count_hypothesis':m['count_hypothesis']})
++    return {'@nominal':tuple(sorted(nominal,key=repr)), '@nominal_sources':nominal, '@activation_sources':activation_sources, '@group_sources':group_sources,
+             'it':tuple(r for r in refs if world.compatibility(r,'person') is not True),
+             'he':tuple(r for r in refs if world.compatibility(r,'living thing') is not False),
+             'she':tuple(r for r in refs if world.compatibility(r,'living thing') is not False),
+@@ -300,7 +313,7 @@
+     return False
+ 
+ 
+-def propose_unit(world,text,*,limit=128,surface_hints=None,references=None,ordered_lexical=False,category_wrappers=False,reference_scope=False):
++def propose_unit(world,text,*,limit=128,surface_hints=None,references=None,ordered_lexical=False,category_wrappers=False,reference_scope=False,activation=None):
+     raw=search(world,text,limit=limit,_proposals=True,_graph=True,_surface_hints=surface_hints,_reference_hints=references,_ordered_lexical=ordered_lexical,_category_wrappers=category_wrappers,_reference_scope=reference_scope)
+     if raw['exhausted']:return (),True,{'generation':'exhausted'}
+     tokens=raw.get('tokens',());choices={};rejected=0;contextual_nominals=[]
+@@ -317,11 +330,20 @@
+             context_span=(tokens[p.context_indices[0]].start,tokens[p.context_indices[-1]].end)
+             spans.append(context_span)
+             ref=next(dict(n.roles)['object'] for n in atoms(p.node) if n.predicate=='has')
+-            receipt={'referent':encode(ref),'span':context_span,'source_units':(references or {}).get('@nominal_sources',{}).get(ref,[]),'status':'nominal_sense_hypothesis'}
++            receipt={'referent':encode(ref),'span':context_span,'source_units':(references or {}).get('@nominal_sources',{}).get(ref,[]),'status':'nominal_sense_hypothesis','activation_sources':(references or {}).get('@activation_sources',{}).get(ref,[])}
+             if receipt not in contextual_nominals:contextual_nominals.append(receipt)
+         c=Choice(p.node,p.occurrence,(3. if p.lexical_support else -3.)+surface_evidence(tokens,ids,p.anchor)+p.prior-(4. if p.scope_open else 0.),p.lexical_support,text,selected,tuple(spans),p.scope_open,p.sense,p.bindings)
+         key=semantic_key(p.node),p.occurrence,p.bindings
+         if key not in choices or c.score>choices[key].score:choices[key]=c
++    # A native constraint bound by the pre-clause activation pass remains
++    # available when no complete proposition could be generated. It is a
++    # partial source-owned description, never a new lexical rule.
++    if not choices and activation:
++        from .model import decode
++        for a in activation.get('nominal_constraints',()):
++            node=decode(a['meaning']);owner=decode(a['owner'])
++            c=Choice(node,False,3.,True,text,tuple(a['selected']),tuple(a['deferred']),False,'activated_nominal_constraint',anchors=(owner,))
++            choices[semantic_key(node),False,()]=c
+     return tuple(choices.values()),False,{'proposed':len(raw.get('proposals',())),'scope_withheld':rejected,'generation_rejections':raw['rejected'],**({'contextual_nominals':contextual_nominals} if contextual_nominals else {})}
+ 
+ 
+@@ -1209,6 +1231,21 @@
+                     head=r.name.split("'s ",1)[1]
+                     for m in re.finditer(r"[’']s\s+([A-Z][\w-]*(?:\s+[A-Z][\w-]*)*)",source_rows[row['unit']]['text']):
+                         if m.group(1).casefold()==head:found.setdefault('@proper:'+m.group(1),set()).add(r)
++    # A definite descriptive mention may be addressed by a shorter exact
++    # suffix of its own source span. This is an episode-local reference,
++    # not subtype or synonym acquisition. Do not displace an exact address;
++    # competing descriptions keep the address ambiguous.
++    aliases={}
++    for row in units:
++        if row.get('status') not in {'partial_agreement','closed_agreement'} or row['unit']>=len(source_rows):continue
++        src=source_rows[row['unit']]
++        active=src.get('source_activation',{}).get('nominal_constraints',())
++        present={semantic_key(decode(n)) for n in row.get('common',())}
++        for a in active:
++            root=decode(a['meaning'])
++            if not all(semantic_key(n) in present for n in positive(root)):continue
++            for name in a['aliases']:aliases.setdefault(name,set()).add(decode(a['owner']))
++    for name,refs in aliases.items():found.setdefault(name,set()).update(refs)
+     return {name:tuple(sorted(refs,key=repr)) for name,refs in found.items()}
+ 
+ 
+@@ -1235,15 +1272,15 @@
+         if set(qr)!={'content','id','mode'} or not isinstance(qr['id'],Var) or not isinstance(qr['mode'],Var) or not isinstance(qr['content'],Atom):return None
+         query=qr['content']
+     roles=dict(query.args[0].roles if historical else query.roles);variables=free_vars(query)
+-    if variables and historical:return None
+     if variables:
+         # A descriptive role may refer to an opaque concept rather than a
+         # concrete scene instance. Widen only the answer's representation;
+         # the role contract and exact remaining arguments stay fixed.
+         if len(variables)!=1 or next(iter(variables)).name!='answer':return None
+-        v=next(iter(variables));spec=world.seed['frames'].get(query.predicate,{})
++        v=next(iter(variables));base=query.args[0] if historical else query;spec=world.seed['frames'].get(base.predicate,{})
+         if not spec or v not in roles.values() or v.sort not in {'entity','any','kind'}:return None
+-        query=atom(query.predicate,**{k:Var(v.name,'any') if value==v else value for k,value in roles.items()})
++        query=atom(base.predicate,**{k:Var(v.name,'any') if value==v else value for k,value in roles.items()})
++        if historical:query=Form('past',(query,))
+     if not constraints(world,query):return None
+     hits={};negative=False
+     for row in consensus['units']:
+@@ -1252,6 +1289,9 @@
+             for root in positive(decode(raw)):
+                 if isinstance(root,Form) and root.op=='not':
+                     if match(query,root.args[0]) is not None:negative=True
++                    continue
++                if historical and isinstance(root,Form) and root.op=='past' and isinstance(root.args[0],Form) and root.args[0].op=='not':
++                    if match(query,Form('past',(root.args[0].args[0],))) is not None:negative=True
+                     continue
+                 if not (isinstance(root,Atom) or historical and isinstance(root,Form) and root.op=='past') or unresolved(root) or not constraints(world,root):continue
+                 b=match(query,root)
+--- a/cemm_grounded/meaning_search.py
++++ b/cemm_grounded/meaning_search.py
+@@ -55,6 +55,159 @@
+     bindings: tuple=()
+     context_indices: tuple=()
+ 
++
++
++def activate_source(world,text,index=None,*,context=None,limit=96):
++    """Source-addressed lexical and nominal activation before proposition search.
++
++    A mention licenses a *candidate operand*, never an entity introduction,
++    type assertion or event. Preserve competing native senses and open role
++    requirements. Span ownership survives failure of every clause decoder.
++    """
++    from .inspection import lexical_index
++    g=Grounder(world);ts=g.tokens(text);low=[str(t).casefold() for t in ts]
++    out={'mentions':[], 'anchors':[], 'open_contracts':[], 'nominal_constraints':[], 'exhausted':False}
++    if world.chronological or getattr(world,'language_adapter','en')!='en' or not ts or len(ts)>limit:return out
++    index=lexical_index(world) if index is None else index
++    context=context or {};prior=context.get('@nominal_sources',{});group_sources=context.get('@group_sources',{})
++    prior_labels={r.name:r for r in prior}
++    def span(a,b):return (ts[a].start,ts[b-1].end)
++    def label(a,b):return text[ts[a].start:ts[b-1].end]
++    def alpha(w):return bool(w) and all(x.isalpha() for x in w.split('-'))
++    modal=set(world.seed['modal_forms']);nonhead=set(world.seed.get('non_head_modifiers',()))
++    discourse={'this','these','those','my','your','his','her','its','our','their','here','there','then'}
++    fence=FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN|PUNCT|SCOPE|modal|discourse|TEMPORAL_ADJUNCTS
++    def nominal_word(w):
++        return alpha(w) and w not in fence and (w not in world.forms or w in world.seed['kinds']) and w not in world.seed['completed_forms']
++    mentions={}
++    def mention(a,b,reason,*,count=None):
++        if not 0<=a<b<=len(ts) or not all(nominal_word(w) for w in low[a:b]):return
++        # A single bare known property need not be a nominal sense.
++        if reason=='lexical_kind' and low[a] in world.seed.get('properties',{}) and b-a==1:return
++        if b-a==1 and low[a] in world.seed.get('quantity_surfaces',{}):return
++        if reason!='lexical_kind' and (low[b-1] in world.seed.get('properties',{}) or low[b-1] in nonhead):return
++        try:r=Ref(g.kind(ts[a:b],allow_label=True),'kind')
++        except Gap:return
++        if world.compatibility(r,'entity') is False:return
++        # Unknown inflected verbs at the edge of a candidate nominal do not
++        # count as independent evidence for a noun reading.
++        if r.name not in world.seed['kinds'] and low[b-1].endswith(('ed','ing')) and reason!='lexical_kind':return
++        key=(r,span(a,b));row=mentions.setdefault(key,{'reference':encode(r),'span':span(a,b),'surface':label(a,b),'reasons':[], 'asserted':False})
++        if reason not in row['reasons']:row['reasons'].append(reason)
++        if r in prior:row['prior_units']=prior[r]
++        if count is not None:row['count_hypothesis']=count
++    # The existing lexical index supplies native meanings. No extra vocabulary
++    # or distributional proxy is introduced. Preserve overlapping senses.
++    for a in range(len(ts)):
++        for b in range(a+1,min(len(ts),a+4)+1):
++            if not all(alpha(w) or w.isdecimal() for w in low[a:b]):break
++            surface=' '.join(low[a:b]);senses=index.get(surface,())
++            if not senses and b-a==1:
++                senses=[x for x in index.get(g.nominal_head(low[a]),()) if x['role']=='kind']
++            senses=[x for x in senses if x['role']!='function']
++            if surface in prior_labels:mention(a,b,'contextual_nominal')
++            if not senses:continue
++            out['anchors'].append({'span':span(a,b),'surface':label(a,b),'senses':senses})
++            if any(x['role']=='kind' for x in senses):mention(a,b,'lexical_kind')
++    # Delimited source operands survive even when their head has no known
++    # category. The same Grounder.kind constructor used by search owns them.
++    role_markers={m for spec in world.seed['frames'].values() for m in spec.get('marked_roles',{})}
++    role_markers|={m for spec in world.seed['frames'].values() for part in spec.get('pattern',()) if isinstance(part,list) for m in part}
++    role_markers|={'of'}
++    for i,w in enumerate(low):
++        if w not in ARTICLE|role_markers and g.number(w) is None:continue
++        a=i+1;count=g.number(w)
++        explicit=a<len(ts) and low[a] in ARTICLE
++        if explicit:a+=1
++        if a<len(ts) and g.number(low[a]) is not None:count=g.number(low[a]);a+=1
++        b=a
++        while b<len(ts) and b-a<4 and nominal_word(low[b]):b+=1
++        if b<len(ts) and b-a==4 and nominal_word(low[b]):continue
++        if b>a and (w!='to' or explicit or ' '.join(low[a:b]) in prior_labels or ' '.join(low[a:b]) in world.seed['kinds']):mention(a,b,'delimited_nominal',count=count)
++    out['mentions']=list(mentions.values())
++    # Activate every native operation contract with its exact source address.
++    # Candidate role fillings are compatibility evidence only; unresolved
++    # roles remain open. Neither argument order nor co-occurrence is proof.
++    refs=[(decode(m['reference']),m) for m in out['mentions']]
++    # Reference hypotheses are activated even when their source unit had no
++    # proposition. A counted plural domain supports a possible plural
++    # antecedent; it is not a group existence or instance assertion.
++    for i,w in enumerate(low):
++        if w not in PRONOUN:continue
++        candidates=list(context.get(w,()))
++        if w in {'they','them'}:candidates.extend(group_sources)
++        for r in dict.fromkeys(candidates):
++            evidence=group_sources.get(r,()) if w in {'they','them'} else context.get('@activation_sources',{}).get(r,())
++            refs.append((r,{'reference':encode(r),'span':span(i,i+1),'surface':label(i,i+1),
++                'reasons':['contextual_reference'],'prior_units':prior.get(r,[]),'reference_sources':list(evidence),'asserted':False}))
++    out['reference_hypotheses']=[m for _,m in refs if 'contextual_reference' in m['reasons']]
++    for i,w in enumerate(low):
++        if w not in world.forms:continue
++        for f in dict.fromkeys((world.forms[w],*alternate_frames(world.seed,w,world.forms[w]))):
++            spec=world.seed['frames'][f];roles={}
++            for role,expected in spec['roles'].items():
++                candidates=[]
++                if expected not in {'meaning','reference','quantity'} and not expected.startswith(('sort:','quantity:')):
++                    for r,m in refs:
++                        a,b=m['span'];left=b<=ts[i].start;right=a>=ts[i].end
++                        if not left and not right or role=='subject' and not left or role!='subject' and not right:continue
++                        fit=world.compatibility(r,expected)
++                        if fit is False:continue
++                        distance=ts[i].start-b if left else a-ts[i].end
++                        # Role-marker evidence belongs to the native frame's
++                        # declared argument pattern, not a guessed relation.
++                        pattern=spec.get('pattern',());markers=set()
++                        for j,part in enumerate(pattern[:-1]):
++                            if isinstance(part,list) and pattern[j+1]==role:markers.update(part)
++                        markers.update(k for k,v in spec.get('marked_roles',{}).items() if v==role)
++                        before=[str(t).casefold() for t in ts if t.end<=a]
++                        if before and before[-1] in ARTICLE:before=before[:-1]
++                        marker=before[-1] if before and before[-1] in markers else None
++                        row={'reference':encode(r),'span':m['span'],'fit':fit,'marker':marker,'prior_units':m.get('prior_units',[]),
++                             'reference_sources':m.get('reference_sources',[]),'basis':m['reasons']}
++                        candidates.append((not bool(marker) if markers else False,distance,fit is not True,repr(r),row))
++                roles[role]={'requires':expected,'candidates':[v[-1] for v in sorted(candidates,key=lambda v:v[:4])[:4]],'open':True}
++            out['open_contracts'].append({'frame':f,'span':span(i,i+1),'roles':roles,'asserted':False})
++    # Known descriptive restrictions inside a definite, positive matrix NP
++    # are already semantic material. They need not wait for the matrix's
++    # unknown predicate/value. Keep the complete remaining bearer label,
++    # exact modifier ownership and unresolved rest; do not equate kinds.
++    # This bounded projection deliberately does not cross modal, reported,
++    # conditional, negative or disjunctive scope.
++    report_forms={f for spec in world.seed.get('clause_frames',{}).values() for f in spec['forms']}
++    unsafe=SCOPE|modal|nonhead|report_forms|{'or','but','according','allegedly','supposedly','fictional','fiction','story','dream','pretend','hypothetical','imagine','suppose','fake','former','apparent','possible','imaginary','"','“','”','‘','’',"'",';','?','!'}
++    cuts=[i for i,w in enumerate(low) if w in BE]
++    if low[0]=='the' and len(cuts)==1 and 3<=cuts[0]<len(ts)-1 and low[cuts[0]] in {'is','are'} and not set(low)&unsafe and not text.rstrip().endswith(('?','!')):
++        cut=cuts[0];mods=[];a=1
++        known=world.seed.get('properties',{});phase=world.seed.get('phase_descriptors',{})
++        while a<cut-1:
++            w=low[a]
++            if w in known and w not in world.seed['kinds'] or 'prefix' in phase.get(w,()):mods.append(a);a+=1
++            elif w==',' and mods:a+=1
++            else:break
++        if mods and a<cut and all(nominal_word(w) and w not in nonhead and not w.startswith(('non-','pseudo-')) for w in low[a:cut]):
++            try:
++                owner=Ref(g.kind(ts[a:cut],allow_label=True),'kind')
++                trial=world.fork();gg=Grounder(trial);nodes=[]
++                from .reasoning import free_vars
++                for i in mods:
++                    n=gg.pred(owner,[ts[cut],ts[i]],text,scoped=True)
++                    if free_vars(n) or not constraints(trial,n) or not isinstance(n,Atom) or n.predicate not in {'isa','state'} or dict(n.roles).get('subject')!=owner:raise Gap('activation_modifier_not_state')
++                    nodes.append(n)
++                if trial.entities!=world.entities or trial.claims!=world.claims:raise Gap('activation_modifier_mutation')
++                if nodes:
++                    used={0,*mods,*range(a,cut)}
++                    # The exact suffix labels are reference hypotheses for
++                    # this definite source address only, not global aliases.
++                    aliases=[]
++                    for j in range(a+1,cut-1):
++                        alias=g.kind(ts[j:cut],allow_label=True)
++                        if alias!=owner.name:aliases.append(alias)
++                    out['nominal_constraints'].append({'owner':encode(owner),'mention_span':span(0,cut),'aliases':aliases,
++                        'meaning':encode(nodes[0] if len(nodes)==1 else Form('and',tuple(nodes))),
++                        'selected':[span(j,j+1) for j in sorted(used)], 'deferred':[span(j,j+1) for j in range(len(ts)) if j not in used], 'asserted':False})
++            except (Gap,WorkLimit,TypeError,ValueError,KeyError):pass
++    return out
+ 
+ def search(world,text,*,limit=128,max_tokens=96,rank_limit=8,observed_after=(),_proposals=False,_graph=False,_surface_hints=None,_reference_hints=None,_ordered_lexical=False,_anchor=None,_category_wrappers=False,_reference_scope=False):
+     """Bounded proposal/simulation. No mutation or persistent source admission.
+--- /dev/null
++++ b/tests/test_source_activation.py
+@@ -0,0 +1,64 @@
++"""Source activation must not conflate lexical familiarity, hypotheses and facts."""
++import unittest
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++
++
++def reader(e,text):
++    s=ContinuousMeaning(e,relational_composition=True,incremental=True)
++    s.append(text);return s
++
++
++def positive(a):
++    return a['status']=='supported' or a['status']=='probable' and a.get('answer_status')=='supported'
++
++
++class SourceActivation(unittest.TestCase):
++    def test_mentions_survive_unknown_operation_and_knowledge_revision(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e,'A dog blarked a norvel. A child had norvel.')
++            q='Did the child have norvel?'
++            self.assertTrue(positive(s.converse(q)))
++            self.assertNotEqual(s.converse(q)['evidence_level'],'closed_agreement')
++            self.assertFalse(positive(s.converse('Does the child have norvel?')))
++            self.assertFalse(positive(s.converse('Is a norvel a device?')))
++            self.assertTrue(any(m['reference']['name']=='norvel' and 0 in m.get('prior_units',[]) for m in s.inspect()['units'][1]['source_activation']['mentions']))
++            lesson=s.acquire([{'id':'lesson','text':'Norvel is a device.'}])
++            self.assertEqual(len(lesson['categories']),1)
++            self.assertEqual(s.converse(q)['evidence_level'],'closed_agreement')
++            e.withdraw(lesson['categories'][0]['step'])
++            self.assertTrue(positive(s.converse(q)))
++            self.assertNotEqual(s.converse(q)['evidence_level'],'closed_agreement')
++            self.assertFalse(e.w.events)
++
++    def test_counted_source_reference_activates_native_role_without_assertion(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e,'A person blarked three norvels. They lived with a child in a room.')
++            chart=s.inspect()['units'][1]['source_activation']
++            self.assertTrue(any(not f['asserted'] and any(0 in c['prior_units'] for c in f['roles']['subject']['candidates']) and any(c['reference']['name']=='room' and c['marker']=='in' for c in f['roles']['place']['candidates']) for f in chart['open_contracts'] if f['frame']=='live'))
++            self.assertFalse(positive(s.converse('Did a norvel live in a room?')))
++            self.assertFalse(e.w.events)
++
++    def test_historical_wh_binds_source_relation_not_occurrence(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e,'Rabbits lived in a sand-bank.')
++            a=s.converse('Where did the rabbits live?')
++            self.assertTrue(positive(a))
++            self.assertTrue(any(x['answer']['name']=='sand-bank' for x in a['native_answer']['bindings']))
++            self.assertFalse(positive(s.converse('Where do the rabbits live?')))
++            self.assertFalse(positive(s.converse('Where did the dogs live?')))
++            self.assertFalse(e.w.events)
++
++    def test_nominal_property_local_scope(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e,'The warm, weathered interior wall is flarn.')
++            self.assertTrue(positive(s.converse('Is the interior wall warm?')))
++            self.assertNotEqual(s.converse('Is the interior wall warm?')['evidence_level'],'closed_agreement')
++            self.assertFalse(positive(s.converse('Is a wall warm?')))
++            for text in ('The warm, weathered interior wall might be flarn.',
++                         'The warm, fictional interior wall is flarn.',
++                         'The warm or cold interior wall is flarn.',
++                         'The warm, weathered interior wall is not flarn.',
++                         'The warm, weathered interior wall is flarn. The cold, painted interior wall is glorp.'):
++                self.assertFalse(positive(reader(e,text).converse('Is the interior wall warm?')),text)
++            self.assertFalse(e.w.events)
+--- /dev/null
++++ b/evaluation/activation98.py
+@@ -0,0 +1,39 @@
++"""Paired observations of source activation and native answer retrieval (not a score gate)."""
++import json,sys
++from pathlib import Path
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import encode
++
++CASES=[('source_only','A dog blarked a norvel. A child had norvel.','Did the child have norvel?'),
++       ('historical_wh','Rabbits lived in a sand-bank.','Where did the rabbits live?'),
++       ('property','The warm, weathered interior wall is flarn.','Is the interior wall warm?'),
++       ('plural','A person blarked three norvels. They lived with a child in a room.','Where did they live?')]
++def rows(r):
++    return [{'text':u['text'],'source_activation':u.get('source_activation'),
++             'alternatives':u['alternatives'],'gaps':u['gaps']} for u in r['units']]
++def read(e,text):
++    s=ContinuousMeaning(e,relational_composition=True,incremental=True);s.append(text);return s
++observations=[]
++for name,text,q in CASES:
++    with Engine(diagnostics=False) as e:
++        s=read(e,text);a=s.converse(q);observations.append({'id':name,'question':q,'answer':a,'units':rows(s.inspect()),'events':len(e.w.events)})
++        print(name,a['status'],a.get('evidence_level'),flush=True)
++with Engine(diagnostics=False) as e:
++    s=read(e,CASES[0][1]);q=CASES[0][2];before=s.converse(q)
++    lesson=s.acquire([{'id':'lesson','text':'Norvel is a device.'}]);after=s.converse(q)
++    for c in lesson['categories']:e.withdraw(c['step'])
++    withdrawn=s.converse(q)
++    learning={'before':before,'lesson':lesson,'after':after,'withdrawn':withdrawn}
++corpus=[]
++for case in json.loads(Path(__file__).with_name('realistic91_manifest.json').read_text()):
++    with Engine(diagnostics=False) as e:
++        s=ContinuousMeaning(e,relational_composition=True,incremental=True)
++        for paragraph in case['paragraphs']:s.append(paragraph)
++        corpus.append({'id':case['id'],'units':rows(s.inspect()),'events':len(e.w.events)})
++units=[u for c in corpus for u in c['units']];charts=[u['source_activation'] for u in units if u['source_activation'] is not None]
++summary={'units':len(units),'activation_charts':len(charts),'units_with_mentions':sum(bool(c['mentions']) for c in charts),
++         'units_with_open_contracts':sum(bool(c['open_contracts']) for c in charts),
++         'units_with_lexical_candidates':sum(any(a['provider']=='native_graph' and a.get('lexical') for a in u['alternatives']) for u in units),
++         'units_with_open_contracts_and_no_graph_candidate':sum(bool((u['source_activation'] or {}).get('open_contracts')) and not any(a['provider']=='native_graph' for a in u['alternatives']) for u in units)}
++Path(sys.argv[1]).write_text(json.dumps(encode({'summary':summary,'diagnostics':observations,'learning':learning,'corpus':corpus}),indent=2,ensure_ascii=False)+'\n');print(summary,flush=True)

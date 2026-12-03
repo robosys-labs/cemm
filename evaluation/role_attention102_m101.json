@@ -1,0 +1,2434 @@
+{
+  "spreading": {
+    "before": [
+      {
+        "text": "A child opens a box under a table.",
+        "alternatives": [],
+        "activation": {
+          "mentions": [
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              },
+              "span": [
+                2,
+                7
+              ],
+              "surface": "child",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              },
+              "span": [
+                16,
+                19
+              ],
+              "surface": "box",
+              "reasons": [
+                "lexical_kind"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "box under",
+                "sort": "kind"
+              },
+              "span": [
+                16,
+                25
+              ],
+              "surface": "box under",
+              "reasons": [
+                "delimited_nominal"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "table",
+                "sort": "kind"
+              },
+              "span": [
+                28,
+                33
+              ],
+              "surface": "table",
+              "reasons": [
+                "delimited_nominal"
+              ],
+              "asserted": false
+            }
+          ],
+          "anchors": [
+            {
+              "span": [
+                2,
+                7
+              ],
+              "surface": "child",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                8,
+                13
+              ],
+              "surface": "opens",
+              "senses": [
+                {
+                  "role": "relation",
+                  "value": "open"
+                }
+              ]
+            },
+            {
+              "span": [
+                16,
+                19
+              ],
+              "surface": "box",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            }
+          ],
+          "open_contracts": [
+            {
+              "frame": "open",
+              "span": [
+                8,
+                13
+              ],
+              "roles": {
+                "object": {
+                  "requires": "openable",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        16,
+                        19
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "lexical_kind"
+                      ],
+                      "prior_activation": 0.0
+                    },
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "box under",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        16,
+                        25
+                      ],
+                      "fit": null,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0
+                    },
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "table",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        28,
+                        33
+                      ],
+                      "fit": null,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 3,
+                  "domain_complete": true
+                },
+                "subject": {
+                  "requires": "person",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "child",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        2,
+                        7
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "lexical_kind",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                }
+              },
+              "asserted": false,
+              "prior_activation": 0.0
+            }
+          ],
+          "nominal_constraints": [],
+          "exhausted": false,
+          "prior_attention": [],
+          "reference_hypotheses": [],
+          "open_scope_candidates": [],
+          "joint": {
+            "status": "not_applicable",
+            "checks": 1,
+            "alternatives": [],
+            "exhausted": false
+          }
+        }
+      },
+      {
+        "text": "A child daxes a box.",
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ],
+            "intention": "unresolved",
+            "content": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "daxes"
+                ]
+              ]
+            },
+            "provider": "native_open",
+            "reason": "unknown_action:daxes"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ],
+            "intention": "unresolved",
+            "content": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "daxes"
+                ]
+              ]
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": false,
+            "score": -3.0,
+            "selected": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                7
+              ],
+              [
+                8,
+                13
+              ],
+              [
+                14,
+                15
+              ],
+              [
+                16,
+                19
+              ]
+            ],
+            "deferred": [],
+            "scope_open": false,
+            "bindings": []
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": false,
+            "score": -2.8,
+            "selected": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                7
+              ],
+              [
+                8,
+                13
+              ],
+              [
+                14,
+                15
+              ],
+              [
+                16,
+                19
+              ]
+            ],
+            "deferred": [],
+            "scope_open": true,
+            "bindings": []
+          }
+        ],
+        "activation": {
+          "mentions": [
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              },
+              "span": [
+                2,
+                7
+              ],
+              "surface": "child",
+              "reasons": [
+                "contextual_nominal",
+                "lexical_kind"
+              ],
+              "asserted": false,
+              "prior_units": [
+                0
+              ]
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              },
+              "span": [
+                16,
+                19
+              ],
+              "surface": "box",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "child daxes",
+                "sort": "kind"
+              },
+              "span": [
+                2,
+                13
+              ],
+              "surface": "child daxes",
+              "reasons": [
+                "delimited_nominal"
+              ],
+              "asserted": false
+            }
+          ],
+          "anchors": [
+            {
+              "span": [
+                2,
+                7
+              ],
+              "surface": "child",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                16,
+                19
+              ],
+              "surface": "box",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            }
+          ],
+          "open_contracts": [],
+          "nominal_constraints": [],
+          "exhausted": false,
+          "prior_attention": [
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "box under",
+                "sort": "kind"
+              },
+              "activation": 0.35
+            },
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              },
+              "activation": 0.35
+            },
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              },
+              "activation": 0.35
+            },
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "table",
+                "sort": "kind"
+              },
+              "activation": 0.35
+            },
+            {
+              "coordinate": [
+                "frame",
+                "open"
+              ],
+              "activation": 0.2
+            }
+          ],
+          "reference_hypotheses": [],
+          "open_scope_candidates": [],
+          "operation_predictions": {
+            "status": "contextual_native_hypotheses",
+            "checks": 1,
+            "alternatives": [
+              {
+                "meaning": {
+                  "type": "Atom",
+                  "predicate": "open",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "child",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                "frame": "open",
+                "surface": "daxes",
+                "activation": 0.2,
+                "direct_activation": 0.2,
+                "spread_activation": 0.0,
+                "rehearsal": {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "box",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "child",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  },
+                  "status": "underdetermined",
+                  "roles": [
+                    {
+                      "role": "object",
+                      "operand": {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      },
+                      "expected": "openable",
+                      "status": "compatible",
+                      "evidence": [
+                        "seed:isa:box:openable"
+                      ],
+                      "contextual_requirements": {}
+                    },
+                    {
+                      "role": "subject",
+                      "operand": {
+                        "type": "Ref",
+                        "name": "child",
+                        "sort": "kind"
+                      },
+                      "expected": "person",
+                      "status": "compatible",
+                      "evidence": [
+                        "seed:isa:child:person"
+                      ],
+                      "contextual_requirements": {}
+                    }
+                  ],
+                  "guards": [
+                    {
+                      "role": "object",
+                      "dimension": "locked",
+                      "required": false,
+                      "status": "unknown",
+                      "evidence": []
+                    }
+                  ],
+                  "actual_occurrence": false,
+                  "committed": false,
+                  "possible_changes": [],
+                  "conditional_effects": [
+                    {
+                      "bearer": {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      },
+                      "dimension": "open",
+                      "value": true
+                    }
+                  ],
+                  "evaluated_effects": [],
+                  "effect_status": "not_evaluated"
+                },
+                "lexical_support": false,
+                "asserted": false
+              }
+            ],
+            "unsearched_frames": [],
+            "unknown_alternative": true,
+            "asserted": false,
+            "eligible_frames": 1
+          }
+        }
+      }
+    ],
+    "before_answer": {
+      "question": "Does a child close a box?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 0,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "exists",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "close",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": {
+            "type": "Var",
+            "name": "@argument:object",
+            "sort": "entity"
+          },
+          "domain": {
+            "type": "Ref",
+            "name": "box",
+            "sort": "kind"
+          }
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 0
+      }
+    },
+    "lesson": {
+      "revision": 2,
+      "lesson": {
+        "gaps": [],
+        "entities": 0,
+        "events": 0,
+        "cursor": 0,
+        "remaining": 0,
+        "pending": false,
+        "pending_definitions": []
+      },
+      "work": {
+        "units_generated": 2,
+        "units_reused": 0,
+        "new_graph_attempts": 1,
+        "knowledge_revision": 2,
+        "knowledge_rebased": true
+      },
+      "kind": "action",
+      "surface": "daxes"
+    },
+    "after": {
+      "question": "Does a child close a box?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 1,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "exists",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "close",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": {
+            "type": "Var",
+            "name": "@argument:object",
+            "sort": "entity"
+          },
+          "domain": {
+            "type": "Ref",
+            "name": "box",
+            "sort": "kind"
+          }
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 1
+      }
+    },
+    "withdrawn": {
+      "question": "Does a child close a box?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 0,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "exists",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "close",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": {
+            "type": "Var",
+            "name": "@argument:object",
+            "sort": "entity"
+          },
+          "domain": {
+            "type": "Ref",
+            "name": "box",
+            "sort": "kind"
+          }
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 0
+      }
+    },
+    "events": 0
+  },
+  "nominal_learning": {
+    "units": [
+      {
+        "text": "A person can build norvel in a territory.",
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "territory",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "norvel",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "modal_unspecified",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "unresolved_fragment",
+                    "roles": [
+                      [
+                        "alternative",
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "create",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "norvel",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "person",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ],
+                            [
+                              "place",
+                              {
+                                "type": "Ref",
+                                "name": "territory",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "create",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Atom",
+                                "predicate": "located",
+                                "roles": [
+                                  [
+                                    "location",
+                                    {
+                                      "type": "Ref",
+                                      "name": "territory",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "relation",
+                                    {
+                                      "type": "Ref",
+                                      "name": "in",
+                                      "sort": "spatial"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "norvel",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "reason",
+                        "spatial_attachment_ambiguous"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "surface",
+                        "norvel in a territory"
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "form",
+                  "can"
+                ]
+              ]
+            },
+            "provider": "native_open",
+            "reason": "unresolved_fragment:spatial_attachment_ambiguous"
+          }
+        ],
+        "activation": {
+          "mentions": [
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              },
+              "span": [
+                2,
+                8
+              ],
+              "surface": "person",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "territory",
+                "sort": "kind"
+              },
+              "span": [
+                31,
+                40
+              ],
+              "surface": "territory",
+              "reasons": [
+                "delimited_nominal"
+              ],
+              "asserted": false
+            }
+          ],
+          "anchors": [
+            {
+              "span": [
+                2,
+                8
+              ],
+              "surface": "person",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                9,
+                12
+              ],
+              "surface": "can",
+              "senses": [
+                {
+                  "role": "modality",
+                  "value": "modal_unspecified"
+                }
+              ]
+            },
+            {
+              "span": [
+                13,
+                18
+              ],
+              "surface": "build",
+              "senses": [
+                {
+                  "role": "relation",
+                  "value": "create"
+                }
+              ]
+            }
+          ],
+          "open_contracts": [
+            {
+              "frame": "create",
+              "span": [
+                13,
+                18
+              ],
+              "roles": {
+                "object": {
+                  "requires": "entity",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "territory",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        31,
+                        40
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                },
+                "subject": {
+                  "requires": "entity",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        2,
+                        8
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "lexical_kind",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                }
+              },
+              "asserted": false,
+              "prior_activation": 0.0
+            }
+          ],
+          "nominal_constraints": [],
+          "exhausted": false,
+          "prior_attention": [],
+          "reference_hypotheses": [],
+          "open_scope_candidates": [],
+          "joint": {
+            "status": "not_applicable",
+            "checks": 0,
+            "alternatives": [],
+            "exhausted": false
+          }
+        }
+      },
+      {
+        "text": "A child had norvel.",
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "norvel",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "norvel",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:2:305"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "norvel",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Form",
+              "op": "past",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "and",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "has",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "norvel",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "child",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "unresolved_fragment",
+                      "roles": [
+                        [
+                          "reason",
+                          "possession_or_perfect"
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "child",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "surface",
+                          "norvel"
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": true,
+            "score": 7.149999999999999,
+            "selected": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                7
+              ],
+              [
+                8,
+                11
+              ],
+              [
+                12,
+                18
+              ]
+            ],
+            "deferred": [],
+            "scope_open": true,
+            "bindings": []
+          }
+        ],
+        "activation": {
+          "mentions": [
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              },
+              "span": [
+                2,
+                7
+              ],
+              "surface": "child",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            }
+          ],
+          "anchors": [
+            {
+              "span": [
+                2,
+                7
+              ],
+              "surface": "child",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            }
+          ],
+          "open_contracts": [],
+          "nominal_constraints": [],
+          "exhausted": false,
+          "prior_attention": [
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              },
+              "activation": 0.35
+            },
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "territory",
+                "sort": "kind"
+              },
+              "activation": 0.35
+            },
+            {
+              "coordinate": [
+                "frame",
+                "create"
+              ],
+              "activation": 0.2
+            }
+          ],
+          "reference_hypotheses": [],
+          "open_scope_candidates": []
+        }
+      }
+    ],
+    "before": {
+      "question": "Did the child have norvel?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open",
+      "detail": "question_inversion_unresolved"
+    },
+    "needs": [
+      {
+        "kind": "category",
+        "surface": "norvel",
+        "question": "What kind of thing is norvel?",
+        "sources": [
+          {
+            "unit": 0,
+            "text": "A person can build norvel in a territory.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "modal_unspecified",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "unresolved_fragment",
+                    "roles": [
+                      [
+                        "alternative",
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "create",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "norvel",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "person",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ],
+                            [
+                              "place",
+                              {
+                                "type": "Ref",
+                                "name": "territory",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "create",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Atom",
+                                "predicate": "located",
+                                "roles": [
+                                  [
+                                    "location",
+                                    {
+                                      "type": "Ref",
+                                      "name": "territory",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "relation",
+                                    {
+                                      "type": "Ref",
+                                      "name": "in",
+                                      "sort": "spatial"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "norvel",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "reason",
+                        "spatial_attachment_ambiguous"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "surface",
+                        "norvel in a territory"
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "form",
+                  "can"
+                ]
+              ]
+            }
+          },
+          {
+            "unit": 1,
+            "text": "A child had norvel.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "norvel",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "subject": {
+          "type": "Ref",
+          "name": "norvel",
+          "sort": "kind"
+        },
+        "requirements": [
+          {
+            "role": "object",
+            "expected": "entity"
+          },
+          {
+            "role": "subject",
+            "expected": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "category",
+        "surface": "territory",
+        "question": "What kind of thing is territory?",
+        "sources": [
+          {
+            "unit": 0,
+            "text": "A person can build norvel in a territory.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "modal_unspecified",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "unresolved_fragment",
+                    "roles": [
+                      [
+                        "alternative",
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "create",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "norvel",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "person",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ],
+                            [
+                              "place",
+                              {
+                                "type": "Ref",
+                                "name": "territory",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "create",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Atom",
+                                "predicate": "located",
+                                "roles": [
+                                  [
+                                    "location",
+                                    {
+                                      "type": "Ref",
+                                      "name": "territory",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "relation",
+                                    {
+                                      "type": "Ref",
+                                      "name": "in",
+                                      "sort": "spatial"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "norvel",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "reason",
+                        "spatial_attachment_ambiguous"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "surface",
+                        "norvel in a territory"
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "form",
+                  "can"
+                ]
+              ]
+            }
+          }
+        ],
+        "subject": {
+          "type": "Ref",
+          "name": "territory",
+          "sort": "kind"
+        },
+        "requirements": [
+          {
+            "role": "location",
+            "expected": "entity"
+          }
+        ]
+      }
+    ],
+    "lesson": {
+      "categories": [
+        {
+          "step": 1,
+          "subject": {
+            "type": "Ref",
+            "name": "norvel",
+            "sort": "kind"
+          },
+          "parent": "device",
+          "source": {
+            "document": "lesson",
+            "sha256": "005ae3a3002c0d4bbe932fdefe66543c8815e0d9bc2d15e0bb8110dfd004ee4e",
+            "unit": 1
+          },
+          "projected": false,
+          "text": "Norvel is a device."
+        }
+      ],
+      "category_attempts": [
+        {
+          "subject": "norvel",
+          "source": {
+            "document": "lesson",
+            "sha256": "005ae3a3002c0d4bbe932fdefe66543c8815e0d9bc2d15e0bb8110dfd004ee4e",
+            "unit": 1
+          },
+          "result": "candidate"
+        },
+        {
+          "subject": "territory",
+          "result": "no_grounded_source_candidate"
+        },
+        {
+          "target": "c32dffbcb814c5db8cb5cbf94413e3cff1b0b8131d3f64e5614389b65448ab64",
+          "question": "What kind of thing is territory?",
+          "result": "no_grounded_source_candidate"
+        }
+      ],
+      "action_definitions": [],
+      "action_attempts": [],
+      "pending_actions": [],
+      "descriptions": [],
+      "action_models": [],
+      "description_attempts": [
+        {
+          "source": {
+            "document": "lesson",
+            "sha256": "005ae3a3002c0d4bbe932fdefe66543c8815e0d9bc2d15e0bb8110dfd004ee4e",
+            "unit": 1
+          },
+          "result": "no_new_description",
+          "detail": {}
+        }
+      ],
+      "document_gaps": [],
+      "remaining_candidates": 62,
+      "rounds_used": 2,
+      "open_needs": [
+        {
+          "kind": "category",
+          "surface": "territory",
+          "question": "What kind of thing is territory?",
+          "sources": [
+            {
+              "unit": 0,
+              "text": "A person can build norvel in a territory.",
+              "meaning": {
+                "type": "Atom",
+                "predicate": "modal_unspecified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "unresolved_fragment",
+                      "roles": [
+                        [
+                          "alternative",
+                          {
+                            "type": "Atom",
+                            "predicate": "qualified",
+                            "roles": [
+                              [
+                                "content",
+                                {
+                                  "type": "Atom",
+                                  "predicate": "create",
+                                  "roles": [
+                                    [
+                                      "object",
+                                      {
+                                        "type": "Ref",
+                                        "name": "norvel",
+                                        "sort": "kind"
+                                      }
+                                    ],
+                                    [
+                                      "subject",
+                                      {
+                                        "type": "Ref",
+                                        "name": "person",
+                                        "sort": "kind"
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ],
+                              [
+                                "occurrence",
+                                false
+                              ],
+                              [
+                                "place",
+                                {
+                                  "type": "Ref",
+                                  "name": "territory",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "create",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Atom",
+                                  "predicate": "located",
+                                  "roles": [
+                                    [
+                                      "location",
+                                      {
+                                        "type": "Ref",
+                                        "name": "territory",
+                                        "sort": "kind"
+                                      }
+                                    ],
+                                    [
+                                      "relation",
+                                      {
+                                        "type": "Ref",
+                                        "name": "in",
+                                        "sort": "spatial"
+                                      }
+                                    ],
+                                    [
+                                      "subject",
+                                      {
+                                        "type": "Ref",
+                                        "name": "norvel",
+                                        "sort": "kind"
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "reason",
+                          "spatial_attachment_ambiguous"
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "surface",
+                          "norvel in a territory"
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "form",
+                    "can"
+                  ]
+                ]
+              }
+            }
+          ],
+          "subject": {
+            "type": "Ref",
+            "name": "territory",
+            "sort": "kind"
+          },
+          "requirements": [
+            {
+              "role": "location",
+              "expected": "entity"
+            }
+          ]
+        }
+      ],
+      "work": {
+        "units_generated": 2,
+        "units_reused": 0,
+        "new_graph_attempts": 1,
+        "knowledge_revision": 3,
+        "knowledge_rebased": true
+      },
+      "certifies_truth": false,
+      "authorizes_action": false
+    },
+    "after": {
+      "question": "Did the child have norvel?",
+      "support_verified": false,
+      "committed": false,
+      "status": "supported",
+      "evidence_level": "closed_agreement",
+      "referent": null,
+      "native_answer": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 2,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "norvel",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:2:1": {
+            "rule": "asserted",
+            "dependencies": [
+              "scene:2:306"
+            ]
+          }
+        },
+        "trace": {
+          "scene:2:306": {
+            "source": "scene",
+            "text": "A child had norvel.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "hypothetical:consensus:1",
+            "interpretation": []
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 2
+      },
+      "source_units": [
+        1
+      ],
+      "grounding_dependencies": []
+    },
+    "withdrawn": {
+      "question": "Did the child have norvel?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open",
+      "detail": "question_inversion_unresolved"
+    },
+    "elapsed_ms": 166.9591030004085,
+    "events": 0
+  },
+  "partial_roles": {
+    "units": [
+      {
+        "text": "A child eats and drinks in a room.",
+        "alternatives": [],
+        "activation": {
+          "mentions": [
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              },
+              "span": [
+                2,
+                7
+              ],
+              "surface": "child",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "room",
+                "sort": "kind"
+              },
+              "span": [
+                29,
+                33
+              ],
+              "surface": "room",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            }
+          ],
+          "anchors": [
+            {
+              "span": [
+                2,
+                7
+              ],
+              "surface": "child",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                8,
+                12
+              ],
+              "surface": "eats",
+              "senses": [
+                {
+                  "role": "relation",
+                  "value": "eat"
+                }
+              ]
+            },
+            {
+              "span": [
+                17,
+                23
+              ],
+              "surface": "drinks",
+              "senses": [
+                {
+                  "role": "relation",
+                  "value": "drink"
+                }
+              ]
+            },
+            {
+              "span": [
+                29,
+                33
+              ],
+              "surface": "room",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "room",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            }
+          ],
+          "open_contracts": [
+            {
+              "frame": "eat",
+              "span": [
+                8,
+                12
+              ],
+              "roles": {
+                "object": {
+                  "requires": "physical",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "room",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        29,
+                        33
+                      ],
+                      "fit": null,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "lexical_kind",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                },
+                "subject": {
+                  "requires": "physical",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "child",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        2,
+                        7
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "lexical_kind",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                }
+              },
+              "asserted": false,
+              "prior_activation": 0.0
+            },
+            {
+              "frame": "drink",
+              "span": [
+                17,
+                23
+              ],
+              "roles": {
+                "object": {
+                  "requires": "physical",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "room",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        29,
+                        33
+                      ],
+                      "fit": null,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "lexical_kind",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                },
+                "subject": {
+                  "requires": "physical",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "child",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        2,
+                        7
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "lexical_kind",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                }
+              },
+              "asserted": false,
+              "prior_activation": 0.0
+            }
+          ],
+          "nominal_constraints": [],
+          "exhausted": false,
+          "prior_attention": [],
+          "reference_hypotheses": [],
+          "open_scope_candidates": [],
+          "joint": {
+            "status": "not_applicable",
+            "checks": 1,
+            "alternatives": [],
+            "exhausted": false
+          }
+        }
+      }
+    ],
+    "unsupported_answer": {
+      "question": "Does a child eat food?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 0,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "eat",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "food",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 0
+      }
+    },
+    "events": 0
+  }
+}

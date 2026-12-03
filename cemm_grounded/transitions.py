@@ -92,12 +92,61 @@ def possible_changes(spec, roles):
     return tuple(dict.fromkeys(result))
 
 
+def frame_entailments(seed,node,*,limit=32):
+    """Bounded positive native role inclusion, independent of surface forms.
+
+    A specialization may forget roles, never create a participant or assert
+    a reverse implication. Only required, type-compatible role mappings are
+    licensed. The caller preserves temporal/situation scope and provenance.
+    """
+    if not isinstance(node,Atom):return []
+    frames=seed['frames'];kinds=seed['kinds']
+    def subkind(child,parent):
+        seen=set();pending=[child]
+        while pending and len(seen)<256:
+            x=pending.pop()
+            if x==parent or parent=='entity' and x in kinds:return True
+            if x in seen:continue
+            seen.add(x);pending.extend(kinds.get(x,()))
+        return False
+    pending=[node];seen={node};out=[];checks=0
+    while pending:
+        current=pending.pop(0);spec=frames.get(current.predicate)
+        values=dict(current.roles)
+        if not spec or not role_shape(spec,values):continue
+        for edge in spec.get('entails',()):
+            checks+=1
+            if checks>limit:return [] # do not silently truncate an entailment domain
+            if not isinstance(edge,dict) or set(edge)!={'frame','roles'}:continue
+            target=frames.get(edge['frame']);mapping=edge['roles']
+            if (not target or not isinstance(mapping,dict) or set(mapping)!=set(target['roles'])
+                    or any(r not in spec['roles'] for r in mapping.values())
+                    or any(not subkind(spec['roles'][src],target['roles'][dst]) for dst,src in mapping.items())):continue
+            roles={dst:values[src] for dst,src in mapping.items()}
+            if any(roles.get(a)==roles.get(b) for a,b in target.get('distinct',())):continue
+            projected=atom(edge['frame'],**roles)
+            if projected in seen:continue
+            seen.add(projected);pending.append(projected);out.append(projected)
+    return out
+
+
 def frame_projections(seed,node):
     """Existentially forget optional roles of positive event descriptions.
     Preserve occurrence identity and never enter nonasserting content.
     """
     if isinstance(node,Form) and node.op=='past':
-        return [Form('past',(n,)) for n in frame_projections(seed,node.args[0])]
+        body=node.args[0]
+        # PAST distributes over a positive conjunction, not its converse.
+        # Preserve each child's signed meaning and the original source trace.
+        def conjuncts(n):
+            if isinstance(n,Form) and n.op in {'and','contrast'}:
+                return [part for child in n.args for part in conjuncts(child)]
+            if isinstance(n,Atom) and n.predicate=='qualified':
+                r=dict(n.roles)
+                if set(r)=={'content','occurrence'} and r['occurrence'] is False:return conjuncts(r['content'])
+            return [n]
+        parts=conjuncts(body)
+        return list(dict.fromkeys(Form('past',(n,)) for part in parts for n in ([part] if part!=body else [])+frame_projections(seed,part)))
     if not isinstance(node,Atom):return []
     roles=dict(node.roles);spec=seed['frames'].get(node.predicate)
     if spec and role_shape(spec,roles):
@@ -111,7 +160,7 @@ def frame_projections(seed,node):
         types=role_types(spec)
         plain={k:(v if types.get(k)=='meaning' else reference(v)) for k,v in roles.items()}
         candidates=[atom(node.predicate,**values) for values in (plain,{k:v for k,v in roles.items() if k in spec['roles']},{k:v for k,v in plain.items() if k in spec['roles']})]
-        return list(dict.fromkeys(n for n in candidates if n!=node))
+        return list(dict.fromkeys(n for n in (*candidates,*frame_entailments(seed,node)) if n!=node))
     if node.predicate in {'occurred','situation'} and 'content' in roles:
         return [atom(node.predicate,**{**roles,'content':n}) for n in frame_projections(seed,roles['content'])]
     return []

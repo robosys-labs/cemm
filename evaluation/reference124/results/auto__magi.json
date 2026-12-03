@@ -1,0 +1,605 @@
+{
+  "arm": "auto",
+  "group": "new",
+  "id": "magi",
+  "ingest_seconds": 0.3547650049999902,
+  "reference_cycles": [
+    {
+      "provider_assessments": {
+        "verbnet": {
+          "held_action_role": 1
+        },
+        "wiktionary": {
+          "native_admitted": 1,
+          "held_action_role": 1
+        },
+        "wordnet": {}
+      },
+      "lookups": 7,
+      "lookup_limit": 32,
+      "unqueried_needs": [],
+      "open_requests": [
+        {
+          "key": "get",
+          "needs": [
+            {
+              "kind": "construction",
+              "surface": "get",
+              "frame": "acquire_state",
+              "question": "What participants and complement structure does get take here?",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "I sold the watch to get the money to buy your combs.",
+                  "meaning": null,
+                  "span": [
+                    20,
+                    23
+                  ],
+                  "reasons": [
+                    "speaker_unbound"
+                  ]
+                }
+              ],
+              "requirements": [
+                {
+                  "role": "condition",
+                  "expected": "meaning"
+                },
+                {
+                  "role": "subject",
+                  "expected": "entity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "watch",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "watch",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "I sold the watch to get the money to buy your combs.",
+                  "span": [
+                    11,
+                    16
+                  ],
+                  "surface": "watch",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does watch mean here?"
+            }
+          ]
+        },
+        {
+          "key": "buy",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "buy",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "I sold the watch to get the money to buy your combs.",
+                  "span": [
+                    37,
+                    40
+                  ],
+                  "surface": "buy",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does buy mean here?"
+            }
+          ]
+        },
+        {
+          "key": "your",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "your",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "I sold the watch to get the money to buy your combs.",
+                  "span": [
+                    41,
+                    45
+                  ],
+                  "surface": "your",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does your mean here?"
+            }
+          ]
+        },
+        {
+          "key": "combs",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "combs",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "I sold the watch to get the money to buy your combs.",
+                  "span": [
+                    46,
+                    51
+                  ],
+                  "surface": "combs",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does combs mean here?"
+            }
+          ]
+        },
+        {
+          "key": "sell",
+          "needs": [
+            {
+              "kind": "action",
+              "surface": "sell",
+              "sources": [
+                {
+                  "unit": 0,
+                  "span": [
+                    2,
+                    6
+                  ],
+                  "text": "I sold the watch to get the money to buy your combs.",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "form_dependency": "sold"
+            }
+          ]
+        }
+      ],
+      "remaining_candidates": 63,
+      "remaining_rounds": 5,
+      "decisions": [
+        {
+          "key": "get",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "sold",
+          "status": "native_admitted",
+          "projection": "past_form",
+          "record": {
+            "base": "sell",
+            "coverage": "all_verb_analyses",
+            "evidence": "Verb paradigm: sell, sells, sold, sold, selling.",
+            "key": "sold",
+            "participle": true,
+            "pos": "verb",
+            "provider": "wiktionary",
+            "relation": "past_form",
+            "url": "https://simple.wiktionary.org/wiki/sells"
+          },
+          "document": {
+            "id": "reference:wiktionary:sold:past_form:1914d03c334be517ec2cc8daf4bf514a6aa863bae9d7aa95afa2cd00d7d61074:https://simple.wiktionary.org/wiki/sells",
+            "text": "sold is the past tense of sell."
+          },
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "sold",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "I sold the watch to get the money to buy your combs.",
+                  "span": [
+                    2,
+                    6
+                  ],
+                  "surface": "sold",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does sold mean here?"
+            }
+          ]
+        },
+        {
+          "key": "watch",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "buy",
+          "status": "held_action_role",
+          "records": [
+            {
+              "evidence": "If you buy something, you give money and the thing becomes yours.",
+              "key": "buy",
+              "pos": "unresolved",
+              "provider": "wiktionary",
+              "relation": "candidate",
+              "url": "https://simple.wiktionary.org/w/index.php?title=buy&oldid=549623"
+            },
+            {
+              "evidence": "end-possession only; narrow person/object acquisition sense; not full action definition",
+              "key": "buy",
+              "predicates": [
+                "path_rel(start(E),Source,Theme,ch_of_poss,prep)",
+                "transfer(during(E),Theme)",
+                "path_rel(end(E),Goal,Theme,ch_of_poss,prep)",
+                "cause(Agent,E)",
+                "equals(Agent,Goal)"
+              ],
+              "provider": "verbnet",
+              "relation": "verb_frame",
+              "role_alignment": {
+                "Agent": "person",
+                "Theme": "physical"
+              },
+              "sense": "get-13.5.1",
+              "syntax": [
+                "Agent",
+                "V",
+                "Theme"
+              ],
+              "url": "https://verbs.colorado.edu/verb-index/vn3.3/vn/get-13.5.1.php"
+            }
+          ]
+        },
+        {
+          "key": "your",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "combs",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "sell",
+          "status": "lookup_miss",
+          "records": []
+        }
+      ],
+      "stages": [
+        {
+          "stage": "past_form",
+          "acquisition": {
+            "committed": [],
+            "attempts": [],
+            "remaining_candidates": 63,
+            "rounds_used": 1,
+            "open_questions": [
+              {
+                "id": "19389adbf69c60474004394bed86f9a83f163533597d2ab242bc5f9c4be2bb4f",
+                "revision": 3,
+                "kind": "action",
+                "question": "What action does sell mean?",
+                "evidence": [
+                  {
+                    "input": "lesson:external:47bd19dceb66669edc8cfeb5b6b2953721f75d7312b0b8478ae7808de3d2477b",
+                    "step": 0,
+                    "text": "sold is the past tense of sell.",
+                    "reason": "definition_target_ungrounded"
+                  }
+                ],
+                "targets": [
+                  "74c84b9dd5bd488ca544224b465b6e1efacdafe547b80ad67414539ad2aad92e"
+                ],
+                "surface": "sell",
+                "proposal": null,
+                "response": {
+                  "definition": "sell means <known action form>"
+                },
+                "scope": "episode lexical meaning"
+              }
+            ],
+            "status": "open",
+            "certifies_truth": false,
+            "authorizes_action": false,
+            "descriptions": [],
+            "action_models": [],
+            "description_attempts": [],
+            "document_targets": [],
+            "document_gaps": [],
+            "action_definitions": [
+              {
+                "text": "sold is the past tense of sell.",
+                "external_source": {
+                  "document": "reference:wiktionary:sold:past_form:1914d03c334be517ec2cc8daf4bf514a6aa863bae9d7aa95afa2cd00d7d61074:https://simple.wiktionary.org/wiki/sells",
+                  "sha256": "4516473193481d6361355414e511299199a65a1e451276688041fd7a3ed82bef",
+                  "unit": 1
+                }
+              }
+            ],
+            "action_attempts": [
+              {
+                "surface": "sold",
+                "result": "admitted_surface_paradigm",
+                "source": {
+                  "document": "reference:wiktionary:sold:past_form:1914d03c334be517ec2cc8daf4bf514a6aa863bae9d7aa95afa2cd00d7d61074:https://simple.wiktionary.org/wiki/sells",
+                  "sha256": "4516473193481d6361355414e511299199a65a1e451276688041fd7a3ed82bef",
+                  "unit": 1
+                }
+              }
+            ],
+            "action_targets": [
+              "sold"
+            ],
+            "topics": []
+          }
+        }
+      ],
+      "certifies_truth": false,
+      "authorizes_action": false,
+      "source_policy": "approved_local_reference_only"
+    }
+  ],
+  "questions": [
+    {
+      "text": "What did the speaker sell?",
+      "expected": "binding",
+      "accept": [
+        "watch"
+      ],
+      "strict": {
+        "question": "What did the speaker sell?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "conversational": {
+        "question": "What did the speaker sell?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "What did the speaker sell?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.019772
+    },
+    {
+      "text": "Did the speaker sell a watch?",
+      "expected": "supported",
+      "strict": {
+        "question": "Did the speaker sell a watch?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "conversational": {
+        "question": "Did the speaker sell a watch?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Did the speaker sell a watch?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.030397
+    },
+    {
+      "text": "Did the speaker sell a computer?",
+      "expected": "unknown",
+      "strict": {
+        "question": "Did the speaker sell a computer?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "conversational": {
+        "question": "Did the speaker sell a computer?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Did the speaker sell a computer?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "frozen_grade": "appropriate_abstention",
+      "question_seconds": 0.01803
+    }
+  ],
+  "query_seconds": 0.07607089400016775,
+  "knowledge": {
+    "profile": "grounded-episode/65",
+    "base_digest": "df852adee4a4463d26ae7204bbb20e3a59a1e7725f8eb2675c93cc2b78c1a14f",
+    "evidence": [],
+    "action_definitions": [
+      {
+        "text": "sold is the past tense of sell.",
+        "external_source": {
+          "document": "reference:wiktionary:sold:past_form:1914d03c334be517ec2cc8daf4bf514a6aa863bae9d7aa95afa2cd00d7d61074:https://simple.wiktionary.org/wiki/sells",
+          "sha256": "4516473193481d6361355414e511299199a65a1e451276688041fd7a3ed82bef",
+          "unit": 1
+        }
+      }
+    ],
+    "omitted": []
+  },
+  "source_preserved": true,
+  "graphs": 0,
+  "durable_entities": 0,
+  "durable_events": 0,
+  "offline": {
+    "questions": [
+      {
+        "text": "What did the speaker sell?",
+        "expected": "binding",
+        "accept": [
+          "watch"
+        ],
+        "strict": {
+          "question": "What did the speaker sell?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved"
+        },
+        "conversational": {
+          "question": "What did the speaker sell?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved"
+        },
+        "native_target_route": "no_validated_native_target",
+        "native_target": null,
+        "evidence_band": "unknown",
+        "frozen_route": {
+          "question": "What did the speaker sell?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved"
+        },
+        "frozen_grade": "missed",
+        "question_seconds": 0.019211
+      },
+      {
+        "text": "Did the speaker sell a watch?",
+        "expected": "supported",
+        "strict": {
+          "question": "Did the speaker sell a watch?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "conversational": {
+          "question": "Did the speaker sell a watch?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "native_target_route": "no_validated_native_target",
+        "native_target": null,
+        "evidence_band": "unknown",
+        "frozen_route": {
+          "question": "Did the speaker sell a watch?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "frozen_grade": "missed",
+        "question_seconds": 0.030135
+      },
+      {
+        "text": "Did the speaker sell a computer?",
+        "expected": "unknown",
+        "strict": {
+          "question": "Did the speaker sell a computer?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "conversational": {
+          "question": "Did the speaker sell a computer?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "native_target_route": "no_validated_native_target",
+        "native_target": null,
+        "evidence_band": "unknown",
+        "frozen_route": {
+          "question": "Did the speaker sell a computer?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "frozen_grade": "appropriate_abstention",
+        "question_seconds": 0.017875
+      }
+    ],
+    "knowledge_equal": true,
+    "source_preserved": true
+  },
+  "elapsed_seconds": 0.6268904339999608
+}

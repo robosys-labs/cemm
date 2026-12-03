@@ -1,0 +1,133 @@
+{
+  "arm": "baseline",
+  "group": "new",
+  "id": "ginger_pickles",
+  "ingest_seconds": 0.07145028800005093,
+  "reference_cycles": [],
+  "questions": [
+    {
+      "text": "What did Lucinda and Jane Doll-cook buy?",
+      "expected": "binding",
+      "accept": [
+        "groceries"
+      ],
+      "strict": {
+        "question": "What did Lucinda and Jane Doll-cook buy?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "conversational": {
+        "question": "What did Lucinda and Jane Doll-cook buy?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "What did Lucinda and Jane Doll-cook buy?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.038417
+    },
+    {
+      "text": "Did Lucinda and Jane Doll-cook buy groceries?",
+      "expected": "supported",
+      "strict": {
+        "question": "Did Lucinda and Jane Doll-cook buy groceries?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "conversational": {
+        "question": "Did Lucinda and Jane Doll-cook buy groceries?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Did Lucinda and Jane Doll-cook buy groceries?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.024767
+    },
+    {
+      "text": "Did Lucinda buy a computer?",
+      "expected": "unknown",
+      "strict": {
+        "question": "Did Lucinda buy a computer?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "conversational": {
+        "question": "Did Lucinda buy a computer?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Did Lucinda buy a computer?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "frozen_grade": "appropriate_abstention",
+      "question_seconds": 0.013286
+    }
+  ],
+  "query_seconds": 0.08831515400015633,
+  "knowledge": {
+    "profile": "grounded-episode/65",
+    "base_digest": "df852adee4a4463d26ae7204bbb20e3a59a1e7725f8eb2675c93cc2b78c1a14f",
+    "evidence": [],
+    "action_definitions": [],
+    "omitted": []
+  },
+  "source_preserved": true,
+  "graphs": 0,
+  "durable_entities": 0,
+  "durable_events": 0,
+  "elapsed_seconds": 0.4523490530000345
+}

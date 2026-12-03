@@ -29,7 +29,38 @@ def atoms(node):
         yield from atoms(node.domain)
 
 
-def select_interpretation(world, candidates, errors, *, missing, ambiguous, collect_failures=False):
+def blocking_gap(exc):
+    """Do not turn an incomplete search, conflict, or unresolved binding into
+    a disposable lexical hole. A wrapped failure retains its blockers."""
+    return (str(exc) in {'ambiguous_reference','binding_budget','incompatible_bindings',
+                         'clause_meaning_ambiguous','composition_depth','token_budget',
+                         'nominal_candidate_budget','native_identity_ambiguous',
+                         'native_roles_ambiguous','native_scope_boundary','native_join_ambiguous'}
+            or exc.detail.get('resolution_status') in {'ambiguous','exhausted'}
+            or any(blocking_gap(cause) for cause in getattr(exc,'causes',())))
+
+
+def construct_operand(world, tokens, decode_operand, owner, role, *, no_witness=False, recover=None):
+    """Close an explicitly owned semantic operand, not an entire source.
+
+    Both adapters use this transaction. The caller establishes the scope
+    boundary; no substring search, truth inference or effects occur here.
+    A failed operand retains exact surface ownership and no trial mutations.
+    """
+    from .world import Gap
+    from .reading import open_attachment
+    before=world.fork()
+    try:
+        node,occ=decode_operand(tokens,owner)
+        if no_witness and set(world.entities)!=set(before.entities):raise Gap('scoped_witness_unresolved')
+        return node,occ
+    except Gap as exc:
+        world.__dict__.update(before.__dict__)
+        if blocking_gap(exc) or recover is not None and not recover(exc):raise
+        return open_attachment(owner,tokens,role+':'+str(exc)),False
+
+
+def select_interpretation(world, candidates, errors, *, missing, ambiguous, collect_failures=False, source_text=None):
     """Commit one complete semantic alternative, independently of attempt order.
 
     Candidates are (meaning, occurrence, speculative_world). A failed branch
@@ -38,9 +69,7 @@ def select_interpretation(world, candidates, errors, *, missing, ambiguous, coll
     Diagnostic observations survive outside these semantic transactions.
     """
     from .world import Gap
-    blocking={'ambiguous_reference','binding_budget','composition_depth','token_budget'}
-    pending=[e for e in errors if str(e) in blocking
-             or e.detail.get('resolution_status') in {'ambiguous','exhausted'}]
+    pending=[e for e in errors if blocking_gap(e)]
     if pending:raise pending[0]
     if not candidates:
         # Keep an actual incompatible native participant visible rather than
@@ -59,13 +88,28 @@ def select_interpretation(world, candidates, errors, *, missing, ambiguous, coll
         # Compare the entire semantic world, excluding diagnostic observations.
         return {k:(frozenset(v) if k=='interpretation_refs' else v)
                 for k,v in trial.__dict__.items()
-                if not k.startswith(('decoding_','_decode_')) and k not in {'diagnostics','trace_limit'}}
+                if (k=='_decode_open_domains' or not k.startswith(('decoding_','_decode_','_derived_'))) and k not in {'diagnostics','trace_limit'}}
     first=commitments(candidates[0][2])
     def same(trial):
         other=commitments(trial)
         return first.keys()==other.keys() and all(first[k] is other[k] or first[k]==other[k] for k in first)
     equivalent=all(same(trial) for _,_,trial in candidates[1:])
     if len(keys)!=1 or not equivalent:
+        # Agreement of proposition trees is not agreement of participant
+        # bindings or world effects. Only project closed, non-occurrence
+        # alternatives with identical speculative semantic commitments.
+        if source_text is not None and equivalent and len(candidates)>1 and not any(o for _,o,_ in candidates):
+            from .language import unresolved
+            from .situations import common_projections
+            from .model import atom
+            nodes=tuple(n for n,_,_ in candidates)
+            if all(not unresolved(n) and not free_vars(n) and constraints(world,n)
+                   and not any(a.predicate=='qualified' and dict(a.roles).get('occurrence') for a in atoms(n)) for n in nodes):
+                common=common_projections(nodes)
+                if common:
+                    remainder=atom('unresolved_fragment',surface=source_text,reason='interpretation_alternatives',content=Form('or',nodes))
+                    world.__dict__.update(candidates[0][2].__dict__)
+                    return Form('and',tuple(common)+(remainder,)),False
         raise Gap(ambiguous,{'alternatives':[{'meaning':encode(n),'occurrence':o}
                                            for n,o,_ in candidates],
                              'commitments_equivalent':equivalent,
@@ -157,28 +201,30 @@ def result_candidates(world,roles):
     return out
 
 
+def scoped_atoms(value, domains):
+    if isinstance(value,Atom):
+        yield value,domains
+        for _,operand in value.roles:yield from scoped_atoms(operand,domains)
+    elif isinstance(value,Form):
+        local=domains
+        if value.var is not None:
+            # A lexical binder shadows an outer variable even when its
+            # own domain has no directly known kind. Never capture the
+            # outer domain through a reused variable name.
+            known=value.domain if isinstance(value.domain,Ref) and value.domain.sort=='kind' else None
+            local={**domains,value.var:known}
+        for child in value.args:yield from scoped_atoms(child,local)
+        yield from scoped_atoms(value.domain,local)
+
+
 def constraints(world, node, *, occurrence=False):
     """Literal sort and declared role-distinctness constraints, even inside scope.
     No entailment from a scoped claim; no closed-world tests on unknown kinds.
     """
-    def scoped_atoms(value, domains):
-        if isinstance(value,Atom):
-            yield value,domains
-            for _,operand in value.roles:yield from scoped_atoms(operand,domains)
-        elif isinstance(value,Form):
-            local=domains
-            if value.var is not None:
-                # A lexical binder shadows an outer variable even when its
-                # own domain has no directly known kind. Never capture the
-                # outer domain through a reused variable name.
-                known=value.domain if isinstance(value.domain,Ref) and value.domain.sort=='kind' else None
-                local={**domains,value.var:known}
-            for child in value.args:yield from scoped_atoms(child,local)
-            yield from scoped_atoms(value.domain,local)
     for a,domains in scoped_atoms(node,{}):
         roles = dict(a.roles)
         from .relational import contract, report
-        if contract(world,a) and report(world,a)[0] is False:return False
+        if contract(world,a) and report(world,a,domains=domains if a.predicate in {'spatial_topology','spatial_order'} else None)[0] is False:return False
         if a.predicate=='designation':
             ref=roles.get('subject')
             if isinstance(ref,Ref) and ref.sort in {'situation','event'}:
@@ -247,17 +293,38 @@ def constraints(world, node, *, occurrence=False):
     return True
 
 
-def resolve(world, node, *, limit=512, occurrence=False):
+def resolve(world, node, *, limit=512, occurrence=False, final=False):
     """Enumerate compatible complete bindings or retain the typed fragment.
     A budget cutoff is not uniqueness. Query result variables are not holes.
     """
     from .world import Gap
-    holes = [world.holes[v] for v in free_vars(node) if v in world.holes]
+    domains={**getattr(world,'_decode_open_domains',{}),**world.holes}
+    holes = [domains[v] for v in free_vars(node) if v in domains]
     if not holes:
         if not constraints(world, node, occurrence=occurrence):
             raise Gap('incompatible_roles')
         return node
     holes.sort(key=lambda d: (len(d.candidates), d.variable.name))
+    if getattr(world,'_decode_factor_domains',False) and not final:
+        # Source interpretation can preserve a native root before choosing
+        # its referents. Apply only constraints visible at each mention; the
+        # complete native tree retains all cross-mention constraints. This is
+        # not a proof that the Cartesian product is satisfiable, nor a license
+        # to assert a node with free reference operands.
+        from dataclasses import replace
+        work=0;retained={}
+        for domain in holes:
+            candidates=[]
+            for ref,score,compatible in domain.candidates:
+                work+=1
+                if work>limit:raise Gap('binding_budget',{'resolution_status':'exhausted','factored':True,'work':limit})
+                if constraints(world,substitute(node,{domain.variable:ref}),occurrence=occurrence):
+                    candidates.append((ref,score,compatible))
+            if not candidates:raise Gap('incompatible_bindings',{'variable':encode(domain.variable),'factored':True})
+            retained[domain.variable]=replace(domain,candidates=tuple(candidates))
+        world._decode_open_domains={**getattr(world,'_decode_open_domains',{}),**retained}
+        world.holes.update({v:d for v,d in retained.items() if v in world.holes})
+        return node
     data = [{'variable': encode(d.variable), 'label': d.label, 'expected': d.expected,
              'domain': [{'ref': encode(r), 'score': s, 'compatible': c,
                          'introduced_by': world.entities[r].introduction,
@@ -288,8 +355,10 @@ def resolve(world, node, *, limit=512, occurrence=False):
     alternatives = [{'meaning': encode(n), 'bindings': b} for n, b in solutions.values()]
     detail = {**fragment, 'target': signature, 'alternatives': alternatives,
               'work': min(work, limit), 'exhausted': exhausted,
-              'resolution_status':'exhausted' if exhausted else 'ambiguous' if len(solutions)>1 else 'resolved' if solutions else 'incompatible'}
+              'resolution_status':'exhausted' if exhausted else 'ambiguous' if len(solutions)>1 else 'resolved' if solutions else 'incompatible',
+              'occurrence':occurrence}
     if exhausted:
+        if final:detail['native_root']=True
         raise Gap('binding_budget', detail)
     selected = world.confirmations.get(signature)
     if selected is not None:
@@ -298,6 +367,11 @@ def resolve(world, node, *, limit=512, occurrence=False):
             world.interpretation_refs.append('clarification:'+signature)
             return matches[0]
     if len(solutions) != 1:
+        if solutions and getattr(world,'_decode_open_mode',False) and not final:
+            # Keep the live domains when the grammar clears local scratch holes.
+            world._decode_open_domains={**getattr(world,'_decode_open_domains',{}),**{d.variable:d for d in holes}}
+            return node
+        if final:detail['native_root']=True
         raise Gap('ambiguous_reference' if solutions else 'incompatible_bindings', detail)
     return next(iter(solutions.values()))[0]
 
@@ -334,7 +408,7 @@ def role_assignments(world, frame, participants, *, order=None, limit=512):
     return tuple(solutions.values())
 
 
-def contract_action_options(world, roles, *, limit=512):
+def contract_action_options(world, roles, *, limit=512, frames=None):
     """Complete role-shaped candidates from native frame contracts.
 
     A marked argument is a constraint, not a guessed predicate. Its marker
@@ -347,8 +421,9 @@ def contract_action_options(world, roles, *, limit=512):
     supplied=dict(roles);attachment=supplied.pop('attachment',None)
     if attachment is not None and (not isinstance(attachment,Atom) or attachment.predicate!='marked_argument'):return None
     options={};work=0
-    for frame,spec in world.seed['frames'].items():
-        if not spec.get('forms'):continue
+    for frame in (world.seed['frames'] if frames is None else dict.fromkeys(frames)):
+        spec=world.seed['frames'].get(frame)
+        if not spec or not spec.get('forms'):continue
         assignments=[supplied]
         if attachment is not None:
             args=dict(attachment.roles);marker=args.get('marker');value=args.get('value')
@@ -454,6 +529,21 @@ def current_state_terms(node):
         if node.var is not None:yield from current_state_terms(node.domain)
 
 
+def deferred_gap_keys(answer):
+    """Identity of deferred dependencies, not their containing source unit.
+
+    A sentence can contain both an irrelevant attachment and a relevant gap.
+    Group unidentifiable gaps conservatively by their source and reason.
+    """
+    def key(row):return (row['input'],row['gap'],row.get('target'))
+    coverage=answer.get('coverage',{})
+    return {key(g) for g in coverage.get('irrelevant',[])}-{key(g) for g in coverage.get('blocking',[])}
+
+
+def gap_key(gap):
+    return (gap['input'],gap['reason'],gap.get('detail',{}).get('target'))
+
+
 def answer_coverage(world, node, at, projection, trace):
     """Conservative query-local coverage over the bounded state profile.
 
@@ -497,6 +587,37 @@ def answer_coverage(world, node, at, projection, trace):
     scope_ops={'possible','capable','permitted','obligatory','necessary','future','reported','request','question'}
     for g in gaps:
         reason=None;detail=g['detail'];fragment=decode(detail.get('meaning'))
+        # Only an exact, independently admitted positive proposition can
+        # disregard an explicit sibling attachment from the same source.
+        if (isinstance(node,Atom) and node.predicate in {'count_bound','count','has','isa'} and projection
+                and g['reason'] in {'unresolved_fragment:association_member','unresolved_fragment:counted_nominal_attachment','unresolved_fragment:classified_nominal_attachment'}
+                and any(t.get('input')==g['input'] and t.get('rule')=='source_meaning' for t in trace.values())):
+            from .situations import grounded_subtrees,positive_open_attachments
+            from .reasoning import semantic_key
+            attachment=decode(detail.get('attachment'))
+            def bare(n):
+                while isinstance(n,Atom) and n.predicate=='qualified' and set(dict(n.roles))=={'content','occurrence'} and dict(n.roles)['occurrence'] is False:
+                    n=dict(n.roles)['content']
+                return n
+            if attachment in tuple(positive_open_attachments(fragment)) and any(not occ and semantic_key(bare(part))==semantic_key(node) for part,occ in grounded_subtrees(fragment)):
+                reason='independent_positive_source_attachment'
+        # A positive nominal association mention is a local open operand, not
+        # a possible change to every entity in the episode. For a separate
+        # explicit positive fact, use its native owner and exact source proof.
+        # Do not waive arbitrary clauses, an unresolved identity, an upper
+        # count, or a pronoun whose interpretation may depend on the gap.
+        if (reason is None and isinstance(node,Atom) and node.predicate in {'isa','has','count_bound','count'}
+                and projection and g['reason']=='unresolved_fragment:association_member'
+                and subject in world.entities and not world.entities[subject].provisional):
+            from .situations import positive_open_attachments
+            attachment=decode(detail.get('attachment'))
+            if isinstance(attachment,Atom) and attachment in tuple(positive_open_attachments(fragment)):
+                owner=dict(attachment.roles).get('subject')
+                explicit=any(t.get('rule')=='source_meaning' and world.claims.get(key)==(node,False) for key,t in trace.items())
+                stable=not any(any(str(v).startswith(('provisional:','discourse:')) for v in t['interpretation']) for t in trace.values())
+                if (owner in world.entities and not world.entities[owner].provisional and explicit and stable
+                        and (node.predicate=='isa' or owner!=subject)):
+                    reason='independent_nominal_operand'
         if g['reason']=='unknown_effect_outcome':
             # Possible impacts concern current state, not whether an observed
             # action happened, nor the identities/categories of its participants.
@@ -565,6 +686,133 @@ def answer_coverage(world, node, at, projection, trace):
                 # supersedes an earlier unknown action, not its historical truth.
                 reason='later_direct_state_observation'
         entry={'input':g['input'],'step':g['step'],'gap':g['reason']}
+        if detail.get('target'):entry['target']=detail['target']
         if reason:result['irrelevant'].append({**entry,'reason':reason})
         else:result['blocking'].append(entry)
     return result
+
+
+def modal_context_possible(world):
+    from .model import Form
+    if not world.chronological:return False
+    senses={v for vs in world.seed.get('modal_senses',{}).values() for v in vs}
+    has_open=has_anchor=False
+    for _,node,_ in world.assertions:
+        if isinstance(node,Atom) and node.predicate=='modal_unspecified':has_open=True
+        if isinstance(node,Form):
+            n=node.args[0] if node.op=='not' else node
+            if isinstance(n,Form) and n.op in senses:has_anchor=True
+        if has_open and has_anchor:return True
+    return False
+
+
+def modal_context(world, rows, at):
+    """Converge explicit native modal readings, not English verb defaults.
+
+    A direct, grounded source reading of the *same action and participants*
+    is an anchor, not evidence that an action occurred. Shared ellipsis can
+    transfer the selected sense (never polarity) to its other operand. Keep
+    competing readings open. The projection is recomputed from active sources,
+    so neither a later contradiction nor withdrawal leaves a stale choice.
+    """
+    if not world.chronological:return []
+    from .model import Form
+    from .composition import controlled_subject
+    from .relational import description_report
+    forms=world.seed.get('modal_senses',{});senses={v for vs in forms.values() for v in vs}
+    anchors={};groups={};roots=[]
+    for node,deps,_ in rows:
+        if not deps:continue
+        tr=deps[0];source=world.claims.get(tr)
+        if not source or source!=(node,False) or world.traces[tr].rule!='source_meaning':continue
+        if isinstance(node,Atom) and node.predicate=='modal_unspecified':
+            r=dict(node.roles);actor=controlled_subject(r['content'])
+            if not isinstance(actor,Ref) or actor not in world.entities or world.entities[actor].provisional:continue
+            group=r.get('shared') or (world.traces[tr].input_id,node)
+            groups.setdefault(group,{})[tr]=(node,deps)
+            continue
+        if isinstance(node,Form) and node.op in {'and','contrast'}:roots.append((node,deps));continue
+        body=node;scope=None
+        if isinstance(body,Form) and body.op=='not':scope='outer';body=body.args[0]
+        if not isinstance(body,Form) or body.op not in senses:continue
+        sense=body.op;content=body.args[0]
+        if isinstance(content,Form) and content.op=='not':
+            if scope:continue
+            scope='inner';content=content.args[0]
+        if not isinstance(content,Atom) or any(a.predicate.startswith('unresolved_') or a.predicate=='modal_unspecified' for a in atoms(content)):continue
+        actor=controlled_subject(content)
+        if not isinstance(actor,Ref) or actor not in world.entities or world.entities[actor].provisional:continue
+        anchors.setdefault(semantic_key(content),{}).setdefault((sense,scope),deps)
+    if not anchors or not groups:return []
+    out=[];resolved={}
+    for members in groups.values():
+        options=[];evidence=[];valid=True
+        for tr,(node,deps) in members.items():
+            r=dict(node.roles);licensed=set(forms.get(r['form'],()))
+            candidates={k:v for k,v in anchors.get(semantic_key(r['content']),{}).items() if k[0] in licensed}
+            # A contradictory or competing explicit reading cannot select a sense.
+            if len(candidates)>1:valid=False;break
+            if candidates:
+                choice,proof=next(iter(candidates.items()))
+                if bool(choice[1])!=bool(r.get('negated')):valid=False;break
+                options.append(choice[0]);evidence.extend(proof)
+        if not valid or len(set(options))!=1:continue
+        sense=options[0]
+        for tr,(node,deps) in members.items():
+            r=dict(node.roles)
+            if sense not in forms.get(r['form'],()):continue
+            scope=None
+            if r.get('negated'):
+                # An ellipsis shares its sense, not the scope of negation.
+                matched=anchors.get(semantic_key(r['content']),{})
+                choices=[k[1] for k in matched if k[0]==sense and k[1]]
+                if len(choices)!=1:continue
+                scope=choices[0]
+            result=Form(sense,(Form('not',(r['content'],)) if scope=='inner' else r['content'],))
+            if scope=='outer':result=Form('not',(result,))
+            if description_report(world,result,at)[0] is not True:continue
+            support=tuple(dict.fromkeys((*deps,*evidence)))
+            out.append((result,support,'contextual_modal_resolution'))
+            resolved[(world.traces[tr].input_id,node)]=(result,support)
+    # Preserve the original composition root if every modal operand converged.
+    for node,deps in roots:
+        input_id=world.traces[deps[0]].input_id
+        holes={a for a in atoms(node) if a.predicate=='modal_unspecified'}
+        if not holes or any((input_id,a) not in resolved for a in holes):continue
+        def replace(n):
+            if isinstance(n,Atom):
+                if (input_id,n) in resolved:return resolved[(input_id,n)][0]
+                from .model import atom
+                return atom(n.predicate,**{k:replace(v) for k,v in n.roles})
+            if isinstance(n,Form):return Form(n.op,tuple(replace(v) for v in n.args),n.var,replace(n.domain))
+            return n
+        support=tuple(dict.fromkeys((*deps,*(tr for a in sorted(holes,key=repr) for tr in resolved[(input_id,a)][1]))))
+        out.append((replace(node),support,'contextual_modal_composition'))
+    return out
+
+
+def collection_property_projections(world, node):
+    """Native contract: a descriptive measurement of a conjunctive list of
+    properties entails measurement of each grounded property. A collective
+    operation on physical objects or an alternative list does not distribute.
+    Call only for positive non-occurrence matrices; no recursive scope opening.
+    The contract is declarative, not inferred from the spelling of the action.
+    """
+    from .relational import contract, report, property_dimension
+    from .model import atom
+    if world.chronological or not isinstance(node, Atom):return ()
+    spec=world.seed['frames'].get(node.predicate,{})
+    roles=dict(node.roles);projections=[]
+    for role in spec.get('distributive_property_roles',()):
+        v=roles.get(role);schema=contract(world,v) if isinstance(v,Atom) else None
+        if not schema or schema.get('member_operator')!='and':continue
+        body=dict(v.roles).get(schema['member_domain'])
+        if not isinstance(body,Form) or body.op!='and' or not 2<=len(body.args)<=8:continue
+        if any(not isinstance(m,Atom) or m.predicate!='member' or set(dict(m.roles))!={'subject'} for m in body.args):continue
+        for member in body.args:
+            value=dict(member.roles)['subject']
+            if property_dimension(world,value) is None:continue
+            if isinstance(value,Atom) and report(world,value)[0] is not True:continue
+            item=atom(node.predicate,**{**roles,role:value})
+            if constraints(world,item):projections.append(item)
+    return tuple(dict.fromkeys(projections))

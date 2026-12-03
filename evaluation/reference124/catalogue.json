@@ -1,0 +1,430 @@
+[
+  {
+    "provider": "wiktionary",
+    "key": "bought",
+    "url": "https://simple.wiktionary.org/w/index.php?title=bought&oldid=555913",
+    "relation": "past_form",
+    "base": "buy",
+    "coverage": "all_verb_analyses",
+    "pos": "verb",
+    "participle": true,
+    "evidence": "The past tense and past participle of buy."
+  },
+  {
+    "provider": "wiktionary",
+    "key": "took",
+    "url": "https://simple.wiktionary.org/w/index.php?title=took&oldid=423972",
+    "relation": "past_form",
+    "base": "take",
+    "coverage": "all_verb_analyses",
+    "pos": "verb",
+    "participle": false,
+    "evidence": "The past tense of take."
+  },
+  {
+    "provider": "wiktionary",
+    "key": "surrounded",
+    "url": "https://simple.wiktionary.org/w/index.php?title=surrounded&oldid=443581",
+    "relation": "past_form",
+    "base": "surround",
+    "coverage": "all_verb_analyses",
+    "pos": "verb",
+    "participle": true,
+    "evidence": "The past tense and past participle of surround."
+  },
+  {
+    "provider": "wiktionary",
+    "key": "buy",
+    "url": "https://simple.wiktionary.org/w/index.php?title=buy&oldid=549623",
+    "relation": "candidate",
+    "evidence": "If you buy something, you give money and the thing becomes yours.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "buys",
+    "url": "https://simple.wiktionary.org/w/index.php?title=buy&oldid=549623",
+    "relation": "candidate",
+    "evidence": "If you buy something, you give money and the thing becomes yours.",
+    "pos": "verb",
+    "lemma": "buy"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "buying",
+    "url": "https://simple.wiktionary.org/w/index.php?title=buy&oldid=549623",
+    "relation": "candidate",
+    "evidence": "If you buy something, you give money and the thing becomes yours.",
+    "pos": "verb",
+    "lemma": "buy"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "take",
+    "url": "https://simple.wiktionary.org/wiki/take",
+    "relation": "candidate",
+    "evidence": "If you take something or someone, you bring them from one place to another.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "takes",
+    "url": "https://simple.wiktionary.org/wiki/take",
+    "relation": "candidate",
+    "evidence": "If you take something or someone, you bring them from one place to another.",
+    "pos": "verb",
+    "lemma": "take"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "taking",
+    "url": "https://simple.wiktionary.org/wiki/take",
+    "relation": "candidate",
+    "evidence": "If you take something or someone, you bring them from one place to another.",
+    "pos": "verb",
+    "lemma": "take"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "surround",
+    "url": "https://simple.wiktionary.org/w/index.php?title=surround&oldid=543507",
+    "relation": "candidate",
+    "evidence": "When you surround something, you confine that object on all sides of it.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "surrounds",
+    "url": "https://simple.wiktionary.org/w/index.php?title=surround&oldid=543507",
+    "relation": "candidate",
+    "evidence": "When you surround something, you confine that object on all sides of it.",
+    "pos": "verb",
+    "lemma": "surround"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "surrounding",
+    "url": "https://simple.wiktionary.org/w/index.php?title=surround&oldid=543507",
+    "relation": "candidate",
+    "evidence": "When you surround something, you confine that object on all sides of it.",
+    "pos": "verb",
+    "lemma": "surround"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "include",
+    "url": "https://simple.wiktionary.org/w/index.php?title=include&oldid=540041",
+    "relation": "candidate",
+    "evidence": "When you include something, you make it part of something else.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "spend",
+    "url": "https://simple.wiktionary.org/w/index.php?title=spend&oldid=484099",
+    "relation": "candidate",
+    "evidence": "When you spend money, you give the money to buy something.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "spends",
+    "url": "https://simple.wiktionary.org/w/index.php?title=spend&oldid=484099",
+    "relation": "candidate",
+    "evidence": "When you spend money, you give the money to buy something.",
+    "pos": "verb",
+    "lemma": "spend"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "spending",
+    "url": "https://simple.wiktionary.org/w/index.php?title=spend&oldid=484099",
+    "relation": "candidate",
+    "evidence": "When you spend money, you give the money to buy something.",
+    "pos": "verb",
+    "lemma": "spend"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "prioritize",
+    "url": "https://simple.wiktionary.org/w/index.php?title=prioritize&oldid=525887",
+    "relation": "candidate",
+    "evidence": "If you prioritize a number of tasks, you rank them in order of their importance.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "clear",
+    "url": "https://simple.wiktionary.org/w/index.php?title=clear&oldid=537869",
+    "relation": "candidate",
+    "evidence": "If something is clear, people can see through it.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "still",
+    "url": "https://simple.wiktionary.org/w/index.php?title=still&oldid=502646",
+    "relation": "candidate",
+    "evidence": "If something is still, it is not moving and resting in one place.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "meat",
+    "url": "https://simple.wiktionary.org/w/index.php?title=meat&oldid=543503",
+    "relation": "candidate",
+    "evidence": "Meat is the muscle of animals that we eat.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "beaver",
+    "url": "https://simple.wiktionary.org/w/index.php?title=beaver&oldid=546030",
+    "relation": "candidate",
+    "evidence": "A beaver is an animal that lives near water and has a wide flat tail and webbed feet.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "beavers",
+    "url": "https://simple.wiktionary.org/w/index.php?title=beaver&oldid=546030",
+    "relation": "candidate",
+    "evidence": "A beaver is an animal that lives near water and has a wide flat tail and webbed feet.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "mineral",
+    "url": "https://simple.wiktionary.org/w/index.php?title=mineral&oldid=544893",
+    "relation": "candidate",
+    "evidence": "A mineral is a substance in the earth such as calcium, salt, iron, etc.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "minerals",
+    "url": "https://simple.wiktionary.org/w/index.php?title=mineral&oldid=544893",
+    "relation": "candidate",
+    "evidence": "A mineral is a substance in the earth such as calcium, salt, iron, etc.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "try",
+    "url": "https://simple.wiktionary.org/w/index.php?title=try&oldid=545059",
+    "relation": "candidate",
+    "evidence": "If you try to do something, you make effort to do it.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "trying",
+    "url": "https://simple.wiktionary.org/w/index.php?title=try&oldid=545059",
+    "relation": "candidate",
+    "evidence": "If you try to do something, you make effort to do it.",
+    "pos": "verb",
+    "lemma": "try"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "tries",
+    "url": "https://simple.wiktionary.org/w/index.php?title=try&oldid=545059",
+    "relation": "candidate",
+    "evidence": "If you try to do something, you make effort to do it.",
+    "pos": "verb",
+    "lemma": "try"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "scrap",
+    "url": "https://simple.wiktionary.org/w/index.php?title=scrap&oldid=470623",
+    "relation": "candidate",
+    "evidence": "A scrap of food is something that isn't eaten.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "scraps",
+    "url": "https://simple.wiktionary.org/w/index.php?title=scrap&oldid=470623",
+    "relation": "candidate",
+    "evidence": "A scrap of food is something that isn't eaten.",
+    "pos": "unresolved"
+  },
+  {
+    "provider": "wordnet",
+    "key": "meat",
+    "url": "https://3.vndic.net/index.php?dict=wn&word=meat",
+    "relation": "taxonomy",
+    "parent": "food",
+    "coverage": "reviewed_single_sense",
+    "evidence": "food sense -> food/solid food"
+  },
+  {
+    "provider": "wordnet",
+    "key": "mineral",
+    "url": "https://3.vndic.net/index.php?dict=wn&word=mineral",
+    "relation": "taxonomy",
+    "parent": "material",
+    "coverage": "reviewed_single_sense",
+    "evidence": "substance sense -> material/stuff"
+  },
+  {
+    "provider": "wordnet",
+    "key": "minerals",
+    "url": "https://3.vndic.net/index.php?dict=wn&word=mineral",
+    "relation": "taxonomy",
+    "parent": "material",
+    "coverage": "reviewed_single_sense",
+    "evidence": "substance sense -> material/stuff"
+  },
+  {
+    "provider": "wordnet",
+    "key": "nutrient",
+    "url": "https://www.vdict.co/index.php?dict=wn&word=nutrient",
+    "relation": "taxonomy",
+    "parent": "substance",
+    "coverage": "all_noun_senses",
+    "evidence": "Both WordNet 3.1 noun senses have substance as hypernym; the adjective sense is not projected."
+  },
+  {
+    "provider": "wordnet",
+    "key": "nutrients",
+    "url": "https://www.vdict.co/index.php?dict=wn&word=nutrient",
+    "relation": "taxonomy",
+    "parent": "substance",
+    "coverage": "all_noun_senses",
+    "evidence": "Both WordNet 3.1 noun senses have substance as hypernym; the adjective sense is not projected.",
+    "parent_plural": "substances"
+  },
+  {
+    "provider": "wordnet",
+    "key": "beaver",
+    "url": "https://3.vndic.net/index.php?dict=wn&word=beaver",
+    "relation": "taxonomy",
+    "parent": "animal",
+    "coverage": "reviewed_single_sense",
+    "evidence": "animal sense -> rodent; reviewed broad animal ancestor"
+  },
+  {
+    "provider": "wordnet",
+    "key": "beavers",
+    "url": "https://3.vndic.net/index.php?dict=wn&word=beaver",
+    "relation": "taxonomy",
+    "parent": "animal",
+    "coverage": "reviewed_single_sense",
+    "evidence": "animal sense -> rodent; reviewed broad animal ancestor"
+  },
+  {
+    "provider": "verbnet",
+    "key": "buy",
+    "url": "https://verbs.colorado.edu/verb-index/vn3.3/vn/get-13.5.1.php",
+    "relation": "verb_frame",
+    "syntax": [
+      "Agent",
+      "V",
+      "Theme"
+    ],
+    "predicates": [
+      "path_rel(start(E),Source,Theme,ch_of_poss,prep)",
+      "transfer(during(E),Theme)",
+      "path_rel(end(E),Goal,Theme,ch_of_poss,prep)",
+      "cause(Agent,E)",
+      "equals(Agent,Goal)"
+    ],
+    "evidence": "end-possession only; narrow person/object acquisition sense; not full action definition",
+    "sense": "get-13.5.1",
+    "role_alignment": {
+      "Agent": "person",
+      "Theme": "physical"
+    }
+  },
+  {
+    "provider": "verbnet",
+    "key": "take",
+    "url": "https://verbs.colorado.edu/verb-index/vn3.3/vn/get-13.5.1.php",
+    "relation": "verb_frame",
+    "syntax": [
+      "Agent",
+      "V",
+      "Theme"
+    ],
+    "predicates": [
+      "path_rel(start(E),Source,Theme,ch_of_poss,prep)",
+      "transfer(during(E),Theme)",
+      "path_rel(end(E),Goal,Theme,ch_of_poss,prep)",
+      "cause(Agent,E)",
+      "equals(Agent,Goal)"
+    ],
+    "evidence": "end-possession only; narrow person/object acquisition sense; not full action definition",
+    "sense": "get-13.5.1",
+    "role_alignment": {
+      "Agent": "person",
+      "Theme": "physical"
+    }
+  },
+  {
+    "provider": "verbnet",
+    "key": "surround",
+    "url": "https://verbs.colorado.edu/verb-index/vn3.3/vn/contiguous_location-47.8.php",
+    "relation": "verb_frame",
+    "syntax": [
+      "Theme",
+      "V",
+      "Co-Theme"
+    ],
+    "predicates": [
+      "contact(during(E),Theme,Co-Theme)"
+    ],
+    "evidence": "Contact is not containment; no reviewed native equivalent in pilot.",
+    "sense": "contiguous_location-47.8"
+  },
+  {
+    "provider": "wiktionary",
+    "key": "sold",
+    "url": "https://simple.wiktionary.org/wiki/sells",
+    "relation": "past_form",
+    "base": "sell",
+    "coverage": "all_verb_analyses",
+    "pos": "verb",
+    "participle": true,
+    "evidence": "Verb paradigm: sell, sells, sold, sold, selling."
+  },
+  {
+    "provider": "wiktionary",
+    "key": "spent",
+    "url": "https://simple.wiktionary.org/wiki/spending",
+    "relation": "past_form",
+    "base": "spend",
+    "coverage": "all_verb_analyses",
+    "pos": "verb",
+    "participle": true,
+    "evidence": "Verb paradigm: spend, spends, spent, spent, spending."
+  },
+  {
+    "provider": "wiktionary",
+    "key": "spent",
+    "url": "https://simple.wiktionary.org/wiki/spent",
+    "relation": "candidate",
+    "pos": "adj",
+    "evidence": "Nonverbal reading (spent as an adjective) is retained; no unqualified fallback lesson."
+  },
+  {
+    "provider": "wiktionary",
+    "key": "purchased",
+    "url": "https://simple.wiktionary.org/wiki/purchased",
+    "relation": "past_form",
+    "base": "purchase",
+    "coverage": "all_verb_analyses",
+    "pos": "verb",
+    "participle": true,
+    "evidence": "Verb paradigm: purchase, purchases, purchased, purchased, purchasing."
+  },
+  {
+    "provider": "wiktionary",
+    "key": "buys",
+    "relation": "candidate",
+    "pos": "noun",
+    "evidence": "Plural of buy.",
+    "url": "https://simple.wiktionary.org/w/index.php?title=buys&oldid=440073"
+  }
+]

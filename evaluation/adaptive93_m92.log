@@ -1,0 +1,5 @@
+containment_access False False False False False False False False
+availability False False False False False False False False
+color False False False False False False False False
+temperature False False False False False False False False
+{'before': 0, 'after': 0, 'after_engine': 0, 'prior_transfer': 0, 'corrected': 0, 'transfer': 0, 'retained': 0, 'withdrawn': 0, 'episodes': 4, 'incorrect_scope': 0, 'stale_effect': 0, 'durable_models': 4, 'unconditional_positives': 0, 'events': 0}

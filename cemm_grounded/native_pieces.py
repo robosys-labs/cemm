@@ -6,7 +6,8 @@ nucleus; scope operators have explicit operand boundaries. No English fallback.
 import re
 from .model import Ref, Var, Atom, Form, atom, encode, decode
 from .world import Gap
-from .grounding import constraints, role_assignments
+from .grounding import constraints, role_assignments, construct_operand
+from .decoding_trace import SourceToken
 
 WORD = re.compile(r"[^\W\d_]+(?:[-’'][^\W\d_]+)*", re.UNICODE)
 UNARY={'not','possible','capable','permitted','obligatory','necessary','future','past','perfect','ongoing'}
@@ -37,7 +38,7 @@ def validate_piece(seed, piece):
 
 def scan(world,text):
     # Exact lexemes, including Unicode. Punctuation is not silently consumed.
-    body=text.strip()
+    offset=len(text)-len(text.lstrip());body=text.strip()
     if body[-1:] in {'.','?','!'}:body=body[:-1]
     matches=list(WORD.finditer(body));last=0;rows=[];unknown=[]
     if not matches or len(matches)>80:raise Gap('native_token_budget')
@@ -50,7 +51,7 @@ def scan(world,text):
         if entry:pieces=[entry['piece']];dep=entry['id']
         elif identities:pieces=[{'type':'entity','ref':encode(r)} for r in identities];dep=None
         else:pieces=[];dep=None
-        row={'surface':surface,'span':[m.start(),m.end()],'pieces':pieces,'dependency':dep}
+        row={'surface':surface,'span':[offset+m.start(),offset+m.end()],'pieces':pieces,'dependency':dep}
         rows.append(row)
         if not pieces:unknown.append(row)
     if body[last:].strip():raise Gap('native_punctuation_unowned')
@@ -58,27 +59,35 @@ def scan(world,text):
 
 def decode_text(world,text,query=False):
     rows,unknown=scan(world,text)
-    if unknown:
-        raise Gap('native_unbound',{'anchors':rows,'unknowns':unknown})
-    # Preserve lexical identity ambiguity rather than privileging recency.
-    if any(len(row['pieces'])!=1 for row in rows):raise Gap('native_identity_ambiguous',{'anchors':rows})
-    pieces=[r['pieces'][0] for r in rows]
+    # An unbound lexical item is not evidence for a scope operator. The
+    # explicit bound operators delimit their operands before lexical closure.
+    if any(len(row['pieces'])>1 for row in rows):raise Gap('native_identity_ambiguous',{'anchors':rows})
+    tokens=[SourceToken(r['surface'],*r['span'],text) for r in rows]
+    by_span={tuple(r['span']):r for r in rows}
+    def row(t):return by_span[(t.start,t.end)]
+    def piece(t):return next(iter(row(t)['pieces']),{})
+    def op(t):return piece(t).get('op') if piece(t).get('type')=='operator' else None
     def close(parts,depth=0):
         if not parts or depth>12:raise Gap('native_scope_boundary')
-        op=lambda p:p.get('op') if p['type']=='operator' else None
-        # A prefix operator owns the entire following expression. Multiple
-        # infix operators of different kinds need explicit disambiguation.
+        def operand(child,role):
+            if not child:raise Gap('native_scope_boundary')
+            if query:return close(child,depth+1)
+            return construct_operand(world,child,lambda ts,_:close(ts,depth+1),None,role,
+                                     recover=lambda exc:str(exc)=='native_unbound')
         if op(parts[0]) in UNARY:
-            node,occ=close(parts[1:],depth+1);return Form(op(parts[0]),(Form('past',(node,)) if occ else node,)),False
+            node,occ=operand(parts[1:],'native_operand');return Form(op(parts[0]),(Form('past',(node,)) if occ else node,)),False
         joins=[i for i,p in enumerate(parts) if op(p) in JOINS]
         if joins:
             if len({op(parts[i]) for i in joins})!=1:raise Gap('native_join_ambiguous')
             sub=[];start=0
-            for i in joins+[len(parts)]:sub.append(close(parts[start:i],depth+1));start=i+1
+            for i in joins+[len(parts)]:sub.append(operand(parts[start:i],'native_operand'));start=i+1
             if op(parts[joins[0]])=='or':
                 return Form('or',tuple(Form('past',(n,)) if o else n for n,o in sub)),False
             from .reading import conjunction
             return conjunction(*sub)
+        unknowns=[row(t) for t in parts if not row(t)['pieces']]
+        if unknowns:raise Gap('native_unbound',{'anchors':[row(t) for t in parts],'unknowns':unknowns})
+        parts=[piece(t) for t in parts]
         if any(p['type']=='operator' for p in parts):raise Gap('native_operator_unowned')
         refs=[Ref(p['name'],'kind') if p['type']=='kind' else decode(p['ref']) for p in parts if p['type'] in {'kind','entity'}]
         properties=[p for p in parts if p['type']=='property'];actions=[p for p in parts if p['type']=='action']
@@ -98,6 +107,6 @@ def decode_text(world,text,query=False):
             completed=p.get('completed',False) and not spec.get('stative')
             return (Form('past',(node,)),False) if query and completed else (node,completed)
         raise Gap('native_piece_composition_unresolved')
-    node,occ=close(pieces)
+    node,occ=close(tokens)
     world.interpretation_refs.extend(r['dependency'] for r in rows if r['dependency'])
     return node,occ

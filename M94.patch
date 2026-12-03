@@ -1,0 +1,660 @@
+--- a/cemm_grounded/continuous_meaning.py
++++ b/cemm_grounded/continuous_meaning.py
+@@ -147,8 +147,11 @@
+                 prefix,_,surface=gap['reason'].partition(':')
+                 kind={'unknown_action':'action','unknown_property':'property'}.get(prefix)
+                 if kind is not None and surface:add(kind,surface,u,gap['detail'].get('meaning'))
+-            for item in u['alternatives']:
+-                if item['provider'] not in {'native_reader','native_open'}:continue
++            items=[a for a in u['alternatives'] if a['provider'] in {'native_reader','native_open'}]
++            shared=next((r for r in result.get('consensus',{}).get('units',()) if r['unit']==u['index']),{})
++            if shared.get('status') in {'partial_agreement','closed_agreement'}:
++                items.extend({'content':n} for n in shared.get('common',()))
++            for item in items:
+                 node=decode(item['content']);refs=set(references(node))
+                 # Quantified native operands can own a kind in the domain.
+                 def domains(n):
+@@ -327,13 +330,14 @@
+     def _ask_agreed(self,question,result):
+         from .grounding import digest, resolve
+         from .language import unresolved
+-        from .meaning_graph import mention_refs
++        from .meaning_graph import mention_refs,query_concepts
+         view=result['consensus'];working=view['working_world'];closed=view['closed_world']
+         envelope={'question':question,'support_verified':False,'committed':False}
+         def unknown(reason,**detail):return {**envelope,'status':'unknown','evidence_level':'open','reason':reason,**detail}
+         tokens=Grounder(working).tokens(question)
+         pronouns=[str(t).casefold() for t in tokens if str(t).casefold() in {'it','he','she','him','her','they','them','this','these','those'}]
+         trial=working.fork();trial.diagnostics=False;trial.input_id='query:continuous:'+digest(question);trial.holes.clear();trial.interpretation_refs.clear();trial.confirmations={}
++        trial._query_concepts=query_concepts(working,view['units'],result['units'])
+         binding_open=False;referent=None
+         if pronouns:
+             # Every viable path must own the same antecedent. Do not use
+@@ -390,7 +394,23 @@
+         if graph['exhausted'] or any(u['graph_exhausted'] for u in result['units']):return baseline
+         consensus=result['consensus']
+         paths=pragmatic_source_paths(graph,count,consensus,limit=min(16,self.limit))
+-        if not paths:return baseline
++        if not paths:
++            # A hole elsewhere in the passage does not erase an independently
++            # owned meaning. Reuse the same source consensus and native query
++            # decoder; keep this as a structural readout, not a verified fact.
++            if baseline.get('status')!='unknown' or isinstance(question,(Atom,Form)):return baseline
++            from .meaning_graph import query_concepts,local_interpretation
++            from .language import PRONOUN
++            working=consensus['working_world'];trial=working.fork();trial.diagnostics=False
++            if any(str(t).casefold() in PRONOUN|{'this','these','those','my','your','his','its','our','their'} for t in Grounder(trial).tokens(question)):return baseline
++            trial._query_concepts=query_concepts(working,consensus['units'],result['units'])
++            try:
++                node,occ=Grounder(trial).decode(question,True);node=resolve(trial,node,occurrence=occ)
++                if occ or trial.entities!=working.entities:return baseline
++                value=local_interpretation(working,node,consensus,result['units'])
++                if value:return {**value,'question':question}
++            except (Gap,WorkLimit,ValueError,TypeError,KeyError):pass
++            return baseline
+         working=consensus['working_world']
+         native_question=isinstance(question,(Atom,Form))
+         tokens=[] if native_question else Grounder(working).tokens(question)
+@@ -412,6 +432,8 @@
+                 checks+=1
+                 trial=view.fork();trial.diagnostics=False;trial.input_id='query:continuous:'+digest(question);trial.holes.clear();trial.interpretation_refs.clear();trial.confirmations={}
+                 if ref is not None:trial.focus=ref
++                from .meaning_graph import query_concepts
++                trial._query_concepts=query_concepts(view,consensus['units'],result['units'])
+                 try:
+                     if native_question:node,occ=question,False
+                     else:
+@@ -438,6 +460,11 @@
+                     # before its operands can satisfy the verifier. Never
+                     # substitute this readout for a native proof or conflict.
+                     if answer['status']=='unknown' and interpreted is None:interpreted=interpreted_answer(view,path,node)
++                    if interpreted is None and answer['status']=='unknown' and not pronouns and isinstance(node,Atom):
++                        from .meaning_graph import local_interpretation
++                        local=local_interpretation(working,node,consensus,result['units'])
++                        if local:
++                            interpreted={'status':local['answer_status'],'bindings':local['bindings'],'source_units':local['source_units'],'evidence':local['source_interpretations']}
+                     if interpreted is None:unknown_mass+=joint;continue
+                 status=interpreted['status'] if interpreted else answer['status']
+                 bindings=interpreted['bindings'] if interpreted else answer.get('bindings',[])
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -77,11 +77,13 @@
+         # entity or concept. An explicitly singular label owns its exact form.
+         if singular_marked or w in self.w.seed['kinds'] or w in self.w.learned_kinds:return w
+         if w in self.w.seed['plurals']:return self.w.seed['plurals'][w]
+-        candidate=self.singular(w)
+-        if candidate==w:return w
+         edges=self.w.kind_edges()
+         if Ref(w,'kind') in edges or self.w.candidates(w):return w
+-        return candidate if candidate in self.w.seed['kinds'] or Ref(candidate,'kind') in edges else w
++        candidates=[self.singular(w)]
++        if w.endswith(('xes','ches','shes','sses','zes')):candidates.append(w[:-2])
++        if w.endswith('ies') and len(w)>3:candidates.append(w[:-3]+'y')
++        supported={c for c in candidates if c!=w and (c in self.w.seed['kinds'] or Ref(c,'kind') in edges)}
++        return next(iter(supported)) if len(supported)==1 else w
+     def number(self,t):
+         return int(t) if t.isdigit() and len(t)<12 else self.w.seed['numbers'].get(t)
+     @traced('category','tokens')
+@@ -267,6 +269,14 @@
+         article=low[0] if low[0] in ARTICLE else None
+         label=' '.join(low[1:] if article else low).replace(' ,',',')
+         if not label:raise Gap('nominal_label_missing')
++        # Descriptive queries can reuse exact source-owned conceptual handles.
++        # This map is supplied by the reader, never learned from the query.
++        if query and not self.w.chronological and article not in {'a','an'}:
++            owned=getattr(self.w,'_query_concepts',{})
++            refs=owned.get(label,())
++            if not refs and article=='the':refs=owned.get('@proper:'+' '.join(str(x) for x in words[1:]),())
++            if len(refs)>1:raise Gap('ambiguous_source_concept:'+label)
++            if len(refs)==1 and not self.w.candidates(label) and self.w.compatibility(refs[0],expected) is not False:return refs[0]
+         aliases=self.w.designations(label)
+         if aliases:
+             refs={r for r,_ in aliases}
+@@ -825,8 +835,19 @@
+                     missing=partial(obj,['another'],'relative_identity_baseline_unresolved')
+                     return conjunction((root,False),missing)[0]
+                 return root
+-            if tail[0].lower() not in ARTICLE and not (query and tail[0].startswith('\0')):raise Gap('possession_or_perfect_unresolved')
+-            if len(tail)<2 and not query:raise Gap('missing_object')
++            # Possession and perfect aspect compete on the predicate/operand
++            # evidence, not on whether English supplied a determiner. Known
++            # participles are handled above; an unbound participial-looking
++            # form remains ambiguous rather than becoming a possessed object.
++            bare=tail[0].lower() not in ARTICLE and not (query and tail[0].startswith('\0'))
++            if bare:
++                from .concepts import attestation
++                label=self.kind(tail);ref=Ref(label,'kind')
++                if not (label in self.w.seed['kinds'] or ref in self.w.kind_edges() or attestation(self.w,ref) or query and ref in getattr(self.w,'_query_concepts',{}).get(label,())):
++                    # Without nominal evidence, an unfamiliar bare complement
++                    # may be a perfect-aspect verb. Search retains the hypothesis.
++                    raise Gap('possession_or_perfect_unresolved')
++            if len(tail)==1 and tail[0].lower() in ARTICLE:raise Gap('missing_object')
+             generic=isinstance(s,Ref) and s.sort=='kind'
+             if query and not generic and tail[0].lower() in {'a','an'}:
+                 v=Var('@possessed','entity')
+--- a/cemm_grounded/meaning_graph.py
++++ b/cemm_grounded/meaning_graph.py
+@@ -13,7 +13,7 @@
+                           validated_writes,possible_changes,state_rows)
+ from .world import Gap
+ from .audit import verify_transitions
+-from .meaning_search import search,SCOPE,MARKERS,PUNCT
++from .meaning_search import search,SCOPE,MARKERS,PUNCT,surface_evidence
+ from .reading import split_units
+ 
+ @dataclass(frozen=True)
+@@ -278,6 +278,10 @@
+     # nominal/purpose attachment is retained as an unresolved dependency.
+     if tail[0] in SCOPE|{'or','and'}|set(world.seed['modal_forms']):return False
+     if tail[0] in {'of','for','that','which','who'}:return True
++    # A purpose infinitive or nominal restriction retains its scope and
++    # cannot erase the independently owned positive matrix. A modal,
++    # negation or alternative anywhere in the deferred tail stays open.
++    if not world.chronological and tail[0] in {'to','with'} and not set(tail)&(SCOPE|set(world.seed['modal_forms'])|{'or','but','rather','instead','according'}):return True
+     # Morphological event attachment is a hypothesis; retain it only when
+     # there is an explicit following relation boundary, not a bare modifier.
+     if len(tail)>1 and tail[0].endswith(('ed','ing')) and tail[1] in MARKERS:return True
+@@ -297,7 +301,7 @@
+             if j<len(tokens) and j not in ids:
+                 if start is None:start=j
+             elif start is not None:spans.append((tokens[start].start,tokens[j-1].end));start=None
+-        c=Choice(p.node,p.occurrence,(3. if p.lexical_support else -3.)+len(ids)*.55+p.prior-(4. if p.scope_open else 0.),p.lexical_support,text,selected,tuple(spans),p.scope_open,p.sense,p.bindings)
++        c=Choice(p.node,p.occurrence,(3. if p.lexical_support else -3.)+surface_evidence(tokens,ids,p.anchor)+p.prior-(4. if p.scope_open else 0.),p.lexical_support,text,selected,tuple(spans),p.scope_open,p.sense,p.bindings)
+         key=semantic_key(p.node),p.occurrence,p.bindings
+         if key not in choices or c.score>choices[key].score:choices[key]=c
+     return tuple(choices.values()),False,{'proposed':len(raw.get('proposals',())),'scope_withheld':rejected,'generation_rejections':raw['rejected']}
+@@ -1062,3 +1066,77 @@
+     if bool(support)==bool(denial):return None
+     evidence=support or denial
+     return {'status':'supported' if support else 'denied','bindings':[],'proof_verified':False,'source_units':sorted({r['unit'] for r in evidence}),'evidence':evidence}
++
++
++def query_concepts(world, units, source_rows=()):
++    """Read-only concept addresses from source consensus, not lexical lessons.
++
++    An explicit genitive proper name can be referred to by its exact proper
++    head in a question (Earth's Moon -> the Moon). No lower-case generic
++    category or global alias is created. Ambiguous addresses stay ambiguous.
++    """
++    from .model import decode
++    import re
++    from .concept_frontier import positive
++    found={}
++    for row in units:
++        if row.get('status') not in {'partial_agreement','closed_agreement'}:continue
++        for value in row.get('common',()):
++            node=decode(value)
++            for r in (v for a in positive(node) if isinstance(a,Atom) for _,v in a.roles if isinstance(v,Ref) and v.sort=='kind'):
++                found.setdefault(r.name,set()).add(r)
++                if "'s " in r.name and row['unit']<len(source_rows):
++                    # Check exact source casing; don't equate any generic X
++                    # with somebody's X. The alias is query-session only.
++                    head=r.name.split("'s ",1)[1]
++                    for m in re.finditer(r"[’']s\s+([A-Z][\w-]*(?:\s+[A-Z][\w-]*)*)",source_rows[row['unit']]['text']):
++                        if m.group(1).casefold()==head:found.setdefault('@proper:'+m.group(1),set()).add(r)
++    return {name:tuple(sorted(refs,key=repr)) for name,refs in found.items()}
++
++
++def local_interpretation(world, query, consensus, source_rows):
++    """Expose an independently retained native meaning across unrelated holes.
++
++    No proof promotion, no score based on the question, no inferred events.
++    The input is the pre-question source consensus. Only a plain native
++    proposition or an unqualified WH situation projection may be matched.
++    Use the existing native structural matcher, with conceptual rather than
++    actual-instance answer slots. Negative and modal scopes stay intact.
++    """
++    from .model import Var,decode
++    from .reasoning import free_vars,match,substitute,semantic_key
++    from .grounding import constraints
++    from .language import unresolved
++    from .concept_frontier import positive
++    if not isinstance(query,Atom) or unresolved(query):return None
++    if query.predicate=='situation':
++        qr=dict(query.roles)
++        if set(qr)!={'content','id','mode'} or not isinstance(qr['id'],Var) or not isinstance(qr['mode'],Var) or not isinstance(qr['content'],Atom):return None
++        query=qr['content']
++    roles=dict(query.roles);variables=free_vars(query)
++    if variables:
++        # A descriptive role may refer to an opaque concept rather than a
++        # concrete scene instance. Widen only the answer's representation;
++        # the role contract and exact remaining arguments stay fixed.
++        if len(variables)!=1 or next(iter(variables)).name!='answer':return None
++        v=next(iter(variables));spec=world.seed['frames'].get(query.predicate,{})
++        if not spec or v not in roles.values() or v.sort not in {'entity','any','kind'}:return None
++        query=atom(query.predicate,**{k:Var(v.name,'any') if value==v else value for k,value in roles.items()})
++    if not constraints(world,query):return None
++    hits={};negative=False
++    for row in consensus['units']:
++        if row.get('status') not in {'partial_agreement','closed_agreement'}:continue
++        for raw in row.get('common',()):
++            for root in positive(decode(raw)):
++                if isinstance(root,Form) and root.op=='not':
++                    if match(query,root.args[0]) is not None:negative=True
++                    continue
++                if not isinstance(root,Atom) or unresolved(root) or not constraints(world,root):continue
++                b=match(query,root)
++                if b is None:continue
++                # Explicit opposing evidence cannot be hidden by the hole.
++                key=tuple(sorted((v.name,semantic_key(x)) for v,x in b.items()))
++                hits.setdefault(key,{'bindings':[{v.name:encode(x) for v,x in b.items()}] if b else [],'sources':[]})['sources'].append({'unit':row['unit'],'meaning':encode(root),'source':source_rows[row['unit']]['text']})
++    if negative or len(hits)!=1:return None
++    value=next(iter(hits.values()))
++    return {'status':'probable','answer_status':'supported','evidence_level':'interpreted_hypothesis','reason':'independent_source_meaning','support_verified':False,'committed':False,'bindings':value['bindings'],'source_units':sorted({x['unit'] for x in value['sources']}),'source_interpretations':value['sources'],'query_meaning':encode(query)}
+--- a/cemm_grounded/meaning_search.py
++++ b/cemm_grounded/meaning_search.py
+@@ -21,6 +21,18 @@
+ SCOPE={'if','unless','whether','although','though','because','while','when','before','after','not','never','no','neither','nor','only','without','except','rather','instead','perhaps','maybe','possibly','almost'}
+ MARKERS=FUNCTION_WORDS-ARTICLE-JOIN
+ PUNCT={',',';',':','—','–','-'}
++# Temporal adjuncts can qualify an existing relation without becoming
++# part of the identity of its actor. They remain deferred source evidence.
++TEMPORAL_ADJUNCTS={'once','previously','recently','already','sometimes','often','usually','then'}
++
++
++def surface_evidence(tokens,indices,anchor=None):
++    """Count content/role evidence, not the number of grammar tokens.
++
++    Articles and punctuation do not outweigh the actor or relation. This is
++    a ranking heuristic, not a probability or a scope/admission rule.
++    """
++    return sum(1.0 if i==anchor else .05 if str(tokens[i]).lower() in ARTICLE|PUNCT else .35 if str(tokens[i]).lower() in FUNCTION_WORDS|TEMPORAL_ADJUNCTS else .75 for i in set(indices))
+ 
+ @dataclass(frozen=True)
+ class Operand:
+@@ -71,7 +83,13 @@
+             if depth<0:reject('unbalanced_scope');return result
+         elif depth==0:active.append(i)
+     if depth:reject('unbalanced_scope');return result
+-    if any(low[i] in {'"','“','”','‘','’',"'"} for i in active):
++    # Only a contiguous internal apostrophe-s can be a genitive.
++    # A genuine quote remains a scope barrier (including a closing quote).
++    genitives={i for i in active if low[i]=="'" and 0<i<len(low)-2 and low[i+1]=='s'
++               and low[i-1].isalpha() and low[i+2].isalpha()
++               and tokens[i-1].end==tokens[i].start and tokens[i].end==tokens[i+1].start
++               and tokens[i+1].end<tokens[i+2].start}
++    if any(low[i] in {'"','“','”','‘','’',"'"} and i not in genitives for i in active):
+         reject('unowned_quotation');return result
+     blocked=set(world.seed['non_head_modifiers'])|SCOPE|set(world.seed['modal_forms'])
+     report_forms={f for x in world.seed.get('clause_frames',{}).values() for f in x['forms']}
+@@ -105,7 +123,12 @@
+         try:
+             # Preserve the whole nominal identity. A familiar suffix alone is
+             # not proof that an unfamiliar modifier is intersective.
+-            category=g.kind(([words[0]] if words[0] in ARTICLE else [])+body,allow_label=True)
++            # Keep an exact genitive identity, without asserting possession
++            # or renaming it to its head. Likewise retain an opaque compound
++            # of-operand rather than guessing its internal relation.
++            if len(body)>=4 and body.count("'")==1 and body[body.index("'")+1:body.index("'")+2]==['s'] and all(x.isalpha() for x in body if x!="'"):
++                category=' '.join(body).replace(" ' s ","'s ")
++            else:category=g.kind(([words[0]] if words[0] in ARTICLE else [])+body,allow_label=True)
+             r=Ref(category,'kind');known=category in world.seed['kinds'] or r in world.kind_edges()
+             out.append(Operand(r,ids,nums,int(known)))
+         except Gap:pass
+@@ -142,6 +165,7 @@
+             for k,i in enumerate(chunk):
+                 if low[i] in ARTICLE or low[i] in PRONOUN:at=k
+             part=tuple(chunk[at:])
++            while len(part)>1 and low[part[-1]] in TEMPORAL_ADJUNCTS:part=part[:-1]
+             if any(fence(i) for i in part if low[i] not in PRONOUN):continue
+             spans.extend(operand(part))
+         return spans
+@@ -178,6 +202,21 @@
+         # A nonadjacent left operand has competing ownership. Score it, but
+         # cannot certify it. No arbitrary selection of a subject from a list.
+         first=prefix(after)
++        if _graph and not world.chronological and not first and after and lexical and w in world.forms:
++            # A frame may begin with a preposition, e.g. live IN a place.
++            # Read its declared role pattern rather than require an unmarked
++            # object before any marker. Do not invent role labels.
++            for frame in tuple(dict.fromkeys((world.forms[w],*alternate_frames(world.seed,w,world.forms[w])))):
++                spec=world.seed['frames'][frame];pattern=spec.get('pattern',[])
++                if len(pattern)!=2 or not isinstance(pattern[0],list) or low[after[0]] not in pattern[0] or set(spec['roles'])!={'subject',pattern[1]}:continue
++                part=prefix(after[1:])
++                if len(part)>1 and low[part[-1]].endswith(('ed','ing')) and 1+len(part)<len(after) and low[after[1+len(part)]] in MARKERS:part=part[:-1]
++                for subj in subjects:
++                    adjacent=not before or subj.indices==tuple(before)
++                    if not adjacent:continue
++                    for obj in operand(part):
++                        node=atom(frame,**{'subject':subj.ref,pattern[1]:obj.ref})
++                        if constraints(world,node):add(node,subj.indices+(after[0],)+obj.indices,i,frame,prior=4.+subj.evidence+obj.evidence,bindings=bind(subj,obj))
+         if not first:
+             if after or not lexical or w in BE|HAVE:continue
+             for frame in tuple(dict.fromkeys((world.forms[w],*alternate_frames(world.seed,w,world.forms[w])))):
+@@ -229,7 +268,7 @@
+         same_reference_span=(_reference_scope and len(subjects)>1 and all(o.binding for o in subjects)
+                              and len({(o.indices,o.binding) for o in subjects})==1)
+         for s in subjects:
+-            adjacent=not before or s.indices[-1]==before[-1];scope_open=not adjacent or (len(subjects)>1 and not same_reference_span)
++            adjacent=not before or s.indices[-1]==before[-1] or all(low[j] in TEMPORAL_ADJUNCTS for j in before if j>s.indices[-1]);scope_open=not adjacent or (len(subjects)>1 and not same_reference_span)
+             subject_fit=(1.5 if adjacent else 0.)+s.evidence*1.1
+             # Explicitly governed scope before the chosen participant is not
+             # erased by choosing a smaller span. For local earlier independent
+@@ -245,8 +284,9 @@
+                     opts.extend(operand(first[:-1],kind_only=True))
+                 for o in opts:
+                     n=atom('isa',subject=s.ref,kind=o.ref);ids=s.indices+wrapper+o.indices
+-                    if not wrapper and low[first[0]] not in ARTICLE and not o.evidence:continue
+-                    prior=2.+(2. if low[first[0]] in ARTICLE else 0.)+subject_fit
++                    plural_category=(w in {'are','were'} and g.singular(low[first[-1]])!=low[first[-1]] and low[first[-1]] not in world.seed['properties'])
++                    if not wrapper and low[first[0]] not in ARTICLE and not o.evidence and not (_graph and not world.chronological and plural_category):continue
++                    prior=2.+(.5 if low[first[0]] in ARTICLE else 0.)+subject_fit
+                     if _graph:prior+=1.5*o.evidence
+                     if alternative:
+                         j,alt_wrapper,others=alternative
+@@ -258,16 +298,66 @@
+                     # A bare or/and immediately after the operand owns an
+                     # unresolved coordinated category; no single fact.
+                     if rest and low[rest[0]] in JOIN:continue
++                    if _graph and not world.chronological and plural_category and len(first)>1 and low[first[0]] not in ARTICLE and not any(low[j] in world.seed['non_head_modifiers'] or low[j].startswith(('non-','pseudo-')) for j in first[:-1]):
++                        # Plural agreement identifies a probable nominal head;
++                        # modifiers are still unknown dependencies. Keep the
++                        # full identity AND the proposed classification head
++                        # in one provisional interpretation, never a new alias.
++                        head=Ref(g.nominal_head(low[first[-1]]),'kind')
++                        if head!=o.ref:
++                            n=Form('and',(n,atom('isa',subject=s.ref,kind=head),atom('unresolved_fragment',subject=s.ref,surface=' '.join(low[j] for j in first[:-1]),reason='nominal_modifier_scope')))
+                     add(n,ids,i,'classification',prior=prior,scope_open=scope_open or bool(alternative),bindings=bind(s,o))
+                 if len(first)==1 and low[first[0]] in world.seed['properties']:
+                     dim,val=world.seed['properties'][low[first[0]]]
+                     # Seed property values may be serialized native terms (e.g.
+                     # colors). Decode at the semantic boundary, as Grounder does.
+-                    # A coordinated property is not an independent state.
+-                    if rest and low[rest[0]] in JOIN:continue
++                    # Reuse the native predicate composer for a whole property
++                    # list. A disjunction stays a disjunction, not facts.
++                    if rest and low[rest[0]] in JOIN:
++                        if not _graph or world.chronological:continue
++                        trial=world.fork()
++                        try:
++                            node=Grounder(trial).pred(s.ref,[tokens[i],*(tokens[j] for j in after)],text,scoped=True)
++                            if constraints(trial,node) and trial.entities==world.entities and trial.claims==world.claims:add(node,s.indices+tuple(after),i,'state.coordinated',prior=4.+subject_fit,scope_open=scope_open,bindings=bind(s))
++                        except (Gap,WorkLimit,ValueError,TypeError,KeyError):pass
++                        continue
+                     if isinstance(val,dict):val=decode(val)
+                     add(world.normalize(atom('state',subject=s.ref,dimension=dim,value=val)),s.indices+first,i,'state',prior=4.+subject_fit,scope_open=scope_open,bindings=bind(s))
+             elif w in HAVE:
++                # Possession is a native relation even for an opaque bare
++                # object. The determiner is evidence for identity, not a gate.
++                # Never erase perfect aspect or a coordinated alternative.
++                if _graph and not world.chronological and low[first[0]] not in world.seed['completed_forms'] and low[first[0]] not in world.forms and not (low[first[0]].endswith(('ed','ing')) and low[first[0]] not in world.seed['kinds']):
++                    parts=[first];tail=rest;join=None;join_ids=[];valid=True
++                    while tail and low[tail[0]] in JOIN|{','}:
++                        marker=low[tail[0]];join_ids.append(tail[0]);tail=tail[1:]
++                        if marker==',' and tail and low[tail[0]] in JOIN:
++                            marker=low[tail[0]];join_ids.append(tail[0]);tail=tail[1:]
++                        if marker in JOIN:
++                            if join is not None and join!=marker:valid=False;break
++                            join=marker
++                        nxt=prefix(tail)
++                        if not nxt:valid=False;break
++                        parts.append(nxt);tail=tail[len(nxt):]
++                    if len(parts)>1 and join is None:valid=False
++                    if tail and low[tail[0]] in JOIN:valid=False
++                    if valid and not any(g.number(low[p[1] if low[p[0]] in ARTICLE and len(p)>1 else p[0]]) is not None for p in parts):
++                        choices=[operand(p,kind_only=True) for p in parts]
++                        if all(choices):
++                            for objs in product(*choices):
++                                nodes=tuple(atom('has',subject=s.ref,object=o.ref) for o in objs)
++                                node=nodes[0] if len(nodes)==1 else Form(join,nodes)
++                                ids=s.indices+tuple(j for o in objs for j in o.indices)+tuple(join_ids)
++                                # Unknown bare operands may be unrecognized
++                                # participles. Retain that uncertainty locally.
++                                open_aspect=not objs[0].evidence and low[first[0]] not in ARTICLE
++                                if open_aspect:
++                                    node=Form('and',(node,atom('unresolved_fragment',subject=s.ref,surface=' '.join(low[j] for j in first),reason='possession_or_perfect')))
++                                # A past-qualified possession is not proof of current
++                                # possession. Preserve the native temporal operator.
++                                if w=='had' and any(low[j] in {'once','previously'} for j in before if j>s.indices[-1]):
++                                    node=Form('past',(node,))
++                                if constraints(world,node):add(node,ids,i,'possession',prior=3.+subject_fit,scope_open=scope_open or open_aspect,bindings=bind(s,*objs))
+                 for o in operand(first,kind_only=True,count_allowed=True):
+                     if o.count is None:continue
+                     n=atom('count_bound',subject=s.ref,object=o.ref,count=Number(o.count),order=Ref('minimum','order'))
+@@ -313,7 +403,9 @@
+                         # simulation retain the original enumeration.
+                         order=['subject']+[p for p in spec.get('pattern',[]) if isinstance(p,str) and p in spec['roles'] and p!='subject']
+                         exact=(_ordered_lexical and lexical and not world.chronological and not scope_open
+-                               and s.indices==tuple(before) and j==len(after) and len(order)==len(spec['roles'])
++                               and s.indices==tuple(before) and (j==len(after) or
++                               j<len(after) and low[after[j]] in {'to','for','of','with','that','which','who'}
++                               and not set(low[k] for k in after[j:])&(SCOPE|JOIN|set(world.seed['modal_forms']))) and len(order)==len(spec['roles'])
+                                and set(order)==set(spec['roles']) and len(order)==len(args)
+                                and not mark_ids and all(isinstance(p,str) for p in spec.get('pattern',[])))
+                         try:nodes=role_assignments(world,frame,[x.ref for x in args],order=order if exact else None,limit=64)
+@@ -339,7 +431,7 @@
+     for p in proposed:
+         result['attempted']+=1
+         if not constraints(world,p.node):reject('native_constraints');continue
+-        features={'surface_anchor':3. if p.lexical_support else -3.,'consumed_evidence':len(p.indices)*.55,'lexical_valency':p.prior,'typed_fit':0.,'guard_fit':0.,'state_change':0.,'open_scope':-4. if p.scope_open else 0.,'contradiction':0.,'observed_outcome':0.}
++        features={'surface_anchor':3. if p.lexical_support else -3.,'consumed_evidence':surface_evidence(tokens,p.indices,p.anchor),'lexical_valency':p.prior,'typed_fit':0.,'guard_fit':0.,'state_change':0.,'open_scope':-4. if p.scope_open else 0.,'contradiction':0.,'observed_outcome':0.}
+         spec=world.seed['frames'].get(p.sense);roles=dict(p.node.roles) if isinstance(p.node,Atom) else {}
+         if spec:
+             features['typed_fit']=sum(.8 if world.compatibility(roles[r],k) is True else -.7 for r,k in spec['roles'].items() if k!='entity')
+--- a/cemm_grounded/reading.py
++++ b/cemm_grounded/reading.py
+@@ -235,6 +235,8 @@
+     for i,c in enumerate(text):
+         if c=='(' and i!=repair:depth+=1
+         elif c==')':depth-=1
++        # Titles/initials belong to a name, not to a sentence boundary.
++        if c=='.' and re.search(r'(?i)\b(?:mr|mrs|ms|dr|prof|sr|jr|st)\.$',text[max(start,i-8):i+1]) and re.match(r'\s+[A-Z]',text[i+1:]):continue
+         if depth==0 and (c=='\n' or c in '.!?' and i+1<len(text) and text[i+1].isspace()):
+             unit=text[start:i+1].strip();start=i+1
+             if unit:out.append(unit)
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,13 @@
++# M94 — Meaning-first source composition
++
++**Current entrypoint:** [VALIDATION_M94.md](VALIDATION_M94.md) and the [continuous reader guide](CONTINUOUS_MEANING_README.md).
++
++The realistic benchmark is observational, not a release gate. Its frozen 25 answerable questions improve from 1 to 4; all 10 unanswerable controls remain unknown. The active semantic-integrity suite has 42 passing tests. Existing adaptive learning and explanation-learning evaluations retain their 5/6 and 4/4 results.
++
++Run the suite: `PYTHONPATH=. python -m unittest discover -s tests -v`. Replay: `PYTHONPATH=. python evaluation/realistic91.py evaluation/replay94.json`. Paired diagnostic trace: `PYTHONPATH=. python evaluation/foundation94.py evaluation/trace94.json`.
++
++---
++
+ # M93 — Learning from explanations
+ 
+ **Current entrypoint:** see [VALIDATION_M93.md](VALIDATION_M93.md) and [continuous reader guide](CONTINUOUS_MEANING_README.md).
+--- a/CONTINUOUS_MEANING_README.md
++++ b/CONTINUOUS_MEANING_README.md
+@@ -1,3 +1,21 @@
++# M94 — Source-owned local meanings
++
++The continuous reader can preserve bare nominal possession, plural category hypotheses, known marked role patterns and possessive proper-name labels without closing every supplementary attachment. Source-local conceptual query addresses are read-only and never become lexical lessons. An exact consensus relation can answer a conceptual WH question provisionally when another source unit is open. This is not a verified inference or a new world assertion. The same source consensus feeds existing `learning_needs()` and `acquire()`; no new knowledge store is introduced.
++
++```python
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++with Engine(diagnostics=False) as e:
++    r = ContinuousMeaning(e, relational_composition=True, incremental=True)
++    r.append('Beavers live in waterways. Blark zorn.')
++    print(r.converse('Where do beavers live?'))  # probable, not verified
++    print(r.learning_needs())
++```
++
++See `VALIDATION_M94.md` for constraints and remaining failure modes.
++
++---
++
+ # M92 — Revision-aware continuous learning
+ 
+ ```python
+--- /dev/null
++++ b/VALIDATION_M94.md
+@@ -0,0 +1,57 @@
++# M94 — Meaning-first foundational correction
++
++## Basis and scope
++
++M93 archive is the baseline. The preceding 44-unit audit motivated the work. The changes are in the existing native language adapter, meaning search, graph scope review, continuous reader and unit segmenter. No seed JSON, dependencies, or runtime module additions. No historical brittle tests were restored. Net runtime growth: 220 physical Python lines across five modules, including comments and whitespace.
++
++## Final frozen realistic benchmark
++
++Same manifest SHA-256 `3d7e90e303695f100af63de12ba2af8e8883c174882c3f0920a929ed182c5dea` and same 25 answerable / 10 unanswerable questions. Deterministic grading remains unchanged.
++
++| Metric | M93 | Final M94 |
++|---|---:|---:|
++| Correct graded answers | 1/25 | 4/25 |
++| Correct agreement-based answers | 1/25 | 3/25 |
++| Additional correct provisional answer | 0 | 1 |
++| Missed answerable questions | 24 | 21 |
++| Appropriate abstentions | 10/10 | 10/10 |
++| Lexical graph candidate units | 3/44 | 7/40 |
++| Reading exceptions | 0 | 0 |
++
++M94: dog 0/5, beaver 3/5, moon 1/5, rabbit 0/5, spending 0/5. Supported answers: lodges are structures; interior structure warm; Moon has core. Provisional binding: beavers live in waterways. Segmentation changed only because the honorific boundary handling now retains names. Candidate count is diagnostic, not comparable as an exact fixed denominator. An intermediate run had 8/40 graph candidate units; explicit past-scope protection reduced the final count to 7/40 without changing answers. This is a development corpus used to diagnose failures, not a blind holdout or population accuracy estimate.
++
++## Changes and paired audit
++
++`evaluation/foundation94.py` is an observational replay, with raw proposals, source alternatives, consensus, query answer, and learning targets in `foundation94_m93.json` and `foundation94_m94.json`. It runs against either version.
++
++- Known bare mass and plural operands no longer need articles to participate in possession. Unknown bare complement ambiguity is kept open; `has gone` cannot be promoted to possession. Explicit count retains the native count-bound contract; known plural morphology normalizes only when the category has evidence.
++- Subject temporal adjuncts do not erase the participant. `A dog once had a bone` retains a past-scoped possession; it does not support a current possession claim. Full dog passage retains a past relation to the opaque nominal `nice piece`, with attachment unresolved; meat and dinner are not fully understood. Whole-passage graph retention remains limited.
++- Unknown plural category hypotheses and compound nominal head classification become usable; `Lodges are structures` and the full lodge sentence now support the matching question. The exact ungrounded label is retained; lexical equivalence between arbitrary unknown singular/plural forms is not asserted.
++- Contiguous genitive apostrophe-s is distinguished from a quotation. The exact genitive identity is retained. A query-local capitalized head can address that source identity, without establishing global aliases or generic Moon possession.
++- Known marked frame patterns can generate relations such as `live(subject=beavers, place=waterways)`. Trailing supplementary material is retained, not asserted. The existing lexical domain check remains in the shared add path. Known ordered native frames can retain a matrix relation with a bounded, deferred attachment; purposes remain open.
++- Lexical evidence now uses anchor 1.0, content tokens 0.75, articles/punctuation 0.05, other function words and listed temporal adjuncts 0.35 instead of uniform 0.55; classification article prior reduced from 2.0 to 0.5. These are uncalibrated heuristic ranking features, not confidence probabilities or authorization to remove governing negation/modality.
++- Source-consensus local question retrieval uses native structural matching over positively owned common roots. It permits exact conceptual answer references, not guessed instances. It is a provisional, noncommitted answer path; opposing matching negation, multiple bindings, and unsupported scopes block it. This does not replace the strict proof system. Pronoun-specific full path requirements remain.
++- Shared source concepts feed the existing learning-target mechanism. An acquired definition for `norvel` is reusable by the original reader. No independent store or new fact admission path is introduced.
++
++## Integrity and learning
++
++42/42 tests passed (34 inherited, eight added invariant tests); all old construction-specific gates remain retired. The added tests protect local semantic retention, aspect, counts, negation, modality, disjunction, historical/current distinction, contradiction, source acquisition and sentence boundaries. No expected numeric candidate scores or external benchmark outcomes are unit-test assertions.
++
++| Learning evaluation | M93 | M94 |
++|---|---:|---:|
++| Original reader repaired after one lexical lesson | 5/6 | 5/6 |
++| Corrected, transferred, retained | 5/6 each | 5/6 each |
++| Approved-source definitions acquired | 2/2 | 2/2 |
++| Consequence models acquired, corrected, transferred, retained | 4/4 each | 4/4 each |
++| Stale consequences after correction | 0 | 0 |
++| Incorrect scope / unconditional positives in explanation diagnostics | 0 / 0 | 0 / 0 |
++
++Learning is still constrained to reviewed lessons and supported approved-source contracts. No general learning-rate improvement or production performance gain is claimed. Timing was measured under concurrent local evaluation and is not suitable for comparative latency claims.
++
++## Reproduction
++
++From package root, run `PYTHONPATH=. python -m unittest discover -s tests -v`, `PYTHONPATH=. python evaluation/realistic91.py evaluation/replay.json`, `PYTHONPATH=. python evaluation/adaptive92.py evaluation/lexical_replay.json`, `PYTHONPATH=. python evaluation/adaptive93.py evaluation/explanation_replay.json`, and `PYTHONPATH=. python evaluation/foundation94.py evaluation/paired_trace.json`.
++
++## Limitations and next work
++
++The changes still rely on bounded English recognition heuristics and separate existing decoder/graph pathways. Unknown compound nominal relations, temporal/adverb attachment, arbitrary possessives, coordinated events, pronoun tracking, narrative events and instructional prose remain incomplete. The explicit `once had` fix is not a universal tense model. Source agreement can represent an opaque classification rather than independently grounded world truth. Unknown action senses still need stronger fragment construction. Source-local query addresses are limited and not general coreference. Selection weights are not learned. The final benchmark is only 16%; 21 answerable questions remain missed. Prioritize recursive role activation with open operands, source-level semantic identity and transfer from ordinary explanations; improve question interpretation using shared semantic construction rather than further standalone retrieval heuristics. Dependency-selective repair remains outstanding. Retired tests were not rerun.
+--- /dev/null
++++ b/tests/test_foundational_comprehension.py
+@@ -0,0 +1,65 @@
++"""Semantic invariants for local uncertainty and source-owned learning.
++Do not gate on lexical scores, candidate counts or the external corpus.
++"""
++import unittest
++from cemm_grounded import Engine, Ref, Form, atom
++from cemm_grounded.model import decode, Number
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.concept_frontier import positive as roots
++from cemm_grounded.reading import split_units
++
++
++def reader(e):return ContinuousMeaning(e,relational_composition=True,incremental=True)
++def supported(answer):return answer.get('status')=='supported' or answer.get('status')=='probable' and answer.get('answer_status')=='supported'
++def common(r):return {a for row in r['consensus']['units'] for n in row['common'] for a in roots(decode(n))}
++
++
++class MeaningFirstIntegrity(unittest.TestCase):
++    def test_nominal_determiner_is_not_a_relation_requirement(self):
++        with Engine(diagnostics=False) as e:
++            for text in ('A person has water.','A person has a container.','A person has containers.'):
++                s=reader(e);s.append(text)
++                self.assertTrue(supported(s.converse('Does a person have water?' if 'water' in text else 'Does a person have a container?')))
++            self.assertFalse(e.w.events)
++
++    def test_open_aspect_does_not_become_possession(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e);r=s.append('A person has gone.')
++            self.assertNotIn(atom('has',subject=Ref('person','kind'),object=Ref('gone','kind')),common(r))
++            self.assertFalse(supported(s.converse('Does a person have gone?')))
++
++    def test_explicit_quantity_stays_quantity(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e);r=s.append('A person has two boxes.')
++            self.assertIn(atom('count_bound',subject=Ref('person','kind'),object=Ref('box','kind'),count=Number(2),order=Ref('minimum','order')),common(r))
++            self.assertNotIn(atom('has',subject=Ref('person','kind'),object=Ref('two boxes','kind')),common(r))
++
++    def test_temporal_qualifier_does_not_erase_actor_or_create_current_state(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e);r=s.append('A dog once had a bone.')
++            self.assertIn(Form('past',(atom('has',subject=Ref('dog','kind'),object=Ref('bone','kind')),)),common(r))
++            self.assertFalse(supported(s.converse('Does a dog have a bone?')))
++
++    def test_scope_survives_relaxed_determiner_gate(self):
++        with Engine(diagnostics=False) as e:
++            for text,q in [('A person does not have water.','Does a person have water?'),('A person may have water.','Does a person have water?'),('A person has a container or a box.','Does a person have a container?')]:
++                s=reader(e);s.append(text);self.assertFalse(supported(s.converse(q)))
++
++    def test_shared_meaning_survives_unrelated_gap_but_not_contradiction(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e);s.append('Beavers live in waterways. Blark zorn.')
++            a=s.converse('Where do beavers live?')
++            self.assertTrue(supported(a));self.assertIn('waterways',repr(a.get('bindings')));self.assertFalse(a['support_verified']);self.assertFalse(a['committed'])
++            s.append('Beavers do not live in waterways.')
++            self.assertFalse(supported(s.converse('Where do beavers live?')))
++
++    def test_graph_dependencies_feed_existing_learning(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e);s.append('A norvel has water.')
++            self.assertTrue(any(n['surface']=='norvel' and n['kind']=='category' for n in s.learning_needs()))
++            original=s.text;s.acquire([{'id':'lesson','text':'A norvel is a device.'}])
++            self.assertTrue(supported(s.converse('Is a norvel a device?')))
++            self.assertEqual(s.text,original);self.assertFalse(e.w.events)
++
++    def test_sentence_boundary_is_not_name_boundary(self):
++        self.assertEqual(len(split_units('Mrs. Rabbit went home. Mr. Rabbit was warm.')),2)
+--- /dev/null
++++ b/evaluation/foundation94.py
+@@ -0,0 +1,45 @@
++"""Observational paired replay of the audit and semantic controls.
++Run from either revision with its package on PYTHONPATH. No score or exact
++candidate-count gates. Raw outcomes and source-owned dependencies retained.
++"""
++import json,sys
++from pathlib import Path
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import encode
++from cemm_grounded.meaning_search import search
++
++CASES=[
++ ('bare_mass','A person has water.','Does a person have water?'),
++ ('bare_plural','A person has containers.','Does a person have a container?'),
++ ('article','A person has a container.','Does a person have a container?'),
++ ('temporal','A dog once had a bone.','Does a dog have a bone?'),
++ ('dog_source','A DOG once had a nice piece of meat for his dinner.','Did the dog have meat?'),
++ ('plural_class','Lodges are structures.','Are lodges structures?'),
++ ('compound_class','Lodges are hollow stick structures with two underwater entrances.','Are lodges structures?'),
++ ('purpose','Beavers build dams to increase depth of water.','Do beavers build dams?'),
++ ('genitive',"Earth's Moon has a core, mantle, and crust.",'Does the Moon have a core?'),
++ ('marked_place','Beavers live in waterways. Blark zorn.','Where do beavers live?'),
++ ('opposition','Beavers live in waterways. Beavers do not live in waterways.','Where do beavers live?'),
++ ('aspect','A person has gone.','Does a person have gone?'),
++ ('quantity','A person has two boxes.','Does a person have a box?'),
++ ('negation','A person does not have water.','Does a person have water?'),
++ ('modality','A person may have water.','Does a person have water?'),
++ ('alternative','A person has a container or a box.','Does a person have a container?'),
++ ('acquisition','A norvel has water.','Does a norvel have water?'),
++]
++
++def main(out):
++    rows=[]
++    for key,text,q in CASES:
++        with Engine(diagnostics=False) as e:
++            s=ContinuousMeaning(e,relational_composition=True,incremental=True)
++            r=s.append(text)
++            raw=[]
++            for u in r['units']:
++                proposals=search(e.w,u['text'],_proposals=True,_graph=True)
++                raw.append({'text':u['text'],'rejections':proposals.get('rejected'),'proposals':[{'node':encode(p.node),'scope_open':p.scope_open,'sense':p.sense,'indices':p.indices} for p in proposals.get('proposals',())]})
++            a=s.converse(q)
++            rows.append({'id':key,'text':text,'question':q,'answer':a,'raw':raw,'consensus':r['consensus']['units'],'learning_needs':s.learning_needs(),'source_units':[{'text':u['text'],'gaps':u['gaps'],'alternatives':u['alternatives']} for u in r['units']]})
++    Path(out).write_text(json.dumps(encode(rows),indent=2,ensure_ascii=False)+'\n')
++if __name__=='__main__':main(sys.argv[1])

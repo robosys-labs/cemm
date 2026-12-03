@@ -1,0 +1,5 @@
+source_only supported partial_agreement
+historical_wh supported closed_agreement
+property supported partial_agreement
+plural unknown open
+{'units': 40, 'activation_charts': 40, 'units_with_mentions': 38, 'units_with_open_contracts': 22, 'units_with_lexical_candidates': 11, 'units_with_open_contracts_and_no_graph_candidate': 15}

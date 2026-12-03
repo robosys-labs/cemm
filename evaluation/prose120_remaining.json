@@ -1,0 +1,1698 @@
+{
+  "scope": "Compact final M120 residual and qualification map. Original source/probe wording is unchanged. Full native trees and answers remain in the cited JSON receipts.",
+  "runtime_stable": true,
+  "runtime_inventory_sha256": "8b178956c7002309820511ec2ee53ec8b73f1b67d6e8c46d6b08e7345a359e78",
+  "legacy_manifest_sha256": "990117117b127c5d49232c62f4da049244dbe7871e07cb6d90b9fd937186c416",
+  "fresh_manifest_sha256": "5882b8ea3337c19883ef7ae6e638bed612ba39776edc08a502598352a02f1688",
+  "external_manifest_sha256": "3d7e90e303695f100af63de12ba2af8e8883c174882c3f0920a929ed182c5dea",
+  "result_files_sha256": {
+    "prose120_m120.json": "22fb78773c906410bd47afa6dc2c3fabb191b7c709678aaf6d35713c1488d286",
+    "fresh120_m120.json": "35f058833e0df00d7fc3ddef21c9df79d3931b79425a9fe46e232f1071e74b12",
+    "native_scope120_m120.json": "97c96a563acc4214b10ca95f3937e9b4eef4f191db58e10bb1b98d5bf66e82f2",
+    "scope_controls_m120.json": "1bd76f07d371969fa54fbcfa91a8fb802493527514b057cda7432d6493a1358e",
+    "readout_risks_m120.json": "76f5fe08f2b392e2461dba73e902aa974b6a714d8fc49dff000dc31daec52a3d"
+  },
+  "external_rows": [
+    {
+      "case": "dog_shadow",
+      "question": "Did the dog have meat?",
+      "expected_frozen": "supported",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "no_native_proof",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "meat",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:c99b0f48ec2079746c918219077f08f2",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "observation": "Still supports possession of the piece witness, not separate possession of its contents. The later direct meat-possession candidate remains scope-open in the reflected-dog context; native bypass still misses.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 0,
+          "source": "A DOG once had a nice piece of meat for his dinner.",
+          "gaps": [
+            "nominal_budget"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "has"
+          ],
+          "unresolved_reasons_or_surfaces": []
+        },
+        {
+          "index": 6,
+          "source": "the dog had meat in his mouth.",
+          "gaps": [
+            "nominal_scope_unresolved:meat in his mouth"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 1,
+          "predicates": [
+            "has"
+          ],
+          "unresolved_reasons_or_surfaces": []
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "dog_shadow",
+        "question": "Did the dog have meat?"
+      }
+    },
+    {
+      "case": "dog_shadow",
+      "question": "Was the water clear?",
+      "expected_frozen": "supported",
+      "m119_literal_grade": "partial",
+      "m120_literal_grade": "partial",
+      "answer": {
+        "status": "partial_description",
+        "evidence_band": "partial_matching",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "evidence_level": "source_description",
+        "matches_description": true,
+        "ambiguous": false,
+        "identity_resolved": true,
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "partial_matching",
+        "restriction_reasons": [],
+        "source_units": [
+          4
+        ]
+      },
+      "actual_english_native_target": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "unresolved_property",
+            "roles": [
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "surface",
+                "clear"
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "observation": "Useful partial lexical-property readout is preserved. The original unknown clear meaning remains unresolved; the independent water description survives the open matrix.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 4,
+          "source": "As the water was still and clear, he stopped to take a look at it.",
+          "gaps": [
+            "unresolved_fragment:matrix:missing_reference:living thing",
+            "unresolved_fragment:classification_descriptor_unresolved"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "unresolved_fragment",
+            "unresolved_property"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "clear",
+            "matrix_reference_dependency_open",
+            "still"
+          ]
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "dog_shadow",
+        "question": "Was the water clear?"
+      }
+    },
+    {
+      "case": "dog_shadow",
+      "question": "Where did the meat fall?",
+      "expected_frozen": "binding",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": false,
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": null,
+      "observation": "The original full snapping/opening/falling clause still lacks a native graph. The query remains open; local motion construction does not supply the missing piece/meat identity and clause composition.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 8,
+          "source": "As quick as thought he snapped at the meat, but in doing so he had to open his mouth, and his own piece fell to the bottom of the stream.",
+          "gaps": [
+            "unresolved_fragment:result:missing_reference:living thing",
+            "unresolved_fragment:matrix:clause_boundary_unresolved",
+            "unresolved_fragment:condition:unresolved_nominal:quick as"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "dog_shadow",
+        "question": "Where did the meat fall?"
+      }
+    },
+    {
+      "case": "dog_shadow",
+      "question": "Why did the dog open his mouth?",
+      "expected_frozen": "binding",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": false,
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": null,
+      "observation": "The same complex source unit still lacks an owned opening/reason relation. Mechanical necessity, means, purpose, and causal explanation remain distinct unresolved obligations.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 8,
+          "source": "As quick as thought he snapped at the meat, but in doing so he had to open his mouth, and his own piece fell to the bottom of the stream.",
+          "gaps": [
+            "unresolved_fragment:result:missing_reference:living thing",
+            "unresolved_fragment:matrix:clause_boundary_unresolved",
+            "unresolved_fragment:condition:unresolved_nominal:quick as"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "dog_shadow",
+        "question": "Why did the dog open his mouth?"
+      }
+    },
+    {
+      "case": "dog_shadow",
+      "question": "Did the dog return home?",
+      "expected_frozen": "supported",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "no_native_proof",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "return_to",
+            "roles": [
+              [
+                "destination",
+                {
+                  "type": "Ref",
+                  "name": "home",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:c99b0f48ec2079746c918219077f08f2",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "observation": "The source retains three scope-open go-home alternatives; the return query constructs but native proof is absent. Return also requires history/familiarity beyond an asserted go relation.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 2,
+          "source": "Dogs like best to eat at home, and he went trotting along with the meat in his mouth, as happy as a king.",
+          "gaps": [
+            "unknown_action:like"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        },
+        {
+          "index": 10,
+          "source": "He went sadly home.",
+          "gaps": [
+            "missing_reference:living thing"
+          ],
+          "native_graphs": 3,
+          "scope_open_graphs": 3,
+          "predicates": [
+            "go"
+          ],
+          "unresolved_reasons_or_surfaces": []
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "dog_shadow",
+        "question": "Did the dog return home?"
+      }
+    },
+    {
+      "case": "beavers",
+      "question": "Can a family build multiple lodges?",
+      "expected_frozen": "supported",
+      "m119_literal_grade": "partial",
+      "m120_literal_grade": "partial",
+      "answer": {
+        "status": "partial_description",
+        "evidence_band": "partial_ambiguous",
+        "reason": "qualified_source_description",
+        "evidence_level": "source_description",
+        "matches_description": true,
+        "ambiguous": true,
+        "identity_resolved": false,
+        "support_verified": false,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "partial_ambiguous",
+        "restriction_reasons": [
+          "source_location_restriction",
+          "source_single_participant",
+          "spatial_attachment_ambiguous"
+        ],
+        "source_units": [
+          8
+        ]
+      },
+      "actual_english_native_target": {
+        "type": "Atom",
+        "predicate": "modal_unspecified",
+        "roles": [
+          [
+            "content",
+            {
+              "type": "Atom",
+              "predicate": "create",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Atom",
+                    "predicate": "described_group",
+                    "roles": [
+                      [
+                        "distinction",
+                        {
+                          "type": "Ref",
+                          "name": "unspecified",
+                          "sort": "distinction"
+                        }
+                      ],
+                      [
+                        "kind",
+                        {
+                          "type": "Ref",
+                          "name": "lodges",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "quantity",
+                        {
+                          "type": "Ref",
+                          "name": "plural",
+                          "sort": "quantity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "family",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "form",
+            "can"
+          ]
+        ]
+      },
+      "observation": "M119 qualified partial answer is retained, including single-participant, location, and alternative attachment requirements. It is not a verified unrestricted capability.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 8,
+          "source": "One family can build multiple lodges in a single territory.",
+          "gaps": [
+            "unresolved_fragment:spatial_attachment_ambiguous",
+            "unresolved_fragment:situation_place_description_open"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "create",
+            "described_group",
+            "located",
+            "marked_argument",
+            "measured_group",
+            "modal_unspecified",
+            "unresolved_fragment"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "situation_place_description_open",
+            "spatial_attachment_ambiguous"
+          ]
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "beavers",
+        "question": "Can a family build multiple lodges?"
+      }
+    },
+    {
+      "case": "moon",
+      "question": "Is the mantle likely made of minerals?",
+      "expected_frozen": "supported",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "partial",
+      "answer": {
+        "status": "partial_description",
+        "evidence_band": "partial_ambiguous",
+        "reason": "qualified_source_description",
+        "evidence_level": "source_description",
+        "ambiguous": true,
+        "identity_resolved": false,
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "partial_ambiguous",
+        "restriction_reasons": [
+          "source_nominal_description",
+          "source_qualifier_comparison_open"
+        ],
+        "source_units": [
+          6
+        ]
+      },
+      "actual_english_native_target": {
+        "type": "Atom",
+        "predicate": "unresolved_fragment",
+        "roles": [
+          [
+            "content",
+            {
+              "type": "Atom",
+              "predicate": "composed_of",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Ref",
+                    "name": "minerals",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "mantle",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "reason",
+            "predicate_phrase_modifier_scope"
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "mantle",
+              "sort": "kind"
+            }
+          ],
+          [
+            "surface",
+            "likely"
+          ]
+        ]
+      },
+      "observation": "New ambiguous qualified partial answer. The original full unit now retains seven native alternatives with composed_of, illustrated minerals, nested relative composition, and an unresolved oxygen-atoms operand. Most-likely versus likely remains an explicit unknown qualifier comparison; matches_description is null and identity_resolved is false. No unqualified material proof is licensed.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 5,
+          "source": "The mantle extends from the top of the partially molten layer to the bottom of the Moon's crust.",
+          "gaps": [
+            "unknown_action:extends",
+            "unresolved_fragment:marked_argument_attachment",
+            "unresolved_fragment:nested_nominal_relation_open",
+            "unresolved_fragment:nested_nominal_relation_open"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "marked_argument",
+            "possessed",
+            "restricted",
+            "unresolved_action",
+            "unresolved_fragment"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "extends",
+            "marked_argument_attachment",
+            "nested_nominal_relation_open"
+          ]
+        },
+        {
+          "index": 6,
+          "source": "It is most likely made of minerals like olivine and pyroxene, which are made up of magnesium, iron, silicon, and oxygen atoms.",
+          "gaps": [
+            "relative_subject_scope_unresolved"
+          ],
+          "native_graphs": 7,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "collection",
+            "composed_of",
+            "illustrated",
+            "illustration",
+            "member",
+            "restricted",
+            "unresolved_fragment",
+            "unresolved_nominal"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "oxygen atoms",
+            "predicate_phrase_modifier_scope"
+          ]
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "moon",
+        "question": "Is the mantle likely made of minerals?"
+      }
+    },
+    {
+      "case": "rabbit",
+      "question": "May Peter go into the garden?",
+      "expected_frozen": "denied",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": false,
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": null,
+      "observation": "Original long quotation remains uncomposed (possessive_scope_unresolved). Basic attributed permission works in the fresh diagnostic, but the speaker/addressee/group-member/prohibition chain in this passage remains missing.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 0,
+          "source": "Once upon a time there were four little Rabbits, and their names were— Flopsy, Mopsy, Cotton-tail, and Peter.",
+          "gaps": [
+            "nominal_budget"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "count",
+            "designation",
+            "part_of",
+            "unresolved_fragment"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "collective_context_open"
+          ]
+        },
+        {
+          "index": 2,
+          "source": "'Now my dears,' said old Mrs. Rabbit one morning, 'you may go into the fields or down the lane, but don't go into Mr. McGregor's garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.'",
+          "gaps": [
+            "possessive_scope_unresolved"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "rabbit",
+        "question": "May Peter go into the garden?"
+      }
+    },
+    {
+      "case": "rabbit",
+      "question": "Did Mrs. Rabbit take a basket?",
+      "expected_frozen": "supported",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": false,
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": null,
+      "observation": "The original full old-Mrs.-Rabbit/took/her-umbrella/wood/baker source still has no native graph and reports invalid_kind. Improvements on shorter named-bearer and local-reference constructions do not establish success on this untouched clause.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 4,
+          "source": "Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's.",
+          "gaps": [
+            "invalid_kind"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "rabbit",
+        "question": "Did Mrs. Rabbit take a basket?"
+      }
+    },
+    {
+      "case": "rabbit",
+      "question": "What did Mrs. Rabbit buy?",
+      "expected_frozen": "binding",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": false,
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": null,
+      "observation": "The original bought clause still has no graph and reports missing_reference:living thing. Its controller is not made available by the preceding source; buy/bought semantic and morphological evidence remains an independent dependency.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 4,
+          "source": "Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's.",
+          "gaps": [
+            "invalid_kind"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        },
+        {
+          "index": 5,
+          "source": "She bought a loaf of brown bread and five currant buns.",
+          "gaps": [
+            "missing_reference:living thing"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "rabbit",
+        "question": "What did Mrs. Rabbit buy?"
+      }
+    },
+    {
+      "case": "spending",
+      "question": "Is rent an obligation?",
+      "expected_frozen": "supported",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "no_native_proof",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Atom",
+        "predicate": "isa",
+        "roles": [
+          [
+            "kind",
+            {
+              "type": "Ref",
+              "name": "obligation",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "rent",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "observation": "The unresolved include relation and illustrated examples survive, but they do not supply the requested class edge. Inclusion strength and typical qualification still need native interpretation.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 1,
+          "source": "Obligations typically include things like a mortgage payment or rent, utilities, healthcare, and childcare.",
+          "gaps": [
+            "unknown_action:include"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "illustrated",
+            "illustration",
+            "unresolved_action"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "include"
+          ]
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "spending",
+        "question": "Is rent an obligation?"
+      }
+    },
+    {
+      "case": "spending",
+      "question": "Can a gym membership be a want?",
+      "expected_frozen": "supported",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "no_native_proof",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Atom",
+        "predicate": "modal_unspecified",
+        "roles": [
+          [
+            "content",
+            {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "want",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "gym membership",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "form",
+            "can"
+          ]
+        ]
+      },
+      "observation": "The source keeps may-qualified illustrated examples, including an unknown activity member. The can/classification question is not the same native relation; no silent may-to-can or example-to-universal coercion is applied.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 3,
+          "source": "A want may be something like a gym membership, cable subscription, or buying coffee each morning rather than making it at home.",
+          "gaps": [
+            "unresolved_fragment:example_member_unresolved:example_activity_or_nominal_open"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "illustrated",
+            "illustration",
+            "modal_unspecified",
+            "unresolved_fragment"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "example_member_unresolved:example_activity_or_nominal_open"
+          ]
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "spending",
+        "question": "Can a gym membership be a want?"
+      }
+    },
+    {
+      "case": "spending",
+      "question": "Why should you distinguish wants from obligations?",
+      "expected_frozen": "binding",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": false,
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": null,
+      "observation": "The opening advice still lacks a native graph and the question remains unresolved. Purpose/recommendation structure and shared participants remain unconstructed.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 0,
+          "source": "It’s important to distinguish your needs and obligations from your wants, and to set priorities when it comes to your budget.",
+          "gaps": [
+            "missing_reference:entity"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        },
+        {
+          "index": 4,
+          "source": "Once you’ve broken down your spending habits by needs and obligations, as compared to wants, you can make more informed decisions about where you spend your money.",
+          "gaps": [
+            "nominal_scope_unresolved:once you"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        },
+        {
+          "index": 7,
+          "source": "Knowing what you spend on a monthly basis can help you prioritize so you can pay your bills on time, get control of your debt, and start saving for the future.",
+          "gaps": [
+            "unresolved_fragment:result:speaker_unbound",
+            "unknown_action:prioritize",
+            "unknown_action:spend"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "activity_content",
+            "facilitate",
+            "know",
+            "marked_argument",
+            "selected_content",
+            "unresolved_action",
+            "unresolved_fragment"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "prioritize",
+            "result:speaker_unbound",
+            "spend"
+          ]
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "spending",
+        "question": "Why should you distinguish wants from obligations?"
+      }
+    },
+    {
+      "case": "spending",
+      "question": "What can you cut back on when spending too much?",
+      "expected_frozen": "binding",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": false,
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": null,
+      "observation": "The source retains cutting plus marked attachments; back remains its object and those is unresolved. Particle-action meaning, discourse topic, and question condition remain open.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 5,
+          "source": "Spending too much on wants?",
+          "gaps": [
+            "unresolved_nominal:spending too much on"
+          ],
+          "native_graphs": 0,
+          "scope_open_graphs": 0,
+          "predicates": [],
+          "unresolved_reasons_or_surfaces": []
+        },
+        {
+          "index": 6,
+          "source": "Try cutting back on some of those in the month ahead.",
+          "gaps": [
+            "unknown_action:cutting",
+            "unresolved_fragment:marked_argument_attachment",
+            "unresolved_fragment:marked_operand_unresolved",
+            "unresolved_fragment:marked_operand_unresolved",
+            "unresolved_fragment:nested_nominal_relation_open"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "marked_argument",
+            "unresolved_action",
+            "unresolved_fragment"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "cutting",
+            "marked_argument_attachment",
+            "marked_operand_unresolved",
+            "nested_nominal_relation_open"
+          ]
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "spending",
+        "question": "What can you cut back on when spending too much?"
+      }
+    },
+    {
+      "case": "spending",
+      "question": "Can tracking monthly spending help you pay bills on time?",
+      "expected_frozen": "supported",
+      "m119_literal_grade": "missed",
+      "m120_literal_grade": "missed",
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": false,
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": null,
+      "observation": "The original source retains a scoped known facilitation parent over unknown spend/prioritize meanings, but its result still has speaker_unbound. The tracking/knowing paraphrase and qualified control/goal chain are not established.",
+      "causal_limit": "A parser reason and retained structure locate an observed boundary; they are not alone a complete causal explanation.",
+      "related_units": [
+        {
+          "index": 7,
+          "source": "Knowing what you spend on a monthly basis can help you prioritize so you can pay your bills on time, get control of your debt, and start saving for the future.",
+          "gaps": [
+            "unresolved_fragment:result:speaker_unbound",
+            "unknown_action:prioritize",
+            "unknown_action:spend"
+          ],
+          "native_graphs": 1,
+          "scope_open_graphs": 0,
+          "predicates": [
+            "activity_content",
+            "facilitate",
+            "know",
+            "marked_argument",
+            "selected_content",
+            "unresolved_action",
+            "unresolved_fragment"
+          ],
+          "unresolved_reasons_or_surfaces": [
+            "prioritize",
+            "result:speaker_unbound",
+            "spend"
+          ]
+        }
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "spending",
+        "question": "Can tracking monthly spending help you pay bills on time?"
+      }
+    }
+  ],
+  "m119_authored_remaining": [
+    {
+      "case": "lab_object_coordination",
+      "question": "Does the technician check the sensor?",
+      "expected": "supported",
+      "assessment": {
+        "grade": "missed",
+        "band": "unknown"
+      },
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "no_native_proof",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Atom",
+        "predicate": "check",
+        "roles": [
+          [
+            "object",
+            {
+              "type": "Ref",
+              "name": "sensor",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "scene:mention:f35f6409ef1fb56469d150faec5019e3",
+              "sort": "entity"
+            }
+          ]
+        ]
+      },
+      "remaining_boundary": "Source retains check(subject,collection(sensor,router)); WH returns the whole collection, but a member-specific polar proof needs licensed distributive role semantics. Do not distribute all predicates over collections.",
+      "source": [
+        "A technician checks a sensor and a router in a room. The router is blue. After checking the sensor, the technician writes a report and carries it to a desk."
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "lab_object_coordination",
+        "question": "Does the technician check the sensor?"
+      }
+    },
+    {
+      "case": "lab_object_coordination",
+      "question": "Does the technician check the router?",
+      "expected": "supported",
+      "assessment": {
+        "grade": "missed",
+        "band": "unknown"
+      },
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "no_native_proof",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Atom",
+        "predicate": "check",
+        "roles": [
+          [
+            "object",
+            {
+              "type": "Ref",
+              "name": "router",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "scene:mention:f35f6409ef1fb56469d150faec5019e3",
+              "sort": "entity"
+            }
+          ]
+        ]
+      },
+      "remaining_boundary": "Same collection/member projection dependency as sensor; this is not failed subject resolution or lost source text.",
+      "source": [
+        "A technician checks a sensor and a router in a room. The router is blue. After checking the sensor, the technician writes a report and carries it to a desk."
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "lab_object_coordination",
+        "question": "Does the technician check the router?"
+      }
+    },
+    {
+      "case": "activity_chain",
+      "question": "Can checking the sensor help the technician repair a machine?",
+      "expected": "supported",
+      "assessment": {
+        "grade": "missed",
+        "band": "unknown"
+      },
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Form",
+        "op": "possible",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "facilitate",
+            "roles": [
+              [
+                "effect",
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "machine",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "technician",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "repair"
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Atom",
+                  "predicate": "activity_content",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Form",
+                        "op": "exists",
+                        "args": [
+                          {
+                            "type": "Atom",
+                            "predicate": "check",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Ref",
+                                  "name": "sensor",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Var",
+                                  "name": "@activity:0",
+                                  "sort": "entity"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "var": {
+                          "type": "Var",
+                          "name": "@activity:0",
+                          "sort": "entity"
+                        },
+                        "domain": {
+                          "type": "Ref",
+                          "name": "agent",
+                          "sort": "kind"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "remaining_boundary": "Left activity clause is now supported. Right coordinated clause is retained as an unresolved fragment because its definite sensor reference is unavailable during intra-sentence composition; later query construction can use the completed sensor-kind inventory.",
+      "source": [
+        "Reading a report can help a technician check a sensor, and checking the sensor can help the technician repair a machine. The sensor is blue."
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "activity_chain",
+        "question": "Can checking the sensor help the technician repair a machine?"
+      }
+    },
+    {
+      "case": "conditional_permission_and_negation",
+      "question": "Does the technician open the gate?",
+      "expected": "denied",
+      "assessment": {
+        "grade": "missed",
+        "band": "unknown"
+      },
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": false,
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": null,
+      "remaining_boundary": "The only earlier gate introduction is inside a conditional/modal clause. The later negative definite reference is unresolved; manufacturing a factual gate witness would violate the source scope. This ordinary-language target requires scoped descriptive-reference handling.",
+      "source": [
+        "If a driver checks a vehicle, the driver may open a gate. The driver has a bag. A technician has a key. The technician does not open the gate."
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "conditional_permission_and_negation",
+        "question": "Does the technician open the gate?"
+      }
+    },
+    {
+      "case": "unknown_purchase_list",
+      "question": "What did the shopkeeper buy?",
+      "expected": "binding",
+      "assessment": {
+        "grade": "missed_binding",
+        "band": "unknown",
+        "observed_labels": [],
+        "native_values": []
+      },
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "unresolved_action",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "any"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:6342b53dc7da99f3713a185edd17fc85",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "surface",
+                "buy"
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "remaining_boundary": "Bought roles and object list are retained, but buy has no evidence-backed irregular link to bought. The unknown source relation is not a known purchase primitive.",
+      "source": [
+        "A shopkeeper bought a basket and a bag at a market. The basket is brown."
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "unknown_purchase_list",
+        "question": "What did the shopkeeper buy?"
+      }
+    },
+    {
+      "case": "expository_inclusion_activity",
+      "question": "Is a lamp a supply?",
+      "expected": "supported",
+      "assessment": {
+        "grade": "missed",
+        "band": "unknown"
+      },
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "no_native_proof",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Atom",
+        "predicate": "isa",
+        "roles": [
+          [
+            "kind",
+            {
+              "type": "Ref",
+              "name": "supply",
+              "sort": "kind"
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "lamp",
+              "sort": "kind"
+            }
+          ]
+        ]
+      },
+      "remaining_boundary": "Modified supplies subject and unknown include are not fully composed. The question decodes class-level isa, whose strength needs examination before deriving it from illustrative examples.",
+      "source": [
+        "Necessary supplies include items such as a rope and a lamp. A lamp may be a light source, while a rope can help a worker lift a box. The box is red."
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "expository_inclusion_activity",
+        "question": "Is a lamp a supply?"
+      }
+    },
+    {
+      "case": "expository_inclusion_activity",
+      "question": "Can a rope help a worker lift a box?",
+      "expected": "supported",
+      "assessment": {
+        "grade": "missed",
+        "band": "unknown"
+      },
+      "answer": {
+        "status": "unknown",
+        "evidence_band": "unknown",
+        "reason": "query_meaning_open",
+        "evidence_level": "open",
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "unknown",
+        "restriction_reasons": [],
+        "source_units": []
+      },
+      "actual_english_native_target": {
+        "type": "Form",
+        "op": "possible",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "facilitate",
+            "roles": [
+              [
+                "effect",
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "worker",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "lift"
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "rope",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "remaining_boundary": "Source retains a while construction around modal clauses. A contrastive-while interpretation could expose the independent capability; generic projection from every temporal/conditional while is unsafe. Lift also remains unresolved.",
+      "source": [
+        "Necessary supplies include items such as a rope and a lamp. A lamp may be a light source, while a rope can help a worker lift a box. The box is red."
+      ],
+      "full_evidence": {
+        "file": "prose120_m120.json",
+        "case": "expository_inclusion_activity",
+        "question": "Can a rope help a worker lift a box?"
+      }
+    }
+  ],
+  "fresh_qualified_answers": [
+    {
+      "case": "animal_controller_continuation",
+      "question": "Does the dog carry the basket?",
+      "assessment": {
+        "grade": "probable_supported",
+        "band": "probable_supported"
+      },
+      "answer": {
+        "status": "probable",
+        "evidence_band": "probable_supported",
+        "evidence_level": "conditional_hypothesis",
+        "support_verified": true,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "probable_supported",
+        "restriction_reasons": [],
+        "source_units": [
+          1
+        ]
+      },
+      "boundary": "The answer remains a conditional hypothesis rather than native proof.",
+      "source": [
+        "A dog has a basket. He carries the basket to a garden. The basket is blue."
+      ]
+    },
+    {
+      "case": "animal_controller_continuation",
+      "question": "Where does the dog carry the basket?",
+      "assessment": {
+        "grade": "probable_binding",
+        "band": "probable_supported",
+        "observed_labels": [
+          "garden"
+        ],
+        "native_values": [
+          {
+            "type": "Ref",
+            "name": "scene:mention:dd4f2f52c41c771b6e76b8e95f6e19e8",
+            "sort": "entity"
+          }
+        ]
+      },
+      "answer": {
+        "status": "probable",
+        "evidence_band": "probable_supported",
+        "evidence_level": "conditional_hypothesis",
+        "support_verified": true,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "probable_supported",
+        "restriction_reasons": [],
+        "source_units": [
+          1
+        ]
+      },
+      "boundary": "The answer remains a conditional hypothesis rather than native proof.",
+      "source": [
+        "A dog has a basket. He carries the basket to a garden. The basket is blue."
+      ]
+    },
+    {
+      "case": "named_controller_continuation",
+      "question": "Does Mrs. Finch carry the bag?",
+      "assessment": {
+        "grade": "probable_supported",
+        "band": "probable_supported"
+      },
+      "answer": {
+        "status": "probable",
+        "evidence_band": "probable_supported",
+        "evidence_level": "conditional_hypothesis",
+        "support_verified": true,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "probable_supported",
+        "restriction_reasons": [],
+        "source_units": [
+          1
+        ]
+      },
+      "boundary": "The answer remains a conditional hypothesis rather than native proof.",
+      "source": [
+        "Mrs. Finch has a bag. She carries the bag to a room, and the bag is cold."
+      ]
+    },
+    {
+      "case": "named_controller_continuation",
+      "question": "Where does Mrs. Finch carry the bag?",
+      "assessment": {
+        "grade": "probable_binding",
+        "band": "probable_supported",
+        "observed_labels": [
+          "room"
+        ],
+        "native_values": [
+          {
+            "type": "Ref",
+            "name": "scene:mention:914da8eee523f87b028580bed4c72da8",
+            "sort": "entity"
+          }
+        ]
+      },
+      "answer": {
+        "status": "probable",
+        "evidence_band": "probable_supported",
+        "evidence_level": "conditional_hypothesis",
+        "support_verified": true,
+        "strict_query_reason": "no_native_proof",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "probable_supported",
+        "restriction_reasons": [],
+        "source_units": [
+          1
+        ]
+      },
+      "boundary": "The answer remains a conditional hypothesis rather than native proof.",
+      "source": [
+        "Mrs. Finch has a bag. She carries the bag to a room, and the bag is cold."
+      ]
+    },
+    {
+      "case": "epistemic_material_relative",
+      "question": "Is the shell likely made of minerals?",
+      "assessment": {
+        "grade": "partial_supported",
+        "band": "partial_matching"
+      },
+      "answer": {
+        "status": "partial_description",
+        "evidence_band": "partial_matching",
+        "reason": "qualified_source_description",
+        "evidence_level": "source_description",
+        "matches_description": true,
+        "ambiguous": false,
+        "identity_resolved": true,
+        "support_verified": false,
+        "strict_query_reason": "query_meaning_open",
+        "native_target_available": true,
+        "same_native_query_evidence_band": "partial_matching",
+        "restriction_reasons": [
+          "source_nominal_description"
+        ],
+        "source_units": [
+          1
+        ]
+      },
+      "boundary": "Matching qualified source description with the unknown epistemic modifier and relative restriction preserved; not an unqualified fact.",
+      "source": [
+        "A rock has a shell. The shell is likely made of minerals that are cold. The rock is blue."
+      ]
+    }
+  ],
+  "evaluation_caveats": [
+    "External verified positives remain six; the newly recovered Moon answer is ambiguous partial description, not verified support.",
+    "M119 authored main results remain 26 verified, two matching partial, seven missed.",
+    "Fresh positives are fifteen verified, four probable, one matching partial; none are unknown, but five remain qualified.",
+    "Legacy33 controls and fresh13 controls have no positive readout. Twelve legacy and one fresh control still have query_meaning_open.",
+    "Four lifecycle controls also avoid positive readout; two are query-open after the source is withdrawn.",
+    "Six manual native controls are separate scope checks, not English successes; all three focal source units now retain native graphs.",
+    "Literal beaver-purpose string-grading mismatch is unchanged.",
+    "Manifests are frozen development diagnostics; baseline observations informed implementation."
+  ]
+}

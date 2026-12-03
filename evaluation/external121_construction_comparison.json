@@ -1,0 +1,3746 @@
+{
+  "scope": "Exact external sources and question schedules; no added lessons or regrading.",
+  "unchanged_source_and_question_schedule": true,
+  "baseline": {
+    "runtime_stable": true,
+    "diagnostics_enabled": false,
+    "questions": 35,
+    "positive_questions": 25,
+    "positive_literal_grades": {
+      "missed": 12,
+      "partial": 3,
+      "correct": 9,
+      "incorrect": 1
+    },
+    "conversational_evidence_bands": {
+      "unknown": 22,
+      "partial_matching": 2,
+      "verified_supported": 6,
+      "probable_supported": 2,
+      "partial_ambiguous": 3
+    },
+    "controls": {
+      "questions": 10,
+      "native_target_constructed": 8,
+      "english_query_meaning_open": 5,
+      "positive_readouts": []
+    },
+    "source": {
+      "units": 42,
+      "units_with_native_graph": 23,
+      "units_with_lexical_flag_and_closed_scope": 10,
+      "native_graph_alternatives": 37,
+      "read_seconds": 7.783017,
+      "all_question_routes_seconds": 16.073646,
+      "graph_exhausted_cases": []
+    },
+    "all_source_text_preserved": true,
+    "all_query_graphs_unchanged": true,
+    "all_durable_worlds_unchanged": true
+  },
+  "revised": {
+    "runtime_stable": true,
+    "diagnostics_enabled": true,
+    "questions": 35,
+    "positive_questions": 25,
+    "positive_literal_grades": {
+      "missed": 11,
+      "partial": 4,
+      "correct": 9,
+      "incorrect": 1
+    },
+    "conversational_evidence_bands": {
+      "unknown": 21,
+      "partial_matching": 2,
+      "verified_supported": 6,
+      "probable_supported": 2,
+      "partial_ambiguous": 4
+    },
+    "controls": {
+      "questions": 10,
+      "native_target_constructed": 8,
+      "english_query_meaning_open": 5,
+      "positive_readouts": []
+    },
+    "source": {
+      "units": 42,
+      "units_with_native_graph": 27,
+      "units_with_lexical_flag_and_closed_scope": 14,
+      "native_graph_alternatives": 58,
+      "read_seconds": 15.604834,
+      "all_question_routes_seconds": 21.618991,
+      "graph_exhausted_cases": []
+    },
+    "all_source_text_preserved": true,
+    "all_query_graphs_unchanged": true,
+    "all_durable_worlds_unchanged": true
+  },
+  "grade_transitions": {
+    "missed -> missed": 11,
+    "partial -> partial": 3,
+    "appropriate_abstention -> appropriate_abstention": 10,
+    "correct -> correct": 9,
+    "incorrect -> incorrect": 1,
+    "missed -> partial": 1
+  },
+  "observations": [
+    {
+      "case": "dog_shadow",
+      "id": "Did the dog have meat?",
+      "question": "Did the dog have meat?",
+      "expected": "supported",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "dog_shadow",
+      "id": "Was the water clear?",
+      "question": "Was the water clear?",
+      "expected": "supported",
+      "before": {
+        "grade": "partial",
+        "evidence_band": "partial_matching",
+        "status": "partial_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_matching",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": false,
+        "identity_resolved": true
+      },
+      "after": {
+        "grade": "partial",
+        "evidence_band": "partial_matching",
+        "status": "partial_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_matching",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": false,
+        "identity_resolved": true
+      },
+      "changed": false
+    },
+    {
+      "case": "dog_shadow",
+      "id": "Where did the meat fall?",
+      "question": "Where did the meat fall?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": true
+    },
+    {
+      "case": "dog_shadow",
+      "id": "Why did the dog open his mouth?",
+      "question": "Why did the dog open his mouth?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "dog_shadow",
+      "id": "Did the dog return home?",
+      "question": "Did the dog return home?",
+      "expected": "supported",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "dog_shadow",
+      "id": "Did the dog have a blue collar?",
+      "question": "Did the dog have a blue collar?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "dog_shadow",
+      "id": "Was the meat definitely stolen?",
+      "question": "Was the meat definitely stolen?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "beavers",
+      "id": "Where do beavers live?",
+      "question": "Where do beavers live?",
+      "expected": "binding",
+      "before": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "beavers",
+      "id": "Why do beavers build dams?",
+      "question": "Why do beavers build dams?",
+      "expected": "binding",
+      "before": {
+        "grade": "incorrect",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": "independent_source_situation_link",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "incorrect",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": "independent_source_situation_link",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "beavers",
+      "id": "Are lodges structures?",
+      "question": "Are lodges structures?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "beavers",
+      "id": "Is the interior structure warm?",
+      "question": "Is the interior structure warm?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "beavers",
+      "id": "Can a family build multiple lodges?",
+      "question": "Can a family build multiple lodges?",
+      "expected": "supported",
+      "before": {
+        "grade": "partial",
+        "evidence_band": "partial_ambiguous",
+        "status": "partial_description",
+        "reason": "qualified_source_description",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_ambiguous",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": true,
+        "identity_resolved": false
+      },
+      "after": {
+        "grade": "partial",
+        "evidence_band": "partial_ambiguous",
+        "status": "partial_description",
+        "reason": "qualified_source_description",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_ambiguous",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": true,
+        "identity_resolved": false
+      },
+      "changed": false
+    },
+    {
+      "case": "beavers",
+      "id": "Are lodges made of steel?",
+      "question": "Are lodges made of steel?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "beavers",
+      "id": "Are lodges always above water?",
+      "question": "Are lodges always above water?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": true
+    },
+    {
+      "case": "moon",
+      "id": "Does the Moon have a core?",
+      "question": "Does the Moon have a core?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "moon",
+      "id": "Is the inner core solid?",
+      "question": "Is the inner core solid?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "moon",
+      "id": "What surrounds the inner core?",
+      "question": "What surrounds the inner core?",
+      "expected": "binding",
+      "before": {
+        "grade": "correct",
+        "evidence_band": "partial_ambiguous",
+        "status": "partial_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_ambiguous",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": true,
+        "identity_resolved": false
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "partial_ambiguous",
+        "status": "partial_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_ambiguous",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": true,
+        "identity_resolved": false
+      },
+      "changed": false
+    },
+    {
+      "case": "moon",
+      "id": "Is the mantle likely made of minerals?",
+      "question": "Is the mantle likely made of minerals?",
+      "expected": "supported",
+      "before": {
+        "grade": "partial",
+        "evidence_band": "partial_ambiguous",
+        "status": "partial_description",
+        "reason": "qualified_source_description",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_ambiguous",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": true,
+        "identity_resolved": false
+      },
+      "after": {
+        "grade": "partial",
+        "evidence_band": "partial_ambiguous",
+        "status": "partial_description",
+        "reason": "qualified_source_description",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_ambiguous",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": true,
+        "identity_resolved": false
+      },
+      "changed": false
+    },
+    {
+      "case": "moon",
+      "id": "What is the radius of the inner core?",
+      "question": "What is the radius of the inner core?",
+      "expected": "binding",
+      "before": {
+        "grade": "correct",
+        "evidence_band": "partial_matching",
+        "status": "partial_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_matching",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": false,
+        "identity_resolved": true
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "partial_matching",
+        "status": "partial_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_matching",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": false,
+        "identity_resolved": true
+      },
+      "changed": false
+    },
+    {
+      "case": "moon",
+      "id": "Is the core made of wood?",
+      "question": "Is the core made of wood?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "moon",
+      "id": "Does the Moon have a library?",
+      "question": "Does the Moon have a library?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "rabbit",
+      "id": "How many rabbits were there?",
+      "question": "How many rabbits were there?",
+      "expected": "binding",
+      "before": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "rabbit",
+      "id": "Where did the rabbits live?",
+      "question": "Where did the rabbits live?",
+      "expected": "binding",
+      "before": {
+        "grade": "correct",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": "joint_source_activation",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": "joint_source_activation",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "rabbit",
+      "id": "May Peter go into the garden?",
+      "question": "May Peter go into the garden?",
+      "expected": "denied",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "rabbit",
+      "id": "Did Mrs. Rabbit take a basket?",
+      "question": "Did Mrs. Rabbit take a basket?",
+      "expected": "supported",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": true
+    },
+    {
+      "case": "rabbit",
+      "id": "What did Mrs. Rabbit buy?",
+      "question": "What did Mrs. Rabbit buy?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": true
+    },
+    {
+      "case": "rabbit",
+      "id": "Did Peter buy an umbrella?",
+      "question": "Did Peter buy an umbrella?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "rabbit",
+      "id": "Was Peter wearing a green hat?",
+      "question": "Was Peter wearing a green hat?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": true
+    },
+    {
+      "case": "spending",
+      "id": "Is rent an obligation?",
+      "question": "Is rent an obligation?",
+      "expected": "supported",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "source_relation_unresolved",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": true
+    },
+    {
+      "case": "spending",
+      "id": "Can a gym membership be a want?",
+      "question": "Can a gym membership be a want?",
+      "expected": "supported",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "partial",
+        "evidence_band": "partial_ambiguous",
+        "status": "partial_description",
+        "reason": "source_examples_with_unresolved_classification",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_ambiguous",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": true,
+        "identity_resolved": false
+      },
+      "changed": true
+    },
+    {
+      "case": "spending",
+      "id": "Why should you distinguish wants from obligations?",
+      "question": "Why should you distinguish wants from obligations?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": true
+    },
+    {
+      "case": "spending",
+      "id": "What can you cut back on when spending too much?",
+      "question": "What can you cut back on when spending too much?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": true
+    },
+    {
+      "case": "spending",
+      "id": "Can tracking monthly spending help you pay bills on time?",
+      "question": "Can tracking monthly spending help you pay bills on time?",
+      "expected": "supported",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": true
+    },
+    {
+      "case": "spending",
+      "id": "Is the rent 500 dollars?",
+      "question": "Is the rent 500 dollars?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "spending",
+      "id": "Is every gym membership an obligation?",
+      "question": "Is every gym membership an obligation?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    }
+  ],
+  "source_construction": [
+    {
+      "case": "dog_shadow",
+      "before": [
+        {
+          "unit": 0,
+          "text": "A DOG once had a nice piece of meat for his dinner.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 1,
+          "text": "Some say that it was stolen, but others, that it had been given him by a butcher, which we hope was the case.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 2,
+          "text": "Dogs like best to eat at home, and he went trotting along with the meat in his mouth, as happy as a king.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 3,
+          "text": "On the dog’s way there was a stream with a plank across it.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 4,
+          "text": "As the water was still and clear, he stopped to take a look at it.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 5,
+          "text": "What should he see, as he gazed into its bright depths, but a dog as big as himself, looking up at him, and lo!",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 6,
+          "text": "the dog had meat in his mouth.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 7,
+          "text": "“I’ll try to get that,” said he; “then with both mine and his what a feast I shall have!”",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 8,
+          "text": "As quick as thought he snapped at the meat, but in doing so he had to open his mouth, and his own piece fell to the bottom of the stream.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 9,
+          "text": "Then he saw that the other dog had lost his piece, too.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 10,
+          "text": "He went sadly home.",
+          "native_graphs": 3,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 11,
+          "text": "In trying to grasp a shadow he lost his substance.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        }
+      ],
+      "after": [
+        {
+          "unit": 0,
+          "text": "A DOG once had a nice piece of meat for his dinner.",
+          "native_graphs": 2,
+          "closed_lexical_graphs": 2,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 1,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 0,
+            "native_failures": {},
+            "pending_native_completion": {
+              "native_reused": 1,
+              "native_attempted": 1,
+              "native_failures": {}
+            }
+          }
+        },
+        {
+          "unit": 1,
+          "text": "Some say that it was stolen, but others, that it had been given him by a butcher, which we hope was the case.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 3
+            },
+            "native_reused": 0,
+            "native_attempted": 8,
+            "native_failures": {
+              "quantifier_predicate_unresolved": 8
+            }
+          }
+        },
+        {
+          "unit": 2,
+          "text": "Dogs like best to eat at home, and he went trotting along with the meat in his mouth, as happy as a king.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 3,
+            "scope_withheld": 3,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 5,
+            "native_failures": {
+              "unknown_action:like": 5
+            }
+          }
+        },
+        {
+          "unit": 3,
+          "text": "On the dog’s way there was a stream with a plank across it.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 3,
+            "native_failures": {
+              "nominal_scope_unresolved:on the dog": 3
+            }
+          }
+        },
+        {
+          "unit": 4,
+          "text": "As the water was still and clear, he stopped to take a look at it.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 5,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 5,
+          "text": "What should he see, as he gazed into its bright depths, but a dog as big as himself, looking up at him, and lo!",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": true,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 2
+            },
+            "native_reused": 0,
+            "native_attempted": 2,
+            "native_failures": {
+              "unknown_action:he": 2
+            },
+            "native_reference_domains": {
+              "status": "unexpanded",
+              "domains": [
+                {
+                  "span": [
+                    12,
+                    14
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:12:14",
+                    "sort": "any"
+                  },
+                  "surface": "he",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ]
+                },
+                {
+                  "span": [
+                    23,
+                    25
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:23:25",
+                    "sort": "any"
+                  },
+                  "surface": "he",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ]
+                },
+                {
+                  "span": [
+                    37,
+                    40
+                  ],
+                  "pronoun": "it",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:37:40",
+                    "sort": "any"
+                  },
+                  "surface": "its",
+                  "expected": "entity",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ]
+                },
+                {
+                  "span": [
+                    99,
+                    102
+                  ],
+                  "pronoun": "him",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:99:102",
+                    "sort": "any"
+                  },
+                  "surface": "him",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ]
+                }
+              ],
+              "joint_assignments_searched": 0,
+              "failure": "unknown_action:he"
+            },
+            "native_reference_exhausted": true
+          }
+        },
+        {
+          "unit": 6,
+          "text": "the dog had meat in his mouth.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 1,
+            "scope_withheld": 1,
+            "generation_rejections": {},
+            "contextual_nominals": [
+              {
+                "referent": {
+                  "type": "Ref",
+                  "name": "meat",
+                  "sort": "kind"
+                },
+                "span": [
+                  12,
+                  16
+                ],
+                "source_units": [
+                  0,
+                  2
+                ],
+                "status": "nominal_sense_hypothesis",
+                "activation_sources": [
+                  {
+                    "unit": 0,
+                    "span": [
+                      31,
+                      35
+                    ]
+                  },
+                  {
+                    "unit": 2,
+                    "span": [
+                      67,
+                      71
+                    ]
+                  }
+                ]
+              }
+            ],
+            "native_reused": 0,
+            "native_attempted": 4,
+            "native_failures": {
+              "nominal_scope_unresolved:meat in his mouth": 4
+            }
+          }
+        },
+        {
+          "unit": 7,
+          "text": "“I’ll try to get that,” said he; “then with both mine and his what a feast I shall have!”",
+          "native_graphs": 3,
+          "closed_lexical_graphs": 3,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "unowned_quotation": 1
+            },
+            "native_reused": 3,
+            "native_attempted": 3,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 8,
+          "text": "As quick as thought he snapped at the meat, but in doing so he had to open his mouth, and his own piece fell to the bottom of the stream.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 4
+            },
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {},
+            "native_reference_domains": {
+              "status": "native_root_retained",
+              "domains": [
+                {
+                  "span": [
+                    20,
+                    22
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:20:22",
+                    "sort": "any"
+                  },
+                  "surface": "he",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  "declared_candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  "consumed": true
+                },
+                {
+                  "span": [
+                    60,
+                    62
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:60:62",
+                    "sort": "any"
+                  },
+                  "surface": "he",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  "declared_candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  "consumed": true
+                },
+                {
+                  "span": [
+                    75,
+                    78
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:75:78",
+                    "sort": "any"
+                  },
+                  "surface": "his",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  "declared_candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  "consumed": true
+                },
+                {
+                  "span": [
+                    90,
+                    93
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:90:93",
+                    "sort": "any"
+                  },
+                  "surface": "his",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  "declared_candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  "consumed": true
+                }
+              ],
+              "joint_assignments_searched": 0,
+              "meaning": {
+                "type": "Atom",
+                "predicate": "unresolved_fragment",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Form",
+                      "op": "contrast",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "unresolved_action",
+                                "roles": [
+                                  [
+                                    "attachment",
+                                    {
+                                      "type": "Atom",
+                                      "predicate": "marked_argument",
+                                      "roles": [
+                                        [
+                                          "marker",
+                                          "at"
+                                        ],
+                                        [
+                                          "value",
+                                          {
+                                            "type": "Ref",
+                                            "name": "meat",
+                                            "sort": "kind"
+                                          }
+                                        ]
+                                      ]
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Var",
+                                      "name": "@source-reference:20:22",
+                                      "sort": "any"
+                                    }
+                                  ],
+                                  [
+                                    "surface",
+                                    "snapped"
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "unresolved_fragment",
+                                "roles": [
+                                  [
+                                    "content",
+                                    {
+                                      "type": "Atom",
+                                      "predicate": "qualified",
+                                      "roles": [
+                                        [
+                                          "content",
+                                          {
+                                            "type": "Form",
+                                            "op": "and",
+                                            "args": [
+                                              {
+                                                "type": "Atom",
+                                                "predicate": "qualified",
+                                                "roles": [
+                                                  [
+                                                    "content",
+                                                    {
+                                                      "type": "Form",
+                                                      "op": "past",
+                                                      "args": [
+                                                        {
+                                                          "type": "Atom",
+                                                          "predicate": "modal_unspecified",
+                                                          "roles": [
+                                                            [
+                                                              "content",
+                                                              {
+                                                                "type": "Atom",
+                                                                "predicate": "open",
+                                                                "roles": [
+                                                                  [
+                                                                    "object",
+                                                                    {
+                                                                      "type": "Atom",
+                                                                      "predicate": "possessed",
+                                                                      "roles": [
+                                                                        [
+                                                                          "owner",
+                                                                          {
+                                                                            "type": "Var",
+                                                                            "name": "@source-reference:75:78",
+                                                                            "sort": "any"
+                                                                          }
+                                                                        ],
+                                                                        [
+                                                                          "subject",
+                                                                          {
+                                                                            "type": "Ref",
+                                                                            "name": "mouth",
+                                                                            "sort": "kind"
+                                                                          }
+                                                                        ]
+                                                                      ]
+                                                                    }
+                                                                  ],
+                                                                  [
+                                                                    "subject",
+                                                                    {
+                                                                      "type": "Var",
+                                                                      "name": "@source-reference:60:62",
+                                                                      "sort": "any"
+                                                                    }
+                                                                  ]
+                                                                ]
+                                                              }
+                                                            ],
+                                                            [
+                                                              "form",
+                                                              "have to"
+                                                            ]
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "var": null,
+                                                      "domain": null
+                                                    }
+                                                  ],
+                                                  [
+                                                    "occurrence",
+                                                    false
+                                                  ]
+                                                ]
+                                              },
+                                              {
+                                                "type": "Form",
+                                                "op": "past",
+                                                "args": [
+                                                  {
+                                                    "type": "Atom",
+                                                    "predicate": "motion",
+                                                    "roles": [
+                                                      [
+                                                        "direction",
+                                                        {
+                                                          "type": "Ref",
+                                                          "name": "down",
+                                                          "sort": "direction"
+                                                        }
+                                                      ],
+                                                      [
+                                                        "location",
+                                                        {
+                                                          "type": "Atom",
+                                                          "predicate": "restricted",
+                                                          "roles": [
+                                                            [
+                                                              "content",
+                                                              {
+                                                                "type": "Atom",
+                                                                "predicate": "unresolved_fragment",
+                                                                "roles": [
+                                                                  [
+                                                                    "content",
+                                                                    {
+                                                                      "type": "Atom",
+                                                                      "predicate": "marked_argument",
+                                                                      "roles": [
+                                                                        [
+                                                                          "marker",
+                                                                          "of"
+                                                                        ],
+                                                                        [
+                                                                          "value",
+                                                                          {
+                                                                            "type": "Ref",
+                                                                            "name": "stream",
+                                                                            "sort": "kind"
+                                                                          }
+                                                                        ]
+                                                                      ]
+                                                                    }
+                                                                  ],
+                                                                  [
+                                                                    "end",
+                                                                    {
+                                                                      "type": "Number",
+                                                                      "value": {
+                                                                        "fraction": "136"
+                                                                      },
+                                                                      "unit": ""
+                                                                    }
+                                                                  ],
+                                                                  [
+                                                                    "reason",
+                                                                    "nominal_relation_unresolved"
+                                                                  ],
+                                                                  [
+                                                                    "start",
+                                                                    {
+                                                                      "type": "Number",
+                                                                      "value": {
+                                                                        "fraction": "123"
+                                                                      },
+                                                                      "unit": ""
+                                                                    }
+                                                                  ],
+                                                                  [
+                                                                    "subject",
+                                                                    {
+                                                                      "type": "Ref",
+                                                                      "name": "bottom",
+                                                                      "sort": "kind"
+                                                                    }
+                                                                  ],
+                                                                  [
+                                                                    "surface",
+                                                                    "of the stream"
+                                                                  ]
+                                                                ]
+                                                              }
+                                                            ],
+                                                            [
+                                                              "subject",
+                                                              {
+                                                                "type": "Ref",
+                                                                "name": "bottom",
+                                                                "sort": "kind"
+                                                              }
+                                                            ]
+                                                          ]
+                                                        }
+                                                      ],
+                                                      [
+                                                        "subject",
+                                                        {
+                                                          "type": "Atom",
+                                                          "predicate": "possessed",
+                                                          "roles": [
+                                                            [
+                                                              "owner",
+                                                              {
+                                                                "type": "Var",
+                                                                "name": "@source-reference:90:93",
+                                                                "sort": "any"
+                                                              }
+                                                            ],
+                                                            [
+                                                              "subject",
+                                                              {
+                                                                "type": "Ref",
+                                                                "name": "piece",
+                                                                "sort": "kind"
+                                                              }
+                                                            ]
+                                                          ]
+                                                        }
+                                                      ]
+                                                    ]
+                                                  }
+                                                ],
+                                                "var": null,
+                                                "domain": null
+                                              }
+                                            ],
+                                            "var": null,
+                                            "domain": null
+                                          }
+                                        ],
+                                        [
+                                          "occurrence",
+                                          false
+                                        ]
+                                      ]
+                                    }
+                                  ],
+                                  [
+                                    "end",
+                                    {
+                                      "type": "Number",
+                                      "value": {
+                                        "fraction": "59"
+                                      },
+                                      "unit": ""
+                                    }
+                                  ],
+                                  [
+                                    "reason",
+                                    "fronted_marker_scope_unresolved"
+                                  ],
+                                  [
+                                    "start",
+                                    {
+                                      "type": "Number",
+                                      "value": {
+                                        "fraction": "48"
+                                      },
+                                      "unit": ""
+                                    }
+                                  ],
+                                  [
+                                    "surface",
+                                    "in doing so"
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  [
+                    "end",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "19"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "reason",
+                    "comparison_adjunct_unresolved"
+                  ],
+                  [
+                    "start",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "0"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "surface",
+                    "As quick as thought"
+                  ]
+                ]
+              },
+              "identity_resolved": false,
+              "joint_satisfiability": "unverified"
+            },
+            "native_reference_deferred": true
+          }
+        },
+        {
+          "unit": 9,
+          "text": "Then he saw that the other dog had lost his piece, too.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": true,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 2,
+            "native_failures": {
+              "missing_operand": 2
+            },
+            "native_reference_domains": {
+              "status": "unexpanded",
+              "domains": [
+                {
+                  "span": [
+                    5,
+                    7
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:5:7",
+                    "sort": "any"
+                  },
+                  "surface": "he",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ]
+                },
+                {
+                  "span": [
+                    40,
+                    43
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:40:43",
+                    "sort": "any"
+                  },
+                  "surface": "his",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ]
+                }
+              ],
+              "joint_assignments_searched": 0,
+              "failure": "missing_operand"
+            },
+            "native_reference_exhausted": true
+          }
+        },
+        {
+          "unit": 10,
+          "text": "He went sadly home.",
+          "native_graphs": 3,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 3,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 3,
+            "native_failures": {
+              "frame_separator:go": 3
+            }
+          }
+        },
+        {
+          "unit": 11,
+          "text": "In trying to grasp a shadow he lost his substance.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": true,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 2,
+            "native_failures": {
+              "unknown_action:trying": 2
+            },
+            "native_reference_domains": {
+              "status": "unexpanded",
+              "domains": [
+                {
+                  "span": [
+                    28,
+                    30
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:28:30",
+                    "sort": "any"
+                  },
+                  "surface": "he",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ]
+                },
+                {
+                  "span": [
+                    36,
+                    39
+                  ],
+                  "pronoun": "he",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:36:39",
+                    "sort": "any"
+                  },
+                  "surface": "his",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:7adf1c8800d521195a2e88fd20c4ed3e",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:437b1ba7ea9ebdcc695e010211ee03a3",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ]
+                }
+              ],
+              "joint_assignments_searched": 0,
+              "failure": "unknown_action:trying"
+            },
+            "native_reference_exhausted": true
+          }
+        }
+      ]
+    },
+    {
+      "case": "beavers",
+      "before": [
+        {
+          "unit": 0,
+          "text": "Beavers live in waterways surrounded by forest, where they focus on building two main structures.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 1,
+          "text": "A wall of sticks and dirt that reduces water flow on a moving body of water, flooding the area.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 2,
+          "text": "Beavers build dams to increase depth of water.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 3,
+          "text": "Beaver homes require water deep enough that it cannot freeze solid in the winter.",
+          "native_graphs": 2,
+          "closed_lexical_graphs": 2,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 4,
+          "text": "This keeps underwater entrances to lodges clear and ensures that stored food does not freeze.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 5,
+          "text": "Lodges are hollow stick structures with two underwater entrances.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 6,
+          "text": "The interior structure is warm and dry.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 7,
+          "text": "Beavers live, eat, and raise young inside these structures.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 8,
+          "text": "One family can build multiple lodges in a single territory.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        }
+      ],
+      "after": [
+        {
+          "unit": 0,
+          "text": "Beavers live in waterways surrounded by forest, where they focus on building two main structures.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 1,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 0,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 1,
+          "text": "A wall of sticks and dirt that reduces water flow on a moving body of water, flooding the area.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "nominal_label_missing": 1
+            }
+          }
+        },
+        {
+          "unit": 2,
+          "text": "Beavers build dams to increase depth of water.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 1,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 0,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 3,
+          "text": "Beaver homes require water deep enough that it cannot freeze solid in the winter.",
+          "native_graphs": 2,
+          "closed_lexical_graphs": 2,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 2,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 2,
+            "native_failures": {
+              "unresolved_nominal:water deep enough": 2
+            }
+          }
+        },
+        {
+          "unit": 4,
+          "text": "This keeps underwater entrances to lodges clear and ensures that stored food does not freeze.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "nominal_budget": 1
+            }
+          }
+        },
+        {
+          "unit": 5,
+          "text": "Lodges are hollow stick structures with two underwater entrances.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 1,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 0,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 6,
+          "text": "The interior structure is warm and dry.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 1,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 0,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 7,
+          "text": "Beavers live, eat, and raise young inside these structures.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "frame_separator:live": 1
+            }
+          }
+        },
+        {
+          "unit": 8,
+          "text": "One family can build multiple lodges in a single territory.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        }
+      ]
+    },
+    {
+      "case": "moon",
+      "before": [
+        {
+          "unit": 0,
+          "text": "Earth's Moon has a core, mantle, and crust.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 1,
+          "text": "The Moon’s core is proportionally smaller than other terrestrial bodies' cores.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 2,
+          "text": "The solid, iron-rich inner core is 149 miles (240 kilometers) in radius.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 3,
+          "text": "It is surrounded by a liquid iron shell 56 miles (90 kilometers) thick.",
+          "native_graphs": 5,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 4,
+          "text": "A partially molten layer surrounds the iron core.",
+          "native_graphs": 2,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 5,
+          "text": "The mantle extends from the top of the partially molten layer to the bottom of the Moon's crust.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 6,
+          "text": "It is most likely made of minerals like olivine and pyroxene, which are made up of magnesium, iron, silicon, and oxygen atoms.",
+          "native_graphs": 7,
+          "closed_lexical_graphs": 7,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        }
+      ],
+      "after": [
+        {
+          "unit": 0,
+          "text": "Earth's Moon has a core, mantle, and crust.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 1,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 0,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 1,
+          "text": "The Moon’s core is proportionally smaller than other terrestrial bodies' cores.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "unowned_quotation": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "missing_reference:moon": 1
+            }
+          }
+        },
+        {
+          "unit": 2,
+          "text": "The solid, iron-rich inner core is 149 miles (240 kilometers) in radius.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 3,
+          "text": "It is surrounded by a liquid iron shell 56 miles (90 kilometers) thick.",
+          "native_graphs": 6,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 6,
+            "native_attempted": 6,
+            "native_failures": {},
+            "native_reference_domains": {
+              "status": "native_root_retained",
+              "domains": [
+                {
+                  "span": [
+                    0,
+                    2
+                  ],
+                  "pronoun": "it",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:0:2",
+                    "sort": "any"
+                  },
+                  "surface": "It",
+                  "expected": "entity",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "core",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "earth's moon",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "mantle",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "crust",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "iron-rich inner core",
+                      "sort": "kind"
+                    }
+                  ],
+                  "declared_candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "core",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "earth's moon",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "mantle",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "crust",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "iron-rich inner core",
+                      "sort": "kind"
+                    }
+                  ],
+                  "consumed": true
+                }
+              ],
+              "joint_assignments_searched": 0,
+              "meaning": {
+                "type": "Atom",
+                "predicate": "unresolved_action",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Var",
+                      "name": "@source-reference:0:2",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Atom",
+                      "predicate": "restricted",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "unresolved_property",
+                            "roles": [
+                              [
+                                "alternate_value",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "90"
+                                  },
+                                  "unit": "km"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Atom",
+                                  "predicate": "physical_form",
+                                  "roles": [
+                                    [
+                                      "form",
+                                      {
+                                        "type": "Ref",
+                                        "name": "liquid",
+                                        "sort": "phase"
+                                      }
+                                    ],
+                                    [
+                                      "subject",
+                                      {
+                                        "type": "Ref",
+                                        "name": "iron shell",
+                                        "sort": "kind"
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ],
+                              [
+                                "surface",
+                                "thick"
+                              ],
+                              [
+                                "value",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "56"
+                                  },
+                                  "unit": "miles"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Atom",
+                            "predicate": "physical_form",
+                            "roles": [
+                              [
+                                "form",
+                                {
+                                  "type": "Ref",
+                                  "name": "liquid",
+                                  "sort": "phase"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "iron shell",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "surface",
+                    "surrounded"
+                  ]
+                ]
+              },
+              "identity_resolved": false,
+              "joint_satisfiability": "unverified"
+            },
+            "native_reference_deferred": true
+          }
+        },
+        {
+          "unit": 4,
+          "text": "A partially molten layer surrounds the iron core.",
+          "native_graphs": 2,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 5,
+          "text": "The mantle extends from the top of the partially molten layer to the bottom of the Moon's crust.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "clause_meaning_ambiguous": 1
+            }
+          }
+        },
+        {
+          "unit": 6,
+          "text": "It is most likely made of minerals like olivine and pyroxene, which are made up of magnesium, iron, silicon, and oxygen atoms.",
+          "native_graphs": 7,
+          "closed_lexical_graphs": 7,
+          "graph_exhausted": true,
+          "graph_diagnostics": {
+            "proposed": 2,
+            "scope_withheld": 2,
+            "generation_rejections": {},
+            "native_reused": 7,
+            "native_attempted": 8,
+            "native_failures": {
+              "relative_subject_scope_unresolved": 1
+            },
+            "native_reference_domains": {
+              "status": "unexpanded",
+              "domains": [
+                {
+                  "span": [
+                    0,
+                    2
+                  ],
+                  "pronoun": "it",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:0:2",
+                    "sort": "any"
+                  },
+                  "surface": "It",
+                  "expected": "entity",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "core",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "earth's moon",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "mantle",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "crust",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "iron-rich inner core",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "iron core",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:34924013a05b3a89796cc882cb7cb604",
+                      "sort": "entity"
+                    }
+                  ]
+                }
+              ],
+              "joint_assignments_searched": 0,
+              "failure": "relative_subject_scope_unresolved"
+            },
+            "native_reference_exhausted": true
+          }
+        }
+      ]
+    },
+    {
+      "case": "rabbit",
+      "before": [
+        {
+          "unit": 0,
+          "text": "Once upon a time there were four little Rabbits, and their names were— Flopsy, Mopsy, Cotton-tail, and Peter.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 1,
+          "text": "They lived with their Mother in a sand-bank, underneath the root of a very big fir-tree.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 2,
+          "text": "'Now my dears,' said old Mrs. Rabbit one morning, 'you may go into the fields or down the lane, but don't go into Mr. McGregor's garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.'",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 3,
+          "text": "'Now run along, and don't get into mischief. I am going out.'",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 4,
+          "text": "Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 5,
+          "text": "She bought a loaf of brown bread and five currant buns.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        }
+      ],
+      "after": [
+        {
+          "unit": 0,
+          "text": "Once upon a time there were four little Rabbits, and their names were— Flopsy, Mopsy, Cotton-tail, and Peter.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "generation": "source_situation",
+            "proposed": 1,
+            "scope_withheld": 0
+          }
+        },
+        {
+          "unit": 1,
+          "text": "They lived with their Mother in a sand-bank, underneath the root of a very big fir-tree.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "plural_or_singular_reference_unresolved": 1
+            }
+          }
+        },
+        {
+          "unit": 2,
+          "text": "'Now my dears,' said old Mrs. Rabbit one morning, 'you may go into the fields or down the lane, but don't go into Mr. McGregor's garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.'",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "unowned_quotation": 1
+            },
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 3,
+          "text": "'Now run along, and don't get into mischief. I am going out.'",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "unowned_quotation": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "invalid_kind": 1
+            }
+          }
+        },
+        {
+          "unit": 4,
+          "text": "Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's.",
+          "native_graphs": 7,
+          "closed_lexical_graphs": 7,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "unowned_quotation": 1
+            },
+            "native_reused": 7,
+            "native_attempted": 7,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 5,
+          "text": "She bought a loaf of brown bread and five currant buns.",
+          "native_graphs": 8,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 8,
+            "native_attempted": 8,
+            "native_failures": {},
+            "native_reference_domains": {
+              "status": "native_root_retained",
+              "domains": [
+                {
+                  "span": [
+                    0,
+                    3
+                  ],
+                  "pronoun": "she",
+                  "variable": {
+                    "type": "Var",
+                    "name": "@source-reference:0:3",
+                    "sort": "any"
+                  },
+                  "surface": "She",
+                  "expected": "living thing",
+                  "candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "little rabbits",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:716bafc1ebbb3b77f2216f54c173d9a1",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:c7c1f47490e6bc0cfd8624e22d2d1061",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:8ac57dc95452d12315e44536644d34bd",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:26d44b8f37d1f562a4d3d5f3b80561cd",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:0b5d3157c6bb9109f75f49ea95a0cd6d",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:629256ff4b696210d6a81112d4538bfc",
+                      "sort": "entity"
+                    }
+                  ],
+                  "declared_candidates": [
+                    {
+                      "type": "Ref",
+                      "name": "little rabbits",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:716bafc1ebbb3b77f2216f54c173d9a1",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:c7c1f47490e6bc0cfd8624e22d2d1061",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:8ac57dc95452d12315e44536644d34bd",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:26d44b8f37d1f562a4d3d5f3b80561cd",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:0b5d3157c6bb9109f75f49ea95a0cd6d",
+                      "sort": "entity"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:629256ff4b696210d6a81112d4538bfc",
+                      "sort": "entity"
+                    }
+                  ],
+                  "consumed": true
+                }
+              ],
+              "joint_assignments_searched": 0,
+              "meaning": {
+                "type": "Atom",
+                "predicate": "unresolved_action",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Atom",
+                      "predicate": "collection",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Form",
+                            "op": "and",
+                            "args": [
+                              {
+                                "type": "Atom",
+                                "predicate": "member",
+                                "roles": [
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Atom",
+                                      "predicate": "restricted",
+                                      "roles": [
+                                        [
+                                          "content",
+                                          {
+                                            "type": "Atom",
+                                            "predicate": "unresolved_fragment",
+                                            "roles": [
+                                              [
+                                                "content",
+                                                {
+                                                  "type": "Atom",
+                                                  "predicate": "marked_argument",
+                                                  "roles": [
+                                                    [
+                                                      "marker",
+                                                      "of"
+                                                    ],
+                                                    [
+                                                      "value",
+                                                      {
+                                                        "type": "Atom",
+                                                        "predicate": "state_restriction",
+                                                        "roles": [
+                                                          [
+                                                            "condition",
+                                                            {
+                                                              "type": "Atom",
+                                                              "predicate": "state",
+                                                              "roles": [
+                                                                [
+                                                                  "dimension",
+                                                                  "color"
+                                                                ],
+                                                                [
+                                                                  "subject",
+                                                                  {
+                                                                    "type": "Ref",
+                                                                    "name": "bread",
+                                                                    "sort": "kind"
+                                                                  }
+                                                                ],
+                                                                [
+                                                                  "value",
+                                                                  {
+                                                                    "type": "Ref",
+                                                                    "name": "brown",
+                                                                    "sort": "color"
+                                                                  }
+                                                                ]
+                                                              ]
+                                                            }
+                                                          ],
+                                                          [
+                                                            "subject",
+                                                            {
+                                                              "type": "Ref",
+                                                              "name": "bread",
+                                                              "sort": "kind"
+                                                            }
+                                                          ]
+                                                        ]
+                                                      }
+                                                    ]
+                                                  ]
+                                                }
+                                              ],
+                                              [
+                                                "end",
+                                                {
+                                                  "type": "Number",
+                                                  "value": {
+                                                    "fraction": "32"
+                                                  },
+                                                  "unit": ""
+                                                }
+                                              ],
+                                              [
+                                                "reason",
+                                                "nominal_relation_unresolved"
+                                              ],
+                                              [
+                                                "start",
+                                                {
+                                                  "type": "Number",
+                                                  "value": {
+                                                    "fraction": "18"
+                                                  },
+                                                  "unit": ""
+                                                }
+                                              ],
+                                              [
+                                                "subject",
+                                                {
+                                                  "type": "Ref",
+                                                  "name": "loaf",
+                                                  "sort": "kind"
+                                                }
+                                              ],
+                                              [
+                                                "surface",
+                                                "of brown bread"
+                                              ]
+                                            ]
+                                          }
+                                        ],
+                                        [
+                                          "subject",
+                                          {
+                                            "type": "Ref",
+                                            "name": "loaf",
+                                            "sort": "kind"
+                                          }
+                                        ]
+                                      ]
+                                    }
+                                  ]
+                                ]
+                              },
+                              {
+                                "type": "Atom",
+                                "predicate": "member",
+                                "roles": [
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Atom",
+                                      "predicate": "measured_group",
+                                      "roles": [
+                                        [
+                                          "count",
+                                          {
+                                            "type": "Number",
+                                            "value": {
+                                              "fraction": "5"
+                                            },
+                                            "unit": ""
+                                          }
+                                        ],
+                                        [
+                                          "group",
+                                          {
+                                            "type": "Ref",
+                                            "name": "currant buns",
+                                            "sort": "kind"
+                                          }
+                                        ]
+                                      ]
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            "var": null,
+                            "domain": null
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Var",
+                      "name": "@source-reference:0:3",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "bought"
+                  ]
+                ]
+              },
+              "identity_resolved": false,
+              "joint_satisfiability": "unverified"
+            },
+            "native_reference_deferred": true
+          }
+        }
+      ]
+    },
+    {
+      "case": "spending",
+      "before": [
+        {
+          "unit": 0,
+          "text": "It’s important to distinguish your needs and obligations from your wants, and to set priorities when it comes to your budget.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 1,
+          "text": "Obligations typically include things like a mortgage payment or rent, utilities, healthcare, and childcare.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 2,
+          "text": "Wants may be a little more difficult to identify.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 3,
+          "text": "A want may be something like a gym membership, cable subscription, or buying coffee each morning rather than making it at home.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 4,
+          "text": "Once you’ve broken down your spending habits by needs and obligations, as compared to wants, you can make more informed decisions about where you spend your money.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 5,
+          "text": "Spending too much on wants?",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 6,
+          "text": "Try cutting back on some of those in the month ahead.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        },
+        {
+          "unit": 7,
+          "text": "Knowing what you spend on a monthly basis can help you prioritize so you can pay your bills on time, get control of your debt, and start saving for the future.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {}
+        }
+      ],
+      "after": [
+        {
+          "unit": 0,
+          "text": "It’s important to distinguish your needs and obligations from your wants, and to set priorities when it comes to your budget.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "missing_reference:entity": 1
+            }
+          }
+        },
+        {
+          "unit": 1,
+          "text": "Obligations typically include things like a mortgage payment or rent, utilities, healthcare, and childcare.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 2,
+          "text": "Wants may be a little more difficult to identify.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "nominal_budget": 1
+            }
+          }
+        },
+        {
+          "unit": 3,
+          "text": "A want may be something like a gym membership, cable subscription, or buying coffee each morning rather than making it at home.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 1,
+            "native_attempted": 2,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 4,
+          "text": "Once you’ve broken down your spending habits by needs and obligations, as compared to wants, you can make more informed decisions about where you spend your money.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 3
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "nominal_scope_unresolved:once you": 1
+            }
+          }
+        },
+        {
+          "unit": 5,
+          "text": "Spending too much on wants?",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "source_force_or_budget": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 0
+          }
+        },
+        {
+          "unit": 6,
+          "text": "Try cutting back on some of those in the month ahead.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 7,
+          "text": "Knowing what you spend on a monthly basis can help you prioritize so you can pay your bills on time, get control of your debt, and start saving for the future.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 4
+            },
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        }
+      ]
+    }
+  ]
+}

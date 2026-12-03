@@ -1,0 +1,6 @@
+opening [('open', 1.7), ('close', 0.25)] unresolved
+closing [('close', 1.7), ('open', 0.25)] unresolved
+thermal [('heat', 1.7), ('cool', 0.25)] unresolved
+no_prior [] unresolved
+transfer_and_revision [('heat', 1.1)] unresolved
+scope [] preferred_hypothesis

@@ -94,7 +94,16 @@ def pending_compatibility(value, expected):
     return None
 
 
-def pending(world, label, words, expected='entity'):
+def bounded_shape(label):
+    """A delimited unknown compound supplies only a revisable head candidate."""
+    pieces=label.split()
+    if not 2<=len(pieces)<=4 or not all(piece.replace('-','').isalpha() for piece in pieces):return None
+    return {'compound':label,'head':pieces[-1],'modifiers':pieces[:-1],
+            'modifier_roles':[None]*(len(pieces)-1),'licensed':False,'blocked':False,
+            'head_grounded':False}
+
+
+def pending(world, label, words, expected='entity', *, bounded=False):
     """Retain one bounded nominal before its containing clause closes.
 
     Surface boundaries come from the existing nominal constructor. Neither
@@ -102,6 +111,11 @@ def pending(world, label, words, expected='entity'):
     Reviewed lexical or explicit source classification can settle the head.
     """
     spec=shape(world.seed,label)
+    if spec is None and bounded:
+        # An explicit native member boundary can own an unfamiliar compound
+        # before either its head or modifier is grounded. These fields are
+        # revisable nominal dependencies, never category or identity facts.
+        spec=bounded_shape(label)
     if not spec or spec['licensed'] or specialization(world,label) or grounded_head(world,{'reason':'unresolved_nominal_modifier','detail':spec}):return None
     words=tuple(words)
     surface=' '.join(str(word) for word in words) or label
@@ -124,6 +138,9 @@ def retain_pending(world, node, value, text):
     """
     if not is_pending(value):return
     roles=dict(value.roles);identity=roles['identity'];spec=shape(world.seed,identity.name)
+    if spec is None and pending_compatibility(value,'entity') is None:
+        candidate=bounded_shape(identity.name)
+        if candidate and roles['head']==Ref(candidate['head'],'kind'):spec=candidate
     if not spec:return
     target=digest([world.input_id,'nominal',identity.name]);attachment=encode(value)
     detail={**spec,'meaning':encode(node),'candidate':encode(atom('isa',subject=identity,kind=roles['head'])),

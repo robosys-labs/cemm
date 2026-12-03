@@ -1,0 +1,1163 @@
+{
+  "arm": "auto",
+  "group": "new",
+  "id": "ginger_pickles",
+  "ingest_seconds": 0.5958534810001765,
+  "reference_cycles": [
+    {
+      "provider_assessments": {
+        "verbnet": {
+          "native_admitted": 1
+        },
+        "wiktionary": {
+          "native_admitted": 1
+        },
+        "wordnet": {}
+      },
+      "lookups": 14,
+      "lookup_limit": 32,
+      "unqueried_needs": [],
+      "open_requests": [
+        {
+          "key": "little",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "little",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    9,
+                    15
+                  ],
+                  "surface": "little",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does little mean here?"
+            }
+          ]
+        },
+        {
+          "key": "shop",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "shop",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    22,
+                    26
+                  ],
+                  "surface": "shop",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does shop mean here?"
+            }
+          ]
+        },
+        {
+          "key": "just",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "just",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    27,
+                    31
+                  ],
+                  "surface": "just",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does just mean here?"
+            }
+          ]
+        },
+        {
+          "key": "dolls",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "dolls",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    51,
+                    56
+                  ],
+                  "surface": "Dolls",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does dolls mean here?"
+            }
+          ]
+        },
+        {
+          "key": "lucinda",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "lucinda",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    57,
+                    64
+                  ],
+                  "surface": "Lucinda",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does lucinda mean here?"
+            }
+          ]
+        },
+        {
+          "key": "jane",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "jane",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    69,
+                    73
+                  ],
+                  "surface": "Jane",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does jane mean here?"
+            }
+          ]
+        },
+        {
+          "key": "doll-cook",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "doll-cook",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    74,
+                    83
+                  ],
+                  "surface": "Doll-cook",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does doll-cook mean here?"
+            }
+          ]
+        },
+        {
+          "key": "always",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "always",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    84,
+                    90
+                  ],
+                  "surface": "always",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does always mean here?"
+            }
+          ]
+        },
+        {
+          "key": "their",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "their",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    98,
+                    103
+                  ],
+                  "surface": "their",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does their mean here?"
+            }
+          ]
+        },
+        {
+          "key": "groceries",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "groceries",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    104,
+                    113
+                  ],
+                  "surface": "groceries",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does groceries mean here?"
+            }
+          ]
+        },
+        {
+          "key": "ginger",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "ginger",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    117,
+                    123
+                  ],
+                  "surface": "Ginger",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does ginger mean here?"
+            }
+          ]
+        },
+        {
+          "key": "pickles",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "pickles",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    128,
+                    135
+                  ],
+                  "surface": "Pickles",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does pickles mean here?"
+            }
+          ]
+        },
+        {
+          "key": "buy",
+          "needs": [
+            {
+              "kind": "action",
+              "surface": "buy",
+              "sources": [
+                {
+                  "unit": 0,
+                  "span": [
+                    91,
+                    97
+                  ],
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "form_dependency": "bought"
+            }
+          ]
+        }
+      ],
+      "remaining_candidates": 62,
+      "remaining_rounds": 5,
+      "decisions": [
+        {
+          "key": "little",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "shop",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "just",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "dolls",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "lucinda",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "jane",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "doll-cook",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "always",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "bought",
+          "status": "native_admitted",
+          "projection": "past_form",
+          "record": {
+            "base": "buy",
+            "coverage": "all_verb_analyses",
+            "evidence": "The past tense and past participle of buy.",
+            "key": "bought",
+            "participle": true,
+            "pos": "verb",
+            "provider": "wiktionary",
+            "relation": "past_form",
+            "url": "https://simple.wiktionary.org/w/index.php?title=bought&oldid=555913"
+          },
+          "document": {
+            "id": "reference:wiktionary:bought:past_form:33f2f550580dec5e44057741cd102e8187a32b25731ee433dcdd5089cb66cba7:https://simple.wiktionary.org/w/index.php?title=bought&oldid=555913",
+            "text": "bought is the past tense of buy."
+          },
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "bought",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "span": [
+                    91,
+                    97
+                  ],
+                  "surface": "bought",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does bought mean here?"
+            }
+          ]
+        },
+        {
+          "key": "their",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "groceries",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "ginger",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "pickles",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "buy",
+          "status": "native_admitted",
+          "projection": "partial_end_possession",
+          "record": {
+            "evidence": "end-possession only; narrow person/object acquisition sense; not full action definition",
+            "key": "buy",
+            "predicates": [
+              "path_rel(start(E),Source,Theme,ch_of_poss,prep)",
+              "transfer(during(E),Theme)",
+              "path_rel(end(E),Goal,Theme,ch_of_poss,prep)",
+              "cause(Agent,E)",
+              "equals(Agent,Goal)"
+            ],
+            "provider": "verbnet",
+            "relation": "verb_frame",
+            "role_alignment": {
+              "Agent": "person",
+              "Theme": "physical"
+            },
+            "sense": "get-13.5.1",
+            "syntax": [
+              "Agent",
+              "V",
+              "Theme"
+            ],
+            "url": "https://verbs.colorado.edu/verb-index/vn3.3/vn/get-13.5.1.php"
+          },
+          "document": {
+            "id": "reference:verbnet:buy:partial_end_possession:7727a3d0d10fb2857fd504458f76f655a9c70e23d7e8fd8614af11ea8a57235f:https://verbs.colorado.edu/verb-index/vn3.3/vn/get-13.5.1.php",
+            "text": "If a person buys a physical, the person has the physical."
+          },
+          "needs": [
+            {
+              "kind": "action",
+              "surface": "buy",
+              "sources": [
+                {
+                  "unit": 0,
+                  "span": [
+                    91,
+                    97
+                  ],
+                  "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "form_dependency": "bought"
+            }
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "stage": "past_form",
+          "acquisition": {
+            "committed": [],
+            "attempts": [],
+            "remaining_candidates": 63,
+            "rounds_used": 1,
+            "open_questions": [
+              {
+                "id": "129bdf5f0468baf0d394494d43a702f5075b0d7cb4f6162f0d81cde940ec7c2f",
+                "revision": 3,
+                "kind": "action",
+                "question": "What action does buy mean?",
+                "evidence": [
+                  {
+                    "input": "lesson:external:dfd020feff75b109597f9a3eb8f55c51e6ae42e1e9f30ff70b330c95fa108dd7",
+                    "step": 0,
+                    "text": "bought is the past tense of buy.",
+                    "reason": "definition_target_ungrounded"
+                  }
+                ],
+                "targets": [
+                  "ac46b791f8b83e832318560fcda62ceafa8562d1c25ea73a0b0d87242814a7f1"
+                ],
+                "surface": "buy",
+                "proposal": null,
+                "response": {
+                  "definition": "buy means <known action form>"
+                },
+                "scope": "episode lexical meaning"
+              }
+            ],
+            "status": "open",
+            "certifies_truth": false,
+            "authorizes_action": false,
+            "descriptions": [],
+            "action_models": [],
+            "description_attempts": [],
+            "document_targets": [],
+            "document_gaps": [],
+            "action_definitions": [
+              {
+                "text": "bought is the past tense of buy.",
+                "external_source": {
+                  "document": "reference:wiktionary:bought:past_form:33f2f550580dec5e44057741cd102e8187a32b25731ee433dcdd5089cb66cba7:https://simple.wiktionary.org/w/index.php?title=bought&oldid=555913",
+                  "sha256": "806b46c6e42a6c739aaec7a939aa2641ef0e406a161e8b5677e9214ecc95df35",
+                  "unit": 1
+                }
+              }
+            ],
+            "action_attempts": [
+              {
+                "surface": "bought",
+                "result": "admitted_surface_paradigm",
+                "source": {
+                  "document": "reference:wiktionary:bought:past_form:33f2f550580dec5e44057741cd102e8187a32b25731ee433dcdd5089cb66cba7:https://simple.wiktionary.org/w/index.php?title=bought&oldid=555913",
+                  "sha256": "806b46c6e42a6c739aaec7a939aa2641ef0e406a161e8b5677e9214ecc95df35",
+                  "unit": 1
+                }
+              }
+            ],
+            "action_targets": [
+              "bought"
+            ],
+            "topics": []
+          }
+        },
+        {
+          "stage": "partial_end_possession",
+          "acquisition": {
+            "committed": [],
+            "attempts": [],
+            "remaining_candidates": 62,
+            "rounds_used": 0,
+            "open_questions": [
+              {
+                "id": "129bdf5f0468baf0d394494d43a702f5075b0d7cb4f6162f0d81cde940ec7c2f",
+                "revision": 5,
+                "kind": "action",
+                "question": "What action does buy mean?",
+                "evidence": [
+                  {
+                    "input": "lesson:external:dfd020feff75b109597f9a3eb8f55c51e6ae42e1e9f30ff70b330c95fa108dd7",
+                    "step": 0,
+                    "text": "bought is the past tense of buy.",
+                    "reason": "definition_target_ungrounded"
+                  }
+                ],
+                "targets": [
+                  "ac46b791f8b83e832318560fcda62ceafa8562d1c25ea73a0b0d87242814a7f1"
+                ],
+                "surface": "buy",
+                "proposal": null,
+                "response": {
+                  "definition": "buy means <known action form>"
+                },
+                "scope": "episode lexical meaning"
+              },
+              {
+                "id": "734e79895636b90a066b5d0558b8decce8f9423ef68c6aa8760803f3ce870e94",
+                "revision": 5,
+                "kind": "action",
+                "question": "The described effects of buys are retained. What other states or resources change, or what must be true beforehand?",
+                "evidence": [
+                  {
+                    "input": "u1r1",
+                    "step": 1,
+                    "text": "If a person buys a physical, the person has the physical.",
+                    "reason": "unknown_action:buys"
+                  }
+                ],
+                "targets": [
+                  "6b2685363bffb32bfdad53492e6bfb0783ff81fae3de90848997d194034b3ceb"
+                ],
+                "surface": "buys",
+                "proposal": null,
+                "response": {
+                  "evidence": "an additional description of the action, its prerequisites or effects",
+                  "definition": "buys means <known action form>"
+                },
+                "scope": "role-bound partial action meaning",
+                "action_model": {
+                  "surface": "buys",
+                  "roles": {
+                    "object": {
+                      "type": "Ref",
+                      "name": "physical",
+                      "sort": "kind"
+                    },
+                    "subject": {
+                      "type": "Ref",
+                      "name": "person",
+                      "sort": "kind"
+                    }
+                  },
+                  "status": "partially_grounded",
+                  "models": [
+                    {
+                      "id": "scene:1:305",
+                      "meaning": {
+                        "type": "Form",
+                        "op": "if",
+                        "args": [
+                          {
+                            "type": "Atom",
+                            "predicate": "unresolved_action",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Ref",
+                                  "name": "physical",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "surface",
+                                "buys"
+                              ]
+                            ]
+                          },
+                          {
+                            "type": "Atom",
+                            "predicate": "has",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Ref",
+                                  "name": "physical",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "var": null,
+                        "domain": null
+                      },
+                      "mode": "relation",
+                      "outcomes": [],
+                      "conditional_relation": {
+                        "type": "Atom",
+                        "predicate": "has",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "physical",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      },
+                      "source_trace": {
+                        "seed:isa:person:physical": {
+                          "source": "core_seed",
+                          "text": "person is a physical",
+                          "step": 0,
+                          "phase": 0,
+                          "rule": "seed_taxonomy",
+                          "dependencies": [],
+                          "input": "seed",
+                          "interpretation": []
+                        },
+                        "seed:isa:physical:entity": {
+                          "source": "core_seed",
+                          "text": "physical is a entity",
+                          "step": 0,
+                          "phase": 0,
+                          "rule": "seed_taxonomy",
+                          "dependencies": [],
+                          "input": "seed",
+                          "interpretation": []
+                        },
+                        "scene:1:305": {
+                          "source": "scene",
+                          "text": "If a person buys a physical, the person has the physical.",
+                          "step": 1,
+                          "phase": 0,
+                          "rule": "retained_meaning",
+                          "dependencies": [],
+                          "input": "u1r1",
+                          "interpretation": [
+                            "source_only_learning",
+                            "conditional_participant:person",
+                            "conditional_participant:physical",
+                            "retained:14d16d9677e178473f445187f77831e0d6ec175c3f92b8104ca6d6437de8cb1e"
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "candidate_contracts": [],
+                  "lexically_resolved": false,
+                  "scope": "exact role categories; shared sense across sources is a hypothesis"
+                }
+              }
+            ],
+            "status": "open",
+            "certifies_truth": false,
+            "authorizes_action": false,
+            "descriptions": [],
+            "action_models": [
+              {
+                "kind": "external_action_model",
+                "text": "If a person buys a physical, the person has the physical.",
+                "external_source": {
+                  "document": "reference:verbnet:buy:partial_end_possession:7727a3d0d10fb2857fd504458f76f655a9c70e23d7e8fd8614af11ea8a57235f:https://verbs.colorado.edu/verb-index/vn3.3/vn/get-13.5.1.php",
+                  "sha256": "44a89d68899ee4dc0e45ae3cc3403820ae9e349129c9a4007584b868c3c913f2",
+                  "unit": 1
+                },
+                "projected": false,
+                "meaning": {
+                  "type": "Form",
+                  "op": "if",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "unresolved_action",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "physical",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "surface",
+                          "buys"
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "has",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "physical",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              }
+            ],
+            "description_attempts": [
+              {
+                "source": {
+                  "document": "reference:verbnet:buy:partial_end_possession:7727a3d0d10fb2857fd504458f76f655a9c70e23d7e8fd8614af11ea8a57235f:https://verbs.colorado.edu/verb-index/vn3.3/vn/get-13.5.1.php",
+                  "sha256": "44a89d68899ee4dc0e45ae3cc3403820ae9e349129c9a4007584b868c3c913f2",
+                  "unit": 1
+                },
+                "result": "admitted_action_model",
+                "detail": {
+                  "action_hint": "buys"
+                }
+              }
+            ],
+            "document_targets": [],
+            "document_gaps": [],
+            "action_definitions": [],
+            "action_attempts": [],
+            "action_targets": [
+              "bought",
+              "buy",
+              "buys"
+            ],
+            "topics": []
+          }
+        }
+      ],
+      "certifies_truth": false,
+      "authorizes_action": false,
+      "source_policy": "approved_local_reference_only"
+    }
+  ],
+  "questions": [
+    {
+      "text": "What did Lucinda and Jane Doll-cook buy?",
+      "expected": "binding",
+      "accept": [
+        "groceries"
+      ],
+      "strict": {
+        "question": "What did Lucinda and Jane Doll-cook buy?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "conversational": {
+        "question": "What did Lucinda and Jane Doll-cook buy?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "What did Lucinda and Jane Doll-cook buy?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.053275
+    },
+    {
+      "text": "Did Lucinda and Jane Doll-cook buy groceries?",
+      "expected": "supported",
+      "strict": {
+        "question": "Did Lucinda and Jane Doll-cook buy groceries?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "conversational": {
+        "question": "Did Lucinda and Jane Doll-cook buy groceries?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Did Lucinda and Jane Doll-cook buy groceries?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.027825
+    },
+    {
+      "text": "Did Lucinda buy a computer?",
+      "expected": "unknown",
+      "strict": {
+        "question": "Did Lucinda buy a computer?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "conversational": {
+        "question": "Did Lucinda buy a computer?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Did Lucinda buy a computer?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "frozen_grade": "appropriate_abstention",
+      "question_seconds": 0.020095
+    }
+  ],
+  "query_seconds": 0.12399925899990194,
+  "knowledge": {
+    "profile": "grounded-episode/65",
+    "base_digest": "df852adee4a4463d26ae7204bbb20e3a59a1e7725f8eb2675c93cc2b78c1a14f",
+    "evidence": [
+      {
+        "kind": "external_action_model",
+        "text": "If a person buys a physical, the person has the physical.",
+        "external_source": {
+          "document": "reference:verbnet:buy:partial_end_possession:7727a3d0d10fb2857fd504458f76f655a9c70e23d7e8fd8614af11ea8a57235f:https://verbs.colorado.edu/verb-index/vn3.3/vn/get-13.5.1.php",
+          "sha256": "44a89d68899ee4dc0e45ae3cc3403820ae9e349129c9a4007584b868c3c913f2",
+          "unit": 1
+        },
+        "projected": false,
+        "meaning": {
+          "args": [
+            {
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "name": "physical",
+                    "sort": "kind",
+                    "type": "Ref"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "name": "person",
+                    "sort": "kind",
+                    "type": "Ref"
+                  }
+                ],
+                [
+                  "surface",
+                  "buys"
+                ]
+              ],
+              "type": "Atom"
+            },
+            {
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "name": "physical",
+                    "sort": "kind",
+                    "type": "Ref"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "name": "person",
+                    "sort": "kind",
+                    "type": "Ref"
+                  }
+                ]
+              ],
+              "type": "Atom"
+            }
+          ],
+          "domain": null,
+          "op": "if",
+          "type": "Form",
+          "var": null
+        }
+      }
+    ],
+    "action_definitions": [
+      {
+        "text": "bought is the past tense of buy.",
+        "external_source": {
+          "document": "reference:wiktionary:bought:past_form:33f2f550580dec5e44057741cd102e8187a32b25731ee433dcdd5089cb66cba7:https://simple.wiktionary.org/w/index.php?title=bought&oldid=555913",
+          "sha256": "806b46c6e42a6c739aaec7a939aa2641ef0e406a161e8b5677e9214ecc95df35",
+          "unit": 1
+        }
+      }
+    ],
+    "omitted": []
+  },
+  "source_preserved": true,
+  "graphs": 0,
+  "durable_entities": 0,
+  "durable_events": 0,
+  "offline": {
+    "questions": [
+      {
+        "text": "What did Lucinda and Jane Doll-cook buy?",
+        "expected": "binding",
+        "accept": [
+          "groceries"
+        ],
+        "strict": {
+          "question": "What did Lucinda and Jane Doll-cook buy?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved"
+        },
+        "conversational": {
+          "question": "What did Lucinda and Jane Doll-cook buy?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved"
+        },
+        "native_target_route": "no_validated_native_target",
+        "native_target": null,
+        "evidence_band": "unknown",
+        "frozen_route": {
+          "question": "What did Lucinda and Jane Doll-cook buy?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved"
+        },
+        "frozen_grade": "missed",
+        "question_seconds": 0.052896
+      },
+      {
+        "text": "Did Lucinda and Jane Doll-cook buy groceries?",
+        "expected": "supported",
+        "strict": {
+          "question": "Did Lucinda and Jane Doll-cook buy groceries?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "conversational": {
+          "question": "Did Lucinda and Jane Doll-cook buy groceries?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "native_target_route": "no_validated_native_target",
+        "native_target": null,
+        "evidence_band": "unknown",
+        "frozen_route": {
+          "question": "Did Lucinda and Jane Doll-cook buy groceries?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "frozen_grade": "missed",
+        "question_seconds": 0.03187
+      },
+      {
+        "text": "Did Lucinda buy a computer?",
+        "expected": "unknown",
+        "strict": {
+          "question": "Did Lucinda buy a computer?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "conversational": {
+          "question": "Did Lucinda buy a computer?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "native_target_route": "no_validated_native_target",
+        "native_target": null,
+        "evidence_band": "unknown",
+        "frozen_route": {
+          "question": "Did Lucinda buy a computer?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "frozen_grade": "appropriate_abstention",
+        "question_seconds": 0.020508
+      }
+    ],
+    "knowledge_equal": true,
+    "source_preserved": true
+  },
+  "elapsed_seconds": 1.0601518680000481
+}

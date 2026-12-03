@@ -1,0 +1,4 @@
+unique_descriptor [('Is the cup blue?', 'supported'), ('Is the cup of water blue?', 'unknown')]
+duplicate_descriptor [('Is the cup blue?', 'supported'), ('Is the cup of the child blue?', 'unknown'), ('Is the machine’s cup blue?', 'unknown')]
+independent_indefinite [('Is the cup of water blue?', 'unknown'), ('Does the child have a blue cup of water?', 'unknown')]
+compound_kind [('Is the box blue?', 'unknown'), ('Is the box warm?', 'supported'), ('Does the child have a warm blue box?', 'unknown')]

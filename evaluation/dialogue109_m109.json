@@ -1,0 +1,5373 @@
+{
+  "cases": [
+    {
+      "id": "first_person",
+      "source": "Alice says \"I open the box.\"",
+      "question": "What does Alice say?",
+      "correct": true,
+      "positive": true,
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:1:2:s4:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:44:s2:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:6": {
+              "rule": "asserted",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Alice says \"I open the box.\"",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Atom",
+                  "predicate": "open",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "scene:hypothetical:situation:1:2:s4:e1",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:hypothetical:situation:0:44:s2:e1",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": true
+      },
+      "identity": {
+        "status": "native_scoped_situation",
+        "introduced": [],
+        "resumed": [],
+        "role_addresses": [
+          {
+            "role": "subject",
+            "span": [
+              0,
+              5
+            ],
+            "reference": {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:44:s2:e1",
+              "sort": "entity"
+            }
+          }
+        ],
+        "partial_network": true,
+        "scope_open": false,
+        "native_scope": {
+          "type": "Atom",
+          "predicate": "say",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:1:2:s4:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:44:s2:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:44:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        }
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 1667.98
+    },
+    {
+      "id": "address",
+      "source": "Alice says to Bob, \"You are warm.\"",
+      "question": "What does Alice say?",
+      "correct": true,
+      "positive": true,
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:54:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:1047": {
+              "rule": "frame_role_projection",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Alice says to Bob, \"You are warm.\"",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Atom",
+                  "predicate": "state",
+                  "roles": [
+                    [
+                      "dimension",
+                      "thermal_level"
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:hypothetical:situation:0:54:s3:e1",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Ref",
+                        "name": "warm",
+                        "sort": "thermal_level"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "recipient",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": true
+      },
+      "identity": {
+        "status": "native_scoped_situation",
+        "introduced": [],
+        "resumed": [],
+        "role_addresses": [
+          {
+            "role": "subject",
+            "span": [
+              0,
+              5
+            ],
+            "reference": {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:44:s2:e1",
+              "sort": "entity"
+            }
+          }
+        ],
+        "partial_network": true,
+        "scope_open": false,
+        "native_scope": {
+          "type": "Atom",
+          "predicate": "say",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:54:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "recipient",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:54:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:44:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "recipient": {
+          "type": "Ref",
+          "name": "scene:hypothetical:situation:0:54:s3:e1",
+          "sort": "entity"
+        }
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 1620.42
+    },
+    {
+      "id": "request",
+      "source": "Alice says to Bob, \"Open the box.\"",
+      "question": "What does Alice say?",
+      "correct": true,
+      "positive": true,
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:1:2:s4:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:54:s3:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:1047": {
+              "rule": "frame_role_projection",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Alice says to Bob, \"Open the box.\"",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Form",
+                  "op": "request",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "scene:hypothetical:situation:1:2:s4:e1",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:hypothetical:situation:0:54:s3:e1",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              [
+                "recipient",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": true
+      },
+      "identity": {
+        "status": "native_scoped_situation",
+        "introduced": [],
+        "resumed": [],
+        "role_addresses": [
+          {
+            "role": "subject",
+            "span": [
+              0,
+              5
+            ],
+            "reference": {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:44:s2:e1",
+              "sort": "entity"
+            }
+          }
+        ],
+        "partial_network": true,
+        "scope_open": false,
+        "native_scope": {
+          "type": "Atom",
+          "predicate": "say",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:1:2:s4:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:54:s3:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            [
+              "recipient",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:54:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:44:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "recipient": {
+          "type": "Ref",
+          "name": "scene:hypothetical:situation:0:54:s3:e1",
+          "sort": "entity"
+        }
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 2206.64
+    },
+    {
+      "id": "negative_request",
+      "source": "Alice says to Bob, \"Don't open the box.\"",
+      "question": "What does Alice say?",
+      "correct": true,
+      "positive": true,
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Form",
+                    "op": "not",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "scene:hypothetical:situation:1:2:s4:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:hypothetical:situation:0:54:s3:e1",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:1047": {
+              "rule": "frame_role_projection",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Alice says to Bob, \"Don't open the box.\"",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Form",
+                  "op": "request",
+                  "args": [
+                    {
+                      "type": "Form",
+                      "op": "not",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "open",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "scene:hypothetical:situation:1:2:s4:e1",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:hypothetical:situation:0:54:s3:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              [
+                "recipient",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": true
+      },
+      "identity": {
+        "status": "native_scoped_situation",
+        "introduced": [],
+        "resumed": [],
+        "role_addresses": [
+          {
+            "role": "subject",
+            "span": [
+              0,
+              5
+            ],
+            "reference": {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:44:s2:e1",
+              "sort": "entity"
+            }
+          }
+        ],
+        "partial_network": true,
+        "scope_open": false,
+        "native_scope": {
+          "type": "Atom",
+          "predicate": "say",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Form",
+                    "op": "not",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "scene:hypothetical:situation:1:2:s4:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:hypothetical:situation:0:54:s3:e1",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            [
+              "recipient",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:54:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:44:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "recipient": {
+          "type": "Ref",
+          "name": "scene:hypothetical:situation:0:54:s3:e1",
+          "sort": "entity"
+        }
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 1888.23
+    },
+    {
+      "id": "reported_permission",
+      "source": "Alice says that Bob is allowed to open the box.",
+      "question": "What does Alice say?",
+      "correct": true,
+      "positive": true,
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Form",
+                "op": "permitted",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:1:2:s4:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:54:s3:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:6": {
+              "rule": "asserted",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Alice says that Bob is allowed to open the box.",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Form",
+                  "op": "permitted",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "scene:hypothetical:situation:1:2:s4:e1",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:hypothetical:situation:0:54:s3:e1",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": true
+      },
+      "identity": {
+        "status": "native_scoped_situation",
+        "introduced": [],
+        "resumed": [],
+        "role_addresses": [
+          {
+            "role": "subject",
+            "span": [
+              0,
+              5
+            ],
+            "reference": {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:44:s2:e1",
+              "sort": "entity"
+            }
+          }
+        ],
+        "partial_network": true,
+        "scope_open": false,
+        "native_scope": {
+          "type": "Atom",
+          "predicate": "say",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "permitted",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:1:2:s4:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:54:s3:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:44:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        }
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob allowed to open the box?": {
+          "question": "Is Bob allowed to open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "permitted",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "open",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "scene:hypothetical:situation:1:2:s4:e1",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:hypothetical:situation:0:54:s3:e1",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 2415.34
+    },
+    {
+      "id": "direct_permission",
+      "source": "Bob is allowed to open the box.",
+      "question": "Is Bob allowed to open the box?",
+      "correct": true,
+      "positive": true,
+      "answer": {
+        "question": "Is Bob allowed to open the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "permitted",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:1:2:s4:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:54:s3:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:6": {
+              "rule": "asserted",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Bob is allowed to open the box.",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Form",
+            "op": "permitted",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:1:2:s4:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:54:s3:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          }
+        ],
+        "closed": true
+      },
+      "identity": {
+        "status": "native_scoped_situation",
+        "introduced": [],
+        "resumed": [],
+        "role_addresses": [
+          {
+            "role": "subject",
+            "span": [
+              0,
+              3
+            ],
+            "reference": {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:54:s3:e1",
+              "sort": "entity"
+            }
+          }
+        ],
+        "partial_network": true,
+        "scope_open": false,
+        "native_scope": {
+          "type": "Form",
+          "op": "permitted",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 1688.64
+    },
+    {
+      "id": "quoted_permission",
+      "source": "Alice says to Bob, \"You are allowed to open the box.\"",
+      "question": "What does Alice say?",
+      "correct": true,
+      "positive": true,
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Form",
+                "op": "permitted",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:1:2:s4:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:54:s3:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:1047": {
+              "rule": "frame_role_projection",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Alice says to Bob, \"You are allowed to open the box.\"",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Form",
+                  "op": "permitted",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "scene:hypothetical:situation:1:2:s4:e1",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:hypothetical:situation:0:54:s3:e1",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              [
+                "recipient",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": true
+      },
+      "identity": {
+        "status": "native_scoped_situation",
+        "introduced": [],
+        "resumed": [],
+        "role_addresses": [
+          {
+            "role": "subject",
+            "span": [
+              0,
+              5
+            ],
+            "reference": {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:44:s2:e1",
+              "sort": "entity"
+            }
+          }
+        ],
+        "partial_network": true,
+        "scope_open": false,
+        "native_scope": {
+          "type": "Atom",
+          "predicate": "say",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "permitted",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:1:2:s4:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:54:s3:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            [
+              "recipient",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:54:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:44:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "recipient": {
+          "type": "Ref",
+          "name": "scene:hypothetical:situation:0:54:s3:e1",
+          "sort": "entity"
+        }
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob allowed to open the box?": {
+          "question": "Is Bob allowed to open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "permitted",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "open",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "scene:hypothetical:situation:1:2:s4:e1",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:hypothetical:situation:0:54:s3:e1",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 2702.59
+    },
+    {
+      "id": "past_question",
+      "source": "Alice said to Bob, \"Are you warm?\"",
+      "question": "What did Alice say?",
+      "correct": true,
+      "positive": true,
+      "answer": {
+        "question": "What did Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "say",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Var",
+                      "name": "answer",
+                      "sort": "meaning"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:44:s2:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Form",
+                "op": "question",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "thermal_level"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:54:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "warm",
+                          "sort": "thermal_level"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:1047": {
+              "rule": "frame_role_projection",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Alice said to Bob, \"Are you warm?\"",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "say",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Form",
+                      "op": "question",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "state",
+                          "roles": [
+                            [
+                              "dimension",
+                              "thermal_level"
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:hypothetical:situation:0:54:s3:e1",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "value",
+                              {
+                                "type": "Ref",
+                                "name": "warm",
+                                "sort": "thermal_level"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  [
+                    "recipient",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:54:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:44:s2:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          }
+        ],
+        "closed": true
+      },
+      "identity": {
+        "status": "native_scoped_situation",
+        "introduced": [],
+        "resumed": [],
+        "role_addresses": [
+          {
+            "role": "subject",
+            "span": [
+              0,
+              5
+            ],
+            "reference": {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:44:s2:e1",
+              "sort": "entity"
+            }
+          }
+        ],
+        "partial_network": true,
+        "scope_open": false,
+        "native_scope": {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "say",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Form",
+                    "op": "question",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "state",
+                        "roles": [
+                          [
+                            "dimension",
+                            "thermal_level"
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:hypothetical:situation:0:54:s3:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "value",
+                            {
+                              "type": "Ref",
+                              "name": "warm",
+                              "sort": "thermal_level"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                [
+                  "recipient",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "recipient": {
+          "type": "Ref",
+          "name": "scene:hypothetical:situation:0:54:s3:e1",
+          "sort": "entity"
+        }
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 11,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 7
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 1680.76
+    },
+    {
+      "id": "missing_recipient",
+      "source": "Alice says \"You are warm.\"",
+      "question": "What does Alice say?",
+      "correct": true,
+      "positive": false,
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 10,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 6
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "open",
+        "alternatives": 1,
+        "common": [],
+        "closed": false
+      },
+      "identity": {
+        "status": "native_scoped_situation",
+        "introduced": [],
+        "resumed": [],
+        "role_addresses": [
+          {
+            "role": "subject",
+            "span": [
+              0,
+              5
+            ],
+            "reference": {
+              "type": "Ref",
+              "name": "scene:hypothetical:situation:0:44:s2:e1",
+              "sort": "entity"
+            }
+          }
+        ],
+        "partial_network": true,
+        "scope_open": true,
+        "native_scope": {
+          "type": "Atom",
+          "predicate": "say",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Atom",
+                "predicate": "unresolved_fragment",
+                "roles": [
+                  [
+                    "end",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "24"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "reason",
+                    "attributed_content:speaker_unbound"
+                  ],
+                  [
+                    "start",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "12"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:44:s2:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "You are warm"
+                  ]
+                ]
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:situation:0:44:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        }
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 10,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 10,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 10,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 1174.21
+    },
+    {
+      "id": "ambiguous_recipient",
+      "source": "Alice says to the child, \"You are warm.\"",
+      "question": "What does Alice say?",
+      "correct": true,
+      "positive": false,
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 10,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 6
+        }
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      },
+      "identity": {
+        "introduced": [],
+        "resumed": [],
+        "status": "unchanged"
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 10,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 10,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 10,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 1110.04
+    },
+    {
+      "id": "hypothetical_report",
+      "source": "If Alice says to Bob, \"You are warm.\"",
+      "question": "What does Alice say?",
+      "correct": true,
+      "positive": false,
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 10,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 6
+        }
+      },
+      "source_owned_graph": {
+        "unit": 2,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false,
+        "scope_status": "scope_search_incomplete"
+      },
+      "identity": {
+        "introduced": [],
+        "resumed": [],
+        "status": "unchanged"
+      },
+      "controls": {
+        "Does Bob open the box?": {
+          "question": "Does Bob open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 10,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          }
+        },
+        "Is Bob warm?": {
+          "question": "Is Bob warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 10,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:54:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          }
+        },
+        "Does Alice open the box?": {
+          "question": "Does Alice open the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 10,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:1:2:s4:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:44:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          }
+        }
+      },
+      "false_positive_controls": 0,
+      "durable_entities": 0,
+      "durable_events": 0,
+      "ms": 1383.36
+    }
+  ],
+  "learning": [
+    {
+      "stage": "before",
+      "needs": [
+        {
+          "kind": "action",
+          "surface": "dax",
+          "question": "What does dax mean here?",
+          "sources": [
+            {
+              "unit": 2,
+              "text": "Alice says to Bob, \"You dax the box.\"",
+              "meaning": {
+                "type": "Atom",
+                "predicate": "unresolved_action",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:1:2:s4:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:54:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "dax"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 10,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 6
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      },
+      "naked_close": {
+        "question": "Does Bob close the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 10,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "close",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:1:2:s4:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 6
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      },
+      "naked_open": {
+        "question": "Does Bob open the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 10,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:1:2:s4:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 6
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "stage": "after_lesson",
+      "needs": [],
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Atom",
+                "predicate": "close",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:1:2:s4:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:54:s3:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:1047": {
+              "rule": "frame_role_projection",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Alice says to Bob, \"You dax the box.\"",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "naked_close": {
+        "question": "Does Bob close the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "close",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:1:2:s4:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      },
+      "naked_open": {
+        "question": "Does Bob open the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:1:2:s4:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "stage": "after_correction",
+      "needs": [],
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:1:2:s4:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:54:s3:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:7:1047": {
+              "rule": "frame_role_projection",
+              "dependencies": [
+                "scene:7:316"
+              ]
+            }
+          },
+          "trace": {
+            "scene:7:316": {
+              "source": "scene",
+              "text": "Alice says to Bob, \"You dax the box.\"",
+              "step": 7,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "naked_close": {
+        "question": "Does Bob close the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "close",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:1:2:s4:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      },
+      "naked_open": {
+        "question": "Does Bob open the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 11,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:1:2:s4:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 7
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "stage": "after_withdrawal",
+      "needs": [
+        {
+          "kind": "action",
+          "surface": "dax",
+          "question": "What does dax mean here?",
+          "sources": [
+            {
+              "unit": 2,
+              "text": "Alice says to Bob, \"You dax the box.\"",
+              "meaning": {
+                "type": "Atom",
+                "predicate": "unresolved_action",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:1:2:s4:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:situation:0:54:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "dax"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "answer": {
+        "question": "What does Alice say?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 10,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "say",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "meaning"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:44:s2:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 6
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      },
+      "naked_close": {
+        "question": "Does Bob close the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 10,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "close",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:1:2:s4:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 6
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      },
+      "naked_open": {
+        "question": "Does Bob open the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 10,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:1:2:s4:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:54:s3:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 6
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      }
+    }
+  ]
+}

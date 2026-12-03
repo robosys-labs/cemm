@@ -1,0 +1,356 @@
+{
+  "source": "A child had a cup of water.",
+  "native_source": {
+    "type": "Form",
+    "op": "past",
+    "args": [
+      {
+        "type": "Atom",
+        "predicate": "has",
+        "roles": [
+          [
+            "object",
+            {
+              "type": "Atom",
+              "predicate": "filled",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Ref",
+                    "name": "water",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "cup",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          [
+            "subject",
+            {
+              "type": "Ref",
+              "name": "scene:mention:9d118df56de5505ed779482059ed7584",
+              "sort": "entity"
+            }
+          ]
+        ]
+      }
+    ],
+    "var": null,
+    "domain": null
+  },
+  "native_query_answer": {
+    "question": {
+      "type": "Form",
+      "op": "past",
+      "args": [
+        {
+          "type": "Atom",
+          "predicate": "has",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Atom",
+                "predicate": "filled",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "cup",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:9d118df56de5505ed779482059ed7584",
+                "sort": "entity"
+              }
+            ]
+          ]
+        }
+      ],
+      "var": null,
+      "domain": null
+    },
+    "support_verified": false,
+    "committed": false,
+    "status": "supported",
+    "evidence_level": "closed_agreement",
+    "native_answer": {
+      "status": "supported",
+      "complete": true,
+      "coverage": {
+        "blocking": [],
+        "irrelevant": []
+      },
+      "modal_sense_unresolved": false,
+      "transition_audit": {
+        "valid": true,
+        "errors": [],
+        "claims": 3,
+        "writes": 0,
+        "events": 0,
+        "profile": "typed-boolean/reference/scalar/enum-effects"
+      },
+      "query": {
+        "type": "Form",
+        "op": "past",
+        "args": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "filled",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "cup",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:9d118df56de5505ed779482059ed7584",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ],
+        "var": null,
+        "domain": null
+      },
+      "bindings": [],
+      "proof_verified": true,
+      "projection": {
+        "projection:3:1": {
+          "rule": "grounded_relation:asserted",
+          "dependencies": [
+            "scene:2:306",
+            "seed:isa:water:physical",
+            "seed:isa:cup:container",
+            "seed:isa:container:physical"
+          ]
+        }
+      },
+      "trace": {
+        "seed:isa:container:physical": {
+          "source": "core_seed",
+          "text": "container is a physical",
+          "step": 0,
+          "phase": 0,
+          "rule": "seed_taxonomy",
+          "dependencies": [],
+          "input": "seed",
+          "interpretation": []
+        },
+        "seed:isa:cup:container": {
+          "source": "core_seed",
+          "text": "cup is a container",
+          "step": 0,
+          "phase": 0,
+          "rule": "seed_taxonomy",
+          "dependencies": [],
+          "input": "seed",
+          "interpretation": []
+        },
+        "seed:isa:water:physical": {
+          "source": "core_seed",
+          "text": "water is a physical",
+          "step": 0,
+          "phase": 0,
+          "rule": "seed_taxonomy",
+          "dependencies": [],
+          "input": "seed",
+          "interpretation": []
+        },
+        "scene:2:306": {
+          "source": "scene",
+          "text": "A child had a cup of water.",
+          "step": 2,
+          "phase": 0,
+          "rule": "source_meaning",
+          "dependencies": [],
+          "input": "hypothetical:consensus:0",
+          "interpretation": []
+        }
+      },
+      "gaps": [],
+      "scope": "source-relative",
+      "at": 3
+    }
+  },
+  "english_question": "Did the child have a cup of water?",
+  "english_answer": {
+    "question": "Did the child have a cup of water?",
+    "support_verified": false,
+    "committed": false,
+    "status": "unknown",
+    "evidence_level": "open",
+    "reason": "no_native_proof",
+    "native_answer": {
+      "status": "unknown",
+      "complete": false,
+      "coverage": {
+        "blocking": [],
+        "irrelevant": []
+      },
+      "modal_sense_unresolved": false,
+      "transition_audit": {
+        "valid": true,
+        "errors": [],
+        "claims": 3,
+        "writes": 0,
+        "events": 0,
+        "profile": "typed-boolean/reference/scalar/enum-effects"
+      },
+      "query": {
+        "type": "Form",
+        "op": "exists",
+        "args": [
+          {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Var",
+                      "name": "@possessed",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:9d118df56de5505ed779482059ed7584",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          }
+        ],
+        "var": {
+          "type": "Var",
+          "name": "@possessed",
+          "sort": "entity"
+        },
+        "domain": {
+          "type": "Ref",
+          "name": "cup of water",
+          "sort": "kind"
+        }
+      },
+      "bindings": [],
+      "proof_verified": false,
+      "projection": {},
+      "trace": {},
+      "gaps": [],
+      "scope": "source-relative",
+      "at": 3
+    },
+    "query_meaning": {
+      "type": "Form",
+      "op": "exists",
+      "args": [
+        {
+          "type": "Form",
+          "op": "past",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Var",
+                    "name": "@possessed",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:9d118df56de5505ed779482059ed7584",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      ],
+      "var": {
+        "type": "Var",
+        "name": "@possessed",
+        "sort": "entity"
+      },
+      "domain": {
+        "type": "Ref",
+        "name": "cup of water",
+        "sort": "kind"
+      }
+    },
+    "interpretation": {
+      "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+      "unknown_weight": 1.0,
+      "checks": 1,
+      "alternatives": []
+    }
+  }
+}

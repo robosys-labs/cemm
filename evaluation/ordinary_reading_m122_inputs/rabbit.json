@@ -1,0 +1,97 @@
+{
+  "case": {
+    "id": "rabbit",
+    "domain": "children's narrative/dialogue",
+    "source": "https://www.gutenberg.org/files/14838/14838-h/14838-h.htm",
+    "source_title": "Beatrix Potter, The Tale of Peter Rabbit (1902)",
+    "paragraphs": [
+      "Once upon a time there were four little Rabbits, and their names were\u2014 Flopsy, Mopsy, Cotton-tail, and Peter.",
+      "They lived with their Mother in a sand-bank, underneath the root of a very big fir-tree.",
+      "'Now my dears,' said old Mrs. Rabbit one morning, 'you may go into the fields or down the lane, but don't go into Mr. McGregor's garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.'",
+      "'Now run along, and don't get into mischief. I am going out.'",
+      "Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's. She bought a loaf of brown bread and five currant buns."
+    ],
+    "questions": [
+      {
+        "text": "How many rabbits were there?",
+        "expected": "binding",
+        "accept": [
+          "4",
+          "four"
+        ],
+        "facet": "quantity"
+      },
+      {
+        "text": "Where did the rabbits live?",
+        "expected": "binding",
+        "accept": [
+          "sand-bank",
+          "sand bank"
+        ],
+        "facet": "reference/location"
+      },
+      {
+        "text": "May Peter go into the garden?",
+        "expected": "denied",
+        "facet": "reported permission"
+      },
+      {
+        "text": "Did Mrs. Rabbit take a basket?",
+        "expected": "supported",
+        "facet": "event"
+      },
+      {
+        "text": "What did Mrs. Rabbit buy?",
+        "expected": "binding",
+        "accept": [
+          "bread",
+          "bun"
+        ],
+        "facet": "reference/event",
+        "all": true
+      },
+      {
+        "text": "Did Peter buy an umbrella?",
+        "expected": "unknown",
+        "facet": "wrong actor"
+      },
+      {
+        "text": "Was Peter wearing a green hat?",
+        "expected": "unknown",
+        "facet": "unmentioned"
+      }
+    ]
+  },
+  "supplement_docs": [
+    {
+      "id": "https://www.gutenberg.org/files/62748/62748-h/62748-h.htm",
+      "text": "She had bought the roll that very morning from the busy baker who kept a shop at the corner."
+    },
+    {
+      "id": "https://www.gutenberg.org/files/34549/34549-h/34549-h.htm",
+      "text": "My friend Jacques went into a baker's shop one day to buy a little cake which he had fancied in passing. He intended it for a child whose appetite was gone, and who could be coaxed to eat only by amusing him."
+    },
+    {
+      "id": "https://www.gutenberg.org/cache/epub/54006/pg54006-images.html",
+      "text": "She took the bread, and ate a mouthful. Then she slipped it into her pocket, and said, \u201cI\u2019ll eat it as I go along, granny.\u201d"
+    },
+    {
+      "id": "https://dev.gutenberg.org/cache/epub/437/pg437-images.html",
+      "text": "I went over to him and showed him the bread. There were three pieces, and he took one\u2014the biggest and best one."
+    }
+  ],
+  "authored_narrative_docs": [
+    {
+      "id": "authored:take-story",
+      "text": "A girl took a box. She had the box. A boy takes a cup. He has the cup."
+    },
+    {
+      "id": "authored:buy-story",
+      "text": "A child wants to buy a book. The child pays for the book. The child bought the book. The child has the book."
+    },
+    {
+      "id": "authored:buy-story2",
+      "text": "A person bought a cup. The person paid money. The person has the cup. A girl buys a bag. The girl pays money. The girl has the bag."
+    }
+  ]
+}

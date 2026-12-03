@@ -1,0 +1,19 @@
+test_conflicting_forms_rejected (test_reference_learning_m124.ReferenceLearning.test_conflicting_forms_rejected) ... ok
+test_default_reference_learning_and_morphology (test_reference_learning_m124.ReferenceLearning.test_default_reference_learning_and_morphology) ... ok
+test_incomplete_and_conflicting_taxonomy_not_admitted (test_reference_learning_m124.ReferenceLearning.test_incomplete_and_conflicting_taxonomy_not_admitted) ... ok
+test_opt_out_query_purity_and_budget (test_reference_learning_m124.ReferenceLearning.test_opt_out_query_purity_and_budget) ... ok
+test_parse_failure_still_triggers_lookup (test_reference_learning_m124.ReferenceLearning.test_parse_failure_still_triggers_lookup) ... ok
+test_raw_format_adapters_with_schema_fixtures (test_reference_learning_m124.ReferenceLearning.test_raw_format_adapters_with_schema_fixtures) ... ok
+test_sqlite_lookup_parity_and_truncation (test_reference_learning_m124.ReferenceLearning.test_sqlite_lookup_parity_and_truncation) ... /usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f8ebe318400>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_taxonomy_all_senses_and_transfer (test_reference_learning_m124.ReferenceLearning.test_taxonomy_all_senses_and_transfer) ... ok
+test_unaligned_predicate_rejected (test_reference_learning_m124.ReferenceLearning.test_unaligned_predicate_rejected) ... ok
+test_verbnet_native_model_hypothetical_and_offline (test_reference_learning_m124.ReferenceLearning.test_verbnet_native_model_hypothetical_and_offline) ... ok
+test_withdrawn_form_not_silently_reinstated (test_reference_learning_m124.ReferenceLearning.test_withdrawn_form_not_silently_reinstated) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 7.510s
+
+OK

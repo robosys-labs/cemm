@@ -1,0 +1,6 @@
+named_actions 0 {'How many children are there?': 'supported', 'Does Alice open a box?': 'supported', 'Does Bob close a box?': 'supported', 'Does Bob open a box?': 'unknown', 'Does Alice close a box?': 'unknown'}
+later_names 0 {'How many children were there?': 'supported'}
+mismatch 0 {'How many children are there?': 'supported'}
+ambiguous_group 0 {'How many children are there?': 'unknown'}
+learning 0 {'How many norvels were there?': 'supported'}
+external_rabbit 0 {'How many rabbits were there?': 'supported', 'Where did the rabbits live?': 'probable', 'May Peter go into the garden?': 'unknown', 'Did Mrs. Rabbit take a basket?': 'unknown', 'What did Mrs. Rabbit buy?': 'unknown', 'Did Peter buy an umbrella?': 'unknown', 'Was Peter wearing a green hat?': 'unknown'}

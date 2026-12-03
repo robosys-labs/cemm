@@ -277,6 +277,7 @@
     "twelve": 12
   },
   "plurals": {
+    "details": "detail",
     "people": "person",
     "children": "child",
     "vertices": "vertex",
@@ -309,6 +310,7 @@
     "should": "modal_unspecified",
     "would": "modal_unspecified"
   },
+  "resource_need_forms": ["need", "needs"],
   "intent_forms": [
     "want",
     "wants",
@@ -395,6 +397,7 @@
     "software",
     "help",
     "support",
+    "time",
     "money",
     "sunlight",
     "sugar",
@@ -412,6 +415,7 @@
   ],
   "same_form_tenses": ["reset", "read", "put", "shut"],
   "completed_forms": [
+    "noticed",
     "put",
     "placed",
     "moved",
@@ -487,6 +491,7 @@
     "known",
     "provided",
     "helped",
+    "facilitated",
     "detected",
     "loggedin",
     "said",
@@ -543,7 +548,11 @@
     "turns into": "becomes",
     "turned into": "became",
     "is made": "consists",
-    "are made": "consist"
+    "are made": "consist",
+    "is made up": "consists",
+    "are made up": "consist",
+    "is composed": "consists",
+    "are composed": "consist"
   },
   "gerunds": {
     "opening": "open",
@@ -673,6 +682,10 @@
     "example": "singular",
     "examples": "plural"
   },
+  "example_nominal_prefixes": {
+    "something like": "thing",
+    "things like": "thing"
+  },
   "nominal_resource_modifiers": {
     "electric": {
       "resource": "electricity",
@@ -681,6 +694,11 @@
     }
   },
   "nominal_modifiers": {
+    "natural": "origin",
+    "peripheral": {"role": "system role", "domains": ["artifact"]},
+    "trans-boundary": {"role": "spatial extent", "domains": ["place", "physical"]},
+    "different": {"role": "distinction", "domains": ["entity"]},
+    "mail": {"role": "domain", "domains": ["digital object"]},
     "scientific": "domain",
     "navigational": {
       "role": "purpose",
@@ -1021,6 +1039,7 @@
     "travelled"
   ],
   "clause_frames": {
+    "notice": {"forms": ["notice", "notices", "noticed"], "frame": "notice", "role": "content"},
     "say": {
       "forms": [
         "say",
@@ -1133,6 +1152,9 @@
     },
     "cause": {
       "can": "possible"
+    },
+    "facilitate": {
+      "can": {"sense": "possible"}
     },
     "property_interval": {
       "may": "possible",
@@ -1346,11 +1368,37 @@
       }
     }
   },
+  "nominal_context_relations": {
+    "with": {"head_kind": "issue", "relation": "in_context"}
+  },
   "group_descriptors": {
+    "more": {
+      "quantity": "additional",
+      "distinction": "unspecified",
+      "comparison": "greater",
+      "countable": true,
+      "mass": true
+    },
+    "fewer": {
+      "quantity": "reduced",
+      "distinction": "unspecified",
+      "comparison": "less",
+      "countable": true
+    },
+    "less": {
+      "quantity": "reduced",
+      "distinction": "unspecified",
+      "comparison": "less",
+      "mass": true
+    },
     "different": {
       "quantity": "plural",
       "distinction": "distinct"
     }
+  },
+  "nominal_quantifiers": {
+    "single": {"count": 1},
+    "multiple": {"quantity": "plural"}
   },
   "evaluative_properties": {
     "surprising": "surprising",
@@ -1362,8 +1410,17 @@
     "very": "high",
     "somewhat": "mild"
   },
+  "discourse_labels": ["question", "update", "note"],
   "discourse_prefixes": {
     "more specifically": "refinement"
+  },
+  "relative_temporal_adverbs": {
+    "now": {"scope": "current_state", "position": "suffix", "label": "present"},
+    "still": {"scope": "continuing_state", "position": "after_copula", "label": "continuing"},
+    "yesterday": {"scope": "past_action", "position": "suffix", "label": "previous_day"},
+    "already": {"scope": "prior_to_expectation", "position": "after_copula", "label": "already"},
+    "yet": {"scope": "pending_transition", "position": "suffix", "label": "not_yet"},
+    "again": {"scope": "repeated_action", "position": "suffix", "label": "again"}
   },
   "discourse_adverbs": {
     "actually": "emphasis"
@@ -1671,9 +1728,14 @@
     }
   },
   "learnable_lexical_tables": [
-    "qualitative_verbs"
+    "qualitative_verbs",
+    "surface_role_defaults"
   ],
+  "bare_locative_surfaces": ["home"],
   "surface_alternatives": {
+    "return": ["return_to"],
+    "returns": ["return_to"],
+    "returned": ["return_to"],
     "transfer": [
       "transfer_volume"
     ],
@@ -1774,6 +1836,7 @@
     "millions of": "millions"
   },
   "frames": {
+    "notice": {"forms": ["notice", "notices", "noticed"], "pattern": ["content"]},
     "place": {
       "forms": [
         "put",
@@ -2442,6 +2505,11 @@
         "object"
       ]
     },
+    "return_to": {
+      "forms": ["return to", "returns to", "returned to"],
+      "pattern": [["to", "into"], "destination"],
+      "marked_roles": {"to": "destination", "into": "destination"}
+    },
     "return": {
       "forms": [
         "return",
@@ -2518,6 +2586,10 @@
       "pattern": [
         "object"
       ]
+    },
+    "facilitate": {
+      "forms": ["facilitate", "facilitates", "facilitated"],
+      "pattern": ["effect"]
     },
     "detect": {
       "forms": [
@@ -2641,7 +2713,7 @@
         "source"
       ]
     },
-    "prerequisite": {
+    "requires_resource": {
       "forms": [
         "require",
         "requires",
@@ -2753,7 +2825,8 @@
           "markers": [
             "on",
             "in",
-            "at"
+            "at",
+            "to"
           ]
         },
         "direction": {
@@ -2902,6 +2975,12 @@
         "to"
       ]
     },
+    "facilitation": {
+      "forms": ["help", "helps", "helped"],
+      "marker": ["to"],
+      "bare_complement": true,
+      "implicit_controller": "agent"
+    },
     "causative_transition": {
       "forms": [
         "change",
@@ -3010,5 +3089,86 @@
       "spatial_direction": "down",
       "spatial_property": "elevation"
     }
-  }
+  },
+  "relational_state_forms": {
+    "connected": {"frame": "connect", "marker": "to"}
+  },
+  "aspectual_state_forms": {
+    "stopped": "cessation"
+  },
+  "eventive_nominals": {
+    "update": "event"
+  },
+  "operational_state_bearers": {
+    "working": ["device", "software", "system"]
+  },
+  "direction_surfaces": {
+    "up": "up",
+    "down": "down",
+    "north": "north",
+    "south": "south",
+    "east": "east",
+    "west": "west",
+    "left": "left",
+    "right": "right",
+    "forward": "forward",
+    "backward": "backward",
+    "upward": "up",
+    "upwards": "up",
+    "downward": "down",
+    "downwards": "down",
+    "northward": "north",
+    "northwards": "north",
+    "southward": "south",
+    "southwards": "south",
+    "eastward": "east",
+    "eastwards": "east",
+    "westward": "west",
+    "westwards": "west",
+    "forwards": "forward",
+    "backwards": "backward"
+  },
+  "open_locative_attachments": ["near"],
+  "spatial_relation_surfaces": {
+    "above": "up",
+    "beneath": "down",
+    "below": "down",
+    "under": "down",
+    "north of": "north",
+    "south of": "south",
+    "east of": "east",
+    "west of": "west",
+    "left of": "left",
+    "right of": "right",
+    "in front of": "forward",
+    "behind": "backward"
+  },
+  "directional_progressives": {
+    "going": "go",
+    "moving": "move",
+    "travelling": "travel",
+    "traveling": "travel",
+    "flowing": "flow"
+  },
+  "directional_certainty_surfaces": [
+    "for sure",
+    "certainly",
+    "definitely"
+  ],
+  "topology_surfaces": {
+    "inside": "inside",
+    "within": "inside",
+    "outside": "outside",
+    "outside of": "outside",
+    "in contact with": "contact",
+    "overlapping": "overlap",
+    "separate from": "separate",
+    "at the center of": "center",
+    "at the centre of": "center",
+    "at the boundary of": "boundary",
+    "at the edge of": "boundary"
+  },
+  "spatial_locative_surfaces": ["located", "situated"],
+  "ordered_preference_surfaces": ["prefer", "prefers"],
+  "spatial_rank_surfaces": {"innermost": "innermost", "outermost": "outermost"}
 }

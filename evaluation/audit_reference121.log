@@ -1,0 +1,20 @@
+{
+  "runtime_unchanged": true,
+  "all_checks_passed": true,
+  "checks": {
+    "large_domain_not_discarded": true,
+    "large_domain_pure": true,
+    "roles_filter_only_proven_mismatch": true,
+    "role_filtering_pure": true,
+    "singleton_is_not_identity_proof": true,
+    "positive_root_retained_without_admission": true,
+    "positive_query_pure": true,
+    "negative_root_retained_without_admission": true,
+    "negative_query_pure": true,
+    "modal_root_retained_without_admission": true,
+    "modal_query_pure": true,
+    "reopen_preserves_domains": true,
+    "correction_retracts_old_dependencies": true,
+    "withdraw_retracts_references": true
+  }
+}

@@ -1,0 +1,19 @@
+test_contrast_positive_and_negative_are_owned_independently (test_narrative_m114.NarrativeM114.test_contrast_positive_and_negative_are_owned_independently) ... ok
+test_disputed_universal_classification_keeps_both_signs (test_narrative_m114.NarrativeM114.test_disputed_universal_classification_keeps_both_signs) ... ok
+test_existential_negative_conditional_not_universal (test_narrative_m114.NarrativeM114.test_existential_negative_conditional_not_universal) ... ok
+test_explicit_auxiliary_owns_unknown_action_tense (test_narrative_m114.NarrativeM114.test_explicit_auxiliary_owns_unknown_action_tense) ... ok
+test_extended_narrative_uses_retained_participants (test_narrative_m114.NarrativeM114.test_extended_narrative_uses_retained_participants) ... ok
+test_modal_boundary_is_not_erased_by_sequence (test_narrative_m114.NarrativeM114.test_modal_boundary_is_not_erased_by_sequence) ... ok
+test_negative_sibling_does_not_introduce_positive_event (test_narrative_m114.NarrativeM114.test_negative_sibling_does_not_introduce_positive_event) ... ok
+test_owned_part_paraphrases_share_native_address (test_narrative_m114.NarrativeM114.test_owned_part_paraphrases_share_native_address) ... ok
+test_paradigm_is_not_inferred_by_spelling_and_does_not_create_events (test_narrative_m114.NarrativeM114.test_paradigm_is_not_inferred_by_spelling_and_does_not_create_events) ... ok
+test_pending_paradigm_correction_withdrawal_and_reopening (test_narrative_m114.NarrativeM114.test_pending_paradigm_correction_withdrawal_and_reopening) ... ok
+test_same_form_does_not_inherit_a_siblings_past (test_narrative_m114.NarrativeM114.test_same_form_does_not_inherit_a_siblings_past) ... ok
+test_sequence_preserves_past_and_not_present (test_narrative_m114.NarrativeM114.test_sequence_preserves_past_and_not_present) ... ok
+test_universal_classification_projects_one_way (test_narrative_m114.NarrativeM114.test_universal_classification_projects_one_way) ... ok
+test_unmarked_destination_continuity (test_narrative_m114.NarrativeM114.test_unmarked_destination_continuity) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 7.910s
+
+OK

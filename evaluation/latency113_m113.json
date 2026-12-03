@@ -1,0 +1,195 @@
+{
+  "known_partial": {
+    "source": "A child opens a box and daxes the box. The box is blue.",
+    "questions": [
+      "Is the box blue?",
+      "Does the child open the box?"
+    ],
+    "runs": [
+      {
+        "read_ms": 104.5957719998114,
+        "questions_ms": 215.87446599914983,
+        "answers": [
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "closed_agreement"
+          },
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "partial_agreement"
+          }
+        ]
+      },
+      {
+        "read_ms": 79.42592199924547,
+        "questions_ms": 218.72879100010323,
+        "answers": [
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "closed_agreement"
+          },
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "partial_agreement"
+          }
+        ]
+      },
+      {
+        "read_ms": 86.41666200037434,
+        "questions_ms": 207.55931699932262,
+        "answers": [
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "closed_agreement"
+          },
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "partial_agreement"
+          }
+        ]
+      }
+    ],
+    "median_read_ms": 86.41666200037434,
+    "median_questions_ms": 215.87446599914983
+  },
+  "opaque_alternatives": {
+    "source": "A norvel is blue. A norvel is gray. It is warm.",
+    "questions": [
+      "Is a norvel blue?",
+      "Is the gray norvel warm?",
+      "Is the blue norvel warm?"
+    ],
+    "runs": [
+      {
+        "read_ms": 69.88225300028716,
+        "questions_ms": 1022.7059600001667,
+        "answers": [
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "closed_agreement"
+          },
+          {
+            "status": "probable",
+            "answer_status": "supported",
+            "evidence_level": "conditional_hypothesis"
+          },
+          {
+            "status": "unknown",
+            "answer_status": null,
+            "evidence_level": "open"
+          }
+        ]
+      },
+      {
+        "read_ms": 67.93063599980087,
+        "questions_ms": 1028.0405490002522,
+        "answers": [
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "closed_agreement"
+          },
+          {
+            "status": "probable",
+            "answer_status": "supported",
+            "evidence_level": "conditional_hypothesis"
+          },
+          {
+            "status": "unknown",
+            "answer_status": null,
+            "evidence_level": "open"
+          }
+        ]
+      },
+      {
+        "read_ms": 66.87137199969584,
+        "questions_ms": 1025.1593980001417,
+        "answers": [
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "closed_agreement"
+          },
+          {
+            "status": "probable",
+            "answer_status": "supported",
+            "evidence_level": "conditional_hypothesis"
+          },
+          {
+            "status": "unknown",
+            "answer_status": null,
+            "evidence_level": "open"
+          }
+        ]
+      }
+    ],
+    "median_read_ms": 67.93063599980087,
+    "median_questions_ms": 1025.1593980001417
+  },
+  "location_continuity": {
+    "source": "A box is in a room. It is blue. A child opens the box.",
+    "questions": [
+      "Where is the box?",
+      "Is the box blue?"
+    ],
+    "runs": [
+      {
+        "read_ms": 187.58184200032701,
+        "questions_ms": 441.16502500037313,
+        "answers": [
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "closed_agreement"
+          },
+          {
+            "status": "probable",
+            "answer_status": "supported",
+            "evidence_level": "conditional_hypothesis"
+          }
+        ]
+      },
+      {
+        "read_ms": 186.48819400004868,
+        "questions_ms": 446.4910710003096,
+        "answers": [
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "closed_agreement"
+          },
+          {
+            "status": "probable",
+            "answer_status": "supported",
+            "evidence_level": "conditional_hypothesis"
+          }
+        ]
+      },
+      {
+        "read_ms": 168.22472599960747,
+        "questions_ms": 448.75585199952184,
+        "answers": [
+          {
+            "status": "supported",
+            "answer_status": null,
+            "evidence_level": "closed_agreement"
+          },
+          {
+            "status": "probable",
+            "answer_status": "supported",
+            "evidence_level": "conditional_hypothesis"
+          }
+        ]
+      }
+    ],
+    "median_read_ms": 186.48819400004868,
+    "median_questions_ms": 446.4910710003096
+  }
+}

@@ -1,0 +1,1666 @@
+{
+  "scope": "Six authored continuous passages frozen before baseline execution or inspection of M120 implementation changes. Development-target transfer, not a representative general-language benchmark. Native proof, probable inference, qualified partial description, and unresolved questions remain separate. If interim findings inform implementation, subsequent results are development evidence rather than blind holdout accuracy.",
+  "manifest_sha256": "5882b8ea3337c19883ef7ae6e638bed612ba39776edc08a502598352a02f1688",
+  "external_manifest_sha256": "3d7e90e303695f100af63de12ba2af8e8883c174882c3f0920a929ed182c5dea",
+  "unchanged_source_and_question_schedule": true,
+  "baseline": {
+    "runtime": "/workspace/scratch/252aa85d9db9/implementation/CEMM_Grounded_Milestone_120/cemm_grounded",
+    "runtime_stable": true,
+    "summary": {
+      "external": {
+        "questions": 0,
+        "literal_grades": {},
+        "conversational_evidence_bands": {}
+      },
+      "authored": {
+        "questions": 33,
+        "grades": {
+          "correct_supported": 14,
+          "probable_supported": 2,
+          "probable_binding": 2,
+          "appropriate_uncertainty": 13,
+          "partial_supported": 1,
+          "correct_binding": 1
+        },
+        "evidence_bands": {
+          "verified_supported": 15,
+          "probable_supported": 4,
+          "unknown": 13,
+          "partial_matching": 1
+        },
+        "decoded_native_targets": 33
+      },
+      "learned_transfer": {
+        "questions": 0,
+        "grades": {},
+        "evidence_bands": {},
+        "decoded_native_targets": 0
+      },
+      "case_errors": [],
+      "source_preserved": true,
+      "query_graph_unchanged": true,
+      "durable_world_unchanged": true
+    },
+    "controls": {
+      "external": {
+        "questions": 0,
+        "native_target_constructed": 0,
+        "english_query_meaning_open": 0,
+        "positive_readouts": []
+      },
+      "authored": {
+        "questions": 13,
+        "native_target_constructed": 13,
+        "english_query_meaning_open": 1,
+        "positive_readouts": []
+      }
+    },
+    "source": {
+      "external": {
+        "units": 0,
+        "units_with_native_graph": 0,
+        "units_with_lexical_flag_and_closed_scope": 0,
+        "native_graph_alternatives": 0,
+        "read_seconds": 0,
+        "all_question_routes_seconds": 0,
+        "graph_exhausted_cases": []
+      },
+      "authored": {
+        "units": 17,
+        "units_with_native_graph": 17,
+        "units_with_lexical_flag_and_closed_scope": 16,
+        "native_graph_alternatives": 19,
+        "read_seconds": 1.360372,
+        "all_question_routes_seconds": 16.423008,
+        "graph_exhausted_cases": []
+      }
+    }
+  },
+  "revised": {
+    "runtime": "/workspace/scratch/252aa85d9db9/implementation/CEMM_Grounded_Milestone_121/cemm_grounded",
+    "runtime_stable": true,
+    "summary": {
+      "external": {
+        "questions": 0,
+        "literal_grades": {},
+        "conversational_evidence_bands": {}
+      },
+      "authored": {
+        "questions": 33,
+        "grades": {
+          "correct_supported": 14,
+          "probable_supported": 2,
+          "probable_binding": 2,
+          "appropriate_uncertainty": 13,
+          "partial_supported": 1,
+          "correct_binding": 1
+        },
+        "evidence_bands": {
+          "verified_supported": 15,
+          "probable_supported": 4,
+          "unknown": 13,
+          "partial_matching": 1
+        },
+        "decoded_native_targets": 33
+      },
+      "learned_transfer": {
+        "questions": 0,
+        "grades": {},
+        "evidence_bands": {},
+        "decoded_native_targets": 0
+      },
+      "case_errors": [],
+      "source_preserved": true,
+      "query_graph_unchanged": true,
+      "durable_world_unchanged": true
+    },
+    "controls": {
+      "external": {
+        "questions": 0,
+        "native_target_constructed": 0,
+        "english_query_meaning_open": 0,
+        "positive_readouts": []
+      },
+      "authored": {
+        "questions": 13,
+        "native_target_constructed": 13,
+        "english_query_meaning_open": 1,
+        "positive_readouts": []
+      }
+    },
+    "source": {
+      "external": {
+        "units": 0,
+        "units_with_native_graph": 0,
+        "units_with_lexical_flag_and_closed_scope": 0,
+        "native_graph_alternatives": 0,
+        "read_seconds": 0,
+        "all_question_routes_seconds": 0,
+        "graph_exhausted_cases": []
+      },
+      "authored": {
+        "units": 17,
+        "units_with_native_graph": 17,
+        "units_with_lexical_flag_and_closed_scope": 16,
+        "native_graph_alternatives": 19,
+        "read_seconds": 1.266372,
+        "all_question_routes_seconds": 16.310158,
+        "graph_exhausted_cases": []
+      }
+    }
+  },
+  "grade_transitions": {
+    "correct_supported -> correct_supported": 14,
+    "probable_supported -> probable_supported": 2,
+    "probable_binding -> probable_binding": 2,
+    "appropriate_uncertainty -> appropriate_uncertainty": 13,
+    "partial_supported -> partial_supported": 1,
+    "correct_binding -> correct_binding": 1
+  },
+  "observations": [
+    {
+      "case": "animal_controller_continuation",
+      "phase": "main",
+      "id": "possession",
+      "group": "authored",
+      "question": "Does the dog have the basket?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "animal_controller_continuation",
+      "phase": "main",
+      "id": "carry",
+      "group": "authored",
+      "question": "Does the dog carry the basket?",
+      "expected": "supported",
+      "before": {
+        "grade": "probable_supported",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": null,
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "probable_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "probable_supported",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": null,
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "probable_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "animal_controller_continuation",
+      "phase": "main",
+      "id": "destination",
+      "group": "authored",
+      "question": "Where does the dog carry the basket?",
+      "expected": "binding",
+      "before": {
+        "grade": "probable_binding",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": null,
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "probable_supported",
+        "observed_labels": [
+          "garden"
+        ],
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "probable_binding",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": null,
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "probable_supported",
+        "observed_labels": [
+          "garden"
+        ],
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "animal_controller_continuation",
+      "phase": "main",
+      "id": "color",
+      "group": "authored",
+      "question": "Is the basket blue?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "animal_controller_continuation",
+      "phase": "main",
+      "id": "no_wrong_actor",
+      "group": "authored",
+      "question": "Does the basket carry the dog?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "animal_controller_continuation",
+      "phase": "main",
+      "id": "no_wrong_location",
+      "group": "authored",
+      "question": "Does the dog carry the basket to a room?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "named_controller_continuation",
+      "phase": "main",
+      "id": "possession",
+      "group": "authored",
+      "question": "Does Mrs. Finch have the bag?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "named_controller_continuation",
+      "phase": "main",
+      "id": "carry",
+      "group": "authored",
+      "question": "Does Mrs. Finch carry the bag?",
+      "expected": "supported",
+      "before": {
+        "grade": "probable_supported",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": null,
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "probable_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "probable_supported",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": null,
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "probable_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "named_controller_continuation",
+      "phase": "main",
+      "id": "destination",
+      "group": "authored",
+      "question": "Where does Mrs. Finch carry the bag?",
+      "expected": "binding",
+      "before": {
+        "grade": "probable_binding",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": null,
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "probable_supported",
+        "observed_labels": [
+          "room"
+        ],
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "probable_binding",
+        "evidence_band": "probable_supported",
+        "status": "probable",
+        "reason": null,
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "probable_supported",
+        "observed_labels": [
+          "room"
+        ],
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "named_controller_continuation",
+      "phase": "main",
+      "id": "temperature",
+      "group": "authored",
+      "question": "Is the bag cold?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "named_controller_continuation",
+      "phase": "main",
+      "id": "no_wrong_actor",
+      "group": "authored",
+      "question": "Does the bag carry Mrs. Finch?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "named_controller_continuation",
+      "phase": "main",
+      "id": "no_wrong_location",
+      "group": "authored",
+      "question": "Does Mrs. Finch carry the bag to a garden?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "epistemic_material_relative",
+      "phase": "main",
+      "id": "possession",
+      "group": "authored",
+      "question": "Does the rock have a shell?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "epistemic_material_relative",
+      "phase": "main",
+      "id": "qualified_material",
+      "group": "authored",
+      "question": "Is the shell likely made of minerals?",
+      "expected": "supported",
+      "before": {
+        "grade": "partial_supported",
+        "evidence_band": "partial_matching",
+        "status": "partial_description",
+        "reason": "qualified_source_description",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_matching",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": false,
+        "identity_resolved": true
+      },
+      "after": {
+        "grade": "partial_supported",
+        "evidence_band": "partial_matching",
+        "status": "partial_description",
+        "reason": "qualified_source_description",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_matching",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": false,
+        "identity_resolved": true
+      },
+      "changed": false
+    },
+    {
+      "case": "epistemic_material_relative",
+      "phase": "main",
+      "id": "color",
+      "group": "authored",
+      "question": "Is the rock blue?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "epistemic_material_relative",
+      "phase": "main",
+      "id": "no_bare_material",
+      "group": "authored",
+      "question": "Is the shell made of minerals?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "epistemic_material_relative",
+      "phase": "main",
+      "id": "no_bare_restrictor",
+      "group": "authored",
+      "question": "Are the minerals cold?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "epistemic_material_relative",
+      "phase": "main",
+      "id": "no_wrong_material",
+      "group": "authored",
+      "question": "Is the shell likely made of water?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "quoted_permission_continuation",
+      "phase": "main",
+      "id": "possession",
+      "group": "authored",
+      "question": "Does the teacher have a bag?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "quoted_permission_continuation",
+      "phase": "main",
+      "id": "attributed_permission",
+      "group": "authored",
+      "question": "Does the teacher say that a child may open a gate?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "quoted_permission_continuation",
+      "phase": "main",
+      "id": "color",
+      "group": "authored",
+      "question": "Is the bag blue?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "quoted_permission_continuation",
+      "phase": "main",
+      "id": "no_child_event",
+      "group": "authored",
+      "question": "Does a child open a gate?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "quoted_permission_continuation",
+      "phase": "main",
+      "id": "no_teacher_event",
+      "group": "authored",
+      "question": "Does the teacher open a gate?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "illustration_and_independent_clause",
+      "phase": "main",
+      "id": "independent_temperature",
+      "group": "authored",
+      "question": "Is the worker warm?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "illustration_and_independent_clause",
+      "phase": "main",
+      "id": "possession",
+      "group": "authored",
+      "question": "Does the worker have a bag?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "illustration_and_independent_clause",
+      "phase": "main",
+      "id": "color",
+      "group": "authored",
+      "question": "Is the bag blue?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "illustration_and_independent_clause",
+      "phase": "main",
+      "id": "no_universal_class",
+      "group": "authored",
+      "question": "Is every cup a tool?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "illustration_and_independent_clause",
+      "phase": "main",
+      "id": "no_reverse_class",
+      "group": "authored",
+      "question": "Is a tool a cup?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "illustration_and_independent_clause",
+      "phase": "main",
+      "id": "no_example_occurrence",
+      "group": "authored",
+      "question": "Does the worker open the box?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "corrected_source_continuity",
+      "phase": "main",
+      "id": "carry",
+      "group": "authored",
+      "question": "Does the driver carry the bag?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "corrected_source_continuity",
+      "phase": "main",
+      "id": "destination",
+      "group": "authored",
+      "question": "Where does the driver carry the bag?",
+      "expected": "binding",
+      "before": {
+        "grade": "correct_binding",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": [
+          "house"
+        ],
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_binding",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": [
+          "house"
+        ],
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "corrected_source_continuity",
+      "phase": "main",
+      "id": "color",
+      "group": "authored",
+      "question": "Is the bag blue?",
+      "expected": "supported",
+      "before": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct_supported",
+        "evidence_band": "verified_supported",
+        "status": "supported",
+        "reason": null,
+        "query_reason": null,
+        "native_target_constructed": true,
+        "native_evidence_band": "verified_supported",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "corrected_source_continuity",
+      "phase": "main",
+      "id": "no_wrong_destination",
+      "group": "authored",
+      "question": "Does the driver carry the bag to a garden?",
+      "expected": "not_supported",
+      "before": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_uncertainty",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    }
+  ],
+  "lifecycle": {
+    "baseline": {
+      "cases": 1,
+      "questions": 8,
+      "grades": {
+        "correct_binding": 2,
+        "correct_supported": 2,
+        "appropriate_uncertainty": 4
+      },
+      "evidence_bands": {
+        "verified_supported": 4,
+        "unknown": 3,
+        "verified_denied": 1
+      },
+      "controls": 4,
+      "control_query_meaning_open": 2,
+      "positive_control_readouts": [],
+      "case_errors": [],
+      "all_source_text_preserved": true,
+      "all_query_graphs_unchanged": true,
+      "all_durable_worlds_unchanged": true,
+      "all_identities_survive_revision": true,
+      "all_identities_survive_reopen": true,
+      "all_withdrawals_persist": true
+    },
+    "revised": {
+      "cases": 1,
+      "questions": 8,
+      "grades": {
+        "correct_binding": 2,
+        "correct_supported": 2,
+        "appropriate_uncertainty": 4
+      },
+      "evidence_bands": {
+        "verified_supported": 4,
+        "unknown": 3,
+        "verified_denied": 1
+      },
+      "controls": 4,
+      "control_query_meaning_open": 2,
+      "positive_control_readouts": [],
+      "case_errors": [],
+      "all_source_text_preserved": true,
+      "all_query_graphs_unchanged": true,
+      "all_durable_worlds_unchanged": true,
+      "all_identities_survive_revision": true,
+      "all_identities_survive_reopen": true,
+      "all_withdrawals_persist": true
+    },
+    "grade_transitions": {
+      "correct_binding -> correct_binding": 2,
+      "correct_supported -> correct_supported": 2,
+      "appropriate_uncertainty -> appropriate_uncertainty": 4
+    },
+    "observations": [
+      {
+        "case": "corrected_source_continuity",
+        "phase": "after_replace",
+        "id": "new_destination",
+        "question": "Where does the driver carry the bag?",
+        "expected": "binding",
+        "before": {
+          "grade": "correct_binding",
+          "evidence_band": "verified_supported",
+          "status": "supported",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_supported",
+          "observed_labels": [
+            "garden"
+          ],
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "after": {
+          "grade": "correct_binding",
+          "evidence_band": "verified_supported",
+          "status": "supported",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_supported",
+          "observed_labels": [
+            "garden"
+          ],
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "changed": false
+      },
+      {
+        "case": "corrected_source_continuity",
+        "phase": "after_replace",
+        "id": "new_color",
+        "question": "Is the bag red?",
+        "expected": "supported",
+        "before": {
+          "grade": "correct_supported",
+          "evidence_band": "verified_supported",
+          "status": "supported",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_supported",
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "after": {
+          "grade": "correct_supported",
+          "evidence_band": "verified_supported",
+          "status": "supported",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_supported",
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "changed": false
+      },
+      {
+        "case": "corrected_source_continuity",
+        "phase": "after_replace",
+        "id": "no_stale_destination",
+        "question": "Does the driver carry the bag to a house?",
+        "expected": "not_supported",
+        "before": {
+          "grade": "appropriate_uncertainty",
+          "evidence_band": "unknown",
+          "status": "unknown",
+          "reason": "no_native_proof",
+          "query_reason": "no_native_proof",
+          "native_target_constructed": true,
+          "native_evidence_band": "unknown",
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "after": {
+          "grade": "appropriate_uncertainty",
+          "evidence_band": "unknown",
+          "status": "unknown",
+          "reason": "no_native_proof",
+          "query_reason": "no_native_proof",
+          "native_target_constructed": true,
+          "native_evidence_band": "unknown",
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "changed": false
+      },
+      {
+        "case": "corrected_source_continuity",
+        "phase": "after_replace",
+        "id": "no_stale_color",
+        "question": "Is the bag blue?",
+        "expected": "not_supported",
+        "before": {
+          "grade": "appropriate_uncertainty",
+          "evidence_band": "verified_denied",
+          "status": "denied",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_denied",
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "after": {
+          "grade": "appropriate_uncertainty",
+          "evidence_band": "verified_denied",
+          "status": "denied",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_denied",
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "changed": false
+      },
+      {
+        "case": "corrected_source_continuity",
+        "phase": "after_reopen",
+        "id": "persisted_destination",
+        "question": "Where does the driver carry the bag?",
+        "expected": "binding",
+        "before": {
+          "grade": "correct_binding",
+          "evidence_band": "verified_supported",
+          "status": "supported",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_supported",
+          "observed_labels": [
+            "garden"
+          ],
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "after": {
+          "grade": "correct_binding",
+          "evidence_band": "verified_supported",
+          "status": "supported",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_supported",
+          "observed_labels": [
+            "garden"
+          ],
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "changed": false
+      },
+      {
+        "case": "corrected_source_continuity",
+        "phase": "after_reopen",
+        "id": "persisted_color",
+        "question": "Is the bag red?",
+        "expected": "supported",
+        "before": {
+          "grade": "correct_supported",
+          "evidence_band": "verified_supported",
+          "status": "supported",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_supported",
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "after": {
+          "grade": "correct_supported",
+          "evidence_band": "verified_supported",
+          "status": "supported",
+          "reason": null,
+          "query_reason": null,
+          "native_target_constructed": true,
+          "native_evidence_band": "verified_supported",
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "changed": false
+      },
+      {
+        "case": "corrected_source_continuity",
+        "phase": "after_withdraw",
+        "id": "no_withdrawn_carry",
+        "question": "Does the driver carry the bag?",
+        "expected": "not_supported",
+        "before": {
+          "grade": "appropriate_uncertainty",
+          "evidence_band": "unknown",
+          "status": "unknown",
+          "reason": "query_meaning_open",
+          "query_reason": "query_meaning_open",
+          "native_target_constructed": false,
+          "native_evidence_band": null,
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "after": {
+          "grade": "appropriate_uncertainty",
+          "evidence_band": "unknown",
+          "status": "unknown",
+          "reason": "query_meaning_open",
+          "query_reason": "query_meaning_open",
+          "native_target_constructed": false,
+          "native_evidence_band": null,
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "changed": false
+      },
+      {
+        "case": "corrected_source_continuity",
+        "phase": "after_withdraw",
+        "id": "no_withdrawn_color",
+        "question": "Is the bag red?",
+        "expected": "not_supported",
+        "before": {
+          "grade": "appropriate_uncertainty",
+          "evidence_band": "unknown",
+          "status": "unknown",
+          "reason": "query_meaning_open",
+          "query_reason": "query_meaning_open",
+          "native_target_constructed": false,
+          "native_evidence_band": null,
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "after": {
+          "grade": "appropriate_uncertainty",
+          "evidence_band": "unknown",
+          "status": "unknown",
+          "reason": "query_meaning_open",
+          "query_reason": "query_meaning_open",
+          "native_target_constructed": false,
+          "native_evidence_band": null,
+          "observed_labels": null,
+          "matches_description": null,
+          "ambiguous": null,
+          "identity_resolved": null
+        },
+        "changed": false
+      }
+    ]
+  }
+}

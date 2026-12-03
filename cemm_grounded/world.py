@@ -11,6 +11,22 @@ from .model import Ref, Var, Atom, Form, Number, Root, atom, encode
 from .reasoning import Reasoner, semantic_key, negate
 from .decoding_trace import traced
 
+def quantified_classification(node):
+    """Only a signed, unrestricted kind-domain classification has a type edge.
+
+    A quantified description of an owned/limited domain is not a class fact.
+    Conflicting source signs remain independent proof roots.
+    """
+    if not (isinstance(node,Form) and node.op=='forall' and isinstance(node.domain,Ref) and node.domain.sort=='kind' and len(node.args)==1):return None
+    body=node.args[0];negative=isinstance(body,Form) and body.op=='not' and len(body.args)==1
+    if negative:body=body.args[0]
+    if not isinstance(body,Atom) or body.predicate!='isa':return None
+    r=dict(body.roles);parent=r.get('kind')
+    if set(r)!={'subject','kind'} or r['subject']!=node.var or not isinstance(parent,Ref) or parent.sort!='kind' or parent==node.domain:return None
+    edge=atom('isa',subject=node.domain,kind=parent)
+    return negate(edge) if negative else edge
+
+
 class Gap(ValueError):
     def __init__(self, reason, detail=None):
         super().__init__(reason)
@@ -108,7 +124,26 @@ class World:
         # share the complete map; public deepcopy still produces its own copy.
         records=getattr(self,'decoding_records',None)
         if records is not None:memo[id(records)]=records
+        for field in ('_derived_binding_cache','_derived_binding_types','_derived_frontier_index','_reading_observations'):
+            cache=getattr(self,field,None)
+            if cache is not None:memo[id(cache)]=cache
+        # Native terms are recursively immutable. Share them inside speculative
+        # forks, but retain independent mutable lists, maps and entity records.
+        for _,node,tr in self.assertions:memo[id(node)]=node
+        for node,_ in self.claims.values():memo[id(node)]=node
+        for event in self.events:memo[id(event)]=event
         return deepcopy(self,memo)
+
+    def same_identity_registry(self, other):
+        """Compare semantic identity changes independently of mention recency.
+
+        Reading or asking in a fork may move attention without creating an
+        entity, changing its type, or admitting a semantic assertion.
+        """
+        from dataclasses import replace
+        return self.entities.keys()==other.entities.keys() and all(
+            replace(entity,last=other.entities[ref].last)==other.entities[ref]
+            for ref,entity in self.entities.items())
 
     def kind_edges(self, at=None):
         at=self.step if at is None else at
@@ -116,6 +151,15 @@ class World:
         for kind,parents in self.seed['kinds'].items():
             for parent in parents:
                 graph.setdefault(Ref(kind,'kind'),[]).append((Ref(parent,'kind'),f'seed:isa:{kind}:{parent}'))
+        quantified={}
+        if not self.chronological:
+            for t,n,tr in self.assertions:
+                if t>at:continue
+                edge=quantified_classification(n)
+                if edge is not None:quantified.setdefault(edge,[]).append(tr)
+        for n,traces in quantified.items():
+            if isinstance(n,Atom) and negate(n) not in quantified and not any(t<=at and q==negate(n) for t,q,_ in self.assertions):
+                r=dict(n.roles);graph.setdefault(r['subject'],[]).extend((r['kind'],tr) for tr in traces)
         for t,n,tr in self.assertions:
             if t>at or not isinstance(n,Atom):continue
             from .relational import contract
@@ -237,8 +281,18 @@ class World:
                 self.gaps.append({'step':self.step,'input':self.input_id,'text':text,'reason':'unknown_property:'+r['surface'],'detail':fragment});continue
             if a.predicate=='unresolved_fragment':
                 r=dict(a.roles);fragment={'meaning':encode(node),'surface':r['surface'],'attachment':encode(a),'input':self.input_id}
+                reason='unresolved_fragment:'+r['reason']
+                # Preserve the native lexical learning contract for a hole
+                # nested in a source-owned operator, rather than asking for
+                # a whole-sentence rewrite. The root remains in the receipt.
+                if r['reason']=='native_operand:native_unbound' and 'start' in r and 'end' in r:
+                    from .native_pieces import scan
+                    rows,unknowns=scan(self,text)
+                    span=lambda row:int(r['start'].value)<=row['span'][0] and row['span'][1]<=int(r['end'].value)
+                    fragment.update(anchors=[row for row in rows if span(row)],unknowns=[row for row in unknowns if span(row)])
+                    reason='native_unbound'
                 fragment['target']=digest(fragment)
-                self.gaps.append({'step':self.step,'input':self.input_id,'text':text,'reason':'unresolved_fragment:'+r['reason'],'detail':fragment});continue
+                self.gaps.append({'step':self.step,'input':self.input_id,'text':text,'reason':reason,'detail':fragment});continue
             if a.predicate!='unresolved_action':continue
             roles=dict(a.roles); surface=roles.pop('surface')
             candidates=lexical_candidates(self,surface,roles)
@@ -255,17 +309,27 @@ class World:
         self.traces[key] = Trace(self.source,text,self.step,rule,tuple(dependencies),self.input_id,tuple(dict.fromkeys(self.interpretation_refs)),self.phase)
         return key
 
-    def introduce(self, label, kind='entity', *, text='native introduction', named=False):
-        if len(self.entities) >= self.max_entities: raise Gap('entity_budget')
+    def introduce(self, label, kind='entity', *, text='native introduction', named=False, attributed=False, address=None):
         display=label if named else None
         label = label.casefold()
         if named:
-            known = [e.ref for e in self.entities.values() if e.label == label]
-            if len(known) == 1: return known[0]
+            known = [e.ref for e in self.entities.values() if e.label == label and
+                     (not attributed or e.display is not None and not e.provisional)]
+            if len(known) == 1:
+                if attributed and self.compatibility(known[0],kind) is False:raise Gap('attribution_kind_mismatch:'+label)
+                return known[0]
             if len(known) > 1: raise Gap('name_collision:'+label)
+        if address is not None:
+            if not isinstance(address,str) or not address or len(address)>2048:raise Gap('invalid_identity_address')
+            from .grounding import digest
+            ref=Ref(f'{self.source}:mention:{digest([address,label])[:32]}')
+            if ref in self.entities:
+                if self.entities[ref].label!=label:raise Gap('identity_address_collision')
+                return ref
+        if len(self.entities) >= self.max_entities: raise Gap('entity_budget')
         # Stable across replay of unchanged inputs; revisions cannot alias old witnesses.
         ordinal = 1 + sum(self.traces[e.introduction].step == self.step for e in self.entities.values())
-        ref = Ref(f'{self.source}:{self.input_id}:s{self.step}:e{ordinal}')
+        if address is None:ref = Ref(f'{self.source}:{self.input_id}:s{self.step}:e{ordinal}')
         from .nominals import lesson_refs
         self.interpretation_refs.extend(lesson_refs(self,atom('isa',subject=ref,kind=Ref(kind,'kind'))))
         tr = self.trace(text,'introduce_entity')
@@ -302,6 +366,10 @@ class World:
         if not rows: raise Gap('missing_reference:'+str(label), {'label': label, 'expected': expected, 'domain': []})
         if len(rows)==1: return rows[0][0]
         v=Var(f'@hole{len(self.holes)}','entity')
+        live=set(self.holes)|set(getattr(self,'_decode_open_domains',{}))
+        i=len(live)
+        while v in live:
+            v=Var(f'@hole{i}','entity');i+=1
         self.holes[v]=Domain(v,str(label),expected,tuple(rows))
         return v
 
@@ -324,10 +392,20 @@ class World:
         """
         from .grounding import atoms
         terms=list(atoms(node))
-        unresolved=any(a.predicate.startswith('unresolved_') for a in terms)
-        participants={value for a in terms for _,value in a.roles
-                      if isinstance(value,Ref) and value in self.entities
-                      and not self.entities[value].provisional} if not unresolved else set()
+        # Uncertainty about a predicate is not uncertainty about its already
+        # bound participants. Opaque unresolved attachments are not antecedents.
+        participants={value for a in terms for role,value in a.roles
+                      if (not a.predicate.startswith('unresolved_') or
+                          a.predicate in {'unresolved_action','unresolved_property'} and role in {'subject','object'})
+                      and isinstance(value,Ref) and value in self.entities
+                      and not self.entities[value].provisional}
+        domains=getattr(self,'_decode_open_domains',{})
+        for a in terms:
+            if a.predicate.startswith('unresolved_'):continue
+            for _,v in a.roles:
+                if isinstance(v,Var) and v in domains:
+                    participants.update(r for r,_,_ in domains[v].candidates
+                                        if r in self.entities and not self.entities[r].provisional)
         def matrix(value):
             if isinstance(value,Atom):
                 roles=dict(value.roles)
@@ -350,7 +428,9 @@ class World:
         alternatives. Recency cannot turn that ambiguity into a fact. Generic
         kind reference uses the separate surface-adapter focus path.
         """
-        if self.discourse_step not in {self.step,self.step-1}:return None
+        if self.discourse_step not in {self.step,self.step-1}:
+            from .situations import source_only_steps
+            if self.discourse_step<0 or not set(range(self.discourse_step+1,self.step))<=source_only_steps(self):return None
         def eligible(ref):
             return (ref in self.entities and not self.entities[ref].provisional
                     and self.compatibility(ref,expected) is not False
@@ -602,6 +682,17 @@ class World:
         # Opaque causal/temporal/qualified roots retain exact source meanings.
         from .transitions import state_exclusion
         out=[];excluded_cache={}
+        from .concepts import recovered_sources
+        recovered=list(recovered_sources(self,at))
+        # References to a recovered root must carry its resolving evidence.
+        # Do not expose a dependent assertion when that root is disputed.
+        recovered_deps={tr:deps for tr,_,_,deps in recovered}
+        meaning_dependencies={}
+        for receipt,t in self.traces.items():
+            refs=tuple(marker.split(':',1)[1] for marker in t.interpretation
+                       if marker.startswith('meaning_reference:') and
+                       getattr(self.traces.get(marker.split(':',1)[1]),'rule',None) in {'retained_meaning','retained_binding'})
+            if refs:meaning_dependencies[receipt]=refs
         for t,node,tr in self.assertions:
             if t>at:continue
             if tr in self.compositions and isinstance(node,Form) and node.op=='and':
@@ -614,7 +705,14 @@ class World:
                 if address not in excluded_cache:excluded_cache[address]={trace for _,trace in self.exclusions(*address,at)}
                 if tr not in excluded_cache[address]:continue
                 rule='state_exclusion_at_time'
-            out.append((node,(tr,),rule))
+            dependencies=[tr]
+            refs=meaning_dependencies.get(tr,())
+            if any(ref not in recovered_deps for ref in refs):continue
+            for ref in refs:dependencies.extend(recovered_deps[ref])
+            out.append((node,tuple(dict.fromkeys(dependencies)),rule))
+            if not self.chronological:
+                edge=quantified_classification(node)
+                if edge is not None:out.append((edge,tuple(dict.fromkeys(dependencies)),'quantified_classification'))
         for (ref,slot) in self.history:
             values=self.values(ref,slot,at)
             for value,tr in values:
@@ -647,9 +745,10 @@ class World:
                         for alternative,other in values:
                             if isinstance(alternative,Number) and alternative!=value:
                                 out.append((negate(n),(other,),'functional_quantity_conflict'))
-        from .concepts import recovered_sources
-        for tr,node,rows,deps in recovered_sources(self,at):
+        for tr,node,rows,deps in recovered:
             out.extend((part,deps,'recovered_source_meaning') for part in rows)
+        from .concepts import common_binding_rows
+        out.extend(common_binding_rows(self,at))
         # Class inheritance uses explicit seed/source edges only, not arbitrary
         # generic properties as universal rules.
         graph=self.kind_edges(at)
@@ -658,7 +757,7 @@ class World:
             for parent,chain in self.type_paths(sub,at,graph).items():
                 if chain:out.append((atom('isa',subject=sub,kind=parent),chain,'taxonomy_transitivity'))
         from .situations import projection
-        out.extend(projection(self,at))
+        out.extend(projection(self,at,recovered))
         from .concepts import role_conflicts
         blocked={tr for tr,_ in role_conflicts(self,at)}
         if blocked:
@@ -675,8 +774,13 @@ class World:
         from .transitions import frame_projections
         out.extend((part,tr,'frame_role_projection') for node,tr,_ in tuple(out)
                    for part in frame_projections(self.seed,node))
-        from .relational import validate_projection
+        from .relational import validate_projection,possession_projections
+        if getattr(self,'situated_reading',False):
+            out.extend((part,tr,'owned_possession_projection') for node,tr,_ in tuple(out) for part in possession_projections(self,node))
         out=validate_projection(self,out,at)
+        from .grounding import modal_context,modal_context_possible
+        if modal_context_possible(self):
+            out=list(out);out.extend(modal_context(self,out,at))
         from itertools import chain
         from .concepts import retained_sources
         from .relational import owned_description_rows
@@ -684,8 +788,21 @@ class World:
                        for row in owned_description_rows(self,raw,(tr,),at)))
         # Root identifiers are projections; trace dependencies are kept separately.
         roots=[]; provenance={}
-        for i,(node,tr,rule) in enumerate(out):
-            key=f'projection:{at}:{i}'
+        for node,tr,rule in out:
+            # All views (including situation identity and derived relation
+            # projections) inherit the source's unresolved meaning dependency.
+            # A recorded designation cannot certify its referent before recovery.
+            if meaning_dependencies and any(receipt in meaning_dependencies for receipt in tr):
+                deps=dict.fromkeys(tr);queue=list(deps);valid=True
+                for receipt in queue:
+                    for ref in meaning_dependencies.get(receipt,()):
+                        if ref not in recovered_deps:valid=False;break
+                        for evidence in recovered_deps[ref]:
+                            if evidence not in deps:deps[evidence]=None;queue.append(evidence)
+                    if not valid:break
+                if not valid:continue
+                tr=tuple(deps)
+            key=f'projection:{at}:{len(roots)}'
             roots.append(Root(key,self.source,' | '.join(self.traces[r].text for r in tr),node))
             provenance[key]={'rule':rule,'dependencies':tr}
         return roots,provenance
@@ -701,14 +818,89 @@ class World:
                 queue.extend(x[len(prefix):] for x in t.interpretation if x.startswith(prefix) and x[len(prefix):] in self.traces)
         return seen
 
+    def describe_bindings(self, bindings, *, at=None):
+        """Describe existing bound identities without replacing native values.
+
+        Labels and declared categories are registry metadata, not new type
+        proofs. Each description retains its introduction and provisional
+        status, and historical views cannot use a later introduction.
+        """
+        from .model import decode
+        at = self.step if at is None else at
+        refs = set()
+        stack = [decode(bindings)]
+        while stack:
+            value = stack.pop()
+            if isinstance(value, Ref):
+                if value in self.entities:
+                    refs.add(value)
+            elif isinstance(value, Atom):
+                stack.extend(term for _, term in value.roles)
+            elif isinstance(value, Form):
+                stack.extend(value.args)
+                if value.domain is not None:
+                    stack.append(value.domain)
+            elif isinstance(value, dict):
+                stack.extend(value.values())
+            elif isinstance(value, (list, tuple)):
+                stack.extend(value)
+        descriptions = []
+        for ref in sorted(refs, key=lambda r: (r.sort, r.name)):
+            entity = self.entities[ref]
+            trace = self.traces.get(entity.introduction)
+            if trace is None or trace.step > at:
+                continue
+            descriptions.append({'reference': encode(ref), 'label': entity.display or entity.label,
+                                 'declared_kind': entity.kind, 'provisional': entity.provisional,
+                                 'introduction': entity.introduction,
+                                 'source': {'source': trace.source, 'text': trace.text,
+                                            'input': trace.input_id, 'step': trace.step}})
+        return descriptions
+
     def ask(self,node,*,at=None):
         node=self.normalize(node)
         from .audit import verify_transitions
         checked=verify_transitions(self,at)
         if not checked['valid']:
-            return {'status':'unknown','complete':False,'proof_verified':False,'transition_audit':checked,'query':encode(node),'gaps':list(self.gaps),'at':self.step if at is None else at}
+            return {'status':'unknown','complete':False,'proof_verified':False,'reasons':['transition_audit_failed'],'transition_audit':checked,'query':encode(node),'gaps':list(self.gaps),'at':self.step if at is None else at}
         roots,prov=self.projected(at)
-        r=Reasoner(roots,max_work=16000); a=r.query(node)
+        from .relational import counted_comparison
+        compared=counted_comparison(node,roots,prov)
+        if compared:
+            result,deps=compared;key=f'computed_quantity:{self.step if at is None else at}'
+            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+            prov[key]={'rule':'owned_count_computation','dependencies':deps}
+        from .relational import subtype_count_bound,contextual_prerequisites,repetition_evidence
+        subtype=subtype_count_bound(self,node,roots,prov,self.step if at is None else at)
+        if subtype:
+            result,deps=subtype;key=f'computed_subtype_count:{len(roots)}'
+            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+            prov[key]={'rule':'subtype_count_lower_bound','dependencies':deps}
+        derived=contextual_prerequisites(self,node,roots,prov,self.step if at is None else at)
+        repeat=repetition_evidence(self,node,roots,prov,self.step if at is None else at)
+        if repeat:derived.append(repeat)
+        for result,deps,rule in derived:
+            key=f'computed_context:{len(roots)}'
+            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+            prov[key]={'rule':rule,'dependencies':deps}
+        if isinstance(node,Atom) and node.predicate=='spatial_order':
+            from .native_directions import spatial_support
+            spatial=spatial_support(self,node,roots,prov)
+            if spatial:
+                result,deps=spatial;key=f'computed_spatial_order:{len(roots)}'
+                roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+                prov[key]={'rule':'native_signed_spatial_order','dependencies':deps}
+        if isinstance(node,Atom) and node.predicate=='spatial_topology':
+            from .native_spatial import topology_support
+            spatial=topology_support(self,node,roots,prov)
+            if spatial:
+                result,deps=spatial;key=f'computed_topology:{len(roots)}'
+                roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+                prov[key]={'rule':'native_qualitative_topology','dependencies':deps}
+        r=Reasoner(roots,max_work=16000,max_facts=2048); a=r.query(node)
+        if getattr(self,'situated_reading',False) and a.bindings:
+            from .relational import distinct_description_bindings
+            a.bindings=distinct_description_bindings(self,a.bindings)
         ids=[x['id'] for x in a.evidence]
         def underspecified(n):
             if isinstance(n,Atom):return n.predicate=='modal_unspecified' or any(underspecified(v) for _,v in n.roles)
@@ -721,6 +913,7 @@ class World:
                 'coverage':coverage,
                 'modal_sense_unresolved':underspecified(node), 'transition_audit':checked,
                 'query':encode(node),'bindings':a.bindings,'proof_verified':checked['valid'] and bool(a.proof) and all(r.verify(p) for p in a.proof),
+                'reasons':a.reasons,'binding_references':self.describe_bindings(a.bindings,at=at),
                 'projection':projection,
                 'trace':trace,
                 'gaps':list(self.gaps),'scope':'source-relative','at':self.step if at is None else at}

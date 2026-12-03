@@ -1,6 +1,7 @@
 {
   "format": "cemm-grounded-milestone/11",
   "kinds": {
+    "layer": ["spatial participant"],
     "entity": [],
     "physical": [
       "entity",
@@ -29,7 +30,8 @@
     ],
     "place": [
       "entity",
-      "inanimate"
+      "inanimate",
+      "spatial participant"
     ],
     "region": [
       "place"
@@ -63,7 +65,7 @@
       "openable"
     ],
     "key": [
-      "physical"
+      "tool"
     ],
     "parcel": [
       "physical",
@@ -258,7 +260,7 @@
       "property dimension"
     ],
     "height": [
-      "property dimension"
+      "ordered property"
     ],
     "motion": [
       "process"
@@ -375,6 +377,9 @@
     ],
     "information": [
       "entity"
+    ],
+    "detail": [
+      "information"
     ],
     "signal": [
       "information"
@@ -826,6 +831,22 @@
     ],
     "elevation": [
       "ordered property"
+    ],
+    "spatial route": [
+      "spatial participant",
+      "place"
+    ],
+    "staircase": [
+      "spatial route",
+      "physical"
+    ],
+    "stairs": [
+      "spatial route",
+      "physical"
+    ],
+    "road": [
+      "spatial route",
+      "physical"
     ]
   },
   "disjoint": [
@@ -851,6 +872,10 @@
     ],
     [
       "person",
+      "inanimate"
+    ],
+    [
+      "living thing",
       "inanimate"
     ],
     [
@@ -883,6 +908,7 @@
     ]
   ],
   "frames": {
+    "notice": {"roles": {"subject": "person", "content": "meaning"}, "effects": []},
     "place": {
       "roles": {
         "subject": "person",
@@ -1228,7 +1254,10 @@
       ],
       "relational_arguments": {
         "object": "property_of"
-      }
+      },
+      "distributive_property_roles": [
+        "object"
+      ]
     },
     "live": {
       "roles": {
@@ -1718,6 +1747,14 @@
         "object"
       ]
     },
+    "return_to": {
+      "selection_facets": {"place": ["destination"]},
+      "roles": {"subject": "physical", "destination": "place"},
+      "effects": [["subject", "location", "$destination"]],
+      "distinct": [["subject", "destination"]],
+      "kind_roles": ["destination"],
+      "entails": [{"frame": "go", "roles": {"subject": "subject", "destination": "destination"}}]
+    },
     "return": {
       "roles": {
         "subject": "agent",
@@ -1790,6 +1827,10 @@
         "object"
       ]
     },
+    "facilitate": {
+      "roles": {"subject": "entity", "effect": "meaning"},
+      "effects": []
+    },
     "detect": {
       "roles": {
         "subject": "entity",
@@ -1810,6 +1851,9 @@
       "roles": {
         "subject": "person",
         "content": "meaning"
+      },
+      "adjuncts": {
+        "recipient": {"kind": "person", "markers": ["to"]}
       },
       "effects": []
     },
@@ -1938,7 +1982,7 @@
       ],
       "stative": true
     },
-    "prerequisite": {
+    "requires_resource": {
       "roles": {
         "subject": "entity",
         "object": "entity"
@@ -2042,6 +2086,7 @@
     "motion": {
       "selection_facets": {
         "place": [
+          "location",
           "route"
         ]
       },
@@ -2123,10 +2168,7 @@
       "constant_roles": {
         "direction": {
           "sort": "direction",
-          "values": [
-            "up",
-            "down"
-          ]
+          "values": ["up", "down", "north", "south", "east", "west", "left", "right", "forward", "backward"]
         }
       }
     },
@@ -2307,12 +2349,47 @@
       "relation": "cause",
       "content": "controlled_clause"
     },
+    "facilitation": {
+      "relation": "facilitate",
+      "content": "controlled_clause"
+    },
     "causative_transition": {
       "relation": "cause",
       "content": "controlled_transition"
     }
   },
   "relations": {
+    "directional_correspondence": {"roles": {"context": "sort:convention", "domain": "entity", "dimension": "ordered property", "mode": "sort:axis_mode", "direction": "sort:direction", "change": "sort:change"}, "returns": "entity", "role_values": {"mode": ["scalar", "bearer"], "direction": ["up", "down", "north", "south", "east", "west", "left", "right", "forward", "backward"], "change": ["increase", "decrease"]}, "grounding_required": true},
+    "contextual_meaning": {"roles": {"context": "sort:convention", "content": "meaning"}, "returns": "entity", "grounding_required": true},
+    "spatial_extremum": {"roles": {"subject": "spatial participant", "reference": "spatial participant", "domain": "sort:kind", "rank": "sort:spatial_rank"}, "returns_from": "subject", "role_values": {"rank": ["innermost", "outermost"]}, "grounding_required": true, "distinct": [["subject", "reference"]]},
+    "spatial_topology": {"roles": {"subject": "spatial participant", "reference": "spatial participant", "relation": "sort:topology"}, "returns_from": "subject", "role_values": {"relation": ["inside", "contains", "outside", "contact", "overlap", "center", "boundary", "separate"]}, "grounding_required": true, "distinct": [["subject", "reference"]]},
+    "preferred_change": {"roles": {"owner": "entity", "property": "property referent", "direction": "sort:change"}, "returns": "entity", "role_values": {"direction": ["increase", "decrease"]}, "grounding_required": true, "ordered_change": {"property": "property", "direction": "direction", "values": ["increase", "decrease"], "kind": "ordered property"}},
+
+    "spatial_order": {
+      "roles": {
+        "subject": "spatial participant",
+        "reference": "spatial participant",
+        "direction": "sort:direction"
+      },
+      "returns_from": "subject",
+      "role_values": {
+        "direction": [
+          "up",
+          "down",
+          "north",
+          "south",
+          "east",
+          "west"
+        ]
+      },
+      "grounding_required": true,
+      "distinct": [
+        [
+          "subject",
+          "reference"
+        ]
+      ]
+    },
     "example_of": {
       "roles": {
         "subject": "sort:kind",
@@ -2414,6 +2491,18 @@
         }
       ]
     },
+    "activity_content": {
+      "roles": {"content": "meaning"},
+      "returns": "activity description",
+      "describes_roles": ["content"],
+      "grounding_required": true
+    },
+    "selected_content": {
+      "roles": {"content": "meaning"},
+      "returns": "entity",
+      "describes_roles": ["content"],
+      "grounding_required": true
+    },
     "illustrated": {
       "roles": {
         "subject": "entity",
@@ -2490,12 +2579,14 @@
         "category"
       ]
     },
+    "repeated_action": {"roles": {"content": "meaning"}, "returns": "entity", "grounding_required": true},
     "prerequisite": {
       "roles": {
         "subject": "entity",
-        "object": "entity"
+        "object": "meaning"
       },
-      "returns": "entity"
+      "returns": "entity",
+      "grounding_required": true
     },
     "located": {
       "roles": {
@@ -2599,6 +2690,32 @@
         "distinction": "sort:distinction"
       },
       "returns": "entity",
+      "grounding_required": true
+    },
+    "count_bound": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity",
+        "count": "quantity",
+        "order": "sort:order"
+      },
+      "returns": "entity",
+      "positive_count": "count",
+      "role_values": {"order": ["minimum", "maximum"]},
+      "grounding_required": true
+    },
+    "sufficient_count": {
+      "roles": {"subject": "entity", "object": "entity"},
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "measured_group": {
+      "roles": {
+        "group": "entity",
+        "count": "quantity"
+      },
+      "returns_from": "group",
+      "positive_count": "count",
       "grounding_required": true
     },
     "property_difference": {
@@ -2965,5 +3082,103 @@
     "exchange": "process",
     "charge": "process",
     "manage": "process"
-  }
+  },
+  "direction_geometry": {
+    "up": {
+      "frame": "gravity",
+      "axis": "vertical",
+      "sign": 1,
+      "ordered_projection": true
+    },
+    "down": {
+      "frame": "gravity",
+      "axis": "vertical",
+      "sign": -1,
+      "ordered_projection": true
+    },
+    "north": {
+      "frame": "geographic",
+      "axis": "north",
+      "sign": 1
+    },
+    "south": {
+      "frame": "geographic",
+      "axis": "north",
+      "sign": -1
+    },
+    "east": {
+      "frame": "geographic",
+      "axis": "east",
+      "sign": 1
+    },
+    "west": {
+      "frame": "geographic",
+      "axis": "east",
+      "sign": -1
+    },
+    "left": {
+      "frame": "observer",
+      "axis": "lateral",
+      "sign": -1
+    },
+    "right": {
+      "frame": "observer",
+      "axis": "lateral",
+      "sign": 1
+    },
+    "forward": {
+      "frame": "observer",
+      "axis": "longitudinal",
+      "sign": 1
+    },
+    "backward": {
+      "frame": "observer",
+      "axis": "longitudinal",
+      "sign": -1
+    }
+  },
+  "topology_geometry": {
+    "inside": {
+      "inverse": "contains",
+      "incompatible": [
+        "outside",
+        "separate"
+      ]
+    },
+    "contains": {
+      "inverse": "inside",
+      "incompatible": [
+        "separate"
+      ]
+    },
+    "outside": {
+      "incompatible": [
+        "inside"
+      ]
+    },
+    "contact": {
+      "inverse": "contact",
+      "incompatible": [
+        "separate"
+      ]
+    },
+    "overlap": {
+      "inverse": "overlap",
+      "incompatible": [
+        "separate"
+      ]
+    },
+    "center": {},
+    "boundary": {},
+    "separate": {
+      "inverse": "separate",
+      "incompatible": [
+        "inside",
+        "contains",
+        "contact",
+        "overlap"
+      ]
+    }
+  },
+  "spatial_part_heads": ["layer"]
 }

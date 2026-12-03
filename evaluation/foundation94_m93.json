@@ -1,0 +1,3215 @@
+[
+  {
+    "id": "bare_mass",
+    "text": "A person has water.",
+    "question": "Does a person have water?",
+    "answer": {
+      "question": "Does a person have water?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open",
+      "detail": "question_inversion_unresolved"
+    },
+    "raw": [
+      {
+        "text": "A person has water.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A person has water.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "A person has water.",
+            "reason": "possession_or_perfect_unresolved",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "bare_plural",
+    "text": "A person has containers.",
+    "question": "Does a person have a container?",
+    "answer": {
+      "question": "Does a person have a container?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 0,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "has",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 0
+      }
+    },
+    "raw": [
+      {
+        "text": "A person has containers.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A person has containers.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "A person has containers.",
+            "reason": "possession_or_perfect_unresolved",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "article",
+    "text": "A person has a container.",
+    "question": "Does a person have a container?",
+    "answer": {
+      "question": "Does a person have a container?",
+      "support_verified": false,
+      "committed": false,
+      "status": "supported",
+      "evidence_level": "closed_agreement",
+      "referent": null,
+      "native_answer": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 1,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "has",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:1:0": {
+            "rule": "asserted",
+            "dependencies": [
+              "scene:1:305"
+            ]
+          }
+        },
+        "trace": {
+          "scene:1:305": {
+            "source": "scene",
+            "text": "A person has a container.",
+            "step": 1,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "hypothetical:consensus:0",
+            "interpretation": []
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 1
+      },
+      "source_units": [
+        0
+      ],
+      "grounding_dependencies": []
+    },
+    "raw": [
+      {
+        "text": "A person has a container.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "container",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": true
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A person has a container.",
+        "gaps": [],
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "container",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:1:305"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "container",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": true,
+            "score": 5.75,
+            "selected": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                15,
+                24
+              ]
+            ],
+            "deferred": [],
+            "bindings": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "temporal",
+    "text": "A dog once had a bone.",
+    "question": "Does a dog have a bone?",
+    "answer": {
+      "question": "Does a dog have a bone?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 0,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "has",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "bone",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "dog",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 0
+      }
+    },
+    "raw": [
+      {
+        "text": "A dog once had a bone.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A dog once had a bone.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "A dog once had a bone.",
+            "reason": "unresolved_nominal:dog once",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "dog_source",
+    "text": "A DOG once had a nice piece of meat for his dinner.",
+    "question": "Did the dog have meat?",
+    "answer": {
+      "question": "Did the dog have meat?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open",
+      "detail": "question_inversion_unresolved"
+    },
+    "raw": [
+      {
+        "text": "A DOG once had a nice piece of meat for his dinner.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A DOG once had a nice piece of meat for his dinner.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "A DOG once had a nice piece of meat for his dinner.",
+            "reason": "unresolved_nominal:dog once",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "plural_class",
+    "text": "Lodges are structures.",
+    "question": "Are lodges structures?",
+    "answer": {
+      "question": "Are lodges structures?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open"
+    },
+    "raw": [
+      {
+        "text": "Lodges are structures.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false,
+        "scope_status": "scope_search_incomplete"
+      }
+    ],
+    "learning_needs": [
+      {
+        "kind": "category",
+        "surface": "lodges",
+        "question": "What kind of thing is lodges?",
+        "sources": [
+          {
+            "unit": 0,
+            "text": "Lodges are structures.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "lodges",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "structures"
+                ]
+              ]
+            }
+          }
+        ],
+        "subject": {
+          "type": "Ref",
+          "name": "lodges",
+          "sort": "kind"
+        },
+        "requirements": []
+      },
+      {
+        "kind": "property",
+        "surface": "structures",
+        "question": "What does structures mean here?",
+        "sources": [
+          {
+            "unit": 0,
+            "text": "Lodges are structures.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "lodges",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "structures"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "source_units": [
+      {
+        "text": "Lodges are structures.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "Lodges are structures.",
+            "reason": "unknown_property:structures",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "unresolved_property",
+                "roles": [
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "lodges",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "structures"
+                  ]
+                ]
+              },
+              "surface": "structures",
+              "subject": {
+                "type": "Ref",
+                "name": "lodges",
+                "sort": "kind"
+              },
+              "input": "hypothetical:continuous:0",
+              "target": "4d88d3d9be5e42e136dde282c6b88b4229a1c73d993e5b1627c2c2f6ce75137c"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "lodges",
+                "sort": "kind"
+              }
+            ],
+            "intention": "unresolved",
+            "content": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "lodges",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "structures"
+                ]
+              ]
+            },
+            "provider": "native_open",
+            "reason": "unknown_property:structures"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compound_class",
+    "text": "Lodges are hollow stick structures with two underwater entrances.",
+    "question": "Are lodges structures?",
+    "answer": {
+      "question": "Are lodges structures?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open"
+    },
+    "raw": [
+      {
+        "text": "Lodges are hollow stick structures with two underwater entrances.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "Lodges are hollow stick structures with two underwater entrances.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "Lodges are hollow stick structures with two underwater entrances.",
+            "reason": "nominal_budget",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "purpose",
+    "text": "Beavers build dams to increase depth of water.",
+    "question": "Do beavers build dams?",
+    "answer": {
+      "question": "Do beavers build dams?",
+      "support_verified": false,
+      "committed": false,
+      "status": "supported",
+      "evidence_level": "partial_agreement",
+      "referent": null,
+      "native_answer": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 1,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "create",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "dams",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "beavers",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:1:0": {
+            "rule": "asserted",
+            "dependencies": [
+              "scene:1:305"
+            ]
+          }
+        },
+        "trace": {
+          "scene:1:305": {
+            "source": "scene",
+            "text": "Beavers build dams to increase depth of water.",
+            "step": 1,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "hypothetical:consensus:0",
+            "interpretation": []
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 1
+      },
+      "source_units": [
+        0
+      ],
+      "grounding_dependencies": []
+    },
+    "raw": [
+      {
+        "text": "Beavers build dams to increase depth of water.",
+        "rejections": {
+          "governing_scope": 1
+        },
+        "proposals": [
+          {
+            "node": {
+              "type": "Atom",
+              "predicate": "create",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "beavers",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "dams",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "scope_open": false,
+            "sense": "create",
+            "indices": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "node": {
+              "type": "Atom",
+              "predicate": "create",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "dams",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "beavers",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "scope_open": false,
+            "sense": "create",
+            "indices": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "partial_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "create",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "dams",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "beavers",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": false
+      }
+    ],
+    "learning_needs": [
+      {
+        "kind": "category",
+        "surface": "beavers",
+        "question": "What kind of thing is beavers?",
+        "sources": [
+          {
+            "unit": 0,
+            "text": "Beavers build dams to increase depth of water.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "qualified",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "create",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "dams",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "beavers",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "occurrence",
+                  false
+                ]
+              ]
+            }
+          },
+          {
+            "unit": 0,
+            "text": "Beavers build dams to increase depth of water.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "create",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "dams",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "beavers",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "unit": 0,
+            "text": "Beavers build dams to increase depth of water.",
+            "meaning": {
+              "type": "Form",
+              "op": "purpose",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "create",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "dams",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "unresolved_fragment",
+                        "roles": [
+                          [
+                            "end",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "45"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "reason",
+                            "purpose:unconsumed_action_arguments:property_change"
+                          ],
+                          [
+                            "start",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "22"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "surface",
+                            "increase depth of water"
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          }
+        ],
+        "subject": {
+          "type": "Ref",
+          "name": "beavers",
+          "sort": "kind"
+        },
+        "requirements": [
+          {
+            "role": "subject",
+            "expected": "entity"
+          }
+        ]
+      },
+      {
+        "kind": "category",
+        "surface": "dams",
+        "question": "What kind of thing is dams?",
+        "sources": [
+          {
+            "unit": 0,
+            "text": "Beavers build dams to increase depth of water.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "qualified",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "create",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "dams",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "beavers",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "occurrence",
+                  false
+                ]
+              ]
+            }
+          },
+          {
+            "unit": 0,
+            "text": "Beavers build dams to increase depth of water.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "create",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "dams",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "beavers",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "unit": 0,
+            "text": "Beavers build dams to increase depth of water.",
+            "meaning": {
+              "type": "Form",
+              "op": "purpose",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "create",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "dams",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "unresolved_fragment",
+                        "roles": [
+                          [
+                            "end",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "45"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "reason",
+                            "purpose:unconsumed_action_arguments:property_change"
+                          ],
+                          [
+                            "start",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "22"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "surface",
+                            "increase depth of water"
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          }
+        ],
+        "subject": {
+          "type": "Ref",
+          "name": "dams",
+          "sort": "kind"
+        },
+        "requirements": [
+          {
+            "role": "object",
+            "expected": "entity"
+          }
+        ]
+      }
+    ],
+    "source_units": [
+      {
+        "text": "Beavers build dams to increase depth of water.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "Beavers build dams to increase depth of water.",
+            "reason": "unresolved_fragment:purpose:unconsumed_action_arguments:property_change",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "purpose",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "create",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "dams",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "beavers",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_fragment",
+                          "roles": [
+                            [
+                              "end",
+                              {
+                                "type": "Number",
+                                "value": {
+                                  "fraction": "45"
+                                },
+                                "unit": ""
+                              }
+                            ],
+                            [
+                              "reason",
+                              "purpose:unconsumed_action_arguments:property_change"
+                            ],
+                            [
+                              "start",
+                              {
+                                "type": "Number",
+                                "value": {
+                                  "fraction": "22"
+                                },
+                                "unit": ""
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "beavers",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "increase depth of water"
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "surface": "increase depth of water",
+              "attachment": {
+                "type": "Atom",
+                "predicate": "unresolved_fragment",
+                "roles": [
+                  [
+                    "end",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "45"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "reason",
+                    "purpose:unconsumed_action_arguments:property_change"
+                  ],
+                  [
+                    "start",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "22"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "beavers",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "increase depth of water"
+                  ]
+                ]
+              },
+              "input": "hypothetical:continuous:0",
+              "target": "1a5a7807f8db0fe8897c0bec7e95efa07903a75f839ac678f05a1247f0abb950"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "dams",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "beavers",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "qualified",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "create",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "dams",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "beavers",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "occurrence",
+                  false
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:1:305"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "dams",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "beavers",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "create",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "dams",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "beavers",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:1:306"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "dams",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "beavers",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Form",
+              "op": "purpose",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "create",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "dams",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "unresolved_fragment",
+                        "roles": [
+                          [
+                            "end",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "45"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "reason",
+                            "purpose:unconsumed_action_arguments:property_change"
+                          ],
+                          [
+                            "start",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "22"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "surface",
+                            "increase depth of water"
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "provider": "native_open",
+            "reason": "unresolved_fragment:purpose:unconsumed_action_arguments:property_change"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "dams",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "beavers",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Form",
+              "op": "purpose",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "create",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "dams",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "unresolved_fragment",
+                        "roles": [
+                          [
+                            "end",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "45"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "reason",
+                            "purpose:unconsumed_action_arguments:property_change"
+                          ],
+                          [
+                            "start",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "22"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "surface",
+                            "increase depth of water"
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": true,
+            "score": 7.4,
+            "selected": [
+              [
+                0,
+                7
+              ],
+              [
+                8,
+                13
+              ],
+              [
+                14,
+                18
+              ],
+              [
+                19,
+                21
+              ],
+              [
+                22,
+                30
+              ],
+              [
+                31,
+                36
+              ],
+              [
+                37,
+                39
+              ],
+              [
+                40,
+                45
+              ]
+            ],
+            "deferred": [
+              [
+                0,
+                45
+              ]
+            ],
+            "bindings": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "genitive",
+    "text": "Earth's Moon has a core, mantle, and crust.",
+    "question": "Does the Moon have a core?",
+    "answer": {
+      "question": "Does the Moon have a core?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open",
+      "detail": "question_inversion_unresolved"
+    },
+    "raw": [
+      {
+        "text": "Earth's Moon has a core, mantle, and crust.",
+        "rejections": {
+          "unowned_quotation": 1
+        },
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "Earth's Moon has a core, mantle, and crust.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "Earth's Moon has a core, mantle, and crust.",
+            "reason": "missing_reference:earth",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "marked_place",
+    "text": "Beavers live in waterways. Blark zorn.",
+    "question": "Where do beavers live?",
+    "answer": {
+      "question": "Where do beavers live?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 0,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "situation",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Atom",
+                "predicate": "live",
+                "roles": [
+                  [
+                    "place",
+                    {
+                      "type": "Var",
+                      "name": "answer",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "beavers",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "id",
+              {
+                "type": "Var",
+                "name": "@situation",
+                "sort": "any"
+              }
+            ],
+            [
+              "mode",
+              {
+                "type": "Var",
+                "name": "@mode",
+                "sort": "text"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 0
+      }
+    },
+    "raw": [
+      {
+        "text": "Beavers live in waterways.",
+        "rejections": {},
+        "proposals": []
+      },
+      {
+        "text": "Blark zorn.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      },
+      {
+        "unit": 1,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false,
+        "scope_status": "scope_search_incomplete"
+      }
+    ],
+    "learning_needs": [
+      {
+        "kind": "action",
+        "surface": "zorn",
+        "question": "What does zorn mean here?",
+        "sources": [
+          {
+            "unit": 1,
+            "text": "Blark zorn.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:continuous:1:s2:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorn"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "source_units": [
+      {
+        "text": "Beavers live in waterways.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "Beavers live in waterways.",
+            "reason": "missing_reference:waterways",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      },
+      {
+        "text": "Blark zorn.",
+        "gaps": [
+          {
+            "step": 2,
+            "input": "hypothetical:continuous:1",
+            "text": "Blark zorn.",
+            "reason": "unknown_action:zorn",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "unresolved_action",
+                "roles": [
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:hypothetical:continuous:1:s2:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "zorn"
+                  ]
+                ]
+              },
+              "surface": "zorn",
+              "candidates": [],
+              "participants": {
+                "subject": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:continuous:1:s2:e1",
+                  "sort": "entity"
+                }
+              },
+              "result_interpretations": [],
+              "input": "hypothetical:continuous:1",
+              "target": "4fa6f9346f8605e16fabda5316b169c4c2c13f46aadf43f754df0c673a7a4dc7"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "scene:hypothetical:continuous:1:s2:e1",
+                "sort": "entity"
+              }
+            ],
+            "intention": "unresolved",
+            "content": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:continuous:1:s2:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorn"
+                ]
+              ]
+            },
+            "provider": "native_open",
+            "reason": "unknown_action:zorn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "opposition",
+    "text": "Beavers live in waterways. Beavers do not live in waterways.",
+    "question": "Where do beavers live?",
+    "answer": {
+      "question": "Where do beavers live?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 0,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "situation",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Atom",
+                "predicate": "live",
+                "roles": [
+                  [
+                    "place",
+                    {
+                      "type": "Var",
+                      "name": "answer",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "beavers",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "id",
+              {
+                "type": "Var",
+                "name": "@situation",
+                "sort": "any"
+              }
+            ],
+            [
+              "mode",
+              {
+                "type": "Var",
+                "name": "@mode",
+                "sort": "text"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 0
+      }
+    },
+    "raw": [
+      {
+        "text": "Beavers live in waterways.",
+        "rejections": {},
+        "proposals": []
+      },
+      {
+        "text": "Beavers do not live in waterways.",
+        "rejections": {
+          "governing_scope": 1
+        },
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      },
+      {
+        "unit": 1,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "Beavers live in waterways.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "Beavers live in waterways.",
+            "reason": "missing_reference:waterways",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      },
+      {
+        "text": "Beavers do not live in waterways.",
+        "gaps": [
+          {
+            "step": 2,
+            "input": "hypothetical:continuous:1",
+            "text": "Beavers do not live in waterways.",
+            "reason": "missing_reference:waterways",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "aspect",
+    "text": "A person has gone.",
+    "question": "Does a person have gone?",
+    "answer": {
+      "question": "Does a person have gone?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open",
+      "detail": "question_inversion_unresolved"
+    },
+    "raw": [
+      {
+        "text": "A person has gone.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A person has gone.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "A person has gone.",
+            "reason": "possession_or_perfect_unresolved",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "quantity",
+    "text": "A person has two boxes.",
+    "question": "Does a person have a box?",
+    "answer": {
+      "question": "Does a person have a box?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [
+            {
+              "input": "hypothetical:consensus:0",
+              "step": 1,
+              "gap": "open_relational_grounding",
+              "target": "2dcda0a4b186523d6e9633feb25de9ba68656f6f22cf7d4201a6cf758e7cf14a"
+            }
+          ],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 1,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "has",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:consensus:0",
+            "text": "A person has two boxes.",
+            "reason": "open_relational_grounding",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "count_bound",
+                "roles": [
+                  [
+                    "count",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "2"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "boxes",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "order",
+                    {
+                      "type": "Ref",
+                      "name": "minimum",
+                      "sort": "order"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "person",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "missing": [
+                {
+                  "role": "object",
+                  "operand": {
+                    "type": "Ref",
+                    "name": "boxes",
+                    "sort": "kind"
+                  },
+                  "expected": "entity",
+                  "status": "unknown"
+                }
+              ],
+              "target": "2dcda0a4b186523d6e9633feb25de9ba68656f6f22cf7d4201a6cf758e7cf14a"
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 1
+      },
+      "interpretation": {
+        "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+        "unknown_weight": 1.0,
+        "checks": 1,
+        "alternatives": []
+      }
+    },
+    "raw": [
+      {
+        "text": "A person has two boxes.",
+        "rejections": {},
+        "proposals": [
+          {
+            "node": {
+              "type": "Atom",
+              "predicate": "count_bound",
+              "roles": [
+                [
+                  "count",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "2"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "boxes",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "order",
+                  {
+                    "type": "Ref",
+                    "name": "minimum",
+                    "sort": "order"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "scope_open": false,
+            "sense": "possession.quantity",
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "count_bound",
+            "roles": [
+              [
+                "count",
+                {
+                  "type": "Number",
+                  "value": {
+                    "fraction": "2"
+                  },
+                  "unit": ""
+                }
+              ],
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "boxes",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "order",
+                {
+                  "type": "Ref",
+                  "name": "minimum",
+                  "sort": "order"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": true
+      }
+    ],
+    "learning_needs": [
+      {
+        "kind": "category",
+        "surface": "boxes",
+        "question": "What kind of thing is boxes?",
+        "sources": [
+          {
+            "unit": 0,
+            "text": "A person has two boxes.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "count",
+              "roles": [
+                [
+                  "count",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "2"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "boxes",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "subject": {
+          "type": "Ref",
+          "name": "boxes",
+          "sort": "kind"
+        },
+        "requirements": []
+      }
+    ],
+    "source_units": [
+      {
+        "text": "A person has two boxes.",
+        "gaps": [],
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "boxes",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "count",
+              "roles": [
+                [
+                  "count",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "2"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "boxes",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:1:305"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "boxes",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "count_bound",
+              "roles": [
+                [
+                  "count",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "2"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "boxes",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "order",
+                  {
+                    "type": "Ref",
+                    "name": "minimum",
+                    "sort": "order"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": true,
+            "score": 12.35,
+            "selected": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                13,
+                16
+              ],
+              [
+                17,
+                22
+              ]
+            ],
+            "deferred": [],
+            "bindings": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "negation",
+    "text": "A person does not have water.",
+    "question": "Does a person have water?",
+    "answer": {
+      "question": "Does a person have water?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open",
+      "detail": "question_inversion_unresolved"
+    },
+    "raw": [
+      {
+        "text": "A person does not have water.",
+        "rejections": {
+          "governing_scope": 1
+        },
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A person does not have water.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "A person does not have water.",
+            "reason": "possession_or_perfect_unresolved",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "modality",
+    "text": "A person may have water.",
+    "question": "Does a person have water?",
+    "answer": {
+      "question": "Does a person have water?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open",
+      "detail": "question_inversion_unresolved"
+    },
+    "raw": [
+      {
+        "text": "A person may have water.",
+        "rejections": {
+          "governing_scope": 1
+        },
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A person may have water.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "A person may have water.",
+            "reason": "possession_or_perfect_unresolved",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  },
+  {
+    "id": "alternative",
+    "text": "A person has a container or a box.",
+    "question": "Does a person have a container?",
+    "answer": {
+      "question": "Does a person have a container?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "no_native_proof",
+      "native_answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 1,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "has",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 1
+      },
+      "interpretation": {
+        "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+        "unknown_weight": 1.0,
+        "checks": 1,
+        "alternatives": []
+      }
+    },
+    "raw": [
+      {
+        "text": "A person has a container or a box.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "closed_agreement",
+        "alternatives": 1,
+        "common": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "alternatives",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Form",
+                        "op": "or",
+                        "args": [
+                          {
+                            "type": "Atom",
+                            "predicate": "member",
+                            "roles": [
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "container",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          },
+                          {
+                            "type": "Atom",
+                            "predicate": "member",
+                            "roles": [
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "box",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "var": null,
+                        "domain": null
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          }
+        ],
+        "closed": true
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A person has a container or a box.",
+        "gaps": [],
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Atom",
+                    "predicate": "alternatives",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Form",
+                          "op": "or",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "member",
+                              "roles": [
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "container",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "member",
+                              "roles": [
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "box",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:1:305"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Atom",
+                    "predicate": "alternatives",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Form",
+                          "op": "or",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "member",
+                              "roles": [
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "container",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "member",
+                              "roles": [
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "box",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": true,
+            "score": 7.4,
+            "selected": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                9,
+                12
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                15,
+                24
+              ],
+              [
+                25,
+                27
+              ],
+              [
+                28,
+                29
+              ],
+              [
+                30,
+                33
+              ]
+            ],
+            "deferred": [],
+            "bindings": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "acquisition",
+    "text": "A norvel has water.",
+    "question": "Does a norvel have water?",
+    "answer": {
+      "question": "Does a norvel have water?",
+      "support_verified": false,
+      "committed": false,
+      "status": "unknown",
+      "evidence_level": "open",
+      "reason": "query_meaning_open",
+      "detail": "question_inversion_unresolved"
+    },
+    "raw": [
+      {
+        "text": "A norvel has water.",
+        "rejections": {},
+        "proposals": []
+      }
+    ],
+    "consensus": [
+      {
+        "unit": 0,
+        "status": "open",
+        "alternatives": 0,
+        "common": [],
+        "closed": false
+      }
+    ],
+    "learning_needs": [],
+    "source_units": [
+      {
+        "text": "A norvel has water.",
+        "gaps": [
+          {
+            "step": 1,
+            "input": "hypothetical:continuous:0",
+            "text": "A norvel has water.",
+            "reason": "possession_or_perfect_unresolved",
+            "detail": {}
+          }
+        ],
+        "alternatives": []
+      }
+    ]
+  }
+]

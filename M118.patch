@@ -1,0 +1,972 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -40,3 +40,10 @@
+   equality of a descriptive term licenses identity across separate source
+   mentions. Preserve quantifier scope and do not join a description with an
+   independently observed state merely because their categories match.
++- A concrete bearer inside a recursive nominal must use its source address,
++  not the nominal's category key. Reuse the native descriptive tree for
++  reference selection; never merge independently introduced equal-looking
++  objects. Restriction states inherit their source's temporal and factual
++  scope. Keep content/amount operands distinct from referential witnesses.
++  Only project possession of a described bearer, not separate possession
++  of its contents or execution of another operation.
+--- a/CONTINUOUS_MEANING_README.md
++++ b/CONTINUOUS_MEANING_README.md
+@@ -781,3 +781,26 @@
+ failures, including the unsafe source-level category fallback when two distinct
+ cups have the same description. Do not treat an unqualified supported category
+ readout in that trace as evidence of a unique concrete cup.
++
++### M118: descriptive bearer identity
++
++In situated reading, supported positive and historical direct lexical
++roots can bind concrete heads inside `filled` and `state_restriction` to
++independent source-addressed identities. Their full recursive descriptions
++remain in the original native roles. Source-visible modifier states are
++projected with their original scope; definite descriptions and genitives
++can resolve through earlier unambiguous native descriptions/ownership.
++Identical descriptors do not merge the actual individuals. The existing
++native proof view weakens positive possession of a concrete described
++bearer to possession of that bearer, but not its contents. WH readout
++prefers the fuller description over duplicate weaker answers of the same
++witness. Indefinite questions quantify the actual bearer domain, including
++local current modifier conditions for possession, rather than introduce an
++individual. `describe` and source activation expose the source identities.
++
++M118 is bounded: the binder requires an eligible single lexical root and
++explicit nominal addresses; ambiguous or scoped roots are not generally
++reified. The existing direct compound kind remains as a registry label;
++dynamic definite adjective matching and quantified dispute reporting are
++not complete. See `VALIDATION_M118.md` for exact regressions, retained
++failure traces and external corpus results.
+--- /dev/null
++++ b/VALIDATION_M118.md
+@@ -0,0 +1,189 @@
++# M118 — source-owned recursive descriptive identities
++
++## Result and scope
++
++M118 repairs the category/instance conflation documented in M117. It uses the
++existing `World` registry, native terms, source graph, acquisition journal and
++proof views; no additional runtime dependency, seed vocabulary or truth store.
++The source binder applies to bounded, eligible situated lexical roots, not
++arbitrary external language. It preserves explicit source spans and does not
++materialize durable objects or execute narrated events.
++
++## Diagnosis
++
++`evaluation/remaining_identity117.py` on the exact M117 archive exposed four
++related failures. `filled(subject=cup-kind,content=water-kind)` was treated as a
++complete operand without an individual bearer. A second identical description
++used the same kind term. A later state attached to `cup-kind` could produce a
++supported definite query despite two distinct objects. A direct `blue box`
++instance retained a compound registry kind but did not separately expose its
++blue state. The query constructor in M117 preserved native recursive terms, but
++it had no individual witnesses to quantify over for these source descriptions.
++
++## Repairs
++
++* `meaning_graph.bind_source_descriptions` runs after the existing source
++  situation allocation. It binds concrete heads at explicit article/head
++  addresses, preserving `filled` and `state_restriction` as recursive native
++  role values. The same native tree can contain two separately addressed heads
++  with the same kind. Substance and conceptual-role operands retain their
++  descriptive semantics. An unresolved attachment or an ineligible root does
++  not license an additional witness.
++* For source definite recursive descriptions, shared earlier lexical terms are
++  structurally matched with their actual typed bearers. A unique match can
++  resolve; multiple suitable matches retain alternatives for a supported direct
++  state, otherwise retain the unresolved fragment. Source genitives reuse the
++  existing positive owner/member lookup on a disposable World fork.
++* `relational.py` contains the shared bearer, description matching, role
++  eligibility, description traversal, and positive possession projections.
++  A described container entails possession of its actual bearer, not of its
++  contents independently. The native proof projection retains the same trace
++  dependencies. WH bindings discard strictly weaker duplicates of the same
++  described witness (bounded to 256 rows), not distinct witnesses.
++* Adjectival restrictions of actual source-owned bearers contribute native
++  state terms. Explicit adjectives retained by the older compound-instance
++  constructor are recovered from the source span. Past modifiers remain
++  past. Negated, modal, attributed and disjunctive contexts are not promoted.
++* `situated_query` preserves recursive patterns and binds explicitly marked
++  bearer domains using native existentials. A present possession question can
++  constrain the actual witness using separately stated present states. Do not
++  join past state descriptions across narrated times. `language.py` resolves
++  definite full descriptors through retained native terms and genitives through
++  the same native bearer association. `mention_refs` exposes nested actual
++  references to the existing attention machinery.
++
++One existing M117 behavioral test is strengthened: where it used to require
++literal source/query term equality, it now checks existential instantiation
++with the actual source witness and exact equality of the instantiated root.
++The proof, scope, unsupported-answer and non-commit assertions remain.
++
++## Measured results
++
++The exact original M117 archive was extracted separately. The same authored
++`identity118.py` diagnostic ran against both runtimes. It requires verified
++native proof, no commitment, and the expected recursive WH term where specified.
++These are development diagnostics, not blind general comprehension estimates.
++
++| Evaluation | M117 | M118 |
++|---|---:|---:|
++| Identity/description positive questions | 13/26 | 26/26 |
++| Identity/description abstention controls | 18/19 | 19/19 |
++| Recursive query positive questions | 23/23 | 23/23 |
++| Recursive query abstention controls | 20/20 | 20/20 |
++| English composition correct/readout | 26/29 | 26/29 |
++| Native composition correct/readout | 24/27 | 24/27 |
++| Dependency positive questions | 17/17 | 17/17 |
++| Local historical known properties | 8/8 | 8/8 |
++| Local unfamiliar descriptions | 5/5 | 5/5 |
++| Local abstention controls | 17/17 | 17/17 |
++| Frozen external prose correct (unchanged grader) | 9/25 | 9/25 |
++| Frozen corpus partial / incorrect / missed | 1 / 1 / 14 | 1 / 1 / 14 |
++| Frozen corpus unsupported controls | 10/10 | 10/10 |
++| Frozen corpus lexical native candidates | 14/42 | 14/42 |
++| Active behavioral tests | 232 | 240 |
++
++232 existing tests passed in one full run (133.637s); eight additional tests
++passed separately (9.606s). Both runs used the same final runtime. The new
++behavioral tests verify separate concrete handles, recursive WH readout,
++source-side and question-side ownership paraphrases, scope, nested repeated
++heads, independently stated colors, and reopening/revising/withdrawing a
++journal source. The unchanged previous composition, dependency, local and
++recursive diagnostics were rerun; narrative diagnostic not rerun separately.
++The dependency learning protocol receipt is also retained.
++
++The former false-positive control was `Is the cup blue?` when a child and a
++machine each had a cup of water and the next source sentence said `The cup is
++blue.` M118 abstains. When the earlier descriptions instead distinguish water
++and food, `The cup of water is blue` selects the correct bearer, and the
++owner-specific query agrees. The independent indefinite trace `A child has a
++cup of water. A cup of water is blue.` no longer lets the latter description
++color the child's cup. In `A child has a cup of a cup of water`, the two cup
++heads retain distinct source addresses. The inner cup is not automatically
++possessed independently of its enclosing described object.
++
++All raw evaluations are in `evaluation/`, including exact answers and source
++roots in `identity118_m117.json`, `identity118_m118.json`,
++`remaining_identity118.json`, and the frozen `realistic118_situated.json`.
++
++## Serial latency microprobe
++
++Three runs per fixture, median wall time in milliseconds, fresh Engine each
++run, two queries per fixture, baseline then repaired runtime. Small local
++microprobe only; not a throughput or statistically controlled benchmark.
++Different proof coverage on the two-owner fixture changes the workload.
++
++| Fixture | M117 read / 2 queries | M118 read / 2 queries |
++|---|---:|---:|
++| Simple box | 100.88 / 239.62 | 35.56 / 164.82 |
++| Described cup | 43.66 / 207.10 | 53.53 / 242.85 |
++| Two distinct owners and descriptions | 106.58 / 228.90 | 162.14 / 357.35 |
++
++The simple-box decrease may include startup/cache effects. The richer
++reference selection incurs measurable cost. No general speedup is claimed.
++See `latency118.py` and both JSON receipts for raw measurements.
++
++## Remaining foundational defects (not fixed)
++
++1. **Agreement over relational consequences rather than individual ground
++   facts.** `A child has a cup of water. A machine has a cup of water. The cup
++   of water is blue.` retains two lexical native `state(color=blue)` branches
++   with distinct source entity references. `Is the cup blue?` correctly
++   remains unknown; `Is a cup blue?` only returns probable. Both retained
++   alternatives support existence of a blue cup, but the common-ground view
++   does not generally project invariant quantified consequences across
++   different witnesses. This must not be repaired by selecting an arbitrary
++   identity or by fabricating a third witness. With the bare definite `The cup
++   is blue` some paths remain opaque rather than enumerating all choices.
++2. **A compound registry kind still acts as a permanent description in some
++   question routes.** `A child has a blue box. The box is red.` returns
++   `conflict` for `Is the box blue?`, unknown for `Is the blue box red?`, but
++   supported for both `Does the child have a blue box?` and `Does the child
++   have a red box?`. The first possession question uses the older `@possessed`
++   existential over `blue box` kind, whereas the second uses a `box` witness
++   with a current color condition. The signed native reasoner can also prove
++   an open-domain existential using a disputed witness without independently
++   proving its negation. The proof may be valid positive support without
++   clean support; propagating a dispute must not manufacture a false universal
++   denial. Remove descriptive adjective information from permanent instance
++   categories and carry proof-local dispute evidence through witness selection.
++   Do not merely add another surface rewrite.
++3. Explicit source allocation currently requires one eligible lexical matrix
++   root and an unambiguous source address. Arbitrary modifiers, more complex
++   attachment, non-referential quantities, multiple independent ambiguous
++   role slots, generic readings, ungrounded words and temporal event histories
++   still need broader native coverage. Stable identity across arbitrary source
++   insertions or cross-document aliasing is not established. The 32-unit
++   reader and bounded work allowances remain unchanged.
++4. The broader comprehension needle is unchanged: only 14/42 corpus units
++   have lexical graph candidates. E.g. `Did the dog have meat?` is still
++   `no_native_proof`, `Where did the meat fall?` and `Why did the dog open his
++   mouth?` remain `query_meaning_open`, and all eight financial-literacy units
++   lack lexical candidates. Reuse the existing recursive native constructor
++   and compose smaller grounded fragments with retained identity/role/scope
++   dependencies instead of adding isolated phrase recognizers. These repairs
++   alone do not address irregular acquisition, unrestricted paraphrase or
++   general discourse comprehension.
++
++The first two exact additional probes are recorded in `remaining118.json`,
++with a successful nested-reference pronoun control. They are explicitly not
++counted as successful test coverage. M118 has bounded source/address matching
++logic in the adapter, not a language-independent general nominal reifier.
++
++## Reproduction
++
++From the project root:
++
++```sh
++PYTHONPATH=. python -m unittest discover -s tests
++PYTHONPATH=. python evaluation/identity118.py /tmp/identity118.json
++PYTHONPATH=. python evaluation/recursive_query117.py /tmp/recursive118.json
++PYTHONPATH=. python evaluation/composition113.py /tmp/composition118.json
++PYTHONPATH=. python evaluation/dependency112.py /tmp/dependency118.json
++PYTHONPATH=. python evaluation/local_composition116.py /tmp/local118.json
++PYTHONPATH=. python evaluation/realistic91.py /tmp/realistic118.json --situated
++PYTHONPATH=. python evaluation/latency118.py /tmp/latency118.json
++```
++
++For the paired baseline use the exact M117 archive as the absolute `PYTHONPATH`
++while running the same diagnostic script. `M118.patch` contains code, tests,
++reproduction scripts and documentation (raw receipts are in the full archive).
+--- a/cemm_grounded/continuous_meaning.py
++++ b/cemm_grounded/continuous_meaning.py
+@@ -1135,6 +1135,10 @@
+                 group=owned_matrix_fragment(base,text,group,activation or {})
+                 group,situation_receipt=situate_group(base,text,i,group,activation or {})
+                 activation['situated_identity']=situation_receipt
++            if self.situated and not exhausted and not base.chronological and group:
++                from .meaning_graph import bind_source_descriptions
++                group,situation_receipt=bind_source_descriptions(base,text,i,group,activation.get('situated_identity',{}),groups)
++                activation['situated_identity']=situation_receipt
+             scoped_continuation=None
+             if self.relational_composition and group and not exhausted and groups:
+                 from .meaning_graph import continue_shared_description
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -305,6 +305,17 @@
+                         self.w.__dict__.update(trial.__dict__);return ref
+                 except Gap as exc:
+                     if str(exc)=='ambiguous_possession':raise
++        if query and not as_kind and not self.w.chronological and getattr(self.w,'situated_reading',False) and low[0]=='the' and 'of' in low:
++            from .reading import semantic_operand
++            from .relational import described_witnesses,description_bearer
++            trial=self.w.fork();gg=type(self)(trial)
++            try:description=semantic_operand(gg,words,text,query=True,as_kind=True,allow_new=False)
++            except Gap:description=None
++            if isinstance(description,Atom) and description.predicate in {'filled','state_restriction'}:
++                refs=described_witnesses(trial,description,expected)
++                if len(refs)==1:return self.w.mention(next(iter(refs)))
++                head=description_bearer(trial,description)
++                if refs or isinstance(head,Ref) and head.sort=='kind' and trial.candidates(head.name):raise Gap('situated_description_ambiguous' if refs else 'situated_description_unresolved')
+         from .relational import descriptor
+         relation_value=descriptor(self,words,text,query)
+         if relation_value is not None:return relation_value
+@@ -540,7 +551,8 @@
+                     and (self.w.compatibility(ref,kind) is True or self.w.entities[ref].label==kind))
+         for _,node,tr in self.w.assertions:
+             if not isinstance(node,Atom) or node.predicate!='has' or negate(node) in claims:continue
+-            r=dict(node.roles);ref=r.get('object')
++            from .relational import description_bearer
++            r=dict(node.roles);ref=description_bearer(self.w,r.get('object'))
+             if r.get('subject')==owner and eligible(ref):members.append((ref,tr))
+         for ref in self.w.entities:
+             if eligible(ref):
+--- a/cemm_grounded/meaning_graph.py
++++ b/cemm_grounded/meaning_graph.py
+@@ -76,7 +76,8 @@
+         # its matrix controller remains visible. Never descend into it.
+         if node.predicate=='isa':roles={'subject':roles.get('subject')}
+         elif 'content' in roles:roles={k:v for k,v in roles.items() if k in {'subject','recipient'}}
+-        return tuple(r for r in roles.values() if isinstance(r,Ref) and r.sort in {'entity','kind','agent'})
++        from .relational import description_references
++        return tuple(r for v in roles.values() for r in ((v,) if isinstance(v,Ref) and v.sort in {'entity','kind','agent'} else description_references(v)))
+     return tuple(dict.fromkeys(collect(choice.node)))
+ 
+ 
+@@ -2904,6 +2905,191 @@
+     return tuple(out),receipt
+ 
+ 
++def bind_source_descriptions(world,text,unit,group,receipt,prior_groups=()):
++    """Address concrete bearers of positive, source-owned descriptions.
++
++    Keep the descriptive tree as evidence. Allocate only at an explicit
++    article/head address, never by equality with another description. Other
++    scopes and unowned/ambiguous attachments remain with the original reader.
++    """
++    from dataclasses import replace
++    from .model import decode
++    from .language import Grounder,unresolved
++    from .relational import description_role_owned,description_bearer,described_terms,description_matches
++    from .reasoning import free_vars
++    from .grounding import condition_bearer
++    if len(group)!=1:return group,receipt
++    c=group[0];root=c.node
++    if c.occurrence or c.scope_open or not c.lexical or c.deferred or c.context_paths or unresolved(root) or free_vars(root):return group,receipt
++    past=isinstance(root,Form) and root.op=='past'
++    body=root.args[0] if past else root
++    if not isinstance(body,Atom) or body.predicate in {'isa','designation','definition'}:return group,receipt
++    spec=world.seed['frames'].get(body.predicate,{})
++    if body.predicate not in {'has','state'} and not spec:return group,receipt
++    if body.predicate!='state' and not any(isinstance(v,Ref) and v in world.entities for _,v in body.roles):return group,receipt
++    if not any(isinstance(v,Atom) and v.predicate in {'filled','state_restriction'} or isinstance(v,Ref) and (v.sort=='kind' and "'s " in v.name or v in world.entities and ' ' in world.entities[v].kind) for _,v in body.roles):return group,receipt
++    ts=Grounder(world).tokens(text);low=[str(t).casefold() for t in ts]
++    trial=world.fork();g=Grounder(trial);created=[];used={tuple(r['span']) for key in ('introduced','resumed') for r in receipt.get(key,())};properties=[]
++    # Earlier units contribute only their shared lexical roots. No best-path
++    # guess is written into the new source identity registry.
++    prior=[]
++    for choices in prior_groups:
++        if not choices or any(not x.lexical or x.scope_open or x.occurrence or x.deferred or unresolved(x.node) for x in choices):continue
++        if len({semantic_key(x.node) for x in choices})==1:prior.append(choices[0].node)
++    descriptions=[v for role,v in body.roles if isinstance(v,Atom) and v.predicate in {'filled','state_restriction'} and description_role_owned(world,body,role)]
++    # In a single recursive operand, the native constructor owns an ordered
++    # bearer/content tree. Repeated heads must match every explicit source
++    # address in that order; across independent roles the order is not known.
++    def head_counts(v,owned=True):
++        if isinstance(v,Ref):return [v] if owned else []
++        if not isinstance(v,Atom):return []
++        r=dict(v.roles)
++        if v.predicate=='filled':return head_counts(r['subject'])+head_counts(r['content'],False)
++        if v.predicate=='state_restriction':return head_counts(r['subject'],owned)
++        return []
++    from collections import Counter
++    counts=Counter(k for v in descriptions for k in head_counts(v))
++    def addresses(kind):
++        words=kind.name.split();hits=[]
++        for j,w in enumerate(low[:-1]):
++            if w not in {'a','an','the'}:continue
++            k=j+1
++            while k<len(low) and low[k] in trial.seed['properties'] and low[k] not in trial.seed['kinds']:k+=1
++            if low[k:k+len(words)]!=words or k+len(words)>len(ts):continue
++            span=(ts[j+1].start,ts[k+len(words)-1].end)
++            if all((t.start,t.end) in c.selected for t in ts[j:k+len(words)]):hits.append((span,w))
++        return [h for h in hits if h[0] not in used]
++    def address(kind):
++        hits=addresses(kind)
++        if len(hits)==1:return hits[0]
++        if hits and len(descriptions)==1 and len(hits)==counts[kind] and all(a in {'a','an'} for _,a in hits):return hits[0]
++        return None
++    def bearer(value):
++        if not isinstance(value,Ref) or value.sort!='kind' or value.name in trial.seed.get('mass_nouns',()) or trial.compatibility(value,'physical') is not True:return value
++        hit=address(value)
++        if not hit:return value
++        counts[value]-=1
++        span,article=hit
++        if span in used:raise Gap('recursive_description_address_overlap')
++        used.add(span)
++        if article=='the':
++            refs=trial.candidates(value.name)
++            if len(refs)!=1:raise Gap('recursive_description_reference_open')
++            return refs[0][0]
++        trial.step+=1;trial.input_id=f'hypothetical:situation:{unit}:{span[0]}'
++        trial.interpretation_refs.clear();trial.holes.clear()
++        ref=trial.introduce(value.name,value.name,text=text,address=_source_address(world,unit,span))
++        created.append({'unit':unit,'span':span,'kind':encode(value),'reference':encode(ref)})
++        return ref
++    def visit(value,owned=False,outer=True):
++        if isinstance(value,Ref):return bearer(value) if owned else value
++        if not isinstance(value,Atom):return value
++        r=dict(value.roles)
++        if outer and value.predicate in {'filled','state_restriction'}:
++            head=description_bearer(trial,value)
++            hit=address(head) if isinstance(head,Ref) and head.sort=='kind' else None
++            if hit and hit[1]=='the':
++                matches={t for t in described_terms(trial,prior) if description_matches(trial,value,t)}
++                if len(matches)==1:return next(iter(matches))
++                if len(matches)>1 or trial.candidates(head.name):raise Gap('recursive_description_reference_open',{'description':encode(value),'alternatives':[encode(t) for t in sorted(matches,key=repr)],'span':hit[0]})
++        if value.predicate=='filled':
++            # The container is a concrete bearer; mass contents keep their
++            # descriptive meaning. An explicitly marked nested container
++            # receives its own independent address.
++            return atom('filled',subject=visit(r['subject'],True,False),content=visit(r['content'],False,True))
++        if value.predicate=='state_restriction':
++            original=r['subject'];subject=visit(original,owned,False)
++            def replace_bearer(n):
++                if n==original:return subject
++                if isinstance(n,Atom):return atom(n.predicate,**{k:replace_bearer(v) for k,v in n.roles})
++                if isinstance(n,Form):return Form(n.op,tuple(replace_bearer(x) for x in n.args),n.var,n.domain)
++                return n
++            condition=replace_bearer(r['condition'])
++            ref=description_bearer(trial,subject)
++            if isinstance(ref,Ref) and ref in trial.entities and condition_bearer(condition)==subject:
++                # Only a local adjective state of this actual bearer, not a
++                # generic property of a substance/category or another role.
++                n=condition
++                if isinstance(n,Atom) and n.predicate=='state':properties.append(atom('state',**{**dict(n.roles),'subject':ref}))
++                elif isinstance(n,Form) and n.op=='not' and isinstance(n.args[0],Atom) and n.args[0].predicate=='state':properties.append(Form('not',(atom('state',**{**dict(n.args[0].roles),'subject':ref}),)))
++            return atom('state_restriction',subject=subject,condition=condition)
++        return value
++    try:
++        values={role:visit(v,True) if isinstance(v,Atom) and description_role_owned(world,body,role) else v for role,v in body.roles}
++        # Resolve source-side genitives through the same association lookup
++        # used by questions. Only common earlier positive has roots enter a
++        # disposable trial; none is newly admitted to the base World.
++        from .language import nominal_surface
++        def positive_has(n):
++            if isinstance(n,Form) and n.op=='and':
++                for child in n.args:yield from positive_has(child)
++            elif isinstance(n,Atom) and n.predicate=='has':yield n
++        owned_refs=False
++        for role,v in list(values.items()):
++            if not isinstance(v,Ref) or v.sort!='kind' or "'s " not in v.name or not description_role_owned(world,body,role):continue
++            spans=[ts[i:j] for i in range(len(ts)) for j in range(i+1,len(ts)+1) if nominal_surface(low[i:j])==v.name.replace("'s "," ' s ")]
++            if len(spans)!=1:continue
++            chunk=spans[0];start=ts.index(chunk[0]);chunk=ts[start-1:start]+chunk if start and low[start-1]=='the' else chunk
++            probe=trial.fork();gg=Grounder(probe)
++            try:
++                for p in prior:
++                    for h in positive_has(p):probe.admit(h,'source-owned association')
++                resolved=gg.np(chunk,text,query=True,allow_new=False)
++                if resolved in trial.entities:values[role]=resolved;owned_refs=True
++                else:raise Gap('recursive_description_reference_open')
++            except Gap as exc:
++                if str(exc)!='missing_possession':raise Gap('recursive_description_reference_open') from exc
++
++        # Earlier role-lane composition can already own a compound instance
++        # (blue box). Use its exact source mention, never a category-wide
++        # inference or a state learned from a later occurrence.
++        direct={v for _,v in body.roles if isinstance(v,Ref) and v in trial.entities}
++        for row in receipt.get('introduced',()):
++            ref=decode(row['reference'])
++            if ref not in direct:continue
++            kind=trial.entities[ref].kind;words=kind.split()
++            if kind in trial.seed['kinds'] or len(words)<2:continue
++            prefix=[]
++            while words and words[0] in trial.seed['properties'] and words[0] not in trial.seed['kinds']:prefix.append(words.pop(0))
++            if not prefix or ' '.join(words) not in trial.seed['kinds']:continue
++            if text[row['span'][0]:row['span'][1]].casefold()!=kind:continue
++            for word in prefix:
++                n=g.pred(ref,['is',word],text,False,True)
++                if condition_bearer(n)==ref and not unresolved(n) and constraints(trial,n):properties.append(n)
++        if body.predicate=='state' and isinstance(values.get('subject'),Atom):
++            ref=description_bearer(trial,values['subject'])
++            if ref in trial.entities:properties.append(atom('state',**{**values,'subject':ref}))
++        rewritten=atom(body.predicate,**values)
++        if not created and not properties and not owned_refs and rewritten==body:return group,receipt
++        nodes=list(dict.fromkeys((rewritten,*properties)))
++        if past:nodes=[Form('past',(n,)) for n in nodes]
++        node=nodes[0] if len(nodes)==1 else Form('and',tuple(nodes))
++        if not constraints(trial,node):return group,receipt
++    except Gap as exc:
++        if str(exc)=='recursive_description_reference_open':
++            alternatives=[decode(n) for n in exc.detail.get('alternatives',())]
++            if (body.predicate=='state' and 1<len(alternatives)<=16
++                    and dict(body.roles).get('subject')==decode(exc.detail['description'])):
++                branches=[];refs=[]
++                for term in alternatives:
++                    ref=description_bearer(world,term);refs.append(ref)
++                    n=atom('state',**{**dict(body.roles),'subject':ref})
++                    if not constraints(world,n):break
++                    branches.append(replace(c,node=Form('past',(n,)) if past else n))
++                if len(branches)==len(alternatives):
++                    return tuple(branches),{**receipt,'status':'recursive_description_ambiguous',
++                        'ambiguous_references':[{'span':exc.detail['span'],'alternatives':[encode(r) for r in refs]}]}
++            # Retain the literal description and its unresolved dependency;
++            # never assert a state of the kind when its individual is open.
++            return (replace(c,node=atom('unresolved_fragment',surface=text,content=root,reason='recursive_description_reference_open'),scope_open=True),),{**receipt,'status':'recursive_description_reference_open'}
++        return group,receipt
++    except (ValueError,TypeError,KeyError):return group,receipt
++    world.__dict__.update(trial.__dict__)
++    receipt={**receipt,'introduced':[*receipt.get('introduced',()),*created],
++             'descriptive_addresses':created,'local_modifier_states':[encode(n) for n in properties]}
++    return (replace(c,node=node),),receipt
++
++
+ def situated_query(world,question,node):
+     """Existentially bind explicitly indefinite *instance* participants.
+ 
+@@ -2953,12 +3139,72 @@
+                 and (world.compatibility(v,'physical') is True or any(e.kind==v.name for e in world.entities.values()))
+                 and v.name not in world.seed.get('mass_nouns',())):
+             pairs.append((role,v,Var('@situated:'+role,'entity')))
++    # Recursive description operands are patterns, not witnesses. Quantify
++    # their explicitly marked concrete bearers through the same native
++    # existential domain as the direct matrix role. Keep substance and
++    # conceptual-role operands unchanged. A state condition shares its
++    # own bearer's variable, not a second existential.
++    from .relational import description_role_owned
++    nested=[];spec=world.seed['frames'].get(root.predicate,{})
++    def pattern(v,path,owned=False):
++        if isinstance(v,Ref):
++            if not owned or v.sort!='kind' or v.name in world.seed.get('mass_nouns',()) or not world.candidates(v.name):return v
++            words=v.name.split();marked=False
++            for i,w in enumerate(low[:-1]):
++                if w not in {'a','an'}:continue
++                j=i+1
++                while j<len(low) and low[j] in world.seed['properties'] and low[j] not in world.seed['kinds']:j+=1
++                if low[j:j+len(words)]==words:marked=True;break
++            if not marked:return v
++            var=Var('@situated:'+path,'entity');nested.append((path,v,var));return var
++        if not isinstance(v,Atom):return v
++        r=dict(v.roles)
++        if v.predicate=='filled':return atom('filled',subject=pattern(r['subject'],path+'.subject',True),content=pattern(r['content'],path+'.content'))
++        if v.predicate=='state_restriction':
++            before=r['subject'];after=pattern(before,path+'.subject',owned)
++            def rebind(n):
++                if n==before:return after
++                if isinstance(n,Atom):return atom(n.predicate,**{k:rebind(x) for k,x in n.roles})
++                if isinstance(n,Form):return Form(n.op,tuple(rebind(x) for x in n.args),n.var,n.domain)
++                return n
++            return atom('state_restriction',subject=after,condition=rebind(r['condition']))
++        return v
++    values={k:pattern(v,k,True) if isinstance(v,Atom) and description_role_owned(world,root,k) else v for k,v in root.roles}
++    local_conditions=[]
++    if node==root and root.predicate=='has':
++        # A present possession question may select the same known witness
++        # using independently stated present properties. Past descriptions
++        # are not combined across narrated times.
++        from .relational import description_bearer
++        from .grounding import condition_bearer
++        from .reasoning import substitute
++        obj=values.get('object')
++        while isinstance(obj,Atom) and obj.predicate=='state_restriction':
++            r=dict(obj.roles);bearer=description_bearer(world,r['subject']);condition=r['condition']
++            if not (isinstance(bearer,Var) or bearer in world.entities) or condition_bearer(condition)!=r['subject']:break
++            if not isinstance(condition,Atom) or condition.predicate!='state':break
++            local_conditions.append(atom('state',**{**dict(condition.roles),'subject':bearer}));obj=r['subject']
++        if local_conditions:values['object']=obj
++        # An older direct-role constructor can retain a compound kind for
++        # identity retrieval. Known adjectives in a current question are
++        # state conditions, not permanent taxonomic properties.
++        for i,(role,kind,var) in enumerate(pairs):
++            if role!='object' or kind.name in world.seed['kinds']:continue
++            words=kind.name.split();prefix=[]
++            while words and words[0] in world.seed['properties'] and words[0] not in world.seed['kinds']:prefix.append(words.pop(0))
++            head=' '.join(words)
++            if prefix and head in world.seed['kinds']:
++                g=Grounder(world.fork());conditions=[g.pred(var,['is',word],question,True,True) for word in prefix]
++                if all(condition_bearer(x)==var for x in conditions):
++                    pairs[i]=(role,Ref(head,'kind'),var);local_conditions.extend(conditions)
+     def rewrite(n):
+-        if n==root:return atom(n.predicate,**{**dict(n.roles),**{role:var for role,_,var in pairs}})
++        if n==root:
++            body=atom(n.predicate,**{**values,**{role:var for role,_,var in pairs}})
++            return Form('and',(body,*local_conditions)) if local_conditions else body
+         if isinstance(n,Form) and n.op in {'exists','past','not'}:return Form(n.op,(rewrite(n.args[0]),),n.var,n.domain)
+         return n
+     result=rewrite(node)
+-    for _,kind,var in reversed(pairs):result=Form('exists',(result,),var,kind)
++    for _,kind,var in reversed((*pairs,*nested)):result=Form('exists',(result,),var,kind)
+     return result
+ 
+ 
+--- a/cemm_grounded/relational.py
++++ b/cemm_grounded/relational.py
+@@ -61,6 +61,116 @@
+ 
+ def contract(world, value):
+     return world.seed.get('relations', {}).get(value.predicate) if isinstance(value, Atom) else None
++
++
++def description_bearer(world,value):
++    """The identity carried by a native referential description, not its kind."""
++    for _ in range(16):
++        if not isinstance(value,Atom):return value
++        spec=contract(world,value) or {}
++        role=spec.get('returns_from')
++        if value.predicate not in {'filled','state_restriction'} or not role:return None
++        value=dict(value.roles).get(role)
++    return None
++
++
++def description_references(value):
++    """Only concrete referents of a referential nominal tree enter attention."""
++    if not isinstance(value,Atom) or value.predicate not in {'filled','state_restriction'}:return ()
++    roles=dict(value.roles);parts=[roles['subject']]
++    if value.predicate=='filled':parts.append(roles['content'])
++    return tuple(r for v in parts for r in ((v,) if isinstance(v,Ref) and v.sort=='entity' else description_references(v)))
++
++
++def description_matches(world,a,b,depth=0):
++    """Typed descriptive matching; never an identity assertion."""
++    if depth>16:return False
++    if a==b:return True
++    if isinstance(a,Ref) and a.sort=='kind' and isinstance(b,Ref) and b in world.entities:
++        return world.compatibility(b,a.name) is True
++    if isinstance(a,Atom) and isinstance(b,Atom) and a.predicate==b.predicate:
++        ar,br=dict(a.roles),dict(b.roles)
++        return ar.keys()==br.keys() and all(description_matches(world,ar[k],br[k],depth+1) for k in ar)
++    if isinstance(a,Form) and isinstance(b,Form) and a.op==b.op and not a.var and not b.var:
++        return len(a.args)==len(b.args) and all(description_matches(world,x,y,depth+1) for x,y in zip(a.args,b.args))
++    return False
++
++
++def description_role_owned(world,node,role):
++    # A conceptual physical argument may describe an amount rather than a
++    # countable referent. An explicitly entity-valued role can still address
++    # a concrete individual. Neither admits meaning-valued complements.
++    spec=world.seed['frames'].get(node.predicate,{})
++    return (role in {'subject','object','destination','location','place','owner','recipient','source','origin'}
++            and (role not in spec.get('concept_roles',()) or spec.get('roles',{}).get(role)=='entity')
++            and spec.get('roles',{}).get(role) not in {'meaning','reference'})
++
++
++def described_terms(world,nodes):
++    """Retained, positive referential operands, including historical names."""
++    def roots(n):
++        if isinstance(n,Form) and n.op in {'past','and','contrast'}:
++            for p in n.args:yield from roots(p)
++        elif isinstance(n,Atom) and n.predicate in {'has','state',*world.seed['frames']}:
++            for role,value in n.roles:
++                if description_role_owned(world,n,role):yield value
++    def owned(v):
++        if not isinstance(v,Atom) or v.predicate not in {'filled','state_restriction'}:return
++        yield v
++        r=dict(v.roles);yield from owned(r['subject'])
++        if v.predicate=='filled':yield from owned(r['content'])
++    for node in nodes:
++        for value in roots(node):
++            for term in owned(value):
++                ref=description_bearer(world,term)
++                if ref in world.entities and not world.entities[ref].provisional:yield term
++
++
++def described_witnesses(world,description,expected='entity'):
++    return {ref for term in described_terms(world,(n for _,n,_ in world.assertions))
++            if description_matches(world,description,term)
++            for ref in (description_bearer(world,term),)
++            if world.compatibility(ref,expected) is not False}
++
++
++def description_weakenings(world,value):
++    """Forget owned restrictions of a concrete bearer, never its identity."""
++    ref=description_bearer(world,value)
++    if ref not in world.entities or world.entities[ref].provisional:return ()
++    values=[]
++    while isinstance(value,Atom) and value.predicate in {'state_restriction','filled'}:
++        value=dict(value.roles)['subject'];values.append(value)
++    return tuple(values)
++
++
++def possession_projections(world,node):
++    """Possessing a described container entails possessing its bearer.
++
++    It does not entail possessing its contents separately; this rule is not
++    valid for arbitrary action roles (e.g. drinking a cup of liquid).
++    """
++    if isinstance(node,Form) and node.op=='past':
++        return tuple(Form('past',(n,)) for n in possession_projections(world,node.args[0]))
++    if not isinstance(node,Atom) or node.predicate!='has':return ()
++    r=dict(node.roles)
++    if set(r)!={'subject','object'}:return ()
++    return tuple(atom('has',subject=r['subject'],object=v) for v in description_weakenings(world,r['object']))
++
++
++def distinct_description_bindings(world,rows):
++    """One WH answer per witness when a weaker answer is already entailed.
++
++    Different descriptions with different constraints remain separate.
++    Do not remove distinct owners or equal-looking but distinct witnesses.
++    """
++    if not 2<=len(rows)<=256:return rows
++    from .model import decode
++    decoded=[{k:decode(v) for k,v in row.items()} for row in rows]
++    weaken={v:description_weakenings(world,v) for row in decoded for v in row.values()}
++    if not any(weaken.values()):return rows
++    def subsumes(a,b):
++        return (a.keys()==b.keys() and a!=b and all(a[k]==b[k] or b[k] in weaken[a[k]] for k in a))
++    return [row for i,row in enumerate(rows) if not any(subsumes(a,decoded[i]) for j,a in enumerate(decoded) if i!=j)]
+ 
+ 
+ def kind_evidence(world, value, expected, at, *, graph=None):
+--- a/cemm_grounded/world.py
++++ b/cemm_grounded/world.py
+@@ -774,7 +774,9 @@
+         from .transitions import frame_projections
+         out.extend((part,tr,'frame_role_projection') for node,tr,_ in tuple(out)
+                    for part in frame_projections(self.seed,node))
+-        from .relational import validate_projection
++        from .relational import validate_projection,possession_projections
++        if getattr(self,'situated_reading',False):
++            out.extend((part,tr,'owned_possession_projection') for node,tr,_ in tuple(out) for part in possession_projections(self,node))
+         out=validate_projection(self,out,at)
+         from .grounding import modal_context,modal_context_possible
+         if modal_context_possible(self):
+@@ -857,6 +859,9 @@
+                 roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+                 prov[key]={'rule':'native_qualitative_topology','dependencies':deps}
+         r=Reasoner(roots,max_work=16000,max_facts=2048); a=r.query(node)
++        if getattr(self,'situated_reading',False) and a.bindings:
++            from .relational import distinct_description_bindings
++            a.bindings=distinct_description_bindings(self,a.bindings)
+         ids=[x['id'] for x in a.evidence]
+         def underspecified(n):
+             if isinstance(n,Atom):return n.predicate=='modal_unspecified' or any(underspecified(v) for _,v in n.roles)
+--- a/tests/test_recursive_query_m117.py
++++ b/tests/test_recursive_query_m117.py
+@@ -3,7 +3,7 @@
+ import unittest
+ from pathlib import Path
+ from cemm_grounded import Engine, Ref
+-from cemm_grounded.model import decode
++from cemm_grounded.model import decode,Form,Ref
+ from cemm_grounded.continuous_meaning import ContinuousMeaning
+ 
+ 
+@@ -30,7 +30,11 @@
+             r=reader(e,'A child had a cup of cold water.')
+             root=next(decode(a['content']) for a in r.inspect()['units'][0]['alternatives'] if a['provider']=='native_graph' and a['lexical'])
+             answer=self.supported(r,'Did the child have a cup of cold water?')
+-            self.assertEqual(decode(answer['query']),root)
++            from cemm_grounded.reasoning import instantiate_quantifier
++            query=decode(answer['query']);self.assertEqual(query.op,'exists')
++            ref=dict(dict(root.args[0].roles)['object'].roles)['subject']
++            self.assertEqual(ref.sort,'entity')
++            self.assertEqual(instantiate_quantifier(query,ref)[0],root)
+             binding=decode(self.supported(r,'What did the child have?')['bindings'][0]['answer'])
+             self.assertEqual(binding,dict(root.args[0].roles)['object'])
+             self.assertEqual(binding.predicate,'filled')
+--- /dev/null
++++ b/tests/test_descriptive_identity_m118.py
+@@ -0,0 +1,116 @@
++"""Native source witnesses, recursive descriptions and scope separation."""
++import tempfile
++import unittest
++from pathlib import Path
++from cemm_grounded import Engine
++from cemm_grounded.model import Atom, Ref, decode
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.relational import description_bearer
++
++
++def reader(e,text,**kw):
++    r=ContinuousMeaning(e,situated=True,incremental=True,**kw)
++    r.append(text)
++    return r
++
++
++class DescriptiveIdentityM118(unittest.TestCase):
++    def yes(self,r,*qs):
++        for q in qs:
++            a=r.converse(q)
++            self.assertEqual(a['status'],'supported',(q,a))
++            self.assertTrue(a['native_answer']['proof_verified'],q)
++            self.assertFalse(a['committed'])
++        return a['native_answer']
++
++    def unknown(self,r,*qs):
++        for q in qs:self.assertEqual(r.converse(q)['status'],'unknown',q)
++
++    def witnesses(self,r,kind):
++        return {ref for ref,ent in r.inspect()['scene_base'].entities.items() if ent.kind==kind}
++
++    def test_unique_bearer_and_owner(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A child has a cup of water. The cup is blue.')
++            refs=self.witnesses(r,'cup');self.assertEqual(len(refs),1)
++            self.yes(r,'Is the cup blue?','Is the cup of water blue?',"Is the child's cup blue?",'Does the child have a cup?','Does the child have a blue cup of water?')
++            self.unknown(r,'Is the water blue?','Does the child have water?')
++            a=self.yes(r,'What does the child have?')
++            self.assertEqual(len(a['bindings']),1)
++            term=decode(a['bindings'][0]['answer']);self.assertEqual(term.predicate,'filled')
++            self.assertIn(description_bearer(r.inspect()['scene_base'],term),refs)
++            self.assertFalse(e.w.events);self.assertFalse(e.records)
++
++    def test_equal_descriptions_not_equal_witnesses(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A child has a cup of water. A machine has a cup of water. The cup is blue.')
++            refs=self.witnesses(r,'cup');self.assertEqual(len(refs),2)
++            a=self.yes(r,'What does the child have?');b=self.yes(r,'What does the machine have?')
++            x=decode(a['bindings'][0]['answer']);y=decode(b['bindings'][0]['answer'])
++            self.assertEqual({dict(x.roles)['subject'],dict(y.roles)['subject']},refs)
++            self.unknown(r,'Is the cup blue?',"Is the child's cup blue?","Is the machine's cup blue?")
++
++    def test_description_and_owner_resolve_same_bearer(self):
++        with Engine(diagnostics=False) as e:
++            for last in ['The cup of water is blue.',"The child's cup is blue."]:
++                r=reader(e,'A child has a cup of water. A machine has a cup of food. '+last)
++                self.assertEqual(len(self.witnesses(r,'cup')),2)
++                self.yes(r,'Is the cup of water blue?',"Is the child's cup blue?")
++                self.unknown(r,'Is the cup of food blue?',"Is the machine's cup blue?")
++
++    def test_local_modifiers_and_tense(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A child has a blue box. The box is warm.')
++            self.yes(r,'Is the box blue?','Is the box warm?','Does the child have a warm blue box?')
++            self.unknown(r,'Does the child have a cold blue box?')
++            r=reader(e,'A child had a blue cup of water.')
++            self.yes(r,'Was the cup blue?','Did the child have a blue cup of water?')
++            self.unknown(r,'Is the cup blue?','Does the child have a cup?','Was the water blue?')
++
++    def test_nested_identical_heads_are_addressed(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A child has a cup of a cup of water.')
++            refs=self.witnesses(r,'cup');self.assertEqual(len(refs),2)
++            term=decode(self.yes(r,'What does the child have?')['bindings'][0]['answer'])
++            outer=dict(term.roles);inner=dict(outer['content'].roles)
++            self.assertEqual({outer['subject'],inner['subject']},refs)
++            self.yes(r,'Does the child have a cup of a cup of water?')
++            self.unknown(r,'Does the child have a cup of water?','Is the cup blue?')
++
++    def test_nested_distinct_heads_and_referential_frame(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A child has a box of a cup of water. The cup is blue.')
++            self.yes(r,'Is the cup blue?','Does the child have a box of a cup of water?')
++            self.unknown(r,'Is the box blue?')
++            r=reader(e,'A child sees a box of food. The box is blue.')
++            self.assertEqual(len(self.witnesses(r,'box')),1)
++            self.yes(r,'Is the box blue?','Is the box of food blue?','Does the child see a box of food?')
++            self.unknown(r,'Does the child have a box?')
++
++    def test_scope_does_not_create_witness(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A child might have a blue cup of water.')
++            self.assertFalse(self.witnesses(r,'cup'))
++            self.yes(r,'Might the child have a blue cup of water?')
++            self.unknown(r,'Is the cup blue?','Does the child have a cup of water?')
++            r=reader(e,'A child has a cup of water or a cup of food.')
++            self.unknown(r,'Does the child have a cup of water?','Does the child have a cup of food?')
++            r=reader(e,'A child does not have a blue box.')
++            self.unknown(r,'Is a box blue?')
++
++    def test_source_identity_survives_reopen_and_correction(self):
++        with tempfile.TemporaryDirectory() as folder:
++            db=Path(folder)/'world.sqlite'
++            with Engine(db,diagnostics=False) as e:
++                r=reader(e,'A child has a cup of water. The cup is blue.',source_id='m118')
++                refs=self.witnesses(r,'cup');self.yes(r,'Is the cup blue?')
++            with Engine(db,diagnostics=False) as e:
++                r=ContinuousMeaning(e,situated=True,incremental=True,source_id='m118')
++                self.assertEqual(self.witnesses(r,'cup'),refs)
++                self.yes(r,'Is the cup blue?')
++                r.replace('A child has a cup of food. The cup is warm.')
++                self.assertEqual(self.witnesses(r,'cup'),refs)
++                self.yes(r,'Is the cup warm?','Does the child have a cup of food?')
++                self.unknown(r,'Is the cup blue?','Does the child have a cup of water?')
++                r.withdraw();self.unknown(r,'Is the cup warm?')
++                self.assertFalse(e.w.events);self.assertFalse(e.records)
+--- /dev/null
++++ b/evaluation/identity118.py
+@@ -0,0 +1,110 @@
++"""Paired authored identity/description diagnostic. Run unchanged against M117 and M118."""
++import argparse, hashlib, json, time
++from collections import Counter
++from pathlib import Path
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import encode,decode,Atom
++
++CASES=[('unique',
++  'A child has a cup of water. The cup is blue.',
++  [('Is the cup blue?', 'yes'),
++   ('Is the cup of water blue?', 'yes'),
++   ("Is the child's cup blue?", 'yes'),
++   ('Does the child have a cup?', 'yes'),
++   ('Does the child have a blue cup of water?', 'yes'),
++   ('What does the child have?', 'filled'),
++   ('Is the water blue?', 'unknown'),
++   ('Does the child have water?', 'unknown')]),
++ ('duplicate',
++  'A child has a cup of water. A machine has a cup of water. The cup is blue.',
++  [('Does the child have a cup of water?', 'yes'),
++   ('Does the machine have a cup of water?', 'yes'),
++   ('Is the cup blue?', 'unknown'),
++   ("Is the child's cup blue?", 'unknown'),
++   ("Is the machine's cup blue?", 'unknown')]),
++ ('descriptive_resolution',
++  'A child has a cup of water. A machine has a cup of food. The cup of water is blue.',
++  [('Is the cup of water blue?', 'yes'),
++   ("Is the child's cup blue?", 'yes'),
++   ('Is the cup of food blue?', 'unknown'),
++   ("Is the machine's cup blue?", 'unknown')]),
++ ('owner_resolution',
++  "A child has a cup of water. A machine has a cup of food. The child's cup is blue.",
++  [('Is the cup of water blue?', 'yes'),
++   ("Is the child's cup blue?", 'yes'),
++   ('Is the cup of food blue?', 'unknown'),
++   ("Is the machine's cup blue?", 'unknown')]),
++ ('compound',
++  'A child has a blue box. The box is warm.',
++  [('Is the box blue?', 'yes'),
++   ('Is the box warm?', 'yes'),
++   ('Does the child have a warm blue box?', 'yes'),
++   ('Does the child have a cold blue box?', 'unknown')]),
++ ('past',
++  'A child had a blue cup of water.',
++  [('Was the cup blue?', 'yes'),
++   ('Was the cup of water blue?', 'yes'),
++   ('Did the child have a blue cup of water?', 'yes'),
++   ('Is the cup blue?', 'unknown'),
++   ('Was the water blue?', 'unknown')]),
++ ('repeated_nested',
++  'A child has a cup of a cup of water.',
++  [('Does the child have a cup of a cup of water?', 'yes'),
++   ('What does the child have?', 'filled/filled'),
++   ('Does the child have a cup of water?', 'unknown')]),
++ ('nested',
++  'A child has a box of a cup of water. The cup is blue.',
++  [('Is the cup blue?', 'yes'),
++   ('Does the child have a box of a cup of water?', 'yes'),
++   ('Is the box blue?', 'unknown')]),
++ ('see',
++  'A child sees a box of food. The box is blue.',
++  [('Is the box blue?', 'yes'),
++   ('Is the box of food blue?', 'yes'),
++   ('Does the child see a box of food?', 'yes'),
++   ('Does the child have a box?', 'unknown')]),
++ ('modal',
++  'A child might have a blue cup of water.',
++  [('Might the child have a blue cup of water?', 'yes'),
++   ('Does the child have a cup of water?', 'unknown'),
++   ('Is the cup blue?', 'unknown')]),
++ ('disjunct',
++  'A child has a cup of water or a cup of food.',
++  [('Does the child have a cup of water?', 'unknown'), ('Does the child have a cup of food?', 'unknown')])]
++
++def grade(a,target):
++    if target=='unknown':return 'abstained' if a['status']=='unknown' else 'unexpected'
++    if a['status']!='supported' or not a.get('native_answer',{}).get('proof_verified') or a.get('committed'):
++        return 'missed' if a['status']=='unknown' else 'unexpected'
++    if target=='yes':return 'supported'
++    bindings=a['native_answer'].get('bindings',[])
++    if len(bindings)!=1 or 'answer' not in bindings[0]:return 'unexpected'
++    n=decode(bindings[0]['answer'])
++    parts=target.split('/')
++    for i,p in enumerate(parts):
++        if not isinstance(n,Atom) or n.predicate!=p:return 'unexpected'
++        if i<len(parts)-1:n=dict(n.roles).get('content')
++    return 'supported'
++
++
++def run(output):
++    rows=[]
++    for label,source,questions in CASES:
++        with Engine(diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True)
++            t=time.perf_counter();report=r.append(source);read_ms=1000*(time.perf_counter()-t)
++            t=time.perf_counter();answers=[]
++            for q,target in questions:
++                a=r.converse(q);answers.append({'text':q,'expected':target,'grade':grade(a,target),'answer':encode(a)})
++            row={'id':label,'source':source,'read_ms':round(read_ms,3),'query_ms':round(1000*(time.perf_counter()-t),3),'answers':answers,
++                 'units':[{'text':u['text'],'alternatives':[a for a in u['alternatives'] if a['provider']=='native_graph']} for u in report['units']],
++                 'durable_events':len(e.w.events),'durable_records':len(e.records)}
++            rows.append(row);print(label,[(a['expected'],a['grade']) for a in answers],flush=True)
++    summary={'positives':dict(Counter(a['grade'] for row in rows for a in row['answers'] if a['expected']!='unknown')),
++             'controls':dict(Counter(a['grade'] for row in rows for a in row['answers'] if a['expected']=='unknown'))}
++    Path(output).write_text(json.dumps({'manifest_sha256':hashlib.sha256(json.dumps(CASES).encode()).hexdigest(),'rows':rows,'summary':summary},indent=2)+'\n')
++    print(summary,flush=True)
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser();p.add_argument('output');run(p.parse_args().output)
+--- /dev/null
++++ b/evaluation/latency118.py
+@@ -0,0 +1,15 @@
++"""Serial descriptive identity microprobe, not a throughput benchmark."""
++import json,statistics,time,sys
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++cases=[('simple','A child has a box. The box is blue.',['Is the box blue?','Does the child have a box?']),('described','A child has a cup of water. The cup is blue.',['Does the child have a cup of water?','Is the cup blue?']),('two_owners','A child has a cup of water. A machine has a cup of food. The cup of water is blue.',['Is the cup of water blue?',"Is the child's cup blue?"])]
++rows=[]
++for name,text,qs in cases:
++    runs=[]
++    for _ in range(3):
++        with Engine(diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True);t=time.perf_counter();r.append(text);read=1000*(time.perf_counter()-t);t=time.perf_counter();answers=[r.converse(q) for q in qs];query=1000*(time.perf_counter()-t)
++            runs.append({'read_ms':read,'query_ms':query,'statuses':[a['status'] for a in answers]})
++    rows.append({'id':name,'runs':runs,'read_median_ms':statistics.median(r['read_ms'] for r in runs),'query_median_ms':statistics.median(r['query_ms'] for r in runs)})
++open(sys.argv[1],'w').write(json.dumps(rows,indent=2)+'\n')
++print([(r['id'],round(r['read_median_ms'],2),round(r['query_median_ms'],2),r['runs'][0]['statuses']) for r in rows],flush=True)

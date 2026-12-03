@@ -1,0 +1,366 @@
+{
+  "tally": {
+    "answerable": [
+      31,
+      34
+    ],
+    "controls": [
+      10,
+      10
+    ]
+  },
+  "rows": [
+    {
+      "case": "temporal",
+      "question": "Did the dog have a bone?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "temporal",
+      "question": "Did the dog go home?",
+      "expected": "supported",
+      "status": "probable",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "temporal",
+      "question": "Was the dog warm?",
+      "expected": "open_or_probable",
+      "status": "probable",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "temporal",
+      "question": "Does the dog have a bone?",
+      "expected": "unknown",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": true
+    },
+    {
+      "case": "adverb",
+      "question": "Did the child open the box?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "adverb",
+      "question": "Did the child close the box?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "adverb",
+      "question": "Did the child go to a room?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "adverb",
+      "question": "Does the child close the box?",
+      "expected": "unknown",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": true
+    },
+    {
+      "case": "conjunction",
+      "question": "Did the child open the box?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "conjunction",
+      "question": "Did the child close the box?",
+      "expected": "denied",
+      "status": "denied",
+      "outcome": "denied",
+      "pass": true
+    },
+    {
+      "case": "conjunction",
+      "question": "Was the box blue?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "named",
+      "question": "Did Ada take a box?",
+      "expected": "supported",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": false
+    },
+    {
+      "case": "named",
+      "question": "What did Ada buy?",
+      "expected": "binding",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": false
+    },
+    {
+      "case": "named",
+      "question": "Did Ada go home?",
+      "expected": "supported",
+      "status": "probable",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "named",
+      "question": "Did Ada buy a box?",
+      "expected": "unknown",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": true
+    },
+    {
+      "case": "inflect",
+      "question": "What did the child clent?",
+      "expected": "unknown",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": true
+    },
+    {
+      "case": "inflect",
+      "question": "What does the child clent?",
+      "expected": "partial_description",
+      "status": "partial_description",
+      "outcome": "partial_description",
+      "pass": true
+    },
+    {
+      "case": "inflect",
+      "question": "Is the box blue?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "regular",
+      "question": "What did the child stop?",
+      "expected": "binding",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "regular",
+      "question": "What does the child stop?",
+      "expected": "unknown",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": true
+    },
+    {
+      "case": "regular",
+      "question": "Did the child stop the device?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "part",
+      "question": "Is the screen of the machine blue?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "part",
+      "question": "Is the machine\u2019s screen blue?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "part",
+      "question": "Is the machine blue?",
+      "expected": "unknown",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": true
+    },
+    {
+      "case": "part",
+      "question": "Does the machine have a screen?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "near",
+      "question": "Did the child open a box?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "near",
+      "question": "Was the box warm?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "near",
+      "question": "Where was the box?",
+      "expected": "binding",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": false
+    },
+    {
+      "case": "alias",
+      "question": "Did the dog go home?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "alias",
+      "question": "Did the dog return home?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "alias",
+      "question": "Where did the dog go?",
+      "expected": "binding",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "generic",
+      "question": "Is every glinter a device?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "generic",
+      "question": "Is a glinter a device?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "generic",
+      "question": "Are glinters devices?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "generic",
+      "question": "Are devices glinters?",
+      "expected": "unknown",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": true
+    },
+    {
+      "case": "scope",
+      "question": "Did the child open the box?",
+      "expected": "unknown",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": true
+    },
+    {
+      "case": "scope",
+      "question": "Did the child open the door?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "scope",
+      "question": "Might the child open a box?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "long",
+      "question": "Did the child have the box?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "long",
+      "question": "Was the box blue?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "long",
+      "question": "Did the child open the box?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "long",
+      "question": "Did the child close the box?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "long",
+      "question": "Was the box cold?",
+      "expected": "supported",
+      "status": "supported",
+      "outcome": "supported",
+      "pass": true
+    },
+    {
+      "case": "long",
+      "question": "Is the box cold?",
+      "expected": "unknown",
+      "status": "unknown",
+      "outcome": "unknown",
+      "pass": true
+    }
+  ]
+}

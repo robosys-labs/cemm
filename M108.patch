@@ -1,0 +1,355 @@
+diff --git a/cemm_grounded/continuous_meaning.py b/cemm_grounded/continuous_meaning.py
+index 63c3759..8625d85 100644
+--- a/cemm_grounded/continuous_meaning.py
++++ b/cemm_grounded/continuous_meaning.py
+@@ -685,7 +685,7 @@ class ContinuousMeaning:
+             early_situation=None
+             if self.situated and activation is not None:
+                 from .meaning_graph import compose_source_situation
+-                group,early_situation=compose_source_situation(base,text,i,activation)
++                group,early_situation=compose_source_situation(base,text,i,activation,rows)
+             if early_situation is not None:
+                 activation['situated_identity']=early_situation
+                 exhausted=False;diag={'generation':'source_situation','proposed':len(group),'scope_withheld':int(group[0].scope_open)}
+diff --git a/cemm_grounded/meaning_graph.py b/cemm_grounded/meaning_graph.py
+index d1a8570..ae09c82 100644
+--- a/cemm_grounded/meaning_graph.py
++++ b/cemm_grounded/meaning_graph.py
+@@ -163,6 +163,7 @@ def _source_evidence(row):
+     for m in chart.get('mentions',()):
+         if 'delimited_nominal' in m['reasons'] or 'lexical_kind' in m['reasons'] or 'contextual_nominal' in m['reasons']:
+             evidence[decode(m['reference'])]=.35
++    for m in chart.get('named_references',()):evidence[decode(m['reference'])]=.35
+     for f in chart.get('open_contracts',()):evidence[('frame',f['frame'])]=.2
+     # Activate independently addressed role requirements even when the clause
+     # has no complete root. A unique local role is weak evidence of relevance,
+@@ -269,10 +270,10 @@ def reference_hints(world,groups,source_rows=()):
+             entry.setdefault(sub,[]).append({'unit':i,'span':list(group[0].selected),'category':encode(kind)})
+     return {'@attention':_source_attention(groups,source_rows), '@category_sources':{k:tuple(v.items()) for k,v in category_sources.items()},'@nominal':tuple(sorted(nominal,key=repr)), '@nominal_sources':nominal, '@activation_sources':activation_sources, '@group_sources':group_sources,
+             'it':tuple(r for r in refs if world.compatibility(r,'person') is not True),
+-            'he':tuple(r for r in refs if world.compatibility(r,'living thing') is not False),
+-            'she':tuple(r for r in refs if world.compatibility(r,'living thing') is not False),
+-            'him':tuple(r for r in refs if world.compatibility(r,'living thing') is not False),
+-            'her':tuple(r for r in refs if world.compatibility(r,'living thing') is not False)}
++            'he':tuple(r for r in refs if not (r.sort=='entity' and r in group_sources) and world.compatibility(r,'living thing') is not False),
++            'she':tuple(r for r in refs if not (r.sort=='entity' and r in group_sources) and world.compatibility(r,'living thing') is not False),
++            'him':tuple(r for r in refs if not (r.sort=='entity' and r in group_sources) and world.compatibility(r,'living thing') is not False),
++            'her':tuple(r for r in refs if not (r.sort=='entity' and r in group_sources) and world.compatibility(r,'living thing') is not False)}
+ 
+ 
+ def path_signature(choices):
+@@ -289,6 +290,7 @@ def _reference_valid(world,seq,choice,typing,base_graph):
+     for sub,parent in typing:graph[sub]=[*graph.get(sub,()),(parent,'hypothetical:type')]
+     for pronoun,ref in choice.bindings:
+         if ref not in refs:return False
++        if pronoun in {'he','she','him','her'} and getattr(world,'situated_reading',False) and ref in world.entities and world.entities[ref].label.startswith('@collective:'):return False
+         expected='person' if pronoun=='it' else 'living thing'
+         fit,_=kind_evidence(world,ref,expected,world.step,graph=graph)
+         if pronoun=='it' and fit is True or pronoun!='it' and fit is False:return False
+@@ -1949,6 +1951,73 @@ def _local_spatial_suffix(world,ts,low,activation,start,stop):
+     return False
+ 
+ 
++def _named_collective_members(world,text,unit,ts,low,start,group,kind,amount,past):
++    """Bind an explicit exhaustive enumeration to its own collective.
++
++    Names are independent native addresses, not kinds or inferred witnesses.
++    The list must be positive, exact, complete and noncolliding. Reuse the
++    native part-whole relation; membership never licenses distribution of
++    the group's other predicates to the named individuals.
++    """
++    import re
++    if low[start:start+3]!=['their','names','were' if past else 'are']:return None
++    a=start+3
++    if a<len(ts) and low[a] in {'—',':'}:a+=1
++    # Explicit coordination, including Oxford comma. No ignored suffix.
++    names=[];i=a
++    while i<len(ts):
++        w=str(ts[i]);label=w.casefold()
++        if not (w[0].isupper() and re.fullmatch(r'[^\W\d_]+(?:-[^\W\d_]+)*',w)) or label in world.seed['kinds'] or label in world.forms or label in world.seed['modal_forms']:return None
++        if any(e.label==label for e in world.entities.values()) or any(str(ts[j]).casefold()==label for j in names):return None
++        names.append(i);i+=1
++        if i==len(ts):break
++        if low[i]==',':
++            i+=1
++            if i<len(ts) and low[i]=='and':
++                i+=1
++                if i!=len(ts)-1:return None
++            elif i>=len(ts)-1:return None
++        elif low[i]=='and':
++            i+=1
++            if i!=len(ts)-1:return None
++        else:return None
++    if len(names)!=amount or not names or 'and' not in low[a:]:return None
++    trial=world.fork();nodes=[];members=[]
++    try:
++        for j in names:
++            span=(ts[j].start,ts[j].end);label=str(ts[j]);trial.step+=1
++            trial.input_id=f'hypothetical:situation:{unit}:{span[0]}';trial.interpretation_refs.clear();trial.holes.clear()
++            ref=trial.introduce(label,kind.name,text=text,named=True)
++            facts=(atom('part_of',subject=ref,object=group),atom('designation',subject=ref,label=label))
++            nodes.extend(Form('past',(n,)) if past else n for n in facts)
++            members.append({'unit':unit,'span':span,'kind':encode(kind),'reference':encode(ref),'collective':encode(group),'label':label,'past':past})
++        if not all(constraints(trial,n) for n in nodes):return None
++    except (Gap,ValueError,TypeError,KeyError,WorkLimit):return None
++    world.__dict__.update(trial.__dict__)
++    return nodes,members
++
++
++def _continue_collective_names(world,text,unit,ts,low,source_rows):
++    """An explicit immediately following enumeration enriches a prior group.
++
++    Do not resolve a plural pronoun by inventing or choosing a collective
++    among competing earlier introductions. Keep historical scope intact.
++    """
++    from .model import decode
++    if not source_rows or low[:2]!=['their','names']:return (),None
++    introductions=[r['source_activation']['situated_identity']['collective'] for r in source_rows if r.get('source_activation',{}).get('situated_identity',{}).get('collective')]
++    if len(introductions)!=1:return (),None
++    c=introductions[0]
++    if c['unit']!=unit-1 or source_rows[-1]['source_activation']['situated_identity'].get('members'):return (),None
++    ref=decode(c['reference']);kind=decode(c['kind'])
++    if ref not in world.entities:return (),None
++    result=_named_collective_members(world,text,unit,ts,low,0,ref,kind,c['count'],c['past'])
++    if result is None:return (),None
++    nodes,members=result
++    receipt={'status':'precomposition_members','introduced':members,'resumed':[],'role_addresses':[], 'members':members,'partial_network':True,'scope_open':False,'collective_source_unit':c['unit']}
++    return (Choice(Form('and',tuple(nodes)),False,4.,True,text,tuple((t.start,t.end) for t in ts),(),False,'source_situation'),),receipt
++
++
+ def _counted_source_situation(world,text,unit,ts,low,activation):
+     """An explicitly counted existential introduces one collective address.
+ 
+@@ -1982,23 +2051,27 @@ def _counted_source_situation(world,text,unit,ts,low,activation):
+     except Gap:return (),None
+     count=atom('count',subject=ref,object=kind,count=Number(amount))
+     past=low[i+1]=='were';root=Form('past',(count,)) if past else count
+-    selected=tuple((t.start,t.end) for t in ts[i:stop]);deferred=tuple((t.start,t.end) for t in (*ts[:i],*ts[stop:]))
+-    # Keep the entire unresolved remainder at its own address. No inferred
+-    # names or membership facts, and no asserted temporal qualification.
+-    parts=[root]
+-    for remainder in (ts[:i],ts[stop:]):
++    # Resolve only a complete, explicitly enumerated naming clause. A
++    # mismatched, ambiguous, or partial list remains an open attachment.
++    parts=[root];members=[];end=stop
++    if stop<len(ts):
++        result=_named_collective_members(trial,text,unit,ts,low,stop+2,ref,kind,amount,past)
++        if result is not None:
++            nodes,members=result;parts.extend(nodes);end=len(ts)
++    selected=tuple((t.start,t.end) for t in ts[i:end]);deferred=tuple((t.start,t.end) for t in (*ts[:i],*ts[end:]))
++    for remainder in (ts[:i],ts[end:]):
+         if remainder:
+             x,y=remainder[0].start,remainder[-1].end
+             parts.append(atom('unresolved_fragment',subject=ref,surface=text[x:y],start=Number(x),end=Number(y),reason='collective_context_open'))
+     node=parts[0] if len(parts)==1 else Form('and',tuple(parts))
+     row={'unit':unit,'span':span,'kind':encode(kind),'reference':encode(ref),'count':amount,'past':past}
+-    receipt={'status':'precomposition_collective','introduced':[row],'resumed':[],'role_addresses':[], 'collective':row,'partial_network':bool(deferred),'scope_open':False}
++    receipt={'status':'precomposition_collective','introduced':[row,*members],'resumed':[],'role_addresses':[], 'collective':row,'members':members,'partial_network':bool(deferred or members),'scope_open':False}
+     if not constraints(trial,node):return (),None
+     world.__dict__.update(trial.__dict__)
+     return (Choice(node,False,4.,True,text,selected,deferred,False,'source_situation'),),receipt
+ 
+ 
+-def compose_source_situation(world,text,unit,activation):
++def compose_source_situation(world,text,unit,activation,source_rows=()):
+     """Compose from source-addressed native roles before serial clause search.
+ 
+     Allocate only exact, independently owned concrete noun addresses in a
+@@ -2013,6 +2086,8 @@ def compose_source_situation(world,text,unit,activation):
+     if not ts or text.rstrip().endswith(('?','!')):return (),None
+     group,receipt=_counted_source_situation(world,text,unit,ts,low,activation)
+     if receipt is not None:return group,receipt
++    group,receipt=_continue_collective_names(world,text,unit,ts,low,source_rows)
++    if receipt is not None:return group,receipt
+     f=activation.get('role_frontier',{});terms=f.get('terms',())
+     if not terms or f.get('exhausted'):return (),None
+     # One independent matrix operation. Do not flatten coordination,
+@@ -2036,7 +2111,8 @@ def compose_source_situation(world,text,unit,activation):
+         # Do not equate a compound description with a familiar suffix.
+         # Require an explicitly delimited controller at the matrix start.
+         a=ix[sub['span'][0]];b=ends[sub['span'][1]];j=ix[t['anchor'][0]]
+-        if a!=1 or low[0] not in {'a','an','the'} or b!=a+1 or 'lexical_kind' not in sub['basis']:continue
++        named=a==0 and b==1 and 'named_identity' in sub['basis']
++        if not named and (a!=1 or low[0] not in {'a','an','the'} or b!=a+1 or 'lexical_kind' not in sub['basis']):continue
+         if b!=j and not (b+1==j and sub.get('open_modifier')):continue
+         if not all(c.get('fit') is not False and not c.get('inherited') and not c.get('reference_sources') for c in bound.values()):continue
+         selected=set(map(tuple,t['selected']));missing=allsp-selected
+@@ -2110,6 +2186,9 @@ def _bind_source_situation(world,text,unit,ts,low,lanes,open_scope=False):
+         elif k.sort=='kind' and k.name not in world.seed.get('mass_nouns',()) and world.compatibility(k,'physical') is True:
+             # An unresolved bare individual is not an independent witness.
+             return (),None
++        elif k.sort=='entity' and 'named_identity' in c['basis'] and k in trial.entities and not trial.entities[k].provisional:
++            refs=(k,)
++            receipt['resumed'].append({'unit':unit,'span':c['span'],'kind':encode(Ref(trial.entities[k].kind,'kind')),'reference':encode(k)})
+         else:refs=(k,)
+         by_span[address]=refs
+     if not receipt['introduced'] and not receipt['resumed'] and not receipt.get('ambiguous_references'):return (),None
+@@ -2235,7 +2314,7 @@ def _coordinated_source_lanes(world,ts,low,activation,terms):
+             a=ix[sub['span'][0]];b=ends[sub['span'][1]]
+             if sub['inherited']:
+                 if idx==0 or j!=left or tuple(sub['span'])!=tuple(lanes[-1][0]['bound']['subject']['span']):return None
+-            elif a!=left+1 or low[left] not in {'a','an','the'} or b!=j or b!=a+1 or 'lexical_kind' not in sub['basis']:return None
++            elif not (a==left and b==j==a+1 and 'named_identity' in sub['basis']) and (a!=left+1 or low[left] not in {'a','an','the'} or b!=j or b!=a+1 or 'lexical_kind' not in sub['basis']):return None
+             local={(ts[k].start,ts[k].end) for k in range(left,right)}
+             selected=set(map(tuple,t['selected']))
+             if selected-local-owned:return None
+diff --git a/cemm_grounded/meaning_search.py b/cemm_grounded/meaning_search.py
+index 5507f91..2623257 100644
+--- a/cemm_grounded/meaning_search.py
++++ b/cemm_grounded/meaning_search.py
+@@ -149,6 +149,20 @@ def activate_source(world,text,index=None,*,context=None,limit=96,role_limit=64)
+     # Candidate role fillings are compatibility evidence only; unresolved
+     # roles remain open. Neither argument order nor co-occurrence is proof.
+     refs=[(decode(m['reference']),m) for m in out['mentions']]
++    # Explicit names already introduced in the native source situation
++    # activate their instance coordinates, not another opaque noun kind.
++    # Leave collisions and competing lexical senses to ordinary search.
++    named=[]
++    if getattr(world,'situated_reading',False):
++        for i,w in enumerate(low):
++            if not str(ts[i])[0].isupper() or i and low[i-1] in ARTICLE or w in world.seed['kinds'] or w in world.forms:continue
++            matches=[r for r,e in world.entities.items() if e.label==w]
++            if len(matches)!=1 or not world.entities[matches[0]].display or world.entities[matches[0]].provisional:continue
++            r=matches[0];address=span(i,i+1)
++            refs=[(k,m) for k,m in refs if tuple(m['span'])!=address or k.sort!='kind']
++            row={'reference':encode(r),'span':address,'surface':label(i,i+1),'reasons':['named_identity'],'asserted':False}
++            refs.append((r,row));named.append(row)
++    out['named_references']=named
+     # Reference hypotheses are activated even when their source unit had no
+     # proposition. A counted plural domain supports a possible plural
+     # antecedent; it is not a group existence or instance assertion.
+diff --git a/evaluation/member108.py b/evaluation/member108.py
+new file mode 100644
+index 0000000..699063c
+--- /dev/null
++++ b/evaluation/member108.py
+@@ -0,0 +1,48 @@
++"""Paired native collective membership and learning diagnostics.
++
++Run with M107 or M108 on PYTHONPATH. Source questions remain unchanged;
++member rows, native addresses and exact native membership queries are recorded
++rather than treating fluent answers alone as evidence of identity.
++"""
++import json,sys
++from pathlib import Path
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import encode,decode,atom,Form
++
++
++def receipt(reader,questions=()):
++    s=reader.inspect(); identities=[u.get('source_activation',{}).get('situated_identity',{}) for u in s['units']]
++    members=[m for i in identities for m in i.get('members',[])]
++    groups=[i['collective'] for i in identities if i.get('collective')]
++    membership=[]
++    for m in members:
++        n=atom('part_of',subject=decode(m['reference']),object=decode(m['collective']))
++        query=Form('past',(n,)) if m['past'] else n
++        membership.append({'label':m['label'],'meaning':encode(query),'answer':reader.ask_meaning(query),'animal_compatibility':s['scene_base'].compatibility(decode(m['reference']),'animal')})
++    return {'groups':groups,'members':members,'membership':membership,'units':[{'text':u['text'],'identity':identity,'graph':[a for a in u['alternatives'] if a['provider']=='native_graph']} for u,identity in zip(s['units'],identities)],'consensus':s['consensus']['units'],'entities':[{'reference':encode(k),'kind':v.kind,'label':v.label,'provisional':v.provisional} for k,v in s['scene_base'].entities.items()], 'answers':{q:reader.converse(q) for q in questions}, 'needs':reader.learning_needs()}
++
++
++def main(out):
++    cases=[('named_actions',['There are two children, and their names are Alice and Bob.','Alice opens a box.','Bob closes a box.'],['How many children are there?','Does Alice open a box?','Does Bob close a box?','Does Bob open a box?','Does Alice close a box?']),
++           ('later_names',['There were two children.','Their names were Alice and Bob.'],['How many children were there?']),
++           ('mismatch',['There are three children, and their names are Alice and Bob.'],['How many children are there?']),
++           ('ambiguous_group',['There are two children.','There are two children.','Their names are Alice and Bob.'],['How many children are there?']),
++           ('learning',['There were two norvels, and their names were Alice and Bob.'],['How many norvels were there?'])]
++    rabbit=next(c for c in json.loads(Path(__file__).with_name('realistic91_manifest.json').read_text()) if c['id']=='rabbit')
++    cases.append(('external_rabbit',rabbit['paragraphs'],[q['text'] for q in rabbit['questions']]))
++    rows=[]
++    for ident,texts,qs in cases:
++        with Engine(diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True);append_work=[]
++            for text in texts:
++                s=r.append(text);append_work.append(s['work'])
++            row={'id':ident,'append_work':append_work,'before':receipt(r,qs)}
++            if ident=='learning':
++                acquired=r.acquire([{'id':'authored:membership','text':'Norvels are animals.'}]);row['acquisition']=acquired;row['after']=receipt(r,qs)
++                if acquired.get('categories'):
++                    e.withdraw(acquired['categories'][0]['step']);row['withdrawn']=receipt(r,qs)
++            row['durable_entities']=len(e.w.entities);row['durable_events']=len(e.w.events);rows.append(row)
++            print(ident,len(row['before']['members']),{q:a['status'] for q,a in row['before']['answers'].items()},flush=True)
++    Path(out).write_text(json.dumps(encode(rows),ensure_ascii=False,indent=2)+'\n')
++if __name__=='__main__':main(sys.argv[1])
+diff --git a/tests/test_member_situation.py b/tests/test_member_situation.py
+new file mode 100644
+index 0000000..d9c64a0
+--- /dev/null
++++ b/tests/test_member_situation.py
+@@ -0,0 +1,75 @@
++"""Source-owned membership and instance reference integrity, not score gates."""
++import unittest
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import atom,decode,Form
++from cemm_grounded.grounding import atoms
++
++
++def identity(result,unit):
++    return result['units'][unit].get('source_activation',{}).get('situated_identity',{})
++
++
++def positive(answer):
++    return answer['status']=='supported' or answer['status']=='probable' and answer.get('answer_status')=='supported'
++
++
++def member_rows(result):
++    return [m for u in result['units'] for m in identity(result,u['index']).get('members',[])]
++
++
++class MemberSituation(unittest.TestCase):
++    def test_explicit_members_have_distinct_native_addresses(self):
++        with Engine(diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True)
++            s=r.append('There are two children, and their names are Alice and Bob.')
++            group=decode(identity(s,0)['collective']['reference']);ms=member_rows(s)
++            refs=[decode(m['reference']) for m in ms]
++            self.assertEqual(len(set(refs)),2);self.assertNotIn(group,refs)
++            for ref in refs:self.assertTrue(positive(r.ask_meaning(atom('part_of',subject=ref,object=group))))
++            self.assertTrue(positive(r.converse('How many children are there?')))
++            self.assertEqual(len(s['scene_base'].entities),3)
++            self.assertFalse(e.w.entities);self.assertFalse(e.w.events)
++
++    def test_later_naming_enriches_exact_group_and_reuses_source(self):
++        with Engine(diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True);s=r.append('There were two children.')
++            group=decode(identity(s,0)['collective']['reference']);s=r.append('Their names were Alice and Bob.')
++            ms=member_rows(s);self.assertEqual(len(ms),2);self.assertGreaterEqual(s['work']['units_reused'],1)
++            for m in ms:
++                self.assertEqual(decode(m['collective']),group)
++                q=atom('part_of',subject=decode(m['reference']),object=group)
++                self.assertTrue(positive(r.ask_meaning(Form('past',(q,)))))
++                self.assertFalse(positive(r.ask_meaning(q)))
++            self.assertFalse(e.w.entities);self.assertFalse(e.w.events)
++
++    def test_named_actions_are_not_kind_or_collective_actions(self):
++        with Engine(diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True)
++            s=r.append('There are two children, and their names are Alice and Bob. Alice opens a box. Bob closes a box.')
++            ms={m['label']:decode(m['reference']) for m in member_rows(s)}
++            for i,who in ((1,'Alice'),(2,'Bob')):
++                subjects=[decode(x['reference']) for x in identity(s,i)['role_addresses'] if x['role']=='subject']
++                self.assertEqual(subjects,[ms[who]])
++            self.assertTrue(positive(r.converse('Does Alice open a box?')))
++            self.assertTrue(positive(r.converse('Does Bob close a box?')))
++            self.assertFalse(positive(r.converse('Does Bob open a box?')))
++            self.assertFalse(positive(r.converse('Does Alice close a box?')))
++            self.assertFalse(positive(r.converse('Does the children open a box?')))
++            self.assertFalse(e.w.entities);self.assertFalse(e.w.events)
++
++    def test_partial_mismatched_or_ambiguous_lists_do_not_create_members(self):
++        for text in ('There are three children, and their names are Alice and Bob.',
++                     'There are two children, and their names are Alice and Alice.',
++                     'There are two children. Their names might be Alice and Bob.',
++                     'There are two children. There are two children. Their names are Alice and Bob.'):
++            with self.subTest(text=text),Engine(diagnostics=False) as e:
++                r=ContinuousMeaning(e,situated=True,incremental=True);s=r.append(text)
++                self.assertFalse(member_rows(s));self.assertFalse(e.w.entities)
++
++    def test_competing_later_enumeration_does_not_invent_extra_members(self):
++        with Engine(diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True)
++            s=r.append('There are two children, and their names are Alice and Bob. Their names are Cathy and Dave.')
++            self.assertEqual({m['label'] for m in member_rows(s)},{'Alice','Bob'})
++            self.assertFalse(e.w.entities)

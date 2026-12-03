@@ -1,0 +1,767 @@
+{
+  "scope": "Exact external sources and question schedules; no added lessons or regrading.",
+  "unchanged_source_and_question_schedule": true,
+  "baseline": {
+    "runtime_stable": true,
+    "diagnostics_enabled": false,
+    "questions": 9,
+    "positive_questions": 6,
+    "positive_literal_grades": {
+      "missed": 6
+    },
+    "conversational_evidence_bands": {
+      "unknown": 9
+    },
+    "controls": {
+      "questions": 3,
+      "native_target_constructed": 0,
+      "english_query_meaning_open": 3,
+      "positive_readouts": []
+    },
+    "source": {
+      "units": 11,
+      "units_with_native_graph": 3,
+      "units_with_lexical_flag_and_closed_scope": 1,
+      "native_graph_alternatives": 3,
+      "read_seconds": 1.052596,
+      "all_question_routes_seconds": 0.572789,
+      "graph_exhausted_cases": []
+    },
+    "all_source_text_preserved": true,
+    "all_query_graphs_unchanged": true,
+    "all_durable_worlds_unchanged": true
+  },
+  "revised": {
+    "runtime_stable": true,
+    "diagnostics_enabled": false,
+    "questions": 9,
+    "positive_questions": 6,
+    "positive_literal_grades": {
+      "missed": 5,
+      "correct": 1
+    },
+    "conversational_evidence_bands": {
+      "unknown": 8,
+      "partial_matching": 1
+    },
+    "controls": {
+      "questions": 3,
+      "native_target_constructed": 0,
+      "english_query_meaning_open": 3,
+      "positive_readouts": []
+    },
+    "source": {
+      "units": 11,
+      "units_with_native_graph": 5,
+      "units_with_lexical_flag_and_closed_scope": 3,
+      "native_graph_alternatives": 5,
+      "read_seconds": 1.441077,
+      "all_question_routes_seconds": 0.74017,
+      "graph_exhausted_cases": []
+    },
+    "all_source_text_preserved": true,
+    "all_query_graphs_unchanged": true,
+    "all_durable_worlds_unchanged": true
+  },
+  "grade_transitions": {
+    "missed -> missed": 5,
+    "appropriate_abstention -> appropriate_abstention": 3,
+    "missed -> correct": 1
+  },
+  "observations": [
+    {
+      "case": "epa_compost",
+      "id": "epa_breathe",
+      "question": "What do microorganisms use to breathe?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "epa_compost",
+      "id": "epa_product",
+      "question": "What is the end product of composting?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "epa_compost",
+      "id": "epa_control",
+      "question": "Is compost blue?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "noaa_radiosonde",
+      "id": "noaa_measure",
+      "question": "What does the radiosonde measure?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "no_native_proof",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "unknown",
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "correct",
+        "evidence_band": "partial_matching",
+        "status": "partial_description",
+        "reason": "qualified_source_description",
+        "query_reason": "no_native_proof",
+        "native_target_constructed": true,
+        "native_evidence_band": "partial_matching",
+        "observed_labels": null,
+        "matches_description": true,
+        "ambiguous": false,
+        "identity_resolved": true
+      },
+      "changed": true
+    },
+    {
+      "case": "noaa_radiosonde",
+      "id": "noaa_receiver",
+      "question": "Where does the radio transmitter send the information?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "noaa_radiosonde",
+      "id": "noaa_control",
+      "question": "Is the balloon red?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "nist_key_management",
+      "id": "nist_involve",
+      "question": "What does cryptographic key management involve?",
+      "expected": "binding",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "nist_key_management",
+      "id": "nist_destruction",
+      "question": "Does cryptographic key management include key destruction?",
+      "expected": "supported",
+      "before": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "missed",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    },
+    {
+      "case": "nist_key_management",
+      "id": "nist_control",
+      "question": "Are all cryptographic keys stored in Paris?",
+      "expected": "unknown",
+      "before": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "after": {
+        "grade": "appropriate_abstention",
+        "evidence_band": "unknown",
+        "status": "unknown",
+        "reason": "query_meaning_open",
+        "query_reason": "query_meaning_open",
+        "native_target_constructed": false,
+        "native_evidence_band": null,
+        "observed_labels": null,
+        "matches_description": null,
+        "ambiguous": null,
+        "identity_resolved": null
+      },
+      "changed": false
+    }
+  ],
+  "source_construction": [
+    {
+      "case": "epa_compost",
+      "before": [
+        {
+          "unit": 0,
+          "text": "Composting is the managed, aerobic (oxygen-required) biological decomposition of organic materials by microorganisms.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "invalid_kind": 1
+            }
+          }
+        },
+        {
+          "unit": 1,
+          "text": "Organic (carbon-based) materials include grass clippings, leaves, yard and tree trimmings, and food scraps.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 2,
+          "text": "The end product is compost, a biologically stable soil amendment that can be used to build soil health and provide nutrients to plants.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 4
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "unresolved_nominal:end product": 1
+            }
+          }
+        },
+        {
+          "unit": 3,
+          "text": "Microorganisms feed on the materials added to the compost pile during the composting process.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 4,
+          "text": "They use carbon and nitrogen to grow and reproduce, water to digest materials, and oxygen to breathe.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "plural_or_singular_reference_unresolved": 1
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "unit": 0,
+          "text": "Composting is the managed, aerobic (oxygen-required) biological decomposition of organic materials by microorganisms.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "invalid_kind": 1
+            }
+          }
+        },
+        {
+          "unit": 1,
+          "text": "Organic (carbon-based) materials include grass clippings, leaves, yard and tree trimmings, and food scraps.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 2,
+          "text": "The end product is compost, a biologically stable soil amendment that can be used to build soil health and provide nutrients to plants.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 4
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "unresolved_nominal:end product": 1
+            }
+          }
+        },
+        {
+          "unit": 3,
+          "text": "Microorganisms feed on the materials added to the compost pile during the composting process.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 4,
+          "text": "They use carbon and nitrogen to grow and reproduce, water to digest materials, and oxygen to breathe.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 2,
+            "scope_withheld": 2,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        }
+      ]
+    },
+    {
+      "case": "noaa_radiosonde",
+      "before": [
+        {
+          "unit": 0,
+          "text": "The radiosonde is a small instrument package that is suspended below balloon filled with either hydrogen or helium.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 1,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "unresolved_nominal:small instrument package": 1
+            }
+          }
+        },
+        {
+          "unit": 1,
+          "text": "As the radiosonde is carried aloft, it measures pressure, temperature, and relative humidity.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 2,
+            "scope_withheld": 2,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "native_island_no_closed_subtree": 1
+            }
+          }
+        },
+        {
+          "unit": 2,
+          "text": "These sensors are linked to a battery-powered radio transmitter that sends the information to a ground receiver.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "nominal_budget": 1
+            }
+          }
+        },
+        {
+          "unit": 3,
+          "text": "By tracking the position of the radiosonde in flight via GPS (Global Positioning System), measurements of wind speed and direction aloft is also obtained.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "nominal_budget": 1
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "unit": 0,
+          "text": "The radiosonde is a small instrument package that is suspended below balloon filled with either hydrogen or helium.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 1,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "unresolved_nominal:small instrument package": 1
+            }
+          }
+        },
+        {
+          "unit": 1,
+          "text": "As the radiosonde is carried aloft, it measures pressure, temperature, and relative humidity.",
+          "native_graphs": 1,
+          "closed_lexical_graphs": 1,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 2,
+            "scope_withheld": 2,
+            "generation_rejections": {},
+            "native_reused": 1,
+            "native_attempted": 1,
+            "native_failures": {}
+          }
+        },
+        {
+          "unit": 2,
+          "text": "These sensors are linked to a battery-powered radio transmitter that sends the information to a ground receiver.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "nominal_budget": 1
+            }
+          }
+        },
+        {
+          "unit": 3,
+          "text": "By tracking the position of the radiosonde in flight via GPS (Global Positioning System), measurements of wind speed and direction aloft is also obtained.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "nominal_budget": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "nist_key_management",
+      "before": [
+        {
+          "unit": 0,
+          "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "invalid_kind": 1
+            }
+          }
+        },
+        {
+          "unit": 1,
+          "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "coordination_scope_ambiguous": 1
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "unit": 0,
+          "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {},
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "invalid_kind": 1
+            }
+          }
+        },
+        {
+          "unit": 1,
+          "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+          "native_graphs": 0,
+          "closed_lexical_graphs": 0,
+          "graph_exhausted": false,
+          "graph_diagnostics": {
+            "proposed": 0,
+            "scope_withheld": 0,
+            "generation_rejections": {
+              "governing_scope": 1
+            },
+            "native_reused": 0,
+            "native_attempted": 1,
+            "native_failures": {
+              "coordination_scope_ambiguous": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

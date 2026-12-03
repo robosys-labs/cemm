@@ -1,0 +1,136 @@
+{
+  "release": "CEMM Grounded Milestone 114",
+  "date": "2026-12-01",
+  "base": "CEMM Grounded Milestone 113",
+  "input_sha256": "1bfd472aa605396c4ddf3213107b5017720aa30a7f46cae659fdd4ee96d7b6fe",
+  "active_tests": {
+    "passed": 211,
+    "total": 211,
+    "seconds": 112.032,
+    "new_behavioral_tests": 14,
+    "receipt": "evaluation/tests114_final.txt"
+  },
+  "authored_narrative_status_readout": {
+    "m113": [
+      17,
+      34
+    ],
+    "m114": [
+      28,
+      34
+    ],
+    "controls": [
+      10,
+      10
+    ],
+    "caveat": "Development fixtures, status/readout grading, not blind benchmark; presence of binding only."
+  },
+  "previous_composition": {
+    "english": [
+      25,
+      29
+    ],
+    "native": [
+      23,
+      27
+    ],
+    "controls": [
+      29,
+      29
+    ]
+  },
+  "previous_dependency": {
+    "answerable": [
+      17,
+      17
+    ],
+    "controls": [
+      8,
+      8
+    ],
+    "conflict_preserved": true
+  },
+  "frozen_external_prose": {
+    "m113": [
+      9,
+      25
+    ],
+    "m114": [
+      9,
+      25
+    ],
+    "agreement": [
+      6,
+      25
+    ],
+    "controls": [
+      10,
+      10
+    ]
+  },
+  "runtime_sha256": {
+    "cemm_grounded/__init__.py": "918d5481824984aa39f9e96d77dc410625f6507a9b361825a8e59a81f575ae55",
+    "cemm_grounded/__main__.py": "2a45e41a8ef65e094114d76ec0dc66ada21cce31bbcc84b1d45361b7e01f8df8",
+    "cemm_grounded/acquisition.py": "06dcad0628641d8e2678d6705136bad034cc458e2f888612ca2cfae5282ef7f4",
+    "cemm_grounded/analogy_frontier.py": "0dbb03d1ee61b7c3557d55b8ca6f9f592e7529e0aca7766832b354109cadbd8e",
+    "cemm_grounded/audit.py": "14ba8bc3f8b90d3340d80eb6d732da09f8dd4ed8ce85fe4b2ea77ef7c1981646",
+    "cemm_grounded/clarification.py": "676d3d4fa2c60ad913eef3c1ac3b659fd8ee427ad9ef14dbcc6f40203fbf8f83",
+    "cemm_grounded/composition.py": "1604206e96ed72ee77b4ffe36208e150e3a2559a687b71555af1cec7fa3331d2",
+    "cemm_grounded/computation.py": "f18e94e8d7edc5bc66be70e3863a941fa77efc571ec8977ec3198cbbfe6f4e3c",
+    "cemm_grounded/concept_frontier.py": "4ba710393dc0b482792a8e914273a0b0854ca7d327ab75264d6051aee17fb38f",
+    "cemm_grounded/concepts.py": "fa0ad787785b7f4e2ecf9259bda41886097d229d2f225f375e805e662a63beb5",
+    "cemm_grounded/contextual_composition.py": "7a0ad3990fcfbec5c17551206bf9d6395c4f94eeb4be3f62d9bdf92ce9d258c4",
+    "cemm_grounded/continuous_meaning.py": "ee33f31064132057d7f227b530d2e2c834dcacc982938ffbba6eb97e4f2e78e7",
+    "cemm_grounded/core_seed.json": "36fc038d222d16d1ab98541582dfa441be7ffa8a9fbf0cceedc56f84b99b5285",
+    "cemm_grounded/decoding_trace.py": "707d8254afd6c08d2349dc884d43d09c3c71f602df0eb932d0e5d4a373de7008",
+    "cemm_grounded/directional_frontier.py": "55bac040d9e83dc8d58394f14c22038db47c88868b919406d66b8af1ae1f3882",
+    "cemm_grounded/external_learning.py": "1c1ee22ef3e2ee16a2bb90a17c31cd65f7d3146023d692fd8107ad440b6bc146",
+    "cemm_grounded/fragment_frontier.py": "c1154e2a5630d24eb619b47ea50a9920cc71e2dbbd87a41d4ff9f670c174dcc6",
+    "cemm_grounded/grounding.py": "598dd143cd4cd902e79f04050d59909fe99b99a3850dcd1bc359476f3825382e",
+    "cemm_grounded/hypotheses.py": "40c6cff9070e6a572b1c1c83bd9d894a5d2a16107d541edf75ea989b97a1cd9f",
+    "cemm_grounded/inspection.py": "263f8f3da5ab77f93af8015df1382f40f9004fe4c5bdc5111a60fbec52b52ca3",
+    "cemm_grounded/language.py": "7d8e24bd9be27fcc01d5acd4077d3f661d75c68100720f700c88b5baa24f7d62",
+    "cemm_grounded/language_en.json": "ad6603f1bd500dd96a89117c23d959ce8ca3e809aef2568f2572fd67f7e0c1ef",
+    "cemm_grounded/meaning_graph.py": "40ccdb358e6f7c2e80e666195893b03bc297451737c1f7a64bba56ad15bbfcfb",
+    "cemm_grounded/meaning_search.py": "fa178f4dd8bb73308676d8513ec4356d902c7efb65f134980e7b990193a3a159",
+    "cemm_grounded/model.py": "0aff86e43fbcc4eb343b1bc0362983c6ec81252c5e32e07ef9e429c25b15636f",
+    "cemm_grounded/native_directions.py": "52775598fe8d27a5ff1c598cb4e5257e0b214c4b7bfcc12f6ac9a4451a1be586",
+    "cemm_grounded/native_pieces.py": "aa2f388f2a07ffe391a511c4f226c3ef9135f5d5e8ec560ed11f84c59dad0dd8",
+    "cemm_grounded/native_spatial.py": "cef242e065bf750a407f8c3d2ccf81f1d929d810559c5f3718d4e2bf0b06fcb4",
+    "cemm_grounded/nominals.py": "bead8447e38c0d61301b4461f5dcae14305be5a455e38691cc89dbe331ee329e",
+    "cemm_grounded/operand_frontier.py": "87b327b39eb04f6388887b46a1b2fa26a791c0da39f58affa912fc4f43388809",
+    "cemm_grounded/operation_frontier.py": "7767ceb21e877f7defcb20927bb94a4e9031a2bdee608278df53bb9c596fabcf",
+    "cemm_grounded/operation_roles.py": "f78316e10fda02d0c8aa851cc3f713c7d04cbf4d9931276bf7c3385e193c3837",
+    "cemm_grounded/quantities.py": "852a6a5cdba767750ef73df03a1841db8ed6a030a7d9831b4e3c54b5f94c58c0",
+    "cemm_grounded/reading.py": "109a9c15e6050689a505f68bff2de24a01d5043a3d7838e35f363c5acb59bad0",
+    "cemm_grounded/reasoning.py": "3f1c4b4a745b94ad90f7a35fa067a5ba296c9fca29beedc3f7698416e096f877",
+    "cemm_grounded/relational.py": "75d7d0164d9775529095f520985eaa611c8eb95d28b410701f7a5a58fbee8d19",
+    "cemm_grounded/relational_frontier.py": "04d71625009aa7d5f80c127feefb3ec53054e81a8abff238ca203b8e0d78f694",
+    "cemm_grounded/scope_frontier.py": "dc2c5b1a0d8d445e014be0b5e56b5214708ab96280a8edc05540cddc18bd753c",
+    "cemm_grounded/seed.py": "1d50cdf412110cd0239552df9fb13a32304c928fd8501e46b67c8d8b4306a328",
+    "cemm_grounded/semantic_convergence.py": "499c6e94d13ff43576ff955826b460af59c623d431e97ad452e5c0b074185afb",
+    "cemm_grounded/session.py": "f1c44a152e984ebf2e1dae56100937eb9801e47d7dd906a550f3cc211bd58efc",
+    "cemm_grounded/situations.py": "8f8da0bb848a5339e67bca6c80de7b4d63d79520752880e5e11faffd5485ce26",
+    "cemm_grounded/source_review.py": "34c051256a809d11a825cb789e6a9b0c2a22f44679a319038439ecb2854e3581",
+    "cemm_grounded/spatial_frontier.py": "bf85852b533b77242127dda5f975c6905f168ac1727a8e842c93f789cd214cec",
+    "cemm_grounded/transitions.py": "0c0c06bbe159c0d113680acf12c65d82331bc069041b0d84fdeea0d2c70521be",
+    "cemm_grounded/world.py": "bd990a1d1ff4ef768a54f366bb301602e40cb8e856a6c1627a249d1aa4da1576"
+  },
+  "new_receipts_sha256": {
+    "evaluation/composition114_regression.json": "0844828be5831c7e3740a4c8d80ad165041e728b0151e5e0efbb86db388d64cc",
+    "evaluation/composition114_regression.log": "8909537bb6639e4170db160add13ecff9b045c9612352ce53a0113e49b092546",
+    "evaluation/dependency114_regression.json": "aed19b753177aa273a2da5b94713a2893684e661c068ba044fc285a528597707",
+    "evaluation/dependency114_regression.log": "430210b04b14a6b73ba07e42e6bec62c7069e8979912089729f182926132c757",
+    "evaluation/narrative114.py": "db2f3c39febcc5f25bb9a0eeed2d7b54ec41796c23a1aebf7b394b00c7a65ad3",
+    "evaluation/narrative114_focused_tests.txt": "af516d14c7779ab6d1a559a68b17994bbaaf770218b5ed3a5238783958167cc5",
+    "evaluation/narrative114_m113.log": "ac4e9da5ba980fcfbdcdbf779e9e7a2e0d92de1be4017b64d4c624a638dc123b",
+    "evaluation/narrative114_m114.log": "fa197b3c72c5061ad4932dd27ee4086e3dc38d080e1caef2c361836048e3b1a3",
+    "evaluation/narrative114_review.json": "02e7895ce54b78b54af3009f1b8db8b8eb802266dd5657ba868760ca29703e61",
+    "evaluation/narrative114_review.py": "98446a5dfd68b7f2e69badc4cd7021dd4be6ab6a896337e3b30250db7fce0045",
+    "evaluation/realistic114_situated.json": "5b356ef0c69afdc3e5d92cca7e7bcfff1914a057c022ae246159822875bfffe1",
+    "evaluation/realistic114_situated.log": "57b32e276930c3f225d8f1172a64ec7e04591a9e200dcc34556799f30b7cec5f",
+    "evaluation/tests114_final.txt": "f609308d5fd70c167bbad86418aa33fbdb2b186a40e45235fea11ca586aae850"
+  },
+  "patch_sha256": "de43c259b4c836b53a4bfa0ce8543656738e50c4218f8418c1528c36671cf93f",
+  "validation_sha256": "5e4e06c7195aa18ece891d959a59d8729a93dffa64c70015a438439489925418"
+}

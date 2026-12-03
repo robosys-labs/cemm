@@ -1,0 +1,1168 @@
+{
+  "title": "Independent broad composition diagnostic",
+  "scope": "Authored structural and semantic probes; not a random external benchmark. Frozen before paired code evaluation. Native propositions and exact typed bindings are checked separately from English question parsing.",
+  "cases": [
+    {
+      "id": "adjunct_and_past",
+      "category": "sentence structure",
+      "paragraphs": [
+        "Yesterday a technician checked a router."
+      ],
+      "probes": [
+        {
+          "id": "past_action",
+          "question": "Did the technician check the router?",
+          "native": {
+            "op": "past",
+            "args": [
+              {
+                "predicate": "check",
+                "subject": {
+                  "identity": "technician"
+                },
+                "object": {
+                  "identity": "router"
+                }
+              }
+            ]
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "actor",
+          "question": "Who checked the router?",
+          "native": {
+            "op": "past",
+            "args": [
+              {
+                "predicate": "check",
+                "subject": {
+                  "var": "answer",
+                  "sort": "entity"
+                },
+                "object": {
+                  "identity": "router"
+                }
+              }
+            ]
+          },
+          "expected": "binding",
+          "binding": {
+            "identity": "technician"
+          }
+        },
+        {
+          "id": "present_not_licensed",
+          "question": "Does the technician check the router?",
+          "native": {
+            "predicate": "check",
+            "subject": {
+              "identity": "technician"
+            },
+            "object": {
+              "identity": "router"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "coordinated_independent",
+      "category": "sentence structure",
+      "paragraphs": [
+        "A technician checks a router, and a child opens a box."
+      ],
+      "probes": [
+        {
+          "id": "first_clause",
+          "question": "Does the technician check the router?",
+          "native": {
+            "predicate": "check",
+            "subject": {
+              "identity": "technician"
+            },
+            "object": {
+              "identity": "router"
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "second_clause",
+          "question": "Does the child open the box?",
+          "native": {
+            "predicate": "open",
+            "subject": {
+              "identity": "child"
+            },
+            "object": {
+              "identity": "box"
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "roles_not_crossed",
+          "question": "Does the technician open the box?",
+          "native": {
+            "predicate": "open",
+            "subject": {
+              "identity": "technician"
+            },
+            "object": {
+              "identity": "box"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "owned_modifiers",
+      "category": "sentence structure",
+      "paragraphs": [
+        "A technician checks a blue router near a gray door."
+      ],
+      "probes": [
+        {
+          "id": "action_head",
+          "question": "Does the technician check the router?",
+          "native": {
+            "predicate": "check",
+            "subject": {
+              "identity": "technician"
+            },
+            "object": {
+              "identity": "router"
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "router_blue",
+          "question": "Is the router blue?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "router"
+            },
+            "dimension": "color",
+            "value": {
+              "ref": [
+                "blue",
+                "color"
+              ]
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "door_gray",
+          "question": "Is the door gray?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "door"
+            },
+            "dimension": "color",
+            "value": {
+              "ref": [
+                "gray",
+                "color"
+              ]
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "modifier_not_shared",
+          "question": "Is the router gray?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "router"
+            },
+            "dimension": "color",
+            "value": {
+              "ref": [
+                "gray",
+                "color"
+              ]
+            }
+          },
+          "expected": "no_positive"
+        }
+      ]
+    },
+    {
+      "id": "concessive_relation",
+      "category": "sentence structure",
+      "paragraphs": [
+        "Although a device is broken, a technician checks the device."
+      ],
+      "probes": [
+        {
+          "id": "matrix",
+          "question": "Does the technician check the device?",
+          "native": {
+            "predicate": "check",
+            "subject": {
+              "identity": "technician"
+            },
+            "object": {
+              "identity": "device"
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "concession",
+          "question": "Is the device broken?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "device"
+            },
+            "dimension": "broken",
+            "value": true
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "repair_not_implied",
+          "question": "Does the technician restart the device?",
+          "native": {
+            "predicate": "restart",
+            "subject": {
+              "identity": "technician"
+            },
+            "object": {
+              "identity": "device"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "conditional_relation",
+      "category": "scope control",
+      "paragraphs": [
+        "If a device is broken, a technician checks the device."
+      ],
+      "probes": [
+        {
+          "id": "no_matrix_assertion",
+          "question": "Does the technician check the device?",
+          "native": {
+            "predicate": "check",
+            "subject": {
+              "identity": "technician"
+            },
+            "object": {
+              "identity": "device"
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "no_guard_assertion",
+          "question": "Is the device broken?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "device"
+            },
+            "dimension": "broken",
+            "value": true
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "opaque_operation",
+      "category": "opaque meanings",
+      "paragraphs": [
+        "A norvel is blue.",
+        "The norvel calibrates a sensor.",
+        "The sensor is cold."
+      ],
+      "probes": [
+        {
+          "id": "known_owner_state",
+          "question": "Is the norvel blue?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "norvel"
+            },
+            "dimension": "color",
+            "value": {
+              "ref": [
+                "blue",
+                "color"
+              ]
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "independent_patient_state",
+          "question": "Is the sensor cold?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "sensor"
+            },
+            "dimension": "cold",
+            "value": true
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "no_guessed_synonym",
+          "question": "Does the norvel check the sensor?",
+          "native": {
+            "predicate": "check",
+            "subject": {
+              "identity": "norvel"
+            },
+            "object": {
+              "identity": "sensor"
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "open_roles_retained",
+          "expected": "retained",
+          "native": {
+            "predicate": "unresolved_action",
+            "subject": {
+              "identity": "norvel"
+            },
+            "object": {
+              "identity": "sensor"
+            },
+            "surface": "calibrates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "explicit_examples",
+      "category": "type examples",
+      "paragraphs": [
+        "Examples of devices include a blixer and a tevak."
+      ],
+      "probes": [
+        {
+          "id": "first_example",
+          "question": "Is a blixer a device?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "blixer"
+            },
+            "kind": {
+              "kind": "device"
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "second_example",
+          "question": "Is a tevak a device?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "tevak"
+            },
+            "kind": {
+              "kind": "device"
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "no_reverse_classification",
+          "question": "Is a device a blixer?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "device"
+            },
+            "kind": {
+              "kind": "blixer"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "inclusion_is_not_taxonomy",
+      "category": "type examples control",
+      "paragraphs": [
+        "Containers include things like handles."
+      ],
+      "probes": [
+        {
+          "id": "no_false_subtype",
+          "question": "Is a handle a container?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "handle"
+            },
+            "kind": {
+              "kind": "container"
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "no_false_equality",
+          "question": "Is a container a handle?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "container"
+            },
+            "kind": {
+              "kind": "handle"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "modal_examples",
+      "category": "type examples control",
+      "paragraphs": [
+        "Examples of devices might include a blixer."
+      ],
+      "probes": [
+        {
+          "id": "no_actual_classification",
+          "question": "Is a blixer a device?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "blixer"
+            },
+            "kind": {
+              "kind": "device"
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "no_reverse_classification",
+          "question": "Is a device a blixer?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "device"
+            },
+            "kind": {
+              "kind": "blixer"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "excluded_example",
+      "category": "type examples control",
+      "paragraphs": [
+        "Examples of devices do not include a blixer."
+      ],
+      "probes": [
+        {
+          "id": "no_actual_classification",
+          "question": "Is a blixer a device?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "blixer"
+            },
+            "kind": {
+              "kind": "device"
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "exclusion_not_disjointness",
+          "question": "Is a blixer not a device?",
+          "native": {
+            "op": "not",
+            "args": [
+              {
+                "predicate": "isa",
+                "subject": {
+                  "kind": "blixer"
+                },
+                "kind": {
+                  "kind": "device"
+                }
+              }
+            ]
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "permission_not_event",
+      "category": "modality",
+      "paragraphs": [
+        "A technician is allowed to restart a server. The server is online."
+      ],
+      "probes": [
+        {
+          "id": "permission",
+          "question": "Is the technician allowed to restart the server?",
+          "native": {
+            "op": "permitted",
+            "args": [
+              {
+                "predicate": "restart",
+                "subject": {
+                  "identity": "technician"
+                },
+                "object": {
+                  "identity": "server"
+                }
+              }
+            ]
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "no_executed_action",
+          "question": "Does the technician restart the server?",
+          "native": {
+            "predicate": "restart",
+            "subject": {
+              "identity": "technician"
+            },
+            "object": {
+              "identity": "server"
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "permission_not_ability",
+          "question": "Is the technician able to restart the server?",
+          "native": {
+            "op": "capable",
+            "args": [
+              {
+                "predicate": "restart",
+                "subject": {
+                  "identity": "technician"
+                },
+                "object": {
+                  "identity": "server"
+                }
+              }
+            ]
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "possibility_not_event",
+      "category": "modality",
+      "paragraphs": [
+        "A sensor might detect heat."
+      ],
+      "probes": [
+        {
+          "id": "possible",
+          "question": "Might a sensor detect heat?",
+          "native": {
+            "op": "possible",
+            "args": [
+              {
+                "predicate": "detect",
+                "subject": {
+                  "identity": "sensor"
+                },
+                "object": {
+                  "kind": "heat"
+                }
+              }
+            ]
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "no_naked_event",
+          "question": "Does the sensor detect heat?",
+          "native": {
+            "predicate": "detect",
+            "subject": {
+              "identity": "sensor"
+            },
+            "object": {
+              "kind": "heat"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "negative_action",
+      "category": "negation",
+      "paragraphs": [
+        "A child is warm. A box is blue.",
+        "The child does not open the box."
+      ],
+      "probes": [
+        {
+          "id": "negative",
+          "question": "Does the child not open the box?",
+          "native": {
+            "op": "not",
+            "args": [
+              {
+                "predicate": "open",
+                "subject": {
+                  "identity": "child"
+                },
+                "object": {
+                  "identity": "box"
+                }
+              }
+            ]
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "positive_denied",
+          "question": "Does the child open the box?",
+          "native": {
+            "predicate": "open",
+            "subject": {
+              "identity": "child"
+            },
+            "object": {
+              "identity": "box"
+            }
+          },
+          "expected": "denied"
+        },
+        {
+          "id": "independent_state",
+          "question": "Is the box blue?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "box"
+            },
+            "dimension": "color",
+            "value": {
+              "ref": [
+                "blue",
+                "color"
+              ]
+            }
+          },
+          "expected": "supported"
+        }
+      ]
+    },
+    {
+      "id": "attributed_permission",
+      "category": "quotation",
+      "paragraphs": [
+        "A box is blue.",
+        "Mira says to Tavi, \"You are allowed to open the box.\""
+      ],
+      "probes": [
+        {
+          "id": "reported_content",
+          "question": "What does Mira say?",
+          "native": {
+            "predicate": "say",
+            "subject": {
+              "identity": "mira"
+            },
+            "recipient": {
+              "identity": "tavi"
+            },
+            "content": {
+              "var": "answer",
+              "sort": "meaning"
+            }
+          },
+          "expected": "binding",
+          "binding": {
+            "op": "permitted",
+            "args": [
+              {
+                "predicate": "open",
+                "subject": {
+                  "identity": "tavi"
+                },
+                "object": {
+                  "identity": "box"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "no_unquoted_permission",
+          "question": "Is Tavi allowed to open the box?",
+          "native": {
+            "op": "permitted",
+            "args": [
+              {
+                "predicate": "open",
+                "subject": {
+                  "identity": "tavi"
+                },
+                "object": {
+                  "identity": "box"
+                }
+              }
+            ]
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "no_unquoted_action",
+          "question": "Does Tavi open the box?",
+          "native": {
+            "predicate": "open",
+            "subject": {
+              "identity": "tavi"
+            },
+            "object": {
+              "identity": "box"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "passive_agent",
+      "category": "passive voice",
+      "paragraphs": [
+        "A router was checked by a technician."
+      ],
+      "probes": [
+        {
+          "id": "active_equivalent",
+          "question": "Did the technician check the router?",
+          "native": {
+            "op": "past",
+            "args": [
+              {
+                "predicate": "check",
+                "subject": {
+                  "identity": "technician"
+                },
+                "object": {
+                  "identity": "router"
+                }
+              }
+            ]
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "who",
+          "question": "Who checked the router?",
+          "native": {
+            "op": "past",
+            "args": [
+              {
+                "predicate": "check",
+                "subject": {
+                  "var": "answer",
+                  "sort": "entity"
+                },
+                "object": {
+                  "identity": "router"
+                }
+              }
+            ]
+          },
+          "expected": "binding",
+          "binding": {
+            "identity": "technician"
+          }
+        },
+        {
+          "id": "no_reverse_roles",
+          "question": "Did the router check the technician?",
+          "native": {
+            "op": "past",
+            "args": [
+              {
+                "predicate": "check",
+                "subject": {
+                  "identity": "router"
+                },
+                "object": {
+                  "identity": "technician"
+                }
+              }
+            ]
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "quantifier_direction",
+      "category": "quantifiers",
+      "paragraphs": [
+        "Every glinter is a device. Some devices are blue."
+      ],
+      "probes": [
+        {
+          "id": "type_direction",
+          "question": "Is every glinter a device?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "glinter"
+            },
+            "kind": {
+              "kind": "device"
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "existential",
+          "question": "Are some devices blue?",
+          "native": {
+            "op": "exists",
+            "args": [
+              {
+                "predicate": "state",
+                "subject": {
+                  "var": "x",
+                  "sort": "entity"
+                },
+                "dimension": "color",
+                "value": {
+                  "ref": [
+                    "blue",
+                    "color"
+                  ]
+                }
+              }
+            ],
+            "var": {
+              "var": "x",
+              "sort": "entity"
+            },
+            "domain": {
+              "kind": "device"
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "no_universal",
+          "question": "Are all devices blue?",
+          "native": {
+            "op": "forall",
+            "args": [
+              {
+                "predicate": "state",
+                "subject": {
+                  "var": "x",
+                  "sort": "entity"
+                },
+                "dimension": "color",
+                "value": {
+                  "ref": [
+                    "blue",
+                    "color"
+                  ]
+                }
+              }
+            ],
+            "var": {
+              "var": "x",
+              "sort": "entity"
+            },
+            "domain": {
+              "kind": "device"
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "no_reverse_type",
+          "question": "Is every device a glinter?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "device"
+            },
+            "kind": {
+              "kind": "glinter"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "named_owned_part",
+      "category": "named and owned subjects",
+      "paragraphs": [
+        "Rina is warm. Rina is a technician.",
+        "Rina has a router.",
+        "The router's screen is blue."
+      ],
+      "probes": [
+        {
+          "id": "named_possession",
+          "question": "Does Rina have a router?",
+          "native": {
+            "predicate": "has",
+            "subject": {
+              "identity": "rina"
+            },
+            "object": {
+              "identity": "router"
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "owned_part_state",
+          "question": "Is the screen blue?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "predicate": "part_role",
+              "subject": {
+                "identity": "router"
+              },
+              "part": {
+                "kind": "screen"
+              }
+            },
+            "dimension": "color",
+            "value": {
+              "ref": [
+                "blue",
+                "color"
+              ]
+            }
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "state_not_owner",
+          "question": "Is Rina blue?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "rina"
+            },
+            "dimension": "color",
+            "value": {
+              "ref": [
+                "blue",
+                "color"
+              ]
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "state_not_whole",
+          "question": "Is the router blue?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "router"
+            },
+            "dimension": "color",
+            "value": {
+              "ref": [
+                "blue",
+                "color"
+              ]
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "owned_known_quantity",
+      "category": "quantities",
+      "paragraphs": [
+        "A box is blue.",
+        "The height of the box is 12 centimeters."
+      ],
+      "probes": [
+        {
+          "id": "reported_measurement",
+          "question": "What is the height of the box?",
+          "expected": "quantity",
+          "quantity": {
+            "number": 12,
+            "unit": "cm"
+          }
+        },
+        {
+          "id": "no_unrelated_dimension",
+          "question": "Is the length of the box 12 centimeters?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "box"
+            },
+            "dimension": "length",
+            "value": {
+              "number": 12,
+              "unit": "cm"
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "independent_color",
+          "question": "Is the box blue?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "box"
+            },
+            "dimension": "color",
+            "value": {
+              "ref": [
+                "blue",
+                "color"
+              ]
+            }
+          },
+          "expected": "supported"
+        }
+      ]
+    },
+    {
+      "id": "owned_unknown_quantity",
+      "category": "quantities",
+      "paragraphs": [
+        "A box is blue.",
+        "The zorp of the box is 9 quarns."
+      ],
+      "probes": [
+        {
+          "id": "partial_reported_measurement",
+          "question": "What is the zorp of the box?",
+          "expected": "quantity",
+          "quantity": {
+            "number": 9,
+            "unit": "quarns"
+          },
+          "requires_partial": true
+        },
+        {
+          "id": "no_unit_conversion",
+          "question": "Is the zorp of the box 9 meters?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "box"
+            },
+            "dimension": "zorp",
+            "value": {
+              "number": 9,
+              "unit": "m"
+            }
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "no_invented_dimension",
+          "question": "Is zorp a length?",
+          "native": {
+            "predicate": "isa",
+            "subject": {
+              "kind": "zorp"
+            },
+            "kind": {
+              "kind": "length"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    },
+    {
+      "id": "related_words_not_equivalent",
+      "category": "semantic restraint",
+      "paragraphs": [
+        "A device is offline. A technician checks it."
+      ],
+      "probes": [
+        {
+          "id": "observed_state",
+          "question": "Is the device offline?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "device"
+            },
+            "dimension": "online",
+            "value": false
+          },
+          "expected": "supported"
+        },
+        {
+          "id": "offline_not_broken",
+          "question": "Is the device broken?",
+          "native": {
+            "predicate": "state",
+            "subject": {
+              "identity": "device"
+            },
+            "dimension": "broken",
+            "value": true
+          },
+          "expected": "unavailable"
+        },
+        {
+          "id": "checking_not_repair",
+          "question": "Does the technician restart the device?",
+          "native": {
+            "predicate": "restart",
+            "subject": {
+              "identity": "technician"
+            },
+            "object": {
+              "identity": "device"
+            }
+          },
+          "expected": "unavailable"
+        }
+      ]
+    }
+  ],
+  "freeze_note": "Frozen before evaluating repaired runtime. One baseline-audit correction made the owned-part native query explicitly owner-relative (part_role(router,screen)), avoiding an incorrect flat screen-kind target; source text, English question and expected outcome unchanged."
+}

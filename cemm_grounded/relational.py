@@ -12,10 +12,21 @@ def descriptor(g,words,text,query=False):
     if low[0] in {'a','an','the'}:words=words[1:];low=low[1:]
     if not low:return None
     from .world import Gap
-    if low[0] in g.w.seed.get('group_descriptors',{}):
-        spec=g.w.seed['group_descriptors'][low[0]]
-        kind=g.np(words[1:],text,query=query,concept=True,as_kind=True,allow_new=False)
-        return atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
+    descriptors=g.w.seed.get('group_descriptors',{})
+    amount=g.number(low[0]) if len(low)>2 and low[1] in descriptors and descriptors[low[1]].get('comparison') else None
+    i=1 if amount is not None else 0
+    if low[i] in descriptors:
+        spec=descriptors[low[i]];noun=low[i+1:]
+        if not noun:return None
+        plural=g.nominal_head(noun[-1])!=noun[-1]
+        mass=' '.join(noun) in g.w.seed.get('mass_nouns',())
+        if spec.get('comparison'):
+            if not (plural and spec.get('countable') or mass and spec.get('mass')):raise Gap('relative_quantity_domain_unresolved')
+            if amount is not None and (not plural or amount<=0):raise Gap('relative_count_requires_positive_integer')
+        elif spec.get('plural_only') and not plural:return None
+        kind=g.np(words[i+1:],text,query=query,concept=True,as_kind=True,allow_new=False)
+        group=atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
+        return atom('measured_group',group=group,count=Number(amount)) if amount is not None else group
     specs=g.w.seed.get('relational_descriptors',{})
     chosen=None;prefix=[]
     for i in range(min(3,len(low))):
@@ -52,7 +63,117 @@ def contract(world, value):
     return world.seed.get('relations', {}).get(value.predicate) if isinstance(value, Atom) else None
 
 
-def kind_evidence(world, value, expected, at):
+def description_bearer(world,value):
+    """The identity carried by a native referential description, not its kind."""
+    for _ in range(16):
+        if not isinstance(value,Atom):return value
+        spec=contract(world,value) or {}
+        role=spec.get('returns_from')
+        if value.predicate not in {'filled','state_restriction'} or not role:return None
+        value=dict(value.roles).get(role)
+    return None
+
+
+def description_references(value):
+    """Only concrete referents of a referential nominal tree enter attention."""
+    if not isinstance(value,Atom) or value.predicate not in {'filled','state_restriction'}:return ()
+    roles=dict(value.roles);parts=[roles['subject']]
+    if value.predicate=='filled':parts.append(roles['content'])
+    return tuple(r for v in parts for r in ((v,) if isinstance(v,Ref) and v.sort=='entity' else description_references(v)))
+
+
+def description_matches(world,a,b,depth=0):
+    """Typed descriptive matching; never an identity assertion."""
+    if depth>16:return False
+    if a==b:return True
+    if isinstance(a,Ref) and a.sort=='kind' and isinstance(b,Ref) and b in world.entities:
+        return world.compatibility(b,a.name) is True
+    if isinstance(a,Atom) and isinstance(b,Atom) and a.predicate==b.predicate:
+        ar,br=dict(a.roles),dict(b.roles)
+        return ar.keys()==br.keys() and all(description_matches(world,ar[k],br[k],depth+1) for k in ar)
+    if isinstance(a,Form) and isinstance(b,Form) and a.op==b.op and not a.var and not b.var:
+        return len(a.args)==len(b.args) and all(description_matches(world,x,y,depth+1) for x,y in zip(a.args,b.args))
+    return False
+
+
+def description_role_owned(world,node,role):
+    # A conceptual physical argument may describe an amount rather than a
+    # countable referent. An explicitly entity-valued role can still address
+    # a concrete individual. Neither admits meaning-valued complements.
+    spec=world.seed['frames'].get(node.predicate,{})
+    return (role in {'subject','object','destination','location','place','owner','recipient','source','origin'}
+            and (role not in spec.get('concept_roles',()) or spec.get('roles',{}).get(role)=='entity')
+            and spec.get('roles',{}).get(role) not in {'meaning','reference'})
+
+
+def described_terms(world,nodes):
+    """Retained, positive referential operands, including historical names."""
+    def roots(n):
+        if isinstance(n,Form) and n.op in {'past','and','contrast'}:
+            for p in n.args:yield from roots(p)
+        elif isinstance(n,Atom) and n.predicate in {'has','state',*world.seed['frames']}:
+            for role,value in n.roles:
+                if description_role_owned(world,n,role):yield value
+    def owned(v):
+        if not isinstance(v,Atom) or v.predicate not in {'filled','state_restriction'}:return
+        yield v
+        r=dict(v.roles);yield from owned(r['subject'])
+        if v.predicate=='filled':yield from owned(r['content'])
+    for node in nodes:
+        for value in roots(node):
+            for term in owned(value):
+                ref=description_bearer(world,term)
+                if ref in world.entities and not world.entities[ref].provisional:yield term
+
+
+def described_witnesses(world,description,expected='entity'):
+    return {ref for term in described_terms(world,(n for _,n,_ in world.assertions))
+            if description_matches(world,description,term)
+            for ref in (description_bearer(world,term),)
+            if world.compatibility(ref,expected) is not False}
+
+
+def description_weakenings(world,value):
+    """Forget owned restrictions of a concrete bearer, never its identity."""
+    ref=description_bearer(world,value)
+    if ref not in world.entities or world.entities[ref].provisional:return ()
+    values=[]
+    while isinstance(value,Atom) and value.predicate in {'state_restriction','filled'}:
+        value=dict(value.roles)['subject'];values.append(value)
+    return tuple(values)
+
+
+def possession_projections(world,node):
+    """Possessing a described container entails possessing its bearer.
+
+    It does not entail possessing its contents separately; this rule is not
+    valid for arbitrary action roles (e.g. drinking a cup of liquid).
+    """
+    if isinstance(node,Form) and node.op=='past':
+        return tuple(Form('past',(n,)) for n in possession_projections(world,node.args[0]))
+    if not isinstance(node,Atom) or node.predicate!='has':return ()
+    r=dict(node.roles)
+    if set(r)!={'subject','object'}:return ()
+    return tuple(atom('has',subject=r['subject'],object=v) for v in description_weakenings(world,r['object']))
+
+
+def distinct_description_bindings(world,rows):
+    """One WH answer per witness when a weaker answer is already entailed.
+
+    Different descriptions with different constraints remain separate.
+    Do not remove distinct owners or equal-looking but distinct witnesses.
+    """
+    if not 2<=len(rows)<=256:return rows
+    from .model import decode
+    decoded=[{k:decode(v) for k,v in row.items()} for row in rows]
+    weaken={v:description_weakenings(world,v) for row in decoded for v in row.values()}
+    if not any(weaken.values()):return rows
+    def subsumes(a,b):
+        return (a.keys()==b.keys() and a!=b and all(a[k]==b[k] or b[k] in weaken[a[k]] for k in a))
+    return [row for i,row in enumerate(rows) if not any(subsumes(a,decoded[i]) for j,a in enumerate(decoded) if i!=j)]
+
+
+def kind_evidence(world, value, expected, at, *, graph=None):
     """Positive, time-bounded category evidence, not discourse expectations."""
     from .nominals import pending_compatibility
     pending=pending_compatibility(value,expected)
@@ -65,7 +186,7 @@ def kind_evidence(world, value, expected, at):
     if expected=='reference':return isinstance(value,Ref), ()
     if expected.startswith('sort:'):return isinstance(value,Ref) and value.sort==expected[5:], ()
     if not isinstance(value, Ref):return False, ()
-    graph=world.kind_edges(at)
+    graph=world.kind_edges(at) if graph is None else graph
     if value.sort=='kind':
         paths=world.type_paths(value,at,graph);known={value,*paths}
         registered=value.name in world.seed['kinds'] or bool(paths)
@@ -148,7 +269,7 @@ def property_unit(world,value,at=None):
     units={table[r.name] for r in {dimension,*world.type_paths(dimension,at)} if r.name in table}
     return next(iter(units)) if len(units)==1 else None
 
-def report(world, value, at=None, depth=0):
+def report(world, value, at=None, depth=0, *, domains=None):
     """Three-valued recursive contract check with evidence and open roles.
     Only declared relational terms are checked here; ordinary propositions
     continue through the existing frame validator and truth algebra.
@@ -165,6 +286,9 @@ def report(world, value, at=None, depth=0):
     roles=dict(value.roles)
     if set(roles)!=set(spec['roles']):return False, (), [{'role':'shape','expected':sorted(spec['roles'])}]
     missing=[];deps=[];invalid=False;role_states={}
+    for a,b in spec.get('distinct',()):
+        if roles[a]==roles[b]:
+            invalid=True;missing.append({'role':a,'expected':'distinct participants','status':'incompatible'})
     if spec.get('member_domain'):
         content=roles[spec['member_domain']]
         if not isinstance(content,Form) or content.op!=spec['member_operator'] or any(not isinstance(m,Atom) or m.predicate!='member' or set(dict(m.roles))!={'subject'} for m in content.args):
@@ -172,7 +296,7 @@ def report(world, value, at=None, depth=0):
     for role,expected in spec['roles'].items():
         v=roles[role];nested=contract(world,v)
         if nested:
-            state,proof,gaps=report(world,v,at,depth+1)
+            state,proof,gaps=report(world,v,at,depth+1,domains=domains)
             if state is not False:
                 compatible,return_deps=result_evidence(world,nested,dict(v.roles),expected,at)
                 deps.extend(return_deps)
@@ -180,7 +304,7 @@ def report(world, value, at=None, depth=0):
                 elif compatible is None and state is True:state=None
             missing.extend(gaps)
         else:
-            state,proof=kind_evidence(world,v,expected,at)
+            state,proof=kind_evidence(world,(domains.get(v) or v) if domains and isinstance(v,Var) else v,expected,at)
         deps.extend(proof);role_states[role]=state
         if state is not True:
             invalid|=state is False
@@ -261,6 +385,10 @@ def report(world, value, at=None, depth=0):
             invalid|=state is False
             missing.append({'role':'interval','expected':'ordered dimensionally compatible quantity bounds',
                             'status':'incompatible' if state is False else 'unknown'})
+    if spec.get('positive_count'):
+        count=roles[spec['positive_count']]
+        if not isinstance(count,Number) or count.unit or count.value.denominator!=1 or count.value<=0:
+            invalid=True;missing.append({'role':spec['positive_count'],'expected':'positive integer count','status':'incompatible'})
     if spec.get('numeric_power'):
         exponent=roles['right']
         if not isinstance(exponent,Number) or exponent.unit or exponent.value.denominator!=1 or not 1<=exponent.value<=8:
@@ -355,16 +483,18 @@ def bind(world, head, complement, *, relation=None):
 
 
 def description_report(world,node,at=None):
-    from .grounding import atoms
+    from .grounding import scoped_atoms
     states=[];deps=[];gaps=[]
-    for term in atoms(node):
+    for term,domains in scoped_atoms(node,{}):
         if term.predicate=='unresolved_nominal':
             state,proof,missing=report(world,term,at)
             states.append(state);deps.extend(proof);gaps.extend(missing);continue
         if term.predicate in {'unresolved_fragment','unresolved_action','unresolved_property'}:
             states.append(None);gaps.append({'role':'description','operand':encode(term),'expected':'resolved meaning','status':'unknown'});continue
         if not contract(world,term):continue
-        state,proof,missing=report(world,term,at)
+        # Use binder domains for direct typed spatial roles, never as witnesses.
+        # Other relational contracts retain their existing grounding rules.
+        state,proof,missing=report(world,term,at,domains=domains if term.predicate in {'spatial_topology','spatial_order'} else None)
         states.append(state);deps.extend(proof);gaps.extend(missing)
     return (False if False in states else None if None in states else True),tuple(dict.fromkeys(deps)),gaps
 
@@ -402,7 +532,28 @@ def classify(world, subject, operand, *, example_frequency=None):
         if not all(isinstance(v,Ref) and v.sort=='kind' for v in (subject,operand)):
             raise Gap('example_category_unresolved')
         return atom('example_of',subject=subject,kind=operand,frequency=example_frequency)
-    if isinstance(operand,Ref) and operand.sort=='kind' or is_pending(operand):
+    # A nominal choice describes the same bearer in each alternative.
+    # Preserve the choice operator: individual branches are not facts.
+    if isinstance(operand,Atom) and operand.predicate=='alternatives':
+        body=dict(operand.roles).get('content')
+        if not isinstance(body,Form) or body.op!='or' or not all(
+                isinstance(m,Atom) and m.predicate=='member' and set(dict(m.roles))=={'subject'}
+                and isinstance(dict(m.roles)['subject'],Ref) and dict(m.roles)['subject'].sort=='kind' for m in body.args):
+            raise Gap('classification_descriptor_unresolved',{'descriptor':encode(operand)})
+        return Form('or',tuple(classify(world,subject,dict(m.roles)['subject']) for m in body.args))
+    if is_pending(operand):
+        # A direct category assertion supplies identity evidence independently
+        # of the category's intrinsic/head composition. Keep the typed hole
+        # in the same scoped root; no head edge or world witness is asserted.
+        from .nominals import shape,pending_compatibility
+        roles=dict(operand.roles)
+        identity=roles.get('identity');spec=shape(world.seed,identity.name) if isinstance(identity,Ref) and identity.sort=='kind' else None
+        original=atom('isa',subject=subject,kind=operand)
+        if (isinstance(subject,Ref) and subject.sort=='kind' and spec and not spec['blocked']
+                and pending_compatibility(operand,'entity') is None and roles.get('head')==Ref(spec['head'],'kind')):
+            return Form('and',(atom('isa',subject=subject,kind=identity),original))
+        return original
+    if isinstance(operand,Ref) and operand.sort=='kind':
         return atom('isa',subject=subject,kind=operand)
     spec=contract(world,operand) or {};rule=spec.get('state_condition')
     if isinstance(operand,Atom) and operand.predicate=='restricted':
@@ -687,3 +838,189 @@ def descriptive_operand(g,words,text,*,query,as_kind,allow_new,relation):
     subject=g.np(actor,text,query=query,as_kind=True)
     if not isinstance(subject,Ref) or subject.sort!='kind':raise Gap('activity_bearer_unresolved')
     return bind(g.w,head,atom('activity',kind=Ref(activity,'kind'),subject=subject,aspect=Ref(aspect,'aspect')),relation='property_of')
+
+
+def count_evidence(addresses, roots, provenance, *, queried_bound=None):
+    """Shared exact count inputs; never resolve contradictory counts by recency."""
+    positives={k:{} for k in addresses};negatives={k:set() for k in addresses};bounds={k:[] for k in addresses}
+    for root in roots:
+        n=root.node;negative=isinstance(n,Form) and n.op=='not';n=n.args[0] if negative else n
+        if not isinstance(n,Atom) or n.predicate not in {'count','count_bound'}:continue
+        r=dict(n.roles);key=(r.get('subject'),r.get('object'));count=r.get('count')
+        if key not in positives or not isinstance(count,Number) or count.unit or count.value.denominator!=1 or count.value<0:continue
+        if n.predicate=='count_bound':
+            order=r.get('order')
+            if order in {Ref('minimum','order'),Ref('maximum','order')}:bounds[key].append((order,count,negative))
+            continue
+        if negative:negatives[key].add(count)
+        else:positives[key].setdefault(count,provenance[root.id]['dependencies'])
+    values=[];deps=[]
+    for key in addresses:
+        if len(positives[key])!=1:return None
+        count,proof=next(iter(positives[key].items()))
+        if count in negatives[key]:return None
+        # Direct incompatible count bounds also invalidate the exact input.
+        if any((count.value>=limit.value if order.name=='minimum' else count.value<=limit.value)==negative
+               for order,limit,negative in bounds[key] if (key,order,limit)!=queried_bound):return None
+        values.append(count);deps.extend(proof)
+    return values,deps
+
+
+def subtype_count_bound(world,node,roots,provenance,at):
+    """A counted subtype witnesses a lower bound of its proven supertype.
+
+    Query-local and proof-bearing: no exact total, no summing possibly
+    overlapping subtypes, no conversion of an unreviewed head hypothesis.
+    """
+    if not isinstance(node,Atom) or node.predicate!='count_bound':return None
+    r=dict(node.roles)
+    if set(r)!={'subject','object','count','order'} or r['order']!=Ref('minimum','order'):return None
+    owner,kind,limit=r['subject'],r['object'],r['count']
+    if not isinstance(owner,Ref) or owner.sort!='entity' or not isinstance(kind,Ref) or kind.sort!='kind' or not isinstance(limit,Number) or limit.unit or limit.value.denominator!=1 or limit.value<=0:return None
+    candidates={};denials={}
+    for root in roots:
+        n=root.node;negative=isinstance(n,Form) and n.op=='not';n=n.args[0] if negative else n
+        if not isinstance(n,Atom) or n.predicate not in {'count','count_bound'}:continue
+        roles=dict(n.roles);sub=roles.get('object');value=roles.get('count')
+        if roles.get('subject')!=owner or not isinstance(sub,Ref) or sub.sort!='kind' or not isinstance(value,Number) or value.unit or value.value.denominator!=1 or value.value<0:continue
+        order=roles.get('order') if n.predicate=='count_bound' else None
+        if n.predicate=='count_bound' and order not in {Ref('minimum','order'),Ref('maximum','order')}:continue
+        target=denials if negative else candidates
+        target.setdefault(sub,{}).setdefault((order,value),provenance[root.id]['dependencies'])
+    graph=world.kind_edges(at)
+    for sub,claims in candidates.items():
+        if sub==kind:continue
+        compatible,proof=kind_evidence(world,sub,kind.name,at,graph=graph)
+        if compatible is not True or not proof:continue
+        exact={v for order,v in claims if order is None}
+        if len(exact)>1:continue
+        lo=max((v.value for order,v in claims if order is None or order.name=='minimum'),default=0)
+        hi=min((v.value for order,v in claims if order is None or order.name=='maximum'),default=None)
+        # Keep contradictory subtype counts open. Negative minimum means an
+        # exclusive upper bound; negative maximum an exclusive lower bound.
+        denied=denials.get(sub,{})
+        if any((order is None and value in exact) or (order is not None and (order.name=='minimum' and lo>=value.value or order.name=='maximum' and hi is not None and hi<=value.value)) for order,value in denied):continue
+        if hi is not None and lo>hi:continue
+        for (order,value),deps in claims.items():
+            if (order is None or order.name=='minimum') and value.value>=limit.value:
+                return node,tuple(dict.fromkeys((*deps,*proof)))
+    return None
+
+
+def counted_comparison(node, roots, provenance):
+    """Query-local computation on explicitly attested counts and thresholds."""
+    body=node.args[0] if isinstance(node,Form) and node.op=='not' else node
+    if not isinstance(body,Atom):return None
+    roles=dict(body.roles);deps=[]
+    if body.predicate in {'count_bound','sufficient_count'}:
+        expected={'subject','object','count','order'} if body.predicate=='count_bound' else {'subject','object'}
+        if set(roles)!=expected:return None
+        owner,kind=roles.get('subject'),roles.get('object')
+        if not isinstance(owner,Ref) or owner.sort!='entity' or not isinstance(kind,Ref) or kind.sort!='kind':return None
+        if body.predicate=='sufficient_count':
+            # Enough is relative to an actual stated target. Do not supply a
+            # default count or choose between independent goals.
+            goals={};denials=set()
+            for root in roots:
+                n=root.node;negative=isinstance(n,Form) and n.op=='not';n=n.args[0] if negative else n
+                if not isinstance(n,Atom) or n.predicate!='goal':continue
+                r=dict(n.roles);target=r.get('content')
+                if r.get('owner')!=owner or not isinstance(target,Atom) or target.predicate!='count_bound':continue
+                r=dict(target.roles)
+                if r.get('subject')!=owner or r.get('object')!=kind or r.get('order')!=Ref('minimum','order'):continue
+                if negative:denials.add(target)
+                else:goals.setdefault(target,provenance[root.id]['dependencies'])
+            if len(goals)!=1:return None
+            target,proof=next(iter(goals.items()))
+            if target in denials:return None
+            roles=dict(target.roles);deps.extend(proof)
+        bound=roles.get('count');order=roles.get('order')
+        if not isinstance(bound,Number) or bound.unit or bound.value.denominator!=1 or bound.value<=0 or order not in {Ref('minimum','order'),Ref('maximum','order')}:return None
+        result=count_evidence([(owner,kind)],roots,provenance,queried_bound=((owner,kind),order,bound) if body.predicate=='count_bound' else None)
+        if result is None:return None
+        values,proof=result;deps.extend(proof);values.append(bound)
+        op='ge' if order.name=='minimum' else 'le'
+    elif body.predicate=='ordered_comparison':
+        if set(roles)!={'left','right','order'} or roles['order'] not in {Ref('greater','order'),Ref('less','order')}:return None
+        addresses=[]
+        for name in ('left','right'):
+            operand=roles[name]
+            if not isinstance(operand,Atom) or operand.predicate!='property_of':return None
+            r=dict(operand.roles);owned=r.get('subject')
+            if r.get('property')!=Ref('amount','kind') or not isinstance(owned,Atom) or owned.predicate!='possessed':return None
+            r=dict(owned.roles);owner,kind=r.get('owner'),r.get('subject')
+            if not isinstance(owner,Ref) or owner.sort!='entity' or not isinstance(kind,Ref) or kind.sort!='kind':return None
+            addresses.append((owner,kind))
+        if addresses[0][1]!=addresses[1][1]:return None
+        result=count_evidence(addresses,roots,provenance)
+        if result is None:return None
+        values,deps=result;op='gt' if roles['order'].name=='greater' else 'lt'
+    else:return None
+    from .computation import evaluate
+    holds=evaluate(atom('compute:'+op,left=values[0],right=values[1]))
+    return (body if holds else Form('not',(body,))),tuple(dict.fromkeys(deps))
+
+
+def action_pattern_evidence(world,pattern,action,at,mapping=None):
+    """Match a generic native action to a concrete one with positive type proof."""
+    if not isinstance(pattern,Atom) or not isinstance(action,Atom) or pattern.predicate!=action.predicate:return None
+    expected,actual=dict(pattern.roles),dict(action.roles)
+    if expected.keys()!=actual.keys():return None
+    deps=[];mapping=mapping or {}
+    for role,value in expected.items():
+        item=actual[role]
+        if isinstance(value,Ref) and value.sort=='kind':
+            if item not in world.entities or value in mapping and mapping[value]!=item:return None
+            state,proof=kind_evidence(world,item,value.name,at)
+            if state is not True:return None
+            deps.extend(proof)
+        elif value!=item:return None
+    return tuple(dict.fromkeys(deps))
+
+
+def contextual_prerequisites(world,query,roots,provenance,at):
+    """Query-local specialization of a requirement, not an actual action.
+
+    Keep signed evidence (including competing requirements), type evidence and
+    exact participant bindings. No closed-world conclusion for missing rules.
+    """
+    body=query.args[0] if isinstance(query,Form) and query.op=='not' else query
+    if not isinstance(body,Atom) or body.predicate!='prerequisite':return []
+    roles=dict(body.roles);resource,action=roles.get('subject'),roles.get('object')
+    if set(roles)!={'subject','object'} or not isinstance(resource,Ref) or resource.sort!='kind' or not isinstance(action,Atom):return []
+    if kind_evidence(world,resource,'entity',at)[0] is not True:return []
+    from .transitions import instance_frame
+    spec=world.seed['frames'].get(action.predicate)
+    if not spec or spec.get('stative') or not instance_frame(world,dict(action.roles),spec):return []
+    seen=set();out=[]
+    for root in roots:
+        n=root.node;negative=isinstance(n,Form) and n.op=='not';n=n.args[0] if negative else n
+        if not isinstance(n,Atom) or n.predicate!='prerequisite' or n==body:continue
+        r=dict(n.roles)
+        if r.get('subject')!=resource:continue
+        evidence=action_pattern_evidence(world,r.get('object'),action,at)
+        if evidence is None:continue
+        deps=tuple(dict.fromkeys((*provenance[root.id]['dependencies'],*evidence)))
+        result=Form('not',(body,)) if negative else body
+        if (result,deps) not in seen:out.append((result,deps,'contextual_prerequisite'));seen.add((result,deps))
+    return out
+
+
+def repetition_evidence(world,query,roots,provenance,at):
+    """Two distinct positive occurrence identities, never two descriptions."""
+    body=query.args[0] if isinstance(query,Form) and query.op=='not' else query
+    if not isinstance(body,Atom) or body.predicate!='repeated_action' or set(dict(body.roles))!={'content'}:return None
+    content=dict(body.roles)['content'];events={};denied=set()
+    if not isinstance(content,Atom) or content.predicate not in world.seed['frames']:return None
+    for root in roots:
+        n=root.node;negative=isinstance(n,Form) and n.op=='not';n=n.args[0] if negative else n
+        if not isinstance(n,Atom) or n.predicate!='occurred':continue
+        r=dict(n.roles)
+        if r.get('content')!=content:continue
+        if negative:denied.add(r.get('event'))
+        else:events.setdefault(r.get('event'),provenance[root.id]['dependencies'])
+    # The native occurrence ledger already passed its independent audit.
+    selected=[ev for ev in world.events if ev.step<=at and ev.meaning==content and ev.id in events and ev.id not in denied]
+    if len(selected)<2:return None
+    a,b=selected[:2]
+    return body,tuple(dict.fromkeys((*events[a.id],*events[b.id]))),'distinct_occurrence_repetition'

@@ -1,0 +1,1172 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -47,3 +47,10 @@
+   scope. Keep content/amount operands distinct from referential witnesses.
+   Only project possession of a described bearer, not separate possession
+   of its contents or execution of another operation.
++- Ordinary-reading induction must reuse retained native situation roots and
++  exact source-owned participants. Observational association, causal semantics,
++  lexical equivalence and factual evidence remain separate. Preserve alternative
++  effects, unchanged/contradictory outcomes and competing intervening operations.
++  Reconstruct from approved journaled readings; withdrawal must remove derived
++  hypotheses. A provisional role category may support hypothetical computation,
++  never an unconditional type proof or an executed effect.
+--- a/CONTINUOUS_MEANING_README.md
++++ b/CONTINUOUS_MEANING_README.md
+@@ -804,3 +804,51 @@
+ dynamic definite adjective matching and quantified dispute reporting are
+ not complete. See `VALIDATION_M118.md` for exact regressions, retained
+ failure traces and external corpus results.
++
++### Ordinary reading and observational hypotheses (M122)
++
++`read_and_learn` explicitly approves additional ordinary documents as acquisition
++material. It extends an existing reading collection, derives revisable associations
++from native situation roots, and (by default) also runs the existing explicit
++source acquisition. No definitions or conditional rules are required for the
++observational branch.
++
++```python
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++
++with Engine('reading.sqlite', diagnostics=False) as engine:
++    reader = ContinuousMeaning(engine, situated=True, incremental=True,
++                               source_id='target')
++    if not reader.text:
++        reader.append('A box was closed. A teacher daxes the box.')
++    learned = reader.read_and_learn([
++        {'id': 'story-a', 'text': 'A box was closed. A child daxes the box. The box becomes open.'},
++        {'id': 'story-b', 'text': 'A bottle was closed. A person daxes the bottle. The bottle becomes open.'},
++    ], acquire_explicit=False)
++    print(learned['ordinary_reading']['models'])
++    print(reader.inspect()['consensus']['operation_dependencies'])
++    # A predicted state is not a proved or observed state.
++    print(reader.ask('Is the box open?'))
++```
++
++The observation evidence includes exact participant references, source spans,
++retained native roots, starting and resulting states, and competing intervening
++operations. Multiple candidate effects remain open; only a shared result across
++those effects is projected as a conditional prediction. Uncertain category
++information may guide hypothetical simulation but is not factual type evidence.
++
++Call with `replace=True` to correct the complete collection, or call
++`engine.drop_support_scope('ordinary-reading')` to withdraw it. Reopening
++reconstructs the observational frontier from journaled source documents. Explicitly
++admitted knowledge has its separate existing evidence-withdrawal lifecycle;
++withdrawal of an ordinary-reading scope does not revoke explicit acquisition.
++Ordinary `append` retains a passage without approving it for general acquisition.
++
++Current limits: at most 64 approved reading documents and 256 units across such
++collections, with at most 32 units per document; the extractor uses ordered local
++contrasts or positive post-relations and at most two connected intervening
++operations. It does not infer causal truth, irregular aliases, factual state, or
++execution authorization. Factored reference domains and complex nested operands
++are not yet observational transfer targets. See VALIDATION_M122.md and the
++ordinary-reading replay receipts for the measured natural-prose limitations.
+--- a/cemm_grounded/acquisition.py
++++ b/cemm_grounded/acquisition.py
+@@ -384,6 +384,31 @@
+     return samples
+ 
+ 
++def contrast_alternatives(pairs, timed_pairs=()):
++    """Shared candidate algebra for observed native state contrasts.
++
++    All surviving families remain hypotheses, not inferred action contracts.
++    """
++    from .model import Number
++    from .quantities import calculate
++    choices=[]
++    if len({b for _,b in pairs})==1:choices.append({'op':'assign','value':pairs[0][1]})
++    if all(type(a) is bool and type(b) is bool and a!=b for a,b in pairs):choices.append({'op':'invert'})
++    if all(isinstance(a,Number) and isinstance(b,Number) for a,b in pairs):
++        try:
++            deltas={calculate('sub',b,a) for a,b in pairs}
++            if len(deltas)==1:choices.append({'op':'add','value':next(iter(deltas))})
++            ratios={calculate('div',b,a) for a,b in pairs if a.value}
++            if len(ratios)==1 and all(calculate('mul',a,next(iter(ratios)))==b for a,b in pairs):choices.append({'op':'mul','value':next(iter(ratios))})
++        except (ValueError,ArithmeticError):pass
++    if timed_pairs and all(isinstance(a,Number) and isinstance(b,Number) for a,b in pairs):
++        try:
++            rates={calculate('div',calculate('sub',b,a),d) for a,b,d in timed_pairs}
++            if len(rates)==1:choices.append({'op':'rate','value':next(iter(rates))})
++        except (ValueError,ArithmeticError):pass
++    return choices
++
++
+ def observational_models(world,surface):
+     """Induce partial, noncausal transition hypotheses from source state contrasts."""
+     from collections import defaultdict
+@@ -400,21 +425,8 @@
+         for role,slot in sorted(addresses):
+             address=(role,slot);pairs=[s['rows'][address][:2] for s in usable if address in s['rows']]
+             if not any(a!=b for a,b in pairs):continue
+-            choices=[]
+-            if len({b for _,b in pairs})==1:choices.append({'op':'assign','value':pairs[0][1]})
+-            if all(type(a) is bool and type(b) is bool and a!=b for a,b in pairs):choices.append({'op':'invert'})
+-            if all(isinstance(a,Number) and isinstance(b,Number) for a,b in pairs):
+-                try:
+-                    deltas={calculate('sub',b,a) for a,b in pairs}
+-                    if len(deltas)==1:choices.append({'op':'add','value':next(iter(deltas))})
+-                    ratios={calculate('div',b,a) for a,b in pairs if a.value}
+-                    if len(ratios)==1 and all(calculate('mul',a,next(iter(ratios)))==b for a,b in pairs):choices.append({'op':'mul','value':next(iter(ratios))})
+-                except (ValueError,ArithmeticError):pass
+-            if timed and all(isinstance(a,Number) and isinstance(b,Number) for a,b in pairs):
+-                try:
+-                    rates={calculate('div',calculate('sub',s['rows'][address][1],s['rows'][address][0]),s['duration']) for s in usable if address in s['rows']}
+-                    if len(rates)==1:choices.append({'op':'rate','value':next(iter(rates))})
+-                except (ValueError,ArithmeticError):pass
++            choices=contrast_alternatives(pairs, [(s['rows'][address][0],s['rows'][address][1],s['duration'])
++                for s in usable if address in s['rows']] if timed else ())
+             covered=len(pairs)==len(usable)
+             outcomes.append({'role':role,'dimension':slot,'observations':len(pairs),'all_paired_samples':covered,'alternatives':choices})
+             if covered and len(choices)==1:effects.append({'role':role,'dimension':slot,**choices[0]})
+--- a/cemm_grounded/continuous_meaning.py
++++ b/cemm_grounded/continuous_meaning.py
+@@ -276,6 +276,9 @@
+         # source-unit/role association (different senses may share a surface).
+         for dep in result.get('consensus',{}).get('operation_dependencies',[]):
+             n=needs.get(('action',dep['surface']))
++            if n is not None and dep.get('observational_hypotheses'):
++                n.setdefault('observed_associations',[]).append({'unit':dep['unit'],'roles':dep['roles'],
++                    'hypotheses':dep['observational_hypotheses'],'hypothetical':True})
+             if n is None or dep['status']!='partial_operation_reuse':continue
+             rehearsal=dep['rehearsal']
+             n.setdefault('known_consequences',[]).append({
+@@ -472,6 +475,42 @@
+                 'rounds_used':acquired['rounds_used'],'open_needs':self._learning_targets(after),'work':after['work'],
+                 'certifies_truth':False,'authorizes_action':False}
+ 
++    def read_and_learn(self,documents,*,source_scope='ordinary-reading',replace=False,
++                       max_rounds=8,max_candidates=64,acquire_explicit=True):
++        """Read approved ordinary documents and accumulate defeasible hypotheses.
++
++        The existing support-scope journal retains raw documents, not learned
++        rules. A repeated call extends the collection. Explicit replacement
++        revises that collection; drop_support_scope removes its hypotheses.
++        Reviewed explicit knowledge has its own existing withdrawal lifecycle.
++        """
++        e=self._engine
++        if e is None:raise Gap('continuous_learning_requires_engine')
++        from .external_learning import document_units,_ready
++        from .reading_induction import frontier
++        _ready(e);document_units(documents)
++        if not isinstance(source_scope,str) or not 0<len(source_scope)<=128:raise Gap('invalid_source_scope')
++        if type(replace) is not bool or type(acquire_explicit) is not bool:raise Gap('invalid_reading_policy')
++        if type(max_rounds) is not int or not 0<=max_rounds<=32 or type(max_candidates) is not int or not 0<=max_candidates<=256:raise Gap('invalid_acquisition_budget')
++        prior=e.support_scopes.get(source_scope,{})
++        if prior and not prior.get('ordinary_reading'):raise Gap('source_scope_policy_conflict')
++        if not prior and len(e.support_scopes)>=8:raise Gap('source_scope_budget')
++        merged={} if replace else {d['id']:d for d in prior.get('documents',[])}
++        for d in documents:
++            if d['id'] in merged and d!=merged[d['id']]:raise Gap('retained_source_changed')
++            merged[d['id']]=d
++        docs=list(merged.values());document_units(docs)
++        all_docs=docs+[d for key,row in e.support_scopes.items() if key!=source_scope and row.get('ordinary_reading') for d in row['documents']]
++        if len(all_docs)>64 or sum(len(split_units(d['text'])) for d in all_docs)>256 or any(len(split_units(d['text']))>32 for d in all_docs):raise Gap('ordinary_reading_budget')
++        row={'scope':source_scope,'documents':docs,'topics':[],'ordinary_reading':True}
++        # Reuse the ordinary approved-source acquisition before publishing the
++        # observational collection. Neither route treats a story as a rule.
++        explicit=self.acquire(docs,max_rounds=max_rounds,max_candidates=max_candidates) if acquire_explicit else None
++        if row!=prior:e._append('support_scope',row)
++        learned=frontier(e)
++        return {'source_scope':source_scope,'explicit_acquisition':explicit,'ordinary_reading':learned,
++                'open_needs':self.learning_needs(),'certifies_truth':False,'authorizes_action':False}
++
+     def correct_explanation(self,step,document):
+         """Review a specific learned action consequence from corrected prose."""
+         if self._engine is None:raise Gap('continuous_learning_requires_engine')
+@@ -553,6 +592,11 @@
+         if type(at) is not int or not 0<=at<len(units):raise Gap('continuous_source_unit_out_of_range')
+         reader=ContinuousMeaning(self.base,**self._profile)
+         reader._source_namespace=self._source_namespace
++        if self._engine is not None and any(row.get('ordinary_reading') for row in self._engine.support_scopes.values()):
++            from .reading_induction import frontier
++            reader._approved_reading_frontier=frontier(self._engine)
++        elif hasattr(self,'_approved_reading_frontier'):
++            reader._approved_reading_frontier=self._approved_reading_frontier
+         reader.append(' '.join(units[:at+1]))
+         return reader
+ 
+@@ -1289,6 +1333,16 @@
+         units=split_units(self.text)
+         if len(units)>32:raise Gap('continuous_unit_budget')
+         base=self.base
++        learned=getattr(self,'_approved_reading_frontier',None)
++        if self._engine is not None and any(row.get('ordinary_reading') for row in self._engine.support_scopes.values()):
++            from .reading_induction import frontier
++            learned=frontier(self._engine)
++        signature=tuple(m['id'] for m in learned['models']) if learned is not None else ()
++        if signature!=getattr(self,'_induction_signature',()):
++            self._cache=None;self._frontier.clear();self._induction_signature=signature
++        if signature:
++            base=base.fork()
++            base._reading_observations=tuple({k:m[k] for k in ('id','surface','status','role_requirements')} for m in learned['models'])
+         start=0;groups=[];rows=[];pos=0
+         if self.incremental and self._cache and units[:len(self._cache['units'])]==self._cache['units']:
+             start=len(self._cache['units']);groups=list(self._cache['groups']);rows=deepcopy(self._cache['rows']);pos=self._cache['pos']
+@@ -1615,6 +1669,9 @@
+             from .operation_frontier import project_operations
+             consensus=result['consensus']
+             consensus.update(project_operations(rows,consensus,limit=min(self.limit,128),scoped=self.scoped_operations))
++            if learned is not None:
++                from .reading_induction import project
++                consensus['reading_induction']=project(result,learned)
+             if self.scoped_operations:
+                 from .operation_roles import project_scopes
+                 consensus.update(project_scopes(rows,consensus,limit=min(self.limit,128)))
+--- a/cemm_grounded/meaning_graph.py
++++ b/cemm_grounded/meaning_graph.py
+@@ -468,10 +468,23 @@
+         checks=[]
+         for role,expected in model['roles'].items():
+             state,proof=kind_evidence(world,roles[role],expected.name,world.step)
+-            checks.append({'role':role,'reference':encode(roles[role]),'requires':encode(expected),'status':state,'proof':list(proof)})
++            assumed=False
++            if state is None:
++                from .operation_frontier import candidate_category
++                category=candidate_category(world,roles[role])
++                if category is not None and roles[role].sort=='entity':
++                    state,proof=kind_evidence(world,category,expected.name,world.step);assumed=True
++            checks.append({'role':role,'reference':encode(roles[role]),'requires':encode(expected),'status':state,'proof':list(proof),'assumed_category':assumed})
+         evidence.append({'trace':model['id'],'input':trace.input_id,'text':trace.text,
+             'roles':checks,'applicable':all(r['status'] is True for r in checks),
+             'asserted':False,'exclusive_domain':False})
++    # Ordinary-reading models are a weaker source of relevance than a
++    # reviewed explicit rule. They are never proof traces or exclusive types.
++    if getattr(world,'_reading_observations',()):
++        from .reading_induction import match_model
++        for model in world._reading_observations[:limit]:
++            match=match_model(world,surface,roles,model)
++            if match is not None:evidence.append({**match,'observational':True,'asserted':False,'exclusive_domain':False})
+     return evidence
+ 
+ 
+@@ -520,7 +533,9 @@
+             if key not in static:static[key]=interaction_evidence(world,n)
+             # One independently grounded interaction can outweigh recency;
+             # repeating equivalent models does not multiply the reward.
+-            if any(e['applicable'] for e in static[key]):fit+=2.5
++            if any(e['applicable'] and not e.get('observational') and not any(r.get('assumed_category') for r in e['roles']) for e in static[key]):fit+=2.5
++            elif any(e['applicable'] and not e.get('observational') for e in static[key]):fit+=1.5
++            elif any(e['applicable'] and e.get('observational') for e in static[key]):fit+=1.
+     writes=validated_writes(world.seed,writes,lambda r:actual_instance(world,r),read)
+     nxt=dict(delta)
+     for r,d in footprint:
+--- a/cemm_grounded/operation_frontier.py
++++ b/cemm_grounded/operation_frontier.py
+@@ -47,6 +47,27 @@
+         if parts and any('conditional_participant:'+r.name not in refs for r in references(parts[1])):return None
+     except ERRORS:return None
+     return node if node in retained else None
++
++
++def candidate_category(world, ref):
++    """Source-owned provisional category, usable only as an assumption.
++
++    Do not substitute a category for a contradictory actual classification or
++    manufacture a witness for a category-less identity.
++    """
++    if not isinstance(ref,Ref):return None
++    if ref.sort=='kind':
++        return ref if kind_evidence(world,ref,'entity',world.step)[0] is True else None
++    ent=world.entities.get(ref)
++    if ent is None or not ent.provisional or ent.introduction not in world.traces:return None
++    if not ref.name.startswith(world.source+':mention:'):return None
++    category=Ref(ent.kind,'kind')
++    if kind_evidence(world,category,'entity',world.step)[0] is not True:return None
++    for step,node,_ in world.assertions:
++        if step<=world.step and isinstance(node,Form) and node.op=='not':
++            body=node.args[0]
++            if isinstance(body,Atom) and body.predicate=='isa' and dict(body.roles).get('subject')==ref:return None
++    return category
+ 
+ 
+ def project_operations(rows,consensus,*,limit,scoped=False):
+@@ -110,7 +131,15 @@
+         if not spend():entry['status']='operation_budget';continue
+         role_evidence=[(k,*kind_evidence(world,v,'entity',world.step)) for k,v in roles.items()]
+         entry['role_evidence']=[{'role':k,'status':state,'proof':list(proof)} for k,state,proof in role_evidence]
+-        if not all(state is True for _,state,_ in role_evidence):entry['status']='open_role_grounding';continue
++        if not all(state is True for _,state,_ in role_evidence):
++            assumed={k:candidate_category(world,roles[k]) for k,state,_ in role_evidence if state is None}
++            if parts or not row.get('operation_interpretation') or any(state is False for _,state,_ in role_evidence) or not assumed or not all(assumed.values()):
++                entry['status']='open_role_grounding';continue
++            entry['hypothetical_role_evidence']=[{'role':k,'reference':encode(roles[k]),'category':encode(v),
++                'introduction':world.entities[roles[k]].introduction,'status':'assumed_source_category',
++                'proof':list(kind_evidence(world,v,'entity',world.step)[1])} for k,v in assumed.items()]
++            entry['conditional_on_interpretation']=True
++            entry['status']='open_role_grounding'
+         if not parts:uses.append((entry,roles));continue
+         try:
+             trial=world.fork();trial.step+=1;trial.input_id=f'hypothetical:operation:{row["index"]}'
+@@ -164,13 +193,23 @@
+         if key not in cache:
+             if not spend():entry['status']='operation_budget';continue
+             try:
+-                participants={role:value for role,value in roles.items()
+-                              if isinstance(value,Ref) and value.sort=='kind'}
++                assumed={r['role']:decode(r['category']) for r in entry.get('hypothetical_role_evidence',[])}
++                participants={role:assumed.get(role,value) for role,value in roles.items()
++                              if role in assumed or isinstance(value,Ref) and value.sort=='kind'}
+                 action=atom('unresolved_action',surface=entry['surface'],
+                             **{role:Ref(role) if role in participants else value for role,value in roles.items()})
+                 prediction=simulate_sequence(world,[action],participants=participants,
+                                              open_action_subtypes=True,open_action_variants=True,open_action_morphology=scoped)
+                 step=prediction['steps'][0]
++                # The hypothetical simulator returns local handles. Map only
++                # provisional role handles back to their original source refs.
++                def restore(v):
++                    if isinstance(v,dict):
++                        if v.get('type')=='Ref' and v.get('sort')=='entity' and v.get('name') in assumed:return encode(roles[v['name']])
++                        return {k:restore(x) for k,x in v.items()}
++                    if isinstance(v,(list,tuple)):return [restore(x) for x in v]
++                    return v
++                if assumed:step=restore(step)
+                 matched=set(step.get('matched_models',[]))
+                 # The simulator may also see private Engine observations.
+                 # Do not attribute such an inference to approved source evidence.
+--- /dev/null
++++ b/cemm_grounded/reading_induction.py
+@@ -0,0 +1,325 @@
++"""Bounded acquisition of associations from already constructed reading situations.
++
++Raw, approved documents live in the existing journal. This module derives a
++revisable observation frontier, not another truth store or language decoder.
++It never admits a rule, registers a form, writes a state, or executes an action.
++"""
++from collections import defaultdict
++from hashlib import sha256
++from copy import deepcopy
++from .model import Atom, Form, Ref, encode, decode, atom
++from .grounding import digest
++from .relational import kind_evidence
++from .transitions import state_rows, state_value, result_assignments
++from .acquisition import contrast_alternatives, surface_relation
++from .operation_frontier import candidate_category
++from .world import Gap
++
++
++def _category(world, ref):
++    if not isinstance(ref,Ref) or ref.sort!='entity':return None
++    ent=world.entities.get(ref)
++    if ent is None:return None
++    if kind_evidence(world,ref,'entity',world.step)[0] is True:
++        kind=Ref(ent.kind,'kind')
++        if kind_evidence(world,ref,kind.name,world.step)[0] is True:return kind
++    return candidate_category(world,ref)
++
++
++def _mention_kind(world,ref):
++    if not isinstance(ref,Ref) or ref.sort!='entity' or ref not in world.entities:return None
++    ent=world.entities[ref]
++    if not ref.name.startswith(world.source+':mention:') or ent.introduction not in world.traces:return None
++    return Ref(ent.kind,'kind')
++
++
++def _local_roots(unit):
++    """Full-source native roots; speculative nonlexical guesses are not evidence."""
++    if unit.get('graph_exhausted'):return ()
++    if any(c.get('intention') in {'request','question'} for c in unit.get('alternatives',()) if c['provider'] in {'native_reader','native_open','native_graph'}):return ()
++    choices=[c for c in unit.get('alternatives',()) if c['provider']=='native_graph' and not c.get('occurrence')]
++    if any(c.get('lexical') and c.get('scope_open') for c in choices):return ()
++    roots={decode(c['content']) for c in choices if not c.get('scope_open') and (c.get('lexical') or not c.get('deferred'))}
++    return tuple(sorted(roots,key=repr))
++
++
++def _past(node):
++    return node.args[0] if isinstance(node,Form) and node.op=='past' else node
++
++
++def _rows(world,unit):
++    """Project a unique reported state or explicit native result assignment."""
++    roots=_local_roots(unit)
++    if len(roots)!=1:return {},None
++    root=roots[0];body=_past(root);rows=state_rows(body)
++    if rows is None and isinstance(body,Atom):
++        rows=result_assignments(world.seed['frames'].get(body.predicate,{}),dict(body.roles))
++        # The reader may construct a state-valued complement while the graph
++        # retains the generic become sense. Join only the same local subject
++        # and typed result; never join across distinct source witnesses.
++        if rows is None and body.predicate=='become':
++            rs=dict(body.roles);ref=rs.get('subject');category=_category(world,ref)
++            spec=world.seed['frames'].get('acquire_state',{})
++            matches=set()
++            for alt in unit['alternatives']:
++                if alt['provider']!='native_reader' or alt.get('occurrence'):continue
++                n=_past(decode(alt['content']))
++                if not isinstance(n,Atom) or n.predicate!='acquire_state':continue
++                roles=dict(n.roles)
++                if category is None or roles.get('subject')!=category:continue
++                result=result_assignments(spec,roles)
++                if result and all(r==category for r,_,_ in result):matches.add(tuple((ref,d,v) for _,d,v in result))
++            if len(matches)==1:rows=next(iter(matches))
++    if rows is None:return {},root
++    try:return {(r,s):state_value(world.seed,s,v) for r,s,v in rows if _mention_kind(world,r) is not None},root
++    except (Gap,ValueError,TypeError,ArithmeticError):return {},root
++
++
++def _relation(world,node, participants, types):
++    """Read signed, fully bound native relational observations, not new rules."""
++    body=_past(node);negative=isinstance(body,Form) and body.op=='not'
++    if negative:body=body.args[0]
++    if not isinstance(body,Atom):return None
++    inverse={v:k for k,v in participants.items()};roles=dict(body.roles)
++    if len(roles)<2 or not all(v in inverse for v in roles.values()):return None
++    # Use the same native consequence validator as the existing explicit
++    # learner, with source categories as assumptions rather than witnesses.
++    from .concepts import _relational_action_result
++    generalized=atom(body.predicate,**{k:types[inverse[v]] for k,v in roles.items()})
++    grounded=_relational_action_result(world,generalized,world.step) is not None
++    if not grounded:
++        # Retain the native role shape if it is a licensed descriptive
++        # relationship with open type requirements. No positive type proof
++        # or role constraint is introduced by this weaker observation.
++        spec=world.seed['frames'].get(body.predicate,{})
++        from .relational import contract
++        native=contract(world,body)
++        from .transitions import role_types
++        expected=({'subject':'entity','object':'entity'} if body.predicate=='has' else
++                  {'subject':'entity','object':'place'} if body.predicate=='in' else
++                  role_types(spec) if spec.get('stative') else native.get('roles',{}) if native else {})
++        if set(expected)!=set(roles) or any(kind_evidence(world,dict(generalized.roles)[k],t,world.step)[0] is False for k,t in expected.items()):return None
++    return body.predicate,tuple(sorted((k,inverse[v]) for k,v in roles.items())),not negative,grounded
++
++
++def samples_from_reading(report,document):
++    """Use native roots and exact source-owned identities; no reparsing here.
++
++    State windows keep open type requirements and intervening operations.
++    Open scope, incompatible or nonunique identities are not bridged. A
++    post-only relation or intervening operation is weaker evidence.
++    """
++    units=report['units'];world=report['consensus']['working_world'];out=[]
++    source_hash=sha256(document['text'].encode()).hexdigest()
++    for i,u in enumerate(units[:-1]):
++        roots=_local_roots(u)
++        if len(roots)!=1:continue
++        raw=roots[0];node=_past(raw)
++        if not isinstance(node,Atom) or node.predicate!='unresolved_action':continue
++        roles=dict(node.roles);surface=roles.pop('surface',None)
++        if not isinstance(surface,str) or set(roles) not in ({'subject'},{'subject','object'}) or len(set(roles.values()))!=len(roles):continue
++        types={k:_mention_kind(world,v) for k,v in roles.items()}
++        if not all(types.values()):continue
++        grounded_types=all(_category(world,v) is not None for v in roles.values())
++        before,broot=_rows(world,units[i-1]) if i else ({},None)
++        pre_relation=_relation(world,broot,roles,types) if broot is not None else None
++        # The first following usable observation may be separated by up to
++        # two known, independently retained positive operations. They are
++        # alternative explanations, not ignored causal links. Never bridge
++        # an unread, ambiguous, nonasserting or unrelated participant root.
++        context=[];paired=[];relation=None;aroot=None;end=i
++        from .grounding import atoms
++        for j in range(i+1,min(len(units),i+4)):
++            after,root=_rows(world,units[j])
++            if root is None:break
++            paired=[{'role':role,'dimension':slot,'before':before[r,slot],'after':after[r,slot]}
++                for role,ref in sorted(roles.items()) for r,slot in sorted(before.keys()&after.keys(),key=lambda key:(key[0].name,key[1])) if r==ref]
++            relation=_relation(world,root,roles,types)
++            if paired or relation is not None:aroot=root;end=j;break
++            body=_past(root)
++            if not isinstance(body,Atom) or body.predicate not in world.seed['frames'] or not set(roles.values()).intersection(v for a in atoms(body) for _,v in a.roles if isinstance(v,Ref)):break
++            if not any(a.get('lexical') and not a.get('scope_open') and decode(a['content'])==root for a in units[j]['alternatives'] if a['provider']=='native_graph'):break
++            context.append({'unit':j,'meaning':encode(root)})
++        if not paired and relation is None:continue
++        used=list(range(i-1 if paired or pre_relation is not None else i,end+1))
++        evidence=[{'unit':j,'span':[units[j]['offset'],units[j]['offset']+len(units[j]['text'])],
++                   'text':units[j]['text'],'meaning':encode(roots[0] if j==i else broot if j==i-1 else aroot if j==end else decode(next(c['meaning'] for c in context if c['unit']==j))),
++                   'native_reader_support':[{'meaning':a['content'],'trace':a.get('trace')} for a in units[j]['alternatives'] if a['provider']=='native_reader' and not a.get('occurrence')],
++                   'reference_alternatives':[{'meaning':a['content'],'bindings':a.get('bindings',[]),'deferred':a.get('deferred',[])} for a in units[j]['alternatives'] if a['provider']=='native_graph' and not a.get('scope_open') and not a.get('occurrence')]} for j in used if j>=0]
++        # Repeated copies do not count as independent examples. Distinct
++        # documents still may not be independent in the real world.
++        signature=digest([' '.join(x['text'].casefold().split()) for x in evidence])
++        out.append({'surface':surface,'roles':roles,'types':types,'paired':paired,'relation':relation,
++                    'pre_relation':pre_relation,'document':document['id'],'document_hash':source_hash,
++                    'signature':signature,'source':evidence,'action':encode(raw),'intervening':context,'grounded_types':grounded_types,
++                    'provisional_roles':[k for k,v in roles.items() if world.entities[v].provisional]})
++    return out
++
++
++def _common_types(world, types):
++    sets=[{k for k in world.ancestors(t.name) if kind_evidence(world,t,k,world.step)[0] is True} for t in types]
++    common=set.intersection(*sets)
++    # Never generalize solely to the root entity. Preserve incomparable
++    # minimal ancestors as a conjunction rather than arbitrarily choosing one.
++    return sorted(k for k in common if k!='entity' and not any(k!=o and k in world.ancestors(o) for o in common))
++
++
++def induce(world,samples):
++    """Contrast comparable native situations using the existing effect algebra."""
++    by=defaultdict(list)
++    for s in samples:by[(s['surface'],tuple(sorted(s['roles'])))].append(s)
++    models=[]
++    for (surface,roles),raw in sorted(by.items()):
++        group=list({s['signature']:s for s in raw}.values())
++        independent_documents=len({s['document_hash'] for s in group})>=2
++        independent=any(set(a['roles'].values()).isdisjoint(b['roles'].values()) for i,a in enumerate(group) for b in group[i+1:])
++        requirements={k:_common_types(world,[s['types'][k] for s in group]) for k in roles}
++        observations=[]
++        slots=sorted({(r['role'],r['dimension']) for s in group for r in s['paired']})
++        for role,slot in slots:
++            pairs=[(r['before'],r['after']) for s in group for r in s['paired'] if (r['role'],r['dimension'])==(role,slot) and not s['intervening'] and s['grounded_types']]
++            choices=contrast_alternatives(pairs) if any(a!=b for a,b in pairs) else []
++            # Unchanged samples are included; conflicting outcomes cannot be
++            # silently dropped in order to recover a preferred explanation.
++            observations.append({'role':role,'dimension':slot,'alternatives':encode(choices),
++                'observations':len(pairs),'changed':sum(a!=b for a,b in pairs),'covered':len(pairs)==len(group)})
++        relational=[]
++        for predicate,mapping in sorted({s['relation'][:2] for s in group if s['relation'] is not None}):
++            signs=[s['relation'][2] for s in group if s['relation'] is not None and s['relation'][:2]==(predicate,mapping)]
++            relational.append({'predicate':predicate,'roles':dict(mapping),'positive':signs.count(True),
++                'negative':signs.count(False),'covered':len(signs)==len(group),
++                'direct_grounded':all(not s['intervening'] and s['grounded_types'] and s['relation'] is not None and s['relation'][3] for s in group),
++                'paired_contrasts':sum(s['pre_relation'] is not None and s['relation'] is not None and s['pre_relation'][:2]==(predicate,mapping)==s['relation'][:2] and s['pre_relation'][2]!=s['relation'][2] for s in group)})
++        supported=independent and all(requirements.values()) and (any(o['covered'] and o['alternatives'] for o in observations) or any(o['covered'] and o['direct_grounded'] and not o['negative'] and o['positive']>=2 for o in relational))
++        model={'surface':surface,'mode':'observational_hypothesis','status':'hypothesis' if supported else 'underdetermined',
++               'role_requirements':requirements,'sample_count':len(group),'confounded_samples':sum(bool(s['intervening']) for s in group),'open_type_samples':sum(not s['grounded_types'] for s in group),'independent_documents':independent_documents,'distinct_participants':independent,
++               'outcomes':observations,'relational_outcomes':relational,'observations':encode(group),
++               'lexically_resolved':False,'causal_proof':False,'committed':False,'authorizes_action':False,
++               'question':'Does the observed relationship follow from the action itself, and does it hold with different starting conditions?',
++               'scope':'document-order association; candidate identity and sense assumptions; not a causal or executable rule'}
++        model['id']=digest(model);models.append(model)
++    return models
++
++
++def _approved_documents(engine):
++    docs={}
++    for scope,row in sorted(engine.support_scopes.items()):
++        if not row.get('ordinary_reading'):continue
++        for d in row['documents']:
++            # A duplicate document in another collection is one source.
++            docs[(d['id'],digest(d['text']))]=d
++    return list(docs.values())
++
++
++def frontier(engine):
++    """Recompute only changed approved documents; never serialize hypotheses.
++
++    Reopen reconstructs from the same journal. Unchanged document decoding
++    is cached per approved knowledge revision, not per question or target.
++    """
++    docs=_approved_documents(engine)
++    if not docs:return {'models':[],'documents':0,'units':0,'samples':0,'document_receipts':[]}
++    from .external_learning import export_knowledge,_source_world,_checked_process,_row
++    from .continuous_meaning import ContinuousMeaning
++    # Only approved portable knowledge can influence induction. Private
++    # episode facts and speculative models never train the next iteration.
++    key=digest([engine.base_digest,[r for r in engine.records if r.get('external_source') and r['active']],
++                [r for r in engine.definitions.values() if r.get('external_source')]])
++    cache=getattr(engine,'_reading_induction_cache',None)
++    if cache is None or cache['knowledge']!=key:
++        portable=export_knowledge(engine);world,_,_=_source_world(engine,portable['action_definitions'])
++        for i,p in enumerate(portable['evidence'],1):_checked_process(engine,world,_row(engine,p,i))
++        cache={'knowledge':key,'world':world,'documents':{},'frontier':None};engine._reading_induction_cache=cache
++    keys=[(d['id'],digest(d['text'])) for d in docs];signature=digest(keys)
++    if cache['frontier'] is not None and cache['frontier'][0]==signature:return deepcopy(cache['frontier'][1])
++    # Keep only active source revisions in the disposable cache.
++    cache['documents']={k:v for k,v in cache['documents'].items() if k in keys}
++    all_samples=[];receipts=[];world=cache['world']
++    for d,k in zip(docs,keys):
++        if k not in cache['documents']:
++            reader=ContinuousMeaning(world,situated=True,incremental=True)
++            reader._source_namespace='reading:induction:'+digest(k)
++            report=reader.append(d['text']);samples=samples_from_reading(report,d)
++            cache['documents'][k]=(samples,{'id':d['id'],'sha256':sha256(d['text'].encode()).hexdigest(),'units':len(report['units']),
++                'samples':len(samples),'exhausted':any(u['graph_exhausted'] for u in report['units'])})
++        samples,receipt=cache['documents'][k];all_samples.extend(samples);receipts.append(receipt)
++    result={'models':induce(world,all_samples),'documents':len(docs),'units':sum(r['units'] for r in receipts),
++            'samples':len(all_samples),'document_receipts':receipts}
++    cache['frontier']=(signature,result)
++    return deepcopy(result)
++
++
++def match_model(world,surface,roles,model):
++    """The same candidate role evidence serves projection and graph attention."""
++    if set(roles)!=set(model['role_requirements']):return None
++    form=surface_relation(world,surface,model['surface'],extended=True)
++    if not form:return None
++    evidence=[]
++    for role,expected in model['role_requirements'].items():
++        ref=roles[role]
++        if not isinstance(ref,Ref):return None
++        category=_category(world,ref) if ref.sort=='entity' else candidate_category(world,ref)
++        if category is None:
++            if model['status']=='hypothesis':return None
++            category=_mention_kind(world,ref) if ref.sort=='entity' else ref if ref.sort=='kind' else None
++            if category is None:return None
++        assumed=ref in world.entities and world.entities[ref].provisional
++        checks=[kind_evidence(world,category if assumed else ref,t,world.step) for t in expected]
++        if any(state is False for state,_ in checks):return None
++        if model['status']=='hypothesis' and not any(state is True for state,_ in checks):return None
++        evidence.extend({'role':role,'reference':encode(ref),'expected':t,'status':state,'proof':list(proof),
++                         'assumed_category':assumed} for t,(state,proof) in zip(expected,checks))
++    return {'model':model['id'],'surface_relation':form,'role_evidence':evidence,
++            'applicable':model['status']=='hypothesis' and all(r['status'] is True for r in evidence),'support_level':model['status'],'association_only':True,
++            'support_verified':False,'committed':False,'conditional_on_interpretation':True}
++
++
++def _contrast_result(seed,slot,alternatives,initial):
++    """Native arithmetic over alternative effects; keep divergent results open."""
++    from .quantities import calculate
++    values=set()
++    try:
++        for a in decode(alternatives):
++            if a['op']=='assign':v=a['value']
++            elif initial is None:return None
++            elif a['op']=='invert':
++                if type(initial) is not bool:return None
++                v=not initial
++            else:v=calculate(a['op'],initial,a['value'])
++            values.add(state_value(seed,slot,v))
++    except (Gap,ValueError,TypeError,ArithmeticError):return None
++    return next(iter(values)) if len(values)==1 else None
++
++
++def project(report, learned):
++    """Attach candidate models to existing native uses, with no proof roots.
++
++    Even agreeing associations are not occurrence, causation, or lexical
++    equivalence. Only an immediately preceding, unique state supplies an
++    initial value; no later observation is used as a prediction input.
++    """
++    world=report['consensus']['working_world'];units=report['units']
++    for dep in report['consensus'].get('operation_dependencies',()):
++        roles=decode(dep['roles']);matches=[]
++        if dep.get('status') in {'partial_operation_model','open_model_validation','operation_budget','open_operation_evidence'}:continue
++        if not isinstance(decode(dep['meaning']),Atom):continue
++        index=dep['unit'];before,broot=_rows(world,units[index-1]) if index else ({},None)
++        for model in learned['models']:
++            match=match_model(world,dep['surface'],roles,model)
++            if match is None:continue
++            candidates=[];conditional=[]
++            for row in model['outcomes']:
++                if model['status']!='hypothesis' or not row['covered'] or not row['alternatives']:continue
++                ref=roles[row['role']];slot=row['dimension'];initial=before.get((ref,slot))
++                candidates.append({'reference':encode(ref),'dimension':slot,'alternatives':row['alternatives']})
++                outcome=_contrast_result(world.seed,slot,row['alternatives'],initial)
++                if outcome is not None:
++                    conditional.append({'reference':encode(ref),'dimension':slot,'value':encode(outcome),
++                                        'initial':encode(initial),'initial_unit':index-1 if initial is not None else None,
++                                        'initial_meaning':encode(broot) if initial is not None else None})
++            relations=[encode(atom(r['predicate'],**{k:roles[v] for k,v in r['roles'].items()})) for r in model['relational_outcomes'] if model['status']=='hypothesis' and r['covered'] and r['direct_grounded'] and r['positive']>=2 and not r['negative']]
++            matches.append({**match,'candidate_effects':candidates,'candidate_relations':relations,
++                            'conditional_states':conditional,'source_observations':model['observations'],
++                            'question':model['question']})
++        if matches:dep['observational_hypotheses']=matches
++    return learned
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -784,6 +784,7 @@
+         if source_scope not in self.support_scopes and len(self.support_scopes)>=8:raise Gap('source_scope_budget')
+         if type(max_rounds) is not int or not 0<=max_rounds<=32 or type(max_candidates) is not int or not 0<=max_candidates<=256:raise Gap('invalid_acquisition_budget')
+         prior=self.support_scopes.get(source_scope,{})
++        if prior.get('ordinary_reading'):raise Gap('source_scope_policy_conflict')
+         merged={d['id']:d for d in prior.get('documents',[])}
+         for d in documents:
+             if d['id'] in merged and d!=merged[d['id']]:raise Gap('retained_source_changed')
+--- a/cemm_grounded/world.py
++++ b/cemm_grounded/world.py
+@@ -124,7 +124,7 @@
+         # share the complete map; public deepcopy still produces its own copy.
+         records=getattr(self,'decoding_records',None)
+         if records is not None:memo[id(records)]=records
+-        for field in ('_derived_binding_cache','_derived_binding_types','_derived_frontier_index'):
++        for field in ('_derived_binding_cache','_derived_binding_types','_derived_frontier_index','_reading_observations'):
+             cache=getattr(self,field,None)
+             if cache is not None:memo[id(cache)]=cache
+         # Native terms are recursively immutable. Share them inside speculative
+--- /dev/null
++++ b/tests/test_ordinary_reading_m122.py
+@@ -0,0 +1,152 @@
++"""Behavioral checks of ordinary-reading induction and source-owned reuse."""
++import tempfile
++import unittest
++from pathlib import Path
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import decode
++from cemm_grounded.world import Gap
++from cemm_grounded.meaning_graph import interaction_evidence
++
++A={'id':'a','text':'A box was closed. A child daxes the box. The box becomes open.'}
++B={'id':'b','text':'A bottle was closed. A person daxes the bottle. The bottle becomes open.'}
++FOIL={'id':'foil','text':'A bottle was closed. A person daxes the bottle. The bottle is closed.'}
++
++def reader(e,text=None,id=None):
++    r=ContinuousMeaning(e,situated=True,incremental=True,source_id=id)
++    if text is not None:r.append(text)
++    return r
++
++def train(r,docs,**kw):return r.read_and_learn(docs,acquire_explicit=False,**kw)['ordinary_reading']
++def deps(r):return r.inspect()['consensus']['operation_dependencies']
++def matches(r):return [m for d in deps(r) for m in d.get('observational_hypotheses',[])]
++def model(r,surface):return next(m for m in r.inspect()['consensus']['reading_induction']['models'] if m['surface']==surface)
++
++class OrdinaryReading(unittest.TestCase):
++    def test_reading_curve_and_native_prediction(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A box was closed. A teacher daxes the box.')
++            self.assertFalse(matches(r))
++            a=train(r,[A]);self.assertEqual(a['models'][0]['status'],'underdetermined')
++            self.assertTrue(all(not m['applicable'] and not m['conditional_states'] for m in matches(r)))
++            b=train(r,[B]);self.assertEqual(b['models'][0]['status'],'hypothesis')
++            self.assertEqual(b['samples'],2)
++            self.assertEqual(b['models'][0]['role_requirements'],{'object':['container','openable'],'subject':['person']})
++            self.assertEqual({v['op'] for v in b['models'][0]['outcomes'][0]['alternatives']},{'assign','invert'})
++            prediction=matches(r)[0];self.assertTrue(prediction['applicable'])
++            self.assertEqual(prediction['conditional_states'][0]['value'],True)
++            self.assertEqual(prediction['conditional_states'][0]['initial'],False)
++            self.assertTrue(prediction['association_only']);self.assertFalse(prediction['support_verified'])
++            self.assertEqual(r.ask('Is the box open?')['status'],'unknown')
++            self.assertNotIn(r.converse('Is the box open?')['status'],{'supported','probable'})
++            self.assertEqual(len(e.w.entities),0);self.assertEqual(len(e.w.events),0);self.assertEqual(len(e.w.claims),0)
++            self.assertNotIn('daxes',e.w.forms)
++            self.assertTrue(any(n.get('observed_associations') for n in r.learning_needs()))
++
++    def test_contradiction_removes_prediction_and_retraction_restores(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A box was closed. A teacher daxes the box.')
++            train(r,[A,B]);self.assertTrue(matches(r)[0]['conditional_states'])
++            c=train(r,[FOIL]);m=c['models'][0]
++            self.assertEqual(m['status'],'underdetermined');self.assertEqual(m['outcomes'][0]['observations'],3)
++            self.assertEqual(m['outcomes'][0]['alternatives'],[])
++            self.assertTrue(all(not x['conditional_states'] for x in matches(r)))
++            train(r,[A,B],replace=True);self.assertTrue(matches(r)[0]['conditional_states'])
++
++    def test_duplicate_text_does_not_count_twice(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A teacher daxes a box.')
++            a=train(r,[A,{**A,'id':'copy'}]);self.assertEqual(a['models'][0]['sample_count'],1)
++            self.assertEqual(a['models'][0]['status'],'underdetermined')
++
++    def test_no_input_or_divergent_start_keeps_outcome_open(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A teacher daxes a box.');train(r,[A,B])
++            self.assertTrue(matches(r));self.assertFalse(matches(r)[0]['conditional_states'])
++            r2=reader(e,'A box was open. A teacher daxes the box.')
++            self.assertTrue(matches(r2));self.assertFalse(matches(r2)[0]['conditional_states'])
++            self.assertFalse(matches(reader(e,'A person daxes a computer.')))
++
++    def test_scope_and_independent_identity_controls(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A teacher daxes a box.')
++            docs=[{'id':str(i),'text':t} for i,t in enumerate((
++                'A box was closed. A child might dax the box. The box becomes open.',
++                'A box was closed. A child did not dax the box. The box becomes open.',
++                'A box was closed. Does a child dax the box? The box becomes open.',
++                'A box was closed. A child daxes the box. A box is open.',
++                'A box was closed. A child daxes the box. The box might be open.',
++                'A box was closed. A child daxes the box. A person says the box is open.'))]
++            a=train(r,docs);self.assertEqual(a['samples'],0);self.assertEqual(a['models'],[])
++            train(r,[A,B],replace=True)
++            for text in ('A teacher might dax a box.','A teacher does not dax a box.','A teacher wants to dax a box.'):
++                s=reader(e,text);self.assertFalse(matches(s));self.assertNotIn(s.converse('Is the box open?')['status'],{'supported','probable'})
++
++    def test_persistence_and_correction_of_approved_collection(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            path=Path(tmp)/'reading.db'
++            with Engine(path,diagnostics=False) as e:
++                r=reader(e,'A box was closed. A teacher daxes the box.','target')
++                train(r,[A,B]);before=matches(r)[0]['model']
++                self.assertEqual(len(e.records),0)
++                refs=set(r.inspect()['scene_base'].entities)
++            with Engine(path,diagnostics=False) as e:
++                r=reader(e,id='target');self.assertEqual(matches(r)[0]['model'],before)
++                self.assertEqual(set(r.inspect()['scene_base'].entities),refs)
++                e.drop_support_scope('ordinary-reading');self.assertFalse(matches(r))
++                self.assertNotIn('reading_induction',r.inspect()['consensus'])
++                train(r,[A,B]);self.assertEqual(matches(r)[0]['model'],before)
++                train(r,[A],replace=True);self.assertEqual(model(r,'daxes')['status'],'underdetermined')
++
++    def test_post_relation_association_without_state_change(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A teacher glents a bottle.')
++            docs=[{'id':'a','text':'A child glents a box. The child has the box.'},
++                  {'id':'b','text':'A person glents a bottle. The person has the bottle.'}]
++            a=train(r,docs);m=a['models'][0];self.assertEqual(m['status'],'hypothesis')
++            self.assertEqual(m['relational_outcomes'][0]['paired_contrasts'],0)
++            self.assertTrue(matches(r)[0]['candidate_relations'])
++            self.assertNotIn(r.converse('Does the teacher have the bottle?')['status'],{'supported','probable'})
++
++    def test_intervening_operation_remains_competing_explanation(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A person bought a cup.')
++            a=train(r,[{'id':'context','text':'A person bought a cup. The person paid money. The person has the cup.'}])
++            self.assertEqual(a['samples'],1);m=a['models'][0]
++            self.assertEqual(m['status'],'underdetermined');self.assertEqual(m['confounded_samples'],1)
++            self.assertEqual(decode(m['observations'][0]['intervening'][0]['meaning']).op,'past')
++            self.assertTrue(matches(r));self.assertFalse(matches(r)[0]['candidate_relations'])
++
++    def test_provisional_roles_apply_reviewed_rule_without_proof(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A teacher daxes a container.')
++            r.acquire([{'id':'rule','text':'If a person daxes a container, the container becomes open.'}])
++            d=deps(r)[0];self.assertEqual(d['status'],'partial_operation_reuse')
++            self.assertTrue(d['hypothetical_role_evidence'])
++            self.assertTrue(any(a[1]=='open' and a[2] is True for a in d['rehearsal']['evaluated_effects']))
++            self.assertNotIn(r.converse('Is the container open?')['status'],{'supported','probable'})
++            self.assertNotEqual(deps(reader(e,'A person daxes a computer.'))[0]['status'],'partial_operation_reuse')
++
++    def test_graph_evidence_retains_original_native_roles(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A child is warm. A person is blue. A box was closed. He daxes the box.')
++            train(r,[A,B]);report=r.inspect();world=report['scene_base']
++            candidates=[decode(d['meaning']) for d in report['consensus']['operation_dependencies']]
++            observed=[row for node in candidates for row in interaction_evidence(world,node) if row.get('observational')]
++            self.assertEqual(len(observed),2)
++            self.assertTrue(all(row['applicable'] for row in observed))
++            subjects={next(v['reference']['name'] for v in row['role_evidence'] if v['role']=='subject') for row in observed}
++            self.assertEqual(len(subjects),2)
++            self.assertEqual(len({next(v['reference']['name'] for v in row['role_evidence'] if v['role']=='object') for row in observed}),1)
++            self.assertTrue(all(not row['asserted'] and not row['exclusive_domain'] for row in observed))
++
++    def test_learning_collection_is_explicit_and_budgeted(self):
++        with Engine(diagnostics=False) as e:
++            r=reader(e,'A teacher daxes a box.')
++            reader(e,A['text'],'passive-a');reader(e,B['text'],'passive-b')
++            self.assertFalse(matches(r))
++            train(r,[A]);self.assertRaises(Gap,train,r,[{**A,'text':'Different source.'}])
++            self.assertRaises(Gap,e.acquire_support,[B],source_scope='ordinary-reading')
++            self.assertRaises(Gap,train,r,[{'id':'long','text':'A box is blue. '*33}])
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/evaluation/ordinary_reading_m122.py
+@@ -0,0 +1,30 @@
++"""Replay the exact M121 supplementary-reading materials with ordinary induction.
++
++The fixture source is the archived M121 experiment (published excerpts and
++separate authored narratives). No expected answer is sent to the learner.
++"""
++import json,sys,tempfile,time
++from pathlib import Path
++from collections import Counter
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import encode
++from run_m119 import evidence_band,frozen_grade,runtime_hashes
++
++SOURCE=Path(sys.argv[1]);OUT=Path(sys.argv[2]);OUT.mkdir(parents=True,exist_ok=True)
++for name in ('dog_shadow','rabbit','spending'):
++    previous=json.loads((SOURCE/(name+'.json')).read_text());case=previous['case'];phases={};t0=time.monotonic()
++    with tempfile.TemporaryDirectory() as temp:
++        with Engine(Path(temp)/'reading.db',diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True,source_id='target');r.append(' '.join(case['paragraphs']))
++            for phase,docs in [('before',None),('published',previous['supplement_docs']),('narratives',previous['authored_narrative_docs'])]:
++                learned=r.read_and_learn(docs,max_rounds=16,max_candidates=192) if docs is not None else None
++                report=r.inspect();answers=[]
++                for q in case['questions']:
++                    strict=r.ask(q['text']);conv=r.converse(q['text']);lit=r._ask_probable(q['text'],report,strict) if strict['status']=='unknown' else strict
++                    answers.append({'question':q,'grade':frozen_grade(q,encode(lit)),'evidence':evidence_band(conv),'answer':encode(conv)})
++                phases[phase]={'answers':answers,'learning':encode(learned),'hypotheses_used':sum(len(x.get('observational_hypotheses',[])) for x in report['consensus']['operation_dependencies']),
++                    'durable_counts':{'entities':len(e.w.entities),'events':len(e.w.events),'claims':len(e.w.claims)}}
++                print(name,phase,Counter(x['grade'] for x in answers),[(m['surface'],m['status'],m['sample_count']) for m in (learned or {}).get('ordinary_reading',{}).get('models',[])],flush=True)
++            assert r.text==' '.join(case['paragraphs'])
++    (OUT/(name+'.json')).write_text(json.dumps(encode({'case':case,'phases':phases,'elapsed_seconds':time.monotonic()-t0,'runtime_hashes':runtime_hashes()}),indent=2)+'\n')
+--- /dev/null
++++ b/evaluation/ordinary_reading_control_m122.py
+@@ -0,0 +1,29 @@
++"""Capture the learning curve without injecting conditional rules or definitions."""
++import json, sys, tempfile
++from pathlib import Path
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import encode
++from run_m119 import runtime_hashes
++A={'id':'a','text':'A box was closed. A child daxes the box. The box becomes open.'}
++B={'id':'b','text':'A bottle was closed. A person daxes the bottle. The bottle becomes open.'}
++FOIL={'id':'foil','text':'A bottle was closed. A person daxes the bottle. The bottle is closed.'}
++result={'documents':[A,B,FOIL],'stages':{},'runtime_hashes':runtime_hashes()}
++with tempfile.TemporaryDirectory() as tmp:
++    path=Path(tmp)/'reading.db'
++    def snapshot(e,r):
++        c=r.inspect()['consensus']
++        return encode({'induction':c.get('reading_induction'), 'operations':c['operation_dependencies'],
++                       'strict_answer':r.ask('Is the box open?'), 'conversational_answer':r.converse('Is the box open?'),
++                       'durable_counts':{'entities':len(e.w.entities),'events':len(e.w.events),'claims':len(e.w.claims)}})
++    with Engine(path,diagnostics=False) as e:
++        r=ContinuousMeaning(e,situated=True,incremental=True,source_id='target');r.append('A box was closed. A teacher daxes the box.')
++        result['stages']['before']=snapshot(e,r)
++        for stage,docs,replace in [('one',[A],False),('two',[B],False),('contradiction',[FOIL],False),('corrected',[A,B],True)]:
++            r.read_and_learn(docs,replace=replace,acquire_explicit=False)
++            result['stages'][stage]=snapshot(e,r)
++    with Engine(path,diagnostics=False) as e:
++        r=ContinuousMeaning(e,situated=True,incremental=True,source_id='target')
++        result['stages']['reopened']=snapshot(e,r)
++        e.drop_support_scope('ordinary-reading');result['stages']['withdrawn']=snapshot(e,r)
++Path(sys.argv[1]).write_text(json.dumps(result,indent=2)+'\n')
+--- /dev/null
++++ b/evaluation/ordinary_reading_m122_inputs/dog_shadow.json
+@@ -0,0 +1,85 @@
++{
++  "case": {
++    "id": "dog_shadow",
++    "domain": "children's narrative",
++    "source": "https://www.gutenberg.org/files/49010/49010-h/49010-h.htm",
++    "source_title": "J. H. Stickney, \u00c6sop\u2019s Fables: The Dog and His Shadow",
++    "paragraphs": [
++      "A DOG once had a nice piece of meat for his dinner. Some say that it was stolen, but others, that it had been given him by a butcher, which we hope was the case.",
++      "Dogs like best to eat at home, and he went trotting along with the meat in his mouth, as happy as a king.",
++      "On the dog\u2019s way there was a stream with a plank across it. As the water was still and clear, he stopped to take a look at it. What should he see, as he gazed into its bright depths, but a dog as big as himself, looking up at him, and lo! the dog had meat in his mouth.",
++      "\u201cI\u2019ll try to get that,\u201d said he; \u201cthen with both mine and his what a feast I shall have!\u201d As quick as thought he snapped at the meat, but in doing so he had to open his mouth, and his own piece fell to the bottom of the stream.",
++      "Then he saw that the other dog had lost his piece, too. He went sadly home. In trying to grasp a shadow he lost his substance."
++    ],
++    "questions": [
++      {
++        "text": "Did the dog have meat?",
++        "expected": "supported",
++        "facet": "event"
++      },
++      {
++        "text": "Was the water clear?",
++        "expected": "supported",
++        "facet": "property"
++      },
++      {
++        "text": "Where did the meat fall?",
++        "expected": "binding",
++        "accept": [
++          "bottom of the stream",
++          "stream"
++        ],
++        "facet": "cross-sentence event"
++      },
++      {
++        "text": "Why did the dog open his mouth?",
++        "expected": "binding",
++        "accept": [
++          "snap",
++          "get the meat",
++          "catch the meat"
++        ],
++        "facet": "causal/intention"
++      },
++      {
++        "text": "Did the dog return home?",
++        "expected": "supported",
++        "facet": "event"
++      },
++      {
++        "text": "Did the dog have a blue collar?",
++        "expected": "unknown",
++        "facet": "unmentioned"
++      },
++      {
++        "text": "Was the meat definitely stolen?",
++        "expected": "unknown",
++        "facet": "reported uncertainty"
++      }
++    ]
++  },
++  "supplement_docs": [
++    {
++      "id": "https://www.gutenberg.org/cache/epub/13815/pg13815-images.html",
++      "text": "The Crow lifted up her head and began to caw her best, but the moment she opened her mouth the piece of cheese fell to the ground, only to be snapped up by Master Fox."
++    },
++    {
++      "id": "https://www.gutenberg.org/cache/epub/73630/pg73630-images.html",
++      "text": "She did not answer immediately, but took out a piece of black rye bread, which she had wrapped into her apron, broke it and gave him the larger piece."
++    },
++    {
++      "id": "https://dev.gutenberg.org/cache/epub/437/pg437-images.html",
++      "text": "I went over to him and showed him the bread. There were three pieces, and he took one\u2014the biggest and best one."
++    }
++  ],
++  "authored_narrative_docs": [
++    {
++      "id": "authored:portion-story",
++      "text": "A child had a piece of bread. The child ate the bread. A person had a piece of food. The person ate the food."
++    },
++    {
++      "id": "authored:portion-story2",
++      "text": "A girl had a piece of cake. The girl put the cake in a box. The piece fell to the floor."
++    }
++  ]
++}
+--- /dev/null
++++ b/evaluation/ordinary_reading_m122_inputs/rabbit.json
+@@ -0,0 +1,97 @@
++{
++  "case": {
++    "id": "rabbit",
++    "domain": "children's narrative/dialogue",
++    "source": "https://www.gutenberg.org/files/14838/14838-h/14838-h.htm",
++    "source_title": "Beatrix Potter, The Tale of Peter Rabbit (1902)",
++    "paragraphs": [
++      "Once upon a time there were four little Rabbits, and their names were\u2014 Flopsy, Mopsy, Cotton-tail, and Peter.",
++      "They lived with their Mother in a sand-bank, underneath the root of a very big fir-tree.",
++      "'Now my dears,' said old Mrs. Rabbit one morning, 'you may go into the fields or down the lane, but don't go into Mr. McGregor's garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.'",
++      "'Now run along, and don't get into mischief. I am going out.'",
++      "Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's. She bought a loaf of brown bread and five currant buns."
++    ],
++    "questions": [
++      {
++        "text": "How many rabbits were there?",
++        "expected": "binding",
++        "accept": [
++          "4",
++          "four"
++        ],
++        "facet": "quantity"
++      },
++      {
++        "text": "Where did the rabbits live?",
++        "expected": "binding",
++        "accept": [
++          "sand-bank",
++          "sand bank"
++        ],
++        "facet": "reference/location"
++      },
++      {
++        "text": "May Peter go into the garden?",
++        "expected": "denied",
++        "facet": "reported permission"
++      },
++      {
++        "text": "Did Mrs. Rabbit take a basket?",
++        "expected": "supported",
++        "facet": "event"
++      },
++      {
++        "text": "What did Mrs. Rabbit buy?",
++        "expected": "binding",
++        "accept": [
++          "bread",
++          "bun"
++        ],
++        "facet": "reference/event",
++        "all": true
++      },
++      {
++        "text": "Did Peter buy an umbrella?",
++        "expected": "unknown",
++        "facet": "wrong actor"
++      },
++      {
++        "text": "Was Peter wearing a green hat?",
++        "expected": "unknown",
++        "facet": "unmentioned"
++      }
++    ]
++  },
++  "supplement_docs": [
++    {
++      "id": "https://www.gutenberg.org/files/62748/62748-h/62748-h.htm",
++      "text": "She had bought the roll that very morning from the busy baker who kept a shop at the corner."
++    },
++    {
++      "id": "https://www.gutenberg.org/files/34549/34549-h/34549-h.htm",
++      "text": "My friend Jacques went into a baker's shop one day to buy a little cake which he had fancied in passing. He intended it for a child whose appetite was gone, and who could be coaxed to eat only by amusing him."
++    },
++    {
++      "id": "https://www.gutenberg.org/cache/epub/54006/pg54006-images.html",
++      "text": "She took the bread, and ate a mouthful. Then she slipped it into her pocket, and said, \u201cI\u2019ll eat it as I go along, granny.\u201d"
++    },
++    {
++      "id": "https://dev.gutenberg.org/cache/epub/437/pg437-images.html",
++      "text": "I went over to him and showed him the bread. There were three pieces, and he took one\u2014the biggest and best one."
++    }
++  ],
++  "authored_narrative_docs": [
++    {
++      "id": "authored:take-story",
++      "text": "A girl took a box. She had the box. A boy takes a cup. He has the cup."
++    },
++    {
++      "id": "authored:buy-story",
++      "text": "A child wants to buy a book. The child pays for the book. The child bought the book. The child has the book."
++    },
++    {
++      "id": "authored:buy-story2",
++      "text": "A person bought a cup. The person paid money. The person has the cup. A girl buys a bag. The girl pays money. The girl has the bag."
++    }
++  ]
++}
+--- /dev/null
++++ b/evaluation/ordinary_reading_m122_inputs/spending.json
+@@ -0,0 +1,82 @@
++{
++  "case": {
++    "id": "spending",
++    "domain": "practical financial education",
++    "source": "https://www.consumerfinance.gov/archive/blog/track-your-spending-with-this-easy-tool/",
++    "source_title": "CFPB, Track your spending with this easy tool (2019)",
++    "paragraphs": [
++      "It\u2019s important to distinguish your needs and obligations from your wants, and to set priorities when it comes to your budget. Obligations typically include things like a mortgage payment or rent, utilities, healthcare, and childcare.",
++      "Wants may be a little more difficult to identify. A want may be something like a gym membership, cable subscription, or buying coffee each morning rather than making it at home.",
++      "Once you\u2019ve broken down your spending habits by needs and obligations, as compared to wants, you can make more informed decisions about where you spend your money. Spending too much on wants? Try cutting back on some of those in the month ahead. Knowing what you spend on a monthly basis can help you prioritize so you can pay your bills on time, get control of your debt, and start saving for the future."
++    ],
++    "questions": [
++      {
++        "text": "Is rent an obligation?",
++        "expected": "supported",
++        "facet": "classification (typical)"
++      },
++      {
++        "text": "Can a gym membership be a want?",
++        "expected": "supported",
++        "facet": "modality"
++      },
++      {
++        "text": "Why should you distinguish wants from obligations?",
++        "expected": "binding",
++        "accept": [
++          "informed decisions",
++          "prioritize",
++          "spending decisions"
++        ],
++        "facet": "purpose/cross-paragraph"
++      },
++      {
++        "text": "What can you cut back on when spending too much?",
++        "expected": "binding",
++        "accept": [
++          "want"
++        ],
++        "facet": "action/reference"
++      },
++      {
++        "text": "Can tracking monthly spending help you pay bills on time?",
++        "expected": "supported",
++        "facet": "causal/modality"
++      },
++      {
++        "text": "Is the rent 500 dollars?",
++        "expected": "unknown",
++        "facet": "unmentioned quantity"
++      },
++      {
++        "text": "Is every gym membership an obligation?",
++        "expected": "unknown",
++        "facet": "scope/unsupported"
++      }
++    ]
++  },
++  "supplement_docs": [
++    {
++      "id": "https://consumer.gov/your-money/making-budget#what",
++      "text": "A budget is a plan you write down to decide how you\u2019ll spend your money each month. You might see that you can spend less money on some things and more money on other things. You also might see ways to save money."
++    },
++    {
++      "id": "https://consumer.gov/your-money/making-budget#bills",
++      "text": "Bills include things like rent, electricity, water, or telephone service. Expenses are things you spend money on, like food, gas, clothes, and entertainment."
++    },
++    {
++      "id": "https://consumer.gov/your-money/making-budget#use",
++      "text": "At the beginning of the month, make a plan for how you\u2019ll spend your money that month. Then each day, write down what you spent. At the end of the month, see if you spent what you planned. Use the information to help you plan the next month\u2019s budget."
++    }
++  ],
++  "authored_narrative_docs": [
++    {
++      "id": "authored:spending-story",
++      "text": "A person spends money on food. The person spent money on a book. The person wrote a list of expenses. The list helped the person plan."
++    },
++    {
++      "id": "authored:budget-story",
++      "text": "A child has money. The child pays a bill. The child spends less money on games. The child saves money."
++    }
++  ]
++}

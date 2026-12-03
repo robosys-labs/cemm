@@ -1,0 +1,22 @@
+[
+  {
+    "id": "water_tank",
+    "text": "A family stores water in a tank behind the house. The tank is full, but its lid is broken. When it rains, water enters through the opening.",
+    "question": "Where does the family store water?"
+  },
+  {
+    "id": "clinic",
+    "text": "A nurse placed a thermometer on a table. The patient was tired and thirsty. She gave him a cup of water before taking his temperature.",
+    "question": "What did the nurse give the patient?"
+  },
+  {
+    "id": "workshop",
+    "text": "A machine heats water in a metal container. The container is covered with a lid to keep the water warm. When the machine stops, the water slowly becomes cold.",
+    "question": "What does the machine heat?"
+  },
+  {
+    "id": "story",
+    "text": "A child carried a box to a room. Another child was sitting near the door. The first child opened the box and gave the other child a toy.",
+    "question": "What did the first child open?"
+  }
+]

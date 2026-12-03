@@ -1,0 +1,116 @@
+{
+  "scope": "Serial local three-fixture probe, three fresh-engine runs per fixture per version; not enterprise throughput or an equal-quality benchmark.",
+  "baseline": "exact delivered M112",
+  "runtime": "final M113",
+  "rows": [
+    {
+      "case": "known_partial",
+      "m112_read_ms": 86.03333399969415,
+      "m113_read_ms": 86.41666200037434,
+      "m112_questions_ms": 215.17981099987082,
+      "m113_questions_ms": 215.87446599914983,
+      "read_change_pct": 0.44555753317843116,
+      "questions_change_pct": 0.3228253598937414,
+      "m112_answers": [
+        {
+          "status": "supported",
+          "answer_status": null,
+          "evidence_level": "closed_agreement"
+        },
+        {
+          "status": "supported",
+          "answer_status": null,
+          "evidence_level": "partial_agreement"
+        }
+      ],
+      "m113_answers": [
+        {
+          "status": "supported",
+          "answer_status": null,
+          "evidence_level": "closed_agreement"
+        },
+        {
+          "status": "supported",
+          "answer_status": null,
+          "evidence_level": "partial_agreement"
+        }
+      ]
+    },
+    {
+      "case": "opaque_alternatives",
+      "m112_read_ms": 82.47984899935545,
+      "m113_read_ms": 67.93063599980087,
+      "m112_questions_ms": 1045.9789700007605,
+      "m113_questions_ms": 1025.1593980001417,
+      "read_change_pct": -17.639718277937533,
+      "questions_change_pct": -1.9904388709271692,
+      "m112_answers": [
+        {
+          "status": "supported",
+          "answer_status": null,
+          "evidence_level": "closed_agreement"
+        },
+        {
+          "status": "probable",
+          "answer_status": "supported",
+          "evidence_level": "conditional_hypothesis"
+        },
+        {
+          "status": "unknown",
+          "answer_status": null,
+          "evidence_level": "open"
+        }
+      ],
+      "m113_answers": [
+        {
+          "status": "supported",
+          "answer_status": null,
+          "evidence_level": "closed_agreement"
+        },
+        {
+          "status": "probable",
+          "answer_status": "supported",
+          "evidence_level": "conditional_hypothesis"
+        },
+        {
+          "status": "unknown",
+          "answer_status": null,
+          "evidence_level": "open"
+        }
+      ]
+    },
+    {
+      "case": "location_continuity",
+      "m112_read_ms": 236.0831709993363,
+      "m113_read_ms": 186.48819400004868,
+      "m112_questions_ms": 647.72325299964,
+      "m113_questions_ms": 446.4910710003096,
+      "read_change_pct": -21.00741733913216,
+      "questions_change_pct": -31.067617391750822,
+      "m112_answers": [
+        {
+          "status": "supported",
+          "answer_status": null,
+          "evidence_level": "closed_agreement"
+        },
+        {
+          "status": "probable",
+          "answer_status": "supported",
+          "evidence_level": "conditional_hypothesis"
+        }
+      ],
+      "m113_answers": [
+        {
+          "status": "supported",
+          "answer_status": null,
+          "evidence_level": "closed_agreement"
+        },
+        {
+          "status": "probable",
+          "answer_status": "supported",
+          "evidence_level": "conditional_hypothesis"
+        }
+      ]
+    }
+  ]
+}

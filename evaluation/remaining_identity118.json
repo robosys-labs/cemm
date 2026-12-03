@@ -1,0 +1,1894 @@
+[
+  {
+    "id": "unique_descriptor",
+    "source": "A child has a cup of water. The cup is blue.",
+    "entities": [
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:68c0884af41a352c10c7b9b60e87cc18",
+          "sort": "entity"
+        },
+        "kind": "child"
+      },
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:329f1b1212d85dcf8d306dfee5000fc5",
+          "sort": "entity"
+        },
+        "kind": "cup"
+      }
+    ],
+    "roots": [
+      {
+        "text": "A child has a cup of water.",
+        "alternatives": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "filled",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:329f1b1212d85dcf8d306dfee5000fc5",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:68c0884af41a352c10c7b9b60e87cc18",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "text": "The cup is blue.",
+        "alternatives": [
+          {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "color"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:329f1b1212d85dcf8d306dfee5000fc5",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "blue",
+                  "sort": "color"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "text": "Is the cup blue?",
+        "query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "color"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:329f1b1212d85dcf8d306dfee5000fc5",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Ref",
+                "name": "blue",
+                "sort": "color"
+              }
+            ]
+          ]
+        },
+        "answer": {
+          "question": "Is the cup blue?",
+          "support_verified": false,
+          "committed": false,
+          "status": "supported",
+          "evidence_level": "closed_agreement",
+          "referent": null,
+          "native_answer": {
+            "status": "supported",
+            "complete": true,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 4,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "color"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:329f1b1212d85dcf8d306dfee5000fc5",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "blue",
+                    "sort": "color"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": true,
+            "projection": {
+              "projection:4:3": {
+                "rule": "state_at_time",
+                "dependencies": [
+                  "scene:4:308"
+                ]
+              }
+            },
+            "trace": {
+              "scene:4:308": {
+                "source": "scene",
+                "text": "The cup is blue.",
+                "step": 4,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:1",
+                "interpretation": []
+              }
+            },
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 4
+          },
+          "source_units": [
+            1
+          ],
+          "grounding_dependencies": []
+        }
+      },
+      {
+        "text": "Is the cup of water blue?",
+        "query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "color"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:329f1b1212d85dcf8d306dfee5000fc5",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Ref",
+                "name": "blue",
+                "sort": "color"
+              }
+            ]
+          ]
+        },
+        "answer": {
+          "question": "Is the cup of water blue?",
+          "support_verified": false,
+          "committed": false,
+          "status": "supported",
+          "evidence_level": "closed_agreement",
+          "referent": null,
+          "native_answer": {
+            "status": "supported",
+            "complete": true,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 4,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "color"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:329f1b1212d85dcf8d306dfee5000fc5",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "blue",
+                    "sort": "color"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": true,
+            "projection": {
+              "projection:4:3": {
+                "rule": "state_at_time",
+                "dependencies": [
+                  "scene:4:308"
+                ]
+              }
+            },
+            "trace": {
+              "scene:4:308": {
+                "source": "scene",
+                "text": "The cup is blue.",
+                "step": 4,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:1",
+                "interpretation": []
+              }
+            },
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 4
+          },
+          "source_units": [
+            1
+          ],
+          "grounding_dependencies": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "duplicate_descriptor",
+    "source": "A child has a cup of water. A machine has a cup of water. The cup is blue.",
+    "entities": [
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:e23e69262abbb76c7962d7b5d4b1199c",
+          "sort": "entity"
+        },
+        "kind": "child"
+      },
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:5111bf09654fcd368b49cd655098059c",
+          "sort": "entity"
+        },
+        "kind": "cup"
+      },
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:a72dc914159de90dc35c467d14ebfa5f",
+          "sort": "entity"
+        },
+        "kind": "machine"
+      },
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:c90e21696a041bf5235f351cfa28f697",
+          "sort": "entity"
+        },
+        "kind": "cup"
+      }
+    ],
+    "roots": [
+      {
+        "text": "A child has a cup of water.",
+        "alternatives": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "filled",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:5111bf09654fcd368b49cd655098059c",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:e23e69262abbb76c7962d7b5d4b1199c",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "text": "A machine has a cup of water.",
+        "alternatives": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "filled",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:c90e21696a041bf5235f351cfa28f697",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:a72dc914159de90dc35c467d14ebfa5f",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "text": "The cup is blue.",
+        "alternatives": [
+          {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "color"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:5111bf09654fcd368b49cd655098059c",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "blue",
+                  "sort": "color"
+                }
+              ]
+            ]
+          },
+          {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "color"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:c90e21696a041bf5235f351cfa28f697",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "blue",
+                  "sort": "color"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "text": "Is the cup blue?",
+        "query": {
+          "error": "ambiguous_reference"
+        },
+        "answer": {
+          "question": "Is the cup blue?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "ambiguous_reference",
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        }
+      },
+      {
+        "text": "Is the cup of the child blue?",
+        "query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "color"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:5111bf09654fcd368b49cd655098059c",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Ref",
+                "name": "blue",
+                "sort": "color"
+              }
+            ]
+          ]
+        },
+        "answer": {
+          "question": "Is the cup of the child blue?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 6,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "color"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:5111bf09654fcd368b49cd655098059c",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "blue",
+                    "sort": "color"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          },
+          "query_meaning": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "color"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:5111bf09654fcd368b49cd655098059c",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "blue",
+                  "sort": "color"
+                }
+              ]
+            ]
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        }
+      },
+      {
+        "text": "Is the machine\u2019s cup blue?",
+        "query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "color"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:c90e21696a041bf5235f351cfa28f697",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Ref",
+                "name": "blue",
+                "sort": "color"
+              }
+            ]
+          ]
+        },
+        "answer": {
+          "question": "Is the machine\u2019s cup blue?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 6,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "color"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:c90e21696a041bf5235f351cfa28f697",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "blue",
+                    "sort": "color"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 6
+          },
+          "query_meaning": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "color"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:c90e21696a041bf5235f351cfa28f697",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "blue",
+                  "sort": "color"
+                }
+              ]
+            ]
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "independent_indefinite",
+    "source": "A child has a cup of water. A cup of water is blue.",
+    "entities": [
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:e443bf5a4a746c97c847c909833b421a",
+          "sort": "entity"
+        },
+        "kind": "child"
+      },
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:231ac0838d18cc20e290d4f19a215b69",
+          "sort": "entity"
+        },
+        "kind": "cup"
+      },
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:6bf308bd129338cc655d06f084c7285f",
+          "sort": "entity"
+        },
+        "kind": "cup"
+      }
+    ],
+    "roots": [
+      {
+        "text": "A child has a cup of water.",
+        "alternatives": [
+          {
+            "type": "Atom",
+            "predicate": "has",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "filled",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:231ac0838d18cc20e290d4f19a215b69",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:e443bf5a4a746c97c847c909833b421a",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "text": "A cup of water is blue.",
+        "alternatives": [
+          {
+            "type": "Form",
+            "op": "and",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "color"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Atom",
+                      "predicate": "filled",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Ref",
+                            "name": "water",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:mention:6bf308bd129338cc655d06f084c7285f",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "blue",
+                      "sort": "color"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "color"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:6bf308bd129338cc655d06f084c7285f",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "blue",
+                      "sort": "color"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          }
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "text": "Is the cup of water blue?",
+        "query": {
+          "error": "question_inversion_unresolved"
+        },
+        "answer": {
+          "question": "Is the cup of water blue?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved",
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      {
+        "text": "Does the child have a blue cup of water?",
+        "query": {
+          "type": "Form",
+          "op": "exists",
+          "args": [
+            {
+              "type": "Form",
+              "op": "and",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "has",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "filled",
+                        "roles": [
+                          [
+                            "content",
+                            {
+                              "type": "Ref",
+                              "name": "water",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Var",
+                              "name": "@situated:object.subject.subject",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:e443bf5a4a746c97c847c909833b421a",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "state",
+                  "roles": [
+                    [
+                      "dimension",
+                      "color"
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Var",
+                        "name": "@situated:object.subject.subject",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Ref",
+                        "name": "blue",
+                        "sort": "color"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": {
+            "type": "Var",
+            "name": "@situated:object.subject.subject",
+            "sort": "entity"
+          },
+          "domain": {
+            "type": "Ref",
+            "name": "cup",
+            "sort": "kind"
+          }
+        },
+        "answer": {
+          "question": "Does the child have a blue cup of water?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 7,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "and",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "has",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "filled",
+                            "roles": [
+                              [
+                                "content",
+                                {
+                                  "type": "Ref",
+                                  "name": "water",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Var",
+                                  "name": "@situated:object.subject.subject",
+                                  "sort": "entity"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:mention:e443bf5a4a746c97c847c909833b421a",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "state",
+                      "roles": [
+                        [
+                          "dimension",
+                          "color"
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:object.subject.subject",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "value",
+                          {
+                            "type": "Ref",
+                            "name": "blue",
+                            "sort": "color"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:object.subject.subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "cup",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 5
+          },
+          "query_meaning": {
+            "type": "Form",
+            "op": "exists",
+            "args": [
+              {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "has",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Atom",
+                          "predicate": "filled",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Ref",
+                                "name": "water",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Var",
+                                "name": "@situated:object.subject.subject",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:mention:e443bf5a4a746c97c847c909833b421a",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "color"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Var",
+                          "name": "@situated:object.subject.subject",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "blue",
+                          "sort": "color"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            "var": {
+              "type": "Var",
+              "name": "@situated:object.subject.subject",
+              "sort": "entity"
+            },
+            "domain": {
+              "type": "Ref",
+              "name": "cup",
+              "sort": "kind"
+            }
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "compound_kind",
+    "source": "A child has a blue box. The box is warm.",
+    "entities": [
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:77fc7cd078baa8999ec3c15d1d744823",
+          "sort": "entity"
+        },
+        "kind": "child"
+      },
+      {
+        "ref": {
+          "type": "Ref",
+          "name": "scene:mention:997c2ec0f91ceb50e6043887d1e7992b",
+          "sort": "entity"
+        },
+        "kind": "blue box"
+      }
+    ],
+    "roots": [
+      {
+        "text": "A child has a blue box.",
+        "alternatives": [
+          {
+            "type": "Form",
+            "op": "and",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "has",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:997c2ec0f91ceb50e6043887d1e7992b",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:77fc7cd078baa8999ec3c15d1d744823",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "color"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:997c2ec0f91ceb50e6043887d1e7992b",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "blue",
+                      "sort": "color"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          }
+        ]
+      },
+      {
+        "text": "The box is warm.",
+        "alternatives": [
+          {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "thermal_level"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:997c2ec0f91ceb50e6043887d1e7992b",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "warm",
+                  "sort": "thermal_level"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "text": "Is the box blue?",
+        "query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "color"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:997c2ec0f91ceb50e6043887d1e7992b",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Ref",
+                "name": "blue",
+                "sort": "color"
+              }
+            ]
+          ]
+        },
+        "answer": {
+          "question": "Is the box blue?",
+          "support_verified": false,
+          "committed": false,
+          "status": "supported",
+          "evidence_level": "closed_agreement",
+          "referent": null,
+          "native_answer": {
+            "status": "supported",
+            "complete": true,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 6,
+              "writes": 2,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "color"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:997c2ec0f91ceb50e6043887d1e7992b",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "blue",
+                    "sort": "color"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": true,
+            "projection": {
+              "projection:4:3": {
+                "rule": "state_at_time",
+                "dependencies": [
+                  "scene:3:309"
+                ]
+              }
+            },
+            "trace": {
+              "scene:3:309": {
+                "source": "scene",
+                "text": "A child has a blue box.",
+                "step": 3,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:0",
+                "interpretation": []
+              }
+            },
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 4
+          },
+          "source_units": [
+            0
+          ],
+          "grounding_dependencies": []
+        }
+      },
+      {
+        "text": "Is the box warm?",
+        "query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "thermal_level"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:997c2ec0f91ceb50e6043887d1e7992b",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Ref",
+                "name": "warm",
+                "sort": "thermal_level"
+              }
+            ]
+          ]
+        },
+        "answer": {
+          "question": "Is the box warm?",
+          "support_verified": false,
+          "committed": false,
+          "status": "supported",
+          "evidence_level": "closed_agreement",
+          "referent": null,
+          "native_answer": {
+            "status": "supported",
+            "complete": true,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 6,
+              "writes": 2,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:997c2ec0f91ceb50e6043887d1e7992b",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": true,
+            "projection": {
+              "projection:4:13": {
+                "rule": "state_at_time",
+                "dependencies": [
+                  "scene:4:310"
+                ]
+              }
+            },
+            "trace": {
+              "scene:4:310": {
+                "source": "scene",
+                "text": "The box is warm.",
+                "step": 4,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:1",
+                "interpretation": []
+              }
+            },
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 4
+          },
+          "source_units": [
+            1
+          ],
+          "grounding_dependencies": []
+        }
+      },
+      {
+        "text": "Does the child have a warm blue box?",
+        "query": {
+          "type": "Form",
+          "op": "exists",
+          "args": [
+            {
+              "type": "Form",
+              "op": "and",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "has",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Var",
+                        "name": "@situated:object.subject.subject",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:77fc7cd078baa8999ec3c15d1d744823",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "state",
+                  "roles": [
+                    [
+                      "dimension",
+                      "thermal_level"
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Var",
+                        "name": "@situated:object.subject.subject",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Ref",
+                        "name": "warm",
+                        "sort": "thermal_level"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "state",
+                  "roles": [
+                    [
+                      "dimension",
+                      "color"
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Var",
+                        "name": "@situated:object.subject.subject",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Ref",
+                        "name": "blue",
+                        "sort": "color"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": {
+            "type": "Var",
+            "name": "@situated:object.subject.subject",
+            "sort": "entity"
+          },
+          "domain": {
+            "type": "Ref",
+            "name": "box",
+            "sort": "kind"
+          }
+        },
+        "answer": {
+          "question": "Does the child have a warm blue box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "supported",
+          "evidence_level": "closed_agreement",
+          "referent": null,
+          "native_answer": {
+            "status": "supported",
+            "complete": true,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 6,
+              "writes": 2,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "and",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "has",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@situated:object.subject.subject",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:mention:77fc7cd078baa8999ec3c15d1d744823",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "state",
+                      "roles": [
+                        [
+                          "dimension",
+                          "thermal_level"
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:object.subject.subject",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "value",
+                          {
+                            "type": "Ref",
+                            "name": "warm",
+                            "sort": "thermal_level"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "state",
+                      "roles": [
+                        [
+                          "dimension",
+                          "color"
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:object.subject.subject",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "value",
+                          {
+                            "type": "Ref",
+                            "name": "blue",
+                            "sort": "color"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:object.subject.subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": true,
+            "projection": {
+              "projection:4:13": {
+                "rule": "state_at_time",
+                "dependencies": [
+                  "scene:4:310"
+                ]
+              },
+              "projection:4:2": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:3:308"
+                ]
+              },
+              "projection:4:25": {
+                "rule": "taxonomy_transitivity",
+                "dependencies": [
+                  "scene:2:306"
+                ]
+              },
+              "projection:4:3": {
+                "rule": "state_at_time",
+                "dependencies": [
+                  "scene:3:309"
+                ]
+              }
+            },
+            "trace": {
+              "scene:3:309": {
+                "source": "scene",
+                "text": "A child has a blue box.",
+                "step": 3,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:0",
+                "interpretation": []
+              },
+              "scene:2:306": {
+                "source": "scene",
+                "text": "A child has a blue box.",
+                "step": 2,
+                "phase": 0,
+                "rule": "introduce_entity",
+                "dependencies": [],
+                "input": "hypothetical:situation:0:14",
+                "interpretation": []
+              },
+              "scene:3:308": {
+                "source": "scene",
+                "text": "A child has a blue box.",
+                "step": 3,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:0",
+                "interpretation": []
+              },
+              "scene:4:310": {
+                "source": "scene",
+                "text": "The box is warm.",
+                "step": 4,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:1",
+                "interpretation": []
+              }
+            },
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 4
+          },
+          "source_units": [
+            0,
+            1
+          ],
+          "grounding_dependencies": []
+        }
+      }
+    ]
+  }
+]

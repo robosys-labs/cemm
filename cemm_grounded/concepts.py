@@ -442,7 +442,7 @@ def settle_models(world, bound, read, overlay, *, rounds, inferences, max_rounds
                        'writes':[{'subject':encode(r),'dimension':s,'value':encode(v),'basis':b,'models':proposed[r,s][v]} for r,s,v,b in changes]})
 
 
-def simulate_sequence(world, actions, *, participants=None, initial=(), max_steps=32, learned=False, max_rounds=16, question_budget=1, model_groups=None, observed_model=None):
+def simulate_sequence(world, actions, *, participants=None, initial=(), max_steps=32, learned=False, max_rounds=16, question_budget=1, model_groups=None, observed_model=None, open_action_subtypes=False, open_action_variants=False, open_action_morphology=False):
     """Compose native transitions over an isolated, explicit possible world.
 
     Categories license typed scenario participants, never actual witnesses.
@@ -456,6 +456,7 @@ def simulate_sequence(world, actions, *, participants=None, initial=(), max_step
     from .reasoning import free_vars, semantic_key, WorkLimit
     from .world import Gap
     if type(max_steps) is not int or not 1<=max_steps<=64:raise Gap('simulation_budget')
+    if any(type(v) is not bool for v in (open_action_subtypes,open_action_variants,open_action_morphology)):raise Gap('simulation_open_action_policy')
     if type(learned) is not bool or type(max_rounds) is not int or not 1<=max_rounds<=32 or type(question_budget) is not int or not 0<=question_budget<=16:raise Gap('simulation_budget')
     if not isinstance(actions,(list,tuple)) or not (0 if learned else 1)<=len(actions)<=max_steps:raise Gap('simulation_budget')
     if observed_model is not None and (not isinstance(observed_model,str) or len(observed_model)!=64 or len(actions)!=1 or learned or not isinstance(actions[0],Atom) or actions[0].predicate!='unresolved_action'):
@@ -537,7 +538,13 @@ def simulate_sequence(world, actions, *, participants=None, initial=(), max_step
         node=bind(source);spec=trial.seed['frames'].get(node.predicate)
         if node.predicate=='unresolved_action':
             category_map={forward[decode(c['participant'])]:decode(c['kind']) for c in categories}
-            result=(rehearse_open_action(world,node,category_map,read,trial) if observed_model is None else
+            if open_action_subtypes:
+                # A retained entity already has a native type graph. Preserve
+                # that identity and its source proofs instead of replacing it
+                # by an arbitrary category or inventing another participant.
+                category_map.update({ref:ref for _,ref in node.roles
+                                     if isinstance(ref,Ref) and ref in world.entities})
+            result=(rehearse_open_action(world,node,category_map,read,trial,subtypes=open_action_subtypes,variants=open_action_variants,morphology=open_action_morphology) if observed_model is None else
                     rehearse_observed_action(world,node,category_map,read,trial,observed_model));result['step']=index
             if result.get('modeled_status')=='compatible':
                 # The explicitly described effects are known predictions; all
@@ -578,7 +585,7 @@ def simulate_sequence(world, actions, *, participants=None, initial=(), max_step
                     'uncertain_addresses':[{'subject':encode(ref),'dimension':slot} for ref,slot in sorted(invalidated,key=str) if (ref,slot) not in overlay]})
 
 
-def rehearse_open_action(world, source, categories, read, trial):
+def rehearse_open_action(world, source, categories, read, trial, *, subtypes=False, variants=False, morphology=False):
     """Evaluate only the explicitly described outcomes of a hypothetical action.
 
     Source rules are not lexical lessons. The exact participant assignment is
@@ -590,6 +597,8 @@ def rehearse_open_action(world, source, categories, read, trial):
     from .transitions import validated_writes, actual_instance
     from .world import Gap
     if not verify_transitions(world)['valid']:raise Gap('simulation_source_audit_failed')
+    from .acquisition import surface_relation
+    from .reasoning import semantic_key
     roles=dict(source.roles);surface=roles.pop('surface',None)
     result={'meaning':encode(source),'status':'underdetermined','actual_occurrence':False,'committed':False,
             'complete':False,'mode':'described_action','evaluated_effects':[],'conditional_conclusions':[],
@@ -597,8 +606,27 @@ def rehearse_open_action(world, source, categories, read, trial):
             'assumption_scope':'explicit hypothetical occurrence; matching sources are applied under a shared-sense assumption, not lexical equivalence'}
     if not isinstance(surface,str) or set(roles) not in ({'subject'},{'subject','object'}) or len(set(roles.values()))!=len(roles):return result
     if any(ref not in categories or not actual_instance(trial,ref) for ref in roles.values()):return result
-    matches=[m for m in action_rules(world) if m['surface']==surface and m['roles']=={k:categories[v] for k,v in roles.items()}]
+    from .relational import kind_evidence
+    matches=[];matches_evidence={}
+    for m in action_rules(world):
+        relation=surface_relation(world,surface,m['surface'],extended=morphology) if variants else None
+        form_match='exact_surface' if m['surface']==surface else relation['relation'] if relation else None
+        if not form_match or set(m['roles'])!=set(roles):continue
+        evidence={};actual={k:categories[v] for k,v in roles.items()}
+        for k,expected in m['roles'].items():
+            if actual[k]==expected:evidence[k]=()
+            elif subtypes:
+                state,proof=kind_evidence(world,actual[k],expected.name,world.step)
+                if state is not True:break
+                evidence[k]=proof
+            else:break
+        else:
+            matches.append(m);matches_evidence[m['id']]=(form_match,evidence,relation or {'relation':'exact_surface','evidence':[],'reviewed':True})
     if not matches:return result
+    if subtypes or variants:
+        result['assumption_scope']='explicit hypothetical occurrence; matched source roles (including proven subtypes) and regular form candidates assume a shared sense, not lexical equivalence'
+        result['matched_models']=[m['id'] for m in matches]
+
     # Explicitly supplied trigger is hypothetical evidence, never a source fact.
     roots=[];by_id={};assumption=Root('open-action:assumption','hypothetical','assumed described action',source,'assumption')
     for m in matches:
@@ -611,17 +639,21 @@ def rehearse_open_action(world, source, categories, read, trial):
         content=trial.normalize(bind(m['result']));root=Root(m['id'],world.source,world.traces[m['id']].text,Form('if',(source,content)),'assumption')
         roots.append(root);by_id[root.id]=(m,mapping,content)
     reasoner=Reasoner([*roots,assumption],max_work=4096,hypothetical=True)
-    proposals={};conclusions={};receipts=[]
+    proposals={};conclusions={};relations={};receipts=[]
     for root in roots:
         m,mapping,content=by_id[root.id];proof=reasoner.query(content)
         verified=bool(proof.proof) and all(reasoner.verify(p) for p in proof.proof)
         receipts.append({'model':root.id,'meaning':encode(m['meaning']),'binding':encode(tuple(mapping.items())),
                          'proof':encode(proof.proof),'proof_verified':verified,'proof_status':proof.status,
-                         'source_trace':world.explain_trace(m['dependencies'])})
+                         'source_trace':world.explain_trace(tuple(dict.fromkeys((*m['dependencies'],*(t for proof in matches_evidence[m['id']][1].values() for t in proof))))),
+                         **({'surface_match':matches_evidence[m['id']][0],
+                             'surface_relation':matches_evidence[m['id']][2],
+                             'role_type_evidence':{k:list(v) for k,v in matches_evidence[m['id']][1].items()}} if subtypes or variants else {})})
         if proof.status=='conflict':
             result.update(status='disputed',effect_gap='competing_action_results',source_models=receipts);return result
         if proof.status!='supported' or not proof.complete or not verified:
             result.update(effect_gap='unverified_action_consequence',source_models=receipts);return result
+        if m['mode']=='relation':relations[semantic_key(content)]=content
         for ref,slot,value in m['rows']:
             address=(mapping[ref],slot)
             target=proposals if m['mode']=='transition' else conclusions
@@ -635,6 +667,7 @@ def rehearse_open_action(world, source, categories, read, trial):
     except Gap as exc:result.update(status='incompatible',effect_gap=str(exc));return result
     result.update(modeled_status='compatible',evaluated_effects=encode(writes),
                   conditional_conclusions=encode([(r,s,next(iter(v))) for (r,s),v in conclusions.items()]),
+                  conditional_relations=encode(list(relations.values())),
                   effect_gap='unmodeled_action_footprint',question='What other states or resources can this action change?')
     return result
 
@@ -965,18 +998,47 @@ def action_rule_parts(node):
     # Keep the result within the original participant roles, not an unbound
     # third entity or a quantifier whose witness would be fabricated.
     if not set(references(result))<=set(roles.values()):return None
-    # A single consequence has one explicit bearer reference. Separate
-    # source rules may accumulate effects; do not conflate a second
-    # indefinite noun in a conjunction with the first definite participant.
-    if not isinstance(result,Atom) and not (isinstance(result,Form) and result.op=='not' and isinstance(result.args[0],Atom) and result.args[0].predicate=='state'):return None
+    # Each independently owned result is retained separately. The existing
+    # per-kind reference markers cannot distinguish repeated indefinites in
+    # different conjuncts; do not use them to invent a shared witness.
+    if not isinstance(result,Atom) and not (isinstance(result,Form) and result.op=='not' and isinstance(result.args[0],Atom)):return None
     return guard,result
+
+
+def _relational_action_result(world,node,at):
+    """Typed source consequences that are descriptions, never state writes."""
+    from .relational import contract,kind_evidence,description_report
+    from .transitions import role_types
+    if isinstance(node,Form):
+        if node.op=='and':
+            parts=[_relational_action_result(world,v,at) for v in node.args]
+            return tuple(dict.fromkeys(t for proof in parts for t in proof)) if all(p is not None for p in parts) else None
+        if node.op=='not' and isinstance(node.args[0],Atom):return _relational_action_result(world,node.args[0],at)
+        return None
+    if not isinstance(node,Atom):return None
+    roles=dict(node.roles);spec=world.seed['frames'].get(node.predicate)
+    native=contract(world,node)
+    if node.predicate=='has':expected={'subject':'entity','object':'entity'}
+    elif node.predicate=='in':expected={'subject':'entity','object':'place'}
+    elif spec and spec.get('stative'):expected=role_types(spec)
+    elif native:
+        status,proof,_=description_report(world,node,at)
+        return proof if status is True else None
+    else:return None
+    if set(roles)!=set(expected):return None
+    dependencies=[]
+    for role,kind in expected.items():
+        status,proof=kind_evidence(world,roles[role],kind,at)
+        if status is not True:return None
+        dependencies.extend(proof)
+    return tuple(dict.fromkeys(dependencies))
 
 
 def action_rules(world, at=None):
     """Auditable conditional evidence over exact, still-open action handles.
 
-    Only direct state conclusions or explicit native result assignments are
-    supported in this profile. All other descriptions stay learning targets.
+    Direct state results and independently typed relational consequences use
+    the same source receipt. Relations never become executable assignments.
     """
     from .transitions import state_rows, state_value, result_assignments
     from .relational import kind_evidence, description_report
@@ -1002,7 +1064,11 @@ def action_rules(world, at=None):
             deps.extend(proof)
             rows=assignments(result);mode='transition'
             if rows is None:rows=state_rows(result);mode='inference'
-            if not rows or len(rows)>32 or any(r not in roles.values() for r,_,_ in rows):continue
+            if rows is None:
+                relational=_relational_action_result(world,result,at)
+                if relational is None:continue
+                deps.extend(relational);rows=();mode='relation'
+            if len(rows)>32 or any(r not in roles.values() for r,_,_ in rows):continue
             try:rows=tuple((r,slot,state_value(world.seed,slot,v)) for r,slot,v in rows)
             except (Gap,ValueError,TypeError,ArithmeticError):continue
             if len({(r,slot) for r,slot,_ in rows})!=len(rows):continue
@@ -1030,7 +1096,9 @@ def action_model_profile(world, surface):
                 address=(role_for[ref],slot);outcomes.setdefault(address,set()).add(value)
                 if m['mode']=='transition':writes.setdefault(address,set()).add(value)
         candidates=[]
-        disputed=any(len(v)>1 for v in outcomes.values())
+        from .reasoning import negate,semantic_key
+        relational={semantic_key(m['result']) for m in models if m['mode']=='relation'}
+        disputed=any(len(v)>1 for v in outcomes.values()) or any(semantic_key(negate(m['result'])) in relational for m in models if m['mode']=='relation')
         if writes and not disputed:
             required={(r,s,next(iter(v))) for (r,s),v in writes.items()}
             for frame,options in (contract_action_options(world,roles) or {}).items():
@@ -1043,10 +1111,73 @@ def action_model_profile(world, surface):
                         'native_guards':spec.get('guards',[])})
         out.append({'surface':surface,'roles':encode(roles),'status':'disputed' if disputed else 'partially_grounded',
                     'models':[{'id':m['id'],'meaning':encode(m['meaning']),'mode':m['mode'],'outcomes':encode(m['rows']),
+                               **({'conditional_relation':encode(m['result'])} if m['mode']=='relation' else {}),
                                'source_trace':world.explain_trace(m['dependencies'])} for m in models],
                     'candidate_contracts':candidates,'lexically_resolved':False,
                     'scope':'exact role categories; shared sense across sources is a hypothesis'})
     return out+observational_models(world,surface)
+
+
+def related_action_forms(left,right,*,extended=False):
+    """Conservative regular morphology hypothesis, never a lexical lesson."""
+    from .acquisition import regular_forms
+    if left==right:return 'exact_surface'
+    def bases(word):
+        possible={word,word[:-1],word[:-2],word[:-3]+'y'}
+        return {b for b in possible if b and b.isalpha() and word in {f for f,_ in regular_forms(b)}}
+    regular=bases(left)&bases(right)
+    if not extended:return 'regular_form_candidate' if len(regular)==1 else None
+    # More permissive inflection *hypotheses*, never lexical aliases. Do
+    # not extend the reviewed regular_forms() acquisition contract, and do
+    # not select one shared base when several are possible.
+    from .operation_roles import surface_bases
+    matches=surface_bases(left)&surface_bases(right)
+    return ('regular_form_candidate' if matches==regular else 'inflection_candidate') if len(matches)==1 else None
+
+
+def behavior_comparisons(world,surface,*,rules=None):
+    """Compare explicit source expectations with bounded observation windows.
+
+    This is a comparison of retained reports, not a verified occurrence or
+    causal identification. No mutation, alias, or state assignment is made.
+    """
+    from .acquisition import observation_samples,surface_relation
+    from .audit import verify_transitions
+    from .world import Gap
+    rules=list(action_rules(world)) if rules is None else rules
+    relevant=[(m,surface_relation(world,surface,m['surface'],extended=False)) for m in rules if m['rows']]
+    relevant=[(m,link) for m,link in relevant if link]
+    if not relevant:return []
+    if not verify_transitions(world)['valid']:raise Gap('action_model_source_audit_failed')
+    out=[]
+    for sample in observation_samples(world,surface):
+        if sample['ambiguous_window']:continue
+        matches=[(m,link) for m,link in relevant if m['roles']==sample['types']]
+        if not matches:continue
+        expected={}
+        for m,link in matches:
+            for ref,slot,value in m['rows']:
+                role=next(k for k,v in m['roles'].items() if v==ref)
+                expected.setdefault((role,slot),{}).setdefault(value,[]).append(m['id'])
+        checks=[];states=set()
+        for (role,slot),values in sorted(expected.items()):
+            observed=sample['rows'].get((role,slot));status='needs_observation'
+            if len(values)>1:status='disputed_sources'
+            elif observed is not None:status='consistent' if observed[1] in values else 'discrepancy'
+            states.add(status)
+            checks.append({'role':role,'dimension':slot,'expected':[{'value':encode(v),'sources':ids} for v,ids in values.items()],
+                           'before':encode(observed[0]) if observed else None,'after':encode(observed[1]) if observed else None,
+                           'observation_traces':list(observed[2]+observed[3]) if observed else [],'status':status})
+        status=next(s for s in ('disputed_sources','discrepancy','needs_observation','consistent') if s in states)
+        out.append({'surface':surface,'input':world.traces[sample['trace']].input_id,'report_trace':sample['trace'],
+                    'status':status,'roles':encode(sample['types']),'checks':checks,
+                    'source_forms':sorted({m['surface'] for m,_ in matches}),
+                    'form_scope':('exact_surface' if all(link['relation']=='exact_surface' for _,link in matches) else
+                                  'reviewed_paradigm' if all(link['reviewed'] for _,link in matches) else 'regular_form_candidate'),
+                    'surface_relations':[{'source_surface':m['surface'],**link} for m,link in matches],
+                    'source_trace':world.explain_trace(tuple(dict.fromkeys(t for m,_ in matches for t in m['dependencies']))),
+                    'actual_occurrence_verified':False,'causal_law':False,'committed':False})
+    return out
 
 
 def retainable(world, node, at=None):
@@ -1056,7 +1187,7 @@ def retainable(world, node, at=None):
     manufactured or replayed out of chronological order.
     """
     from .reasoning import free_vars
-    if world.chronological:return observation_roles(world,node,world.step if at is None else at) is not None
+    if world.chronological and action_rule_parts(node) is None:return observation_roles(world,node,world.step if at is None else at) is not None
     if free_vars(node):return False
     def safe(n):
         if isinstance(n,Ref):return n.sort not in {'entity','event','agent','situation'}
@@ -1167,6 +1298,307 @@ def classification_closure(world, at, graph):
         if not changed:break
 
 
+
+def binding_roles(world,node,step):
+    """Native typed operands of a finite frontier, including scoped frames.
+
+    This profile deliberately excludes fresh witnesses, quantifiers and nested
+    effect-valued frame arguments. Scope itself is preserved, never projected
+    into its children by this function.
+    """
+    from .reasoning import free_vars
+    from .transitions import role_types,role_shape
+    def references(n):
+        if isinstance(n,Ref):
+            if n.sort=='entity':
+                e=world.entities.get(n)
+                if not e or e.provisional or world.traces[e.introduction].step>=step:return False
+            return n.sort not in {'event','situation'}
+        if isinstance(n,Atom):return all(references(v) for _,v in n.roles)
+        if isinstance(n,Form):return n.var is None and all(references(v) for v in n.args) and references(n.domain)
+        return True
+    if free_vars(node) or not references(node):return None
+    result=[]
+    for a in atoms(node):
+        spec=world.seed['frames'].get(a.predicate)
+        if not spec:continue
+        roles=dict(a.roles);types=role_types(spec)
+        if (not role_shape(spec,roles) or any(roles[x]==roles[y] for x,y in spec.get('distinct',()) if x in roles and y in roles)
+                or any(r not in types or not isinstance(v,Ref) or v.sort!='entity' for r,v in roles.items())):return None
+        result.extend((v,types[r]) for r,v in roles.items())
+    return tuple(dict.fromkeys(result)) or None
+
+
+def binding_alternatives(world,detail,step):
+    """Validate the original finite substitution frontier and complete roots.
+
+    The local graph where binding failed is not necessarily the source root.
+    Every stored root must contain the exact instantiated local graph; no new
+    witness, unenumerated binding, or scope erasure can license recovery.
+    """
+    from .reasoning import free_vars,substitute,semantic_key
+    from .grounding import digest
+    if type(detail.get('occurrence')) is not bool or detail.get('exhausted') is not False or detail.get('resolution_status')!='ambiguous':return ()
+    raw=decode(detail.get('meaning'));alternatives=detail.get('alternatives',[]);domains=detail.get('domains',[])
+    if not isinstance(raw,(Atom,Form)) or not 2<=len(alternatives)<=64 or not 1<=len(domains)<=8:return ()
+    if digest({k:detail[k] for k in ('meaning','domains','input')})!=detail.get('target'):return ()
+    choices={}
+    for d in domains:
+        v=decode(d['variable']);rows={}
+        for item in d['domain']:
+            ref=decode(item['ref']);ent=world.entities.get(ref)
+            if not ent or ent.provisional or ent.introduction!=item['introduced_by'] or world.traces[ent.introduction].step>=step:return ()
+            rows[ref.name]=ref
+        choices[v]=rows
+    if free_vars(raw)!=set(choices):return ()
+    roots=detail.get('source_roots')
+    if roots is not None and (not isinstance(roots,list) or len(roots)!=len(alternatives)):return ()
+    def contains(root,node):
+        if root==node:return True
+        if isinstance(root,Atom):return any(contains(v,node) for _,v in root.roles)
+        if isinstance(root,Form):return any(contains(v,node) for v in root.args) or contains(root.domain,node)
+        return False
+    seen=set();out=[]
+    for index,item in enumerate(alternatives):
+        bindings=item['bindings']
+        if set(bindings)!={v.name for v in choices}:return ()
+        if any(bindings[v.name] not in rows for v,rows in choices.items()):return ()
+        node=decode(item['meaning'])
+        if substitute(raw,{v:rows[bindings[v.name]] for v,rows in choices.items()})!=node or not binding_roles(world,node,step):return ()
+        root=decode(roots[index]['meaning']) if roots is not None else node
+        if not contains(root,node) or not binding_roles(world,root,step):return ()
+        if roots is not None and detail.get('native_root') is True:
+            # Direct receipts must preserve the exact substituted root, not
+            # merely contain it somewhere in a different enclosing scope.
+            from .situations import qualified
+            if type(detail.get('query_root')) is not bool:return ()
+            expected=Form('question',(node,)) if detail['query_root'] else qualified(node,True) if detail['occurrence'] else node
+            if root!=expected or detail['query_root'] and roots[index].get('projectable'):return ()
+        if roots is not None and (type(roots[index].get('projectable')) is not bool or roots[index]['projectable'] and (world.chronological or detail['occurrence'])):return ()
+        key=semantic_key(root)
+        if key in seen:return ()
+        seen.add(key);out.append(root)
+    return tuple(out)
+
+
+def retain_binding(world,detail,text,record=None,*,decoded_trial=None):
+    from .grounding import digest
+    from .language import Grounder,unresolved
+    from .world import Gap
+    nodes=binding_alternatives(world,detail,world.step)
+    record=record or {}
+    # The direct frontier already contains the whole native root. The
+    # legacy local failure path still needs speculative source re-decoding.
+    direct=detail.get('native_root') is True
+    query=detail.get('query_root',text.endswith('?')) if direct else text.endswith('?')
+    if not nodes or len(nodes)>(64 if direct else 8):return detail
+    if direct and (decoded_trial is None or decoded_trial.entities.keys()!=world.entities.keys()
+                   or decoded_trial.claims!=world.claims or decoded_trial.events!=world.events
+                   or decoded_trial.history!=world.history):return detail
+    roots=[]
+    for item,node in zip(detail['alternatives'],nodes):
+        trial=world.fork();trial.holes.clear();trial.interpretation_refs=[]
+        trial.decoding_observer=None
+        if direct:
+            resolved,occ=node,detail['occurrence']
+        else:
+            trial.confirmations[detail['target']]=item['bindings']
+            try:
+                for field in ('speaker','addressee'):
+                    name=record.get(field)
+                    setattr(trial,field,trial.introduce(name,'person',named=True,attributed=True,text=text) if name else None)
+                resolved,occ=Grounder(trial).decode(text,query=query)
+            except Gap:return detail
+        if trial.entities.keys()!=world.entities.keys() or trial.claims!=world.claims or trial.events!=world.events or trial.history!=world.history:return detail
+        # Query and completed occurrence roots are computationally retained,
+        # never asserted via this retrospective description pathway.
+        if query:resolved=Form('question',(resolved,))
+        elif occ:
+            from .situations import qualified
+            resolved=qualified(resolved,True)
+        projectable=(not world.chronological and not record.get('speaker') and not record.get('addressee') and not query and not occ and not detail['occurrence']
+                     and not unresolved(resolved) and not any(a.predicate=='modal_unspecified' for a in atoms(resolved)))
+        if projectable:
+            try:trial.admit(resolved,text)
+            except Gap:projectable=False
+            else:
+                projectable=(trial.history==world.history and trial.events==world.events and trial.invalidations==world.invalidations and len(trial.gaps)==len(world.gaps))
+        roots.append({'meaning':encode(resolved),'projectable':projectable})
+    payload={**detail,'source_roots':roots}
+    if not binding_alternatives(world,payload,world.step):return detail
+    prior=world.interpretation_refs;world.interpretation_refs=['binding_frontier:'+digest(payload)]
+    try:tr=world.trace(text,'retained_binding')
+    finally:world.interpretation_refs=prior
+    return {**payload,'retained_trace':tr}
+
+
+def binding_frontiers(world):
+    """Index finite retained roots in the existing append-only gap sequence.
+
+    Derived cursor/index, not a knowledge store. Ordinary replay starts cold;
+    verification still audits every original receipt independently.
+    """
+    size,indices=getattr(world,'_derived_frontier_index',(0,()))
+    if size>len(world.gaps):size,indices=0,()
+    if size<len(world.gaps):
+        indices+=tuple(i for i in range(size,len(world.gaps))
+                       if getattr(world.traces.get(world.gaps[i]['detail'].get('retained_trace')),'rule',None)=='retained_binding')
+        world._derived_frontier_index=(len(world.gaps),indices)
+    return (world.gaps[i] for i in indices)
+
+
+def common_binding_rows(world,at):
+    """Expose invariant meaning from an exhaustive, retained native frontier.
+
+    This is not convergence: no alternative is chosen and the binding gap
+    remains active. The original source receipt is the sole evidence. Only
+    effect-free exact root alternatives participate; no new witnesses or
+    current-state writes are introduced.
+    """
+    from .situations import common_projections
+    from .grounding import constraints
+    for gap in binding_frontiers(world):
+        detail=gap['detail'];tr=detail.get('retained_trace');roots=detail.get('source_roots',())
+        if (gap['step']>at or not detail.get('native_root') or detail.get('query_root')
+                or not roots or not all(r.get('projectable') is True for r in roots)):continue
+        nodes=binding_alternatives(world,detail,gap['step'])
+        if not nodes:continue
+        # Require the guarantee in the uninstantiated source root as well.
+        # Agreement among a list of alternatives alone cannot prove its
+        # completeness, and a binding-dependent coincidence is not evidence.
+        for node in common_projections((decode(detail['meaning']),*nodes)):
+            if constraints(world,node):yield node,(tr,),'binding_common_consequence'
+
+
+def changed_type_dependencies(world,graph,negative):
+    """Invalidate descendants of changed positive or signed taxonomy edges.
+
+    Reverse ancestry is computed from both graphs so removal and replacement
+    are as safe as addition. A changed expected kind also invalidates its
+    role evidence. The snapshot is derived solely from the native graph.
+    """
+    current={k:tuple(v) for k,v in graph.items()};signed={k:tuple(v) for k,v in negative.items()}
+    prior=getattr(world,'_derived_binding_types',None)
+    disjoint=tuple(tuple(x) for x in world.seed['disjoint'])
+    snapshot=(current,signed,disjoint)
+    if prior is None or prior[2]!=disjoint:return None,snapshot
+    old,old_signed,_=prior
+    changed={k for k in old.keys()|current.keys() if old.get(k)!=current.get(k)}
+    changed.update(k for k in old_signed.keys()|signed.keys() if old_signed.get(k)!=signed.get(k))
+    if not changed:return changed,snapshot
+    reverse={}
+    for g in (old,current):
+        for child,parents in g.items():
+            for parent,_ in parents:reverse.setdefault(parent,set()).add(child)
+    queue=list(changed)
+    for key in queue:
+        for child in reverse.get(key,()):
+            if child not in changed:changed.add(child);queue.append(child)
+    return changed,snapshot
+
+
+def converged_bindings(world,at,*,metrics=None):
+    """Narrow complete native alternatives against explicit type evidence.
+
+    Role evidence is cached by its exact reachable taxonomy and signed evidence,
+    not by the sentence, clock or global revision. New unrelated evidence cannot
+    invalidate the operand; changed ancestry, contradiction and provenance can.
+    The cache contains no asserted meaning, and replay independently rebuilds it.
+    """
+    from .relational import kind_evidence
+    graph=None;typed={};path_cache={};negative={};affected=None;snapshot=None
+    prior=getattr(world,'_derived_binding_cache',{});updated={}
+    if metrics is not None:metrics.update(frontiers=0,role_checks=0,reused_roles=0,path_builds=0,unaffected_roles=0)
+    for gap in binding_frontiers(world):
+        tr=gap['detail'].get('retained_trace')
+        if gap['step']>at or not tr or world.traces[tr].rule!='retained_binding':continue
+        nodes=binding_alternatives(world,gap['detail'],gap['step'])
+        if not nodes:continue
+        if not gap['detail'].get('source_roots'):continue
+        if metrics is not None:metrics['frontiers']+=1
+        if graph is None:
+            graph=world.kind_edges(at)
+            for t,n,trace in world.assertions:
+                if t>at or not isinstance(n,Form) or n.op!='not':continue
+                body=n.args[0]
+                if isinstance(body,Atom) and body.predicate=='isa':
+                    roles=dict(body.roles);negative.setdefault(roles.get('subject'),[]).append((roles.get('kind'),trace))
+            affected,snapshot=changed_type_dependencies(world,graph,negative)
+        def paths(ref):
+            if ref not in path_cache:
+                path_cache[ref]=world.type_paths(ref,at,graph)
+                if metrics is not None:metrics['path_builds']+=1
+            return path_cache[ref]
+        def evidence(ref,expected):
+            key=(ref,expected)
+            if key in typed:return typed[key]
+            target=Ref(expected,'kind');ent=world.entities[ref];intro=world.traces[ent.introduction]
+            origin=(ent.provisional,ent.introduction,intro.step,intro.step<=at)
+            cached=prior.get(key)
+            # A reverse-dependency proof of unchanged reachability avoids even
+            # rebuilding the operand's signature. Origin checks still run.
+            if cached is not None and affected is not None and ref not in affected and target not in affected and cached[0][2:6]==origin:
+                updated[key]=cached;typed[key]=cached[1]
+                if metrics is not None:metrics['reused_roles']+=1;metrics['unaffected_roles']+=1
+                return typed[key]
+            p=paths(ref);wanted=paths(target)
+            # The positive paths contain the exact selected source receipts.
+            # Signed evidence about any reachable ancestor can dispute them.
+            relevant=tuple((r,tuple(negative[r])) for r in (ref,*p) if r in negative)
+            signature=(tuple(p.items()),tuple(wanted.items()),*origin,tuple(tuple(x) for x in world.seed['disjoint']),relevant)
+            if cached is not None and cached[0]==signature:
+                result=cached[1]
+                if metrics is not None:metrics['reused_roles']+=1
+            else:
+                status,proof=kind_evidence(world,ref,expected,at,graph=graph);witness=()
+                if status is False and target not in p and not any(kind in p for _,rows in relevant for kind,_ in rows):
+                    names={expected}|{r.name for r in wanted}
+                    witness=next((chain for r,chain in p.items() if chain and any((a==r.name and b in names) or (b==r.name and a in names) for a,b in world.seed['disjoint'])),())
+                result=(status,proof,witness)
+                if metrics is not None:metrics['role_checks']+=1
+            updated[key]=(signature,result);typed[key]=result
+            return result
+        roots=gap['detail'].get('source_roots');live=[];proofs=[];later=False
+        for index,node in enumerate(nodes):
+            rejected=False;proven=True;deps=[]
+            for ref,expected in binding_roles(world,node,gap['step']):
+                status,proof,witness=evidence(ref,expected)
+                if status is True:deps.extend(proof);continue
+                proven=False
+                if witness:
+                    rejected=True;deps.extend(witness);later|=any(world.traces[k].step>gap['step'] for k in witness);break
+            proofs.extend(deps)
+            if not rejected:live.append((node,proven,index))
+        if len(live)==1 and live[0][1] and later:
+            node,_,index=live[0]
+            # Original scoped admission established shape and no state/event
+            # writes. Recheck current constraints, or historical contract
+            # evidence at the requested frontier, without flattening scope.
+            from .relational import description_report
+            state,extra,_=description_report(world,node,at)
+            if state is False:continue
+            valid=constraints(world,node) if at==world.step else not any(a.predicate in world.seed.get('relations',{}) and a.predicate in world.seed['frames'] for a in atoms(node))
+            if not valid:continue
+            projectable=(state is True and roots[index]['projectable'] and not world.chronological and not gap['detail']['occurrence'])
+            yield tr,node,index,projectable,tuple(dict.fromkeys((tr,*proofs,*extra)))
+    # Replace, never mutate: speculative forks may share this derived snapshot.
+    if snapshot is not None:
+        world._derived_binding_cache=updated;world._derived_binding_types=snapshot
+
+
+def recovered_bindings(world,at,*,metrics=None):
+    """Only source-licensed, effect-free converged roots enter proof projection."""
+    from .situations import composite,plan
+    for tr,node,_,projectable,deps in converged_bindings(world,at,metrics=metrics):
+        if not projectable:continue
+        rows=[node]
+        if composite(node):
+            leaves,_,_,_,_=plan(node,False)
+            if any(occ for _,occ,_ in leaves):continue
+            rows.extend(n for n,_,_ in leaves if n!=node)
+        yield tr,node,rows,deps
+
+
 def recovered_sources(world, at=None):
     """Reconsider unresolved conceptual relations against current evidence.
 
@@ -1178,6 +1610,7 @@ def recovered_sources(world, at=None):
     from .transitions import role_types
     from .situations import composite, plan
     at=world.step if at is None else at
+    yield from recovered_bindings(world,at)
     sources=list(retained_sources(world,at))
     if not sources:return
     graph=world.kind_edges(at)
@@ -1222,11 +1655,17 @@ def validate_retained(world,at):
         detail=gap['detail'];tr=detail.get('retained_trace')
         if gap['step']>at or not tr:continue
         t=world.traces.get(tr);meaning=detail.get('meaning')
+        if t and t.rule=='retained_binding':
+            payload={k:v for k,v in detail.items() if k!='retained_trace'}
+            if (t.step!=gap['step'] or t.input_id!=gap['input'] or t.text!=gap['text'] or t.source!=world.source or t.dependencies or tr in world.claims or 'binding_frontier:'+digest(payload) not in t.interpretation or not binding_alternatives(world,detail,gap['step'])):return False
+            seen.add(tr);continue
         if (not t or not meaning or t.step!=gap['step'] or t.input_id!=gap['input'] or t.text!=gap['text']
                 or t.source!=world.source or t.rule!='retained_meaning' or t.dependencies or tr in world.claims
                 or 'retained:'+digest(meaning) not in t.interpretation or not retainable(world,decode(meaning),t.step)):return False
         seen.add(tr)
-    return seen=={tr for tr,t in world.traces.items() if t.rule=='retained_meaning' and t.step<=at}
+    indexed={g['detail'].get('retained_trace') for g in binding_frontiers(world) if g['step']<=at}
+    return (seen=={tr for tr,t in world.traces.items() if t.rule in {'retained_meaning','retained_binding'} and t.step<=at}
+            and indexed=={tr for tr in seen if world.traces[tr].rule=='retained_binding'})
 
 
 def role_conflicts(world,at=None):

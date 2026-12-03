@@ -1,0 +1,10 @@
+test_competing_later_enumeration_does_not_invent_extra_members (test_member_situation.MemberSituation.test_competing_later_enumeration_does_not_invent_extra_members) ... ok
+test_explicit_members_have_distinct_native_addresses (test_member_situation.MemberSituation.test_explicit_members_have_distinct_native_addresses) ... ok
+test_later_naming_enriches_exact_group_and_reuses_source (test_member_situation.MemberSituation.test_later_naming_enriches_exact_group_and_reuses_source) ... ok
+test_named_actions_are_not_kind_or_collective_actions (test_member_situation.MemberSituation.test_named_actions_are_not_kind_or_collective_actions) ... ok
+test_partial_mismatched_or_ambiguous_lists_do_not_create_members (test_member_situation.MemberSituation.test_partial_mismatched_or_ambiguous_lists_do_not_create_members) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.998s
+
+OK

@@ -1,0 +1,3574 @@
+{
+  "scope": "Independent, repair-time scope audit; separate from the frozen breadth set.\n\nNative propositions and returned bindings are checked directly. Source traces\ncannot count as returned values, and partial descriptions cannot count as\ngrounded assertions. This is an authored diagnostic, not a blind benchmark.\n",
+  "runtime_directory": "/workspace/scratch/252aa85d9db9/work/cemm/cemm_grounded",
+  "runtime_before": {
+    "__init__.py": "918d5481824984aa39f9e96d77dc410625f6507a9b361825a8e59a81f575ae55",
+    "__main__.py": "2a45e41a8ef65e094114d76ec0dc66ada21cce31bbcc84b1d45361b7e01f8df8",
+    "acquisition.py": "8aa5a97ca8bc1b073ca37d421287ea9a668a2abfe3902a23a9ca035d9f2acf6c",
+    "analogy_frontier.py": "0dbb03d1ee61b7c3557d55b8ca6f9f592e7529e0aca7766832b354109cadbd8e",
+    "audit.py": "14ba8bc3f8b90d3340d80eb6d732da09f8dd4ed8ce85fe4b2ea77ef7c1981646",
+    "clarification.py": "676d3d4fa2c60ad913eef3c1ac3b659fd8ee427ad9ef14dbcc6f40203fbf8f83",
+    "composition.py": "1604206e96ed72ee77b4ffe36208e150e3a2559a687b71555af1cec7fa3331d2",
+    "computation.py": "f18e94e8d7edc5bc66be70e3863a941fa77efc571ec8977ec3198cbbfe6f4e3c",
+    "concept_frontier.py": "4ba710393dc0b482792a8e914273a0b0854ca7d327ab75264d6051aee17fb38f",
+    "concepts.py": "fa0ad787785b7f4e2ecf9259bda41886097d229d2f225f375e805e662a63beb5",
+    "contextual_composition.py": "7a0ad3990fcfbec5c17551206bf9d6395c4f94eeb4be3f62d9bdf92ce9d258c4",
+    "continuous_meaning.py": "edecd5ce3cefb157581a2d7a3a82e90e4d5ce3a1fddcb0825fd85375a36feffc",
+    "decoding_trace.py": "707d8254afd6c08d2349dc884d43d09c3c71f602df0eb932d0e5d4a373de7008",
+    "directional_frontier.py": "55bac040d9e83dc8d58394f14c22038db47c88868b919406d66b8af1ae1f3882",
+    "external_learning.py": "1c1ee22ef3e2ee16a2bb90a17c31cd65f7d3146023d692fd8107ad440b6bc146",
+    "fragment_frontier.py": "c1154e2a5630d24eb619b47ea50a9920cc71e2dbbd87a41d4ff9f670c174dcc6",
+    "grounding.py": "598dd143cd4cd902e79f04050d59909fe99b99a3850dcd1bc359476f3825382e",
+    "hypotheses.py": "40c6cff9070e6a572b1c1c83bd9d894a5d2a16107d541edf75ea989b97a1cd9f",
+    "inspection.py": "263f8f3da5ab77f93af8015df1382f40f9004fe4c5bdc5111a60fbec52b52ca3",
+    "language.py": "5df709343a89f599a070c711457a5c85807a0c7a014fd3e23bcf8052a81f615c",
+    "meaning_graph.py": "86596b9d88c4aff959e114b564d80ec254291d6850bff160d30738d83feaf822",
+    "meaning_search.py": "fa178f4dd8bb73308676d8513ec4356d902c7efb65f134980e7b990193a3a159",
+    "model.py": "0aff86e43fbcc4eb343b1bc0362983c6ec81252c5e32e07ef9e429c25b15636f",
+    "native_directions.py": "52775598fe8d27a5ff1c598cb4e5257e0b214c4b7bfcc12f6ac9a4451a1be586",
+    "native_pieces.py": "aa2f388f2a07ffe391a511c4f226c3ef9135f5d5e8ec560ed11f84c59dad0dd8",
+    "native_spatial.py": "cef242e065bf750a407f8c3d2ccf81f1d929d810559c5f3718d4e2bf0b06fcb4",
+    "nominals.py": "bead8447e38c0d61301b4461f5dcae14305be5a455e38691cc89dbe331ee329e",
+    "operand_frontier.py": "87b327b39eb04f6388887b46a1b2fa26a791c0da39f58affa912fc4f43388809",
+    "operation_frontier.py": "7767ceb21e877f7defcb20927bb94a4e9031a2bdee608278df53bb9c596fabcf",
+    "operation_roles.py": "f78316e10fda02d0c8aa851cc3f713c7d04cbf4d9931276bf7c3385e193c3837",
+    "quantities.py": "852a6a5cdba767750ef73df03a1841db8ed6a030a7d9831b4e3c54b5f94c58c0",
+    "reading.py": "109a9c15e6050689a505f68bff2de24a01d5043a3d7838e35f363c5acb59bad0",
+    "reasoning.py": "3f1c4b4a745b94ad90f7a35fa067a5ba296c9fca29beedc3f7698416e096f877",
+    "relational.py": "75d7d0164d9775529095f520985eaa611c8eb95d28b410701f7a5a58fbee8d19",
+    "relational_frontier.py": "04d71625009aa7d5f80c127feefb3ec53054e81a8abff238ca203b8e0d78f694",
+    "scope_frontier.py": "dc2c5b1a0d8d445e014be0b5e56b5214708ab96280a8edc05540cddc18bd753c",
+    "seed.py": "1d50cdf412110cd0239552df9fb13a32304c928fd8501e46b67c8d8b4306a328",
+    "semantic_convergence.py": "499c6e94d13ff43576ff955826b460af59c623d431e97ad452e5c0b074185afb",
+    "session.py": "4c692ecfd9e236fdb09f7bc5532f674896203972c6f65d73ca5cf994b3d9b332",
+    "situations.py": "8f8da0bb848a5339e67bca6c80de7b4d63d79520752880e5e11faffd5485ce26",
+    "source_review.py": "34c051256a809d11a825cb789e6a9b0c2a22f44679a319038439ecb2854e3581",
+    "spatial_frontier.py": "bf85852b533b77242127dda5f975c6905f168ac1727a8e842c93f789cd214cec",
+    "transitions.py": "0c0c06bbe159c0d113680acf12c65d82331bc069041b0d84fdeea0d2c70521be",
+    "world.py": "53e6cdcbb70fcf8688ec4cbbc844dfb90cc5d001f97cb8b5f15c2258ba8e4b43"
+  },
+  "observations": [
+    {
+      "id": "example_or_no_branch_assertion",
+      "passed": true,
+      "text": "Examples of a device include a lorbit or a velpin.",
+      "answers": [
+        {
+          "question": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "device",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "lorbit",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 1,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "device",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "lorbit",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 1
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "question": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "device",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "velpin",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 1,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "device",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "velpin",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 1
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        {
+          "question": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "device",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "torlun",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 1,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "device",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "torlun",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 1
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "example_or_retained",
+      "passed": true,
+      "roots": [
+        {
+          "type": "Form",
+          "op": "or",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "example_of",
+              "roles": [
+                [
+                  "frequency",
+                  {
+                    "type": "Ref",
+                    "name": "unspecified",
+                    "sort": "frequency"
+                  }
+                ],
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "device",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "lorbit",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "Atom",
+              "predicate": "example_of",
+              "roles": [
+                [
+                  "frequency",
+                  {
+                    "type": "Ref",
+                    "name": "unspecified",
+                    "sort": "frequency"
+                  }
+                ],
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "device",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "velpin",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      ]
+    },
+    {
+      "id": "example_mixed_no_branch_assertion",
+      "passed": true,
+      "text": "Examples of a device include a lorbit and a velpin or a torlun.",
+      "answers": [
+        {
+          "question": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "device",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "lorbit",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "device",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "lorbit",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          }
+        },
+        {
+          "question": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "device",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "velpin",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "device",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "velpin",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          }
+        },
+        {
+          "question": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "device",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "torlun",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "device",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "torlun",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "measurement_past_no_naked_value",
+      "passed": true,
+      "text": "The zorp of the box was 9 quarns.",
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Var",
+                "name": "owner",
+                "sort": "any"
+              }
+            ],
+            [
+              "surface",
+              "zorp"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 2,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "unresolved_property",
+            "roles": [
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "owner",
+                  "sort": "any"
+                }
+              ],
+              [
+                "surface",
+                "zorp"
+              ],
+              [
+                "value",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "any"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "measurement_negative_no_naked_value",
+      "passed": true,
+      "text": "The zorp of the box is not 9 quarns.",
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Var",
+                "name": "owner",
+                "sort": "any"
+              }
+            ],
+            [
+              "surface",
+              "zorp"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 2,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "unresolved_property",
+            "roles": [
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "owner",
+                  "sort": "any"
+                }
+              ],
+              [
+                "surface",
+                "zorp"
+              ],
+              [
+                "value",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "any"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "measurement_possible_no_naked_value",
+      "passed": true,
+      "text": "The zorp of the box might be 9 quarns.",
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Var",
+                "name": "owner",
+                "sort": "any"
+              }
+            ],
+            [
+              "surface",
+              "zorp"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 2,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "unresolved_property",
+            "roles": [
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "owner",
+                  "sort": "any"
+                }
+              ],
+              [
+                "surface",
+                "zorp"
+              ],
+              [
+                "value",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "any"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        }
+      }
+    },
+    {
+      "id": "measurement_conditional_no_naked_value",
+      "passed": true,
+      "text": "If the zorp of the box is 9 quarns, water is warm.",
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Var",
+                "name": "owner",
+                "sort": "any"
+              }
+            ],
+            [
+              "surface",
+              "zorp"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 2,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "unresolved_property",
+            "roles": [
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "owner",
+                  "sort": "any"
+                }
+              ],
+              [
+                "surface",
+                "zorp"
+              ],
+              [
+                "value",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "any"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        }
+      }
+    },
+    {
+      "id": "measurement_quoted_no_naked_value",
+      "passed": true,
+      "text": "Mira says, \"The zorp of the box is 9 quarns.\"",
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Var",
+                "name": "owner",
+                "sort": "any"
+              }
+            ],
+            [
+              "surface",
+              "zorp"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 2,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "unresolved_property",
+            "roles": [
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "owner",
+                  "sort": "any"
+                }
+              ],
+              [
+                "surface",
+                "zorp"
+              ],
+              [
+                "value",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "any"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 3
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "measurements_competing_values_remain_partial",
+      "passed": true,
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:4d472d550b008490d43bb657cb891fb2",
+                "sort": "entity"
+              }
+            ],
+            [
+              "surface",
+              "zorp"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "status": "partial_description",
+        "evidence_level": "source_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "bindings": [
+          {
+            "answer": {
+              "type": "Number",
+              "value": {
+                "fraction": "9"
+              },
+              "unit": "quarns"
+            }
+          },
+          {
+            "answer": {
+              "type": "Number",
+              "value": {
+                "fraction": "11"
+              },
+              "unit": "quarns"
+            }
+          }
+        ],
+        "opposing_bindings": [],
+        "source_units": [
+          1,
+          2
+        ],
+        "source_interpretations": [
+          {
+            "unit": 1,
+            "source": "The zorp of the box is 9 quarns.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:4d472d550b008490d43bb657cb891fb2",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorp"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "9"
+                    },
+                    "unit": "quarns"
+                  }
+                ]
+              ]
+            },
+            "root": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:4d472d550b008490d43bb657cb891fb2",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorp"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "9"
+                    },
+                    "unit": "quarns"
+                  }
+                ]
+              ]
+            },
+            "bindings": {
+              "answer": {
+                "type": "Number",
+                "value": {
+                  "fraction": "9"
+                },
+                "unit": "quarns"
+              }
+            },
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                31
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          },
+          {
+            "unit": 2,
+            "source": "The zorp of the box is 11 quarns.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:4d472d550b008490d43bb657cb891fb2",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorp"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "11"
+                    },
+                    "unit": "quarns"
+                  }
+                ]
+              ]
+            },
+            "root": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:4d472d550b008490d43bb657cb891fb2",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorp"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "11"
+                    },
+                    "unit": "quarns"
+                  }
+                ]
+              ]
+            },
+            "bindings": {
+              "answer": {
+                "type": "Number",
+                "value": {
+                  "fraction": "11"
+                },
+                "unit": "quarns"
+              }
+            },
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                32
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          }
+        ],
+        "ambiguous": true,
+        "identity_resolved": true,
+        "reference_dependencies": [],
+        "conditional_on_interpretation": true,
+        "unresolved_meaning": true,
+        "matches_description": true,
+        "conflicting_descriptions": false,
+        "conflict_conditional_on_interpretation": false,
+        "support_verified": false,
+        "committed": false
+      }
+    },
+    {
+      "id": "measurement_opposition_visible",
+      "passed": true,
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:fd3aaba9c693c39e1311d667a3d20f90",
+                "sort": "entity"
+              }
+            ],
+            [
+              "surface",
+              "zorp"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "status": "conflict",
+        "evidence_level": "source_description",
+        "reason": "opposed_owned_descriptions",
+        "bindings": [
+          {
+            "answer": {
+              "type": "Number",
+              "value": {
+                "fraction": "9"
+              },
+              "unit": "quarns"
+            }
+          }
+        ],
+        "opposing_bindings": [
+          {
+            "answer": {
+              "type": "Number",
+              "value": {
+                "fraction": "9"
+              },
+              "unit": "quarns"
+            }
+          }
+        ],
+        "source_units": [
+          1,
+          2
+        ],
+        "source_interpretations": [
+          {
+            "unit": 1,
+            "source": "The zorp of the box is 9 quarns.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:fd3aaba9c693c39e1311d667a3d20f90",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorp"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "9"
+                    },
+                    "unit": "quarns"
+                  }
+                ]
+              ]
+            },
+            "root": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:fd3aaba9c693c39e1311d667a3d20f90",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorp"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "9"
+                    },
+                    "unit": "quarns"
+                  }
+                ]
+              ]
+            },
+            "bindings": {
+              "answer": {
+                "type": "Number",
+                "value": {
+                  "fraction": "9"
+                },
+                "unit": "quarns"
+              }
+            },
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                31
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          },
+          {
+            "unit": 2,
+            "source": "The zorp of the box is not 9 quarns.",
+            "meaning": {
+              "type": "Form",
+              "op": "not",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_property",
+                  "roles": [
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:fd3aaba9c693c39e1311d667a3d20f90",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "zorp"
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "9"
+                        },
+                        "unit": "quarns"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "root": {
+              "type": "Form",
+              "op": "not",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_property",
+                  "roles": [
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:fd3aaba9c693c39e1311d667a3d20f90",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "zorp"
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "9"
+                        },
+                        "unit": "quarns"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "bindings": {
+              "answer": {
+                "type": "Number",
+                "value": {
+                  "fraction": "9"
+                },
+                "unit": "quarns"
+              }
+            },
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                35
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "opposing"
+          }
+        ],
+        "ambiguous": true,
+        "identity_resolved": true,
+        "reference_dependencies": [],
+        "conditional_on_interpretation": true,
+        "unresolved_meaning": true,
+        "matches_description": null,
+        "conflicting_descriptions": true,
+        "conflict_conditional_on_interpretation": false,
+        "support_verified": false,
+        "committed": false
+      }
+    },
+    {
+      "id": "alternate_measure_not_conversion",
+      "passed": true,
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:38b9e8bc45bec29eb03d73265d9cabf6",
+                "sort": "entity"
+              }
+            ],
+            [
+              "surface",
+              "zorp"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "status": "partial_description",
+        "evidence_level": "source_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "bindings": [
+          {
+            "answer": {
+              "type": "Number",
+              "value": {
+                "fraction": "9"
+              },
+              "unit": "quarns"
+            }
+          }
+        ],
+        "opposing_bindings": [],
+        "source_units": [
+          1
+        ],
+        "source_interpretations": [
+          {
+            "unit": 1,
+            "source": "The zorp of the box is 9 quarns (4 meters).",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "alternate_value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "4"
+                    },
+                    "unit": "m"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:38b9e8bc45bec29eb03d73265d9cabf6",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorp"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "9"
+                    },
+                    "unit": "quarns"
+                  }
+                ]
+              ]
+            },
+            "root": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "alternate_value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "4"
+                    },
+                    "unit": "m"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:38b9e8bc45bec29eb03d73265d9cabf6",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorp"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "9"
+                    },
+                    "unit": "quarns"
+                  }
+                ]
+              ]
+            },
+            "bindings": {
+              "answer": {
+                "type": "Number",
+                "value": {
+                  "fraction": "9"
+                },
+                "unit": "quarns"
+              }
+            },
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                42
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          }
+        ],
+        "ambiguous": false,
+        "identity_resolved": true,
+        "reference_dependencies": [],
+        "conditional_on_interpretation": true,
+        "unresolved_meaning": true,
+        "matches_description": true,
+        "conflicting_descriptions": false,
+        "conflict_conditional_on_interpretation": false,
+        "support_verified": false,
+        "committed": false
+      },
+      "conversion": {
+        "question": {
+          "type": "Atom",
+          "predicate": "equal",
+          "roles": [
+            [
+              "left",
+              {
+                "type": "Number",
+                "value": {
+                  "fraction": "9"
+                },
+                "unit": "quarns"
+              }
+            ],
+            [
+              "right",
+              {
+                "type": "Number",
+                "value": {
+                  "fraction": "4"
+                },
+                "unit": "m"
+              }
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 2,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "equal",
+            "roles": [
+              [
+                "left",
+                {
+                  "type": "Number",
+                  "value": {
+                    "fraction": "9"
+                  },
+                  "unit": "quarns"
+                }
+              ],
+              [
+                "right",
+                {
+                  "type": "Number",
+                  "value": {
+                    "fraction": "4"
+                  },
+                  "unit": "m"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "typed_and_raw_measurement_both_remain_addressable",
+      "passed": true,
+      "answer": {
+        "question": "What is the mass of the box?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 2,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "mass"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:be174d1134309a2c91d18ac55eed1884",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "any"
+                }
+              ]
+            ]
+          },
+          "bindings": [
+            {
+              "answer": {
+                "type": "Number",
+                "value": {
+                  "fraction": "7"
+                },
+                "unit": "kg"
+              }
+            }
+          ],
+          "proof_verified": true,
+          "projection": {
+            "projection:2:1": {
+              "rule": "state_at_time",
+              "dependencies": [
+                "scene:2:306"
+              ]
+            }
+          },
+          "trace": {
+            "scene:2:306": {
+              "source": "scene",
+              "text": "A box is 7 kilograms in mass.",
+              "step": 2,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:0",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "source_units": [
+          0
+        ],
+        "grounding_dependencies": []
+      },
+      "raw": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:be174d1134309a2c91d18ac55eed1884",
+                "sort": "entity"
+              }
+            ],
+            [
+              "surface",
+              "mass"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "status": "partial_description",
+        "evidence_level": "source_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "bindings": [
+          {
+            "answer": {
+              "type": "Number",
+              "value": {
+                "fraction": "11"
+              },
+              "unit": "zelts"
+            }
+          }
+        ],
+        "opposing_bindings": [],
+        "source_units": [
+          1
+        ],
+        "source_interpretations": [
+          {
+            "unit": 1,
+            "source": "The box is 11 zelts in mass.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:be174d1134309a2c91d18ac55eed1884",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "mass"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "11"
+                    },
+                    "unit": "zelts"
+                  }
+                ]
+              ]
+            },
+            "root": {
+              "type": "Atom",
+              "predicate": "unresolved_property",
+              "roles": [
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:be174d1134309a2c91d18ac55eed1884",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "mass"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "11"
+                    },
+                    "unit": "zelts"
+                  }
+                ]
+              ]
+            },
+            "bindings": {
+              "answer": {
+                "type": "Number",
+                "value": {
+                  "fraction": "11"
+                },
+                "unit": "zelts"
+              }
+            },
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                27
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          }
+        ],
+        "ambiguous": false,
+        "identity_resolved": true,
+        "reference_dependencies": [],
+        "conditional_on_interpretation": true,
+        "unresolved_meaning": true,
+        "matches_description": true,
+        "conflicting_descriptions": false,
+        "conflict_conditional_on_interpretation": false,
+        "support_verified": false,
+        "committed": false
+      },
+      "converted": {
+        "question": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "mass"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:be174d1134309a2c91d18ac55eed1884",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Number",
+                "value": {
+                  "fraction": "11"
+                },
+                "unit": "kg"
+              }
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 2,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "mass"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:be174d1134309a2c91d18ac55eed1884",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Number",
+                  "value": {
+                    "fraction": "11"
+                  },
+                  "unit": "kg"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "regular_inflection_stays_partial",
+      "passed": true,
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_action",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:mention:02b15d446347586466500f6c76257888",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:f1eca8398e99de0eb0302fa4185ddc03",
+                "sort": "entity"
+              }
+            ],
+            [
+              "surface",
+              "calibrate"
+            ]
+          ]
+        },
+        "status": "partial_description",
+        "evidence_level": "source_description",
+        "reason": "owned_roles_of_unresolved_meaning",
+        "bindings": [
+          {}
+        ],
+        "opposing_bindings": [],
+        "source_units": [
+          2
+        ],
+        "source_interpretations": [
+          {
+            "unit": 2,
+            "source": "The norvel calibrates the sensor.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:02b15d446347586466500f6c76257888",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:f1eca8398e99de0eb0302fa4185ddc03",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "calibrates"
+                ]
+              ]
+            },
+            "root": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:02b15d446347586466500f6c76257888",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:f1eca8398e99de0eb0302fa4185ddc03",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "calibrates"
+                ]
+              ]
+            },
+            "bindings": {},
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                32
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [
+              {
+                "query_surface": "calibrate",
+                "source_surface": "calibrates",
+                "relation": "regular_form_candidate"
+              }
+            ],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          },
+          {
+            "unit": 2,
+            "source": "The norvel calibrates the sensor.",
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:02b15d446347586466500f6c76257888",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:f1eca8398e99de0eb0302fa4185ddc03",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "calibrates"
+                ]
+              ]
+            },
+            "root": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:02b15d446347586466500f6c76257888",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:f1eca8398e99de0eb0302fa4185ddc03",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "calibrates"
+                ]
+              ]
+            },
+            "bindings": {},
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [],
+            "scope_open": false,
+            "lexical_dependencies": [
+              {
+                "query_surface": "calibrate",
+                "source_surface": "calibrates",
+                "relation": "regular_form_candidate"
+              }
+            ],
+            "interpretation_requirements": [],
+            "description_polarity": "matching"
+          }
+        ],
+        "ambiguous": false,
+        "identity_resolved": true,
+        "reference_dependencies": [],
+        "conditional_on_interpretation": true,
+        "unresolved_meaning": true,
+        "matches_description": true,
+        "conflicting_descriptions": false,
+        "conflict_conditional_on_interpretation": false,
+        "support_verified": false,
+        "committed": false
+      },
+      "strict": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_action",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:mention:02b15d446347586466500f6c76257888",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:f1eca8398e99de0eb0302fa4185ddc03",
+                "sort": "entity"
+              }
+            ],
+            [
+              "surface",
+              "calibrate"
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 4,
+            "writes": 2,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "unresolved_action",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:02b15d446347586466500f6c76257888",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:f1eca8398e99de0eb0302fa4185ddc03",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "surface",
+                "calibrate"
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 4
+        }
+      },
+      "guessed": {
+        "question": {
+          "type": "Atom",
+          "predicate": "check",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:mention:02b15d446347586466500f6c76257888",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:f1eca8398e99de0eb0302fa4185ddc03",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 4,
+            "writes": 2,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "check",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:02b15d446347586466500f6c76257888",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:f1eca8398e99de0eb0302fa4185ddc03",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 4
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 0,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "opaque_negative_not_positive_description",
+      "passed": true,
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_action",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:mention:bfcf735a9c83cf4ea2bf7e6a1a96bf86",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:bcfee8b96d6d50ac79dfd15f8e8054e6",
+                "sort": "entity"
+              }
+            ],
+            [
+              "surface",
+              "calibrate"
+            ]
+          ]
+        },
+        "status": "partial_description",
+        "evidence_level": "source_description",
+        "reason": "opposing_owned_description",
+        "bindings": [],
+        "opposing_bindings": [
+          {}
+        ],
+        "source_units": [
+          2
+        ],
+        "source_interpretations": [
+          {
+            "unit": 2,
+            "source": "The norvel does not calibrate the sensor.",
+            "meaning": {
+              "type": "Form",
+              "op": "not",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:bfcf735a9c83cf4ea2bf7e6a1a96bf86",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:bcfee8b96d6d50ac79dfd15f8e8054e6",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "calibrate"
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "root": {
+              "type": "Form",
+              "op": "not",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:bfcf735a9c83cf4ea2bf7e6a1a96bf86",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "scene:mention:bcfee8b96d6d50ac79dfd15f8e8054e6",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "calibrate"
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "bindings": {},
+            "lexical": false,
+            "interpretation_bindings": [],
+            "deferred": [
+              [
+                0,
+                40
+              ]
+            ],
+            "scope_open": false,
+            "lexical_dependencies": [],
+            "interpretation_requirements": [],
+            "description_polarity": "opposing"
+          }
+        ],
+        "ambiguous": false,
+        "identity_resolved": true,
+        "reference_dependencies": [],
+        "conditional_on_interpretation": true,
+        "unresolved_meaning": true,
+        "matches_description": false,
+        "conflicting_descriptions": false,
+        "conflict_conditional_on_interpretation": false,
+        "support_verified": false,
+        "committed": false
+      }
+    },
+    {
+      "id": "negative_measurement_keeps_nominal_opaque",
+      "passed": true,
+      "text": "The blue, metal container is not 9 quarns in zorp.",
+      "native_roots": [
+        {
+          "type": "Form",
+          "op": "and",
+          "args": [
+            {
+              "type": "Form",
+              "op": "not",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_property",
+                  "roles": [
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "metal container",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "zorp"
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "9"
+                        },
+                        "unit": "quarns"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "color"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "metal container",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "blue",
+                    "sort": "color"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      ]
+    },
+    {
+      "id": "negative_measurement_keeps_nominal_typed_annotation",
+      "passed": true,
+      "text": "The blue, metal container is not 7 kilograms (11 zelts) in mass.",
+      "native_roots": [
+        {
+          "type": "Form",
+          "op": "and",
+          "args": [
+            {
+              "type": "Form",
+              "op": "not",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "state",
+                  "roles": [
+                    [
+                      "dimension",
+                      "mass"
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "metal container",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "7"
+                        },
+                        "unit": "kg"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            {
+              "type": "Atom",
+              "predicate": "unresolved_fragment",
+              "roles": [
+                [
+                  "end",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "63"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "reason",
+                  "measurement_annotation"
+                ],
+                [
+                  "start",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "29"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "metal container",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "not 7 kilograms (11 zelts) in mass"
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "11"
+                    },
+                    "unit": "zelts"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "color"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "metal container",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "blue",
+                    "sort": "color"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      ]
+    },
+    {
+      "id": "present_temporal_when_not_past_fact",
+      "passed": true,
+      "text": "When a door is closed, water is warm.",
+      "condition": {
+        "question": {
+          "type": "Form",
+          "op": "not",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "open"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "door",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 3,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "not",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "open"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "door",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 1
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      },
+      "matrix": {
+        "question": "Is water warm?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 3,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "thermal_level"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "warm",
+                  "sort": "thermal_level"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 1
+        },
+        "query_meaning": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "thermal_level"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "water",
+                "sort": "kind"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Ref",
+                "name": "warm",
+                "sort": "thermal_level"
+              }
+            ]
+          ]
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "present_temporal_while_not_past_fact",
+      "passed": true,
+      "text": "While a door is closed, water is warm.",
+      "condition": {
+        "question": {
+          "type": "Form",
+          "op": "not",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "open"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "door",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 3,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "not",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "open"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "door",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 1
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      },
+      "matrix": {
+        "question": "Is water warm?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 3,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "thermal_level"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "warm",
+                  "sort": "thermal_level"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 1
+        },
+        "query_meaning": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "thermal_level"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "water",
+                "sort": "kind"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Ref",
+                "name": "warm",
+                "sort": "thermal_level"
+              }
+            ]
+          ]
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "present_temporal_as_not_past_fact",
+      "passed": true,
+      "text": "As a door is closed, water is warm.",
+      "condition": {
+        "question": {
+          "type": "Form",
+          "op": "not",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "open"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "door",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 3,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "not",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "open"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "door",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 1
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      },
+      "matrix": {
+        "question": "Is water warm?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 3,
+            "writes": 0,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "thermal_level"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "warm",
+                  "sort": "thermal_level"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 1
+        },
+        "query_meaning": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "thermal_level"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "water",
+                "sort": "kind"
+              }
+            ],
+            [
+              "value",
+              {
+                "type": "Ref",
+                "name": "warm",
+                "sort": "thermal_level"
+              }
+            ]
+          ]
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "independent_source_isolation",
+      "passed": true,
+      "first_ref": {
+        "type": "Ref",
+        "name": "scene:mention:729ba6e198108229e7023773d23b560e",
+        "sort": "entity"
+      },
+      "second_ref": {
+        "type": "Ref",
+        "name": "scene:mention:a988e2e02e177e421b61d9c2b3b3c35a",
+        "sort": "entity"
+      },
+      "answer": {
+        "question": {
+          "type": "Atom",
+          "predicate": "unresolved_property",
+          "roles": [
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:mention:a988e2e02e177e421b61d9c2b3b3c35a",
+                "sort": "entity"
+              }
+            ],
+            [
+              "surface",
+              "zorp"
+            ],
+            [
+              "value",
+              {
+                "type": "Var",
+                "name": "answer",
+                "sort": "any"
+              }
+            ]
+          ]
+        },
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "no_native_proof",
+        "native_answer": {
+          "status": "unknown",
+          "complete": false,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 2,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "unresolved_property",
+            "roles": [
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:a988e2e02e177e421b61d9c2b3b3c35a",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "surface",
+                "zorp"
+              ],
+              [
+                "value",
+                {
+                  "type": "Var",
+                  "name": "answer",
+                  "sort": "any"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": false,
+          "projection": {},
+          "trace": {},
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 2
+        },
+        "interpretation": {
+          "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+          "unknown_weight": 1.0,
+          "checks": 1,
+          "alternatives": []
+        }
+      }
+    },
+    {
+      "id": "no_external_truth_or_event_promotion",
+      "passed": true,
+      "claim_delta": 0,
+      "entities": 0,
+      "events": 0
+    }
+  ],
+  "runtime_after": {
+    "__init__.py": "918d5481824984aa39f9e96d77dc410625f6507a9b361825a8e59a81f575ae55",
+    "__main__.py": "2a45e41a8ef65e094114d76ec0dc66ada21cce31bbcc84b1d45361b7e01f8df8",
+    "acquisition.py": "8aa5a97ca8bc1b073ca37d421287ea9a668a2abfe3902a23a9ca035d9f2acf6c",
+    "analogy_frontier.py": "0dbb03d1ee61b7c3557d55b8ca6f9f592e7529e0aca7766832b354109cadbd8e",
+    "audit.py": "14ba8bc3f8b90d3340d80eb6d732da09f8dd4ed8ce85fe4b2ea77ef7c1981646",
+    "clarification.py": "676d3d4fa2c60ad913eef3c1ac3b659fd8ee427ad9ef14dbcc6f40203fbf8f83",
+    "composition.py": "1604206e96ed72ee77b4ffe36208e150e3a2559a687b71555af1cec7fa3331d2",
+    "computation.py": "f18e94e8d7edc5bc66be70e3863a941fa77efc571ec8977ec3198cbbfe6f4e3c",
+    "concept_frontier.py": "4ba710393dc0b482792a8e914273a0b0854ca7d327ab75264d6051aee17fb38f",
+    "concepts.py": "fa0ad787785b7f4e2ecf9259bda41886097d229d2f225f375e805e662a63beb5",
+    "contextual_composition.py": "7a0ad3990fcfbec5c17551206bf9d6395c4f94eeb4be3f62d9bdf92ce9d258c4",
+    "continuous_meaning.py": "edecd5ce3cefb157581a2d7a3a82e90e4d5ce3a1fddcb0825fd85375a36feffc",
+    "decoding_trace.py": "707d8254afd6c08d2349dc884d43d09c3c71f602df0eb932d0e5d4a373de7008",
+    "directional_frontier.py": "55bac040d9e83dc8d58394f14c22038db47c88868b919406d66b8af1ae1f3882",
+    "external_learning.py": "1c1ee22ef3e2ee16a2bb90a17c31cd65f7d3146023d692fd8107ad440b6bc146",
+    "fragment_frontier.py": "c1154e2a5630d24eb619b47ea50a9920cc71e2dbbd87a41d4ff9f670c174dcc6",
+    "grounding.py": "598dd143cd4cd902e79f04050d59909fe99b99a3850dcd1bc359476f3825382e",
+    "hypotheses.py": "40c6cff9070e6a572b1c1c83bd9d894a5d2a16107d541edf75ea989b97a1cd9f",
+    "inspection.py": "263f8f3da5ab77f93af8015df1382f40f9004fe4c5bdc5111a60fbec52b52ca3",
+    "language.py": "5df709343a89f599a070c711457a5c85807a0c7a014fd3e23bcf8052a81f615c",
+    "meaning_graph.py": "86596b9d88c4aff959e114b564d80ec254291d6850bff160d30738d83feaf822",
+    "meaning_search.py": "fa178f4dd8bb73308676d8513ec4356d902c7efb65f134980e7b990193a3a159",
+    "model.py": "0aff86e43fbcc4eb343b1bc0362983c6ec81252c5e32e07ef9e429c25b15636f",
+    "native_directions.py": "52775598fe8d27a5ff1c598cb4e5257e0b214c4b7bfcc12f6ac9a4451a1be586",
+    "native_pieces.py": "aa2f388f2a07ffe391a511c4f226c3ef9135f5d5e8ec560ed11f84c59dad0dd8",
+    "native_spatial.py": "cef242e065bf750a407f8c3d2ccf81f1d929d810559c5f3718d4e2bf0b06fcb4",
+    "nominals.py": "bead8447e38c0d61301b4461f5dcae14305be5a455e38691cc89dbe331ee329e",
+    "operand_frontier.py": "87b327b39eb04f6388887b46a1b2fa26a791c0da39f58affa912fc4f43388809",
+    "operation_frontier.py": "7767ceb21e877f7defcb20927bb94a4e9031a2bdee608278df53bb9c596fabcf",
+    "operation_roles.py": "f78316e10fda02d0c8aa851cc3f713c7d04cbf4d9931276bf7c3385e193c3837",
+    "quantities.py": "852a6a5cdba767750ef73df03a1841db8ed6a030a7d9831b4e3c54b5f94c58c0",
+    "reading.py": "109a9c15e6050689a505f68bff2de24a01d5043a3d7838e35f363c5acb59bad0",
+    "reasoning.py": "3f1c4b4a745b94ad90f7a35fa067a5ba296c9fca29beedc3f7698416e096f877",
+    "relational.py": "75d7d0164d9775529095f520985eaa611c8eb95d28b410701f7a5a58fbee8d19",
+    "relational_frontier.py": "04d71625009aa7d5f80c127feefb3ec53054e81a8abff238ca203b8e0d78f694",
+    "scope_frontier.py": "dc2c5b1a0d8d445e014be0b5e56b5214708ab96280a8edc05540cddc18bd753c",
+    "seed.py": "1d50cdf412110cd0239552df9fb13a32304c928fd8501e46b67c8d8b4306a328",
+    "semantic_convergence.py": "499c6e94d13ff43576ff955826b460af59c623d431e97ad452e5c0b074185afb",
+    "session.py": "4c692ecfd9e236fdb09f7bc5532f674896203972c6f65d73ca5cf994b3d9b332",
+    "situations.py": "8f8da0bb848a5339e67bca6c80de7b4d63d79520752880e5e11faffd5485ce26",
+    "source_review.py": "34c051256a809d11a825cb789e6a9b0c2a22f44679a319038439ecb2854e3581",
+    "spatial_frontier.py": "bf85852b533b77242127dda5f975c6905f168ac1727a8e842c93f789cd214cec",
+    "transitions.py": "0c0c06bbe159c0d113680acf12c65d82331bc069041b0d84fdeea0d2c70521be",
+    "world.py": "53e6cdcbb70fcf8688ec4cbbc844dfb90cc5d001f97cb8b5f15c2258ba8e4b43"
+  },
+  "runtime_stable": true,
+  "summary": {
+    "passed": 21,
+    "total": 21
+  }
+}

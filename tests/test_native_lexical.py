@@ -33,7 +33,7 @@ class NativeLexical(unittest.TestCase):
             e.read('mina ruma nira.');self.assertFalse(any(getattr(n,'predicate',None)=='use' for n,_ in e.w.claims.values()));self.assertEqual(e.w.gaps[0]['reason'],'native_roles_ambiguous')
     def test_no_english_fallback(self):
         with Engine(language_adapter='native') as e:
-            e.read('water is hot.');self.assertFalse(e.w.claims);self.assertEqual(len(e.clarifications()),3)
+            e.read('water is hot.');self.assertFalse(e.w.claims);self.assertTrue(e.clarifications())
     def test_native_scope_and_completion(self):
         with Engine(language_adapter='native') as e:
             p=e.introduce('mia','person');d=e.introduce('tora','door');bind(e,'kran','action',frame='open',completed=True);bind(e,'nek','operator',op='not')

@@ -1,0 +1,3514 @@
+{
+  "manifest_sha256": "3d7e90e303695f100af63de12ba2af8e8883c174882c3f0920a929ed182c5dea",
+  "rows": [
+    {
+      "id": "dog_shadow",
+      "domain": "children's narrative",
+      "source": "https://www.gutenberg.org/files/49010/49010-h/49010-h.htm",
+      "words": 192,
+      "paragraphs": 5,
+      "units": 11,
+      "read_ms": 151.21,
+      "question_ms": 13.5,
+      "error": null,
+      "prefixes": [
+        {
+          "units": 2,
+          "generated": 2,
+          "reused": 0,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 3,
+          "generated": 1,
+          "reused": 2,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 7,
+          "generated": 4,
+          "reused": 3,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 8,
+          "generated": 1,
+          "reused": 7,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 11,
+          "generated": 3,
+          "reused": 8,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        }
+      ],
+      "answers": [
+        {
+          "text": "Did the dog have meat?",
+          "expected": "supported",
+          "facet": "event",
+          "prior_strict": {
+            "question": "Did the dog have meat?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Did the dog have meat?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Did the dog have meat?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Did the dog have meat?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Was the water clear?",
+          "expected": "supported",
+          "facet": "property",
+          "prior_strict": {
+            "question": "Was the water clear?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Was the water clear?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Was the water clear?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Was the water clear?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Where did the meat fall?",
+          "expected": "binding",
+          "accept": [
+            "bottom of the stream",
+            "stream"
+          ],
+          "facet": "cross-sentence event",
+          "prior_strict": {
+            "question": "Where did the meat fall?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_graded": {
+            "question": "Where did the meat fall?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "strict": {
+            "question": "Where did the meat fall?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "graded": {
+            "question": "Where did the meat fall?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Why did the dog open his mouth?",
+          "expected": "binding",
+          "accept": [
+            "snap",
+            "get the meat",
+            "catch the meat"
+          ],
+          "facet": "causal/intention",
+          "prior_strict": {
+            "question": "Why did the dog open his mouth?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_graded": {
+            "question": "Why did the dog open his mouth?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "strict": {
+            "question": "Why did the dog open his mouth?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "graded": {
+            "question": "Why did the dog open his mouth?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Did the dog return home?",
+          "expected": "supported",
+          "facet": "event",
+          "prior_strict": {
+            "question": "Did the dog return home?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Did the dog return home?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Did the dog return home?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Did the dog return home?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Did the dog have a blue collar?",
+          "expected": "unknown",
+          "facet": "unmentioned",
+          "prior_strict": {
+            "question": "Did the dog have a blue collar?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Did the dog have a blue collar?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Did the dog have a blue collar?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Did the dog have a blue collar?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        },
+        {
+          "text": "Was the meat definitely stolen?",
+          "expected": "unknown",
+          "facet": "reported uncertainty",
+          "prior_strict": {
+            "question": "Was the meat definitely stolen?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Was the meat definitely stolen?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Was the meat definitely stolen?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Was the meat definitely stolen?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        }
+      ],
+      "units_with_graph_candidate": 0,
+      "unit_gaps": [
+        {
+          "text": "A DOG once had a nice piece of meat for his dinner.",
+          "reasons": [
+            "unresolved_nominal:dog once"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Some say that it was stolen, but others, that it had been given him by a butcher, which we hope was the case.",
+          "reasons": [
+            "quantifier_predicate_unresolved"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Dogs like best to eat at home, and he went trotting along with the meat in his mouth, as happy as a king.",
+          "reasons": [
+            "unknown_action:like"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "On the dog’s way there was a stream with a plank across it.",
+          "reasons": [
+            "nominal_scope_unresolved:on the dog"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "As the water was still and clear, he stopped to take a look at it.",
+          "reasons": [
+            "unresolved_fragment:matrix:missing_reference:person",
+            "unresolved_fragment:classification_descriptor_unresolved"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "What should he see, as he gazed into its bright depths, but a dog as big as himself, looking up at him, and lo!",
+          "reasons": [
+            "unknown_action:he"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "the dog had meat in his mouth.",
+          "reasons": [
+            "possession_or_perfect_unresolved"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "“I’ll try to get that,” said he; “then with both mine and his what a feast I shall have!” As quick as thought he snapped at the meat, but in doing so he had to open his mouth, and his own piece fell to the bottom of the stream.",
+          "reasons": [
+            "invalid_kind"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Then he saw that the other dog had lost his piece, too.",
+          "reasons": [
+            "nominal_scope_unresolved:then he"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "He went sadly home.",
+          "reasons": [
+            "missing_reference:person"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "In trying to grasp a shadow he lost his substance.",
+          "reasons": [
+            "unknown_action:trying"
+          ],
+          "alternatives": []
+        }
+      ]
+    },
+    {
+      "id": "beavers",
+      "domain": "natural history",
+      "source": "https://www.nps.gov/kaww/learn/nature/beavers.htm",
+      "words": 106,
+      "paragraphs": 3,
+      "units": 9,
+      "read_ms": 314.05,
+      "question_ms": 315.27,
+      "error": null,
+      "prefixes": [
+        {
+          "units": 1,
+          "generated": 1,
+          "reused": 0,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 5,
+          "generated": 4,
+          "reused": 1,
+          "graph_attempts": 3,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 9,
+          "generated": 4,
+          "reused": 5,
+          "graph_attempts": 2,
+          "graph_status": "open_source_continuity"
+        }
+      ],
+      "answers": [
+        {
+          "text": "Where do beavers live?",
+          "expected": "binding",
+          "accept": [
+            "waterway",
+            "waterways",
+            "lodge",
+            "lodges"
+          ],
+          "facet": "location",
+          "prior_strict": {
+            "question": "Where do beavers live?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 0,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "situation",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "live",
+                      "roles": [
+                        [
+                          "place",
+                          {
+                            "type": "Var",
+                            "name": "answer",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "beavers",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "id",
+                    {
+                      "type": "Var",
+                      "name": "@situation",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "mode",
+                    {
+                      "type": "Var",
+                      "name": "@mode",
+                      "sort": "text"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 0
+            }
+          },
+          "prior_graded": {
+            "question": "Where do beavers live?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 0,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "situation",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "live",
+                      "roles": [
+                        [
+                          "place",
+                          {
+                            "type": "Var",
+                            "name": "answer",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "beavers",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "id",
+                    {
+                      "type": "Var",
+                      "name": "@situation",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "mode",
+                    {
+                      "type": "Var",
+                      "name": "@mode",
+                      "sort": "text"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 0
+            }
+          },
+          "strict": {
+            "question": "Where do beavers live?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "situation",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "live",
+                      "roles": [
+                        [
+                          "place",
+                          {
+                            "type": "Var",
+                            "name": "answer",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "beavers",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "id",
+                    {
+                      "type": "Var",
+                      "name": "@situation",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "mode",
+                    {
+                      "type": "Var",
+                      "name": "@mode",
+                      "sort": "text"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "graded": {
+            "question": "Where do beavers live?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "situation",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "live",
+                      "roles": [
+                        [
+                          "place",
+                          {
+                            "type": "Var",
+                            "name": "answer",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "beavers",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "id",
+                    {
+                      "type": "Var",
+                      "name": "@situation",
+                      "sort": "any"
+                    }
+                  ],
+                  [
+                    "mode",
+                    {
+                      "type": "Var",
+                      "name": "@mode",
+                      "sort": "text"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Why do beavers build dams?",
+          "expected": "binding",
+          "accept": [
+            "increase depth",
+            "deep water",
+            "deeper water"
+          ],
+          "facet": "causal/intention",
+          "prior_strict": {
+            "question": "Why do beavers build dams?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 0,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "create",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "dams",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "beavers",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation_link",
+                    "roles": [
+                      [
+                        "facet",
+                        "why"
+                      ],
+                      [
+                        "kind",
+                        {
+                          "type": "Var",
+                          "name": "relation",
+                          "sort": "text"
+                        }
+                      ],
+                      [
+                        "source",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "target",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Var",
+                          "name": "answer",
+                          "sort": "meaning"
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@related_mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 0
+            }
+          },
+          "prior_graded": {
+            "question": "Why do beavers build dams?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 0,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "create",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "dams",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "beavers",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation_link",
+                    "roles": [
+                      [
+                        "facet",
+                        "why"
+                      ],
+                      [
+                        "kind",
+                        {
+                          "type": "Var",
+                          "name": "relation",
+                          "sort": "text"
+                        }
+                      ],
+                      [
+                        "source",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "target",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Var",
+                          "name": "answer",
+                          "sort": "meaning"
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@related_mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 0
+            }
+          },
+          "strict": {
+            "question": "Why do beavers build dams?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "create",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "dams",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "beavers",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation_link",
+                    "roles": [
+                      [
+                        "facet",
+                        "why"
+                      ],
+                      [
+                        "kind",
+                        {
+                          "type": "Var",
+                          "name": "relation",
+                          "sort": "text"
+                        }
+                      ],
+                      [
+                        "source",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "target",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Var",
+                          "name": "answer",
+                          "sort": "meaning"
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@related_mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "graded": {
+            "question": "Why do beavers build dams?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "create",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "dams",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "beavers",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation_link",
+                    "roles": [
+                      [
+                        "facet",
+                        "why"
+                      ],
+                      [
+                        "kind",
+                        {
+                          "type": "Var",
+                          "name": "relation",
+                          "sort": "text"
+                        }
+                      ],
+                      [
+                        "source",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "target",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Var",
+                          "name": "answer",
+                          "sort": "meaning"
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@related_mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Are lodges structures?",
+          "expected": "supported",
+          "facet": "classification",
+          "prior_strict": {
+            "question": "Are lodges structures?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open"
+          },
+          "prior_graded": {
+            "question": "Are lodges structures?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open"
+          },
+          "strict": {
+            "question": "Are lodges structures?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open"
+          },
+          "graded": {
+            "question": "Are lodges structures?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Is the interior structure warm?",
+          "expected": "supported",
+          "facet": "property",
+          "prior_strict": {
+            "question": "Is the interior structure warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Is the interior structure warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Is the interior structure warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "supported",
+            "evidence_level": "partial_agreement",
+            "referent": null,
+            "native_answer": {
+              "status": "supported",
+              "complete": true,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "interior structure",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": true,
+              "projection": {
+                "projection:2:1": {
+                  "rule": "asserted",
+                  "dependencies": [
+                    "scene:2:306"
+                  ]
+                }
+              },
+              "trace": {
+                "scene:2:306": {
+                  "source": "scene",
+                  "text": "The interior structure is warm and dry.",
+                  "step": 2,
+                  "phase": 0,
+                  "rule": "source_meaning",
+                  "dependencies": [],
+                  "input": "hypothetical:consensus:6",
+                  "interpretation": []
+                }
+              },
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            },
+            "source_units": [
+              6
+            ],
+            "grounding_dependencies": []
+          },
+          "graded": {
+            "question": "Is the interior structure warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "supported",
+            "evidence_level": "partial_agreement",
+            "referent": null,
+            "native_answer": {
+              "status": "supported",
+              "complete": true,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "interior structure",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": true,
+              "projection": {
+                "projection:2:1": {
+                  "rule": "asserted",
+                  "dependencies": [
+                    "scene:2:306"
+                  ]
+                }
+              },
+              "trace": {
+                "scene:2:306": {
+                  "source": "scene",
+                  "text": "The interior structure is warm and dry.",
+                  "step": 2,
+                  "phase": 0,
+                  "rule": "source_meaning",
+                  "dependencies": [],
+                  "input": "hypothetical:consensus:6",
+                  "interpretation": []
+                }
+              },
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            },
+            "source_units": [
+              6
+            ],
+            "grounding_dependencies": []
+          },
+          "prior_grade": "missed",
+          "strict_grade": "correct",
+          "graded_grade": "correct"
+        },
+        {
+          "text": "Can a family build multiple lodges?",
+          "expected": "supported",
+          "facet": "modality",
+          "prior_strict": {
+            "question": "Can a family build multiple lodges?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Can a family build multiple lodges?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Can a family build multiple lodges?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Can a family build multiple lodges?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Are lodges made of steel?",
+          "expected": "unknown",
+          "facet": "unsupported material",
+          "prior_strict": {
+            "question": "Are lodges made of steel?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 0,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "composed_of",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Ref",
+                      "name": "steel",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "lodges",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 0
+            }
+          },
+          "prior_graded": {
+            "question": "Are lodges made of steel?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 0,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "composed_of",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Ref",
+                      "name": "steel",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "lodges",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 0
+            }
+          },
+          "strict": {
+            "question": "Are lodges made of steel?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "composed_of",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Ref",
+                      "name": "steel",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "lodges",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "graded": {
+            "question": "Are lodges made of steel?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "composed_of",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Ref",
+                      "name": "steel",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "lodges",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        },
+        {
+          "text": "Are lodges always above water?",
+          "expected": "unknown",
+          "facet": "scope/unsupported",
+          "prior_strict": {
+            "question": "Are lodges always above water?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open"
+          },
+          "prior_graded": {
+            "question": "Are lodges always above water?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open"
+          },
+          "strict": {
+            "question": "Are lodges always above water?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open"
+          },
+          "graded": {
+            "question": "Are lodges always above water?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open"
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        }
+      ],
+      "units_with_graph_candidate": 3,
+      "unit_gaps": [
+        {
+          "text": "Beavers live in waterways surrounded by forest, where they focus on building two main structures.",
+          "reasons": [
+            "invalid_kind"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "A wall of sticks and dirt that reduces water flow on a moving body of water, flooding the area.",
+          "reasons": [
+            "function_word_in_predicate:of"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Beavers build dams to increase depth of water.",
+          "reasons": [
+            "unresolved_fragment:purpose:unconsumed_action_arguments:property_change"
+          ],
+          "alternatives": [
+            {
+              "type": "Form",
+              "op": "purpose",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "create",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "dams",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "qualified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "unresolved_fragment",
+                        "roles": [
+                          [
+                            "end",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "45"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "reason",
+                            "purpose:unconsumed_action_arguments:property_change"
+                          ],
+                          [
+                            "start",
+                            {
+                              "type": "Number",
+                              "value": {
+                                "fraction": "22"
+                              },
+                              "unit": ""
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "beavers",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "surface",
+                            "increase depth of water"
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "occurrence",
+                      false
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ]
+        },
+        {
+          "text": "Beaver homes require water deep enough that it cannot freeze solid in the winter.",
+          "reasons": [
+            "unresolved_nominal:beaver homes"
+          ],
+          "alternatives": [
+            {
+              "type": "Atom",
+              "predicate": "requires_resource",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "beaver homes",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "water deep enough",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "Atom",
+              "predicate": "requires_resource",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "water deep enough",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "beaver homes",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "text": "This keeps underwater entrances to lodges clear and ensures that stored food does not freeze.",
+          "reasons": [
+            "nominal_budget"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Lodges are hollow stick structures with two underwater entrances.",
+          "reasons": [
+            "nominal_budget"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "The interior structure is warm and dry.",
+          "reasons": [
+            "unresolved_nominal:interior structure"
+          ],
+          "alternatives": [
+            {
+              "type": "Form",
+              "op": "and",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "state",
+                  "roles": [
+                    [
+                      "dimension",
+                      "thermal_level"
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "interior structure",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Ref",
+                        "name": "warm",
+                        "sort": "thermal_level"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_property",
+                  "roles": [
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "interior structure",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "dry"
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ]
+        },
+        {
+          "text": "Beavers live, eat, and raise young inside these structures.",
+          "reasons": [
+            "frame_separator:live"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "One family can build multiple lodges in a single territory.",
+          "reasons": [
+            "unresolved_nominal:one family"
+          ],
+          "alternatives": []
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "domain": "science education",
+      "source": "https://science.nasa.gov/moon/facts/",
+      "words": 92,
+      "paragraphs": 3,
+      "units": 7,
+      "read_ms": 181.88,
+      "question_ms": 22.56,
+      "error": null,
+      "prefixes": [
+        {
+          "units": 1,
+          "generated": 1,
+          "reused": 0,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 5,
+          "generated": 4,
+          "reused": 1,
+          "graph_attempts": 1,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 7,
+          "generated": 2,
+          "reused": 5,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        }
+      ],
+      "answers": [
+        {
+          "text": "Does the Moon have a core?",
+          "expected": "supported",
+          "facet": "part-whole",
+          "prior_strict": {
+            "question": "Does the Moon have a core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Does the Moon have a core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Does the Moon have a core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Does the Moon have a core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Is the inner core solid?",
+          "expected": "supported",
+          "facet": "property",
+          "prior_strict": {
+            "question": "Is the inner core solid?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Is the inner core solid?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Is the inner core solid?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Is the inner core solid?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "What surrounds the inner core?",
+          "expected": "binding",
+          "accept": [
+            "iron shell",
+            "shell"
+          ],
+          "facet": "reference/spatial",
+          "prior_strict": {
+            "question": "What surrounds the inner core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_graded": {
+            "question": "What surrounds the inner core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "strict": {
+            "question": "What surrounds the inner core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "graded": {
+            "question": "What surrounds the inner core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Is the mantle likely made of minerals?",
+          "expected": "supported",
+          "facet": "modality/material",
+          "qualified": false,
+          "prior_strict": {
+            "question": "Is the mantle likely made of minerals?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Is the mantle likely made of minerals?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Is the mantle likely made of minerals?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Is the mantle likely made of minerals?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "What is the radius of the inner core?",
+          "expected": "binding",
+          "accept": [
+            "149",
+            "240"
+          ],
+          "facet": "quantity",
+          "prior_strict": {
+            "question": "What is the radius of the inner core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "nominal_budget"
+          },
+          "prior_graded": {
+            "question": "What is the radius of the inner core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "nominal_budget"
+          },
+          "strict": {
+            "question": "What is the radius of the inner core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "nominal_budget"
+          },
+          "graded": {
+            "question": "What is the radius of the inner core?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "nominal_budget"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Is the core made of wood?",
+          "expected": "unknown",
+          "facet": "unsupported material",
+          "prior_strict": {
+            "question": "Is the core made of wood?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Is the core made of wood?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Is the core made of wood?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Is the core made of wood?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        },
+        {
+          "text": "Does the Moon have a library?",
+          "expected": "unknown",
+          "facet": "unmentioned",
+          "prior_strict": {
+            "question": "Does the Moon have a library?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Does the Moon have a library?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Does the Moon have a library?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Does the Moon have a library?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        }
+      ],
+      "units_with_graph_candidate": 0,
+      "unit_gaps": [
+        {
+          "text": "Earth's Moon has a core, mantle, and crust.",
+          "reasons": [
+            "missing_reference:earth"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "The Moon’s core is proportionally smaller than other terrestrial bodies' cores.",
+          "reasons": [
+            "missing_reference:moon"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "The solid, iron-rich inner core is 149 miles (240 kilometers) in radius.",
+          "reasons": [
+            "invalid_kind"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "It is surrounded by a liquid iron shell 56 miles (90 kilometers) thick.",
+          "reasons": [
+            "missing_reference:entity"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "A partially molten layer surrounds the iron core.",
+          "reasons": [
+            "unknown_action:surrounds"
+          ],
+          "alternatives": [
+            {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "iron core",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "partially molten layer",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "surrounds"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "text": "The mantle extends from the top of the partially molten layer to the bottom of the Moon's crust.",
+          "reasons": [
+            "unknown_action:extends"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "It is most likely made of minerals like olivine and pyroxene, which are made up of magnesium, iron, silicon, and oxygen atoms.",
+          "reasons": [
+            "nominal_coordination_contains_clause"
+          ],
+          "alternatives": []
+        }
+      ]
+    },
+    {
+      "id": "rabbit",
+      "domain": "children's narrative/dialogue",
+      "source": "https://www.gutenberg.org/files/14838/14838-h/14838-h.htm",
+      "words": 116,
+      "paragraphs": 5,
+      "units": 9,
+      "read_ms": 350.87,
+      "question_ms": 13.77,
+      "error": null,
+      "prefixes": [
+        {
+          "units": 1,
+          "generated": 1,
+          "reused": 0,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 2,
+          "generated": 1,
+          "reused": 1,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 6,
+          "generated": 4,
+          "reused": 2,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 7,
+          "generated": 7,
+          "reused": 0,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 9,
+          "generated": 9,
+          "reused": 0,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        }
+      ],
+      "answers": [
+        {
+          "text": "How many rabbits were there?",
+          "expected": "binding",
+          "accept": [
+            "4",
+            "four"
+          ],
+          "facet": "quantity",
+          "prior_strict": {
+            "question": "How many rabbits were there?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "count_query_unresolved"
+          },
+          "prior_graded": {
+            "question": "How many rabbits were there?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "count_query_unresolved"
+          },
+          "strict": {
+            "question": "How many rabbits were there?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "count_query_unresolved"
+          },
+          "graded": {
+            "question": "How many rabbits were there?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "count_query_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Where did the rabbits live?",
+          "expected": "binding",
+          "accept": [
+            "sand-bank",
+            "sand bank"
+          ],
+          "facet": "reference/location",
+          "prior_strict": {
+            "question": "Where did the rabbits live?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_graded": {
+            "question": "Where did the rabbits live?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "strict": {
+            "question": "Where did the rabbits live?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "graded": {
+            "question": "Where did the rabbits live?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "May Peter go into the garden?",
+          "expected": "denied",
+          "facet": "reported permission",
+          "prior_strict": {
+            "question": "May Peter go into the garden?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "May Peter go into the garden?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "May Peter go into the garden?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "May Peter go into the garden?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Did Mrs. Rabbit take a basket?",
+          "expected": "supported",
+          "facet": "event",
+          "prior_strict": {
+            "question": "Did Mrs. Rabbit take a basket?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Did Mrs. Rabbit take a basket?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Did Mrs. Rabbit take a basket?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Did Mrs. Rabbit take a basket?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "What did Mrs. Rabbit buy?",
+          "expected": "binding",
+          "accept": [
+            "bread",
+            "bun"
+          ],
+          "facet": "reference/event",
+          "all": true,
+          "prior_strict": {
+            "question": "What did Mrs. Rabbit buy?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_graded": {
+            "question": "What did Mrs. Rabbit buy?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "strict": {
+            "question": "What did Mrs. Rabbit buy?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "graded": {
+            "question": "What did Mrs. Rabbit buy?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "wh_meaning_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Did Peter buy an umbrella?",
+          "expected": "unknown",
+          "facet": "wrong actor",
+          "prior_strict": {
+            "question": "Did Peter buy an umbrella?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Did Peter buy an umbrella?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Did Peter buy an umbrella?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Did Peter buy an umbrella?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        },
+        {
+          "text": "Was Peter wearing a green hat?",
+          "expected": "unknown",
+          "facet": "unmentioned",
+          "prior_strict": {
+            "question": "Was Peter wearing a green hat?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Was Peter wearing a green hat?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Was Peter wearing a green hat?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Was Peter wearing a green hat?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        }
+      ],
+      "units_with_graph_candidate": 0,
+      "unit_gaps": [
+        {
+          "text": "Once upon a time there were four little Rabbits, and their names were— Flopsy, Mopsy, Cotton-tail, and Peter.",
+          "reasons": [
+            "nominal_budget"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "They lived with their Mother in a sand-bank, underneath the root of a very big fir-tree.",
+          "reasons": [
+            "plural_or_singular_reference_unresolved"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "'Now my dears,' said old Mrs.",
+          "reasons": [
+            "possessive_scope_unresolved"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Rabbit one morning, 'you may go into the fields or down the lane, but don't go into Mr.",
+          "reasons": [
+            "possessive_scope_unresolved"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "McGregor's garden: your Father had an accident there; he was put in a pie by Mrs.",
+          "reasons": [
+            "missing_reference:mcgregor"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "McGregor.' 'Now run along, and don't get into mischief.",
+          "reasons": [
+            "unresolved_fragment:coordinated_clause:possessive_scope_unresolved",
+            "unresolved_fragment:coordinated_clause:nominal_scope_unresolved:do"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "I am going out.' Then old Mrs.",
+          "reasons": [
+            "speaker_unbound"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Rabbit took a basket and her umbrella, and went through the wood to the baker's.",
+          "reasons": [
+            "invalid_kind"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "She bought a loaf of brown bread and five currant buns.",
+          "reasons": [
+            "missing_reference:person"
+          ],
+          "alternatives": []
+        }
+      ]
+    },
+    {
+      "id": "spending",
+      "domain": "practical financial education",
+      "source": "https://www.consumerfinance.gov/archive/blog/track-your-spending-with-this-easy-tool/",
+      "words": 140,
+      "paragraphs": 3,
+      "units": 8,
+      "read_ms": 171.89,
+      "question_ms": 20.53,
+      "error": null,
+      "prefixes": [
+        {
+          "units": 2,
+          "generated": 2,
+          "reused": 0,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 4,
+          "generated": 2,
+          "reused": 2,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        },
+        {
+          "units": 8,
+          "generated": 4,
+          "reused": 4,
+          "graph_attempts": 0,
+          "graph_status": "open_source_continuity"
+        }
+      ],
+      "answers": [
+        {
+          "text": "Is rent an obligation?",
+          "expected": "supported",
+          "facet": "classification (typical)",
+          "prior_strict": {
+            "question": "Is rent an obligation?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Is rent an obligation?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Is rent an obligation?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Is rent an obligation?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Can a gym membership be a want?",
+          "expected": "supported",
+          "facet": "modality",
+          "prior_strict": {
+            "question": "Can a gym membership be a want?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Can a gym membership be a want?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Can a gym membership be a want?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Can a gym membership be a want?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Why should you distinguish wants from obligations?",
+          "expected": "binding",
+          "accept": [
+            "informed decisions",
+            "prioritize",
+            "spending decisions"
+          ],
+          "facet": "purpose/cross-paragraph",
+          "prior_strict": {
+            "question": "Why should you distinguish wants from obligations?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "missing_reference:why"
+          },
+          "prior_graded": {
+            "question": "Why should you distinguish wants from obligations?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "missing_reference:why"
+          },
+          "strict": {
+            "question": "Why should you distinguish wants from obligations?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "missing_reference:why"
+          },
+          "graded": {
+            "question": "Why should you distinguish wants from obligations?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "missing_reference:why"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "What can you cut back on when spending too much?",
+          "expected": "binding",
+          "accept": [
+            "want"
+          ],
+          "facet": "action/reference",
+          "prior_strict": {
+            "question": "What can you cut back on when spending too much?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "modal_wh_meaning_unresolved"
+          },
+          "prior_graded": {
+            "question": "What can you cut back on when spending too much?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "modal_wh_meaning_unresolved"
+          },
+          "strict": {
+            "question": "What can you cut back on when spending too much?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "modal_wh_meaning_unresolved"
+          },
+          "graded": {
+            "question": "What can you cut back on when spending too much?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "modal_wh_meaning_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Can tracking monthly spending help you pay bills on time?",
+          "expected": "supported",
+          "facet": "causal/modality",
+          "prior_strict": {
+            "question": "Can tracking monthly spending help you pay bills on time?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Can tracking monthly spending help you pay bills on time?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Can tracking monthly spending help you pay bills on time?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Can tracking monthly spending help you pay bills on time?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "missed",
+          "strict_grade": "missed",
+          "graded_grade": "missed"
+        },
+        {
+          "text": "Is the rent 500 dollars?",
+          "expected": "unknown",
+          "facet": "unmentioned quantity",
+          "prior_strict": {
+            "question": "Is the rent 500 dollars?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Is the rent 500 dollars?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Is the rent 500 dollars?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Is the rent 500 dollars?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        },
+        {
+          "text": "Is every gym membership an obligation?",
+          "expected": "unknown",
+          "facet": "scope/unsupported",
+          "prior_strict": {
+            "question": "Is every gym membership an obligation?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_graded": {
+            "question": "Is every gym membership an obligation?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "strict": {
+            "question": "Is every gym membership an obligation?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "graded": {
+            "question": "Is every gym membership an obligation?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "query_meaning_open",
+            "detail": "question_inversion_unresolved"
+          },
+          "prior_grade": "appropriate_abstention",
+          "strict_grade": "appropriate_abstention",
+          "graded_grade": "appropriate_abstention"
+        }
+      ],
+      "units_with_graph_candidate": 0,
+      "unit_gaps": [
+        {
+          "text": "It’s important to distinguish your needs and obligations from your wants, and to set priorities when it comes to your budget.",
+          "reasons": [
+            "missing_reference:entity"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Obligations typically include things like a mortgage payment or rent, utilities, healthcare, and childcare.",
+          "reasons": [
+            "coordination_scope_ambiguous"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Wants may be a little more difficult to identify.",
+          "reasons": [
+            "nominal_budget"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "A want may be something like a gym membership, cable subscription, or buying coffee each morning rather than making it at home.",
+          "reasons": [
+            "nominal_label_missing"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Once you’ve broken down your spending habits by needs and obligations, as compared to wants, you can make more informed decisions about where you spend your money.",
+          "reasons": [
+            "nominal_scope_unresolved:once you"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Spending too much on wants?",
+          "reasons": [
+            "unresolved_nominal:spending too much on"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Try cutting back on some of those in the month ahead.",
+          "reasons": [
+            "unknown_action:cutting"
+          ],
+          "alternatives": []
+        },
+        {
+          "text": "Knowing what you spend on a monthly basis can help you prioritize so you can pay your bills on time, get control of your debt, and start saving for the future.",
+          "reasons": [
+            "nominal_budget"
+          ],
+          "alternatives": []
+        }
+      ]
+    }
+  ]
+}

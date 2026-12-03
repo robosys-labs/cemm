@@ -1,0 +1,6 @@
+{
+  "runtime_unchanged": true,
+  "all_scope_controls_pass": true,
+  "all_queries_pure": true,
+  "negative_paradigm_blocked": true
+}

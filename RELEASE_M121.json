@@ -1,0 +1,483 @@
+{
+  "milestone": 121,
+  "release_date": "2026-12-02",
+  "baseline_archive": "CEMM_Grounded_Milestone_120.zip",
+  "baseline_archive_sha256": "a172bfe55c823dbc51804357cb39bcd470a8bf2a147015ad5b6c43c07abc33cd",
+  "baseline_runtime_matches_published_evaluation": true,
+  "runtime_sha256": {
+    "__init__.py": "918d5481824984aa39f9e96d77dc410625f6507a9b361825a8e59a81f575ae55",
+    "__main__.py": "2a45e41a8ef65e094114d76ec0dc66ada21cce31bbcc84b1d45361b7e01f8df8",
+    "acquisition.py": "a84460ce29ded79acfcb645389005633c5452dfbbb551c7e2e55bac0e1d14704",
+    "analogy_frontier.py": "0dbb03d1ee61b7c3557d55b8ca6f9f592e7529e0aca7766832b354109cadbd8e",
+    "audit.py": "14ba8bc3f8b90d3340d80eb6d732da09f8dd4ed8ce85fe4b2ea77ef7c1981646",
+    "clarification.py": "676d3d4fa2c60ad913eef3c1ac3b659fd8ee427ad9ef14dbcc6f40203fbf8f83",
+    "composition.py": "ee54e6997b856faf71219a14ca1b450205010e98b1d71fc9b8605e31715bf2ec",
+    "computation.py": "f18e94e8d7edc5bc66be70e3863a941fa77efc571ec8977ec3198cbbfe6f4e3c",
+    "concept_frontier.py": "4ba710393dc0b482792a8e914273a0b0854ca7d327ab75264d6051aee17fb38f",
+    "concepts.py": "39b61db8dd1befdd1b15aaf57ee1d602adbc2128269ec06a85360b3b7232c48e",
+    "contextual_composition.py": "7a0ad3990fcfbec5c17551206bf9d6395c4f94eeb4be3f62d9bdf92ce9d258c4",
+    "continuous_meaning.py": "65c1a7821ceeea4845cfa4bd9331943f4f72a1f94cb6c17d442a56696b4864c2",
+    "core_seed.json": "2b8ffa2888c57b2921182c1566a387c0a2579d3c1520557167496f31d6296ddb",
+    "decoding_trace.py": "707d8254afd6c08d2349dc884d43d09c3c71f602df0eb932d0e5d4a373de7008",
+    "directional_frontier.py": "55bac040d9e83dc8d58394f14c22038db47c88868b919406d66b8af1ae1f3882",
+    "external_learning.py": "923aba0eef78ad4b55aca82205a241a2786e0c2d6b41ea880d8fbd151036054c",
+    "fragment_frontier.py": "c1154e2a5630d24eb619b47ea50a9920cc71e2dbbd87a41d4ff9f670c174dcc6",
+    "grounding.py": "b75992984cbcff61776677776dd113b2e35f234a27dd3e8790216b8f3ed71a2e",
+    "hypotheses.py": "40c6cff9070e6a572b1c1c83bd9d894a5d2a16107d541edf75ea989b97a1cd9f",
+    "inspection.py": "263f8f3da5ab77f93af8015df1382f40f9004fe4c5bdc5111a60fbec52b52ca3",
+    "language.py": "48fbcd4d9c7f1289011620d7868998fe3fad41aa11f3ca68e0e4fdc6318eb535",
+    "language_en.json": "6f8e1c0e7169cbf849c5737ff0f9ce329b1caf20d7779bcf4c1e6495fac2eed4",
+    "meaning_graph.py": "c705496752ac6631459017b6bed0227a7f0d462a2b53bf6f7a12d0517754e4fa",
+    "meaning_search.py": "67e30f989d7312757f0b2f71d26a25137d289b95a4db8199f525a32b53793f11",
+    "model.py": "0aff86e43fbcc4eb343b1bc0362983c6ec81252c5e32e07ef9e429c25b15636f",
+    "native_directions.py": "52775598fe8d27a5ff1c598cb4e5257e0b214c4b7bfcc12f6ac9a4451a1be586",
+    "native_pieces.py": "aa2f388f2a07ffe391a511c4f226c3ef9135f5d5e8ec560ed11f84c59dad0dd8",
+    "native_spatial.py": "cef242e065bf750a407f8c3d2ccf81f1d929d810559c5f3718d4e2bf0b06fcb4",
+    "nominals.py": "24901641302d68b109ba78ab36704111c83fde0235d10453a68b2fe11e3a61b0",
+    "operand_frontier.py": "87b327b39eb04f6388887b46a1b2fa26a791c0da39f58affa912fc4f43388809",
+    "operation_frontier.py": "2223c5eed7ee7844008dc2561db4586efcc381d02608f1f253f8a23e5d34a309",
+    "operation_roles.py": "dbf9460a23bc1b8758fb643f8b68444642cf6e69a47662d32c883012361cbd02",
+    "quantities.py": "852a6a5cdba767750ef73df03a1841db8ed6a030a7d9831b4e3c54b5f94c58c0",
+    "reading.py": "cae8d1b137eb71147fcb45ab0528b96a06ae7e873435c20c8e777996fb47e730",
+    "reasoning.py": "08004758c1ada31034e3ad5f48b12ab752026f1053d0da699b6f3d99a3f12fb2",
+    "relational.py": "b3b95f3e83d0434bf37cf7dae7b6c25d06bd2c69caa80ab61b4d274c6f37b80b",
+    "relational_frontier.py": "04d71625009aa7d5f80c127feefb3ec53054e81a8abff238ca203b8e0d78f694",
+    "scope_frontier.py": "dc2c5b1a0d8d445e014be0b5e56b5214708ab96280a8edc05540cddc18bd753c",
+    "seed.py": "1d50cdf412110cd0239552df9fb13a32304c928fd8501e46b67c8d8b4306a328",
+    "semantic_convergence.py": "2597917dda57248a185a3eaecf354149ab43f44bc7c7ad3b0e1b8cae32f8aa31",
+    "session.py": "871a3af885c5bc0576cfd114c37740bac0a1e50fbb388d9503c8db4bfdc5beb3",
+    "situations.py": "ed672f2f8943d5efd9ee830ee1cef30280b078c5fc2fd10012c6420374e36fbb",
+    "source_review.py": "34c051256a809d11a825cb789e6a9b0c2a22f44679a319038439ecb2854e3581",
+    "spatial_frontier.py": "bf85852b533b77242127dda5f975c6905f168ac1727a8e842c93f789cd214cec",
+    "transitions.py": "70eef59f2d69f246b8a2c4f7335ce046a5aade60a038fd80680b62f0fa36a9a3",
+    "world.py": "b040c97d3f6e800d9201243749ef45bf7dc890fa80ab1b0c9dbc51056f923c80"
+  },
+  "changed_runtime_files": [
+    "cemm_grounded/composition.py",
+    "cemm_grounded/continuous_meaning.py",
+    "cemm_grounded/external_learning.py",
+    "cemm_grounded/grounding.py",
+    "cemm_grounded/language.py",
+    "cemm_grounded/meaning_graph.py",
+    "cemm_grounded/meaning_search.py",
+    "cemm_grounded/reading.py"
+  ],
+  "new_tests_sha256": {
+    "tests/test_composition_m121.py": "67b8b44ae739bc66d9b339c05754537e9576842c3eb225be7ed0c34e371e42e0",
+    "tests/test_context_m121.py": "742f423eeaed3516b81b0ce6ffd27c55ecc1a9bdbfbcd67d32f70e7fa6c191bc",
+    "tests/test_meaning_m121.py": "d46dec45f097ebce9d0e3f44d2e0b1feca27ba4caa8c7f5b89fa56131a0f0ed0",
+    "tests/test_nominal_dependencies_m121.py": "33582c949290c2dda32247b19589819636305a82d2ed2a3406c29e5de3fb277d"
+  },
+  "existing_tests_unchanged": true,
+  "new_dependencies": [],
+  "seed_resources_unchanged": true,
+  "semantic_search_limits_unchanged": true,
+  "validation": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 196.085247,
+    "tests": 350,
+    "reported_seconds": 195.913,
+    "runtime_and_tests_unchanged": true,
+    "all_existing_tests_unchanged": true
+  },
+  "legacy_evaluation": {
+    "baseline": {
+      "external": {
+        "questions": 35,
+        "literal_grades": {
+          "missed": 12,
+          "partial": 3,
+          "appropriate_abstention": 10,
+          "correct": 9,
+          "incorrect": 1
+        },
+        "conversational_evidence_bands": {
+          "unknown": 22,
+          "partial_matching": 2,
+          "verified_supported": 6,
+          "probable_supported": 2,
+          "partial_ambiguous": 3
+        }
+      },
+      "authored": {
+        "questions": 56,
+        "grades": {
+          "missed": 6,
+          "correct_binding": 5,
+          "correct_supported": 21,
+          "appropriate_uncertainty": 21,
+          "partial_binding": 1,
+          "partial_supported": 1,
+          "missed_binding": 1
+        },
+        "evidence_bands": {
+          "unknown": 28,
+          "verified_supported": 26,
+          "partial_matching": 2
+        },
+        "decoded_native_targets": 53
+      },
+      "learned_transfer": {
+        "questions": 3,
+        "grades": {
+          "correct_supported": 1,
+          "correct_binding": 1,
+          "appropriate_uncertainty": 1
+        },
+        "evidence_bands": {
+          "verified_supported": 2,
+          "unknown": 1
+        },
+        "decoded_native_targets": 3
+      },
+      "case_errors": [],
+      "source_preserved": true,
+      "query_graph_unchanged": true,
+      "durable_world_unchanged": true
+    },
+    "revised": {
+      "external": {
+        "questions": 35,
+        "literal_grades": {
+          "missed": 11,
+          "partial": 4,
+          "appropriate_abstention": 10,
+          "correct": 9,
+          "incorrect": 1
+        },
+        "conversational_evidence_bands": {
+          "unknown": 21,
+          "partial_matching": 2,
+          "verified_supported": 6,
+          "probable_supported": 2,
+          "partial_ambiguous": 4
+        }
+      },
+      "authored": {
+        "questions": 56,
+        "grades": {
+          "missed": 6,
+          "correct_binding": 5,
+          "correct_supported": 21,
+          "appropriate_uncertainty": 21,
+          "partial_binding": 1,
+          "partial_supported": 1,
+          "missed_binding": 1
+        },
+        "evidence_bands": {
+          "unknown": 28,
+          "verified_supported": 26,
+          "partial_matching": 2
+        },
+        "decoded_native_targets": 53
+      },
+      "learned_transfer": {
+        "questions": 3,
+        "grades": {
+          "correct_supported": 1,
+          "correct_binding": 1,
+          "appropriate_uncertainty": 1
+        },
+        "evidence_bands": {
+          "verified_supported": 2,
+          "unknown": 1
+        },
+        "decoded_native_targets": 3
+      },
+      "case_errors": [],
+      "source_preserved": true,
+      "query_graph_unchanged": true,
+      "durable_world_unchanged": true
+    },
+    "controls": {
+      "external": {
+        "questions": 10,
+        "native_target_constructed": 8,
+        "english_query_meaning_open": 5,
+        "positive_readouts": []
+      },
+      "authored": {
+        "questions": 23,
+        "native_target_constructed": 21,
+        "english_query_meaning_open": 7,
+        "positive_readouts": []
+      }
+    },
+    "source": {
+      "external": {
+        "units": 42,
+        "units_with_native_graph": 27,
+        "units_with_lexical_flag_and_closed_scope": 14,
+        "native_graph_alternatives": 58,
+        "read_seconds": 12.637211,
+        "all_question_routes_seconds": 17.722908,
+        "graph_exhausted_cases": []
+      },
+      "authored": {
+        "units": 30,
+        "units_with_native_graph": 27,
+        "units_with_lexical_flag_and_closed_scope": 23,
+        "native_graph_alternatives": 27,
+        "read_seconds": 2.591324,
+        "all_question_routes_seconds": 19.888539,
+        "graph_exhausted_cases": []
+      }
+    }
+  },
+  "authored_evaluation": {
+    "external": {
+      "questions": 0,
+      "literal_grades": {},
+      "conversational_evidence_bands": {}
+    },
+    "authored": {
+      "questions": 33,
+      "grades": {
+        "correct_supported": 14,
+        "probable_supported": 2,
+        "probable_binding": 2,
+        "appropriate_uncertainty": 13,
+        "partial_supported": 1,
+        "correct_binding": 1
+      },
+      "evidence_bands": {
+        "verified_supported": 15,
+        "probable_supported": 4,
+        "unknown": 13,
+        "partial_matching": 1
+      },
+      "decoded_native_targets": 33
+    },
+    "learned_transfer": {
+      "questions": 0,
+      "grades": {},
+      "evidence_bands": {},
+      "decoded_native_targets": 0
+    },
+    "case_errors": [],
+    "source_preserved": true,
+    "query_graph_unchanged": true,
+    "durable_world_unchanged": true
+  },
+  "source_lifecycle": {
+    "cases": 1,
+    "questions": 8,
+    "grades": {
+      "correct_binding": 2,
+      "correct_supported": 2,
+      "appropriate_uncertainty": 4
+    },
+    "evidence_bands": {
+      "verified_supported": 4,
+      "unknown": 3,
+      "verified_denied": 1
+    },
+    "controls": 4,
+    "control_query_meaning_open": 2,
+    "positive_control_readouts": [],
+    "case_errors": [],
+    "all_source_text_preserved": true,
+    "all_query_graphs_unchanged": true,
+    "all_durable_worlds_unchanged": true,
+    "all_identities_survive_revision": true,
+    "all_identities_survive_reopen": true,
+    "all_withdrawals_persist": true
+  },
+  "additional_natural_diagnostic": {
+    "baseline": {
+      "runtime_stable": true,
+      "diagnostics_enabled": false,
+      "questions": 9,
+      "positive_questions": 6,
+      "positive_literal_grades": {
+        "missed": 6
+      },
+      "conversational_evidence_bands": {
+        "unknown": 9
+      },
+      "controls": {
+        "questions": 3,
+        "native_target_constructed": 0,
+        "english_query_meaning_open": 3,
+        "positive_readouts": []
+      },
+      "source": {
+        "units": 11,
+        "units_with_native_graph": 3,
+        "units_with_lexical_flag_and_closed_scope": 1,
+        "native_graph_alternatives": 3,
+        "read_seconds": 1.052596,
+        "all_question_routes_seconds": 0.572789,
+        "graph_exhausted_cases": []
+      },
+      "all_source_text_preserved": true,
+      "all_query_graphs_unchanged": true,
+      "all_durable_worlds_unchanged": true
+    },
+    "revised": {
+      "runtime_stable": true,
+      "diagnostics_enabled": false,
+      "questions": 9,
+      "positive_questions": 6,
+      "positive_literal_grades": {
+        "missed": 5,
+        "correct": 1
+      },
+      "conversational_evidence_bands": {
+        "unknown": 8,
+        "partial_matching": 1
+      },
+      "controls": {
+        "questions": 3,
+        "native_target_constructed": 0,
+        "english_query_meaning_open": 3,
+        "positive_readouts": []
+      },
+      "source": {
+        "units": 11,
+        "units_with_native_graph": 5,
+        "units_with_lexical_flag_and_closed_scope": 3,
+        "native_graph_alternatives": 5,
+        "read_seconds": 1.441077,
+        "all_question_routes_seconds": 0.74017,
+        "graph_exhausted_cases": []
+      },
+      "all_source_text_preserved": true,
+      "all_query_graphs_unchanged": true,
+      "all_durable_worlds_unchanged": true
+    },
+    "scope": "Previously selected small diagnostic; not blind or population sampled."
+  },
+  "learning_intervention": {
+    "documents": [
+      {
+        "id": "explicit-form-evidence",
+        "text": "Took is the past tense of take. Bought is the past tense of buy."
+      }
+    ],
+    "target_partial_answers_after_learning": 2,
+    "target_partial_answers_after_reopen": 2,
+    "targets_unknown_after_withdrawal": true,
+    "no_action_meanings_added": true,
+    "source_graph_and_durable_world_unchanged": true
+  },
+  "independent_reference_checks": {
+    "large_domain_not_discarded": true,
+    "large_domain_pure": true,
+    "roles_filter_only_proven_mismatch": true,
+    "role_filtering_pure": true,
+    "singleton_is_not_identity_proof": true,
+    "positive_root_retained_without_admission": true,
+    "positive_query_pure": true,
+    "negative_root_retained_without_admission": true,
+    "negative_query_pure": true,
+    "modal_root_retained_without_admission": true,
+    "modal_query_pure": true,
+    "reopen_preserves_domains": true,
+    "correction_retracts_old_dependencies": true,
+    "withdraw_retracts_references": true
+  },
+  "scope_controls": {
+    "cases": 3,
+    "native_controls": 6,
+    "positive_readouts": [],
+    "cases_with_focal_native_graph": 3,
+    "independent_verified_positives": 3,
+    "all_query_graphs_unchanged": true,
+    "all_durable_worlds_unchanged": true
+  },
+  "additional_readout_scope_controls": {
+    "cases": 4,
+    "all_source_graphs_present": true,
+    "all_pass": true,
+    "queries_pure": true,
+    "contradictory_paradigm_blocked": true
+  },
+  "observer_equivalence": {
+    "cases": 8,
+    "all_semantic_receipts_equal": true,
+    "runtime_unchanged": true
+  },
+  "trace_coverage": {
+    "external121_nucleus_traces.json": {
+      "traces": 133,
+      "truncated": 0,
+      "dropped_events": 0,
+      "runtime_stable": true
+    },
+    "natural121_nucleus_traces.json": {
+      "traces": 35,
+      "truncated": 0,
+      "dropped_events": 0,
+      "runtime_stable": true
+    }
+  },
+  "performance_original_external": {
+    "baseline": {
+      "units": 42,
+      "units_with_native_graph": 23,
+      "units_with_lexical_flag_and_closed_scope": 10,
+      "native_graph_alternatives": 37,
+      "read_seconds": 7.783017,
+      "all_question_routes_seconds": 16.073646,
+      "graph_exhausted_cases": []
+    },
+    "revised": {
+      "units": 42,
+      "units_with_native_graph": 27,
+      "units_with_lexical_flag_and_closed_scope": 14,
+      "native_graph_alternatives": 58,
+      "read_seconds": 12.637211,
+      "all_question_routes_seconds": 17.722908,
+      "graph_exhausted_cases": []
+    },
+    "method": "Single-run observations; baseline recorded against verified exact M120 runtime; final replay diagnostics disabled."
+  },
+  "source_manifests_sha256": {
+    "evaluation/realistic91_manifest.json": "3d7e90e303695f100af63de12ba2af8e8883c174882c3f0920a929ed182c5dea",
+    "evaluation/prose119_manifest.json": "990117117b127c5d49232c62f4da049244dbe7871e07cb6d90b9fd937186c416",
+    "evaluation/prose120_manifest.json": "5882b8ea3337c19883ef7ae6e638bed612ba39776edc08a502598352a02f1688",
+    "evaluation/natural121_manifest.json": "223a22b848650a11545fbf5a99f8e113bb0458c0c18c42022c42fe3d87342c59"
+  },
+  "evidence_sha256": {
+    "evaluation/tests_m121_receipt.json": "5159076aefe6caf3e756dc633b9d0fb5d3650510f3082df8b5fbd85e373b36cc",
+    "evaluation/tests_m121.log": "9891abf163d37c2ccaa0db0acf82ccad38791f705eedfdf0cb012c0718163b17",
+    "evaluation/prose121_freeze.json": "40f2c41d56bce82410d1a8d66a291d33f701b2a3086cb1956327ff5710a05d06",
+    "evaluation/prose121_legacy.json": "40aefd3c186e5586c87e4ec64e5e5fd146b0c88eaeeec845e435cccdf8269939",
+    "evaluation/prose121_fresh.json": "49d4c4f5cdf1f70decfd0ee428471d060b54e8e9aee942b45a99e5fa9465cb99",
+    "evaluation/natural121.json": "baca38d7c0d2779a68b64789d2acf3a7c699b05a4bc048ad515261d8e18c3b75",
+    "evaluation/natural121_m120.json": "105f9c9cc8176e08179772754c1351736d4aca51cf0649b0a32eef0ba64dd629",
+    "evaluation/prose121_legacy_comparison.json": "0f5ca0dd66637bce36f582e3cf01480b37dc15c15cf3abb75dc155f9f5c21670",
+    "evaluation/prose121_fresh_comparison.json": "a1b44116a29299ab9318edbc3acdfcde1ef929f71760fa7baf666b972e031522",
+    "evaluation/natural121_comparison.json": "3ec862f558c5e5ff3244eef17d134526b8799b8499523b7463c6dfdcc8d5981b",
+    "evaluation/external121_construction_comparison.json": "3e88e8f896041bad1f4b13aee2d3cca09972495ee73c5cca93ae456f10437d15",
+    "evaluation/external121_nucleus_traces.json": "7a20b81815939316c251041cd458bc21c3d601f2fdfb525098b915eb80004cfb",
+    "evaluation/natural121_nucleus_traces.json": "0a7cd4199e958fc1ac4c12b5175f91b137e27d00c6986a14aa8fed504487fa8b",
+    "evaluation/rabbit_forms121.json": "7657154a79a85515db4e2e8f1ba69302e8276ccc1f3e422690e110e39ea7f773",
+    "evaluation/audit_reference121.json": "c4fa91bd3ff28c55f73424899937abc169d2127319e56f772c3aa78efadd33ad",
+    "evaluation/audit_meaning121.json": "70c76b0b86f4c9a8fc5b0a5cb6ad982c1fd55370a65aa19235ef0b352678bbe5",
+    "evaluation/native_scope121.json": "e6ef42af9fc0fda7bb34f50744d6dc63bbe17c535495ede8ac3a943e593867e6",
+    "evaluation/observer121_check.json": "7777bb267365f40ba0ecf29d7eea890842f152069c91818a1a3d6714f1bc6e5b",
+    "evaluation/bottlenecks121.json": "d31ebc97c8e14ec082dcfc4339c673d944331c39e977e77f73e83e1ee6e6e9cd"
+  },
+  "remaining_limits": [
+    "No increase in original-corpus verified supported answers.",
+    "Factored reference roots remain unverified; current partial-answer readout skips their scope_open roots.",
+    "Original Dog units5,9,11 remain failed native constructions with explicit unexpanded domains.",
+    "Spending rhetorical force and Try-plus-gerund control remain unresolved.",
+    "Part/quantity semantics, interaction meanings, identity equivalence, and stronger paraphrases still require evidence.",
+    "Five of six additional natural positive probes remain missed.",
+    "Original-corpus ingestion cost increased in the measured replay."
+  ],
+  "patch_scope": "Implementation, tests, replay tools, manifest and documentation. Raw evidence is in the complete archive.",
+  "retired_score_gates_reintroduced": false
+}

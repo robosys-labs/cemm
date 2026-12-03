@@ -1,0 +1,4447 @@
+[
+  {
+    "id": "omitted_before",
+    "text": "A child eats and opens a box.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "closed_agreement",
+          "alternatives": 1,
+          "common": [
+            {
+              "type": "Atom",
+              "predicate": "eat",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "open",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Var",
+                        "name": "@argument:object",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "child",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@argument:object",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            }
+          ],
+          "closed": true
+        }
+      ],
+      "units": [
+        {
+          "text": "A child eats and opens a box.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "eat",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "box",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "child",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Form",
+                    "op": "exists",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Var",
+                              "name": "@argument:object",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "child",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": {
+                      "type": "Var",
+                      "name": "@argument:object",
+                      "sort": "entity"
+                    },
+                    "domain": {
+                      "type": "Ref",
+                      "name": "box",
+                      "sort": "kind"
+                    }
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 6.8500000000000005,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  13,
+                  16
+                ],
+                [
+                  17,
+                  22
+                ],
+                [
+                  23,
+                  24
+                ],
+                [
+                  25,
+                  28
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 3,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 1
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        },
+        "Does a child eat a box?": {
+          "question": "Does a child eat a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 3,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "eat",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@situated:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@situated:subject",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:object",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 1
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "omitted_after",
+    "text": "A child opens a box and eats.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "open",
+          "alternatives": 1,
+          "common": [],
+          "closed": false
+        }
+      ],
+      "units": [
+        {
+          "text": "A child opens a box and eats.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "box",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "child",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 4.2,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  8,
+                  13
+                ],
+                [
+                  14,
+                  15
+                ],
+                [
+                  16,
+                  19
+                ],
+                [
+                  24,
+                  28
+                ]
+              ],
+              "deferred": [
+                [
+                  20,
+                  23
+                ]
+              ],
+              "scope_open": true,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        },
+        "Does a child eat a box?": {
+          "question": "Does a child eat a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "eat",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@situated:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@situated:subject",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:object",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "attachment",
+    "text": "A child opens a box under a table and closes the box.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "open",
+          "alternatives": 1,
+          "common": [],
+          "closed": false
+        }
+      ],
+      "units": [
+        {
+          "text": "A child opens a box under a table and closes the box.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Atom",
+                "predicate": "close",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "box",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "child",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 4.2,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  8,
+                  13
+                ],
+                [
+                  38,
+                  44
+                ],
+                [
+                  45,
+                  48
+                ],
+                [
+                  49,
+                  52
+                ]
+              ],
+              "deferred": [
+                [
+                  14,
+                  15
+                ],
+                [
+                  16,
+                  19
+                ],
+                [
+                  20,
+                  25
+                ],
+                [
+                  26,
+                  27
+                ],
+                [
+                  28,
+                  33
+                ],
+                [
+                  34,
+                  37
+                ]
+              ],
+              "scope_open": true,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        },
+        "Does the child close the box?": {
+          "question": "Does the child close the box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved",
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "workshop",
+    "text": "A machine heats water in a metal container and cools food.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "open",
+          "alternatives": 1,
+          "common": [],
+          "closed": false
+        }
+      ],
+      "units": [
+        {
+          "text": "A machine heats water in a metal container and cools food.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "machine",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "food",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "heat",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "water",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "machine",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "cool",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "food",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "machine",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 4.2,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  9
+                ],
+                [
+                  10,
+                  15
+                ],
+                [
+                  16,
+                  21
+                ],
+                [
+                  47,
+                  52
+                ],
+                [
+                  53,
+                  57
+                ]
+              ],
+              "deferred": [
+                [
+                  22,
+                  24
+                ],
+                [
+                  25,
+                  26
+                ],
+                [
+                  27,
+                  32
+                ],
+                [
+                  33,
+                  42
+                ],
+                [
+                  43,
+                  46
+                ]
+              ],
+              "scope_open": true,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "What does the machine heat?": {
+          "question": "What does the machine heat?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved",
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        },
+        "What does the machine cool?": {
+          "question": "What does the machine cool?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved",
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "unknown",
+    "text": "A child opens a box and daxes the box.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "open",
+          "alternatives": 0,
+          "common": [],
+          "closed": false
+        }
+      ],
+      "units": [
+        {
+          "text": "A child opens a box and daxes the box.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": []
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          }
+        },
+        "Does a child close a box?": {
+          "question": "Does a child close a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "close",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          }
+        }
+      },
+      "needs": []
+    },
+    "learned": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "closed_agreement",
+          "alternatives": 1,
+          "common": [
+            {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:16:s2:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:2:s1:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "Atom",
+              "predicate": "close",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:16:s2:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:2:s1:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "closed": true
+        }
+      ],
+      "units": [
+        {
+          "text": "A child opens a box and daxes the box.",
+          "identity": {
+            "introduced": [
+              {
+                "unit": 0,
+                "span": [
+                  2,
+                  7
+                ],
+                "kind": {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                },
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:2:s1:e1",
+                  "sort": "entity"
+                }
+              },
+              {
+                "unit": 0,
+                "span": [
+                  16,
+                  19
+                ],
+                "kind": {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                }
+              }
+            ],
+            "resumed": [
+              {
+                "unit": 0,
+                "span": [
+                  34,
+                  37
+                ],
+                "kind": {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                }
+              }
+            ],
+            "status": "precomposition_instances",
+            "role_addresses": [
+              {
+                "role": "object",
+                "span": [
+                  16,
+                  19
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                },
+                "anchor": [
+                  8,
+                  13
+                ]
+              },
+              {
+                "role": "subject",
+                "span": [
+                  2,
+                  7
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:2:s1:e1",
+                  "sort": "entity"
+                },
+                "anchor": [
+                  8,
+                  13
+                ]
+              },
+              {
+                "role": "object",
+                "span": [
+                  34,
+                  37
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                },
+                "anchor": [
+                  24,
+                  29
+                ]
+              },
+              {
+                "role": "subject",
+                "span": [
+                  2,
+                  7
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:2:s1:e1",
+                  "sort": "entity"
+                },
+                "anchor": [
+                  24,
+                  29
+                ]
+              }
+            ],
+            "scope_open": false,
+            "operation_count": 2
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                },
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:2:s1:e1",
+                  "sort": "entity"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:16:s2:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:2:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "close",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:16:s2:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:2:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 4.0,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  8,
+                  13
+                ],
+                [
+                  14,
+                  15
+                ],
+                [
+                  16,
+                  19
+                ],
+                [
+                  20,
+                  23
+                ],
+                [
+                  24,
+                  29
+                ],
+                [
+                  30,
+                  33
+                ],
+                [
+                  34,
+                  37
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [
+        {
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:2:s1:e1",
+            "sort": "entity"
+          },
+          "kind": "child",
+          "provisional": false
+        },
+        {
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:16:s2:e1",
+            "sort": "entity"
+          },
+          "kind": "box",
+          "provisional": false
+        }
+      ],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "supported",
+          "evidence_level": "closed_agreement",
+          "referent": null,
+          "native_answer": {
+            "status": "supported",
+            "complete": true,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 5,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": true,
+            "projection": {
+              "projection:3:0": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:1:305"
+                ]
+              },
+              "projection:3:1": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:2:306"
+                ]
+              },
+              "projection:3:2": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:3:308"
+                ]
+              }
+            },
+            "trace": {
+              "scene:3:308": {
+                "source": "scene",
+                "text": "A child opens a box and daxes the box.",
+                "step": 3,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:0",
+                "interpretation": []
+              },
+              "scene:2:306": {
+                "source": "scene",
+                "text": "A child opens a box and daxes the box.",
+                "step": 2,
+                "phase": 0,
+                "rule": "introduce_entity",
+                "dependencies": [],
+                "input": "hypothetical:situation:0:16",
+                "interpretation": []
+              },
+              "scene:1:305": {
+                "source": "scene",
+                "text": "A child opens a box and daxes the box.",
+                "step": 1,
+                "phase": 0,
+                "rule": "introduce_entity",
+                "dependencies": [],
+                "input": "hypothetical:situation:0:2",
+                "interpretation": []
+              }
+            },
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 3
+          },
+          "source_units": [
+            0
+          ],
+          "grounding_dependencies": []
+        },
+        "Does a child close a box?": {
+          "question": "Does a child close a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "supported",
+          "evidence_level": "closed_agreement",
+          "referent": null,
+          "native_answer": {
+            "status": "supported",
+            "complete": true,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 5,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "close",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": true,
+            "projection": {
+              "projection:3:0": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:1:305"
+                ]
+              },
+              "projection:3:1": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:2:306"
+                ]
+              },
+              "projection:3:3": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:3:309"
+                ]
+              }
+            },
+            "trace": {
+              "scene:3:309": {
+                "source": "scene",
+                "text": "A child opens a box and daxes the box.",
+                "step": 3,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:0",
+                "interpretation": []
+              },
+              "scene:2:306": {
+                "source": "scene",
+                "text": "A child opens a box and daxes the box.",
+                "step": 2,
+                "phase": 0,
+                "rule": "introduce_entity",
+                "dependencies": [],
+                "input": "hypothetical:situation:0:16",
+                "interpretation": []
+              },
+              "scene:1:305": {
+                "source": "scene",
+                "text": "A child opens a box and daxes the box.",
+                "step": 1,
+                "phase": 0,
+                "rule": "introduce_entity",
+                "dependencies": [],
+                "input": "hypothetical:situation:0:2",
+                "interpretation": []
+              }
+            },
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 3
+          },
+          "source_units": [
+            0
+          ],
+          "grounding_dependencies": []
+        }
+      },
+      "needs": []
+    },
+    "corrected": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "closed_agreement",
+          "alternatives": 1,
+          "common": [
+            {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:16:s2:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:hypothetical:situation:0:2:s1:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "closed": true
+        }
+      ],
+      "units": [
+        {
+          "text": "A child opens a box and daxes the box.",
+          "identity": {
+            "introduced": [
+              {
+                "unit": 0,
+                "span": [
+                  2,
+                  7
+                ],
+                "kind": {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                },
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:2:s1:e1",
+                  "sort": "entity"
+                }
+              },
+              {
+                "unit": 0,
+                "span": [
+                  16,
+                  19
+                ],
+                "kind": {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                }
+              }
+            ],
+            "resumed": [
+              {
+                "unit": 0,
+                "span": [
+                  34,
+                  37
+                ],
+                "kind": {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                }
+              }
+            ],
+            "status": "precomposition_instances",
+            "role_addresses": [
+              {
+                "role": "object",
+                "span": [
+                  16,
+                  19
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                },
+                "anchor": [
+                  8,
+                  13
+                ]
+              },
+              {
+                "role": "subject",
+                "span": [
+                  2,
+                  7
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:2:s1:e1",
+                  "sort": "entity"
+                },
+                "anchor": [
+                  8,
+                  13
+                ]
+              },
+              {
+                "role": "object",
+                "span": [
+                  34,
+                  37
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                },
+                "anchor": [
+                  24,
+                  29
+                ]
+              },
+              {
+                "role": "subject",
+                "span": [
+                  2,
+                  7
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:2:s1:e1",
+                  "sort": "entity"
+                },
+                "anchor": [
+                  24,
+                  29
+                ]
+              }
+            ],
+            "scope_open": false,
+            "operation_count": 2
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:16:s2:e1",
+                  "sort": "entity"
+                },
+                {
+                  "type": "Ref",
+                  "name": "scene:hypothetical:situation:0:2:s1:e1",
+                  "sort": "entity"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:16:s2:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:2:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:16:s2:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:hypothetical:situation:0:2:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 4.0,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  8,
+                  13
+                ],
+                [
+                  14,
+                  15
+                ],
+                [
+                  16,
+                  19
+                ],
+                [
+                  20,
+                  23
+                ],
+                [
+                  24,
+                  29
+                ],
+                [
+                  30,
+                  33
+                ],
+                [
+                  34,
+                  37
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [
+        {
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:2:s1:e1",
+            "sort": "entity"
+          },
+          "kind": "child",
+          "provisional": false
+        },
+        {
+          "reference": {
+            "type": "Ref",
+            "name": "scene:hypothetical:situation:0:16:s2:e1",
+            "sort": "entity"
+          },
+          "kind": "box",
+          "provisional": false
+        }
+      ],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "supported",
+          "evidence_level": "closed_agreement",
+          "referent": null,
+          "native_answer": {
+            "status": "supported",
+            "complete": true,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 3,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": true,
+            "projection": {
+              "projection:3:0": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:1:305"
+                ]
+              },
+              "projection:3:1": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:2:306"
+                ]
+              },
+              "projection:3:2": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:3:307"
+                ]
+              }
+            },
+            "trace": {
+              "scene:3:307": {
+                "source": "scene",
+                "text": "A child opens a box and daxes the box.",
+                "step": 3,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "hypothetical:consensus:0",
+                "interpretation": []
+              },
+              "scene:2:306": {
+                "source": "scene",
+                "text": "A child opens a box and daxes the box.",
+                "step": 2,
+                "phase": 0,
+                "rule": "introduce_entity",
+                "dependencies": [],
+                "input": "hypothetical:situation:0:16",
+                "interpretation": []
+              },
+              "scene:1:305": {
+                "source": "scene",
+                "text": "A child opens a box and daxes the box.",
+                "step": 1,
+                "phase": 0,
+                "rule": "introduce_entity",
+                "dependencies": [],
+                "input": "hypothetical:situation:0:2",
+                "interpretation": []
+              }
+            },
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 3
+          },
+          "source_units": [
+            0
+          ],
+          "grounding_dependencies": []
+        },
+        "Does a child close a box?": {
+          "question": "Does a child close a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 3,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "close",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 3
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "withdrawn": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "open",
+          "alternatives": 0,
+          "common": [],
+          "closed": false
+        }
+      ],
+      "units": [
+        {
+          "text": "A child opens a box and daxes the box.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": []
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          }
+        },
+        "Does a child close a box?": {
+          "question": "Does a child close a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "close",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "transfer",
+    "text": "A person heats water and drinks.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "open",
+          "alternatives": 1,
+          "common": [],
+          "closed": false
+        }
+      ],
+      "units": [
+        {
+          "text": "A person heats water and drinks.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Atom",
+                "predicate": "heat",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "water",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "person",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 4.0,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  8
+                ],
+                [
+                  9,
+                  14
+                ],
+                [
+                  15,
+                  20
+                ],
+                [
+                  25,
+                  31
+                ]
+              ],
+              "deferred": [
+                [
+                  21,
+                  24
+                ]
+              ],
+              "scope_open": true,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "What does the person heat?": {
+          "question": "What does the person heat?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved",
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        },
+        "Does a person drink water?": {
+          "question": "Does a person drink water?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "drink",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "water",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Var",
+                        "name": "@situated:subject",
+                        "sort": "entity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "person",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 0,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "unknown_only_witness",
+    "text": "A child opens a box and daxes a container.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "open",
+          "alternatives": 0,
+          "common": [],
+          "closed": false
+        }
+      ],
+      "units": [
+        {
+          "text": "A child opens a box and daxes a container.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": []
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          }
+        },
+        "Does a child close a container?": {
+          "question": "Does a child close a container?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 0,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "close",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "container",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 0
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "modal",
+    "text": "A child might eat and open a box.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "closed_agreement",
+          "alternatives": 1,
+          "common": [
+            {
+              "type": "Form",
+              "op": "possible",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "and",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "eat",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "box",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "child",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Form",
+                      "op": "exists",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "open",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Var",
+                                "name": "@argument:object",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "child",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": {
+                        "type": "Var",
+                        "name": "@argument:object",
+                        "sort": "entity"
+                      },
+                      "domain": {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      }
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "closed": true
+        }
+      ],
+      "units": [
+        {
+          "text": "A child might eat and open a box.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "possible",
+                "args": [
+                  {
+                    "type": "Form",
+                    "op": "and",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "eat",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "box",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "child",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Form",
+                        "op": "exists",
+                        "args": [
+                          {
+                            "type": "Atom",
+                            "predicate": "open",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Var",
+                                  "name": "@argument:object",
+                                  "sort": "entity"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "child",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "var": {
+                          "type": "Var",
+                          "name": "@argument:object",
+                          "sort": "entity"
+                        },
+                        "domain": {
+                          "type": "Ref",
+                          "name": "box",
+                          "sort": "kind"
+                        }
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 7.4,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  8,
+                  13
+                ],
+                [
+                  14,
+                  17
+                ],
+                [
+                  18,
+                  21
+                ],
+                [
+                  22,
+                  26
+                ],
+                [
+                  27,
+                  28
+                ],
+                [
+                  29,
+                  32
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 1,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 1
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "disjunction",
+    "text": "A child eats or opens a box.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "closed_agreement",
+          "alternatives": 1,
+          "common": [
+            {
+              "type": "Form",
+              "op": "or",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "eat",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "child",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "child",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "closed": true
+        }
+      ],
+      "units": [
+        {
+          "text": "A child eats or opens a box.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "or",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "eat",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "box",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "child",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Form",
+                    "op": "exists",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Var",
+                              "name": "@argument:object",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "child",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": {
+                      "type": "Var",
+                      "name": "@argument:object",
+                      "sort": "entity"
+                    },
+                    "domain": {
+                      "type": "Ref",
+                      "name": "box",
+                      "sort": "kind"
+                    }
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 6.8500000000000005,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  13,
+                  15
+                ],
+                [
+                  16,
+                  21
+                ],
+                [
+                  22,
+                  23
+                ],
+                [
+                  24,
+                  27
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 1,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 1
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "negation",
+    "text": "A child does not eat and open a box.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "closed_agreement",
+          "alternatives": 1,
+          "common": [
+            {
+              "type": "Form",
+              "op": "not",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "and",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "eat",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "box",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "child",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Form",
+                      "op": "exists",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "open",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Var",
+                                "name": "@argument:object",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "child",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": {
+                        "type": "Var",
+                        "name": "@argument:object",
+                        "sort": "entity"
+                      },
+                      "domain": {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      }
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "closed": true
+        }
+      ],
+      "units": [
+        {
+          "text": "A child does not eat and open a box.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "not",
+                "args": [
+                  {
+                    "type": "Form",
+                    "op": "and",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "eat",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "box",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "child",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Form",
+                        "op": "exists",
+                        "args": [
+                          {
+                            "type": "Atom",
+                            "predicate": "open",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Var",
+                                  "name": "@argument:object",
+                                  "sort": "entity"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "child",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "var": {
+                          "type": "Var",
+                          "name": "@argument:object",
+                          "sort": "entity"
+                        },
+                        "domain": {
+                          "type": "Ref",
+                          "name": "box",
+                          "sort": "kind"
+                        }
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 7.95,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  13,
+                  16
+                ],
+                [
+                  17,
+                  20
+                ],
+                [
+                  21,
+                  24
+                ],
+                [
+                  25,
+                  29
+                ],
+                [
+                  30,
+                  31
+                ],
+                [
+                  32,
+                  35
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 1,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 1
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  },
+  {
+    "id": "conditional",
+    "text": "If a child eats and opens a box, the box is warm.",
+    "before": {
+      "consensus": [
+        {
+          "unit": 0,
+          "status": "closed_agreement",
+          "alternatives": 1,
+          "common": [
+            {
+              "type": "Form",
+              "op": "if",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "and",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "eat",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "box",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "child",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Form",
+                      "op": "exists",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "open",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Var",
+                                "name": "@argument:object",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "child",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": {
+                        "type": "Var",
+                        "name": "@argument:object",
+                        "sort": "entity"
+                      },
+                      "domain": {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      }
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "state",
+                  "roles": [
+                    [
+                      "dimension",
+                      "thermal_level"
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "box",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Ref",
+                        "name": "warm",
+                        "sort": "thermal_level"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "closed": true
+        }
+      ],
+      "units": [
+        {
+          "text": "If a child eats and opens a box, the box is warm.",
+          "identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged"
+          },
+          "graph": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "box",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "if",
+                "args": [
+                  {
+                    "type": "Form",
+                    "op": "and",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "eat",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "box",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "child",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Form",
+                        "op": "exists",
+                        "args": [
+                          {
+                            "type": "Atom",
+                            "predicate": "open",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Var",
+                                  "name": "@argument:object",
+                                  "sort": "entity"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "child",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        "var": {
+                          "type": "Var",
+                          "name": "@argument:object",
+                          "sort": "entity"
+                        },
+                        "domain": {
+                          "type": "Ref",
+                          "name": "box",
+                          "sort": "kind"
+                        }
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "thermal_level"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "box",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "warm",
+                          "sort": "thermal_level"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 10.15,
+              "selected": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  10
+                ],
+                [
+                  11,
+                  15
+                ],
+                [
+                  16,
+                  19
+                ],
+                [
+                  20,
+                  25
+                ],
+                [
+                  26,
+                  27
+                ],
+                [
+                  28,
+                  31
+                ],
+                [
+                  31,
+                  32
+                ],
+                [
+                  33,
+                  36
+                ],
+                [
+                  37,
+                  40
+                ],
+                [
+                  41,
+                  43
+                ],
+                [
+                  44,
+                  48
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ]
+        }
+      ],
+      "entities": [],
+      "answers": {
+        "Does a child open a box?": {
+          "question": "Does a child open a box?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "no_native_proof",
+          "native_answer": {
+            "status": "unknown",
+            "complete": false,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 1,
+              "writes": 0,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Form",
+              "op": "exists",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "exists",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Var",
+                            "name": "@situated:subject",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": {
+                    "type": "Var",
+                    "name": "@argument:object",
+                    "sort": "entity"
+                  },
+                  "domain": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ],
+              "var": {
+                "type": "Var",
+                "name": "@situated:subject",
+                "sort": "entity"
+              },
+              "domain": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            },
+            "bindings": [],
+            "proof_verified": false,
+            "projection": {},
+            "trace": {},
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 1
+          },
+          "interpretation": {
+            "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+            "unknown_weight": 1.0,
+            "checks": 1,
+            "alternatives": []
+          }
+        }
+      },
+      "needs": []
+    },
+    "durable_entities": 0,
+    "durable_events": 0
+  }
+]

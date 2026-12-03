@@ -1,0 +1,15 @@
+patching file AGENTS.md
+patching file CONTINUOUS_MEANING_README.md
+patching file cemm_grounded/acquisition.py
+patching file cemm_grounded/continuous_meaning.py
+patching file cemm_grounded/meaning_graph.py
+patching file cemm_grounded/operation_frontier.py
+patching file cemm_grounded/reading_induction.py
+patching file cemm_grounded/session.py
+patching file cemm_grounded/world.py
+patching file tests/test_ordinary_reading_m122.py
+patching file evaluation/ordinary_reading_m122.py
+patching file evaluation/ordinary_reading_control_m122.py
+patching file evaluation/ordinary_reading_m122_inputs/dog_shadow.json
+patching file evaluation/ordinary_reading_m122_inputs/rabbit.json
+patching file evaluation/ordinary_reading_m122_inputs/spending.json

@@ -1,0 +1,213 @@
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -1131,6 +1131,29 @@
+                     node=atom('property_change',property=prop,direction=Ref(repeated['direction'],'change'))
+                     if report(self.w,node)[0] is False:raise Gap('progressive_property_grounding')
+                     return Form('ongoing',(node,))
++            # A directed change may have an explicit property operand, rather
++            # than a dimension inferred from its actor. Compose the native
++            # causation and property expression even when the dimension's
++            # type is not yet known. Do not identify the controller with
++            # the bearer or manufacture a numeric value.
++            if (not self.w.chronological and spec['dimension']=='context'
++                    and not spec.get('context_dimensions') and len(low)>3
++                    and low[1:].count('of')==1):
++                i=low.index('of',1)
++                left=words[1:i];right=words[i+1:]
++                if left and right and not (set(low[1:i]+low[i+1:]) & ((FUNCTION_WORDS-ARTICLE)|PRONOUN|AUX|BE|HAVE|set(self.w.seed['modal_forms'])|{'not','without','only','rather'})):
++                    try:
++                        dimension=Ref(self.kind(left,allow_label=True),'kind')
++                        bearer=Ref(self.kind(right,allow_label=True),'kind')
++                        from .grounding import constraints, conceptual_operand
++                        from .relational import report
++                        if conceptual_operand(self.w,subject):
++                            prop=atom('property_of',subject=bearer,property=dimension)
++                            effect=atom('property_change',property=prop,direction=Ref(spec['direction'],'change'))
++                            node=atom('cause',subject=subject,effect=effect)
++                            if constraints(self.w,node) and report(self.w,effect)[0] is not False:
++                                return node
++                    except Gap:pass
+             rate_tail=low[1:2]==['by'] and 'every' in low[2:]
+             if low[1:] and not rate_tail and low[1:] not in [[x] for x in spec.get('particles',())]:return None
+             choices=[(spec['dimension'],spec['direction'])]
+--- a/cemm_grounded/meaning_graph.py
++++ b/cemm_grounded/meaning_graph.py
+@@ -602,6 +602,10 @@
+             if not common:row['status']='ambiguous' if len(choices)>1 else 'open';continue
+             row['common']=[encode(n) for n in common.values()]
+             row['closed']=not eliminated and not (eliminated_by_unit and any(c.bindings for c in choices)) and all(not c.deferred and not c.context_paths and not unresolved(c.node) for c in choices) and len({semantic_key(c.node) for c in choices})==1
++            # A syntactically complete tree can still own ungrounded operands.
++            from .relational import description_report
++            if row['closed'] and any(description_report(world,n)[0] is not True for n in common.values()):
++                row['closed']=False
+             # A closed continuation cannot depend on an open antecedent.
+             if row['closed'] and any(c.bindings for c in choices):
+                 row['closed']=all(all(any(rows[ids[k]]['closed'] and ref in mention_refs(path['choices'][k]) for k in range(j))
+@@ -1083,7 +1087,12 @@
+         if row.get('status') not in {'partial_agreement','closed_agreement'}:continue
+         for value in row.get('common',()):
+             node=decode(value)
+-            for r in (v for a in positive(node) if isinstance(a,Atom) for _,v in a.roles if isinstance(v,Ref) and v.sort=='kind'):
++            def matrix_roots(n):
++                for a in positive(n):
++                    if isinstance(a,Form) and a.op in {'purpose','because','means'}:
++                        yield from matrix_roots(a.args[0])
++                    else:yield a
++            for r in (v for a in matrix_roots(node) if isinstance(a,Atom) for _,v in a.roles if isinstance(v,Ref) and v.sort=='kind'):
+                 found.setdefault(r.name,set()).add(r)
+                 if "'s " in r.name and row['unit']<len(source_rows):
+                     # Check exact source casing; don't equate any generic X
+@@ -1108,7 +1117,9 @@
+     from .grounding import constraints
+     from .language import unresolved
+     from .concept_frontier import positive
+-    if not isinstance(query,Atom) or unresolved(query):return None
++    if unresolved(query):return None
++    if isinstance(query,Form):return local_link_interpretation(world,query,consensus,source_rows)
++    if not isinstance(query,Atom):return None
+     if query.predicate=='situation':
+         qr=dict(query.roles)
+         if set(qr)!={'content','id','mode'} or not isinstance(qr['id'],Var) or not isinstance(qr['mode'],Var) or not isinstance(qr['content'],Atom):return None
+@@ -1140,3 +1151,48 @@
+     if negative or len(hits)!=1:return None
+     value=next(iter(hits.values()))
+     return {'status':'probable','answer_status':'supported','evidence_level':'interpreted_hypothesis','reason':'independent_source_meaning','support_verified':False,'committed':False,'bindings':value['bindings'],'source_units':sorted({x['unit'] for x in value['sources']}),'source_interpretations':value['sources'],'query_meaning':encode(query)}
++
++
++def local_link_interpretation(world,query,consensus,source_rows):
++    """Read a native situation join from the owned source tree, not its effect.
++
++    A missing type is not a reason to discard a source-described purpose.
++    Do not extract a link through negation, possibility or attribution, or
++    pretend that an intention has occurred. Use the native situation planner.
++    """
++    from .model import decode
++    from .reasoning import free_vars,match
++    from .concept_frontier import positive
++    from .situations import plan,selection
++    from .language import unresolved
++    from .relational import description_report
++    if world.chronological or query.op!='and' or len(query.args)!=3:return None
++    root,link,answer=query.args
++    if not all(isinstance(x,Atom) for x in query.args):return None
++    if (root.predicate,link.predicate,answer.predicate)!=('situation','situation_link','situation'):return None
++    r,l,a=map(lambda x:dict(x.roles),query.args)
++    matrix=r.get('content');facet=l.get('facet')
++    if not isinstance(matrix,Atom) or free_vars(matrix) or facet not in {'why','how'}:return None
++    if query!=selection(matrix,facet):return None
++    if not constraints(world,matrix):return None
++    hits={};negative=False
++    for row in consensus['units']:
++        if row.get('status') not in {'partial_agreement','closed_agreement'}:continue
++        for raw in row.get('common',()):
++            for n in positive(decode(raw)):
++                if isinstance(n,Form) and n.op=='not' and match(matrix,n.args[0]) is not None:negative=True
++                if not isinstance(n,Form) or n.op not in {'purpose','because','means'} or unresolved(n) or not constraints(world,n):continue
++                if description_report(world,n)[0] is False:continue
++                leaves,edges,attrs,focus,groups=plan(n)
++                for src,dst,kind in edges:
++                    if dst!=focus or not isinstance(src,int) or not isinstance(dst,int):continue
++                    if kind not in ({'purpose','cause'} if facet=='why' else {'method'}):continue
++                    target,occurred,_=leaves[dst];goal,goal_occurred,_=leaves[src]
++                    if occurred or goal_occurred or match(matrix,target) is None:continue
++                    if any(i in (src,dst) for i,_,_ in attrs):continue
++                    # Keep native intended wrapper; its content is not a fact.
++                    key=(kind,semantic_key(goal))
++                    hits.setdefault(key,{'goal':goal,'relation':kind,'sources':[]})['sources'].append({'unit':row['unit'],'meaning':encode(n),'source':source_rows[row['unit']]['text']})
++    if negative or len(hits)!=1:return None
++    hit=next(iter(hits.values()))
++    return {'status':'probable','answer_status':'supported','evidence_level':'interpreted_hypothesis','reason':'independent_source_situation_link','support_verified':False,'committed':False,'bindings':[{'answer':encode(hit['goal']),'relation':hit['relation']}],'source_units':sorted({s['unit'] for s in hit['sources']}),'source_interpretations':hit['sources'],'query_meaning':encode(query)}
+--- a/cemm_grounded/continuous_meaning.py
++++ b/cemm_grounded/continuous_meaning.py
+@@ -167,8 +167,10 @@
+                     requirements=row.setdefault('requirements',[])
+                     for a in atoms(node):
+                         spec=world.seed['frames'].get(a.predicate)
+-                        if not spec:continue
+-                        for role,expected in role_types(spec).items():
++                        from .relational import contract
++                        relation=contract(world,a) or {}
++                        types=role_types(spec) if spec else relation.get('roles',{})
++                        for role,expected in types.items():
+                             req={'role':role,'expected':expected}
+                             if dict(a.roles).get(role)==ref and expected in world.seed['kinds'] and req not in requirements:requirements.append(req)
+         # Partial effect knowledge should narrow the next learning question,
+@@ -460,7 +462,7 @@
+                     # before its operands can satisfy the verifier. Never
+                     # substitute this readout for a native proof or conflict.
+                     if answer['status']=='unknown' and interpreted is None:interpreted=interpreted_answer(view,path,node)
+-                    if interpreted is None and answer['status']=='unknown' and not pronouns and isinstance(node,Atom):
++                    if interpreted is None and answer['status']=='unknown' and not pronouns:
+                         from .meaning_graph import local_interpretation
+                         local=local_interpretation(working,node,consensus,result['units'])
+                         if local:
+--- a/CONTINUOUS_MEANING_README.md
++++ b/CONTINUOUS_MEANING_README.md
+@@ -473,3 +473,7 @@
+ hypothetical; independent contradictions are not overwritten. The reader
+ regenerates its passage on knowledge revision, as in M92. See
+ `VALIDATION_M93.md` for measured scope and limitations.
++
++### M95 — partially grounded intended property changes
++
++Known increase/decrease operations can retain an explicit property-of operand with an unknown dimension in supported descriptive forms. Native `why`/`how` queries may read a source-owned link provisionally when proof is withheld. Intention remains scoped. `learning_needs()` now includes direct native relational role requirements. See `VALIDATION_M95.md` for bounds, frozen benchmark results and executable integrity tests.
+--- /dev/null
++++ b/tests/test_owned_property_change.py
+@@ -0,0 +1,57 @@
++"""Integrity of partially known directed effects and owned situation queries."""
++import unittest
++from cemm_grounded import Engine, Ref, atom
++from cemm_grounded.model import decode
++from cemm_grounded.grounding import atoms
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++
++
++def reader(e):
++    return ContinuousMeaning(e,relational_composition=True,incremental=True)
++
++
++def goal(answer):
++    return next((decode(b['answer']) for b in answer.get('bindings',[]) if 'answer' in b),None)
++
++
++class OwnedPropertyChange(unittest.TestCase):
++    def test_unknown_dimension_retains_actor_bearer_direction_and_scope(self):
++        with Engine(diagnostics=False) as e:
++            for direction in ('increase','decrease'):
++                s=reader(e)
++                r=s.append(f'A person builds a box to {direction} zorp of water. Blark zorn.')
++                a=s.converse('Why does a person build a box?')
++                self.assertEqual(a['status'],'probable')
++                self.assertFalse(a['support_verified'])
++                self.assertFalse(a['committed'])
++                g=goal(a);self.assertEqual(g.predicate,'intended')
++                prop=atom('property_of',subject=Ref('water','kind'),property=Ref('zorp','kind'))
++                effect=atom('property_change',property=prop,direction=Ref(direction,'change'))
++                self.assertIn(atom('cause',subject=Ref('person','kind'),effect=effect),set(atoms(g)))
++                self.assertFalse(r['consensus']['units'][0]['closed'])
++                self.assertTrue(any(n['surface']=='zorp' and {'role':'property','expected':'property dimension'} in n['requirements'] for n in s.learning_needs()))
++            self.assertFalse(e.w.events)
++
++    def test_learning_and_withdrawal_change_grounding_not_original_text(self):
++        with Engine(diagnostics=False) as e:
++            s=reader(e);s.append('A person builds a box to increase zorp of water.')
++            original=s.text;q='Why does a person build a box?'
++            self.assertEqual(s.converse(q)['status'],'probable')
++            result=s.acquire([{'id':'lesson','text':'A zorp is an ordered property.'}])
++            self.assertEqual(len(result['categories']),1)
++            self.assertEqual(s.converse(q)['status'],'supported')
++            t=reader(e);t.append('A person builds a container to decrease zorp of water.')
++            self.assertEqual(t.converse('Why does a person build a container?')['status'],'supported')
++            e.withdraw(result['categories'][0]['step'])
++            self.assertEqual(s.converse(q)['status'],'probable')
++            self.assertEqual(s.text,original);self.assertFalse(e.w.events)
++
++    def test_no_unconditional_extraction_from_uncertain_scope(self):
++        with Engine(diagnostics=False) as e:
++            for text in ('A person does not build a box to increase zorp of water.',
++                         'A person may build a box to increase zorp of water.',
++                         'A person builds a box to increase zorp of water. A person does not build a box.',
++                         'A person builds a box to increase zorp of water. A person builds a box to decrease zorp of water.'):
++                s=reader(e);s.append(text)
++                self.assertIn(s.converse('Why does a person build a box?')['status'],{'unknown','conflict'})
++            self.assertFalse(e.w.events)

@@ -147,3 +147,47 @@ def candidate_hypotheses(world,gap,limit=5):
                      'candidate_meaning':encode(meaning),'features':features,'evidence':evidence,
                      'word_relation':hints.get(frame,{}).get('relation')})
     return _finish(gap,rows,limit)
+
+
+def conditional_nominal_support(world,query,limit=4):
+    """Evaluate relevant open nominal premises using the native proof engine.
+
+    A counterfactual proof is neither an admitted type nor verified source
+    support. Each isolated fork tests one existing candidate (no combinations,
+    no synthetic evidence in the actual world). Only return proofs that use
+    both the assumed premise and genuine source evidence for the conclusion.
+    """
+    from .relational import active_gaps,kind_evidence
+    from .nominals import references
+    from .reasoning import semantic_key
+    refs=references(query)
+    if not refs:return []
+    rows=[];seen=set();attempted=0
+    for gap in active_gaps(world,world.step):
+        if gap['reason']!='unresolved_nominal_modifier':continue
+        detail=gap['detail']
+        if detail.get('blocked'):continue
+        candidate=decode(detail.get('candidate'))
+        if not isinstance(candidate,Atom) or candidate.predicate!='isa':continue
+        roles=dict(candidate.roles);sub=roles.get('subject');head=roles.get('kind')
+        if not all(isinstance(r,Ref) and r.sort=='kind' for r in (sub,head)):continue
+        if candidate in seen:continue
+        seen.add(candidate)
+        if sub not in refs and not any(kind_evidence(world,head,r.name,world.step)[0] is True for r in refs):continue
+        if any(isinstance(n,Form) and n.op=='not' and semantic_key(n.args[0])==semantic_key(candidate) for _,n,_ in world.assertions):continue
+        if attempted>=limit:break
+        attempted+=1
+        trial=world.fork();trial.step+=1;trial.input_id='counterfactual:'+digest(candidate)
+        trial.interpretation_refs.clear();trial.holes.clear()
+        try:
+            trial.admit(candidate,'Counterfactual nominal premise (not source evidence).')
+            answer=trial.ask(query)
+        except Gap:continue
+        if answer.get('status')!='supported' or not answer.get('proof_verified') or not answer.get('transition_audit',{}).get('valid'):continue
+        trace=answer.get('trace',{});inputs={t['input'] for t in trace.values()}
+        if trial.input_id not in inputs or gap['input'] not in inputs:continue
+        rows.append({'status':'conditional','premise':encode(candidate),'conclusion':answer['query'],
+                     'conditional_proof_verified':True,'support_verified':False,
+                     'source_inputs':sorted(inputs-{'seed',trial.input_id}),
+                     'target':detail.get('target'),'source_trace':{k:v for k,v in trace.items() if k in world.traces}})
+    return rows

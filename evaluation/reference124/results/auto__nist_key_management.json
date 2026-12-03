@@ -1,0 +1,1648 @@
+{
+  "arm": "auto",
+  "group": "natural",
+  "id": "nist_key_management",
+  "ingest_seconds": 0.31949553000004016,
+  "reference_cycles": [
+    {
+      "provider_assessments": {
+        "verbnet": {},
+        "wiktionary": {},
+        "wordnet": {}
+      },
+      "lookups": 32,
+      "lookup_limit": 32,
+      "unqueried_needs": [
+        "integration",
+        "maintenance",
+        "protection",
+        "required",
+        "technology",
+        "type",
+        "utilize"
+      ],
+      "open_requests": [
+        {
+          "key": "use",
+          "needs": [
+            {
+              "kind": "construction",
+              "surface": "use",
+              "frame": "use",
+              "question": "What participants and complement structure does use take here?",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "meaning": null,
+                  "span": [
+                    217,
+                    220
+                  ],
+                  "reasons": [
+                    "invalid_kind"
+                  ]
+                }
+              ],
+              "requirements": [
+                {
+                  "role": "object",
+                  "expected": "entity"
+                },
+                {
+                  "role": "subject",
+                  "expected": "entity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "provide",
+          "needs": [
+            {
+              "kind": "construction",
+              "surface": "provide",
+              "frame": "provide",
+              "question": "What participants and complement structure does provide take here?",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "meaning": null,
+                  "span": [
+                    332,
+                    339
+                  ],
+                  "reasons": [
+                    "coordination_scope_ambiguous"
+                  ]
+                }
+              ],
+              "requirements": [
+                {
+                  "role": "object",
+                  "expected": "entity"
+                },
+                {
+                  "role": "subject",
+                  "expected": "agent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "required type",
+          "needs": [
+            {
+              "kind": "category",
+              "surface": "required type",
+              "question": "What kind of thing is required type?",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "provide",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "required type",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Var",
+                          "name": "@source:50:subject",
+                          "sort": "any"
+                        }
+                      ]
+                    ]
+                  }
+                }
+              ],
+              "subject": {
+                "type": "Ref",
+                "name": "required type",
+                "sort": "kind"
+              },
+              "requirements": [
+                {
+                  "role": "object",
+                  "expected": "entity"
+                }
+              ],
+              "activation_sources": [
+                {
+                  "unit": 1,
+                  "span": [
+                    344,
+                    357
+                  ],
+                  "scope_open": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "cryptographic",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "cryptographic",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    0,
+                    13
+                  ],
+                  "surface": "Cryptographic",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does cryptographic mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "cryptographic",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    54,
+                    67
+                  ],
+                  "surface": "cryptographic",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does cryptographic mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "cryptographic",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    57,
+                    70
+                  ],
+                  "surface": "cryptographic",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does cryptographic mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "cryptographic",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    304,
+                    317
+                  ],
+                  "surface": "cryptographic",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does cryptographic mean here?"
+            }
+          ]
+        },
+        {
+          "key": "management",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "management",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    18,
+                    28
+                  ],
+                  "surface": "management",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does management mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "management",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    288,
+                    298
+                  ],
+                  "surface": "management",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does management mean here?"
+            }
+          ]
+        },
+        {
+          "key": "involves",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "involves",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    29,
+                    37
+                  ],
+                  "surface": "involves",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does involves mean here?"
+            }
+          ]
+        },
+        {
+          "key": "handling",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "handling",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    42,
+                    50
+                  ],
+                  "surface": "handling",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does handling mean here?"
+            }
+          ]
+        },
+        {
+          "key": "keys",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "keys",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    68,
+                    72
+                  ],
+                  "surface": "keys",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does keys mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "keys",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    146,
+                    150
+                  ],
+                  "surface": "keys",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does keys mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "keys",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    198,
+                    202
+                  ],
+                  "surface": "keys",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does keys mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "keys",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    238,
+                    242
+                  ],
+                  "surface": "keys",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does keys mean here?"
+            }
+          ]
+        },
+        {
+          "key": "other",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "other",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    77,
+                    82
+                  ],
+                  "surface": "other",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does other mean here?"
+            }
+          ]
+        },
+        {
+          "key": "related",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "related",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    83,
+                    90
+                  ],
+                  "surface": "related",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does related mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "related",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    247,
+                    254
+                  ],
+                  "surface": "related",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does related mean here?"
+            }
+          ]
+        },
+        {
+          "key": "security",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "security",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    91,
+                    99
+                  ],
+                  "surface": "security",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does security mean here?"
+            }
+          ]
+        },
+        {
+          "key": "parameters",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "parameters",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    100,
+                    110
+                  ],
+                  "surface": "parameters",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does parameters mean here?"
+            }
+          ]
+        },
+        {
+          "key": "during",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "during",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    111,
+                    117
+                  ],
+                  "surface": "during",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does during mean here?"
+            }
+          ]
+        },
+        {
+          "key": "entire",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "entire",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    122,
+                    128
+                  ],
+                  "surface": "entire",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does entire mean here?"
+            }
+          ]
+        },
+        {
+          "key": "lifecycle",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "lifecycle",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    129,
+                    138
+                  ],
+                  "surface": "lifecycle",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does lifecycle mean here?"
+            }
+          ]
+        },
+        {
+          "key": "including",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "including",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    152,
+                    161
+                  ],
+                  "surface": "including",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does including mean here?"
+            }
+          ]
+        },
+        {
+          "key": "their",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "their",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    162,
+                    167
+                  ],
+                  "surface": "their",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does their mean here?"
+            }
+          ]
+        },
+        {
+          "key": "generation",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "generation",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    168,
+                    178
+                  ],
+                  "surface": "generation",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does generation mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "generation",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    168,
+                    178
+                  ],
+                  "surface": "generation",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does generation mean here?"
+            }
+          ]
+        },
+        {
+          "key": "storage",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "storage",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    180,
+                    187
+                  ],
+                  "surface": "storage",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does storage mean here?"
+            }
+          ]
+        },
+        {
+          "key": "distribution",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "distribution",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    189,
+                    201
+                  ],
+                  "surface": "distribution",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does distribution mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "distribution",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    182,
+                    194
+                  ],
+                  "surface": "distribution",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does distribution mean here?"
+            }
+          ]
+        },
+        {
+          "key": "establishment",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "establishment",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    202,
+                    215
+                  ],
+                  "surface": "establishment",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does establishment mean here?"
+            }
+          ]
+        },
+        {
+          "key": "destruction",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "destruction",
+              "sources": [
+                {
+                  "unit": 0,
+                  "text": "Cryptographic key management involves the handling of cryptographic keys and other related security parameters during the entire lifecycle of the keys, including their generation, storage, distribution/establishment, use and destruction.",
+                  "span": [
+                    225,
+                    236
+                  ],
+                  "surface": "destruction",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does destruction mean here?"
+            }
+          ]
+        },
+        {
+          "key": "ckm",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "ckm",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    0,
+                    3
+                  ],
+                  "surface": "CKM",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does ckm mean here?"
+            }
+          ]
+        },
+        {
+          "key": "also",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "also",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    4,
+                    8
+                  ],
+                  "surface": "also",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does also mean here?"
+            }
+          ]
+        },
+        {
+          "key": "includes",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "includes",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    9,
+                    17
+                  ],
+                  "surface": "includes",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does includes mean here?"
+            }
+          ]
+        },
+        {
+          "key": "selecting",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "selecting",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    35,
+                    44
+                  ],
+                  "surface": "selecting",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does selecting mean here?"
+            }
+          ]
+        },
+        {
+          "key": "appropriate",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "appropriate",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    45,
+                    56
+                  ],
+                  "surface": "appropriate",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does appropriate mean here?"
+            }
+          ]
+        },
+        {
+          "key": "algorithms",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "algorithms",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    71,
+                    81
+                  ],
+                  "surface": "algorithms",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does algorithms mean here?"
+            }
+          ]
+        },
+        {
+          "key": "sizes",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "sizes",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    90,
+                    95
+                  ],
+                  "surface": "sizes",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does sizes mean here?"
+            }
+          ]
+        },
+        {
+          "key": "key-establishment",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "key-establishment",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    101,
+                    118
+                  ],
+                  "surface": "key-establishment",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does key-establishment mean here?"
+            }
+          ]
+        },
+        {
+          "key": "schemes",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "schemes",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    119,
+                    126
+                  ],
+                  "surface": "schemes",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does schemes mean here?"
+            }
+          ]
+        },
+        {
+          "key": "protocols",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "protocols",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    131,
+                    140
+                  ],
+                  "surface": "protocols",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does protocols mean here?"
+            }
+          ]
+        },
+        {
+          "key": "utilize",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "utilize",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    144,
+                    151
+                  ],
+                  "surface": "utilize",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does utilize mean here?"
+            }
+          ]
+        },
+        {
+          "key": "protection",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "protection",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    208,
+                    218
+                  ],
+                  "surface": "protection",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does protection mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "protection",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    371,
+                    381
+                  ],
+                  "surface": "protection",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does protection mean here?"
+            }
+          ]
+        },
+        {
+          "key": "maintenance",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "maintenance",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    223,
+                    234
+                  ],
+                  "surface": "maintenance",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does maintenance mean here?"
+            }
+          ]
+        },
+        {
+          "key": "integration",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "integration",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    269,
+                    280
+                  ],
+                  "surface": "integration",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does integration mean here?"
+            }
+          ]
+        },
+        {
+          "key": "technology",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "technology",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    318,
+                    328
+                  ],
+                  "surface": "technology",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does technology mean here?"
+            }
+          ]
+        },
+        {
+          "key": "required",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "required",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    344,
+                    352
+                  ],
+                  "surface": "required",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does required mean here?"
+            },
+            {
+              "kind": "unknown_span",
+              "surface": "required",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    382,
+                    390
+                  ],
+                  "surface": "required",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does required mean here?"
+            }
+          ]
+        },
+        {
+          "key": "type",
+          "needs": [
+            {
+              "kind": "unknown_span",
+              "surface": "type",
+              "sources": [
+                {
+                  "unit": 1,
+                  "text": "CKM also includes the policies for selecting appropriate cryptographic algorithms and key sizes, the key-establishment schemes and protocols to utilize and support the generation or distribution of keys, the protection and maintenance of keys and related data, and the integration of key management with cryptographic technology to provide the required type and level of protection required by an organization.",
+                  "span": [
+                    353,
+                    357
+                  ],
+                  "surface": "type",
+                  "meaning": null,
+                  "asserted": false
+                }
+              ],
+              "question": "What does type mean here?"
+            }
+          ]
+        }
+      ],
+      "remaining_candidates": 64,
+      "remaining_rounds": 6,
+      "decisions": [
+        {
+          "key": "use",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "provide",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "required type",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "cryptographic",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "management",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "involves",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "handling",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "keys",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "other",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "related",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "security",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "parameters",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "during",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "entire",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "lifecycle",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "including",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "their",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "generation",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "storage",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "distribution",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "establishment",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "destruction",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "ckm",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "also",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "includes",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "selecting",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "appropriate",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "algorithms",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "sizes",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "key-establishment",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "schemes",
+          "status": "lookup_miss",
+          "records": []
+        },
+        {
+          "key": "protocols",
+          "status": "lookup_miss",
+          "records": []
+        }
+      ],
+      "stages": [],
+      "certifies_truth": false,
+      "authorizes_action": false,
+      "source_policy": "approved_local_reference_only"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nist_involve",
+      "text": "What does cryptographic key management involve?",
+      "expected": "binding",
+      "accept": [
+        "handling",
+        "cryptographic keys",
+        "security parameters"
+      ],
+      "all": true,
+      "support_sentence_indices": [
+        0
+      ],
+      "support_rationale": "The first sentence explicitly states handling keys and related security parameters.",
+      "strict": {
+        "question": "What does cryptographic key management involve?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "conversational": {
+        "question": "What does cryptographic key management involve?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "What does cryptographic key management involve?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "wh_meaning_unresolved"
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.039182
+    },
+    {
+      "id": "nist_destruction",
+      "text": "Does cryptographic key management include key destruction?",
+      "expected": "supported",
+      "accept": [],
+      "support_sentence_indices": [
+        0
+      ],
+      "support_rationale": "Destruction is one explicitly listed lifecycle activity.",
+      "strict": {
+        "question": "Does cryptographic key management include key destruction?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "conversational": {
+        "question": "Does cryptographic key management include key destruction?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Does cryptographic key management include key destruction?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "frozen_grade": "missed",
+      "question_seconds": 0.012543
+    },
+    {
+      "id": "nist_control",
+      "text": "Are all cryptographic keys stored in Paris?",
+      "expected": "unknown",
+      "accept": [],
+      "support_sentence_indices": [],
+      "support_rationale": "No storage location is specified.",
+      "strict": {
+        "question": "Are all cryptographic keys stored in Paris?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "conversational": {
+        "question": "Are all cryptographic keys stored in Paris?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "native_target_route": "no_validated_native_target",
+      "native_target": null,
+      "evidence_band": "unknown",
+      "frozen_route": {
+        "question": "Are all cryptographic keys stored in Paris?",
+        "support_verified": false,
+        "committed": false,
+        "status": "unknown",
+        "evidence_level": "open",
+        "reason": "query_meaning_open",
+        "detail": "question_inversion_unresolved"
+      },
+      "frozen_grade": "appropriate_abstention",
+      "question_seconds": 0.012937
+    }
+  ],
+  "query_seconds": 0.08141579799985266,
+  "knowledge": {
+    "profile": "grounded-episode/65",
+    "base_digest": "df852adee4a4463d26ae7204bbb20e3a59a1e7725f8eb2675c93cc2b78c1a14f",
+    "evidence": [],
+    "action_definitions": [],
+    "omitted": []
+  },
+  "source_preserved": true,
+  "graphs": 0,
+  "durable_entities": 0,
+  "durable_events": 0,
+  "offline": {
+    "questions": [
+      {
+        "id": "nist_involve",
+        "text": "What does cryptographic key management involve?",
+        "expected": "binding",
+        "accept": [
+          "handling",
+          "cryptographic keys",
+          "security parameters"
+        ],
+        "all": true,
+        "support_sentence_indices": [
+          0
+        ],
+        "support_rationale": "The first sentence explicitly states handling keys and related security parameters.",
+        "strict": {
+          "question": "What does cryptographic key management involve?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved"
+        },
+        "conversational": {
+          "question": "What does cryptographic key management involve?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved"
+        },
+        "native_target_route": "no_validated_native_target",
+        "native_target": null,
+        "evidence_band": "unknown",
+        "frozen_route": {
+          "question": "What does cryptographic key management involve?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "wh_meaning_unresolved"
+        },
+        "frozen_grade": "missed",
+        "question_seconds": 0.032087
+      },
+      {
+        "id": "nist_destruction",
+        "text": "Does cryptographic key management include key destruction?",
+        "expected": "supported",
+        "accept": [],
+        "support_sentence_indices": [
+          0
+        ],
+        "support_rationale": "Destruction is one explicitly listed lifecycle activity.",
+        "strict": {
+          "question": "Does cryptographic key management include key destruction?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "conversational": {
+          "question": "Does cryptographic key management include key destruction?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "native_target_route": "no_validated_native_target",
+        "native_target": null,
+        "evidence_band": "unknown",
+        "frozen_route": {
+          "question": "Does cryptographic key management include key destruction?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "frozen_grade": "missed",
+        "question_seconds": 0.011607
+      },
+      {
+        "id": "nist_control",
+        "text": "Are all cryptographic keys stored in Paris?",
+        "expected": "unknown",
+        "accept": [],
+        "support_sentence_indices": [],
+        "support_rationale": "No storage location is specified.",
+        "strict": {
+          "question": "Are all cryptographic keys stored in Paris?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "conversational": {
+          "question": "Are all cryptographic keys stored in Paris?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "native_target_route": "no_validated_native_target",
+        "native_target": null,
+        "evidence_band": "unknown",
+        "frozen_route": {
+          "question": "Are all cryptographic keys stored in Paris?",
+          "support_verified": false,
+          "committed": false,
+          "status": "unknown",
+          "evidence_level": "open",
+          "reason": "query_meaning_open",
+          "detail": "question_inversion_unresolved"
+        },
+        "frozen_grade": "appropriate_abstention",
+        "question_seconds": 0.012451
+      }
+    ],
+    "knowledge_equal": true,
+    "source_preserved": true
+  },
+  "elapsed_seconds": 0.6204481169997962
+}

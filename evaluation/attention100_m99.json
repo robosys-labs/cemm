@@ -1,0 +1,4990 @@
+{
+  "language_diagnostics": [
+    {
+      "id": "recency",
+      "text": "A device is gray. A container is blue. It is warm.",
+      "graph_status": "ambiguous",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "thermal_level"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "container",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "warm",
+                  "sort": "thermal_level"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [
+            [
+              "it",
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 36.4,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.8175744761936437
+        },
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "thermal_level"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "device",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "warm",
+                  "sort": "thermal_level"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [
+            [
+              "it",
+              {
+                "type": "Ref",
+                "name": "device",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 36.4,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.18242552380635632
+        }
+      ],
+      "answers": [
+        {
+          "question": "Is the container warm?",
+          "strict": {
+            "question": "Is the container warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "container",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "graded": {
+            "question": "Is the container warm?",
+            "status": "probable",
+            "evidence_level": "conditional_hypothesis",
+            "support_verified": false,
+            "committed": false,
+            "referent": null,
+            "answer_status": "supported",
+            "native_answer": {
+              "status": "supported",
+              "complete": true,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 3,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "container",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": true,
+              "projection": {
+                "projection:3:2": {
+                  "rule": "asserted",
+                  "dependencies": [
+                    "scene:3:307"
+                  ]
+                }
+              },
+              "trace": {
+                "scene:3:307": {
+                  "source": "scene",
+                  "text": "It is warm.",
+                  "step": 3,
+                  "phase": 0,
+                  "rule": "source_meaning",
+                  "dependencies": [],
+                  "input": "hypothetical:graph:2",
+                  "interpretation": []
+                }
+              },
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 3
+            },
+            "bindings": [],
+            "source_units": [
+              2
+            ],
+            "source_interpretations": [],
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.18242552380635632,
+              "checks": 2,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "thermal_level"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "container",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "warm",
+                          "sort": "thermal_level"
+                        }
+                      ]
+                    ]
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.8175744761936437,
+                  "proof_weight": 0.8175744761936437,
+                  "source_units": [
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question": "Is the device warm?",
+          "strict": {
+            "question": "Is the device warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "device",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "graded": {
+            "question": "Is the device warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "device",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.8175744761936437,
+              "checks": 2,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "thermal_level"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "device",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "warm",
+                          "sort": "thermal_level"
+                        }
+                      ]
+                    ]
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.18242552380635632,
+                  "proof_weight": 0.18242552380635632,
+                  "source_units": [
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "events": 0,
+      "prior_attention": [
+        null,
+        null,
+        null
+      ],
+      "query_independent_rank": true
+    },
+    {
+      "id": "controller",
+      "text": "A device has a container. It is warm.",
+      "graph_status": "ambiguous",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "thermal_level"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "container",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "warm",
+                  "sort": "thermal_level"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [
+            [
+              "it",
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 23.3,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.5
+        },
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "thermal_level"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "device",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "warm",
+                  "sort": "thermal_level"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [
+            [
+              "it",
+              {
+                "type": "Ref",
+                "name": "device",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 23.3,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.5
+        }
+      ],
+      "answers": [
+        {
+          "question": "Is the device warm?",
+          "strict": {
+            "question": "Is the device warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 1,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "device",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 1
+            }
+          },
+          "graded": {
+            "question": "Is the device warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 1,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "device",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 1
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.5,
+              "checks": 2,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "thermal_level"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "device",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "warm",
+                          "sort": "thermal_level"
+                        }
+                      ]
+                    ]
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.5,
+                  "proof_weight": 0.5,
+                  "source_units": [
+                    1
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question": "Is the container warm?",
+          "strict": {
+            "question": "Is the container warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 1,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "container",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 1
+            }
+          },
+          "graded": {
+            "question": "Is the container warm?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 1,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "thermal_level"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "container",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    {
+                      "type": "Ref",
+                      "name": "warm",
+                      "sort": "thermal_level"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 1
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.5,
+              "checks": 2,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "thermal_level"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "container",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "warm",
+                          "sort": "thermal_level"
+                        }
+                      ]
+                    ]
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.5,
+                  "proof_weight": 0.5,
+                  "source_units": [
+                    1
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "events": 0,
+      "prior_attention": [
+        null,
+        null
+      ],
+      "query_independent_rank": true
+    },
+    {
+      "id": "actor_shift",
+      "text": "A dog had a bone. A child had a box. He went to a room.",
+      "graph_status": "ambiguous",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "child",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 36.3,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.44039853898894116
+        },
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "dog",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "dog",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 36.3,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.44039853898894116
+        },
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "bone",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "bone",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 34.3,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.05960146101105877
+        },
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "box",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 34.3,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.05960146101105877
+        }
+      ],
+      "answers": [
+        {
+          "question": "Did the child go to a room?",
+          "strict": {
+            "question": "Did the child go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "child",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "graded": {
+            "question": "Did the child go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "child",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.5596014610110587,
+              "checks": 4,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Form",
+                    "op": "past",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "go",
+                        "roles": [
+                          [
+                            "destination",
+                            {
+                              "type": "Ref",
+                              "name": "room",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "child",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.44039853898894116,
+                  "proof_weight": 0.44039853898894116,
+                  "source_units": [
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question": "Did the dog go to a room?",
+          "strict": {
+            "question": "Did the dog go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "dog",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            }
+          },
+          "graded": {
+            "question": "Did the dog go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 2,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "dog",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 2
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.5596014610110587,
+              "checks": 4,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Form",
+                    "op": "past",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "go",
+                        "roles": [
+                          [
+                            "destination",
+                            {
+                              "type": "Ref",
+                              "name": "room",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "dog",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.44039853898894116,
+                  "proof_weight": 0.44039853898894116,
+                  "source_units": [
+                    2
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "events": 0,
+      "prior_attention": [
+        null,
+        null,
+        null
+      ],
+      "query_independent_rank": true
+    },
+    {
+      "id": "topic_return",
+      "text": "A dog had a bone. A child had a box. A dog went home. He went to a room.",
+      "graph_status": "ambiguous",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "child",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 46.85,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.415626587159212
+        },
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "dog",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "dog",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 46.85,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.415626587159212
+        },
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "bone",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "bone",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 44.85,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.05624894189385866
+        },
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "box",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 44.85,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.05624894189385866
+        },
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "home",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "home",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 44.85,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.05624894189385866
+        }
+      ],
+      "answers": [
+        {
+          "question": "Did the dog go to a room?",
+          "strict": {
+            "question": "Did the dog go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 3,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "dog",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 3
+            }
+          },
+          "graded": {
+            "question": "Did the dog go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 3,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "dog",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 3
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.584373412840788,
+              "checks": 5,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Form",
+                    "op": "past",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "go",
+                        "roles": [
+                          [
+                            "destination",
+                            {
+                              "type": "Ref",
+                              "name": "room",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "dog",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.415626587159212,
+                  "proof_weight": 0.415626587159212,
+                  "source_units": [
+                    3
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question": "Did the child go to a room?",
+          "strict": {
+            "question": "Did the child go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 3,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "child",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 3
+            }
+          },
+          "graded": {
+            "question": "Did the child go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 3,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "child",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 3
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.584373412840788,
+              "checks": 5,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Form",
+                    "op": "past",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "go",
+                        "roles": [
+                          [
+                            "destination",
+                            {
+                              "type": "Ref",
+                              "name": "room",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "child",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.415626587159212,
+                  "proof_weight": 0.415626587159212,
+                  "source_units": [
+                    3
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "events": 0,
+      "prior_attention": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "query_independent_rank": true
+    },
+    {
+      "id": "gap",
+      "text": "A dog had a bone. Blark zorn. He went to a room.",
+      "graph_status": "open_source_continuity",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "dog",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "dog",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 25.1,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.8807970779778823
+        },
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "room",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "bone",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "bone",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 23.1,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.11920292202211755
+        }
+      ],
+      "answers": [
+        {
+          "question": "Did the dog go to a room?",
+          "strict": {
+            "question": "Did the dog go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 1,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "dog",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 1
+            }
+          },
+          "graded": {
+            "status": "probable",
+            "answer_status": "supported",
+            "evidence_level": "conditional_reference_hypothesis",
+            "reason": "retained_context_across_open_units",
+            "support_verified": false,
+            "committed": false,
+            "bindings": [],
+            "query_meaning": {
+              "type": "Form",
+              "op": "past",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "go",
+                  "roles": [
+                    [
+                      "destination",
+                      {
+                        "type": "Ref",
+                        "name": "room",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "dog",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "source_units": [
+              0,
+              2
+            ],
+            "reference_dependencies": [
+              {
+                "pronoun": "he",
+                "referent": {
+                  "type": "Ref",
+                  "name": "dog",
+                  "sort": "kind"
+                },
+                "unit": 0,
+                "mention_chain": [
+                  0
+                ],
+                "introductions": [
+                  {
+                    "unit": 0,
+                    "span": [
+                      0,
+                      5
+                    ]
+                  }
+                ]
+              }
+            ],
+            "open_units": [
+              1
+            ],
+            "interpretation": {
+              "weight_model": "conditional_on_retained_source_paths",
+              "weight": 0.8807970779778823,
+              "unobserved_antecedent_weight": null,
+              "alternatives": [
+                {
+                  "meaning": {
+                    "type": "Form",
+                    "op": "past",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "go",
+                        "roles": [
+                          [
+                            "destination",
+                            {
+                              "type": "Ref",
+                              "name": "room",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "dog",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "antecedents": [
+                    {
+                      "pronoun": "he",
+                      "referent": {
+                        "type": "Ref",
+                        "name": "dog",
+                        "sort": "kind"
+                      },
+                      "unit": 0,
+                      "mention_chain": [
+                        0
+                      ],
+                      "introductions": [
+                        {
+                          "unit": 0,
+                          "span": [
+                            0,
+                            5
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "open_units": [
+                    1
+                  ],
+                  "weight": 0.8807970779778823
+                },
+                {
+                  "meaning": {
+                    "type": "Form",
+                    "op": "past",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "go",
+                        "roles": [
+                          [
+                            "destination",
+                            {
+                              "type": "Ref",
+                              "name": "room",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "bone",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "antecedents": [
+                    {
+                      "pronoun": "he",
+                      "referent": {
+                        "type": "Ref",
+                        "name": "bone",
+                        "sort": "kind"
+                      },
+                      "unit": 0,
+                      "mention_chain": [
+                        0
+                      ],
+                      "introductions": [
+                        {
+                          "unit": 0,
+                          "span": [
+                            10,
+                            16
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "open_units": [
+                    1
+                  ],
+                  "weight": 0.11920292202211755
+                }
+              ]
+            },
+            "question": "Did the dog go to a room?"
+          }
+        },
+        {
+          "question": "Did the bone go to a room?",
+          "strict": {
+            "question": "Did the bone go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 1,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "bone",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 1
+            }
+          },
+          "graded": {
+            "question": "Did the bone go to a room?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 1,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "room",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "bone",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 1
+            }
+          }
+        }
+      ],
+      "events": 0,
+      "prior_attention": [
+        null,
+        null,
+        null
+      ],
+      "query_independent_rank": true
+    },
+    {
+      "id": "accumulated_topic",
+      "text": "A device is gray. A device is warm. A container is blue. It is open.",
+      "graph_status": "ambiguous",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "open"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "container",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                true
+              ]
+            ]
+          },
+          "last_bindings": [
+            [
+              "it",
+              {
+                "type": "Ref",
+                "name": "container",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 48.55,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.8175744761936437
+        },
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "open"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "device",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                true
+              ]
+            ]
+          },
+          "last_bindings": [
+            [
+              "it",
+              {
+                "type": "Ref",
+                "name": "device",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 48.55,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.18242552380635632
+        }
+      ],
+      "answers": [
+        {
+          "question": "Is the container open?",
+          "strict": {
+            "question": "Is the container open?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 3,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "open"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "container",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 3
+            }
+          },
+          "graded": {
+            "question": "Is the container open?",
+            "status": "probable",
+            "evidence_level": "conditional_hypothesis",
+            "support_verified": false,
+            "committed": false,
+            "referent": null,
+            "answer_status": "supported",
+            "native_answer": {
+              "status": "supported",
+              "complete": true,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 4,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "open"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "container",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": true,
+              "projection": {
+                "projection:4:3": {
+                  "rule": "asserted",
+                  "dependencies": [
+                    "scene:4:308"
+                  ]
+                }
+              },
+              "trace": {
+                "scene:4:308": {
+                  "source": "scene",
+                  "text": "It is open.",
+                  "step": 4,
+                  "phase": 0,
+                  "rule": "source_meaning",
+                  "dependencies": [],
+                  "input": "hypothetical:graph:3",
+                  "interpretation": []
+                }
+              },
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 4
+            },
+            "bindings": [],
+            "source_units": [
+              3
+            ],
+            "source_interpretations": [],
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.18242552380635632,
+              "checks": 2,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "open"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "container",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "value",
+                        true
+                      ]
+                    ]
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.8175744761936437,
+                  "proof_weight": 0.8175744761936437,
+                  "source_units": [
+                    3
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "question": "Is the device open?",
+          "strict": {
+            "question": "Is the device open?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 3,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "open"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "device",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 3
+            }
+          },
+          "graded": {
+            "question": "Is the device open?",
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 3,
+                "writes": 0,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "open"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "device",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 3
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_discourse_recency_uncalibrated",
+              "unknown_weight": 0.8175744761936437,
+              "checks": 2,
+              "alternatives": [
+                {
+                  "referent": null,
+                  "query_meaning": {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "open"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "device",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "value",
+                        true
+                      ]
+                    ]
+                  },
+                  "answer_status": "supported",
+                  "bindings": [],
+                  "weight": 0.18242552380635632,
+                  "proof_weight": 0.18242552380635632,
+                  "source_units": [
+                    3
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "events": 0,
+      "prior_attention": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "query_independent_rank": true
+    }
+  ],
+  "native_operation_controls": [
+    {
+      "prior_frame": "eat",
+      "graph_status": "ambiguous",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "drink",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [],
+          "score": 3.2,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.5
+        },
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "eat",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [],
+          "score": 3.2,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.5
+        }
+      ],
+      "verified": false
+    },
+    {
+      "prior_frame": "drink",
+      "graph_status": "ambiguous",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "drink",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [],
+          "score": 3.2,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.5
+        },
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "eat",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [],
+          "score": 3.2,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.5
+        }
+      ],
+      "verified": false
+    }
+  ],
+  "external": [
+    {
+      "id": "dog_shadow",
+      "graph_status": "open_source_continuity",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "home",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "dog",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "dog",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 20.45,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.8807970779778823
+        },
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "go",
+                "roles": [
+                  [
+                    "destination",
+                    {
+                      "type": "Ref",
+                      "name": "home",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "nice piece",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [
+            [
+              "he",
+              {
+                "type": "Ref",
+                "name": "nice piece",
+                "sort": "kind"
+              }
+            ]
+          ],
+          "score": 18.45,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.11920292202211755
+        }
+      ],
+      "unit_candidates": [
+        {
+          "text": "A DOG once had a nice piece of meat for his dinner.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "nice piece",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "dog",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "has",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "nice piece",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "dog",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 11.95,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  11,
+                  14
+                ],
+                [
+                  15,
+                  16
+                ],
+                [
+                  17,
+                  21
+                ],
+                [
+                  22,
+                  27
+                ]
+              ],
+              "deferred": [
+                [
+                  6,
+                  10
+                ],
+                [
+                  28,
+                  50
+                ]
+              ],
+              "scope_open": false,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "Some say that it was stolen, but others, that it had been given him by a butcher, which we hope was the case.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Dogs like best to eat at home, and he went trotting along with the meat in his mouth, as happy as a king.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "On the dog’s way there was a stream with a plank across it.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "As the water was still and clear, he stopped to take a look at it.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "What should he see, as he gazed into its bright depths, but a dog as big as himself, looking up at him, and lo!",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "the dog had meat in his mouth.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "“I’ll try to get that,” said he; “then with both mine and his what a feast I shall have!” As quick as thought he snapped at the meat, but in doing so he had to open his mouth, and his own piece fell to the bottom of the stream.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Then he saw that the other dog had lost his piece, too.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "He went sadly home.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "home",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "nice piece",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "home",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "nice piece",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 6.5,
+              "selected": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  14,
+                  18
+                ]
+              ],
+              "deferred": [
+                [
+                  8,
+                  13
+                ]
+              ],
+              "scope_open": true,
+              "bindings": [
+                [
+                  "he",
+                  {
+                    "type": "Ref",
+                    "name": "nice piece",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "home",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "dog",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "go",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Ref",
+                          "name": "home",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "dog",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 8.5,
+              "selected": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  14,
+                  18
+                ]
+              ],
+              "deferred": [
+                [
+                  8,
+                  13
+                ]
+              ],
+              "scope_open": true,
+              "bindings": [
+                [
+                  "he",
+                  {
+                    "type": "Ref",
+                    "name": "dog",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "In trying to grasp a shadow he lost his substance.",
+          "alternatives": [],
+          "prior_attention": null
+        }
+      ]
+    },
+    {
+      "id": "beavers",
+      "graph_status": "open_source_continuity",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "live",
+            "roles": [
+              [
+                "place",
+                {
+                  "type": "Ref",
+                  "name": "lodges",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "beavers",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [],
+          "score": 54.3,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.8807970779778823
+        },
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "live",
+            "roles": [
+              [
+                "place",
+                {
+                  "type": "Ref",
+                  "name": "lodges",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "beavers",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "last_bindings": [],
+          "score": 52.3,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 0.11920292202211755
+        }
+      ],
+      "unit_candidates": [
+        {
+          "text": "Beavers live in waterways surrounded by forest, where they focus on building two main structures.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "waterways",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "beavers",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Atom",
+                "predicate": "live",
+                "roles": [
+                  [
+                    "place",
+                    {
+                      "type": "Ref",
+                      "name": "waterways",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "beavers",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 9.85,
+              "selected": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  13,
+                  15
+                ],
+                [
+                  16,
+                  25
+                ]
+              ],
+              "deferred": [
+                [
+                  26,
+                  96
+                ]
+              ],
+              "scope_open": false,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "A wall of sticks and dirt that reduces water flow on a moving body of water, flooding the area.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Beavers build dams to increase depth of water.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "dams",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "beavers",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "depth",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "water",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "purpose",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "create",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "dams",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "beavers",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "cause",
+                          "roles": [
+                            [
+                              "effect",
+                              {
+                                "type": "Atom",
+                                "predicate": "property_change",
+                                "roles": [
+                                  [
+                                    "direction",
+                                    {
+                                      "type": "Ref",
+                                      "name": "increase",
+                                      "sort": "change"
+                                    }
+                                  ],
+                                  [
+                                    "property",
+                                    {
+                                      "type": "Atom",
+                                      "predicate": "property_of",
+                                      "roles": [
+                                        [
+                                          "property",
+                                          {
+                                            "type": "Ref",
+                                            "name": "depth",
+                                            "sort": "kind"
+                                          }
+                                        ],
+                                        [
+                                          "subject",
+                                          {
+                                            "type": "Ref",
+                                            "name": "water",
+                                            "sort": "kind"
+                                          }
+                                        ]
+                                      ]
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "beavers",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 7.4,
+              "selected": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  8,
+                  13
+                ],
+                [
+                  14,
+                  18
+                ],
+                [
+                  19,
+                  21
+                ],
+                [
+                  22,
+                  30
+                ],
+                [
+                  31,
+                  36
+                ],
+                [
+                  37,
+                  39
+                ],
+                [
+                  40,
+                  45
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "Beaver homes require water deep enough that it cannot freeze solid in the winter.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "beaver homes",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "water deep enough",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Atom",
+                "predicate": "requires_resource",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "beaver homes",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "water deep enough",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 10.25,
+              "selected": [
+                [
+                  0,
+                  6
+                ],
+                [
+                  7,
+                  12
+                ],
+                [
+                  13,
+                  20
+                ],
+                [
+                  21,
+                  26
+                ],
+                [
+                  27,
+                  31
+                ],
+                [
+                  32,
+                  38
+                ]
+              ],
+              "deferred": [
+                [
+                  39,
+                  80
+                ]
+              ],
+              "scope_open": false,
+              "bindings": []
+            },
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "water deep enough",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "beaver homes",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Atom",
+                "predicate": "requires_resource",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "water deep enough",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "beaver homes",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 12.25,
+              "selected": [
+                [
+                  0,
+                  6
+                ],
+                [
+                  7,
+                  12
+                ],
+                [
+                  13,
+                  20
+                ],
+                [
+                  21,
+                  26
+                ],
+                [
+                  27,
+                  31
+                ],
+                [
+                  32,
+                  38
+                ]
+              ],
+              "deferred": [
+                [
+                  39,
+                  80
+                ]
+              ],
+              "scope_open": false,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "This keeps underwater entrances to lodges clear and ensures that stored food does not freeze.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Lodges are hollow stick structures with two underwater entrances.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "hollow stick structures",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "lodges",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "structures",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "isa",
+                    "roles": [
+                      [
+                        "kind",
+                        {
+                          "type": "Ref",
+                          "name": "hollow stick structures",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "lodges",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "isa",
+                    "roles": [
+                      [
+                        "kind",
+                        {
+                          "type": "Ref",
+                          "name": "structures",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "lodges",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "unresolved_fragment",
+                    "roles": [
+                      [
+                        "reason",
+                        "nominal_modifier_scope"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "lodges",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "surface",
+                        "hollow stick"
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 10.5,
+              "selected": [
+                [
+                  0,
+                  6
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  11,
+                  17
+                ],
+                [
+                  18,
+                  23
+                ],
+                [
+                  24,
+                  34
+                ]
+              ],
+              "deferred": [
+                [
+                  35,
+                  64
+                ]
+              ],
+              "scope_open": false,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "The interior structure is warm and dry.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "interior structure",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "thermal_level"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "interior structure",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "value",
+                        {
+                          "type": "Ref",
+                          "name": "warm",
+                          "sort": "thermal_level"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "unresolved_property",
+                    "roles": [
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "interior structure",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "surface",
+                        "dry"
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 12.9,
+              "selected": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  4,
+                  12
+                ],
+                [
+                  13,
+                  22
+                ],
+                [
+                  23,
+                  25
+                ],
+                [
+                  26,
+                  30
+                ],
+                [
+                  31,
+                  34
+                ],
+                [
+                  35,
+                  38
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "Beavers live, eat, and raise young inside these structures.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "lodges",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "beavers",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Atom",
+                "predicate": "live",
+                "roles": [
+                  [
+                    "place",
+                    {
+                      "type": "Ref",
+                      "name": "lodges",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "beavers",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 4.2,
+              "selected": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  14,
+                  17
+                ],
+                [
+                  35,
+                  41
+                ],
+                [
+                  42,
+                  47
+                ],
+                [
+                  48,
+                  58
+                ]
+              ],
+              "deferred": [
+                [
+                  12,
+                  13
+                ],
+                [
+                  17,
+                  18
+                ],
+                [
+                  19,
+                  22
+                ],
+                [
+                  23,
+                  28
+                ],
+                [
+                  29,
+                  34
+                ]
+              ],
+              "scope_open": true,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "One family can build multiple lodges in a single territory.",
+          "alternatives": [],
+          "prior_attention": null
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "graph_status": "open_source_continuity",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Atom",
+            "predicate": "unresolved_action",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "iron core",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "partially molten layer",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "surface",
+                "surrounds"
+              ]
+            ]
+          },
+          "last_bindings": [],
+          "score": 14.25,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 1.0
+        }
+      ],
+      "unit_candidates": [
+        {
+          "text": "Earth's Moon has a core, mantle, and crust.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "core",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "earth's moon",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "mantle",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "crust",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "has",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "core",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "earth's moon",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "has",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "mantle",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "earth's moon",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "has",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "crust",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "earth's moon",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 14.25,
+              "selected": [
+                [
+                  0,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  13,
+                  16
+                ],
+                [
+                  17,
+                  18
+                ],
+                [
+                  19,
+                  23
+                ],
+                [
+                  23,
+                  24
+                ],
+                [
+                  25,
+                  31
+                ],
+                [
+                  31,
+                  32
+                ],
+                [
+                  33,
+                  36
+                ],
+                [
+                  37,
+                  42
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "The Moon’s core is proportionally smaller than other terrestrial bodies' cores.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "The solid, iron-rich inner core is 149 miles (240 kilometers) in radius.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "solid",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "iron-rich inner core",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "classification",
+              "content": {
+                "type": "Atom",
+                "predicate": "isa",
+                "roles": [
+                  [
+                    "kind",
+                    {
+                      "type": "Ref",
+                      "name": "solid",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "iron-rich inner core",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 3.0,
+              "selected": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  4,
+                  9
+                ],
+                [
+                  11,
+                  20
+                ],
+                [
+                  21,
+                  26
+                ],
+                [
+                  27,
+                  31
+                ]
+              ],
+              "deferred": [
+                [
+                  9,
+                  10
+                ],
+                [
+                  32,
+                  34
+                ],
+                [
+                  35,
+                  38
+                ],
+                [
+                  39,
+                  44
+                ],
+                [
+                  45,
+                  46
+                ],
+                [
+                  46,
+                  49
+                ],
+                [
+                  50,
+                  60
+                ],
+                [
+                  60,
+                  61
+                ],
+                [
+                  62,
+                  64
+                ],
+                [
+                  65,
+                  71
+                ]
+              ],
+              "scope_open": false,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "It is surrounded by a liquid iron shell 56 miles (90 kilometers) thick.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "A partially molten layer surrounds the iron core.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "iron core",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "partially molten layer",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "unresolved",
+              "content": {
+                "type": "Atom",
+                "predicate": "unresolved_action",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "iron core",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "partially molten layer",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "surrounds"
+                  ]
+                ]
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": false,
+              "score": -3.0,
+              "selected": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  11
+                ],
+                [
+                  12,
+                  18
+                ],
+                [
+                  19,
+                  24
+                ],
+                [
+                  25,
+                  34
+                ],
+                [
+                  35,
+                  38
+                ],
+                [
+                  39,
+                  43
+                ],
+                [
+                  44,
+                  48
+                ]
+              ],
+              "deferred": [],
+              "scope_open": false,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "The mantle extends from the top of the partially molten layer to the bottom of the Moon's crust.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "It is most likely made of minerals like olivine and pyroxene, which are made up of magnesium, iron, silicon, and oxygen atoms.",
+          "alternatives": [],
+          "prior_attention": null
+        }
+      ]
+    },
+    {
+      "id": "rabbit",
+      "graph_status": "open_source_continuity",
+      "paths": [
+        {
+          "last_root": {
+            "type": "Form",
+            "op": "past",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "live",
+                "roles": [
+                  [
+                    "place",
+                    {
+                      "type": "Ref",
+                      "name": "sand-bank",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "little rabbits",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "last_bindings": [],
+          "score": 4.0,
+          "native_score": null,
+          "attention_score": null,
+          "attention": null,
+          "relative_weight": 1.0
+        }
+      ],
+      "unit_candidates": [
+        {
+          "text": "Once upon a time there were four little Rabbits, and their names were— Flopsy, Mopsy, Cotton-tail, and Peter.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "They lived with their Mother in a sand-bank, underneath the root of a very big fir-tree.",
+          "alternatives": [
+            {
+              "entities": [
+                {
+                  "type": "Ref",
+                  "name": "sand-bank",
+                  "sort": "kind"
+                },
+                {
+                  "type": "Ref",
+                  "name": "little rabbits",
+                  "sort": "kind"
+                }
+              ],
+              "intention": "information",
+              "content": {
+                "type": "Form",
+                "op": "past",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "live",
+                    "roles": [
+                      [
+                        "place",
+                        {
+                          "type": "Ref",
+                          "name": "sand-bank",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "little rabbits",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "provider": "native_graph",
+              "occurrence": false,
+              "lexical": true,
+              "score": 4.0,
+              "selected": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  5,
+                  10
+                ],
+                [
+                  29,
+                  31
+                ],
+                [
+                  32,
+                  33
+                ],
+                [
+                  34,
+                  43
+                ]
+              ],
+              "deferred": [
+                [
+                  11,
+                  15
+                ],
+                [
+                  16,
+                  21
+                ],
+                [
+                  22,
+                  28
+                ],
+                [
+                  43,
+                  44
+                ],
+                [
+                  45,
+                  55
+                ],
+                [
+                  56,
+                  59
+                ],
+                [
+                  60,
+                  64
+                ],
+                [
+                  65,
+                  67
+                ],
+                [
+                  68,
+                  69
+                ],
+                [
+                  70,
+                  74
+                ],
+                [
+                  75,
+                  78
+                ],
+                [
+                  79,
+                  87
+                ]
+              ],
+              "scope_open": true,
+              "bindings": []
+            }
+          ],
+          "prior_attention": null
+        },
+        {
+          "text": "'Now my dears,' said old Mrs. Rabbit one morning, 'you may go into the fields or down the lane, but don't go into Mr. McGregor's garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.' 'Now run along, and don't get into mischief.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "I am going out.' Then old Mrs. Rabbit took a basket and her umbrella, and went through the wood to the baker's.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "She bought a loaf of brown bread and five currant buns.",
+          "alternatives": [],
+          "prior_attention": null
+        }
+      ]
+    },
+    {
+      "id": "spending",
+      "graph_status": "open_source_continuity",
+      "paths": [],
+      "unit_candidates": [
+        {
+          "text": "It’s important to distinguish your needs and obligations from your wants, and to set priorities when it comes to your budget.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Obligations typically include things like a mortgage payment or rent, utilities, healthcare, and childcare.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Wants may be a little more difficult to identify.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "A want may be something like a gym membership, cable subscription, or buying coffee each morning rather than making it at home.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Once you’ve broken down your spending habits by needs and obligations, as compared to wants, you can make more informed decisions about where you spend your money.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Spending too much on wants?",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Try cutting back on some of those in the month ahead.",
+          "alternatives": [],
+          "prior_attention": null
+        },
+        {
+          "text": "Knowing what you spend on a monthly basis can help you prioritize so you can pay your bills on time, get control of your debt, and start saving for the future.",
+          "alternatives": [],
+          "prior_attention": null
+        }
+      ]
+    }
+  ]
+}

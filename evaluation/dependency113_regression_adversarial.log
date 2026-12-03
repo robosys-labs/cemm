@@ -1,0 +1,8 @@
+reported_opaque [('Is Mara blue?', True, 'unknown'), ('Is Mara warm?', True, 'supported')]
+modal_opaque [('Does a norvel open a box?', True, 'unknown'), ('Is the box open?', True, 'unknown'), ('Is the device blue?', True, 'supported')]
+conditional_opaque [('Is a norvel blue?', True, 'unknown'), ('Does a child open a box?', True, 'unknown'), ('Is the device warm?', True, 'supported')]
+negative_opaque [('Is the norvel blue?', True, 'denied'), ('Is the norvel warm?', True, 'supported')]
+unknown_op_independent [('Does the machine open the box?', True, 'unknown'), ('Is the box open?', True, 'unknown'), ('Is the room warm?', True, 'supported')]
+distinct_names [('Is Nara warm?', True, 'unknown'), ('Is Tara warm?', True, 'supported')]
+quoted_unknown_suffix [('Is Bob warm?', True, 'unknown'), ('Does Bob open a box?', True, 'unknown')]
+past_present_disjoint [('Is the box open?', True, 'denied'), ('Was the box open?', True, 'supported'), ('Is the box closed?', True, 'supported')]

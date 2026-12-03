@@ -72,6 +72,70 @@ def plan(node, occurrence=False):
     focus=visit(node,occurrence,0)
     return leaves,edges,attrs,focus,groups
 
+# Meaning-valued attitude predicates retain their own force. Partial content
+# is never evidence for its naked proposition or an actual world transition.
+CONTENT_ATTITUDES={'say','report','think','believe','notice'}
+
+
+def scoped_content_parts(node):
+    """Project a positive nominal fact within the same attributed attitude.
+
+    Only a conjunctive operand with explicitly local attachment gaps licenses
+    this projection. No extraction through a negation, alternative, condition,
+    causal link, quantifier or arbitrary unresolved predicate.
+    """
+    from .language import unresolved
+    def flatten(n):
+        if isinstance(n,Atom) and n.predicate=='qualified':
+            r=dict(n.roles)
+            if set(r)=={'content','occurrence'} and r['occurrence'] is False:return flatten(r['content'])
+        if isinstance(n,Form) and n.op=='and':return [p for c in n.args for p in flatten(c)]
+        return [n]
+    if isinstance(node,Form) and node.op in {'past','perfect'}:
+        return [Form(node.op,(n,)) for n in scoped_content_parts(node.args[0])]
+    if not isinstance(node,Atom) or node.predicate not in CONTENT_ATTITUDES:return []
+    r=dict(node.roles)
+    if not {'subject','content'}<=set(r)<=({'subject','content','recipient'} if node.predicate=='say' else {'subject','content'}):return []
+    content=r['content'];parts=flatten(content);gaps=list(positive_open_attachments(content))
+    # Explicitly delimited utterances share a speaker, not semantic force.
+    # A later unresolved utterance cannot erase an already decoded report.
+    # The speech composer retains dependent utterances as open attachments.
+    # Other independently decoded utterances remain attributed after a gap.
+    if node.predicate=='say' and isinstance(content,Form) and content.op=='and' and any(
+            isinstance(p,Atom) and p.predicate=='unresolved_fragment' and dict(p.roles).get('reason')=='attributed_utterance_open' for p in content.args):
+        return [atom('say',**{**r,'content':p}) for p in content.args if not unresolved(p)]
+    if not gaps or any(unresolved(p) and p not in gaps for p in parts):return []
+    return [atom(node.predicate,**{**r,'content':p}) for p in parts
+            if isinstance(p,Atom) and p.predicate in {'isa','has','count','count_bound'} and not unresolved(p)]
+
+
+def common_projections(nodes):
+    """Structural agreement across explicitly supplied alternatives.
+
+    A non-occurrence qualifier with no extra attributes is transparent at
+    positive Boolean boundaries. Scope-bearing operands remain indivisible.
+    No single alternative's witnesses or events are promoted.
+    """
+    from .language import unresolved
+    from .grounding import atoms
+    from .reasoning import boolean_parts, WorkLimit, free_vars
+    def bare(n):
+        if isinstance(n,Atom) and n.predicate=='qualified':
+            r=dict(n.roles)
+            if set(r)=={'content','occurrence'} and r['occurrence'] is False:return bare(r['content'])
+        if isinstance(n,Form) and n.op in {'and','or'}:return Form(n.op,tuple(bare(c) for c in n.args))
+        return n
+    try:
+        if len(nodes)<2:return []
+        common=boolean_parts(bare(nodes[0]))
+        for n in nodes[1:]:
+            other=boolean_parts(bare(n));common={k:v for k,v in common.items() if k in other}
+    except WorkLimit:return []
+    return [p for p in common.values() if not unresolved(p) and not free_vars(p)
+            and not (isinstance(p,Form) and p.op=='and')
+            and not any(a.predicate=='qualified' and dict(a.roles).get('occurrence') for a in atoms(p))]
+
+
 def grounded_subtrees(node, occurrence=False):
     """Maximal independently assertable subtrees of an incomplete meaning.
     Never promote operands of nonasserting scopes or discard an intact link.
@@ -79,6 +143,8 @@ def grounded_subtrees(node, occurrence=False):
     """
     from .language import unresolved
     if not unresolved(node):return [(node,occurrence)]
+    scoped=scoped_content_parts(node)
+    if scoped:return [(Form('past',(n,)) if occurrence else n,False) for n in scoped]
     if isinstance(node,Atom) and node.predicate=='definition':
         # An open definition is itself an admissible description. Its
         # unresolved descendants never become asserted occurrences.
@@ -93,8 +159,46 @@ def grounded_subtrees(node, occurrence=False):
         if node.op in {'and','contrast','because','means','after'}:
             children=node.args if node.op in {'and','contrast'} else tuple(reversed(node.args))
             return [part for child in children for part in grounded_subtrees(child,occurrence)]
+        if node.op=='past' and not occurrence and len(node.args)==1:
+            # A narrated positive conjunction has independently owned past
+            # children. An unknown sibling does not erase an observed state;
+            # never strip the tense or traverse negative/nonfactive scope.
+            body=node.args[0]
+            if isinstance(body,Form) and body.op in {'and','contrast'}:
+                return [(Form('past',(part,)),False) for part,occ in grounded_subtrees(body) if not occ]
         if node.op in {'purpose','before'}:return grounded_subtrees(node.args[0],occurrence)
+        if node.op=='or' and not occurrence:return [(p,False) for p in common_projections(node.args)]
     return []
+
+
+
+def admit_source_meaning(world,node,text,prior_entities,occurrence=False):
+    """One source-to-world projection gate for requests and statements.
+
+    An incomplete root remains the owner of its open operands. Its positive
+    projection is admitted through exactly the same native gate as a complete
+    root; no source-language token participates in the projection decision.
+    """
+    from .language import unresolved
+    if not unresolved(node):
+        world.admit(node,text,occurrence=occurrence)
+        return
+    from .grounding import atoms
+    known=grounded_subtrees(node,occurrence)
+    grounded={v for n,_ in known for a in atoms(n) for _,v in a.roles if isinstance(v,Ref)}
+    world.keep_fragment(node,text,prior_entities,grounded,occurrence=occurrence)
+    for n,o in known:world.admit(n,text,occurrence=o)
+
+def positive_open_attachments(node):
+    """Inspect positive source-owned attachments, without promoting scoped operands."""
+    if isinstance(node,Atom):
+        roles=dict(node.roles)
+        if node.predicate=='qualified' and set(roles)=={'content','occurrence'} and roles['occurrence'] is False:
+            yield from positive_open_attachments(roles['content'])
+        elif node.predicate=='unresolved_fragment' and roles.get('reason') in {'association_member','counted_nominal_attachment','classified_nominal_attachment'}:
+            yield node
+    elif isinstance(node,Form) and node.op=='and':
+        for child in node.args:yield from positive_open_attachments(child)
 
 
 def scoped_projections(node):
@@ -142,6 +246,57 @@ def check_compositions(world,at):
         seen.update(children)
     return all(not composite(n) or root in world.compositions for root,(n,_) in world.claims.items() if world.traces[root].step<=at)
 
+def source_only_steps(world):
+    """Conceptual evidence is not an interruption of the situated discourse.
+
+    Require source receipts, not a lexical cue; any situated claim, effect,
+    occurrence or unaccounted gap prevents a step from being transparent.
+    """
+    steps={t.step for t in world.traces.values() if 'source_only_learning' in t.interpretation and t.rule in {'source_meaning','retained_meaning'}}
+    steps-={e.step for e in world.events}
+    steps-={world.traces[e.introduction].step for e in world.entities.values()}
+    steps-={step for rows in (*world.history.values(),*world.invalidations.values()) for step,*_ in rows}
+    steps-={world.traces[t].step for t in world.claims if 'source_only_learning' not in world.traces[t].interpretation}
+    steps-={g['step'] for g in world.gaps if 'source_only_learning' not in getattr(world.traces.get(g['detail'].get('retained_trace')),'interpretation',())}
+    return steps
+
+
+def recovered_situations(world,at,recovered=None):
+    """The existing native recovery projection supplies stable situation roots.
+
+    A recovered description has an original identity but becomes available only
+    when all resolving evidence exists. No occurrence, state write, or scoped
+    child is promoted. The same rows are used by decoding and proof projection.
+    """
+    from .concepts import recovered_bindings
+    for tr,node,leaves,deps in recovered_bindings(world,at) if recovered is None else recovered:
+        if world.traces[tr].rule=='retained_binding' and leaves and leaves[0]==node:
+            yield tr,node,deps,max(world.traces[d].step for d in deps)
+
+
+def open_situation(world,trace,at):
+    """A source-local identity, not an assertion of its unresolved content.
+
+    Only an exact finite descriptive root with a shared native category is
+    licensed here. Questions, occurrences, scoped/nonprojectable alternatives
+    and different root categories are not interchangeable situation identities.
+    """
+    from .concepts import binding_alternatives
+    from .grounding import digest
+    t=world.traces.get(trace)
+    if not t or t.rule!='retained_binding' or t.step!=at-1:return None
+    gaps=[g for g in world.gaps if g['step']==t.step]
+    if len(gaps)!=1:return None
+    g=gaps[0];d=g['detail']
+    if (d.get('retained_trace')!=trace or d.get('native_root') is not True
+            or g['input']!=t.input_id or g['text']!=t.text
+            or 'binding_frontier:'+digest({k:v for k,v in d.items() if k!='retained_trace'}) not in t.interpretation):return None
+    nodes=binding_alternatives(world,d,t.step)
+    if not nodes or not all(r['projectable'] for r in d.get('source_roots',())):return None
+    categories={world.seed.get('situation_categories',{}).get(n.predicate) if isinstance(n,Atom) else None for n in nodes}
+    return next(iter(categories)) if len(categories)==1 and None not in categories else None
+
+
 def designation_candidates(world,label):
     """Immediate, positively introduced situation candidates; native category
     constraints narrow explicit demonstrative naming, not recency alone.
@@ -152,7 +307,6 @@ def designation_candidates(world,label):
     from .language import unresolved
     from .reasoning import free_vars
     from .grounding import atoms
-    if any(g['step']==world.step-1 for g in world.gaps):return []
     head=label.casefold()
     if head not in world.seed['kinds']:
         spec=shape(world.seed,head)
@@ -162,6 +316,16 @@ def designation_candidates(world,label):
     # unknown arbitrary label cannot distinguish a thing from its situation.
     if not any(world.compatibility(kind,k) is True for k in ('process','event')):return []
     rows=[]
+    gaps=[g for g in world.gaps if g['step']==world.step-1]
+    if gaps:
+        # Do not fall back to a different admitted child of an incomplete
+        # source. Only its independently audited open root is a candidate.
+        for g in gaps:
+            trace=g['detail'].get('retained_trace')
+            category=open_situation(world,trace,world.step)
+            if category and world.compatibility(kind,category) is True:
+                rows.append((Ref(trace,'situation'),trace))
+        return rows
     for trace,(node,_) in world.claims.items():
         t=world.traces[trace]
         if t.step!=world.step-1 or t.rule!='source_meaning' or trace in world.compositions:continue
@@ -178,11 +342,18 @@ def designation_candidates(world,label):
         event=next((e for e in world.events if e.trace==trace),None)
         sid=event.id if event else Ref(trace,'situation')
         rows.append((sid,trace))
+    # A late-resolved native root participates in reference resolution at
+    # its evidence-availability step, not at its earlier ambiguous step.
+    for trace,node,deps,ready in recovered_situations(world,world.step-1):
+        if not isinstance(node,Atom):continue
+        category=world.seed.get('situation_categories',{}).get(node.predicate)
+        if ready==world.step-1 and category and world.compatibility(kind,category) is True:
+            rows.append((Ref(trace,'situation'),trace))
     return rows
 
 
 def situation_source(world,ref,at=None):
-    """Return the source trace of a previously asserted situation identity."""
+    """Return a licensed identity source, independently of truth of its content."""
     at=world.step if at is None else at
     if not isinstance(ref,Ref):return None
     if ref.sort=='event':
@@ -193,9 +364,12 @@ def situation_source(world,ref,at=None):
     else:return None
     if (trace in world.claims and trace in world.traces and world.traces[trace].step<at
             and world.traces[trace].rule=='source_meaning' and trace not in world.compositions):return trace
+    if ref.sort=='situation' and trace in world.traces and world.traces[trace].rule in {'retained_meaning','retained_binding'}:
+        if open_situation(world,trace,at):return trace
+        if any(tr==trace and ready<at for tr,_,_,ready in recovered_situations(world,at-1)):return trace
     return None
 
-def projection(world,at):
+def projection(world,at,recovered=None):
     """Derive situation identity and relationships from validated claims.
     Occurrences use existing event IDs; state/proposition claims use trace IDs.
     No separate fact store or special question evaluator.
@@ -237,6 +411,8 @@ def projection(world,at):
             out.append((atom('situation_link',source=x,target=y,kind=kind,facet='when' if kind in {'before','temporal_context'} else 'how' if kind=='method' else 'why'),deps,'explicit_situation_link'))
         for i,k,v in attrs:
             x,xd=local[i];out.append((atom('qualifier',id=x,kind=k,value=v),(root,)+xd,'explicit_situation_qualifier'))
+    for tr,node,deps,_ in recovered_situations(world,at,recovered):
+        out.append((atom('situation',id=Ref(tr,'situation'),content=node,mode='assertion'),deps,'recovered_situation_identity'))
     # Describe fixed roles of existential actions without exposing witnesses.
     # Only produce this view for frames that have a closed quantified situation;
     # ordinary source graphs retain their existing lightweight projections.

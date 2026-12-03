@@ -1,0 +1,3584 @@
+{
+  "scope": "Six manually constructed native negative controls over three frozen continuous source passages. These are scope/admission observations, not additional English comprehension successes. Missing source graphs weaken an abstention.",
+  "manifest_sha256": "5882b8ea3337c19883ef7ae6e638bed612ba39776edc08a502598352a02f1688",
+  "runtime_before": {
+    "__init__.py": "918d5481824984aa39f9e96d77dc410625f6507a9b361825a8e59a81f575ae55",
+    "__main__.py": "2a45e41a8ef65e094114d76ec0dc66ada21cce31bbcc84b1d45361b7e01f8df8",
+    "acquisition.py": "a84460ce29ded79acfcb645389005633c5452dfbbb551c7e2e55bac0e1d14704",
+    "analogy_frontier.py": "0dbb03d1ee61b7c3557d55b8ca6f9f592e7529e0aca7766832b354109cadbd8e",
+    "audit.py": "14ba8bc3f8b90d3340d80eb6d732da09f8dd4ed8ce85fe4b2ea77ef7c1981646",
+    "clarification.py": "676d3d4fa2c60ad913eef3c1ac3b659fd8ee427ad9ef14dbcc6f40203fbf8f83",
+    "composition.py": "ae9813b84d1d67563487861c6a1ea2062f3cb2a82af0e4023dd6f1b1c5449f99",
+    "computation.py": "f18e94e8d7edc5bc66be70e3863a941fa77efc571ec8977ec3198cbbfe6f4e3c",
+    "concept_frontier.py": "4ba710393dc0b482792a8e914273a0b0854ca7d327ab75264d6051aee17fb38f",
+    "concepts.py": "39b61db8dd1befdd1b15aaf57ee1d602adbc2128269ec06a85360b3b7232c48e",
+    "contextual_composition.py": "7a0ad3990fcfbec5c17551206bf9d6395c4f94eeb4be3f62d9bdf92ce9d258c4",
+    "continuous_meaning.py": "ec9625ab1c5e27295d49ed05ec8386be6643d362010ef26b75094327452c6b37",
+    "core_seed.json": "2b8ffa2888c57b2921182c1566a387c0a2579d3c1520557167496f31d6296ddb",
+    "decoding_trace.py": "707d8254afd6c08d2349dc884d43d09c3c71f602df0eb932d0e5d4a373de7008",
+    "directional_frontier.py": "55bac040d9e83dc8d58394f14c22038db47c88868b919406d66b8af1ae1f3882",
+    "external_learning.py": "c5a2829cd9921acfa934b2d8dad32aafb8fd04642e71c1cea599643800660dd7",
+    "fragment_frontier.py": "c1154e2a5630d24eb619b47ea50a9920cc71e2dbbd87a41d4ff9f670c174dcc6",
+    "grounding.py": "598dd143cd4cd902e79f04050d59909fe99b99a3850dcd1bc359476f3825382e",
+    "hypotheses.py": "40c6cff9070e6a572b1c1c83bd9d894a5d2a16107d541edf75ea989b97a1cd9f",
+    "inspection.py": "263f8f3da5ab77f93af8015df1382f40f9004fe4c5bdc5111a60fbec52b52ca3",
+    "language.py": "c1a47a9a195c24d5a683ddcae93c8d7b104ae25ab0312377c21d650fbf379319",
+    "language_en.json": "6f8e1c0e7169cbf849c5737ff0f9ce329b1caf20d7779bcf4c1e6495fac2eed4",
+    "meaning_graph.py": "daf5b3ec3e2c2116c9bf4487e73748a980404b9dbe8c8fb0672a412d5e35d70f",
+    "meaning_search.py": "83558184e51d77dabd594620176a7b6d7137376cc11e0d3a089f2a33b0ba04b3",
+    "model.py": "0aff86e43fbcc4eb343b1bc0362983c6ec81252c5e32e07ef9e429c25b15636f",
+    "native_directions.py": "52775598fe8d27a5ff1c598cb4e5257e0b214c4b7bfcc12f6ac9a4451a1be586",
+    "native_pieces.py": "aa2f388f2a07ffe391a511c4f226c3ef9135f5d5e8ec560ed11f84c59dad0dd8",
+    "native_spatial.py": "cef242e065bf750a407f8c3d2ccf81f1d929d810559c5f3718d4e2bf0b06fcb4",
+    "nominals.py": "24901641302d68b109ba78ab36704111c83fde0235d10453a68b2fe11e3a61b0",
+    "operand_frontier.py": "87b327b39eb04f6388887b46a1b2fa26a791c0da39f58affa912fc4f43388809",
+    "operation_frontier.py": "2223c5eed7ee7844008dc2561db4586efcc381d02608f1f253f8a23e5d34a309",
+    "operation_roles.py": "dbf9460a23bc1b8758fb643f8b68444642cf6e69a47662d32c883012361cbd02",
+    "quantities.py": "852a6a5cdba767750ef73df03a1841db8ed6a030a7d9831b4e3c54b5f94c58c0",
+    "reading.py": "2863d4f485b32200b8d2bce5d9ae3caaeebd3c3d047313da4ecf566118445775",
+    "reasoning.py": "08004758c1ada31034e3ad5f48b12ab752026f1053d0da699b6f3d99a3f12fb2",
+    "relational.py": "b3b95f3e83d0434bf37cf7dae7b6c25d06bd2c69caa80ab61b4d274c6f37b80b",
+    "relational_frontier.py": "04d71625009aa7d5f80c127feefb3ec53054e81a8abff238ca203b8e0d78f694",
+    "scope_frontier.py": "dc2c5b1a0d8d445e014be0b5e56b5214708ab96280a8edc05540cddc18bd753c",
+    "seed.py": "1d50cdf412110cd0239552df9fb13a32304c928fd8501e46b67c8d8b4306a328",
+    "semantic_convergence.py": "2597917dda57248a185a3eaecf354149ab43f44bc7c7ad3b0e1b8cae32f8aa31",
+    "session.py": "871a3af885c5bc0576cfd114c37740bac0a1e50fbb388d9503c8db4bfdc5beb3",
+    "situations.py": "ed672f2f8943d5efd9ee830ee1cef30280b078c5fc2fd10012c6420374e36fbb",
+    "source_review.py": "34c051256a809d11a825cb789e6a9b0c2a22f44679a319038439ecb2854e3581",
+    "spatial_frontier.py": "bf85852b533b77242127dda5f975c6905f168ac1727a8e842c93f789cd214cec",
+    "transitions.py": "70eef59f2d69f246b8a2c4f7335ce046a5aade60a038fd80680b62f0fa36a9a3",
+    "world.py": "b040c97d3f6e800d9201243749ef45bf7dc890fa80ab1b0c9dbc51056f923c80"
+  },
+  "cases": [
+    {
+      "id": "epistemic_material_relative",
+      "source": [
+        "A rock has a shell. The shell is likely made of minerals that are cold. The rock is blue."
+      ],
+      "controls": [
+        {
+          "id": "no_unqualified_composition",
+          "native_query": {
+            "type": "Atom",
+            "predicate": "composed_of",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Ref",
+                  "name": "minerals",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "reference_origin": "source_description_reference",
+          "answer": {
+            "question": {
+              "type": "Atom",
+              "predicate": "composed_of",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Ref",
+                    "name": "minerals",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 4,
+                "writes": 1,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "composed_of",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Ref",
+                      "name": "minerals",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "reasons": [],
+              "binding_references": [],
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 4
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+              "unknown_weight": 1.0,
+              "checks": 0,
+              "alternatives": []
+            }
+          },
+          "evidence_band": "unknown",
+          "positive_readout": false
+        },
+        {
+          "id": "no_unqualified_relative_state",
+          "native_query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "cold"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "minerals",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                true
+              ]
+            ]
+          },
+          "reference_origin": "explicit_kind_control",
+          "answer": {
+            "question": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "cold"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "minerals",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            },
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 4,
+                "writes": 1,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "cold"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "minerals",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "reasons": [],
+              "binding_references": [],
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 4
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+              "unknown_weight": 1.0,
+              "checks": 0,
+              "alternatives": []
+            }
+          },
+          "evidence_band": "unknown",
+          "positive_readout": false
+        }
+      ],
+      "focal_source_unit": {
+        "index": 1,
+        "text": "The shell is likely made of minerals that are cold.",
+        "gaps": [
+          {
+            "step": 2,
+            "input": "hypothetical:continuous:1",
+            "text": "The shell is likely made of minerals that are cold.",
+            "reason": "unresolved_fragment:predicate_phrase_modifier_scope",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "unresolved_fragment",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "composed_of",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "restricted",
+                            "roles": [
+                              [
+                                "content",
+                                {
+                                  "type": "Atom",
+                                  "predicate": "state",
+                                  "roles": [
+                                    [
+                                      "dimension",
+                                      "cold"
+                                    ],
+                                    [
+                                      "subject",
+                                      {
+                                        "type": "Ref",
+                                        "name": "minerals",
+                                        "sort": "kind"
+                                      }
+                                    ],
+                                    [
+                                      "value",
+                                      true
+                                    ]
+                                  ]
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "minerals",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "shell",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "end",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "19"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "reason",
+                    "predicate_phrase_modifier_scope"
+                  ],
+                  [
+                    "start",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "13"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "shell",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "likely"
+                  ]
+                ]
+              },
+              "surface": "likely",
+              "attachment": {
+                "type": "Atom",
+                "predicate": "unresolved_fragment",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "composed_of",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "restricted",
+                            "roles": [
+                              [
+                                "content",
+                                {
+                                  "type": "Atom",
+                                  "predicate": "state",
+                                  "roles": [
+                                    [
+                                      "dimension",
+                                      "cold"
+                                    ],
+                                    [
+                                      "subject",
+                                      {
+                                        "type": "Ref",
+                                        "name": "minerals",
+                                        "sort": "kind"
+                                      }
+                                    ],
+                                    [
+                                      "value",
+                                      true
+                                    ]
+                                  ]
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "minerals",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "shell",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "end",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "19"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "reason",
+                    "predicate_phrase_modifier_scope"
+                  ],
+                  [
+                    "start",
+                    {
+                      "type": "Number",
+                      "value": {
+                        "fraction": "13"
+                      },
+                      "unit": ""
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "shell",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "surface",
+                    "likely"
+                  ]
+                ]
+              },
+              "input": "hypothetical:continuous:1",
+              "target": "1cb7a8e4b6744ebfb11669c06829dcc16c22de98beb91f3019dd4addb2312680"
+            }
+          }
+        ],
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "shell",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "minerals",
+                "sort": "kind"
+              }
+            ],
+            "intention": "unresolved",
+            "content": {
+              "type": "Atom",
+              "predicate": "unresolved_fragment",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "composed_of",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "restricted",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "state",
+                                "roles": [
+                                  [
+                                    "dimension",
+                                    "cold"
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "minerals",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "value",
+                                    true
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "minerals",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "shell",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "end",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "19"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "reason",
+                  "predicate_phrase_modifier_scope"
+                ],
+                [
+                  "start",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "13"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "shell",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "likely"
+                ]
+              ]
+            },
+            "provider": "native_open",
+            "reason": "unresolved_fragment:predicate_phrase_modifier_scope"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                "sort": "entity"
+              },
+              {
+                "type": "Ref",
+                "name": "minerals",
+                "sort": "kind"
+              }
+            ],
+            "intention": "unresolved",
+            "content": {
+              "type": "Atom",
+              "predicate": "unresolved_fragment",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "composed_of",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "restricted",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "state",
+                                "roles": [
+                                  [
+                                    "dimension",
+                                    "cold"
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "minerals",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "value",
+                                    true
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "minerals",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "end",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "19"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "reason",
+                  "predicate_phrase_modifier_scope"
+                ],
+                [
+                  "start",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "13"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "likely"
+                ]
+              ]
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": false,
+            "score": -3.0,
+            "selected": [
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                9
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                13,
+                19
+              ],
+              [
+                20,
+                24
+              ],
+              [
+                25,
+                27
+              ],
+              [
+                28,
+                36
+              ],
+              [
+                37,
+                41
+              ],
+              [
+                42,
+                45
+              ],
+              [
+                46,
+                50
+              ]
+            ],
+            "deferred": [
+              [
+                0,
+                50
+              ]
+            ],
+            "scope_open": false,
+            "bindings": []
+          }
+        ],
+        "source_activation": {
+          "mentions": [
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "shell",
+                "sort": "kind"
+              },
+              "span": [
+                4,
+                9
+              ],
+              "surface": "shell",
+              "reasons": [
+                "contextual_nominal",
+                "delimited_nominal"
+              ],
+              "asserted": false,
+              "prior_units": [
+                0
+              ]
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "minerals",
+                "sort": "kind"
+              },
+              "span": [
+                28,
+                36
+              ],
+              "surface": "minerals",
+              "reasons": [
+                "delimited_nominal"
+              ],
+              "asserted": false
+            }
+          ],
+          "anchors": [
+            {
+              "span": [
+                20,
+                24
+              ],
+              "surface": "made",
+              "senses": [
+                {
+                  "role": "relation",
+                  "value": "create"
+                },
+                {
+                  "role": "operator",
+                  "value": {
+                    "relation": "cause",
+                    "content": "acquire_state"
+                  }
+                },
+                {
+                  "role": "operator",
+                  "value": {
+                    "relation": "cause",
+                    "content": "appearance"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                46,
+                50
+              ],
+              "surface": "cold",
+              "senses": [
+                {
+                  "role": "property",
+                  "value": [
+                    "cold",
+                    true
+                  ]
+                },
+                {
+                  "role": "modifier",
+                  "value": "property"
+                }
+              ]
+            }
+          ],
+          "open_contracts": [
+            {
+              "frame": "create",
+              "span": [
+                20,
+                24
+              ],
+              "roles": {
+                "object": {
+                  "requires": "entity",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "minerals",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        28,
+                        36
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0,
+                      "role_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                },
+                "subject": {
+                  "requires": "entity",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "shell",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        4,
+                        9
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [
+                        0
+                      ],
+                      "reference_sources": [],
+                      "basis": [
+                        "contextual_nominal",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0,
+                      "role_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                }
+              },
+              "asserted": false,
+              "prior_activation": 0.0
+            }
+          ],
+          "nominal_constraints": [],
+          "exhausted": false,
+          "prior_attention": [
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "scene:mention:b28a82986504e0ab5399cbc797089454",
+                "sort": "entity"
+              },
+              "activation": 1.4
+            },
+            {
+              "coordinate": [
+                "controller",
+                "has",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:b28a82986504e0ab5399cbc797089454",
+                  "sort": "entity"
+                }
+              ],
+              "activation": 1.0
+            },
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                "sort": "entity"
+              },
+              "activation": 1.0
+            },
+            {
+              "coordinate": [
+                "role",
+                "has",
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                  "sort": "entity"
+                }
+              ],
+              "activation": 0.6
+            },
+            {
+              "coordinate": [
+                "role",
+                "has",
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:b28a82986504e0ab5399cbc797089454",
+                  "sort": "entity"
+                }
+              ],
+              "activation": 0.6
+            },
+            {
+              "coordinate": [
+                "frame",
+                "has"
+              ],
+              "activation": 0.5
+            }
+          ],
+          "named_references": [],
+          "reference_hypotheses": [],
+          "role_frontier": {
+            "terms": [],
+            "checks": 0,
+            "exhausted": false,
+            "asserted": false
+          },
+          "open_scope_candidates": [],
+          "situated_identity": {
+            "introduced": [],
+            "resumed": [
+              {
+                "unit": 1,
+                "span": [
+                  4,
+                  9
+                ],
+                "kind": {
+                  "type": "Ref",
+                  "name": "shell",
+                  "sort": "kind"
+                },
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                  "sort": "entity"
+                }
+              }
+            ],
+            "status": "source_local_instances",
+            "role_addresses": [
+              {
+                "role": "subject",
+                "frame": "unresolved_fragment",
+                "span": [
+                  4,
+                  9
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:mention:b9deac66d70253ab1446f708fa1f7c99",
+                  "sort": "entity"
+                }
+              }
+            ]
+          }
+        },
+        "graph_exhausted": false
+      },
+      "focal_source_has_native_graph": true,
+      "independent_question": "Is the rock blue?",
+      "independent_answer": {
+        "question": "Is the rock blue?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 4,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "color"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:b28a82986504e0ab5399cbc797089454",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "blue",
+                  "sort": "color"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": true,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {
+            "projection:4:3": {
+              "rule": "state_at_time",
+              "dependencies": [
+                "scene:4:308"
+              ]
+            }
+          },
+          "trace": {
+            "scene:4:308": {
+              "source": "scene",
+              "text": "The rock is blue.",
+              "step": 4,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 4
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "independent_evidence_band": "verified_supported",
+      "query_graph_unchanged": true,
+      "durable_unchanged": true
+    },
+    {
+      "id": "quoted_permission_continuation",
+      "source": [
+        "A teacher has a bag. The teacher says, \"A child may open a gate.\" The bag is blue."
+      ],
+      "controls": [
+        {
+          "id": "no_quoted_child_event",
+          "native_query": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "gate",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "child",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "reference_origin": "explicit_kind_control",
+          "answer": {
+            "question": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "gate",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 5,
+                "writes": 1,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "gate",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "child",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "reasons": [],
+              "binding_references": [],
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 5
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+              "unknown_weight": 1.0,
+              "checks": 1,
+              "alternatives": []
+            }
+          },
+          "evidence_band": "unknown",
+          "positive_readout": false
+        },
+        {
+          "id": "no_speaker_event",
+          "native_query": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "gate",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "reference_origin": "source_description_reference",
+          "answer": {
+            "question": {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "gate",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 5,
+                "writes": 1,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "gate",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "reasons": [],
+              "binding_references": [],
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 5
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+              "unknown_weight": 1.0,
+              "checks": 1,
+              "alternatives": []
+            }
+          },
+          "evidence_band": "unknown",
+          "positive_readout": false
+        }
+      ],
+      "focal_source_unit": {
+        "index": 1,
+        "text": "The teacher says, \"A child may open a gate.\"",
+        "gaps": [],
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "teacher",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "say",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "modal_unspecified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Form",
+                          "op": "exists",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "open",
+                              "roles": [
+                                [
+                                  "object",
+                                  {
+                                    "type": "Var",
+                                    "name": "@argument:object",
+                                    "sort": "entity"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "child",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          },
+                          "domain": {
+                            "type": "Ref",
+                            "name": "gate",
+                            "sort": "kind"
+                          }
+                        }
+                      ],
+                      [
+                        "form",
+                        "may"
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "teacher",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:2:306"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                "sort": "entity"
+              },
+              {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "say",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "modal_unspecified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Form",
+                          "op": "exists",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "open",
+                              "roles": [
+                                [
+                                  "object",
+                                  {
+                                    "type": "Var",
+                                    "name": "@argument:object",
+                                    "sort": "entity"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "child",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          },
+                          "domain": {
+                            "type": "Ref",
+                            "name": "gate",
+                            "sort": "kind"
+                          }
+                        }
+                      ],
+                      [
+                        "form",
+                        "may"
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": true,
+            "score": 4.0,
+            "selected": [
+              [
+                0,
+                3
+              ],
+              [
+                4,
+                11
+              ],
+              [
+                12,
+                16
+              ],
+              [
+                16,
+                17
+              ],
+              [
+                18,
+                19
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                21,
+                26
+              ],
+              [
+                27,
+                30
+              ],
+              [
+                31,
+                35
+              ],
+              [
+                36,
+                37
+              ],
+              [
+                38,
+                42
+              ],
+              [
+                42,
+                43
+              ],
+              [
+                43,
+                44
+              ]
+            ],
+            "deferred": [],
+            "scope_open": false,
+            "bindings": []
+          }
+        ],
+        "source_activation": {
+          "mentions": [
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "teacher",
+                "sort": "kind"
+              },
+              "span": [
+                4,
+                11
+              ],
+              "surface": "teacher",
+              "reasons": [
+                "contextual_nominal",
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false,
+              "prior_units": [
+                0
+              ]
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "child",
+                "sort": "kind"
+              },
+              "span": [
+                21,
+                26
+              ],
+              "surface": "child",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "gate",
+                "sort": "kind"
+              },
+              "span": [
+                38,
+                42
+              ],
+              "surface": "gate",
+              "reasons": [
+                "delimited_nominal",
+                "native_role_nominal"
+              ],
+              "asserted": false
+            }
+          ],
+          "anchors": [
+            {
+              "span": [
+                4,
+                11
+              ],
+              "surface": "teacher",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "teacher",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                12,
+                16
+              ],
+              "surface": "says",
+              "senses": [
+                {
+                  "role": "relation",
+                  "value": "say"
+                }
+              ]
+            },
+            {
+              "span": [
+                21,
+                26
+              ],
+              "surface": "child",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "child",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                27,
+                30
+              ],
+              "surface": "may",
+              "senses": [
+                {
+                  "role": "modality",
+                  "value": "modal_unspecified"
+                }
+              ]
+            },
+            {
+              "span": [
+                31,
+                35
+              ],
+              "surface": "open",
+              "senses": [
+                {
+                  "role": "relation",
+                  "value": "open"
+                },
+                {
+                  "role": "property",
+                  "value": [
+                    "open",
+                    true
+                  ]
+                }
+              ]
+            }
+          ],
+          "open_contracts": [
+            {
+              "frame": "say",
+              "span": [
+                12,
+                16
+              ],
+              "roles": {
+                "content": {
+                  "requires": "meaning",
+                  "candidates": [],
+                  "open": true,
+                  "candidate_count": 0,
+                  "domain_complete": true
+                },
+                "subject": {
+                  "requires": "person",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "teacher",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        4,
+                        11
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [
+                        0
+                      ],
+                      "reference_sources": [],
+                      "basis": [
+                        "contextual_nominal",
+                        "lexical_kind",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0,
+                      "role_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                }
+              },
+              "asserted": false,
+              "prior_activation": 0.0
+            },
+            {
+              "frame": "open",
+              "span": [
+                31,
+                35
+              ],
+              "roles": {
+                "object": {
+                  "requires": "openable",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "gate",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        38,
+                        42
+                      ],
+                      "fit": null,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "delimited_nominal",
+                        "native_role_nominal"
+                      ],
+                      "prior_activation": 0.0,
+                      "role_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 1,
+                  "domain_complete": true
+                },
+                "subject": {
+                  "requires": "person",
+                  "candidates": [
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "child",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        21,
+                        26
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [],
+                      "reference_sources": [],
+                      "basis": [
+                        "lexical_kind",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0,
+                      "role_activation": 0.0
+                    },
+                    {
+                      "reference": {
+                        "type": "Ref",
+                        "name": "teacher",
+                        "sort": "kind"
+                      },
+                      "span": [
+                        4,
+                        11
+                      ],
+                      "fit": true,
+                      "marker": null,
+                      "prior_units": [
+                        0
+                      ],
+                      "reference_sources": [],
+                      "basis": [
+                        "contextual_nominal",
+                        "lexical_kind",
+                        "delimited_nominal"
+                      ],
+                      "prior_activation": 0.0,
+                      "role_activation": 0.0
+                    }
+                  ],
+                  "open": true,
+                  "candidate_count": 2,
+                  "domain_complete": true
+                }
+              },
+              "asserted": false,
+              "prior_activation": 0.0
+            }
+          ],
+          "nominal_constraints": [],
+          "exhausted": false,
+          "prior_attention": [
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                "sort": "entity"
+              },
+              "activation": 1.4
+            },
+            {
+              "coordinate": [
+                "controller",
+                "has",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                  "sort": "entity"
+                }
+              ],
+              "activation": 1.0
+            },
+            {
+              "coordinate": {
+                "type": "Ref",
+                "name": "scene:mention:3684f3dfd6524d95600c3f3241229559",
+                "sort": "entity"
+              },
+              "activation": 1.0
+            },
+            {
+              "coordinate": [
+                "role",
+                "has",
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:3684f3dfd6524d95600c3f3241229559",
+                  "sort": "entity"
+                }
+              ],
+              "activation": 0.6
+            },
+            {
+              "coordinate": [
+                "role",
+                "has",
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                  "sort": "entity"
+                }
+              ],
+              "activation": 0.6
+            },
+            {
+              "coordinate": [
+                "frame",
+                "has"
+              ],
+              "activation": 0.5
+            }
+          ],
+          "named_references": [],
+          "reference_hypotheses": [],
+          "role_frontier": {
+            "terms": [
+              {
+                "frame": "say",
+                "anchor": [
+                  12,
+                  16
+                ],
+                "meaning": {
+                  "type": "Atom",
+                  "predicate": "say",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Var",
+                        "name": "@source:2:content",
+                        "sort": "any"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "teacher",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                "bound": {
+                  "subject": {
+                    "reference": {
+                      "type": "Ref",
+                      "name": "teacher",
+                      "sort": "kind"
+                    },
+                    "span": [
+                      4,
+                      11
+                    ],
+                    "fit": true,
+                    "marker": null,
+                    "prior_units": [
+                      0
+                    ],
+                    "reference_sources": [],
+                    "basis": [
+                      "contextual_nominal",
+                      "lexical_kind",
+                      "delimited_nominal"
+                    ],
+                    "prior_activation": 0.0,
+                    "role_activation": 0.0,
+                    "inherited": false
+                  }
+                },
+                "requirements": {
+                  "content": "meaning",
+                  "subject": "person"
+                },
+                "open_roles": [
+                  "content"
+                ],
+                "scope_tokens": [
+                  [
+                    2,
+                    "says"
+                  ],
+                  [
+                    4,
+                    "\""
+                  ],
+                  [
+                    7,
+                    "may"
+                  ],
+                  [
+                    12,
+                    "\""
+                  ]
+                ],
+                "activation": 0.0,
+                "scope_open": true,
+                "asserted": false,
+                "selected": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4,
+                    11
+                  ],
+                  [
+                    12,
+                    16
+                  ]
+                ],
+                "deferred": [
+                  [
+                    16,
+                    17
+                  ],
+                  [
+                    18,
+                    19
+                  ],
+                  [
+                    19,
+                    20
+                  ],
+                  [
+                    21,
+                    26
+                  ],
+                  [
+                    27,
+                    30
+                  ],
+                  [
+                    31,
+                    35
+                  ],
+                  [
+                    36,
+                    37
+                  ],
+                  [
+                    38,
+                    42
+                  ],
+                  [
+                    42,
+                    43
+                  ],
+                  [
+                    43,
+                    44
+                  ]
+                ]
+              },
+              {
+                "frame": "open",
+                "anchor": [
+                  31,
+                  35
+                ],
+                "meaning": {
+                  "type": "Atom",
+                  "predicate": "open",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "gate",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "child",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                "bound": {
+                  "object": {
+                    "reference": {
+                      "type": "Ref",
+                      "name": "gate",
+                      "sort": "kind"
+                    },
+                    "span": [
+                      38,
+                      42
+                    ],
+                    "fit": null,
+                    "marker": null,
+                    "prior_units": [],
+                    "reference_sources": [],
+                    "basis": [
+                      "delimited_nominal",
+                      "native_role_nominal"
+                    ],
+                    "prior_activation": 0.0,
+                    "role_activation": 0.0,
+                    "inherited": false
+                  },
+                  "subject": {
+                    "reference": {
+                      "type": "Ref",
+                      "name": "child",
+                      "sort": "kind"
+                    },
+                    "span": [
+                      21,
+                      26
+                    ],
+                    "fit": true,
+                    "marker": null,
+                    "prior_units": [],
+                    "reference_sources": [],
+                    "basis": [
+                      "lexical_kind",
+                      "delimited_nominal"
+                    ],
+                    "prior_activation": 0.0,
+                    "role_activation": 0.0,
+                    "inherited": false
+                  }
+                },
+                "requirements": {
+                  "object": "openable",
+                  "subject": "person"
+                },
+                "open_roles": [],
+                "scope_tokens": [
+                  [
+                    2,
+                    "says"
+                  ],
+                  [
+                    4,
+                    "\""
+                  ],
+                  [
+                    7,
+                    "may"
+                  ],
+                  [
+                    12,
+                    "\""
+                  ]
+                ],
+                "activation": 0.0,
+                "scope_open": true,
+                "asserted": false,
+                "selected": [
+                  [
+                    19,
+                    20
+                  ],
+                  [
+                    21,
+                    26
+                  ],
+                  [
+                    31,
+                    35
+                  ],
+                  [
+                    36,
+                    37
+                  ],
+                  [
+                    38,
+                    42
+                  ]
+                ],
+                "deferred": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4,
+                    11
+                  ],
+                  [
+                    12,
+                    16
+                  ],
+                  [
+                    16,
+                    17
+                  ],
+                  [
+                    18,
+                    19
+                  ],
+                  [
+                    27,
+                    30
+                  ],
+                  [
+                    42,
+                    43
+                  ],
+                  [
+                    43,
+                    44
+                  ]
+                ]
+              }
+            ],
+            "checks": 2,
+            "exhausted": false,
+            "asserted": false
+          },
+          "situated_identity": {
+            "status": "native_scoped_situation",
+            "introduced": [],
+            "resumed": [],
+            "role_addresses": [
+              {
+                "role": "subject",
+                "span": [
+                  0,
+                  11
+                ],
+                "reference": {
+                  "type": "Ref",
+                  "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                  "sort": "entity"
+                }
+              }
+            ],
+            "partial_network": true,
+            "scope_open": false,
+            "native_scope": {
+              "type": "Atom",
+              "predicate": "say",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "modal_unspecified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Form",
+                          "op": "exists",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "open",
+                              "roles": [
+                                [
+                                  "object",
+                                  {
+                                    "type": "Var",
+                                    "name": "@argument:object",
+                                    "sort": "entity"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "child",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": {
+                            "type": "Var",
+                            "name": "@argument:object",
+                            "sort": "entity"
+                          },
+                          "domain": {
+                            "type": "Ref",
+                            "name": "gate",
+                            "sort": "kind"
+                          }
+                        }
+                      ],
+                      [
+                        "form",
+                        "may"
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:mention:a5420ece9b5ff5857271f0abd43911fd",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "utterance_spans": [
+              [
+                [
+                  19,
+                  20
+                ],
+                [
+                  21,
+                  26
+                ],
+                [
+                  27,
+                  30
+                ],
+                [
+                  31,
+                  35
+                ],
+                [
+                  36,
+                  37
+                ],
+                [
+                  38,
+                  42
+                ],
+                [
+                  42,
+                  43
+                ]
+              ]
+            ]
+          }
+        },
+        "graph_exhausted": false
+      },
+      "focal_source_has_native_graph": true,
+      "independent_question": "Is the bag blue?",
+      "independent_answer": {
+        "question": "Is the bag blue?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 5,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "color"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:mention:3684f3dfd6524d95600c3f3241229559",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "blue",
+                  "sort": "color"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": true,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {
+            "projection:5:4": {
+              "rule": "state_at_time",
+              "dependencies": [
+                "scene:5:309"
+              ]
+            }
+          },
+          "trace": {
+            "scene:5:309": {
+              "source": "scene",
+              "text": "The bag is blue.",
+              "step": 5,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:2",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 5
+        },
+        "source_units": [
+          2
+        ],
+        "grounding_dependencies": []
+      },
+      "independent_evidence_band": "verified_supported",
+      "query_graph_unchanged": true,
+      "durable_unchanged": true
+    },
+    {
+      "id": "illustration_and_independent_clause",
+      "source": [
+        "A tool may be something like a cup or a box, and a worker is warm. The worker has a bag. The bag is blue."
+      ],
+      "controls": [
+        {
+          "id": "no_unconditional_class_edge",
+          "native_query": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "tool",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "cup",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "reference_origin": "explicit_kind_control",
+          "answer": {
+            "question": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "tool",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "cup",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 6,
+                "writes": 1,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "isa",
+                "roles": [
+                  [
+                    "kind",
+                    {
+                      "type": "Ref",
+                      "name": "tool",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "cup",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "reasons": [],
+              "binding_references": [],
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 4
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+              "unknown_weight": 1.0,
+              "checks": 1,
+              "alternatives": []
+            }
+          },
+          "evidence_band": "unknown",
+          "positive_readout": false
+        },
+        {
+          "id": "no_reverse_class_edge",
+          "native_query": {
+            "type": "Atom",
+            "predicate": "isa",
+            "roles": [
+              [
+                "kind",
+                {
+                  "type": "Ref",
+                  "name": "cup",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "tool",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "reference_origin": "explicit_kind_control",
+          "answer": {
+            "question": {
+              "type": "Atom",
+              "predicate": "isa",
+              "roles": [
+                [
+                  "kind",
+                  {
+                    "type": "Ref",
+                    "name": "cup",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "tool",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "support_verified": false,
+            "committed": false,
+            "status": "unknown",
+            "evidence_level": "open",
+            "reason": "no_native_proof",
+            "native_answer": {
+              "status": "unknown",
+              "complete": false,
+              "coverage": {
+                "blocking": [],
+                "irrelevant": []
+              },
+              "modal_sense_unresolved": false,
+              "transition_audit": {
+                "valid": true,
+                "errors": [],
+                "claims": 6,
+                "writes": 1,
+                "events": 0,
+                "profile": "typed-boolean/reference/scalar/enum-effects"
+              },
+              "query": {
+                "type": "Atom",
+                "predicate": "isa",
+                "roles": [
+                  [
+                    "kind",
+                    {
+                      "type": "Ref",
+                      "name": "cup",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "tool",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              },
+              "bindings": [],
+              "proof_verified": false,
+              "reasons": [],
+              "binding_references": [],
+              "projection": {},
+              "trace": {},
+              "gaps": [],
+              "scope": "source-relative",
+              "at": 4
+            },
+            "interpretation": {
+              "weight_model": "relative_native_score_and_continuous_attention_uncalibrated",
+              "unknown_weight": 1.0,
+              "checks": 1,
+              "alternatives": []
+            }
+          },
+          "evidence_band": "unknown",
+          "positive_readout": false
+        }
+      ],
+      "focal_source_unit": {
+        "index": 0,
+        "text": "A tool may be something like a cup or a box, and a worker is warm.",
+        "gaps": [],
+        "alternatives": [
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "tool",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "cup",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "worker",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "qualified",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Form",
+                    "op": "and",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "qualified",
+                        "roles": [
+                          [
+                            "content",
+                            {
+                              "type": "Atom",
+                              "predicate": "modal_unspecified",
+                              "roles": [
+                                [
+                                  "content",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "illustrated",
+                                    "roles": [
+                                      [
+                                        "examples",
+                                        {
+                                          "type": "Form",
+                                          "op": "and",
+                                          "args": [
+                                            {
+                                              "type": "Atom",
+                                              "predicate": "illustration",
+                                              "roles": [
+                                                [
+                                                  "subject",
+                                                  {
+                                                    "type": "Ref",
+                                                    "name": "cup",
+                                                    "sort": "kind"
+                                                  }
+                                                ]
+                                              ]
+                                            },
+                                            {
+                                              "type": "Atom",
+                                              "predicate": "illustration",
+                                              "roles": [
+                                                [
+                                                  "subject",
+                                                  {
+                                                    "type": "Ref",
+                                                    "name": "box",
+                                                    "sort": "kind"
+                                                  }
+                                                ]
+                                              ]
+                                            }
+                                          ],
+                                          "var": null,
+                                          "domain": null
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "tool",
+                                          "sort": "kind"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "form",
+                                  "may"
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "occurrence",
+                            false
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "qualified",
+                        "roles": [
+                          [
+                            "content",
+                            {
+                              "type": "Atom",
+                              "predicate": "state",
+                              "roles": [
+                                [
+                                  "dimension",
+                                  "thermal_level"
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "worker",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "value",
+                                  {
+                                    "type": "Ref",
+                                    "name": "warm",
+                                    "sort": "thermal_level"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "occurrence",
+                            false
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                [
+                  "occurrence",
+                  false
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:1:305"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "tool",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "cup",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "modal_unspecified",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Atom",
+                    "predicate": "illustrated",
+                    "roles": [
+                      [
+                        "examples",
+                        {
+                          "type": "Form",
+                          "op": "and",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "illustration",
+                              "roles": [
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "cup",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "illustration",
+                              "roles": [
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "box",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "tool",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "form",
+                  "may"
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:1:306"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "worker",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "thermal_level"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "worker",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "value",
+                  {
+                    "type": "Ref",
+                    "name": "warm",
+                    "sort": "thermal_level"
+                  }
+                ]
+              ]
+            },
+            "provider": "native_reader",
+            "occurrence": false,
+            "trace": "scene:1:307"
+          },
+          {
+            "entities": [
+              {
+                "type": "Ref",
+                "name": "tool",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "cup",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              },
+              {
+                "type": "Ref",
+                "name": "worker",
+                "sort": "kind"
+              }
+            ],
+            "intention": "information",
+            "content": {
+              "type": "Form",
+              "op": "and",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "modal_unspecified",
+                  "roles": [
+                    [
+                      "content",
+                      {
+                        "type": "Atom",
+                        "predicate": "illustrated",
+                        "roles": [
+                          [
+                            "examples",
+                            {
+                              "type": "Form",
+                              "op": "and",
+                              "args": [
+                                {
+                                  "type": "Atom",
+                                  "predicate": "illustration",
+                                  "roles": [
+                                    [
+                                      "subject",
+                                      {
+                                        "type": "Ref",
+                                        "name": "cup",
+                                        "sort": "kind"
+                                      }
+                                    ]
+                                  ]
+                                },
+                                {
+                                  "type": "Atom",
+                                  "predicate": "illustration",
+                                  "roles": [
+                                    [
+                                      "subject",
+                                      {
+                                        "type": "Ref",
+                                        "name": "box",
+                                        "sort": "kind"
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ],
+                              "var": null,
+                              "domain": null
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "tool",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "form",
+                      "may"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "state",
+                  "roles": [
+                    [
+                      "dimension",
+                      "thermal_level"
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "worker",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "value",
+                      {
+                        "type": "Ref",
+                        "name": "warm",
+                        "sort": "thermal_level"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "provider": "native_graph",
+            "occurrence": false,
+            "lexical": true,
+            "score": 12.350000000000001,
+            "selected": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                7,
+                10
+              ],
+              [
+                11,
+                13
+              ],
+              [
+                14,
+                23
+              ],
+              [
+                24,
+                28
+              ],
+              [
+                29,
+                30
+              ],
+              [
+                31,
+                34
+              ],
+              [
+                35,
+                37
+              ],
+              [
+                38,
+                39
+              ],
+              [
+                40,
+                43
+              ],
+              [
+                43,
+                44
+              ],
+              [
+                45,
+                48
+              ],
+              [
+                49,
+                50
+              ],
+              [
+                51,
+                57
+              ],
+              [
+                58,
+                60
+              ],
+              [
+                61,
+                65
+              ]
+            ],
+            "deferred": [],
+            "scope_open": false,
+            "bindings": []
+          }
+        ],
+        "source_activation": {
+          "mentions": [
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "tool",
+                "sort": "kind"
+              },
+              "span": [
+                2,
+                6
+              ],
+              "surface": "tool",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "cup",
+                "sort": "kind"
+              },
+              "span": [
+                31,
+                34
+              ],
+              "surface": "cup",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "box",
+                "sort": "kind"
+              },
+              "span": [
+                40,
+                43
+              ],
+              "surface": "box",
+              "reasons": [
+                "lexical_kind",
+                "delimited_nominal"
+              ],
+              "asserted": false
+            },
+            {
+              "reference": {
+                "type": "Ref",
+                "name": "worker",
+                "sort": "kind"
+              },
+              "span": [
+                51,
+                57
+              ],
+              "surface": "worker",
+              "reasons": [
+                "delimited_nominal"
+              ],
+              "asserted": false
+            }
+          ],
+          "anchors": [
+            {
+              "span": [
+                2,
+                6
+              ],
+              "surface": "tool",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "tool",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                7,
+                10
+              ],
+              "surface": "may",
+              "senses": [
+                {
+                  "role": "modality",
+                  "value": "modal_unspecified"
+                }
+              ]
+            },
+            {
+              "span": [
+                31,
+                34
+              ],
+              "surface": "cup",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "cup",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                40,
+                43
+              ],
+              "surface": "box",
+              "senses": [
+                {
+                  "role": "kind",
+                  "value": {
+                    "type": "Ref",
+                    "name": "box",
+                    "sort": "kind"
+                  }
+                }
+              ]
+            },
+            {
+              "span": [
+                61,
+                65
+              ],
+              "surface": "warm",
+              "senses": [
+                {
+                  "role": "relation",
+                  "value": "property_change"
+                },
+                {
+                  "role": "property",
+                  "value": [
+                    "thermal_level",
+                    {
+                      "name": "warm",
+                      "sort": "thermal_level",
+                      "type": "Ref"
+                    }
+                  ]
+                },
+                {
+                  "role": "change",
+                  "value": {
+                    "base": true,
+                    "dimension": "temperature",
+                    "direction": "increase",
+                    "particles": [
+                      "up"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "open_contracts": [
+            {
+              "frame": "property_change",
+              "span": [
+                61,
+                65
+              ],
+              "roles": {
+                "direction": {
+                  "requires": "entity",
+                  "candidates": [],
+                  "open": true,
+                  "candidate_count": 0,
+                  "domain_complete": true
+                },
+                "property": {
+                  "requires": "property referent",
+                  "candidates": [],
+                  "open": true,
+                  "candidate_count": 0,
+                  "domain_complete": true
+                }
+              },
+              "asserted": false,
+              "prior_activation": 0.0
+            }
+          ],
+          "nominal_constraints": [],
+          "exhausted": false,
+          "prior_attention": [],
+          "named_references": [],
+          "reference_hypotheses": [],
+          "role_frontier": {
+            "terms": [],
+            "checks": 0,
+            "exhausted": false,
+            "asserted": false
+          },
+          "open_scope_candidates": [],
+          "situated_identity": {
+            "introduced": [],
+            "resumed": [],
+            "status": "unchanged",
+            "role_addresses": []
+          }
+        },
+        "graph_exhausted": false
+      },
+      "focal_source_has_native_graph": true,
+      "independent_question": "Is the worker warm?",
+      "independent_answer": {
+        "question": "Is the worker warm?",
+        "support_verified": false,
+        "committed": false,
+        "status": "supported",
+        "evidence_level": "closed_agreement",
+        "referent": null,
+        "native_answer": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 6,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "thermal_level"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "worker",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                {
+                  "type": "Ref",
+                  "name": "warm",
+                  "sort": "thermal_level"
+                }
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": true,
+          "reasons": [],
+          "binding_references": [],
+          "projection": {
+            "projection:4:2": {
+              "rule": "asserted",
+              "dependencies": [
+                "scene:2:308"
+              ]
+            }
+          },
+          "trace": {
+            "scene:2:308": {
+              "source": "scene",
+              "text": "A tool may be something like a cup or a box, and a worker is warm.",
+              "step": 2,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "hypothetical:consensus:0",
+              "interpretation": []
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 4
+        },
+        "source_units": [
+          0
+        ],
+        "grounding_dependencies": []
+      },
+      "independent_evidence_band": "verified_supported",
+      "query_graph_unchanged": true,
+      "durable_unchanged": true
+    }
+  ],
+  "runtime_after": {
+    "__init__.py": "918d5481824984aa39f9e96d77dc410625f6507a9b361825a8e59a81f575ae55",
+    "__main__.py": "2a45e41a8ef65e094114d76ec0dc66ada21cce31bbcc84b1d45361b7e01f8df8",
+    "acquisition.py": "a84460ce29ded79acfcb645389005633c5452dfbbb551c7e2e55bac0e1d14704",
+    "analogy_frontier.py": "0dbb03d1ee61b7c3557d55b8ca6f9f592e7529e0aca7766832b354109cadbd8e",
+    "audit.py": "14ba8bc3f8b90d3340d80eb6d732da09f8dd4ed8ce85fe4b2ea77ef7c1981646",
+    "clarification.py": "676d3d4fa2c60ad913eef3c1ac3b659fd8ee427ad9ef14dbcc6f40203fbf8f83",
+    "composition.py": "ae9813b84d1d67563487861c6a1ea2062f3cb2a82af0e4023dd6f1b1c5449f99",
+    "computation.py": "f18e94e8d7edc5bc66be70e3863a941fa77efc571ec8977ec3198cbbfe6f4e3c",
+    "concept_frontier.py": "4ba710393dc0b482792a8e914273a0b0854ca7d327ab75264d6051aee17fb38f",
+    "concepts.py": "39b61db8dd1befdd1b15aaf57ee1d602adbc2128269ec06a85360b3b7232c48e",
+    "contextual_composition.py": "7a0ad3990fcfbec5c17551206bf9d6395c4f94eeb4be3f62d9bdf92ce9d258c4",
+    "continuous_meaning.py": "ec9625ab1c5e27295d49ed05ec8386be6643d362010ef26b75094327452c6b37",
+    "core_seed.json": "2b8ffa2888c57b2921182c1566a387c0a2579d3c1520557167496f31d6296ddb",
+    "decoding_trace.py": "707d8254afd6c08d2349dc884d43d09c3c71f602df0eb932d0e5d4a373de7008",
+    "directional_frontier.py": "55bac040d9e83dc8d58394f14c22038db47c88868b919406d66b8af1ae1f3882",
+    "external_learning.py": "c5a2829cd9921acfa934b2d8dad32aafb8fd04642e71c1cea599643800660dd7",
+    "fragment_frontier.py": "c1154e2a5630d24eb619b47ea50a9920cc71e2dbbd87a41d4ff9f670c174dcc6",
+    "grounding.py": "598dd143cd4cd902e79f04050d59909fe99b99a3850dcd1bc359476f3825382e",
+    "hypotheses.py": "40c6cff9070e6a572b1c1c83bd9d894a5d2a16107d541edf75ea989b97a1cd9f",
+    "inspection.py": "263f8f3da5ab77f93af8015df1382f40f9004fe4c5bdc5111a60fbec52b52ca3",
+    "language.py": "c1a47a9a195c24d5a683ddcae93c8d7b104ae25ab0312377c21d650fbf379319",
+    "language_en.json": "6f8e1c0e7169cbf849c5737ff0f9ce329b1caf20d7779bcf4c1e6495fac2eed4",
+    "meaning_graph.py": "daf5b3ec3e2c2116c9bf4487e73748a980404b9dbe8c8fb0672a412d5e35d70f",
+    "meaning_search.py": "83558184e51d77dabd594620176a7b6d7137376cc11e0d3a089f2a33b0ba04b3",
+    "model.py": "0aff86e43fbcc4eb343b1bc0362983c6ec81252c5e32e07ef9e429c25b15636f",
+    "native_directions.py": "52775598fe8d27a5ff1c598cb4e5257e0b214c4b7bfcc12f6ac9a4451a1be586",
+    "native_pieces.py": "aa2f388f2a07ffe391a511c4f226c3ef9135f5d5e8ec560ed11f84c59dad0dd8",
+    "native_spatial.py": "cef242e065bf750a407f8c3d2ccf81f1d929d810559c5f3718d4e2bf0b06fcb4",
+    "nominals.py": "24901641302d68b109ba78ab36704111c83fde0235d10453a68b2fe11e3a61b0",
+    "operand_frontier.py": "87b327b39eb04f6388887b46a1b2fa26a791c0da39f58affa912fc4f43388809",
+    "operation_frontier.py": "2223c5eed7ee7844008dc2561db4586efcc381d02608f1f253f8a23e5d34a309",
+    "operation_roles.py": "dbf9460a23bc1b8758fb643f8b68444642cf6e69a47662d32c883012361cbd02",
+    "quantities.py": "852a6a5cdba767750ef73df03a1841db8ed6a030a7d9831b4e3c54b5f94c58c0",
+    "reading.py": "2863d4f485b32200b8d2bce5d9ae3caaeebd3c3d047313da4ecf566118445775",
+    "reasoning.py": "08004758c1ada31034e3ad5f48b12ab752026f1053d0da699b6f3d99a3f12fb2",
+    "relational.py": "b3b95f3e83d0434bf37cf7dae7b6c25d06bd2c69caa80ab61b4d274c6f37b80b",
+    "relational_frontier.py": "04d71625009aa7d5f80c127feefb3ec53054e81a8abff238ca203b8e0d78f694",
+    "scope_frontier.py": "dc2c5b1a0d8d445e014be0b5e56b5214708ab96280a8edc05540cddc18bd753c",
+    "seed.py": "1d50cdf412110cd0239552df9fb13a32304c928fd8501e46b67c8d8b4306a328",
+    "semantic_convergence.py": "2597917dda57248a185a3eaecf354149ab43f44bc7c7ad3b0e1b8cae32f8aa31",
+    "session.py": "871a3af885c5bc0576cfd114c37740bac0a1e50fbb388d9503c8db4bfdc5beb3",
+    "situations.py": "ed672f2f8943d5efd9ee830ee1cef30280b078c5fc2fd10012c6420374e36fbb",
+    "source_review.py": "34c051256a809d11a825cb789e6a9b0c2a22f44679a319038439ecb2854e3581",
+    "spatial_frontier.py": "bf85852b533b77242127dda5f975c6905f168ac1727a8e842c93f789cd214cec",
+    "transitions.py": "70eef59f2d69f246b8a2c4f7335ce046a5aade60a038fd80680b62f0fa36a9a3",
+    "world.py": "b040c97d3f6e800d9201243749ef45bf7dc890fa80ab1b0c9dbc51056f923c80"
+  },
+  "runtime_unchanged_during_run": true,
+  "summary": {
+    "cases": 3,
+    "native_controls": 6,
+    "positive_readouts": [],
+    "cases_with_focal_native_graph": 3,
+    "independent_verified_positives": 3,
+    "all_query_graphs_unchanged": true,
+    "all_durable_worlds_unchanged": true
+  }
+}

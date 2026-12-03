@@ -1,0 +1,556 @@
+--- a/cemm_grounded/meaning_graph.py
++++ b/cemm_grounded/meaning_graph.py
+@@ -168,16 +168,27 @@
+     # has no complete root. A unique local role is weak evidence of relevance,
+     # not a type fact. Never feed a guessed antecedent back into itself.
+     from .meaning_search import addressed_roles
++    identity=chart.get('situated_identity',{})
++    mentions=(*identity.get('introduced',()),*identity.get('resumed',()))
++    addresses={tuple(m['span']):decode(m['reference']) for m in mentions}
+     for role,c,expected,terms in addressed_roles(chart):
+         if any(t['scope_tokens'] for t in terms):continue
+-        ref=decode(c['reference']);frames={t['frame'] for t in terms}
++        ref=addresses.get(tuple(c['span']),decode(c['reference']))
++        frames={t['frame'] for t in terms}
+         evidence[('requires',ref,expected)]=.15
+         if len(frames)!=1:continue
+         frame=next(iter(frames));evidence[('role',frame,role,ref)]=.15
+         if role=='subject':evidence[('controller',frame,ref)]=.15
+-    for m in chart.get('situated_identity',{}).get('introduced',()):
++    for m in mentions:
++        # Every independent mention contributes to its own native identity;
++        # the first mention must not consume the category's whole attention.
+         kind=decode(m['kind']);ref=decode(m['reference'])
+-        if kind in evidence:evidence[ref]=max(evidence.get(ref,0.),evidence.pop(kind))
++        evidence[ref]=max(evidence.get(ref,0.),evidence.get(kind,.35))
++    # Keep the kind coordinate only if an independent, unbound mention
++    # still requires it. It is not a substitute for an instance coordinate.
++    for m in mentions:
++        kind=decode(m['kind'])
++        if all(tuple(x['span']) in addresses for x in chart.get('mentions',()) if decode(x['reference'])==kind):evidence.pop(kind,None)
+     return evidence
+ 
+ 
+@@ -1873,7 +1884,12 @@
+     # modality, attribution, conditionals or embedded event islands.
+     report={w for sp in world.seed.get('clause_frames',{}).values() for w in sp['forms']}
+     unsafe=SCOPE|JOIN|PUNCT|set(world.seed['modal_forms'])|set(world.seed['non_head_modifiers'])|report|{'which','who','that','as','but','according','suppose','imagine','perhaps','maybe','probably','fiction','story','dream','"','“','”',"'"}
+-    if set(low)&unsafe or len({tuple(x['span']) for x in activation.get('open_contracts',())})!=1:return (),None
++    if set(low)&(unsafe-{'and'}):return (),None
++    anchors={tuple(x['span']) for x in activation.get('open_contracts',())}
++    if len(anchors)>1:
++        lanes=_coordinated_source_lanes(world,ts,low,activation,terms)
++        return _bind_source_situation(world,text,unit,ts,low,lanes) if lanes else ((),None)
++    if len(anchors)!=1 or 'and' in low:return (),None
+     ix={t.start:i for i,t in enumerate(ts)};ends={t.end:i+1 for i,t in enumerate(ts)}
+     allsp={(t.start,t.end) for t in ts}
+     spatial=set(world.seed['spatial_relation_surfaces'])|set(world.seed['topology_surfaces'])
+@@ -1927,45 +1943,135 @@
+         if not (open_scope and other['frame']==t['frame'] and not other['open_roles'] and not other['scope_tokens']
+                 and set(ob)==set(sb) and all(ob[r]['reference']==sb[r]['reference'] and ob[r]['span']==sb[r]['span'] for r in sb if r!='subject')
+                 and ob['subject']['span'][0]==sb['subject']['span'][0] and ob['subject']['span'][1]==ts[ix[t['anchor'][0]]-1].end):return (),None
+-    trial=world.fork();mapping={};receipt={'introduced':[],'resumed':[],'status':'precomposition_instances','role_addresses':[],'scope_open':open_scope}
+-    for role,c in sorted(t['bound'].items(),key=lambda x:x[1]['span']):
+-        k=decode(c['reference']);i=ix[c['span'][0]];end=ends[c['span'][1]]
+-        ref=k
+-        if k.sort=='kind' and i>0 and low[i-1] in {'a','an','the'} and end==i+1 and 'lexical_kind' in c['basis'] and world.compatibility(k,'physical') is True and k.name not in world.seed.get('mass_nouns',()):
++    return _bind_source_situation(world,text,unit,ts,low,[(t,n)],open_scope)
++
++
++def _bind_source_situation(world,text,unit,ts,low,lanes,open_scope=False):
++    """Materialize a joint native source-role domain, not a kind substitution.
++
++    A mention address has one witness throughout the conjunction. Explicit
++    introductions allocate before constructing any relation; definite roles
++    can resume only an existing compatible address. A bounded ambiguous
++    definite domain yields competing native trees, not a merged entity.
++    """
++    from itertools import product
++    from .model import decode
++    from .language import explicit_past_surface,check_lexical_domains
++    trial=world.fork();ix={t.start:i for i,t in enumerate(ts)};ends={t.end:i+1 for i,t in enumerate(ts)}
++    receipt={'introduced':[],'resumed':[],'status':'precomposition_instances','role_addresses':[],'scope_open':open_scope}
++    by_span={};all_mentions={}
++    for t,_ in lanes:
++        for c in t['bound'].values():
++            address=tuple(c['span']);k=decode(c['reference'])
++            if address in all_mentions and decode(all_mentions[address]['reference'])!=k:return (),None
++            all_mentions[address]=c
++    for address,c in sorted(all_mentions.items()):
++        k=decode(c['reference']);i=ix[address[0]];end=ends[address[1]]
++        if (k.sort=='kind' and i>0 and low[i-1] in {'a','an','the'} and end==i+1
++                and 'lexical_kind' in c['basis'] and world.compatibility(k,'physical') is True
++                and k.name not in world.seed.get('mass_nouns',())):
+             new=low[i-1] in {'a','an'}
+             if new:
+-                trial.step+=1;trial.input_id=f'hypothetical:situation:{unit}:{c["span"][0]}'
++                trial.step+=1;trial.input_id=f'hypothetical:situation:{unit}:{address[0]}'
+                 trial.interpretation_refs.clear();trial.holes.clear()
+                 try:ref=trial.introduce(k.name,k.name,text=text)
+                 except Gap:return (),None
++                refs=(ref,)
+             else:
+-                refs=[r for r,e in world.entities.items() if e.kind==k.name and not e.provisional]
+-                if len(refs)!=1:return (),None
+-                ref=refs[0]
+-            receipt['introduced' if new else 'resumed'].append({'unit':unit,'span':c['span'],'kind':encode(k),'reference':encode(ref)})
++                # Only earlier introductions, never a witness from a future
++                # clause. Keep every exact compatible antecedent in this lane.
++                refs=tuple(r for r,e in trial.entities.items() if e.kind==k.name and not e.provisional)
++                if not refs or len(refs)>8 or len(lanes)==1 and len(refs)!=1:return (),None
++            row={'unit':unit,'span':c['span'],'kind':encode(k)}
++            if len(refs)==1:receipt['introduced' if new else 'resumed'].append({**row,'reference':encode(refs[0])})
++            else:receipt.setdefault('ambiguous_references',[]).append({**row,'alternatives':[encode(r) for r in refs]})
+         elif k.sort=='kind' and k.name not in world.seed.get('mass_nouns',()) and world.compatibility(k,'physical') is True:
+-            # Do not mix an unresolved bare individual with an explicit
+-            # witness. The ordinary interpreter handles generic readings.
++            # An unresolved bare individual is not an independent witness.
+             return (),None
+-        mapping[role]=ref
+-        receipt['role_addresses'].append({'role':role,'span':c['span'],'reference':encode(ref)})
+-    if not receipt['introduced'] and not receipt['resumed']:return (),None
+-    body=atom(n.predicate,**mapping)
+-    try:
+-        if not constraints(trial,body):return (),None
+-        check_lexical_domains(trial,low[ix[t['anchor'][0]]],mapping)
+-    except (Gap,ValueError,TypeError,KeyError):return (),None
+-    if explicit_past_surface(trial,low[ix[t['anchor'][0]]]):body=Form('past',(body,))
+-    # Unknown modifier can alter event scope (e.g. nearly). Preserve actor
+-    # identity and the hypothesis, never expose the action as agreement.
+-    choice=Choice(body,False,4.,True,text,tuple(map(tuple,t['selected'])),tuple(map(tuple,t['deferred'])),open_scope,'source_situation')
++        else:refs=(k,)
++        by_span[address]=refs
++    if not receipt['introduced'] and not receipt['resumed'] and not receipt.get('ambiguous_references'):return (),None
++    addresses=list(by_span);size=1
++    for domain in by_span.values():size*=len(domain)
++    if size>16:return (),None
++    choices=[];selected=set();deferred=set()
++    for t,_ in lanes:selected.update(map(tuple,t['selected']));deferred.update(map(tuple,t['deferred']))
++    if len(lanes)>1:
++        selected.update((w.start,w.end) for w in ts if str(w).casefold()=='and')
++        # Full ownership is required; an unresolved coordinator must not
++        # become an independent assertion by projection.
++        if selected!={(w.start,w.end) for w in ts}:return (),None
++    deferred-=selected
++    for branch in product(*(by_span[a] for a in addresses)):
++        assignment=dict(zip(addresses,branch));nodes=[];role_addresses=[]
++        try:
++            for t,n in lanes:
++                mapping={r:assignment[tuple(c['span'])] for r,c in t['bound'].items()}
++                body=atom(n.predicate,**mapping)
++                if not constraints(trial,body):raise Gap('source_role_constraints')
++                surface=low[ix[t['anchor'][0]]];check_lexical_domains(trial,surface,mapping)
++                if explicit_past_surface(trial,surface):body=Form('past',(body,))
++                nodes.append(body)
++                role_addresses.extend({'role':role,'span':c['span'],'reference':encode(mapping[role]),**({'anchor':t['anchor']} if len(lanes)>1 else {})} for role,c in t['bound'].items())
++        except (Gap,ValueError,TypeError,KeyError):
++            # A failed branch cannot silently narrow an uncertain source.
++            return (),None
++        node=nodes[0] if len(nodes)==1 else Form('and',tuple(nodes))
++        choices.append(Choice(node,False,4.,True,text,tuple(sorted(selected)),tuple(sorted(deferred)),open_scope,'source_situation'))
++        if len(choices)==1:receipt['role_addresses']=role_addresses
++        if size>1:receipt.setdefault('role_alternatives',[]).append(role_addresses)
+     if open_scope:
+-        # No type/existence proof from an unresolved event scope. Use the
+-        # native fragment lifecycle to retain only provisional identities.
+-        trial.keep_fragment(body,text,set(world.entities))
+-        receipt['provisional']=True
++        trial.keep_fragment(choices[0].node,text,set(world.entities));receipt['provisional']=True
++    if size>1:
++        # A receipt must not present the first arbitrary branch as settled.
++        common=[r for r in receipt['role_addresses'] if all(r in branch for branch in receipt['role_alternatives'])]
++        receipt['role_addresses']=common
++    if len(lanes)>1:receipt['operation_count']=len(lanes)
+     world.__dict__.update(trial.__dict__)
+-    return (choice,),receipt
++    return tuple(choices),receipt
++
++
++def _coordinated_source_lanes(world,ts,low,activation,terms):
++    """Find independently owned matrix roles in a positive conjunction.
++
++    This is a bounded native role join, not another lexical decoder. All
++    anchors must be represented, all alternatives must agree locally, and
++    every connector must delimit exactly two adjacent operation lanes.
++    """
++    from .model import decode
++    from .reasoning import free_vars
++    ix={t.start:i for i,t in enumerate(ts)};ends={t.end:i+1 for i,t in enumerate(ts)}
++    anchors=sorted({tuple(x['span']) for x in activation.get('open_contracts',())})
++    separators=[i for i,w in enumerate(low) if w=='and']
++    if not 2<=len(anchors)<=8 or len(separators)!=len(anchors)-1:return None
++    boundaries=[-1,*separators,len(ts)]
++    lanes=[];owned=set()
++    for idx,anchor in enumerate(anchors):
++        j=ix[anchor[0]];left=boundaries[idx]+1;right=boundaries[idx+1]
++        if not left<=j<right:return None
++        candidates=[t for t in terms if tuple(t['anchor'])==anchor]
++        # No assumption about an unsearched lexical frame or an open role.
++        if {t['frame'] for t in candidates}!={f['frame'] for f in activation['open_contracts'] if tuple(f['span'])==anchor}:return None
++        good=[]
++        for t in candidates:
++            n=decode(t['meaning']);bound=t['bound'];sub=bound.get('subject')
++            if not isinstance(n,Atom) or free_vars(n) or sub is None or t['open_roles'] or t['scope_tokens']:return None
++            if any(not isinstance(v,Ref) for _,v in n.roles):return None
++            if any(c.get('fit') is False or c.get('reference_sources') or c.get('open_modifier') for c in bound.values()):return None
++            a=ix[sub['span'][0]];b=ends[sub['span'][1]]
++            if sub['inherited']:
++                if idx==0 or j!=left or tuple(sub['span'])!=tuple(lanes[-1][0]['bound']['subject']['span']):return None
++            elif a!=left+1 or low[left] not in {'a','an','the'} or b!=j or b!=a+1 or 'lexical_kind' not in sub['basis']:return None
++            local={(ts[k].start,ts[k].end) for k in range(left,right)}
++            selected=set(map(tuple,t['selected']))
++            if not local<=selected or selected-local-owned:return None
++            if any(not (left<=ix[c['span'][0]]<right) for r,c in bound.items() if r!='subject'):return None
++            good.append((t,n))
++        keys={(semantic_key(n),tuple((r,tuple(c['span'])) for r,c in sorted(t['bound'].items()))) for t,n in good}
++        if len(keys)!=1:return None
++        lanes.append(good[0]);owned.update(local)
++    return lanes
++
+ 
+ def situate_group(world,text,unit,group,activation):
+     """Give independently owned matrix participants native episode identities.
+@@ -2095,16 +2201,31 @@
+ 
+ 
+ def situation_expectations(world,groups,rows,*,limit=128):
+-    """Bounded backward *hypotheses* from a later source-owned state.
+-
+-    Match exact native instance addresses, not kind names; compare declared
+-    state effects, never infer that an earlier action caused the observation.
+-    No assertion or lexical lesson is produced. Unknown remains a competitor.
+-    """
+-    from .model import decode
+-    from .transitions import state_rows
++    """Native state-conditioned hypotheses on exact source-local witnesses.
++
++    Compare literal effects to later observations and use independently
++    supported preceding states to activate compatible guarded transitions.
++    Prior states are only carried across contiguous state observations; an
++    opaque or action-bearing unit breaks that evidence chain. Neither the
++    guard nor a matching outcome is proof of lexical meaning or causation.
++    """
++    from .transitions import state_rows,guard_checks
+     out={};checks=0
+-    # Index only independently agreed, positive complete state observations.
++    def observations(group):
++        if not group or any(c.scope_open or c.deferred or not c.lexical or c.occurrence for c in group):return None
++        if len({semantic_key(c.node) for c in group})!=1:return None
++        n=group[0].node
++        if isinstance(n,Form) and n.op not in {'not','and'}:return None
++        return state_rows(n)
++    # Record nearest prior observations only at open actions. Never carry
++    # state through an unmodeled transition or an unresolved source unit.
++    prior={};before={}
++    for i,g in enumerate(groups):
++        if any(isinstance(c.node,Atom) and c.node.predicate=='unresolved_action' for c in g):before[i]=dict(prior)
++        states=observations(g)
++        if states is None:prior.clear();continue
++        for r,d,v in states:
++            if r.sort=='entity':prior[(r,d)]=(i,v)
+     later={}
+     for i in range(len(groups)-1,-1,-1):
+         g=groups[i]
+@@ -2113,30 +2234,42 @@
+             if sum(isinstance(x.node,Atom) and x.node.predicate=='unresolved_action' for x in g)!=1 or any(x.lexical for x in g):continue
+             if c.bindings or c.context_paths:continue
+             roles=dict(c.node.roles);surface=roles.pop('surface',None)
+-            if not isinstance(surface,str):continue
+-            # A kind-level action cannot borrow an instance observation.
+-            if not any(isinstance(r,Ref) and r.sort=='entity' for r in roles.values()):continue
+-            candidates=[]
++            if not isinstance(surface,str) or not any(isinstance(r,Ref) and r.sort=='entity' for r in roles.values()):continue
++            previous=before.get(i,{});candidates=[]
++            def read(ref,dimension):
++                old=previous.get((ref,dimension))
++                return [(old[1],f'source-unit:{old[0]}')] if old else []
+             for frame,spec in world.seed['frames'].items():
+                 if checks>=limit:break
+                 if set(spec['roles'])!=set(roles):continue
+                 if any(world.compatibility(roles[r],k) is not True for r,k in spec['roles'].items()):continue
+-                checks+=1
+-                hits=[];conflict=False
++                checks+=1;hits=[];conflict=False;changes=[]
++                guards=guard_checks(spec,roles,read)
+                 for role,dim,val in spec.get('effects',()):
+                     addr=(roles.get(role),dim)
+-                    if addr not in later:continue
+-                    j,observed=later[addr]
+-                    # Only literal effect values can be compared here.
+-                    if isinstance(val,dict):continue
+-                    if val==observed:hits.append({'unit':j,'dimension':dim,'reference':encode(addr[0]),'value':encode(observed)})
+-                    else:conflict=True
+-                if hits and not conflict and constraints(world,atom(frame,**roles)):candidates.append({'frame':frame,'meaning':encode(atom(frame,**roles)),'evidence':hits,'lexical_support':False,'asserted':False})
+-            if candidates:out[i]={'surface':surface,'exhausted':checks>=limit,'alternatives':candidates,'unknown_alternative':True,'asserted':False,'checks':checks}
+-        if not g or any(c.scope_open or c.deferred or not c.lexical or c.occurrence for c in g):continue
+-        if len({semantic_key(c.node) for c in g})!=1:continue
+-        n=g[0].node
+-        if isinstance(n,Form) and n.op!='not':continue
+-        for r,d,v in state_rows(n) or ():
++                    if isinstance(val,dict) or isinstance(val,str) and val.startswith('$'):continue
++                    if addr in later:
++                        j,observed=later[addr]
++                        if val==observed:hits.append({'unit':j,'dimension':dim,'reference':encode(addr[0]),'value':encode(observed)})
++                        else:conflict=True
++                    if addr in previous:
++                        j,observed=previous[addr]
++                        if val!=observed:changes.append({'unit':j,'dimension':dim,'reference':encode(addr[0]),'before':encode(observed),'possible_after':encode(val)})
++                # A satisfied native guard plus an actual modeled state
++                # difference warrants a hypothesis even with no prior verb.
++                # It does not imply a desire or that this action occurred.
++                prior_fit=bool(guards and all(x['status']=='satisfied' for x in guards) and changes)
++                if not (hits or prior_fit) or conflict or any(x['status']=='violated' for x in guards):continue
++                if not constraints(world,atom(frame,**roles)):continue
++                candidates.append({'frame':frame,'meaning':encode(atom(frame,**roles)),'evidence':hits,
++                    'prior_evidence':changes if prior_fit else [],'guard_evidence':guards if prior_fit else [],'lexical_support':False,'asserted':False})
++            if candidates:out[i]={'surface':surface,'exhausted':checks>=limit,'alternatives':candidates,
++                'prior_only':not any(x['evidence'] for x in candidates),'unknown_alternative':True,'asserted':False,'checks':checks}
++        states=observations(g)
++        if states is None:
++            # Do not use a later state across an intervening unknown action
++            # as if it were the immediate result of this one.
++            later.clear();continue
++        for r,d,v in states:
+             if r.sort=='entity':later[(r,d)]=(i,v)
+     return out
+--- a/cemm_grounded/meaning_search.py
++++ b/cemm_grounded/meaning_search.py
+@@ -274,6 +274,10 @@
+     for f in frames:
+         j=ix[f['span'][0]];prev=max((k for k in positions if k<j),default=-1);nxt=min((k for k in positions if k>j),default=len(ts))
+         shared=prev>=0 and bool(low[prev+1:j]) and all(w in {',','and'} for w in low[prev+1:j])
++        # An immediately coordinated predicate may resume the preceding
++        # controller even when that predicate had its own object. The
++        # source composer still has to prove the lane boundaries and scope.
++        if getattr(world,'situated_reading',False) and prev>=0 and low[j-1]=='and':shared=True
+         boundary=max((k for k in range(j) if low[k] in connectors),default=-1)
+         right=min((k for k in range(j+1,nxt) if low[k] in connectors),default=nxt)
+         domains={};spec=world.seed['frames'][f['frame']]
+--- a/cemm_grounded/continuous_meaning.py
++++ b/cemm_grounded/continuous_meaning.py
+@@ -157,13 +157,14 @@
+                     'activation':prediction['activation'],'lexical_support':False,'unknown_alternative':True})
+             # Later source-owned observations narrow a learning target without
+             # granting lexical support or establishing a causal relation.
+-            receipt=u.get('source_activation',{}).get('subsequent_state_hypotheses',{})
+-            row=needs.get(('action',receipt.get('surface')))
+-            if row is not None and not receipt.get('exhausted'):
+-                row.setdefault('contextual_hypotheses',[]).extend({
+-                    'unit':u['index'],'frame':a['frame'],'meaning':a['meaning'],
+-                    'subsequent_evidence':a['evidence'],'lexical_support':False,
+-                    'unknown_alternative':True} for a in receipt['alternatives'])
++            for key in ('prior_state_hypotheses','subsequent_state_hypotheses'):
++                receipt=u.get('source_activation',{}).get(key,{})
++                row=needs.get(('action',receipt.get('surface')))
++                if row is not None and not receipt.get('exhausted'):
++                    row.setdefault('contextual_hypotheses',[]).extend({
++                        'unit':u['index'],'frame':a['frame'],'meaning':a['meaning'],
++                        'subsequent_evidence':a['evidence'],'prior_evidence':a.get('prior_evidence',[]),'lexical_support':False,
++                        'unknown_alternative':True} for a in receipt['alternatives'])
+             # Reuse independent role addresses even when no clause decoded.
+             # Learning validators still require independent definitions; a
+             # predicted role requirement is a retrieval target, not a type.
+@@ -835,12 +836,13 @@
+             from .meaning_graph import situation_expectations
+             groups=list(groups)
+             for u,receipt in situation_expectations(base,groups,rows,limit=min(128,self.limit)).items():
+-                rows[u]['source_activation']['subsequent_state_hypotheses']=receipt
++                rows[u]['source_activation']['prior_state_hypotheses' if receipt.get('prior_only') else 'subsequent_state_hypotheses']=receipt
+                 if not receipt['exhausted']:
+                     # Preserve the original unknown root; a later state is
+                     # evidence for a candidate sense, not proof of the action.
+-                    g=groups[u];extra=tuple(Choice(decode(a['meaning']),False,-3.,False,rows[u]['text'],
+-                        g[0].selected,g[0].deferred,True,'subsequent_state_hypothesis') for a in receipt['alternatives'])
++                    g=groups[u];known={c.node for c in g}
++                    extra=tuple(Choice(decode(a['meaning']),False,-3.,False,rows[u]['text'],
++                        g[0].selected,g[0].deferred,True,'state_context_hypothesis') for a in receipt['alternatives'] if decode(a['meaning']) not in known)
+                     groups[u]=(*g,*extra)
+                     for c in extra:rows[u]['alternatives'].append(_record(c.node,'native_graph',occurrence=False,lexical=False,score=c.score,selected=c.selected,deferred=c.deferred,scope_open=True))
+         graph=solve(base,groups,observed_after=observed_after,limit=self.limit,_frontier=self._frontier if self.incremental else None,source_rows=rows if self.relational_composition else ())
+--- /dev/null
++++ b/tests/test_recursive_situation.py
+@@ -0,0 +1,78 @@
++"""Integrity of recursive source ownership and native state expectations."""
++import unittest
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import decode
++from cemm_grounded.meaning_graph import _source_evidence
++
++
++def read(e,text):
++    r=ContinuousMeaning(e,situated=True,incremental=True);r.append(text);return r
++
++
++def receipt(r,i=0):return r.inspect()['units'][i]['source_activation']['situated_identity']
++
++def positive(a):return a['status']=='supported' or a['status']=='probable' and a.get('answer_status')=='supported'
++
++
++class RecursiveSituation(unittest.TestCase):
++    def test_shared_controller_and_definite_patient(self):
++        with Engine(diagnostics=False) as e:
++            r=read(e,'A child opens a box and closes the box.')
++            row=receipt(r);self.assertEqual(len(row['introduced']),2)
++            roles=row['role_addresses'];self.assertEqual(len({decode(x['reference']) for x in roles if x['role']=='subject'}),1)
++            self.assertEqual(len({decode(x['reference']) for x in roles if x['role']=='object'}),1)
++            self.assertTrue(positive(r.converse('Does a child open a box?')))
++            self.assertTrue(positive(r.converse('Does the child close the box?')))
++            self.assertFalse(e.w.events);self.assertFalse(e.w.entities)
++
++    def test_repeated_indefinite_separate_instance_and_attention(self):
++        with Engine(diagnostics=False) as e:
++            r=read(e,'A child opens a box and sees a child.')
++            row=receipt(r);children=[decode(x['reference']) for x in row['introduced'] if x['kind']['name']=='child']
++            self.assertEqual(len(set(children)),2)
++            self.assertTrue(all(x in _source_evidence(r.inspect()['units'][0]) for x in children))
++            rs=[x for x in row['role_addresses'] if tuple(x['anchor'])==(24,28)]
++            self.assertNotEqual(decode(next(x['reference'] for x in rs if x['role']=='subject')),decode(next(x['reference'] for x in rs if x['role']=='object')))
++            self.assertTrue(positive(r.converse('Does a child see a child?')))
++
++    def test_ambiguous_definite_keeps_both_native_trees(self):
++        with Engine(diagnostics=False) as e:
++            r=read(e,'A child sees a child and the child opens a box.')
++            row=receipt(r);self.assertEqual(len(row['ambiguous_references'][0]['alternatives']),2)
++            self.assertEqual(len(row['role_alternatives']),2)
++            self.assertNotIn((29,34),[tuple(x['span']) for x in row['role_addresses']])
++            self.assertEqual(r.converse('Does the child open a box?')['status'],'unknown')
++            self.assertFalse(e.w.entities)
++
++    def test_native_role_retrieval_from_shared_action_network(self):
++        with Engine(diagnostics=False) as e:
++            r=read(e,'A machine heats water and cools food.')
++            for q,value in [('What does the machine heat?','water'),('What does the machine cool?','food')]:
++                a=r.converse(q);self.assertTrue(positive(a));self.assertEqual(a['native_answer']['bindings'][0]['answer']['name'],value)
++            self.assertFalse(e.w.events)
++
++    def test_state_guard_hypothesis_and_correction(self):
++        with Engine(diagnostics=False) as e:
++            r=read(e,'A child is warm. A box is locked. The child daxes the box.')
++            a=r.inspect()['units'][2]['source_activation']['prior_state_hypotheses']
++            self.assertFalse(a['asserted']);self.assertTrue(a['unknown_alternative'])
++            self.assertIn('unlock',{x['frame'] for x in a['alternatives']})
++            self.assertFalse(positive(r.converse('Does the child unlock the box?')))
++            self.assertTrue(any(x.get('prior_evidence') for n in r.learning_needs() if n['surface']=='daxes' for x in n.get('contextual_hypotheses',[])))
++            r.teach('Daxes means closes.')
++            self.assertTrue(positive(r.converse('Does the child close the box?')))
++            self.assertNotIn('prior_state_hypotheses',r.inspect()['units'][2]['source_activation'])
++            e.withdraw_lesson('daxes')
++            self.assertFalse(positive(r.converse('Does the child close the box?')))
++            self.assertFalse(e.w.events)
++
++    def test_scope_and_unrelated_states_do_not_license_primary_join(self):
++        with Engine(diagnostics=False) as e:
++            for text in ('A child might open a box and close a container.', 'A child opens a box or closes a container.', 'A child does not open a box and closes a container.'):
++                r=read(e,text)
++                self.assertNotIn('operation_count',receipt(r))
++            r=read(e,'A child is warm. A box is locked. A box is open. The child daxes the box.')
++            self.assertNotIn('prior_state_hypotheses',r.inspect()['units'][3]['source_activation'])
++            r=read(e,'A child is warm. A box is locked. Blark zorn. The child daxes the box.')
++            self.assertNotIn('prior_state_hypotheses',r.inspect()['units'][3]['source_activation'])
+--- /dev/null
++++ b/evaluation/recursive105.py
+@@ -0,0 +1,30 @@
++"""Paired authored development controls for native coordinated ownership and expectations."""
++import json,sys
++from pathlib import Path
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import encode
++
++CASES=[
++ ('shared_patient','A child opens a box and closes the box.',['Does a child open a box?','Does the child close the box?']),
++ ('same_kind','A child opens a box and sees a child.',['Does a child see a child?']),
++ ('ambiguous','A child sees a child and the child opens a box.',['Does a child open a box?','Does the child open a box?']),
++ ('independent_controller','A child opens a box and a person closes a container.',['Does a person close a container?']),
++ ('shared_operation_roles','A machine heats water and cools food.',['What does the machine heat?','What does the machine cool?']),
++ ('prior_state','A child is warm. A box is locked. The child daxes the box.',['Does the child unlock the box?']),
++ ('both_states','A child is warm. A box is locked. The child daxes the box. The box is unlocked.',['Does the child unlock the box?']),
++ ('unrelated_state','A child is warm. A box is locked. A box is open. The child daxes the box.',['Does the child unlock the box?']),
++ ('gap_state','A child is warm. A box is locked. Blark zorn. The child daxes the box.',['Does the child unlock the box?']),
++ ('modal','A child might open a box and close a container.',['Does a child open a box?']),
++ ('disjunctive','A child opens a box or closes a container.',['Does a child open a box?']),
++]
++rows=[]
++for name,text,questions in CASES:
++    with Engine(diagnostics=False) as e:
++        r=ContinuousMeaning(e,situated=True,incremental=True);s=r.append(text)
++        units=[]
++        for u in s['units']:
++            a=u.get('source_activation',{})
++            units.append({'text':u['text'],'identity':a.get('situated_identity'),'prior_state':a.get('prior_state_hypotheses'),'subsequent_state':a.get('subsequent_state_hypotheses'),'alternatives':[v for v in u['alternatives'] if v['provider']=='native_graph']})
++        rows.append({'id':name,'text':text,'units':units,'entities':[{'ref':encode(ref),'kind':v.kind,'provisional':v.provisional} for ref,v in s['scene_base'].entities.items()],'answers':{q:encode(r.converse(q)) for q in questions},'needs':encode(r.learning_needs()),'durable_entities':len(e.w.entities),'durable_events':len(e.w.events)})
++Path(sys.argv[1]).write_text(json.dumps(encode(rows),indent=2,ensure_ascii=False)+'\n')
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,9 @@
++# M105 — Recursive native ownership and state-conditioned attention
++
++The experimental `situated=True` profile composes bounded positive coordinated matrix operations with shared native source addresses and competing definite references. Prior-state observations can activate guarded native transitions as hypotheses, without asserting or learning them. Frozen graded comprehension 6/25; lexical adaptive learning 6/6; 92 unique integrity tests passed across split execution. See [VALIDATION_M105.md](VALIDATION_M105.md) for scope, paired receipts and limitations.
++
++---
++
+ # M104 — Source-addressed native composition
+ 
+ Current validation: [VALIDATION_M104.md](VALIDATION_M104.md). Experimental situated profile: 6/25 frozen graded, 5/25 agreement-based, 1/4 additional naturalistic passages; 86 active integrity tests passed. Source-owned native role composition precedes the serial search for a bounded class of matrix relations. No seed or dependency changes.
+--- a/CONTINUOUS_MEANING_README.md
++++ b/CONTINUOUS_MEANING_README.md
+@@ -1,3 +1,9 @@
++# M105 — Recursive native ownership and state-conditioned attention
++
++The experimental `situated=True` profile composes bounded positive coordinated matrix operations with shared native source addresses and competing definite references. Prior-state observations can activate guarded native transitions as hypotheses, without asserting or learning them. Frozen graded comprehension 6/25; lexical adaptive learning 6/6; 92 unique integrity tests passed across split execution. See [VALIDATION_M105.md](VALIDATION_M105.md) for scope, paired receipts and limitations.
++
++---
++
+ # M99 — Native role closure from activation
+ 
+ `inspect()['units'][i]['source_activation']['joint']`, when present, records native candidates, their shared controller, resolved role assignments, open roles, source references and deferred spans. A scope-open candidate is not ordinary consensus. `converse()` can retrieve a unique counted group’s source-conditioned matrix relation through an explicit definite reference. Strict `ask()` does not promote it to proof. See [VALIDATION_M99.md](VALIDATION_M99.md) for limitations.
+--- /dev/null
++++ b/VALIDATION_M105.md
+@@ -0,0 +1,46 @@
++# M105 — coordinated native ownership and state-conditioned expectations
++
++## Implementation
++
++Continues M104's opt-in `situated=True` profile. The existing source role frontier can now carry a controller into the immediately coordinated operation. `compose_source_situation` joins source-addressed native role lanes when the positive conjunction, its role domains and the ownership of every source token are established. The shared native binder allocates witnesses once per source address, reuses unique earlier definite references and retains bounded ambiguous definite alternatives rather than collapsing kind-equivalent participants. The single-matrix path uses the same binder. Source attention attaches addressed role and nominal evidence to native instances; a repeated kind no longer consumes the whole activation at its first mention.
++
++The existing situation-expectation computation now compares guarded native transitions with preceding observations, in addition to comparing their literal effects with subsequent observations. A prior-only candidate requires compatible native roles, satisfied guards and a modeled change relative to an independently retained state of the exact instance. State observations are not carried across opaque or action-bearing units. Prior and subsequent evidence remain separately inspectable. Candidates retain the unknown alternative and are not asserted or learned. No new state-effect or language vocabulary, modules or dependencies. This is bounded native affordance prediction, not inferred intent or general causal discovery.
++
++## Executed evaluation
++
++| Measurement | M104 | M105 |
++|---|---:|---:|
++| Correct frozen graded answers | 6/25 | 6/25 |
++| Agreement-based answers | 5/25 | 5/25 |
++| Source units with lexical graph candidates | 13/40 | 13/40 |
++| Appropriate abstentions | 10/10 | 10/10 |
++| Additional authored naturalistic passages | 1/4 | 1/4 |
++| Coordinated diagnostic questions (four unambiguous cases) | 2/6 | 6/6 |
++| Lexical acquisition, correction, transfer, retention | 6/6 each | 6/6 each |
++| Approved-source acquisition | 2/2 | 2/2 |
++| Consequence acquisition, correction, transfer, retention | 4/4 each | 4/4 each |
++| Stale/unsupported consequence positives | 0 | 0 |
++| Active integrity tests passed | 86 | 92 |
++
++Frozen manifest SHA-256: `3d7e90e303695f100af63de12ba2af8e8883c174882c3f0920a929ed182c5dea`. Neither scorer nor corpus changed. The graded scorer still rejects the previously recovered beaver-purpose answer; its score remains unchanged. No broad external comprehension or speed improvement is claimed.
++
++Paired authored diagnostics are in `evaluation/recursive105_m104.json` and `evaluation/recursive105_m105.json`. A single child opens and closes the same box, a second indefinite child remains distinct, and an ambiguous definite child has two native alternatives. The old closed answer to the ambiguous definite question becomes unknown, while the existential question is conditionally probable. An independently introduced controller stays separate. A machine heating water and cooling food retains one native machine instance (both answers already succeeded in M104). In the locked-box control, `unlock` emerges from a satisfied guard and modeled change; the unknown action remains unasserted. A different box or an intervening opaque sentence does not license this prior-state hypothesis. Modality and disjunction controls remain unknown. A reviewed lesson can override the state-conditioned hypothesis; withdrawal restores the open question. These are authored diagnostics, not held-out external prose.
++
++Testing: the concurrent full-suite run reached 78 completed passing tests before the tool timeout interrupted it. The remaining two modules were rerun separately: 5 situated-identity and 9 source tests passed, giving 92 unique passing tests with no observed failures. This is not a claim of one uninterrupted full-suite execution. The original test output and two completion logs are preserved. The unchanged adaptive and external evaluations completed successfully. Net runtime growth: 139 lines across three existing modules.
++
++## Reproduce
++
++```sh
++PYTHONPATH=. python -m unittest discover -s tests -v
++PYTHONPATH=. python evaluation/realistic91.py evaluation/realistic105_situated.json --situated
++PYTHONPATH=. python evaluation/situation103.py evaluation/situation105_m105.json --situated
++PYTHONPATH=. python evaluation/recursive105.py evaluation/recursive105_m105.json
++PYTHONPATH=/absolute/path/to/M104 python evaluation/recursive105.py evaluation/recursive105_m104.json
++PYTHONPATH=. python evaluation/adaptive103.py /tmp/learning105
++```
++
++## Limitations
++
++The source composer supports a bounded positive conjunction of fully owned matrix operations, not arbitrary recursive clause scope, group identity or ellipsis. Unresolved local attachments in coordinated clauses are still not supported by this primary path. Candidate state reasoning is limited to declared literal effects and guards, not open-ended affordances, desires or learned probabilistic transition models. The existing serial decoders remain for unsupported source structures. Instance allocation before role-domain construction, general modifier semantics, partial role-network composition, and dependency-selective repair remain outstanding. The situated profile remains opt-in.
++
++The next priority is to use the same native role ownership for incomplete coordinated/nested relationships and to connect acquired state-effect knowledge to expectation generation. Broader naturalistic passage comprehension remains the decisive evaluation, rather than adding new special-case decoding gates.

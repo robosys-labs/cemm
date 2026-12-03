@@ -26,6 +26,19 @@ def free_vars(node):
     return frozenset()
 
 
+def quoted_inquiry(node):
+    """A recorded question owns its answer variables; they are not fact variables.
+
+    Only exact source lookup is licensed. Never match an open inquiry as a
+    rule witness or bind its internal selection variables to actual facts.
+    """
+    if not isinstance(node,Atom) or node.predicate!='inquiry':return False
+    r=dict(node.roles)
+    return (set(r)=={'owner','content'} and isinstance(r['owner'],Ref) and r['owner'].sort=='entity'
+            and isinstance(r['content'],(Atom,Form)) and bool(free_vars(r['content']))
+            and all(not v.name.startswith('@hole') for v in free_vars(r['content'])))
+
+
 def semantic_key(node):
     """Alpha-normalize lexical binders; preserve free variables and source AST.
 
@@ -196,6 +209,45 @@ def _literal(node):
     return (node, positive) if isinstance(node, Atom) else None
 
 
+def boolean_parts(node, charge=None):
+    """Bounded structural guarantees: union through AND, intersection through OR.
+
+    Other constructors are opaque; this never traverses a modal, temporal,
+    negated or quantified operand. Include whole subexpressions so that a
+    shared scoped proposition can survive without unwrapping its force.
+    """
+    remaining=2048
+    def visit(n,depth):
+        nonlocal remaining
+        remaining-=1
+        if remaining<0 or depth>48:raise WorkLimit('projection_budget')
+        if charge:charge()
+        key=semantic_key(n);out={key:n}
+        if isinstance(n,Form) and n.op in {'and','or'}:
+            children=iter(n.args);first=visit(next(children),depth+1)
+            for child in children:
+                other=visit(child,depth+1)
+                if n.op=='and':first.update(other)
+                else:first={k:v for k,v in first.items() if k in other}
+            out.update(first)
+        return out
+    return visit(node,0)
+
+
+def boolean_entails_part(parent,target):
+    """Independent check of a structural guarantee, without the projection map."""
+    key=semantic_key(target);remaining=2048
+    def visit(n,depth):
+        nonlocal remaining
+        remaining-=1
+        if remaining<0 or depth>48:raise WorkLimit('projection_budget')
+        if semantic_key(n)==key:return True
+        if isinstance(n,Form) and n.op=='and':return any(visit(c,depth+1) for c in n.args)
+        if isinstance(n,Form) and n.op=='or':return all(visit(c,depth+1) for c in n.args)
+        return False
+    return visit(parent,0)
+
+
 def _conjuncts(node):
     if isinstance(node, Form) and node.op == "and":
         return tuple(part for child in node.args for part in _conjuncts(child))
@@ -253,6 +305,33 @@ def _selection_proof(node, witnesses):
     return compose(node)
 
 
+def _open_quantifier(node):
+    if isinstance(node, Atom):
+        return any(_open_quantifier(value) for _, value in node.roles)
+    if isinstance(node, Form):
+        return bool(node.var and free_vars(node)) or any(_open_quantifier(value) for value in node.args)
+    return False
+
+
+def _existential_selection_supported(node):
+    """Selection may introduce positive existentials from observed witnesses.
+
+    Do not lift binders through a modal, attribution, negation or universal.
+    A scoped leaf without an open quantifier is still matched as a whole.
+    Restrictors use the same signed atomic conjunction fragment as the native
+    existential proof rule; no domain enumeration or invented member is added.
+    """
+    if not _open_quantifier(node):
+        return True
+    if isinstance(node, Form) and node.op == 'and':
+        return all(_existential_selection_supported(child) for child in node.args)
+    if isinstance(node, Form) and node.op == 'exists':
+        domain = domain_of(node)
+        return (domain is not None and all(_literal(part) is not None for part in _conjuncts(domain))
+                and _existential_selection_supported(node.args[0]))
+    return False
+
+
 @dataclass(frozen=True)
 class Clause:
     body: tuple
@@ -285,9 +364,12 @@ def _clauses(node, proof):
 class Reasoner:
     """One bounded source view. Rebuild with active roots after any revision."""
 
-    def __init__(self, roots, max_work=4096, *, hypothetical=False):
+    def __init__(self, roots, max_work=4096, *, hypothetical=False, max_facts=1024):
         if type(max_work) is not int or max_work < 1:
             raise ValueError("max_work must be a positive integer")
+        if type(max_facts) is not int or max_facts < 1:
+            raise ValueError("max_facts must be a positive integer")
+        self.max_facts=max_facts
         self.max_work, self.work, self.complete = max_work, 0, True
         self.hypothetical = hypothetical is True
         self.roots = {}
@@ -304,7 +386,7 @@ class Reasoner:
                     continue
                 semantic_key(root.node)
                 proof = Proof(root.node, "source", (), (root.id,))
-                if not free_vars(root.node):
+                if not free_vars(root.node) or quoted_inquiry(root.node):
                     self._add(proof)
                 self.rules.extend(_clauses(root.node, proof))
             self._close()
@@ -323,11 +405,11 @@ class Reasoner:
         key = semantic_key(proof.conclusion)
         if key in self.facts:
             return False
-        if len(self.facts) >= 1024:
+        if len(self.facts) >= self.max_facts:
             raise WorkLimit("fact_budget_exhausted")
         self.facts[key] = proof
         literal = _literal(proof.conclusion)
-        if literal:
+        if literal and not quoted_inquiry(proof.conclusion):
             self.index[literal[0].predicate, literal[1]].append(proof)
         elif isinstance(proof.conclusion,Form):
             self.scope_index[proof.conclusion.op].append(proof)
@@ -335,6 +417,9 @@ class Reasoner:
         if isinstance(node, Form) and node.op == "and":
             for child in node.args:
                 self._add(Proof(child, "and_elim", (proof,), proof.roots))
+        elif isinstance(node, Form) and node.op == "or":
+            for part_key,part in boolean_parts(node,self._charge).items():
+                if part_key!=key:self._add(Proof(part,"boolean_common",(proof,),proof.roots))
         elif isinstance(node, Form) and node.op == "not" and isinstance(node.args[0], Form) and node.args[0].op == "not":
             self._add(Proof(node.args[0].args[0], "double_neg", (proof,), proof.roots))
         return True
@@ -425,6 +510,57 @@ class Reasoner:
                     no = Proof(negate(node), "forall_refute", premises, _root_ids(premises))
         return yes, no
 
+    def _select_existentials(self, node, bindings=None, depth=0):
+        """Return grounded free answers with ordinary independently checked proofs.
+
+        Local binders are freshened once by the caller. Each existential uses
+        an explicitly supported domain member, joins its body in the same
+        binding environment, and hides only that local witness from the answer.
+        Nothing is admitted to the fact store while selecting.
+        """
+        self._charge()
+        if depth > 32:
+            raise WorkLimit('query_depth_exhausted')
+        bindings = {} if bindings is None else bindings
+        grounded = substitute(node, bindings)
+        if not free_vars(grounded):
+            proof, _ = self._evaluate(grounded, depth)
+            if proof is not None:
+                yield bindings, proof
+            return
+        if isinstance(node, Form) and node.op == 'exists':
+            domain = domain_of(node)
+            if domain is None:
+                return
+            conditions = _conjuncts(domain)
+            for found, domain_proofs in self._solutions(conditions, bindings):
+                if node.var not in found:
+                    continue
+                body, _ = instantiate_quantifier(node, found[node.var])
+                outer = {key: value for key, value in found.items() if key != node.var}
+                for selected, body_proof in self._select_existentials(body, outer, depth+1):
+                    target = substitute(node, selected)
+                    if free_vars(target):
+                        continue
+                    premises = domain_proofs + (body_proof,)
+                    yield selected, Proof(target, 'exists_intro', premises, _root_ids(premises))
+            return
+        if isinstance(node, Form) and node.op == 'and':
+            if len(node.args) > 32:
+                raise WorkLimit('join_depth_exhausted')
+            def join(index, selected, proofs):
+                if index == len(node.args):
+                    yield selected, Proof(substitute(node, selected), 'and_intro', proofs, _root_ids(proofs))
+                    return
+                for found, proof in self._select_existentials(node.args[index], selected, depth+1):
+                    yield from join(index+1, found, proofs + (proof,))
+            yield from join(0, bindings, ())
+            return
+        # This leaf keeps its full signed/modal/narrative structure. Native
+        # projections, when licensed, already exist as separate proof roots.
+        for found, proofs in self._solutions((node,), bindings, structural=True):
+            yield found, proofs[0]
+
     def query(self, node):
         self.work = 0
         reasons, bindings = list(self.reasons), []
@@ -435,18 +571,26 @@ class Reasoner:
             semantic_key(node)
             if isinstance(node, Form) and node.op == "question":
                 node = node.args[0]
-            if free_vars(node):
+            if quoted_inquiry(node) and self._lookup(node) is not None:
+                yes=self._lookup(node)
+            elif free_vars(node):
                 variables = free_vars(node)
                 if len({variable.name for variable in variables}) != len(variables):
                     return Answer("unknown", False, node, reasons=["free_variable_names_must_be_distinct"])
                 literals = _conjuncts(node)
-                def open_quantifier(value):
-                    if isinstance(value,Atom):return any(open_quantifier(v) for _,v in value.roles)
-                    if isinstance(value,Form):return bool(value.var and free_vars(value)) or any(open_quantifier(v) for v in value.args)
-                    return False
-                if any(open_quantifier(part) for part in literals):
-                    reasons.append("unsupported_open_query")
-                    complete = False
+                if _open_quantifier(node):
+                    if not _existential_selection_supported(node):
+                        reasons.append("unsupported_open_query")
+                        complete = False
+                    else:
+                        for found, witness in self._select_existentials(_fresh_binders(node)):
+                            if not variables <= found.keys():
+                                continue
+                            row = {variable.name: encode(found[variable]) for variable in sorted(variables, key=lambda v: (v.name, v.sort))}
+                            if row not in bindings:
+                                bindings.append(row)
+                                selections.append(witness)
+                                yes = yes or witness
                 else:
                     # Select an explicitly retained scoped meaning by its full
                     # structure. Its wrapper remains in the query and proof;
@@ -504,6 +648,9 @@ def verify(proof, roots, max_work=4096, *, hypothetical=False):
         parent = premises[0].conclusion
         if item.rule == "and_elim":
             return len(premises) == 1 and isinstance(parent, Form) and parent.op == "and" and any(equal(node, x) for x in parent.args)
+        if item.rule == "boolean_common":
+            return (len(premises)==1 and isinstance(parent,Form) and parent.op=='or'
+                    and boolean_entails_part(parent,node))
         if item.rule == "double_neg":
             return len(premises) == 1 and equal(node, parent)
         if item.rule == "rule":

@@ -1,0 +1,461 @@
+--- a/cemm_grounded/meaning_graph.py
++++ b/cemm_grounded/meaning_graph.py
+@@ -249,7 +249,12 @@
+             if i not in nominal.setdefault(ref,[]):nominal[ref].append(i)
+             receipt={'unit':i,'span':m['span']}
+             activation_sources.setdefault(ref,[]).append(receipt)
+-            if m.get('count_hypothesis',0)>1:group_sources.setdefault(ref,[]).append({**receipt,'count_hypothesis':m['count_hypothesis']})
++            if m.get('count_hypothesis',0)>1:
++                collective=chart.get('situated_identity',{}).get('collective')
++                if collective and tuple(collective['span'])==tuple(m['span']):
++                    group_ref=decode(collective['reference'])
++                    group_sources.setdefault(group_ref,[]).append({**receipt,'count_hypothesis':m['count_hypothesis'],'member_kind':collective['kind']})
++                else:group_sources.setdefault(ref,[]).append({**receipt,'count_hypothesis':m['count_hypothesis']})
+     # Exact category relations provide *candidate* demonstrative antecedents.
+     # Only common positive roots are considered; preserve their source address.
+     from .concept_frontier import positive
+@@ -576,6 +581,13 @@
+ 
+ 
+ 
++def _open_source_role(node,subject,text,anchor):
++    """A source-owned incomplete frame remains opaque to fact projection."""
++    a,b=anchor
++    return atom('unresolved_fragment',subject=subject,content=node,surface=text[a:b],
++                start=Number(a),end=Number(b),reason='source_role_unbound')
++
++
+ def compose_activated(world,text,activation,*,limit=64):
+     """Jointly bind source-activated native contracts around an owned controller.
+ 
+@@ -584,7 +596,7 @@
+     contextual-only operand is a conditional hypothesis, not a proof premise.
+     """
+     from itertools import product
+-    from .model import decode
++    from .model import decode,Var
+     from .language import Grounder,ARTICLE,BE,HAVE,AUX,PRONOUN,explicit_past_surface,check_lexical_domains
+     from .grounding import role_assignments
+     info={'status':'not_applicable','checks':0,'alternatives':[],'exhausted':False}
+@@ -665,7 +677,25 @@
+                 domains=[domain(f,r,subject) for r in roles]
+                 if not domains[roles.index('subject')]:continue
+                 if any(not d for d in domains):
+-                    options.append({'frame':f['frame'],'span':span,'roles':{r:d for r,d in zip(roles,domains)},'open_roles':[r for r,d in zip(roles,domains) if not d]});continue
++                    missing=[r for r,d in zip(roles,domains) if not d]
++                    if not (coordinated and getattr(world,'situated_reading',False)):
++                        options.append({'frame':f['frame'],'span':span,'roles':{r:d for r,d in zip(roles,domains)},'open_roles':missing});continue
++                    # Do not lose already bound native roles when a sibling
++                    # lane succeeds. Enumerate the remaining owned domain.
++                    for operands in product(*(d or [None] for d in domains)):
++                        info['checks']+=1
++                        if info['checks']>limit:info.update(status='budget_open',exhausted=True);return (),info
++                        bound={r:c for r,c in zip(roles,operands) if c is not None}
++                        addresses=[tuple(c['span']) for c in bound.values()]
++                        if any(a<d and c<b for j,(a,b) in enumerate(addresses) for c,d in addresses[j+1:]):continue
++                        body=atom(f['frame'],**{r:decode(bound[r]['reference']) if r in bound else Var('@source:'+str(indices[span])+':'+r,'any') for r in roles})
++                        if not constraints(world,body):continue
++                        try:check_lexical_domains(world,low[indices[span]],{r:decode(c['reference']) for r,c in bound.items()})
++                        except (Gap,ValueError,TypeError,KeyError):continue
++                        if explicit_past_surface(world,low[indices[span]]):body=Form('past',(body,))
++                        n=_open_source_role(body,subject,text,span)
++                        options.append({'frame':f['frame'],'span':span,'roles':bound,'open_roles':missing,'meaning':encode(n)})
++                    continue
+                 for operands in product(*domains):
+                     info['checks']+=1
+                     if info['checks']>limit:info.update(status='budget_open',exhausted=True);return (),info
+@@ -704,6 +734,19 @@
+             # until the remaining attachments/antecedents are independently resolved.
+             selected=tuple((t.start,t.end) for t in ts if any(a<=t.start and t.end<=b for a,b in owned))
+             deferred=tuple((t.start,t.end) for t in ts if (t.start,t.end) not in selected)
++            if coordinated and getattr(world,'situated_reading',False):
++                # Unknown coordinated material remains addressable alongside
++                # the known and incomplete lanes. Never make a shared PP an
++                # assertion about every lane or infer the missing operation.
++                runs=[];run=[];remaining=set(deferred)
++                for token in ts:
++                    span=(token.start,token.end)
++                    if span in remaining and str(token).casefold() not in {',','and'}:run.append(span)
++                    elif run:runs.append(run);run=[]
++                if run:runs.append(run)
++                for run in runs:
++                    a,b=run[0][0],run[-1][1]
++                    meanings.append(atom('unresolved_fragment',subject=subject,surface=text[a:b],start=Number(a),end=Number(b),reason='source_joint_attachment_open'))
+             root=meanings[0] if len(meanings)==1 else Form('and',tuple(meanings))
+             if not constraints(world,root):continue
+             rec={'meaning':encode(root),'operations':list(branch),'controller':encode(subject),'selected':selected,'deferred':deferred,
+@@ -1400,7 +1443,7 @@
+             a=aa[0];owners=a['reference_sources'];n=decode(a['meaning'])
+             if not constraints(world,n):continue
+             if a['coordinated'] or len(owners)!=1 or owners[0].get('count_hypothesis',0)<=1:continue
+-            owner=owners[0];ref=decode(a['controller']);label=ref.name.split()[-1]
++            owner=owners[0];ref=decode(a['controller']);label=decode(owner['member_kind']).name.split()[-1] if 'member_kind' in owner else ref.name.split()[-1]
+             if ref!=source_group:continue
+             # A repeated introduction or competing count is not one group.
+             addresses={(r['index'],tuple(m['span'])) for r in source_rows for m in r.get('source_activation',{}).get('mentions',()) if m.get('count_hypothesis',0)>1 and decode(m['reference']).name.split()[-1]==label}
+@@ -1705,6 +1748,21 @@
+             if not all(semantic_key(n) in present for n in positive(root)):continue
+             for name in a['aliases']:aliases.setdefault(name,set()).add(decode(a['owner']))
+     for name,refs in aliases.items():found.setdefault(name,set()).update(refs)
++    collective_addresses={}
++    for src in source_rows:
++        c=src.get('source_activation',{}).get('situated_identity',{}).get('collective')
++        if not c:continue
++        ref=decode(c['reference']);kind=decode(c['kind']);label=kind.name.split()[-1]
++        collective_addresses[(src['index'],tuple(c['span']))]=(ref,kind)
++        # Retain the exact plural surface as a source-relative address;
++        # normalization to a known singular kind must not erase plurality.
++        a,b=c['span'];surface=src['text'][a:b].casefold();head=surface.split()[-1]
++        for name in {surface,head}:
++            found.setdefault('@definite:'+name,set()).add(ref)
++            found.setdefault('@collective:'+name,set()).add(ref)
++        for name in {kind.name,label,surface,head}:
++            found.setdefault('@counted:'+name,set()).add(ref)
++        found.setdefault('@member:'+ref.name,set()).add(kind)
+     # A counted contextual controller can be addressed by its definite head,
+     # but not by an indefinite singular or a general kind query. This mapping
+     # exists solely for the source-relative question, not the knowledge store.
+@@ -1713,15 +1771,17 @@
+         for m in src.get('source_activation',{}).get('mentions',()):
+             if m.get('count_hypothesis',0)<=1:continue
+             ref=decode(m['reference']);label=ref.name.split()[-1]
+-            counted.setdefault(label,[]).append((src['index'],tuple(m['span']),ref))
++            address=(src['index'],tuple(m['span']))
++            if address in collective_addresses:ref=collective_addresses[address][0]
++            counted.setdefault(label,[]).append((*address,ref))
+     for src in source_rows:
+         joint=src.get('source_activation',{}).get('joint',{})
+         for a in joint.get('alternatives',()):
+-            ref=decode(a['controller']);label=ref.name.split()[-1]
++            ref=decode(a['controller']);label=next((kind.name.split()[-1] for r,kind in collective_addresses.values() if r==ref),ref.name.split()[-1])
+             owners=[x for x in a['reference_sources'] if x.get('count_hypothesis',0)>1]
+             if len(counted.get(label,()))!=1 or len(owners)!=1:continue
+             address=counted[label][0]
+-            if address==(owners[0]['unit'],tuple(owners[0]['span']),ref):
++            if address==(owners[0]['unit'],tuple(owners[0]['span']),ref) and ref.sort=='kind':
+                 found.setdefault('@definite:'+label,set()).add(ref)
+     return {name:tuple(sorted(refs,key=repr)) for name,refs in found.items()}
+ 
+@@ -1889,6 +1949,55 @@
+     return False
+ 
+ 
++def _counted_source_situation(world,text,unit,ts,low,activation):
++    """An explicitly counted existential introduces one collective address.
++
++    Do not create N individual witnesses, or classify the collective itself
++    as a member. The ordinary native count relation owns the member kind.
++    An attached coordinated clause remains open, not part of the count.
++    """
++    from .model import decode
++    from .language import Grounder,BE,ARTICLE
++    from .meaning_search import TEMPORAL_ADJUNCTS
++    g=Grounder(world)
++    starts=[i for i in range(len(ts)-3) if low[i]=='there' and low[i+1] in BE and g.number(low[i+2]) is not None]
++    if len(starts)!=1:return (),None
++    i=starts[0];amount=g.number(low[i+2]);a=i+3
++    if amount is None or amount<2 or low[i+1] not in {'are','were'}:return (),None
++    reports={w for sp in world.seed.get('clause_frames',{}).values() for w in sp['forms']}
++    if set(low)&(SCOPE|set(world.seed['modal_forms'])|reports|set(world.seed['non_head_modifiers'])|{'or','but','which','who','that','as','according','suppose','imagine','perhaps','maybe','probably','fiction','story','dream','\"','“','”',"'",'‘','’'}):return (),None
++    # A leading independently recognizable temporal preface may remain
++    # unresolved. Arbitrary preceding material may not be dropped.
++    if i and not (low[0] in TEMPORAL_ADJUNCTS and low[i-1]=='time' and not any(w in world.forms or w in BE for w in low[:i])):return (),None
++    stop=next((j for j in range(a,len(ts)) if low[j] in {',','and',';','—'}),len(ts))
++    if stop<=a or stop<len(ts) and low[stop:stop+2]!=[',','and']:return (),None
++    if not (g.singular(low[stop-1])!=low[stop-1] or low[stop-1] in world.seed['plurals']):return (),None
++    span=(ts[a].start,ts[stop-1].end)
++    candidates=[m for m in activation.get('mentions',()) if tuple(m['span'])==span and m.get('count_hypothesis')==amount]
++    if len(candidates)!=1:return (),None
++    kind=decode(candidates[0]['reference'])
++    if kind.sort!='kind' or kind.name in world.seed.get('mass_nouns',()):return (),None
++    trial=world.fork();trial.step+=1;trial.input_id=f'hypothetical:situation:{unit}:{span[0]}';trial.interpretation_refs.clear();trial.holes.clear()
++    try:ref=trial.introduce('@collective:'+kind.name,'entity',text=text)
++    except Gap:return (),None
++    count=atom('count',subject=ref,object=kind,count=Number(amount))
++    past=low[i+1]=='were';root=Form('past',(count,)) if past else count
++    selected=tuple((t.start,t.end) for t in ts[i:stop]);deferred=tuple((t.start,t.end) for t in (*ts[:i],*ts[stop:]))
++    # Keep the entire unresolved remainder at its own address. No inferred
++    # names or membership facts, and no asserted temporal qualification.
++    parts=[root]
++    for remainder in (ts[:i],ts[stop:]):
++        if remainder:
++            x,y=remainder[0].start,remainder[-1].end
++            parts.append(atom('unresolved_fragment',subject=ref,surface=text[x:y],start=Number(x),end=Number(y),reason='collective_context_open'))
++    node=parts[0] if len(parts)==1 else Form('and',tuple(parts))
++    row={'unit':unit,'span':span,'kind':encode(kind),'reference':encode(ref),'count':amount,'past':past}
++    receipt={'status':'precomposition_collective','introduced':[row],'resumed':[],'role_addresses':[], 'collective':row,'partial_network':bool(deferred),'scope_open':False}
++    if not constraints(trial,node):return (),None
++    world.__dict__.update(trial.__dict__)
++    return (Choice(node,False,4.,True,text,selected,deferred,False,'source_situation'),),receipt
++
++
+ def compose_source_situation(world,text,unit,activation):
+     """Compose from source-addressed native roles before serial clause search.
+ 
+@@ -1900,10 +2009,12 @@
+     from .model import decode
+     from .language import Grounder,ARTICLE,explicit_past_surface,check_lexical_domains
+     from .reasoning import free_vars
+-    f=activation.get('role_frontier',{});terms=f.get('terms',())
+-    if not terms or f.get('exhausted'):return (),None
+     ts=Grounder(world).tokens(text);low=[str(t).casefold() for t in ts]
+     if not ts or text.rstrip().endswith(('?','!')):return (),None
++    group,receipt=_counted_source_situation(world,text,unit,ts,low,activation)
++    if receipt is not None:return group,receipt
++    f=activation.get('role_frontier',{});terms=f.get('terms',())
++    if not terms or f.get('exhausted'):return (),None
+     # One independent matrix operation. Do not flatten coordination,
+     # modality, attribution, conditionals or embedded event islands.
+     report={w for sp in world.seed.get('clause_frames',{}).values() for w in sp['forms']}
+@@ -2036,8 +2147,7 @@
+                 if t['open_roles']:
+                     # Native unresolved_fragment is already opaque to positive
+                     # projection. The nested frame retains all role constraints.
+-                    a,b=t['anchor'];body=atom('unresolved_fragment',subject=mapping['subject'],content=body,
+-                        surface=text[a:b],start=Number(a),end=Number(b),reason='source_role_unbound')
++                    body=_open_source_role(body,mapping['subject'],text,t['anchor'])
+                 nodes.append(body)
+                 if t.get('local_attachment'):
+                     a=t['local_attachment'][0][0];b=t['local_attachment'][-1][1]
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -299,6 +299,9 @@
+         if query and not self.w.chronological and article not in {'a','an'}:
+             owned=getattr(self.w,'_query_concepts',{})
+             refs=owned.get(label,())
++            # Explicitly introduced collective addresses outrank a bare
++            # conceptual handle for the same definite description.
++            if article=='the' and getattr(self.w,'situated_reading',False) and owned.get('@collective:'+label):refs=owned['@collective:'+label]
+             if not refs and article=='the':refs=owned.get('@proper:'+' '.join(str(x) for x in words[1:]),()) or owned.get('@definite:'+label,())
+             if len(refs)>1:raise Gap('ambiguous_source_concept:'+label)
+             if len(refs)==1 and not self.w.candidates(label) and self.w.compatibility(refs[0],expected) is not False:return refs[0]
+@@ -1850,6 +1853,17 @@
+             if not self.w.chronological:raise Gap('sequence_without_episode')
+             words=words[1:];low=low[1:]
+         if query and low[:2]==['how','many']:
++            # An existential count question addresses a unique introduced
++            # collective, not the cardinality of the whole kind or world.
++            if getattr(self.w,'situated_reading',False) and len(low)>4 and low[-2:] in (['are','there'],['were','there']):
++                kind=self.kind(words[2:-2],allow_label=True)
++                inventory=getattr(self.w,'_query_concepts',{})
++                refs=inventory.get('@counted:'+kind,())
++                if len(refs)!=1:raise Gap('collective_count_reference_open')
++                ref=refs[0];members=inventory.get('@member:'+ref.name,())
++                if len(members)!=1:raise Gap('collective_member_kind_open')
++                n=atom('count',subject=ref,object=members[0],count=Var('count','number'))
++                return (Form('past',(n,)) if low[-2]=='were' else n),False
+             ix=next((i for i in range(2,len(low)) if low[i] in AUX),-1)
+             if ix<0 or low[-1] not in HAVE:raise Gap('count_query_unresolved')
+             subject=self.np(words[ix+1:-1],text,query=True)
+--- a/cemm_grounded/continuous_meaning.py
++++ b/cemm_grounded/continuous_meaning.py
+@@ -441,7 +441,7 @@
+         if graph['exhausted'] or any(u['graph_exhausted'] for u in result['units']):return baseline
+         consensus=result['consensus']
+         paths=pragmatic_source_paths(graph,count,consensus,limit=min(16,self.limit))
+-        if not paths:
++        def local_source_answer():
+             # A hole elsewhere in the passage does not erase an independently
+             # owned meaning. Reuse the same source consensus and native query
+             # decoder; keep this as a structural readout, not a verified fact.
+@@ -456,6 +456,9 @@
+             trial._query_concepts=query_concepts(working,consensus['units'],result['units'])
+             try:
+                 node,occ=Grounder(trial).decode(question,True);node=resolve(trial,node,occurrence=occ)
++                if self.situated:
++                    from .meaning_graph import situated_query
++                    node=situated_query(trial,question,node)
+                 if occ or trial.entities!=working.entities:return baseline
+                 value=local_interpretation(working,node,consensus,result['units'])
+                 if value:return {**value,'question':question}
+@@ -471,6 +474,7 @@
+                 if value:return {**value,'question':question}
+             except (Gap,WorkLimit,ValueError,TypeError,KeyError):pass
+             return baseline
++        if not paths:return local_source_answer()
+         working=consensus['working_world']
+         native_question=isinstance(question,(Atom,Form))
+         tokens=[] if native_question else Grounder(working).tokens(question)
+@@ -602,6 +606,12 @@
+                                 'reason':'query_matches_shared_scoped_description','shared_meaning':encode(question),
+                                 'description_weight':max(r['weight'] for r in hits),'source_units':sorted({i for r in hits for i in r.get('source_units',[r['unit']])}),
+                                 'shared_sources':hits,'interpretation':receipt}
++            # A complete *path inventory* is not necessarily a complete
++            # interpretation. The same source-owned conditional group
++            # readout remains available if every path was scope-open.
++            if self.situated and not ranked and not disputed and not native_question and not pronouns and baseline.get('status')=='unknown':
++                local=local_source_answer()
++                if local.get('reason')=='joint_source_activation':return local
+             return {**baseline,'interpretation':receipt}
+         top=ranked[0]
+         return {'question':encode(question) if native_question else question,'status':'probable','evidence_level':'conditional_hypothesis' if top['proof_weight']>=.65 else 'interpreted_hypothesis','support_verified':False,'committed':False,
+--- /dev/null
++++ b/tests/test_collective_situation.py
+@@ -0,0 +1,63 @@
++"""Collective identity and role ownership; no exact score or parser-output gates."""
++import unittest
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import decode,Ref,Var,Number,Form,atom
++from cemm_grounded.grounding import atoms
++
++
++def read(e,text):
++    r=ContinuousMeaning(e,situated=True,incremental=True);r.append(text);return r
++
++
++def groups(r):
++    return [c for u in r.inspect()['units'] if (c:=u.get('source_activation',{}).get('situated_identity',{}).get('collective'))]
++
++
++def positive(answer):
++    return answer['status']=='supported' or (answer['status']=='probable' and answer.get('answer_status')=='supported')
++
++
++class CollectiveSituation(unittest.TestCase):
++    def test_count_is_collective_not_member_witness(self):
++        with Engine(diagnostics=False) as e:
++            r=read(e,'There are three children.');c,=groups(r);ref=decode(c['reference']);scene=r.inspect()['scene_base']
++            self.assertEqual(len(scene.entities),1)
++            self.assertEqual(scene.entities[ref].kind,'entity')
++            self.assertNotEqual(scene.compatibility(ref,'child'),True)
++            self.assertTrue(positive(r.converse('How many children are there?')))
++            self.assertFalse(positive(r.converse('How many children were there?')))
++            self.assertFalse(e.w.entities);self.assertFalse(e.w.events)
++
++    def test_plural_reference_does_not_resolve_singular(self):
++        with Engine(diagnostics=False) as e:
++            r=read(e,'There were three children.');ref=decode(groups(r)[0]['reference'])
++            s=r.append('They lived in a room.')
++            self.assertEqual(ref,decode(groups(r)[0]['reference']))
++            self.assertTrue(positive(r.converse('Where did the children live?')))
++            self.assertFalse(positive(r.converse('Where did the child live?')))
++            self.assertFalse(positive(r.converse('Where do the children live?')))
++            self.assertFalse(e.w.events)
++
++    def test_two_groups_do_not_merge_or_choose_a_count(self):
++        with Engine(diagnostics=False) as e:
++            r=read(e,'There were three children. There were two children. They lived in a room.')
++            cs=groups(r);self.assertEqual(len(cs),2);refs=[decode(c['reference']) for c in cs];self.assertNotEqual(*refs)
++            self.assertFalse(positive(r.converse('How many children were there?')))
++            self.assertFalse(positive(r.converse('Where did the children live?')))
++            # Exact native count addresses remain available independently.
++            for c,n in zip(cs,(3,2)):
++                q=Form('past',(atom('count',subject=decode(c['reference']),object=Ref('child','kind'),count=Number(n)),))
++                self.assertTrue(positive(r.ask_meaning(q)))
++
++    def test_nonasserting_context_does_not_introduce_collective(self):
++        with Engine(diagnostics=False) as e:
++            for text in ('There may be three children.','There are not three children.','A person says there are three children.','There were three children or two children.','If there were three children, a box is blue.'):
++                r=read(e,text);self.assertFalse(groups(r),text);self.assertFalse(positive(r.converse('How many children were there?')),text);self.assertFalse(positive(r.converse('How many children are there?')),text)
++
++    def test_collective_and_individual_are_distinct(self):
++        with Engine(diagnostics=False) as e:
++            r=read(e,'There were three children. A child opens a box.')
++            c,=groups(r);ref=decode(c['reference']);s=r.inspect();self.assertEqual(s['scene_base'].entities[ref].kind,'entity')
++            self.assertTrue(positive(r.converse('Does the child open the box?')))
++            self.assertFalse(positive(r.converse('Does the children open the box?')))
+--- /dev/null
++++ b/evaluation/collective107.py
+@@ -0,0 +1,39 @@
++"""Paired source-owned collective and partial-role diagnostics; no score gates."""
++import json,sys
++from pathlib import Path
++from cemm_grounded import Engine
++from cemm_grounded.continuous_meaning import ContinuousMeaning
++from cemm_grounded.model import encode
++
++CASES=[
++('count','There are three children.',['How many children are there?','How many children were there?']),
++('continuation','There were three children. They lived in a room.',['How many children were there?','Where did the children live?','Where did the child live?']),
++('ambiguity','There were three children. There were two children. They lived in a room.',['How many children were there?','Where did the children live?']),
++('member','There were three children. A child opens a box.',['Does the child open the box?','Does the children open the box?']),
++('scope','There may be three children.',['How many children are there?']),
++('learning','There were three norvels. They lived in a room.',['How many norvels were there?','Where did the norvels live?'])]
++
++def receipt(r,qs):
++    s=r.inspect();return {'consensus':s['consensus']['units'],'units':[{'text':u['text'],'identity':u.get('source_activation',{}).get('situated_identity'),'joint':u.get('source_activation',{}).get('joint'),'alternatives':[a for a in u['alternatives'] if a['provider']=='native_graph']} for u in s['units']], 'entities':[{'reference':encode(k),'kind':v.kind,'provisional':v.provisional,'label':v.label} for k,v in s['scene_base'].entities.items()], 'answers':{q:r.converse(q) for q in qs},'needs':r.learning_needs()}
++
++def main(out):
++    rows=[]
++    for id,text,qs in CASES:
++        with Engine(diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True);r.append(text);row={'id':id,'before':receipt(r,qs)}
++            if id=='learning':
++                row['acquisition']=r.acquire([{'id':'authored:collective','text':'Norvels are animals.'}]);row['after']=receipt(r,qs)
++                try:
++                    acquired=row['acquisition']['categories']
++                    if acquired:e.withdraw(acquired[0]['step']);row['withdrawn']=receipt(r,qs)
++                    else:row['withdrawn']={'status':'no_acquired_category'}
++                except Exception as exc:row['withdrawn']={'error':repr(exc)}
++            row['durable_entities']=len(e.w.entities);row['durable_events']=len(e.w.events);rows.append(row)
++    for c in json.loads(Path(__file__).with_name('realistic91_manifest.json').read_text()):
++        if c['id'] not in ('rabbit','beavers'):continue
++        with Engine(diagnostics=False) as e:
++            r=ContinuousMeaning(e,situated=True,incremental=True)
++            for p in c['paragraphs']:r.append(p)
++            rows.append({'id':c['id'],'external':receipt(r,[q['text'] for q in c['questions']])})
++    Path(out).write_text(json.dumps(encode(rows),ensure_ascii=False,indent=2)+'\n')
++if __name__=='__main__':main(sys.argv[1])
+--- /dev/null
++++ b/VALIDATION_M107.md
+@@ -0,0 +1,49 @@
++# M107 — Source-owned collective identity and partial contextual role networks
++
++## Architecture
++
++M106's counted noun mention was not an independent collective referent. M107's situated source composer uses the existing native World registry to introduce one explicitly counted collective, with a native `count(subject=collective, object=member_kind, count=Number(n))` relation. The collective is not classified as an individual member and no N individual witnesses are manufactured. Counted references carry source addresses; `they` may activate the distinct group references. Definite plural queries address that collective, not a singular member or an arbitrary kind. A query about a unique described collective uses the exact counted member description, not a proof of the total number of all members of a broader category. Multiple introductions remain ambiguous. A narrated past count stays past. A recognizable temporal preface and an unresolved following coordinated clause stay deferred; modality, negation, attribution, disjunction and conditionals do not license the new introduction path. The implementation is bounded to explicitly counted positive existential descriptions.
++
++The existing activated joint composer now uses the same opaque native incomplete-role constructor as the primary source-situation join. For the archived beaver coordination, the living-location hypothesis, `eat` with a typed open object role, and the unknown `raise young` fragment coexist around the same controller. Their shared contextual location is not asserted for every operation. The candidate remains scope-open; it does not add a positive answer to the benchmark. Conditional collective readout is available even when the graph has a complete path inventory but every path is scope-open. Its output stays explicitly conditional. The local query route now uses the same situated query normalization as the agreed and ranked routes.
++
++## Final external replay
++
++Unchanged frozen manifest and scorer (`realistic91.py`). Manifest SHA-256: `3d7e90e303695f100af63de12ba2af8e8883c174882c3f0920a929ed182c5dea`. Seed and language JSON byte-for-byte unchanged.
++
++| Metric | M106 | M107 |
++|---|---:|---:|
++| Graded correct / 25 | 6 | 7 |
++| Agreement-based correct / 25 | 5 | 6 |
++| Source units with lexical graph choices / 40 | 13 | 14 |
++| Appropriate abstentions / 10 | 10 | 10 |
++| Frozen scorer misses (answerable) | 18 | 17 |
++| Frozen scorer incorrect (previously documented purpose scorer mismatch) | 1 | 1 |
++| Active tests passed | 97 | 102 |
++
++The newly recovered answer is the four little rabbits in the Peter Rabbit introduction. Its count is a partial agreement on the described collective; the names and temporal preface remain unresolved. The previous conditional sand-bank location answer is preserved using the collective's source-local identity. All other frozen target grades are unchanged. This small development corpus is not a blind holdout.
++
++## Paired development diagnostics
++
++`evaluation/collective107.py` was executed against the original M106 archive and the final M107 runtime. Exact source graphs, addresses, native answers, learning needs and acquisition/withdrawal receipts are in `evaluation/collective107_m106.json` and `evaluation/collective107_m107.json`.
++
++- Explicit count, its temporal scope, collective location, repeated group ambiguity, and individual/collective separation are checked. M106's `Does the children open the box?` returned supported in the member-control passage; M107 correctly leaves it unknown (the awkward grammar is an intentional identity contrast).
++- A new unfamiliar counted group, `There were three norvels. They lived in a room.`, exposes a category learning need. In M107 the existing approved-document learner acquires `Norvels are animals.` from an authored source, removes that need, and withdrawal restores it. The count remains supported and the location remains probable throughout; no improved grounding of the location or general member identification is claimed. M106 does not identify the category target. The original acquisition step is withdrawn through the journal, not the lexical alias API. Neither reader commits speculative entities/events to the durable world.
++- Beavers' eating operation retains an open object variable, and the unfamiliar coordinated material stays an unresolved fragment. No eating object or new spatial fact is asserted.
++
++## Regression and learning receipts
++
++102 unique integrity tests passed: 65 completed successfully in `tests107_active.txt` before the full run timed out, 12 remaining tests in `tests107_batch2.txt`, and the last 25 in `tests107_batch3.txt`. Five new integrity tests cover count ownership, temporal scope, independent group addresses, individual-vs-collective references and nonasserting scopes. No score gate was reinstated. The complete adaptive protocol on the preceding M107 runtime (before the final plural-address restriction) retained 6/6 lexical acquisition, correction, transfer and restart retention, 2/2 approved-source acquisitions, 4/4 consequence acquisition/correction/transfer/retention, and zero stale or unsupported consequence positives. Receipts: `adaptive107_situated.json`, `explanation107_situated.json`, `adaptive107_complete.log`. The final adaptive rerun timed out after four successful lexical cases; `adaptive107.log` is its partial receipt. The final 102 integrity tests and frozen external replay used the final plural-address restriction. Net runtime growth: 134 lines across three existing modules; no seed, new runtime module, or dependency added.
++
++## Reproduce
++
++```sh
++PYTHONPATH=. python evaluation/collective107.py evaluation/collective107_m107.json
++PYTHONPATH=/absolute/path/to/M106 python evaluation/collective107.py evaluation/collective107_m106.json
++PYTHONPATH=. python evaluation/realistic91.py evaluation/realistic107_situated.json --situated
++PYTHONPATH=. python evaluation/adaptive103.py /tmp/learning107
++PYTHONPATH=. python -m unittest discover -s tests -v
++```
++
++## Limitations and next priorities
++
++The situated profile remains opt-in. The new group identity is a native entity address with a counted member description, not a fully resolved membership graph. The named rabbits have not been individually bound; generic plurals and counted groups are distinct, and the beavers remain a kind-level controller, not a definite instance. The source count query is scoped to a unique introduced collective, not a universal census, and can use the exact nominal's plural head as a descriptive reference. Arbitrary existential scope, collective/distributive readings, shared attachments, and resolution of missing operands from subsequent prose remain incomplete. The temporal-preface recognition is bounded and heuristic. The activated joint path is still a scope-open recovery route, not the primary unified composer. No latency or production performance improvement is claimed. The next priority is recursive collective membership and event ownership, with source-derived evidence updating exact open relationships; avoid creating arbitrary member witnesses or scoring shortcuts.
+--- a/CONTINUOUS_MEANING_README.md
++++ b/CONTINUOUS_MEANING_README.md
+@@ -567,3 +567,7 @@
+ ### M106: locally owned incomplete relationship networks
+ 
+ In the opt-in `situated=True` profile, a positive coordinated native role network can retain an incomplete operation and local spatial attachments while projecting independent sibling relationships. Missing participants remain native variables within unresolved fragments, not borrowed witnesses. An unfamiliar coordinated operation with a source-owned inherited controller and explicitly delimited object uses the existing open-action constructor and is visible to `learning_needs()`. Reviewed learning, correction and withdrawal repair the network through the existing journal. A new witness owned solely by an unresolved operation is provisional. See `VALIDATION_M106.md` and paired receipts for bounds and reproduction. The frozen external benchmark is unchanged.
++
++## M107: collective source addresses
++
++With `situated=True`, an explicitly counted positive existential can introduce a source-local collective. It stores a native `count` over the exact member-kind description without manufacturing individual members. The plural definite address is distinct from a singular individual; multiple groups are not merged. Conditional contextual joint meanings retain incomplete role terms and unresolved attachments. See `VALIDATION_M107.md` for scope and reproduction.

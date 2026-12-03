@@ -4,7 +4,7 @@ The queue is a projection of retained evidence. Replies use the existing journal
 typed lessons and source observations; this module stores no parallel truth.
 """
 from .model import Atom, Ref, decode, encode
-from .grounding import atoms, digest
+from .grounding import atoms, digest, deferred_gap_keys, gap_key
 
 
 def questions(engine, goal=None):
@@ -12,16 +12,17 @@ def questions(engine, goal=None):
     if goal is not None:
         answer=engine.ask(goal)
         if answer.get('complete') and answer['status']!='conflict':return []
-        irrelevant={g['input'] for g in answer.get('coverage',{}).get('irrelevant',[])}
+        irrelevant=deferred_gap_keys(answer)
     def add(kind,key,question,evidence,**fields):
         ident=digest(['clarification',kind,key])
         item=items.setdefault(ident,{'id':ident,'revision':engine.seq,'kind':kind,'question':question,
                                     'evidence':[],'targets':[],**fields})
         if evidence not in item['evidence']:item['evidence'].append(evidence)
         return item
-    targets=engine.learning_targets();action_profiles={}
+    targets=engine.learning_targets();action_profiles={};behavior_profiles={};behavior_rules=None
     for target in targets:
         gap=target['gap'];detail=gap['detail'];reason=gap['reason']
+        if gap_key(gap) in irrelevant:continue
         evidence={k:gap[k] for k in ('input','step','text','reason')}
         if reason=='native_unbound':
             for row in detail['unknowns']:
@@ -138,9 +139,32 @@ def questions(engine, goal=None):
                             if profile.get('mode')=='observational_hypothesis':
                                 question=profile['question'];fields['scope']='observed association, not established causation'
 
+                        if world.chronological and detail.get('retained_trace') and all(isinstance(v,Ref) and v.sort=='entity' for v in roles.values()):
+                            from .concepts import action_rules,behavior_comparisons
+                            if behavior_rules is None:behavior_rules=list(action_rules(world))
+                            if behavior_rules:
+                                if surface not in behavior_profiles:behavior_profiles[surface]=behavior_comparisons(world,surface,rules=behavior_rules)
+                                comparisons=[p for p in behavior_profiles[surface] if p['input']==gap['input']]
+                                if len(comparisons)==1:
+                                    comparison=comparisons[0];fields['behavior_comparison']=comparison
+                                    fields['scope']='described effects under a shared-sense assumption, not a verified occurrence'
+                                    fields['response']['evidence']='a description of the missing condition'
+                                    fields['response']['observation']='an explicit observation about the original participant'
+                                    record=engine.records[gap['step']-1]
+                                    fields['context']={k:record[k] for k in ('speaker','addressee')}
+                                    fields.pop('choices',None);fields['proposal']=None;key=(surface,gap['input'])
+                                    if comparison['status'] in {'disputed_sources','discrepancy'}:
+                                        question=f'The reported outcome of {surface} conflicts with the documented expectations. Does it mean the same action here, and what condition explains the difference?'
+                                    elif comparison['status']=='needs_observation':
+                                        missing=', '.join(c['role']+' '+c['dimension'] for c in comparison['checks'] if c['status']=='needs_observation')
+                                        question=f'The documentation suggests an effect of {surface}. What was observed before and after regarding {missing}?'
+                                    else:question=f'The reported outcome of {surface} matches the documented effect. What prerequisites or other effects does the action have?'
+
         elif target['kind']=='identity':
             kind='reference';key=target['id'];question=target['question']
             fields={'response':{'bindings':'one listed binding map'},'alternatives':detail['alternatives']}
+            if detail.get('source_roots'):fields['source_roots']=detail['source_roots']
+            if detail.get('converged_root'):fields['converged_root']=detail['converged_root']
         elif target['kind']=='nominal_head':
             kind='nominal';key=detail['compound'];question=target['question']
             fields={'proposal':target.get('proposal'),'response':{'confirm':'yes or no'} if target.get('proposal') else {'rephrase':'one complete replacement sentence'},'step':gap['step']}
@@ -238,10 +262,21 @@ def questions(engine, goal=None):
                         if requirement not in item['requirements']:item['requirements'].append(requirement)
     fallback={'can':['capable','permitted','possible'],'could':['capable','permitted','possible'],
               'may':['permitted','possible'],'must':['obligatory','necessary']}
+    resolved=set()
+    from .grounding import modal_context_possible
+    if modal_context_possible(world):
+        _,provenance=world.projected()
+        for row in provenance.values():
+            if row['rule']!='contextual_modal_resolution':continue
+            tr=row['dependencies'][0];n=world.claims[tr][0]
+            resolved.add((world.traces[tr].input_id,n))
     for node,input_id,step,text in source_nodes:
         for ambiguous in atoms(node):
-            if ambiguous.predicate!='modal_unspecified':continue
-            roles=dict(ambiguous.roles);surface=roles['form'];key=digest([input_id,encode(ambiguous)])
+            if ambiguous.predicate!='modal_unspecified' or (input_id,ambiguous) in resolved:continue
+            roles=dict(ambiguous.roles);surface=roles['form'];key=roles.get('shared') or digest([input_id,encode(ambiguous)])
+            # The negative member owns the shared question and its independent
+            # polarity choice. Its positive sibling uses the same sense only.
+            if roles.get('shared') and not roles.get('negated'):continue
             choices=world.seed.get('modal_senses',{}).get(surface,fallback.get(surface,[]))
             evidence={'input':input_id,'step':step,'text':text,'reason':'modal_sense_unresolved'}
             if not isinstance(choices,list) or not choices:
@@ -254,7 +289,8 @@ def questions(engine, goal=None):
             question=f'What does {surface} mean here: '+', '.join(labels.get(c,c) for c in choices)+'?'
             options=[]
             if roles.get('negated'):
-                question='Which interpretation fits this sentence?'
+                question=('Which meaning applies to both actions, and how is the second action negated?'
+                          if roles.get('shared') else 'Which interpretation fits this sentence?')
                 meanings={'capable':('Unable to do the action','Able to refrain from doing the action'),
                           'permitted':('Not allowed to do the action','Allowed not to do the action'),
                           'possible':('The action is impossible','The action may not happen'),
@@ -263,7 +299,23 @@ def questions(engine, goal=None):
                           'future':('The claim that the action will happen is denied','The action will not happen')}
                 options=[{'label':meanings[sense][index],'reply':{'sense':sense,'scope':scope}}
                          for sense in choices if sense in meanings for index,scope in enumerate(('outer','inner'))]
-            add('modality',key,question,evidence,modal_target=key,meaning=encode(ambiguous),response=response,choices=options)
+            fields={}
+            # Native constraints can explain an ambiguity without deciding
+            # what the speaker intended. Only current, grounded guards are used.
+            from .external_learning import native_action_guards,_prerequisite_evidence
+            content=roles['content']
+            guards=native_action_guards(engine,content)
+            if guards:
+                fields['native_guards']=guards
+                violated=[g['dimension'] for g in guards if g['status']=='violated']
+                if violated and roles.get('negated'):
+                    question='The current action is obstructed by its '+', '.join(violated)+' condition. Are you describing that obstacle, a permission restriction, or another meaning?'
+            resources=_prerequisite_evidence(engine,content,{})
+            if resources:
+                fields['native_resources']=resources
+                if roles.get('negated') and any(r['status']=='resource_obstructed' for r in resources):
+                    question='A documented required resource is currently unavailable. Is that the obstacle you mean, a permission restriction, or another meaning?'
+            add('modality',key,question,evidence,modal_target=key,meaning=encode(ambiguous),response=response,choices=options,**fields)
     # Check direct incompatible observations, not arbitrary nested mentions.
     # The temporal substrate already removes superseded instance observations.
     # Keep both sources and ask which description or context distinguishes them.
@@ -292,7 +344,7 @@ def questions(engine, goal=None):
     # Specific type requirements precede broad classification questions. Source
     # order breaks ties; no numeric score is represented as semantic confidence.
     order={'native_word':0,'category':0,'property':1,'action':1,'reference':2,'context':2,'modality':3,'nominal':4,'evidence':5,'construction':6}
-    visible=[q for q in items.values() if not all(e['input'] in irrelevant for e in q['evidence'])]
+    visible=list(items.values())
     if goal is not None and not visible:
         unparsed=bool(answer.get('query_gap') or answer.get('modal_sense_unresolved'))
         return [{'id':digest(['unanswered',goal,unparsed]),'revision':engine.seq,
@@ -311,13 +363,52 @@ def questions(engine, goal=None):
         for ident in q['targets']:
             target=by_id.get(ident)
             if not target:continue
-            fragment=decode(target['gap']['detail'].get('meaning'))
+            detail=target['gap']['detail'];fragment=decode(detail.get('attachment') or detail.get('meaning'))
             direct.update(v for a in atoms(fragment) for _,v in a.roles if isinstance(v,Ref))
             relations.update(a.predicate for a in atoms(fragment))
         if goal is not None:q['native_overlap']=len(refs&direct)
         return (-len(refs&direct),-len(predicates&relations),-len(q['targets']) if goal is not None else 0,
                 order[q['kind']],-sum(r['expected']!='entity' for r in q.get('requirements',[])),q['evidence'][0]['step'],q['id'])
     return sorted(visible,key=priority)
+
+
+def decode_target_category(world,text,subject):
+    """Use an already requested conceptual identity as the nominal owner.
+
+    Normal decoding remains first. For a bare exact target followed by an
+    explicit classification, try the same anchored predicate decoder rather
+    than mistaking sentence-initial capitalization for an individual. This
+    applies only in an explicit category-learning context, never to arbitrary
+    narrative names. No source rewriting, world mutation or fuzzy match.
+    """
+    from .language import Grounder, ARTICLE
+    from .model import Form
+    from .grounding import constraints
+    from .world import Gap
+    if not isinstance(subject,Ref) or subject.sort!='kind':raise Gap('category_target_not_kind')
+    def fresh():
+        view=world.fork();view.chronological=False;view.speaker=view.addressee=None;view.decoding_observer=None
+        return view
+    view=fresh();g=Grounder(view);error=None
+    try:
+        node,occ=g.decode(text)
+        if not occ and view.entities==world.entities and view.claims==world.claims and view.history==world.history:
+            return view,node,occ
+    except Gap as exc:error=exc
+    view=fresh();g=Grounder(view);ts=g.tokens(text);low=[str(t).casefold() for t in ts]
+    prefix=subject.name.split();cut=len(prefix)
+    if low[:cut]!=prefix or low[cut:cut+1] not in (['is'],['are']) or view.candidates(subject.name):
+        if error:raise error
+        raise Gap('external_nonconceptual_source')
+    tail=low[cut+1:]
+    if tail[:1]==['not']:tail=tail[1:]
+    if not tail or tail[0] not in ARTICLE or tail[0]=='the':raise Gap('explicit_target_category_definition_required')
+    node,occ=g.anchored(subject,ts[cut:],text)
+    root=node.args[0] if isinstance(node,Form) and node.op=='not' else node
+    if (occ or not isinstance(root,Atom) or root.predicate!='isa' or dict(root.roles).get('subject')!=subject
+            or not isinstance(dict(root.roles).get('kind'),Ref) or dict(root.roles)['kind'].sort!='kind' or not constraints(view,node)
+            or view.entities!=world.entities or view.claims!=world.claims or view.history!=world.history):raise Gap('explicit_target_category_definition_required')
+    return view,node,occ
 
 
 def category_definition(world,text,subject):
@@ -330,8 +421,7 @@ def category_definition(world,text,subject):
     from .reading import split_units
     from .world import Gap
     if len(text)>4096 or len(split_units(text))!=1:raise Gap('category_definition_requires_one_unit')
-    view=world.fork();view.chronological=False;view.speaker=view.addressee=None
-    node,occ=Grounder(view).decode(text)
+    view,node,occ=decode_target_category(world,text,subject)
     roles=dict(node.roles) if isinstance(node,Atom) else {}
     if (occ or not isinstance(node,Atom) or node.predicate!='isa' or set(roles)!={'subject','kind'}
             or roles['subject']!=subject or not isinstance(roles['kind'],Ref) or roles['kind'].sort!='kind'
@@ -404,9 +494,13 @@ def respond(engine, target, reply, max_units):
         if not isinstance(reply,dict) or not isinstance(reply.get('bindings'),dict):raise Gap('reference_bindings_required')
         result={'accepted':True,**engine.clarify(target['targets'][0],reply['bindings'],max_units=max_units)}
     elif kind in {'action','nominal'} and isinstance(reply,str) and reply.lower() in {'yes','no'}:
+        if target.get('behavior_comparison'):raise Gap('explicit_definition_required')
         legacy=next((t for t in engine.learning_targets() if t['id'] in target['targets'] and t.get('proposal')),None)
         if legacy is None:raise Gap('explicit_definition_required')
         result=engine.resolve_learning(legacy,reply,max_units=max_units)
+    elif kind=='action' and 'observation' in target['response'] and isinstance(reply,dict) and 'observation' in reply:
+        if not isinstance(reply['observation'],str) or not reply['observation'].strip():raise Gap('explicit_source_observation_required')
+        result={'accepted':True,**engine.read(reply['observation'],max_units=max_units,**target['context'])}
     elif kind=='action' and 'evidence' in target['response'] and isinstance(reply,dict) and 'evidence' in reply:
         if not isinstance(reply['evidence'],str) or not reply['evidence'].strip():raise Gap('explicit_source_evidence_required')
         result={'accepted':True,**engine.read(reply['evidence'],max_units=max_units)}

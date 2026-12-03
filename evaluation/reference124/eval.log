@@ -1,0 +1,6 @@
+baseline ginger_pickles Counter({'missed': 2, 'appropriate_abstention': 1}) 
+auto ginger_pickles Counter({'missed': 2, 'appropriate_abstention': 1}) 
+baseline magi Counter({'missed': 2, 'appropriate_abstention': 1}) 
+auto magi Counter({'missed': 2, 'appropriate_abstention': 1}) 
+auto spending Counter({'missed': 4, 'appropriate_abstention': 2, 'partial': 1}) 
+auto rabbit Counter({'correct': 2, 'appropriate_abstention': 2, 'missed': 1, 'partial': 1, 'incorrect': 1}) 

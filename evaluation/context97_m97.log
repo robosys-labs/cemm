@@ -1,0 +1,10 @@
+actor_dog probable [('Does the dog go to a room?', 'unknown'), ('Did the bone go to a room?', 'unknown')]
+actor_child probable [('Does the child go to a room?', 'unknown'), ('Did the box go to a room?', 'unknown')]
+noun_gap supported [('Does the child have norvel?', 'unknown'), ('Is a norvel a device?', 'unknown')]
+noun_adjacent supported [('Does the child have tavel?', 'unknown'), ('Is a tavel a device?', 'unknown')]
+two_actors - [('Did the dog go to a room?', 'unknown'), ('Did the child go to a room?', 'unknown')]
+same_kind - [('Did the dog go to a room?', 'unknown')]
+opposition - [('Did the dog go to a room?', 'unknown')]
+scope - [('Did the dog go home?', 'unknown')]
+alternative - [('Did the child have norvel?', 'unknown'), ('Did the child have water?', 'unknown')]
+{'contextual_targets': 4, 'recovered': 4, 'controls': 15, 'unsupported_positives': 0, 'events': 0, 'learning_evidence': ['partial_agreement', 'closed_agreement', 'partial_agreement']}
