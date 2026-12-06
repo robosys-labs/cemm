@@ -63,7 +63,11 @@ def contract(world, value):
     return world.seed.get('relations', {}).get(value.predicate) if isinstance(value, Atom) else None
 
 
+<<<<<<< HEAD:nucleus/relational.py
 def kind_evidence(world, value, expected, at, *, graph=None, provisional_identity=False):
+=======
+def kind_evidence(world, value, expected, at, *, graph=None):
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/relational.py
     """Positive, time-bounded category evidence, not discourse expectations."""
     from .nominals import pending_compatibility
     pending=pending_compatibility(value,expected)

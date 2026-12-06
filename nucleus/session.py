@@ -18,10 +18,14 @@ from .acquisition import repeated_schema, definition_entries, regular_forms, con
 
 class Engine:
     MAX_UNITS = 256
+<<<<<<< HEAD:nucleus/session.py
     # Ordinary source collections have their own existing document-unit cap.
     # A cold reconstruction may exceed a single situated episode's allowance.
     MAX_PROSE_UNITS = 2048
     PROFILE = 'grounded-episode/65'
+=======
+    PROFILE = 'grounded-episode/44'
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
 
     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
@@ -36,7 +40,10 @@ class Engine:
         self.records = []
         self.questions = {}
         self.support_scopes = {}
+<<<<<<< HEAD:nucleus/session.py
         self._prose_cache = {}
+=======
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
         self.confirmations = {}
         self.modal_senses = {}
         self.lessons = {}
@@ -98,6 +105,7 @@ class Engine:
             self.native_words.pop(data['surface'],None);self.cursor=0
         elif op=='append': self.records.extend(data)
         elif op=='support_scope':self.support_scopes[data['scope']]=data
+<<<<<<< HEAD:nucleus/session.py
         elif op=='search_progress':
             # Scheduling metadata shares the source journal without copying
             # every retained raw document on each unsuccessful provider call.
@@ -105,6 +113,9 @@ class Engine:
         elif op=='drop_support_scope':
             self.support_scopes.pop(data['scope'],None)
             self._prose_cache.pop(data['scope'],None)
+=======
+        elif op=='drop_support_scope':self.support_scopes.pop(data['scope'],None)
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
         elif op=='source_knowledge':
             self.definitions.update({v['surface']:v for v in data['definitions']})
             self.records.extend(data['records']);self._rebuild_seed();self.cursor=0
@@ -360,6 +371,7 @@ class Engine:
         except Gap as e:
             trace_failure=e
             world.step+=1;world.input_id=record['id']
+<<<<<<< HEAD:nucleus/session.py
             # The attributed identity is supplied by the source envelope, not
             # inferred by decoding its body. Recreate only this independent
             # evidence at the original step, never a failed branch's witnesses,
@@ -379,6 +391,12 @@ class Engine:
                 # the discarded speculative entities, claims, or effects.
                 if detail.get('retained_trace') and detail.get('native_root') and not detail.get('query_root'):
                     world.remember_discourse(decode(detail['meaning']))
+=======
+            detail=e.detail
+            if str(e)=='ambiguous_reference' and not record.get('speaker') and not record.get('addressee') and not unit.endswith('?') and record.get('id') not in getattr(world,'source_assumptions',{}):
+                from .concepts import retain_binding
+                detail=retain_binding(world,detail,unit)
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
             world.gaps.append({'step':world.step,'input':record['id'],'text':unit,'reason':str(e),'detail':detail})
         except Exception as e:
             trace_failure=e;raise
@@ -929,6 +947,42 @@ class Engine:
 
     def acquire_support(self,documents,*,topics=None,max_rounds=8,max_candidates=64,source_scope=None):
         """Continue a bounded, explicitly approved document collection if named.
+<<<<<<< HEAD:nucleus/session.py
+=======
+
+        Raw source evidence and topics survive independent acquisition calls and
+        reopen. Ordinary stateless calls and adapter approval lists stay isolated.
+        Unresolved source units are never admitted merely by being retained.
+        """
+        from .external_learning import acquire_support,document_units,_ready
+        if source_scope is None:return acquire_support(self,documents,topics=topics,max_rounds=max_rounds,max_candidates=max_candidates)
+        _ready(self);document_units(documents)
+        if not isinstance(source_scope,str) or not 0<len(source_scope)<=128:raise Gap('invalid_source_scope')
+        if source_scope not in self.support_scopes and len(self.support_scopes)>=8:raise Gap('source_scope_budget')
+        if type(max_rounds) is not int or not 0<=max_rounds<=32 or type(max_candidates) is not int or not 0<=max_candidates<=256:raise Gap('invalid_acquisition_budget')
+        prior=self.support_scopes.get(source_scope,{})
+        merged={d['id']:d for d in prior.get('documents',[])}
+        for d in documents:
+            if d['id'] in merged and d!=merged[d['id']]:raise Gap('retained_source_changed')
+            merged[d['id']]=d
+        docs=list(merged.values());document_units(docs)
+        if topics is None:topics=prior.get('topics')
+        if topics is None:topics=sorted({ent.kind for ent in self.w.entities.values() if ent.display is None and ent.kind!='person'} | {q['subject']['name'] for q in self.clarifications(limit=self.MAX_UNITS) if q['kind']=='category'})
+        if not isinstance(topics,(tuple,list)) or len(topics)>32 or any(not isinstance(t,str) or not 0<len(t)<=128 for t in topics):raise Gap('invalid_learning_topics')
+        topics=list(dict.fromkeys([*prior.get('topics',[]),*topics]))
+        if len(topics)>32:raise Gap('invalid_learning_topics')
+        row={'scope':source_scope,'documents':docs,'topics':topics}
+        if row!=prior:self._append('support_scope',row)
+        result=acquire_support(self,docs,topics=topics,max_rounds=max_rounds,max_candidates=max_candidates)
+        return {**result,'source_scope':source_scope,'retained_documents':len(docs)}
+
+    def drop_support_scope(self,source_scope):
+        """Stop resuming a source collection; admitted evidence stays separate."""
+        from .external_learning import _ready
+        _ready(self)
+        if source_scope not in self.support_scopes:raise Gap('unknown_source_scope')
+        self._append('drop_support_scope',{'scope':source_scope})
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
 
         Raw source evidence and topics survive independent acquisition calls and
         reopen. Ordinary stateless calls and adapter approval lists stay isolated.

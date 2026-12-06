@@ -7,6 +7,74 @@ from cemm_grounded.model import encode
 
 
 class DemonstrativeReference(unittest.TestCase):
+    def test_naming_follows_the_last_situated_sentence_across_manuals(self):
+        heat = encode(atom('motion', subject=Ref('heat','kind'), route=Ref('space','kind')))
+        water = encode(atom('motion', subject=Ref('water','kind'), route=Ref('air','kind')))
+        manual = {'id':'printer-manual', 'text':'Restart your printer.'}
+        for naming, tentative in [('This process is called vema.', False),
+                                  ('Process is called vema.', False),
+                                  ('This norp is called vema.', True)]:
+            with self.subTest(naming=naming), Engine() as e:
+                e.read('Heat travels through space.')
+                receipt = e.acquire_support([manual], topics=['printer'])
+                self.assertEqual(len(receipt['descriptions']), 1)
+                e.read(naming)
+                answer = e.ask('What is vema?')
+                if tentative:
+                    self.assertFalse(answer.get('bindings'))
+                    candidates = answer.get('candidate_definitions', [])
+                    self.assertIn(heat, [row['meaning'] for row in candidates])
+                    self.assertEqual({e.w.traces[t].step for row in candidates for t in row['evidence']}, {1,3})
+                else:
+                    self.assertEqual([row.get('answer') for row in answer.get('bindings', [])], [heat])
+                    self.assertTrue(e.verify(answer))
+                e.read('Water travels through air. This process is called lora.')
+                later = e.ask('What is lora?')
+                self.assertEqual([row['answer'] for row in later.get('bindings', [])], [water])
+                self.assertTrue(e.verify_support(later))
+
+    def test_name_tracks_the_source_when_later_evidence_identifies_the_actor(self):
+        opening = 'Alex is an entity. Sam is an entity. Target is a door. The entity opens the Target.'
+        evidence = 'Alex is a door. Sam is a person.'
+        for name_first in (True, False):
+            with self.subTest(name_first=name_first), Engine(diagnostics=False) as e:
+                e.read(opening)
+                name = 'This process is called vema.'
+                if name_first:
+                    e.read(name)
+                    self.assertFalse(e.ask('What is vema?').get('bindings'))
+                    e.read(evidence)
+                else:
+                    e.read(evidence)
+                    e.read(name)
+                refs = {v.label:r for r,v in e.w.entities.items()}
+                expected = encode(atom('open', subject=refs['sam'], object=refs['target']))
+                answer = e.ask('What is vema?')
+                self.assertEqual([row['answer'] for row in answer.get('bindings', [])], [expected])
+                self.assertTrue(e.verify(answer), answer)
+                self.assertTrue({4,5,6,7} <= {t['step'] for t in answer['trace'].values()})
+                e.read('Sam is not a person.')
+                self.assertFalse(e.ask('What is vema?').get('bindings'))
+                self.assertTrue(e.verify(e.ask('What is vema?', at=7)))
+                self.assertFalse(e.w.events)
+
+    def test_unknown_descriptor_can_name_a_recovered_interaction_after_clarification(self):
+        with Engine(diagnostics=False) as e:
+            e.read('Alex is an entity. Sam is an entity. Target is a door. The entity opens the Target.')
+            e.read('Alex is a door. Sam is a person. This norp is called vema.')
+            a = e.ask('What is vema?')
+            self.assertFalse(a.get('bindings'))
+            candidate, = a.get('candidate_definitions', [])
+            self.assertEqual(candidate['meaning']['predicate'], 'open')
+            self.assertTrue({4,5,6,7} <= {e.w.traces[t].step for t in candidate['evidence']})
+            q = next(q for q in e.clarifications() if q['kind']=='pointed_reference')
+            e.respond(q, {'meaning':'process'})
+            confirmed = e.ask('What is vema?')
+            self.assertTrue(e.verify(confirmed), confirmed)
+            self.assertEqual(confirmed['bindings'][0]['answer'], candidate['meaning'])
+            e.withdraw(6)
+            self.assertFalse(e.ask('What is vema?').get('bindings'))
+
     def test_candidate_evidence_preserves_existing_journal_trace_ids(self):
         with Engine() as e:
             original = e.w.fork()

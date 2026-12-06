@@ -172,7 +172,11 @@ def select_interpretation(world, candidates, errors, *, missing, ambiguous, coll
         # Compare the entire semantic world, excluding diagnostic observations.
         return {k:(frozenset(v) if k=='interpretation_refs' else v)
                 for k,v in trial.__dict__.items()
+<<<<<<< HEAD:nucleus/grounding.py
                 if (k=='_decode_open_domains' or not k.startswith(('decoding_','_decode_','_derived_'))) and k not in {'diagnostics','trace_limit'}}
+=======
+                if not k.startswith(('decoding_','_decode_','_derived_')) and k not in {'diagnostics','trace_limit'}}
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/grounding.py
     first=commitments(candidates[0][2])
     def same(trial):
         other=commitments(trial)
@@ -450,9 +454,13 @@ def resolve(world, node, *, limit=512, occurrence=False, final=False):
               'work': min(work, limit), 'exhausted': exhausted,
               'resolution_status':'exhausted' if exhausted else 'ambiguous' if len(solutions)>1 else 'resolved' if solutions else 'incompatible',
               'occurrence':occurrence}
+<<<<<<< HEAD:nucleus/grounding.py
     active=getattr(world,'active_reading',False) and not world.chronological and not occurrence
     if exhausted and not (active and final and solutions):
         if final:detail['native_root']=True
+=======
+    if exhausted:
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/grounding.py
         raise Gap('binding_budget', detail)
     selected = world.confirmations.get(signature)
     if selected is not None:

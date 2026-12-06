@@ -1,0 +1,1284 @@
+{
+  "profile": "grounded-episode/44",
+  "dataset_sha256": "55acf66cef2f6d798e2aa1d056e1ec8f24e910ea9215b639450574321132959b",
+  "seed": 44017,
+  "population": 200,
+  "passed": 2,
+  "rows": [
+    {
+      "story": 5,
+      "facts": {
+        "1": "Mary journeyed to the kitchen.",
+        "2": "Mary travelled to the hallway."
+      },
+      "question": "Where is Mary? ",
+      "expected": "hallway",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:mary",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Mary journeyed to the kitchen.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            5,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        },
+        {
+          "text": "Mary travelled to the hallway.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 17,
+      "facts": {
+        "1": "Daniel went to the garden.",
+        "2": "John travelled to the garden."
+      },
+      "question": "Where is John? ",
+      "expected": "garden",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:john",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "John travelled to the garden.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            28
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 20,
+      "facts": {
+        "1": "John travelled to the kitchen.",
+        "2": "Sandra moved to the kitchen."
+      },
+      "question": "Where is John? ",
+      "expected": "kitchen",
+      "support": [
+        1
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:john",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "John travelled to the kitchen.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 31,
+      "facts": {
+        "1": "Mary travelled to the bedroom.",
+        "2": "Daniel went back to the garden."
+      },
+      "question": "Where is Daniel? ",
+      "expected": "garden",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:daniel",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Mary travelled to the bedroom.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        },
+        {
+          "text": "Daniel went back to the garden.",
+          "reason": "frame_separator:go",
+          "span": [
+            12,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        }
+      ]
+    },
+    {
+      "story": 32,
+      "facts": {
+        "1": "Mary moved to the bathroom.",
+        "2": "Daniel journeyed to the bedroom."
+      },
+      "question": "Where is Mary? ",
+      "expected": "bathroom",
+      "support": [
+        1
+      ],
+      "actual": "bathroom (understood so far; unresolved context)",
+      "label": "bathroom",
+      "status": "supported",
+      "verified": false,
+      "trace_steps": [
+        1
+      ],
+      "query_gap": null,
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel journeyed to the bedroom.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        }
+      ]
+    },
+    {
+      "story": 33,
+      "facts": {
+        "1": "Daniel moved to the bedroom.",
+        "2": "Sandra journeyed to the hallway."
+      },
+      "question": "Where is Daniel? ",
+      "expected": "bedroom",
+      "support": [
+        1
+      ],
+      "actual": "bedroom (understood so far; unresolved context)",
+      "label": "bedroom",
+      "status": "supported",
+      "verified": false,
+      "trace_steps": [
+        1
+      ],
+      "query_gap": null,
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Sandra journeyed to the hallway.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        }
+      ]
+    },
+    {
+      "story": 37,
+      "facts": {
+        "1": "Mary travelled to the office.",
+        "2": "Mary went back to the hallway."
+      },
+      "question": "Where is Mary? ",
+      "expected": "hallway",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:mary",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Mary travelled to the office.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            28
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        },
+        {
+          "text": "Mary went back to the hallway.",
+          "reason": "frame_separator:go",
+          "span": [
+            10,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        }
+      ]
+    },
+    {
+      "story": 48,
+      "facts": {
+        "1": "Daniel went to the garden.",
+        "2": "Mary moved to the bedroom."
+      },
+      "question": "Where is Mary? ",
+      "expected": "bedroom",
+      "support": [
+        2
+      ],
+      "actual": "bedroom",
+      "label": "bedroom",
+      "status": "supported",
+      "verified": true,
+      "trace_steps": [
+        2
+      ],
+      "query_gap": null,
+      "passed": true,
+      "gaps": []
+    },
+    {
+      "story": 50,
+      "facts": {
+        "1": "Daniel travelled to the kitchen.",
+        "2": "John journeyed to the kitchen."
+      },
+      "question": "Where is John? ",
+      "expected": "kitchen",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:john",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel travelled to the kitchen.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            17,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        },
+        {
+          "text": "John journeyed to the kitchen.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            5,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        }
+      ]
+    },
+    {
+      "story": 53,
+      "facts": {
+        "1": "Mary went back to the bedroom.",
+        "2": "Sandra moved to the garden."
+      },
+      "question": "Where is Sandra? ",
+      "expected": "garden",
+      "support": [
+        2
+      ],
+      "actual": "garden (understood so far; unresolved context)",
+      "label": "garden",
+      "status": "supported",
+      "verified": false,
+      "trace_steps": [
+        2
+      ],
+      "query_gap": null,
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Mary went back to the bedroom.",
+          "reason": "frame_separator:go",
+          "span": [
+            10,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        }
+      ]
+    },
+    {
+      "story": 57,
+      "facts": {
+        "1": "Sandra journeyed to the office.",
+        "2": "Sandra travelled to the bathroom."
+      },
+      "question": "Where is Sandra? ",
+      "expected": "bathroom",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:sandra",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Sandra journeyed to the office.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        },
+        {
+          "text": "Sandra travelled to the bathroom.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            17,
+            32
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 59,
+      "facts": {
+        "1": "John travelled to the kitchen.",
+        "2": "Mary travelled to the kitchen."
+      },
+      "question": "Where is Mary? ",
+      "expected": "kitchen",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:mary",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "John travelled to the kitchen.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        },
+        {
+          "text": "Mary travelled to the kitchen.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 69,
+      "facts": {
+        "1": "Mary moved to the bathroom.",
+        "2": "Mary went to the hallway."
+      },
+      "question": "Where is Mary? ",
+      "expected": "hallway",
+      "support": [
+        2
+      ],
+      "actual": "hallway",
+      "label": "hallway",
+      "status": "supported",
+      "verified": true,
+      "trace_steps": [
+        2
+      ],
+      "query_gap": null,
+      "passed": true,
+      "gaps": []
+    },
+    {
+      "story": 85,
+      "facts": {
+        "1": "Sandra went back to the hallway.",
+        "2": "Mary went back to the kitchen."
+      },
+      "question": "Where is Sandra? ",
+      "expected": "hallway",
+      "support": [
+        1
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:sandra",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Sandra went back to the hallway.",
+          "reason": "frame_separator:go",
+          "span": [
+            12,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        },
+        {
+          "text": "Mary went back to the kitchen.",
+          "reason": "frame_separator:go",
+          "span": [
+            10,
+            29
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        }
+      ]
+    },
+    {
+      "story": 91,
+      "facts": {
+        "1": "John went back to the bathroom.",
+        "2": "John moved to the kitchen."
+      },
+      "question": "Where is John? ",
+      "expected": "kitchen",
+      "support": [
+        2
+      ],
+      "actual": "kitchen (understood so far; unresolved context)",
+      "label": "kitchen",
+      "status": "supported",
+      "verified": false,
+      "trace_steps": [
+        2
+      ],
+      "query_gap": null,
+      "passed": false,
+      "gaps": [
+        {
+          "text": "John went back to the bathroom.",
+          "reason": "frame_separator:go",
+          "span": [
+            10,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        }
+      ]
+    },
+    {
+      "story": 100,
+      "facts": {
+        "1": "Mary moved to the kitchen.",
+        "2": "Sandra travelled to the bedroom."
+      },
+      "question": "Where is Mary? ",
+      "expected": "kitchen",
+      "support": [
+        1
+      ],
+      "actual": "kitchen (understood so far; unresolved context)",
+      "label": "kitchen",
+      "status": "supported",
+      "verified": false,
+      "trace_steps": [
+        1
+      ],
+      "query_gap": null,
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Sandra travelled to the bedroom.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            17,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 110,
+      "facts": {
+        "1": "Sandra went back to the kitchen.",
+        "2": "Sandra journeyed to the garden."
+      },
+      "question": "Where is Sandra? ",
+      "expected": "garden",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:sandra",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Sandra went back to the kitchen.",
+          "reason": "frame_separator:go",
+          "span": [
+            12,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        },
+        {
+          "text": "Sandra journeyed to the garden.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        }
+      ]
+    },
+    {
+      "story": 127,
+      "facts": {
+        "1": "John journeyed to the garden.",
+        "2": "John travelled to the bathroom."
+      },
+      "question": "Where is John? ",
+      "expected": "bathroom",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:john",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "John journeyed to the garden.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            5,
+            28
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        },
+        {
+          "text": "John travelled to the bathroom.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 129,
+      "facts": {
+        "1": "Daniel journeyed to the garden.",
+        "2": "John moved to the garden."
+      },
+      "question": "Where is Daniel? ",
+      "expected": "garden",
+      "support": [
+        1
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:daniel",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel journeyed to the garden.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        }
+      ]
+    },
+    {
+      "story": 143,
+      "facts": {
+        "1": "John travelled to the bathroom.",
+        "2": "John travelled to the garden."
+      },
+      "question": "Where is John? ",
+      "expected": "garden",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:john",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "John travelled to the bathroom.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        },
+        {
+          "text": "John travelled to the garden.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            28
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 152,
+      "facts": {
+        "1": "Daniel went back to the hallway.",
+        "2": "Daniel travelled to the garden."
+      },
+      "question": "Where is Daniel? ",
+      "expected": "garden",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:daniel",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel went back to the hallway.",
+          "reason": "frame_separator:go",
+          "span": [
+            12,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        },
+        {
+          "text": "Daniel travelled to the garden.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            17,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 154,
+      "facts": {
+        "1": "Sandra travelled to the kitchen.",
+        "2": "Daniel travelled to the bathroom."
+      },
+      "question": "Where is Sandra? ",
+      "expected": "kitchen",
+      "support": [
+        1
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:sandra",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Sandra travelled to the kitchen.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            17,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        },
+        {
+          "text": "Daniel travelled to the bathroom.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            17,
+            32
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 156,
+      "facts": {
+        "1": "Mary went to the garden.",
+        "2": "Daniel journeyed to the kitchen."
+      },
+      "question": "Where is Daniel? ",
+      "expected": "kitchen",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:daniel",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel journeyed to the kitchen.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        }
+      ]
+    },
+    {
+      "story": 159,
+      "facts": {
+        "1": "Sandra travelled to the office.",
+        "2": "Sandra moved to the garden."
+      },
+      "question": "Where is Sandra? ",
+      "expected": "garden",
+      "support": [
+        2
+      ],
+      "actual": "garden (understood so far; unresolved context)",
+      "label": "garden",
+      "status": "supported",
+      "verified": false,
+      "trace_steps": [
+        2
+      ],
+      "query_gap": null,
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Sandra travelled to the office.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            17,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 164,
+      "facts": {
+        "1": "Daniel went to the bedroom.",
+        "2": "Daniel journeyed to the office."
+      },
+      "question": "Where is Daniel? ",
+      "expected": "office",
+      "support": [
+        2
+      ],
+      "actual": "bedroom (understood so far; unresolved context)",
+      "label": "bedroom",
+      "status": "supported",
+      "verified": false,
+      "trace_steps": [
+        1
+      ],
+      "query_gap": null,
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel journeyed to the office.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        }
+      ]
+    },
+    {
+      "story": 168,
+      "facts": {
+        "1": "Daniel went to the hallway.",
+        "2": "John travelled to the bathroom."
+      },
+      "question": "Where is John? ",
+      "expected": "bathroom",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:john",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "John travelled to the bathroom.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 171,
+      "facts": {
+        "1": "Daniel journeyed to the bedroom.",
+        "2": "Sandra journeyed to the kitchen."
+      },
+      "question": "Where is Daniel? ",
+      "expected": "bedroom",
+      "support": [
+        1
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:daniel",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel journeyed to the bedroom.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        },
+        {
+          "text": "Sandra journeyed to the kitchen.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        }
+      ]
+    },
+    {
+      "story": 173,
+      "facts": {
+        "1": "Mary went to the bathroom.",
+        "2": "Daniel travelled to the bathroom."
+      },
+      "question": "Where is Mary? ",
+      "expected": "bathroom",
+      "support": [
+        1
+      ],
+      "actual": "bathroom (understood so far; unresolved context)",
+      "label": "bathroom",
+      "status": "supported",
+      "verified": false,
+      "trace_steps": [
+        1
+      ],
+      "query_gap": null,
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel travelled to the bathroom.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            17,
+            32
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 180,
+      "facts": {
+        "1": "Sandra moved to the kitchen.",
+        "2": "John travelled to the office."
+      },
+      "question": "Where is John? ",
+      "expected": "office",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:john",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "John travelled to the office.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            15,
+            28
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 181,
+      "facts": {
+        "1": "Daniel went back to the office.",
+        "2": "Daniel travelled to the bathroom."
+      },
+      "question": "Where is Daniel? ",
+      "expected": "bathroom",
+      "support": [
+        2
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:daniel",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel went back to the office.",
+          "reason": "frame_separator:go",
+          "span": [
+            12,
+            30
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        },
+        {
+          "text": "Daniel travelled to the bathroom.",
+          "reason": "unconsumed_action_arguments:motion",
+          "span": [
+            17,
+            32
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1422
+          }
+        }
+      ]
+    },
+    {
+      "story": 192,
+      "facts": {
+        "1": "John went back to the office.",
+        "2": "Daniel went to the bathroom."
+      },
+      "question": "Where is John? ",
+      "expected": "office",
+      "support": [
+        1
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:john",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "John went back to the office.",
+          "reason": "frame_separator:go",
+          "span": [
+            10,
+            28
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "frame_arguments",
+            "line": 1382
+          }
+        }
+      ]
+    },
+    {
+      "story": 196,
+      "facts": {
+        "1": "Daniel journeyed to the bedroom.",
+        "2": "Sandra journeyed to the bathroom."
+      },
+      "question": "Where is Daniel? ",
+      "expected": "bedroom",
+      "support": [
+        1
+      ],
+      "actual": "Unresolved",
+      "label": null,
+      "status": "unknown",
+      "verified": false,
+      "trace_steps": [],
+      "query_gap": "missing_reference:daniel",
+      "passed": false,
+      "gaps": [
+        {
+          "text": "Daniel journeyed to the bedroom.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            31
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        },
+        {
+          "text": "Sandra journeyed to the bathroom.",
+          "reason": "unknown_action:journeyed",
+          "span": [
+            7,
+            32
+          ],
+          "origin": {
+            "file": "language.py",
+            "function": "unknown_predicate",
+            "line": 1280
+          }
+        }
+      ]
+    }
+  ]
+}

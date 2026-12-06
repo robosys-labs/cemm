@@ -1,0 +1,4806 @@
+{
+  "profile": "grounded-episode/42",
+  "published": [
+    {
+      "topic": "session",
+      "source": "https://learn.microsoft.com/en-us/dynamics-gp/web-components/managing-web-client-sessions",
+      "text": "A web client session ends when the user signs out.",
+      "complete_admission": 0,
+      "partial_action_models": 0,
+      "direct": {
+        "reason": "unknown_action_candidate:client",
+        "detail": {}
+      },
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 63,
+        "rounds_used": 0,
+        "open_questions": [],
+        "status": "open",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "https://learn.microsoft.com/en-us/dynamics-gp/web-components/managing-web-client-sessions",
+              "sha256": "bf43b8796e5c9c4a5fe7fac35acf9a04134a12203da7f6ec09cffed1c27483e3",
+              "unit": 1
+            },
+            "result": "unknown_action_candidate:client",
+            "detail": {}
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [
+          {
+            "source": {
+              "document": "https://learn.microsoft.com/en-us/dynamics-gp/web-components/managing-web-client-sessions",
+              "sha256": "bf43b8796e5c9c4a5fe7fac35acf9a04134a12203da7f6ec09cffed1c27483e3",
+              "unit": 1
+            },
+            "reason": "unknown_action_candidate:client",
+            "detail": {},
+            "questions": [
+              "Which participant, condition or action is intended in this passage?"
+            ]
+          }
+        ],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [
+          "client"
+        ],
+        "topics": [
+          "session"
+        ]
+      },
+      "no_situated_effect": true
+    },
+    {
+      "topic": "message",
+      "source": "https://support.google.com/mail/answer/6576?co=GENIE.Platform%3DAndroid&hl=en-G",
+      "text": "When you archive a message, it no longer appears in your inbox, but you can still find it under the “All mail” label.",
+      "complete_admission": 0,
+      "partial_action_models": 0,
+      "direct": {
+        "reason": "external_description_unresolved_or_situated",
+        "detail": {
+          "meaning": {
+            "type": "Form",
+            "op": "while",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "qualified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "unresolved_fragment",
+                      "roles": [
+                        [
+                          "reason",
+                          "matrix:nominal_scope_unresolved:it no longer"
+                        ],
+                        [
+                          "surface",
+                          "it no longer appears in your inbox , but you can still find it under the “ All mail ” label"
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "occurrence",
+                    false
+                  ]
+                ]
+              },
+              {
+                "type": "Atom",
+                "predicate": "qualified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "unresolved_action",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "message",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "surface",
+                          "archive"
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "occurrence",
+                    false
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "fragments": [
+            {
+              "type": "Atom",
+              "predicate": "unresolved_fragment",
+              "roles": [
+                [
+                  "reason",
+                  "matrix:nominal_scope_unresolved:it no longer"
+                ],
+                [
+                  "surface",
+                  "it no longer appears in your inbox , but you can still find it under the “ All mail ” label"
+                ]
+              ]
+            },
+            {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "message",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "person",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "surface",
+                  "archive"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 63,
+        "rounds_used": 0,
+        "open_questions": [],
+        "status": "open",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "https://support.google.com/mail/answer/6576?co=GENIE.Platform%3DAndroid&hl=en-G",
+              "sha256": "b7ad0e5d4d3047781fde34f20e921146e0b5a07f5b217d65614edf5ff8a4f16e",
+              "unit": 1
+            },
+            "result": "external_description_unresolved_or_situated",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "while",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_fragment",
+                          "roles": [
+                            [
+                              "reason",
+                              "matrix:nominal_scope_unresolved:it no longer"
+                            ],
+                            [
+                              "surface",
+                              "it no longer appears in your inbox , but you can still find it under the “ All mail ” label"
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_action",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "message",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "archive"
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "fragments": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_fragment",
+                  "roles": [
+                    [
+                      "reason",
+                      "matrix:nominal_scope_unresolved:it no longer"
+                    ],
+                    [
+                      "surface",
+                      "it no longer appears in your inbox , but you can still find it under the “ All mail ” label"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "message",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "archive"
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [
+          {
+            "source": {
+              "document": "https://support.google.com/mail/answer/6576?co=GENIE.Platform%3DAndroid&hl=en-G",
+              "sha256": "b7ad0e5d4d3047781fde34f20e921146e0b5a07f5b217d65614edf5ff8a4f16e",
+              "unit": 1
+            },
+            "reason": "external_description_unresolved_or_situated",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "while",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_fragment",
+                          "roles": [
+                            [
+                              "reason",
+                              "matrix:nominal_scope_unresolved:it no longer"
+                            ],
+                            [
+                              "surface",
+                              "it no longer appears in your inbox , but you can still find it under the “ All mail ” label"
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_action",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "message",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "archive"
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "fragments": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_fragment",
+                  "roles": [
+                    [
+                      "reason",
+                      "matrix:nominal_scope_unresolved:it no longer"
+                    ],
+                    [
+                      "surface",
+                      "it no longer appears in your inbox , but you can still find it under the “ All mail ” label"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "message",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "archive"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "questions": [
+              "What does 'it no longer appears in your inbox , but you can still find it under the “ All mail ” label' mean within this instruction?",
+              "What action does archive describe here?"
+            ]
+          }
+        ],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [
+          "archive"
+        ],
+        "topics": [
+          "message"
+        ]
+      },
+      "no_situated_effect": true
+    },
+    {
+      "topic": "account",
+      "source": "https://www.ibm.com/docs/en/content-manager/8.7.0?topic=users-resetting-user-passwords",
+      "text": "If a user account becomes locked, the system administrator might have to reset a user password.",
+      "complete_admission": 0,
+      "partial_action_models": 0,
+      "direct": {
+        "reason": "external_description_unresolved_or_situated",
+        "detail": {
+          "meaning": {
+            "type": "Form",
+            "op": "if",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "acquire_state",
+                "roles": [
+                  [
+                    "condition",
+                    {
+                      "type": "Atom",
+                      "predicate": "state",
+                      "roles": [
+                        [
+                          "dimension",
+                          "locked"
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Atom",
+                            "predicate": "unresolved_nominal",
+                            "roles": [
+                              [
+                                "conceptual",
+                                true
+                              ],
+                              [
+                                "end",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "17"
+                                  },
+                                  "unit": ""
+                                }
+                              ],
+                              [
+                                "expected",
+                                {
+                                  "type": "Ref",
+                                  "name": "entity",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "head",
+                                {
+                                  "type": "Ref",
+                                  "name": "account",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "identity",
+                                {
+                                  "type": "Ref",
+                                  "name": "user account",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "start",
+                                {
+                                  "type": "Number",
+                                  "value": {
+                                    "fraction": "3"
+                                  },
+                                  "unit": ""
+                                }
+                              ],
+                              [
+                                "surface",
+                                "a user account"
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "value",
+                          true
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Atom",
+                      "predicate": "unresolved_nominal",
+                      "roles": [
+                        [
+                          "conceptual",
+                          true
+                        ],
+                        [
+                          "end",
+                          {
+                            "type": "Number",
+                            "value": {
+                              "fraction": "17"
+                            },
+                            "unit": ""
+                          }
+                        ],
+                        [
+                          "expected",
+                          {
+                            "type": "Ref",
+                            "name": "entity",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "head",
+                          {
+                            "type": "Ref",
+                            "name": "account",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "identity",
+                          {
+                            "type": "Ref",
+                            "name": "user account",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "start",
+                          {
+                            "type": "Number",
+                            "value": {
+                              "fraction": "3"
+                            },
+                            "unit": ""
+                          }
+                        ],
+                        [
+                          "surface",
+                          "a user account"
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              },
+              {
+                "type": "Atom",
+                "predicate": "unresolved_fragment",
+                "roles": [
+                  [
+                    "reason",
+                    "matrix:unresolved_nominal:system administrator"
+                  ],
+                  [
+                    "surface",
+                    "the system administrator might have to reset a user password"
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "fragments": [
+            {
+              "type": "Atom",
+              "predicate": "unresolved_nominal",
+              "roles": [
+                [
+                  "conceptual",
+                  true
+                ],
+                [
+                  "end",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "17"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "expected",
+                  {
+                    "type": "Ref",
+                    "name": "entity",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "head",
+                  {
+                    "type": "Ref",
+                    "name": "account",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "identity",
+                  {
+                    "type": "Ref",
+                    "name": "user account",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "start",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "3"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "surface",
+                  "a user account"
+                ]
+              ]
+            },
+            {
+              "type": "Atom",
+              "predicate": "unresolved_nominal",
+              "roles": [
+                [
+                  "conceptual",
+                  true
+                ],
+                [
+                  "end",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "17"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "expected",
+                  {
+                    "type": "Ref",
+                    "name": "entity",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "head",
+                  {
+                    "type": "Ref",
+                    "name": "account",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "identity",
+                  {
+                    "type": "Ref",
+                    "name": "user account",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "start",
+                  {
+                    "type": "Number",
+                    "value": {
+                      "fraction": "3"
+                    },
+                    "unit": ""
+                  }
+                ],
+                [
+                  "surface",
+                  "a user account"
+                ]
+              ]
+            },
+            {
+              "type": "Atom",
+              "predicate": "unresolved_fragment",
+              "roles": [
+                [
+                  "reason",
+                  "matrix:unresolved_nominal:system administrator"
+                ],
+                [
+                  "surface",
+                  "the system administrator might have to reset a user password"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 63,
+        "rounds_used": 0,
+        "open_questions": [],
+        "status": "open",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "https://www.ibm.com/docs/en/content-manager/8.7.0?topic=users-resetting-user-passwords",
+              "sha256": "6ef62ab8bc926b093baeff17d579686f89bc370a24555b5edaf7798301094ef2",
+              "unit": 1
+            },
+            "result": "external_description_unresolved_or_situated",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "if",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "acquire_state",
+                    "roles": [
+                      [
+                        "condition",
+                        {
+                          "type": "Atom",
+                          "predicate": "state",
+                          "roles": [
+                            [
+                              "dimension",
+                              "locked"
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Atom",
+                                "predicate": "unresolved_nominal",
+                                "roles": [
+                                  [
+                                    "conceptual",
+                                    true
+                                  ],
+                                  [
+                                    "end",
+                                    {
+                                      "type": "Number",
+                                      "value": {
+                                        "fraction": "17"
+                                      },
+                                      "unit": ""
+                                    }
+                                  ],
+                                  [
+                                    "expected",
+                                    {
+                                      "type": "Ref",
+                                      "name": "entity",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "head",
+                                    {
+                                      "type": "Ref",
+                                      "name": "account",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "identity",
+                                    {
+                                      "type": "Ref",
+                                      "name": "user account",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "start",
+                                    {
+                                      "type": "Number",
+                                      "value": {
+                                        "fraction": "3"
+                                      },
+                                      "unit": ""
+                                    }
+                                  ],
+                                  [
+                                    "surface",
+                                    "a user account"
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "value",
+                              true
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_nominal",
+                          "roles": [
+                            [
+                              "conceptual",
+                              true
+                            ],
+                            [
+                              "end",
+                              {
+                                "type": "Number",
+                                "value": {
+                                  "fraction": "17"
+                                },
+                                "unit": ""
+                              }
+                            ],
+                            [
+                              "expected",
+                              {
+                                "type": "Ref",
+                                "name": "entity",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "head",
+                              {
+                                "type": "Ref",
+                                "name": "account",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "identity",
+                              {
+                                "type": "Ref",
+                                "name": "user account",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "start",
+                              {
+                                "type": "Number",
+                                "value": {
+                                  "fraction": "3"
+                                },
+                                "unit": ""
+                              }
+                            ],
+                            [
+                              "surface",
+                              "a user account"
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "unresolved_fragment",
+                    "roles": [
+                      [
+                        "reason",
+                        "matrix:unresolved_nominal:system administrator"
+                      ],
+                      [
+                        "surface",
+                        "the system administrator might have to reset a user password"
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "fragments": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_nominal",
+                  "roles": [
+                    [
+                      "conceptual",
+                      true
+                    ],
+                    [
+                      "end",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "17"
+                        },
+                        "unit": ""
+                      }
+                    ],
+                    [
+                      "expected",
+                      {
+                        "type": "Ref",
+                        "name": "entity",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "head",
+                      {
+                        "type": "Ref",
+                        "name": "account",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "identity",
+                      {
+                        "type": "Ref",
+                        "name": "user account",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "start",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "3"
+                        },
+                        "unit": ""
+                      }
+                    ],
+                    [
+                      "surface",
+                      "a user account"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_nominal",
+                  "roles": [
+                    [
+                      "conceptual",
+                      true
+                    ],
+                    [
+                      "end",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "17"
+                        },
+                        "unit": ""
+                      }
+                    ],
+                    [
+                      "expected",
+                      {
+                        "type": "Ref",
+                        "name": "entity",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "head",
+                      {
+                        "type": "Ref",
+                        "name": "account",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "identity",
+                      {
+                        "type": "Ref",
+                        "name": "user account",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "start",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "3"
+                        },
+                        "unit": ""
+                      }
+                    ],
+                    [
+                      "surface",
+                      "a user account"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_fragment",
+                  "roles": [
+                    [
+                      "reason",
+                      "matrix:unresolved_nominal:system administrator"
+                    ],
+                    [
+                      "surface",
+                      "the system administrator might have to reset a user password"
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [
+          {
+            "source": {
+              "document": "https://www.ibm.com/docs/en/content-manager/8.7.0?topic=users-resetting-user-passwords",
+              "sha256": "6ef62ab8bc926b093baeff17d579686f89bc370a24555b5edaf7798301094ef2",
+              "unit": 1
+            },
+            "reason": "external_description_unresolved_or_situated",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "if",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "acquire_state",
+                    "roles": [
+                      [
+                        "condition",
+                        {
+                          "type": "Atom",
+                          "predicate": "state",
+                          "roles": [
+                            [
+                              "dimension",
+                              "locked"
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Atom",
+                                "predicate": "unresolved_nominal",
+                                "roles": [
+                                  [
+                                    "conceptual",
+                                    true
+                                  ],
+                                  [
+                                    "end",
+                                    {
+                                      "type": "Number",
+                                      "value": {
+                                        "fraction": "17"
+                                      },
+                                      "unit": ""
+                                    }
+                                  ],
+                                  [
+                                    "expected",
+                                    {
+                                      "type": "Ref",
+                                      "name": "entity",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "head",
+                                    {
+                                      "type": "Ref",
+                                      "name": "account",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "identity",
+                                    {
+                                      "type": "Ref",
+                                      "name": "user account",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "start",
+                                    {
+                                      "type": "Number",
+                                      "value": {
+                                        "fraction": "3"
+                                      },
+                                      "unit": ""
+                                    }
+                                  ],
+                                  [
+                                    "surface",
+                                    "a user account"
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "value",
+                              true
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Atom",
+                          "predicate": "unresolved_nominal",
+                          "roles": [
+                            [
+                              "conceptual",
+                              true
+                            ],
+                            [
+                              "end",
+                              {
+                                "type": "Number",
+                                "value": {
+                                  "fraction": "17"
+                                },
+                                "unit": ""
+                              }
+                            ],
+                            [
+                              "expected",
+                              {
+                                "type": "Ref",
+                                "name": "entity",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "head",
+                              {
+                                "type": "Ref",
+                                "name": "account",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "identity",
+                              {
+                                "type": "Ref",
+                                "name": "user account",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "start",
+                              {
+                                "type": "Number",
+                                "value": {
+                                  "fraction": "3"
+                                },
+                                "unit": ""
+                              }
+                            ],
+                            [
+                              "surface",
+                              "a user account"
+                            ]
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "unresolved_fragment",
+                    "roles": [
+                      [
+                        "reason",
+                        "matrix:unresolved_nominal:system administrator"
+                      ],
+                      [
+                        "surface",
+                        "the system administrator might have to reset a user password"
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "fragments": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_nominal",
+                  "roles": [
+                    [
+                      "conceptual",
+                      true
+                    ],
+                    [
+                      "end",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "17"
+                        },
+                        "unit": ""
+                      }
+                    ],
+                    [
+                      "expected",
+                      {
+                        "type": "Ref",
+                        "name": "entity",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "head",
+                      {
+                        "type": "Ref",
+                        "name": "account",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "identity",
+                      {
+                        "type": "Ref",
+                        "name": "user account",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "start",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "3"
+                        },
+                        "unit": ""
+                      }
+                    ],
+                    [
+                      "surface",
+                      "a user account"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_nominal",
+                  "roles": [
+                    [
+                      "conceptual",
+                      true
+                    ],
+                    [
+                      "end",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "17"
+                        },
+                        "unit": ""
+                      }
+                    ],
+                    [
+                      "expected",
+                      {
+                        "type": "Ref",
+                        "name": "entity",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "head",
+                      {
+                        "type": "Ref",
+                        "name": "account",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "identity",
+                      {
+                        "type": "Ref",
+                        "name": "user account",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "start",
+                      {
+                        "type": "Number",
+                        "value": {
+                          "fraction": "3"
+                        },
+                        "unit": ""
+                      }
+                    ],
+                    [
+                      "surface",
+                      "a user account"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_fragment",
+                  "roles": [
+                    [
+                      "reason",
+                      "matrix:unresolved_nominal:system administrator"
+                    ],
+                    [
+                      "surface",
+                      "the system administrator might have to reset a user password"
+                    ]
+                  ]
+                }
+              ]
+            },
+            "questions": [
+              "What does 'the system administrator might have to reset a user password' mean within this instruction?"
+            ]
+          }
+        ],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "account"
+        ]
+      },
+      "no_situated_effect": true
+    }
+  ],
+  "authored": [
+    {
+      "reported_state": null,
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 63,
+        "rounds_used": 0,
+        "open_questions": [
+          {
+            "id": "47687eacb05f0c9c40b5b6978bc41b3ef9044a2df60ec89ef3e0167d58a8c26d",
+            "revision": 9,
+            "kind": "action",
+            "question": "The documentation suggests an effect of zorked. What was observed before and after regarding object online?",
+            "evidence": [
+              {
+                "input": "u3r1",
+                "step": 3,
+                "text": "I zorked it.",
+                "reason": "unknown_action:zorked"
+              }
+            ],
+            "targets": [
+              "d6498d1b36bf9f2b9595dabefc282fdf27adc4ad8b2d749f4f8f5560e9eb7fcf"
+            ],
+            "surface": "zorked",
+            "proposal": null,
+            "response": {
+              "definition": "zorked means <known action form>",
+              "evidence": "a description of the missing condition",
+              "observation": "an explicit observation about the original participant"
+            },
+            "scope": "described effects under a shared-sense assumption, not a verified occurrence",
+            "behavior_comparison": {
+              "surface": "zorked",
+              "input": "u3r1",
+              "report_trace": "scene:3:299",
+              "status": "needs_observation",
+              "roles": {
+                "object": {
+                  "type": "Ref",
+                  "name": "computer",
+                  "sort": "kind"
+                },
+                "subject": {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              },
+              "checks": [
+                {
+                  "role": "object",
+                  "dimension": "online",
+                  "expected": [
+                    {
+                      "value": true,
+                      "sources": [
+                        "scene:4:300"
+                      ]
+                    }
+                  ],
+                  "before": null,
+                  "after": null,
+                  "observation_traces": [],
+                  "status": "needs_observation"
+                }
+              ],
+              "source_forms": [
+                "zorks"
+              ],
+              "form_scope": "regular_form_candidate",
+              "source_trace": {
+                "seed:isa:physical:entity": {
+                  "source": "core_seed",
+                  "text": "physical is a entity",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:person:physical": {
+                  "source": "core_seed",
+                  "text": "person is a physical",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:agent:entity": {
+                  "source": "core_seed",
+                  "text": "agent is a entity",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:system:agent": {
+                  "source": "core_seed",
+                  "text": "system is a agent",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:computer:system": {
+                  "source": "core_seed",
+                  "text": "computer is a system",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "scene:4:300": {
+                  "source": "scene",
+                  "text": "If a person zorks a computer, the computer becomes online.",
+                  "step": 4,
+                  "phase": 0,
+                  "rule": "retained_meaning",
+                  "dependencies": [],
+                  "input": "u4r1",
+                  "interpretation": [
+                    "source_only_learning",
+                    "conditional_participant:computer",
+                    "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+                  ]
+                }
+              },
+              "actual_occurrence_verified": false,
+              "causal_law": false,
+              "committed": false
+            },
+            "context": {
+              "speaker": "customer",
+              "addressee": "helper"
+            }
+          },
+          {
+            "id": "3345d991665cb6efc18eacaafd78758a308775316d9fe61e76d088e32771ace6",
+            "revision": 9,
+            "kind": "action",
+            "question": "The described effects of zorks are retained. What other states or resources change, or what must be true beforehand?",
+            "evidence": [
+              {
+                "input": "u4r1",
+                "step": 4,
+                "text": "If a person zorks a computer, the computer becomes online.",
+                "reason": "unknown_action:zorks"
+              }
+            ],
+            "targets": [
+              "c346d16de74f8d08cf9216a87a95d58d325126df1f9358dcfe7fa665464a9177"
+            ],
+            "surface": "zorks",
+            "proposal": null,
+            "response": {
+              "evidence": "an additional description of the action, its prerequisites or effects",
+              "definition": "zorks means <known action form>"
+            },
+            "scope": "role-bound partial action meaning",
+            "action_model": {
+              "surface": "zorks",
+              "roles": {
+                "object": {
+                  "type": "Ref",
+                  "name": "computer",
+                  "sort": "kind"
+                },
+                "subject": {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              },
+              "status": "partially_grounded",
+              "models": [
+                {
+                  "id": "scene:4:300",
+                  "meaning": {
+                    "type": "Form",
+                    "op": "if",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "unresolved_action",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "surface",
+                            "zorks"
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "acquire_state",
+                        "roles": [
+                          [
+                            "condition",
+                            {
+                              "type": "Atom",
+                              "predicate": "state",
+                              "roles": [
+                                [
+                                  "dimension",
+                                  "online"
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "computer",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "value",
+                                  true
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "mode": "transition",
+                  "outcomes": [
+                    [
+                      {
+                        "type": "Ref",
+                        "name": "computer",
+                        "sort": "kind"
+                      },
+                      "online",
+                      true
+                    ]
+                  ],
+                  "source_trace": {
+                    "seed:isa:physical:entity": {
+                      "source": "core_seed",
+                      "text": "physical is a entity",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:person:physical": {
+                      "source": "core_seed",
+                      "text": "person is a physical",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:agent:entity": {
+                      "source": "core_seed",
+                      "text": "agent is a entity",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:system:agent": {
+                      "source": "core_seed",
+                      "text": "system is a agent",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:computer:system": {
+                      "source": "core_seed",
+                      "text": "computer is a system",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "scene:4:300": {
+                      "source": "scene",
+                      "text": "If a person zorks a computer, the computer becomes online.",
+                      "step": 4,
+                      "phase": 0,
+                      "rule": "retained_meaning",
+                      "dependencies": [],
+                      "input": "u4r1",
+                      "interpretation": [
+                        "source_only_learning",
+                        "conditional_participant:computer",
+                        "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "candidate_contracts": [],
+              "lexically_resolved": false,
+              "scope": "exact role categories; shared sense across sources is a hypothesis"
+            }
+          }
+        ],
+        "status": "open",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [],
+        "action_models": [
+          {
+            "kind": "external_action_model",
+            "text": "If a person zorks a computer, the computer becomes online.",
+            "external_source": {
+              "document": "authored:manual",
+              "sha256": "b0a7d2358245754e08a71f6c76af8224018939a2091cd97fef138760bc0d81be",
+              "unit": 1
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "if",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "computer",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "zorks"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "acquire_state",
+                  "roles": [
+                    [
+                      "condition",
+                      {
+                        "type": "Atom",
+                        "predicate": "state",
+                        "roles": [
+                          [
+                            "dimension",
+                            "online"
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "value",
+                            true
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "computer",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          }
+        ],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "authored:manual",
+              "sha256": "b0a7d2358245754e08a71f6c76af8224018939a2091cd97fef138760bc0d81be",
+              "unit": 1
+            },
+            "result": "admitted_action_model",
+            "detail": {
+              "action_hint": "zorks"
+            }
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [
+          "zorked",
+          "zorks"
+        ],
+        "topics": [
+          "computer"
+        ]
+      },
+      "rehearsal": {
+        "mode": "hypothetical",
+        "committed": false,
+        "actual_occurrence": false,
+        "status": "underdetermined",
+        "source_step": 4,
+        "participants": [
+          {
+            "participant": {
+              "type": "Ref",
+              "name": "a",
+              "sort": "entity"
+            },
+            "kind": {
+              "type": "Ref",
+              "name": "person",
+              "sort": "kind"
+            },
+            "kind_evidence": [
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity"
+            ]
+          },
+          {
+            "participant": {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "kind": {
+              "type": "Ref",
+              "name": "computer",
+              "sort": "kind"
+            },
+            "kind_evidence": [
+              "seed:isa:computer:system",
+              "seed:isa:system:agent",
+              "seed:isa:agent:entity"
+            ]
+          }
+        ],
+        "initial": [
+          [
+            {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "online",
+            false,
+            "assumption:state:1"
+          ]
+        ],
+        "steps": [
+          {
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "b",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "a",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorks"
+                ]
+              ]
+            },
+            "status": "underdetermined",
+            "actual_occurrence": false,
+            "committed": false,
+            "complete": false,
+            "mode": "described_action",
+            "evaluated_effects": [
+              [
+                {
+                  "type": "Ref",
+                  "name": "b",
+                  "sort": "entity"
+                },
+                "online",
+                true,
+                "prediction:described_action"
+              ]
+            ],
+            "conditional_conclusions": [],
+            "source_models": [
+              {
+                "model": "scene:4:300",
+                "meaning": {
+                  "type": "Form",
+                  "op": "if",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "unresolved_action",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "computer",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "surface",
+                          "zorks"
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "acquire_state",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "online"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "computer",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "value",
+                                true
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "computer",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                },
+                "binding": [
+                  [
+                    {
+                      "type": "Ref",
+                      "name": "computer",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "b",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "Ref",
+                      "name": "person",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "a",
+                      "sort": "entity"
+                    }
+                  ]
+                ],
+                "proof": [
+                  {
+                    "type": "Proof",
+                    "conclusion": {
+                      "type": "Atom",
+                      "predicate": "acquire_state",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "online"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "b",
+                                  "sort": "entity"
+                                }
+                              ],
+                              [
+                                "value",
+                                true
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "b",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    },
+                    "rule": "rule",
+                    "premises": [
+                      {
+                        "type": "Proof",
+                        "conclusion": {
+                          "type": "Form",
+                          "op": "if",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "unresolved_action",
+                              "roles": [
+                                [
+                                  "object",
+                                  {
+                                    "type": "Ref",
+                                    "name": "b",
+                                    "sort": "entity"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "a",
+                                    "sort": "entity"
+                                  }
+                                ],
+                                [
+                                  "surface",
+                                  "zorks"
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "acquire_state",
+                              "roles": [
+                                [
+                                  "condition",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "state",
+                                    "roles": [
+                                      [
+                                        "dimension",
+                                        "online"
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "b",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "value",
+                                        true
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "b",
+                                    "sort": "entity"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        },
+                        "rule": "source",
+                        "premises": [],
+                        "roots": [
+                          "scene:4:300"
+                        ]
+                      },
+                      {
+                        "type": "Proof",
+                        "conclusion": {
+                          "type": "Atom",
+                          "predicate": "unresolved_action",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "b",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "a",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "zorks"
+                            ]
+                          ]
+                        },
+                        "rule": "source",
+                        "premises": [],
+                        "roots": [
+                          "open-action:assumption"
+                        ]
+                      }
+                    ],
+                    "roots": [
+                      "open-action:assumption",
+                      "scene:4:300"
+                    ]
+                  }
+                ],
+                "proof_verified": true,
+                "proof_status": "supported",
+                "source_trace": {
+                  "seed:isa:physical:entity": {
+                    "source": "core_seed",
+                    "text": "physical is a entity",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:person:physical": {
+                    "source": "core_seed",
+                    "text": "person is a physical",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:agent:entity": {
+                    "source": "core_seed",
+                    "text": "agent is a entity",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:system:agent": {
+                    "source": "core_seed",
+                    "text": "system is a agent",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:computer:system": {
+                    "source": "core_seed",
+                    "text": "computer is a system",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "scene:4:300": {
+                    "source": "scene",
+                    "text": "If a person zorks a computer, the computer becomes online.",
+                    "step": 4,
+                    "phase": 0,
+                    "rule": "retained_meaning",
+                    "dependencies": [],
+                    "input": "u4r1",
+                    "interpretation": [
+                      "source_only_learning",
+                      "conditional_participant:computer",
+                      "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+                    ]
+                  }
+                }
+              }
+            ],
+            "effect_gap": "unmodeled_action_footprint",
+            "assumption_scope": "explicit hypothetical occurrence; matching sources are applied under a shared-sense assumption, not lexical equivalence",
+            "modeled_status": "compatible",
+            "question": "What other states or resources can this action change?",
+            "step": 1
+          }
+        ],
+        "requested_steps": 1,
+        "completed_steps": 0,
+        "state": [
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "dimension": "online",
+            "value": true,
+            "basis": "prediction:step:1"
+          }
+        ],
+        "uncertain_addresses": [
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "a",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e1",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e2",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e3",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "surface": "zorked",
+          "input": "u3r1",
+          "report_trace": "scene:3:299",
+          "status": "needs_observation",
+          "roles": {
+            "object": {
+              "type": "Ref",
+              "name": "computer",
+              "sort": "kind"
+            },
+            "subject": {
+              "type": "Ref",
+              "name": "person",
+              "sort": "kind"
+            }
+          },
+          "checks": [
+            {
+              "role": "object",
+              "dimension": "online",
+              "expected": [
+                {
+                  "value": true,
+                  "sources": [
+                    "scene:4:300"
+                  ]
+                }
+              ],
+              "before": null,
+              "after": null,
+              "observation_traces": [],
+              "status": "needs_observation"
+            }
+          ],
+          "source_forms": [
+            "zorks"
+          ],
+          "form_scope": "regular_form_candidate",
+          "source_trace": {
+            "seed:isa:physical:entity": {
+              "source": "core_seed",
+              "text": "physical is a entity",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:person:physical": {
+              "source": "core_seed",
+              "text": "person is a physical",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:agent:entity": {
+              "source": "core_seed",
+              "text": "agent is a entity",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:system:agent": {
+              "source": "core_seed",
+              "text": "system is a agent",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:computer:system": {
+              "source": "core_seed",
+              "text": "computer is a system",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "scene:4:300": {
+              "source": "scene",
+              "text": "If a person zorks a computer, the computer becomes online.",
+              "step": 4,
+              "phase": 0,
+              "rule": "retained_meaning",
+              "dependencies": [],
+              "input": "u4r1",
+              "interpretation": [
+                "source_only_learning",
+                "conditional_participant:computer",
+                "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+              ]
+            }
+          },
+          "actual_occurrence_verified": false,
+          "causal_law": false,
+          "committed": false
+        }
+      ],
+      "actual_events": 0
+    },
+    {
+      "reported_state": "online",
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 63,
+        "rounds_used": 0,
+        "open_questions": [
+          {
+            "id": "47687eacb05f0c9c40b5b6978bc41b3ef9044a2df60ec89ef3e0167d58a8c26d",
+            "revision": 11,
+            "kind": "action",
+            "question": "The reported outcome of zorked matches the documented effect. What prerequisites or other effects does the action have?",
+            "evidence": [
+              {
+                "input": "u3r1",
+                "step": 3,
+                "text": "I zorked it.",
+                "reason": "unknown_action:zorked"
+              }
+            ],
+            "targets": [
+              "d6498d1b36bf9f2b9595dabefc282fdf27adc4ad8b2d749f4f8f5560e9eb7fcf"
+            ],
+            "surface": "zorked",
+            "proposal": null,
+            "response": {
+              "evidence": "a description of the missing condition",
+              "definition": "zorked means <known action form>",
+              "observation": "an explicit observation about the original participant"
+            },
+            "scope": "described effects under a shared-sense assumption, not a verified occurrence",
+            "action_model": {
+              "surface": "zorked",
+              "roles": {
+                "object": {
+                  "type": "Ref",
+                  "name": "computer",
+                  "sort": "kind"
+                },
+                "subject": {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              },
+              "mode": "observational_hypothesis",
+              "status": "underdetermined",
+              "sample_count": 1,
+              "paired_samples": 1,
+              "independent_participants": false,
+              "outcomes": [
+                {
+                  "role": "object",
+                  "dimension": "online",
+                  "observations": 1,
+                  "all_paired_samples": true,
+                  "alternatives": [
+                    {
+                      "op": "assign",
+                      "value": true
+                    },
+                    {
+                      "op": "invert"
+                    }
+                  ]
+                }
+              ],
+              "effects": [],
+              "observations": [
+                {
+                  "action_trace": "scene:3:299",
+                  "participants": {
+                    "object": {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    },
+                    "subject": {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  },
+                  "complete_window": true,
+                  "ambiguous_window": false,
+                  "observations": [
+                    {
+                      "role": "object",
+                      "dimension": "online",
+                      "before": false,
+                      "after": true,
+                      "before_traces": [
+                        "scene:2:298"
+                      ],
+                      "after_traces": [
+                        "scene:4:300"
+                      ]
+                    }
+                  ],
+                  "source_trace": {
+                    "scene:4:300": {
+                      "source": "scene",
+                      "text": "It is online.",
+                      "step": 4,
+                      "phase": 0,
+                      "rule": "source_meaning",
+                      "dependencies": [],
+                      "input": "u4r1",
+                      "interpretation": [
+                        "discourse:it"
+                      ]
+                    },
+                    "scene:2:298": {
+                      "source": "scene",
+                      "text": "My computer is offline.",
+                      "step": 2,
+                      "phase": 0,
+                      "rule": "source_meaning",
+                      "dependencies": [],
+                      "input": "u2r1",
+                      "interpretation": [
+                        "discourse:i",
+                        "possession:scene:1:297"
+                      ]
+                    },
+                    "scene:1:294": {
+                      "source": "scene",
+                      "text": "I have a computer.",
+                      "step": 1,
+                      "phase": 0,
+                      "rule": "introduce_entity",
+                      "dependencies": [],
+                      "input": "u1r1",
+                      "interpretation": []
+                    },
+                    "scene:1:296": {
+                      "source": "scene",
+                      "text": "I have a computer.",
+                      "step": 1,
+                      "phase": 0,
+                      "rule": "introduce_entity",
+                      "dependencies": [],
+                      "input": "u1r1",
+                      "interpretation": [
+                        "discourse:i"
+                      ]
+                    },
+                    "scene:3:299": {
+                      "source": "scene",
+                      "text": "I zorked it.",
+                      "step": 3,
+                      "phase": 0,
+                      "rule": "retained_meaning",
+                      "dependencies": [],
+                      "input": "u3r1",
+                      "interpretation": [
+                        "discourse:i",
+                        "discourse:it",
+                        "discourse:it:matrix_focus:u2r1:scene:u1r1:s1:e3",
+                        "retained:0ea2e4d2e7f9518dfcd1824f15ce2888be4cbb02b74c44838a4ad6c8eb3cb942"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "rehearsal_ready": false,
+              "lexically_resolved": false,
+              "candidate_contracts": [],
+              "scope": "local observed association; bounded assignment/inversion/addition/multiplication/rate families; causation and complete footprint unestablished",
+              "question": "What happens to the object's online when its starting value differs?",
+              "id": "e09dad9a0f3dc7fa7a475fe8b3fb65939671850d1a1bdc8fc8ccb365637919df"
+            },
+            "behavior_comparison": {
+              "surface": "zorked",
+              "input": "u3r1",
+              "report_trace": "scene:3:299",
+              "status": "consistent",
+              "roles": {
+                "object": {
+                  "type": "Ref",
+                  "name": "computer",
+                  "sort": "kind"
+                },
+                "subject": {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              },
+              "checks": [
+                {
+                  "role": "object",
+                  "dimension": "online",
+                  "expected": [
+                    {
+                      "value": true,
+                      "sources": [
+                        "scene:5:301"
+                      ]
+                    }
+                  ],
+                  "before": false,
+                  "after": true,
+                  "observation_traces": [
+                    "scene:2:298",
+                    "scene:4:300"
+                  ],
+                  "status": "consistent"
+                }
+              ],
+              "source_forms": [
+                "zorks"
+              ],
+              "form_scope": "regular_form_candidate",
+              "source_trace": {
+                "seed:isa:physical:entity": {
+                  "source": "core_seed",
+                  "text": "physical is a entity",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:person:physical": {
+                  "source": "core_seed",
+                  "text": "person is a physical",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:agent:entity": {
+                  "source": "core_seed",
+                  "text": "agent is a entity",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:system:agent": {
+                  "source": "core_seed",
+                  "text": "system is a agent",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:computer:system": {
+                  "source": "core_seed",
+                  "text": "computer is a system",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "scene:5:301": {
+                  "source": "scene",
+                  "text": "If a person zorks a computer, the computer becomes online.",
+                  "step": 5,
+                  "phase": 0,
+                  "rule": "retained_meaning",
+                  "dependencies": [],
+                  "input": "u5r1",
+                  "interpretation": [
+                    "source_only_learning",
+                    "conditional_participant:computer",
+                    "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+                  ]
+                }
+              },
+              "actual_occurrence_verified": false,
+              "causal_law": false,
+              "committed": false
+            },
+            "context": {
+              "speaker": "customer",
+              "addressee": "helper"
+            }
+          },
+          {
+            "id": "3345d991665cb6efc18eacaafd78758a308775316d9fe61e76d088e32771ace6",
+            "revision": 11,
+            "kind": "action",
+            "question": "The described effects of zorks are retained. What other states or resources change, or what must be true beforehand?",
+            "evidence": [
+              {
+                "input": "u5r1",
+                "step": 5,
+                "text": "If a person zorks a computer, the computer becomes online.",
+                "reason": "unknown_action:zorks"
+              }
+            ],
+            "targets": [
+              "e217880216199827ecfac2fefa74bf30342a0d5864c3e250fd3303de429dd2ff"
+            ],
+            "surface": "zorks",
+            "proposal": null,
+            "response": {
+              "evidence": "an additional description of the action, its prerequisites or effects",
+              "definition": "zorks means <known action form>"
+            },
+            "scope": "role-bound partial action meaning",
+            "action_model": {
+              "surface": "zorks",
+              "roles": {
+                "object": {
+                  "type": "Ref",
+                  "name": "computer",
+                  "sort": "kind"
+                },
+                "subject": {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              },
+              "status": "partially_grounded",
+              "models": [
+                {
+                  "id": "scene:5:301",
+                  "meaning": {
+                    "type": "Form",
+                    "op": "if",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "unresolved_action",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "surface",
+                            "zorks"
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "acquire_state",
+                        "roles": [
+                          [
+                            "condition",
+                            {
+                              "type": "Atom",
+                              "predicate": "state",
+                              "roles": [
+                                [
+                                  "dimension",
+                                  "online"
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "computer",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "value",
+                                  true
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "mode": "transition",
+                  "outcomes": [
+                    [
+                      {
+                        "type": "Ref",
+                        "name": "computer",
+                        "sort": "kind"
+                      },
+                      "online",
+                      true
+                    ]
+                  ],
+                  "source_trace": {
+                    "seed:isa:physical:entity": {
+                      "source": "core_seed",
+                      "text": "physical is a entity",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:person:physical": {
+                      "source": "core_seed",
+                      "text": "person is a physical",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:agent:entity": {
+                      "source": "core_seed",
+                      "text": "agent is a entity",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:system:agent": {
+                      "source": "core_seed",
+                      "text": "system is a agent",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:computer:system": {
+                      "source": "core_seed",
+                      "text": "computer is a system",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "scene:5:301": {
+                      "source": "scene",
+                      "text": "If a person zorks a computer, the computer becomes online.",
+                      "step": 5,
+                      "phase": 0,
+                      "rule": "retained_meaning",
+                      "dependencies": [],
+                      "input": "u5r1",
+                      "interpretation": [
+                        "source_only_learning",
+                        "conditional_participant:computer",
+                        "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "candidate_contracts": [],
+              "lexically_resolved": false,
+              "scope": "exact role categories; shared sense across sources is a hypothesis"
+            }
+          }
+        ],
+        "status": "open",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [],
+        "action_models": [
+          {
+            "kind": "external_action_model",
+            "text": "If a person zorks a computer, the computer becomes online.",
+            "external_source": {
+              "document": "authored:manual",
+              "sha256": "b0a7d2358245754e08a71f6c76af8224018939a2091cd97fef138760bc0d81be",
+              "unit": 1
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "if",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "computer",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "zorks"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "acquire_state",
+                  "roles": [
+                    [
+                      "condition",
+                      {
+                        "type": "Atom",
+                        "predicate": "state",
+                        "roles": [
+                          [
+                            "dimension",
+                            "online"
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "value",
+                            true
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "computer",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          }
+        ],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "authored:manual",
+              "sha256": "b0a7d2358245754e08a71f6c76af8224018939a2091cd97fef138760bc0d81be",
+              "unit": 1
+            },
+            "result": "admitted_action_model",
+            "detail": {
+              "action_hint": "zorks"
+            }
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [
+          "zorked",
+          "zorks"
+        ],
+        "topics": [
+          "computer"
+        ]
+      },
+      "rehearsal": {
+        "mode": "hypothetical",
+        "committed": false,
+        "actual_occurrence": false,
+        "status": "underdetermined",
+        "source_step": 5,
+        "participants": [
+          {
+            "participant": {
+              "type": "Ref",
+              "name": "a",
+              "sort": "entity"
+            },
+            "kind": {
+              "type": "Ref",
+              "name": "person",
+              "sort": "kind"
+            },
+            "kind_evidence": [
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity"
+            ]
+          },
+          {
+            "participant": {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "kind": {
+              "type": "Ref",
+              "name": "computer",
+              "sort": "kind"
+            },
+            "kind_evidence": [
+              "seed:isa:computer:system",
+              "seed:isa:system:agent",
+              "seed:isa:agent:entity"
+            ]
+          }
+        ],
+        "initial": [
+          [
+            {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "online",
+            false,
+            "assumption:state:1"
+          ]
+        ],
+        "steps": [
+          {
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "b",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "a",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorks"
+                ]
+              ]
+            },
+            "status": "underdetermined",
+            "actual_occurrence": false,
+            "committed": false,
+            "complete": false,
+            "mode": "described_action",
+            "evaluated_effects": [
+              [
+                {
+                  "type": "Ref",
+                  "name": "b",
+                  "sort": "entity"
+                },
+                "online",
+                true,
+                "prediction:described_action"
+              ]
+            ],
+            "conditional_conclusions": [],
+            "source_models": [
+              {
+                "model": "scene:5:301",
+                "meaning": {
+                  "type": "Form",
+                  "op": "if",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "unresolved_action",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "computer",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "surface",
+                          "zorks"
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "acquire_state",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "online"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "computer",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "value",
+                                true
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "computer",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                },
+                "binding": [
+                  [
+                    {
+                      "type": "Ref",
+                      "name": "computer",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "b",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "Ref",
+                      "name": "person",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "a",
+                      "sort": "entity"
+                    }
+                  ]
+                ],
+                "proof": [
+                  {
+                    "type": "Proof",
+                    "conclusion": {
+                      "type": "Atom",
+                      "predicate": "acquire_state",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "online"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "b",
+                                  "sort": "entity"
+                                }
+                              ],
+                              [
+                                "value",
+                                true
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "b",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    },
+                    "rule": "rule",
+                    "premises": [
+                      {
+                        "type": "Proof",
+                        "conclusion": {
+                          "type": "Form",
+                          "op": "if",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "unresolved_action",
+                              "roles": [
+                                [
+                                  "object",
+                                  {
+                                    "type": "Ref",
+                                    "name": "b",
+                                    "sort": "entity"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "a",
+                                    "sort": "entity"
+                                  }
+                                ],
+                                [
+                                  "surface",
+                                  "zorks"
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "acquire_state",
+                              "roles": [
+                                [
+                                  "condition",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "state",
+                                    "roles": [
+                                      [
+                                        "dimension",
+                                        "online"
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "b",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "value",
+                                        true
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "b",
+                                    "sort": "entity"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        },
+                        "rule": "source",
+                        "premises": [],
+                        "roots": [
+                          "scene:5:301"
+                        ]
+                      },
+                      {
+                        "type": "Proof",
+                        "conclusion": {
+                          "type": "Atom",
+                          "predicate": "unresolved_action",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "b",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "a",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "zorks"
+                            ]
+                          ]
+                        },
+                        "rule": "source",
+                        "premises": [],
+                        "roots": [
+                          "open-action:assumption"
+                        ]
+                      }
+                    ],
+                    "roots": [
+                      "open-action:assumption",
+                      "scene:5:301"
+                    ]
+                  }
+                ],
+                "proof_verified": true,
+                "proof_status": "supported",
+                "source_trace": {
+                  "seed:isa:physical:entity": {
+                    "source": "core_seed",
+                    "text": "physical is a entity",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:person:physical": {
+                    "source": "core_seed",
+                    "text": "person is a physical",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:agent:entity": {
+                    "source": "core_seed",
+                    "text": "agent is a entity",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:system:agent": {
+                    "source": "core_seed",
+                    "text": "system is a agent",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:computer:system": {
+                    "source": "core_seed",
+                    "text": "computer is a system",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "scene:5:301": {
+                    "source": "scene",
+                    "text": "If a person zorks a computer, the computer becomes online.",
+                    "step": 5,
+                    "phase": 0,
+                    "rule": "retained_meaning",
+                    "dependencies": [],
+                    "input": "u5r1",
+                    "interpretation": [
+                      "source_only_learning",
+                      "conditional_participant:computer",
+                      "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+                    ]
+                  }
+                }
+              }
+            ],
+            "effect_gap": "unmodeled_action_footprint",
+            "assumption_scope": "explicit hypothetical occurrence; matching sources are applied under a shared-sense assumption, not lexical equivalence",
+            "modeled_status": "compatible",
+            "question": "What other states or resources can this action change?",
+            "step": 1
+          }
+        ],
+        "requested_steps": 1,
+        "completed_steps": 0,
+        "state": [
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "dimension": "online",
+            "value": true,
+            "basis": "prediction:step:1"
+          }
+        ],
+        "uncertain_addresses": [
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "a",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e1",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e2",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e3",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "surface": "zorked",
+          "input": "u3r1",
+          "report_trace": "scene:3:299",
+          "status": "consistent",
+          "roles": {
+            "object": {
+              "type": "Ref",
+              "name": "computer",
+              "sort": "kind"
+            },
+            "subject": {
+              "type": "Ref",
+              "name": "person",
+              "sort": "kind"
+            }
+          },
+          "checks": [
+            {
+              "role": "object",
+              "dimension": "online",
+              "expected": [
+                {
+                  "value": true,
+                  "sources": [
+                    "scene:5:301"
+                  ]
+                }
+              ],
+              "before": false,
+              "after": true,
+              "observation_traces": [
+                "scene:2:298",
+                "scene:4:300"
+              ],
+              "status": "consistent"
+            }
+          ],
+          "source_forms": [
+            "zorks"
+          ],
+          "form_scope": "regular_form_candidate",
+          "source_trace": {
+            "seed:isa:physical:entity": {
+              "source": "core_seed",
+              "text": "physical is a entity",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:person:physical": {
+              "source": "core_seed",
+              "text": "person is a physical",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:agent:entity": {
+              "source": "core_seed",
+              "text": "agent is a entity",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:system:agent": {
+              "source": "core_seed",
+              "text": "system is a agent",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:computer:system": {
+              "source": "core_seed",
+              "text": "computer is a system",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "scene:5:301": {
+              "source": "scene",
+              "text": "If a person zorks a computer, the computer becomes online.",
+              "step": 5,
+              "phase": 0,
+              "rule": "retained_meaning",
+              "dependencies": [],
+              "input": "u5r1",
+              "interpretation": [
+                "source_only_learning",
+                "conditional_participant:computer",
+                "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+              ]
+            }
+          },
+          "actual_occurrence_verified": false,
+          "causal_law": false,
+          "committed": false
+        }
+      ],
+      "actual_events": 0
+    },
+    {
+      "reported_state": "offline",
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 63,
+        "rounds_used": 0,
+        "open_questions": [
+          {
+            "id": "47687eacb05f0c9c40b5b6978bc41b3ef9044a2df60ec89ef3e0167d58a8c26d",
+            "revision": 11,
+            "kind": "action",
+            "question": "The reported outcome of zorked conflicts with the documented expectations. Does it mean the same action here, and what condition explains the difference?",
+            "evidence": [
+              {
+                "input": "u3r1",
+                "step": 3,
+                "text": "I zorked it.",
+                "reason": "unknown_action:zorked"
+              }
+            ],
+            "targets": [
+              "d6498d1b36bf9f2b9595dabefc282fdf27adc4ad8b2d749f4f8f5560e9eb7fcf"
+            ],
+            "surface": "zorked",
+            "proposal": null,
+            "response": {
+              "definition": "zorked means <known action form>",
+              "evidence": "a description of the missing condition",
+              "observation": "an explicit observation about the original participant"
+            },
+            "scope": "described effects under a shared-sense assumption, not a verified occurrence",
+            "behavior_comparison": {
+              "surface": "zorked",
+              "input": "u3r1",
+              "report_trace": "scene:3:299",
+              "status": "discrepancy",
+              "roles": {
+                "object": {
+                  "type": "Ref",
+                  "name": "computer",
+                  "sort": "kind"
+                },
+                "subject": {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              },
+              "checks": [
+                {
+                  "role": "object",
+                  "dimension": "online",
+                  "expected": [
+                    {
+                      "value": true,
+                      "sources": [
+                        "scene:5:301"
+                      ]
+                    }
+                  ],
+                  "before": false,
+                  "after": false,
+                  "observation_traces": [
+                    "scene:2:298",
+                    "scene:4:300"
+                  ],
+                  "status": "discrepancy"
+                }
+              ],
+              "source_forms": [
+                "zorks"
+              ],
+              "form_scope": "regular_form_candidate",
+              "source_trace": {
+                "seed:isa:physical:entity": {
+                  "source": "core_seed",
+                  "text": "physical is a entity",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:person:physical": {
+                  "source": "core_seed",
+                  "text": "person is a physical",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:agent:entity": {
+                  "source": "core_seed",
+                  "text": "agent is a entity",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:system:agent": {
+                  "source": "core_seed",
+                  "text": "system is a agent",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "seed:isa:computer:system": {
+                  "source": "core_seed",
+                  "text": "computer is a system",
+                  "step": 0,
+                  "phase": 0,
+                  "rule": "seed_taxonomy",
+                  "dependencies": [],
+                  "input": "seed",
+                  "interpretation": []
+                },
+                "scene:5:301": {
+                  "source": "scene",
+                  "text": "If a person zorks a computer, the computer becomes online.",
+                  "step": 5,
+                  "phase": 0,
+                  "rule": "retained_meaning",
+                  "dependencies": [],
+                  "input": "u5r1",
+                  "interpretation": [
+                    "source_only_learning",
+                    "conditional_participant:computer",
+                    "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+                  ]
+                }
+              },
+              "actual_occurrence_verified": false,
+              "causal_law": false,
+              "committed": false
+            },
+            "context": {
+              "speaker": "customer",
+              "addressee": "helper"
+            }
+          },
+          {
+            "id": "3345d991665cb6efc18eacaafd78758a308775316d9fe61e76d088e32771ace6",
+            "revision": 11,
+            "kind": "action",
+            "question": "The described effects of zorks are retained. What other states or resources change, or what must be true beforehand?",
+            "evidence": [
+              {
+                "input": "u5r1",
+                "step": 5,
+                "text": "If a person zorks a computer, the computer becomes online.",
+                "reason": "unknown_action:zorks"
+              }
+            ],
+            "targets": [
+              "e217880216199827ecfac2fefa74bf30342a0d5864c3e250fd3303de429dd2ff"
+            ],
+            "surface": "zorks",
+            "proposal": null,
+            "response": {
+              "evidence": "an additional description of the action, its prerequisites or effects",
+              "definition": "zorks means <known action form>"
+            },
+            "scope": "role-bound partial action meaning",
+            "action_model": {
+              "surface": "zorks",
+              "roles": {
+                "object": {
+                  "type": "Ref",
+                  "name": "computer",
+                  "sort": "kind"
+                },
+                "subject": {
+                  "type": "Ref",
+                  "name": "person",
+                  "sort": "kind"
+                }
+              },
+              "status": "partially_grounded",
+              "models": [
+                {
+                  "id": "scene:5:301",
+                  "meaning": {
+                    "type": "Form",
+                    "op": "if",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "unresolved_action",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "surface",
+                            "zorks"
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "acquire_state",
+                        "roles": [
+                          [
+                            "condition",
+                            {
+                              "type": "Atom",
+                              "predicate": "state",
+                              "roles": [
+                                [
+                                  "dimension",
+                                  "online"
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "computer",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "value",
+                                  true
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "mode": "transition",
+                  "outcomes": [
+                    [
+                      {
+                        "type": "Ref",
+                        "name": "computer",
+                        "sort": "kind"
+                      },
+                      "online",
+                      true
+                    ]
+                  ],
+                  "source_trace": {
+                    "seed:isa:physical:entity": {
+                      "source": "core_seed",
+                      "text": "physical is a entity",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:person:physical": {
+                      "source": "core_seed",
+                      "text": "person is a physical",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:agent:entity": {
+                      "source": "core_seed",
+                      "text": "agent is a entity",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:system:agent": {
+                      "source": "core_seed",
+                      "text": "system is a agent",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:computer:system": {
+                      "source": "core_seed",
+                      "text": "computer is a system",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "scene:5:301": {
+                      "source": "scene",
+                      "text": "If a person zorks a computer, the computer becomes online.",
+                      "step": 5,
+                      "phase": 0,
+                      "rule": "retained_meaning",
+                      "dependencies": [],
+                      "input": "u5r1",
+                      "interpretation": [
+                        "source_only_learning",
+                        "conditional_participant:computer",
+                        "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "candidate_contracts": [],
+              "lexically_resolved": false,
+              "scope": "exact role categories; shared sense across sources is a hypothesis"
+            }
+          }
+        ],
+        "status": "open",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [],
+        "action_models": [
+          {
+            "kind": "external_action_model",
+            "text": "If a person zorks a computer, the computer becomes online.",
+            "external_source": {
+              "document": "authored:manual",
+              "sha256": "b0a7d2358245754e08a71f6c76af8224018939a2091cd97fef138760bc0d81be",
+              "unit": 1
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "if",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "unresolved_action",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "computer",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "surface",
+                      "zorks"
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "acquire_state",
+                  "roles": [
+                    [
+                      "condition",
+                      {
+                        "type": "Atom",
+                        "predicate": "state",
+                        "roles": [
+                          [
+                            "dimension",
+                            "online"
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "value",
+                            true
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "computer",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          }
+        ],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "authored:manual",
+              "sha256": "b0a7d2358245754e08a71f6c76af8224018939a2091cd97fef138760bc0d81be",
+              "unit": 1
+            },
+            "result": "admitted_action_model",
+            "detail": {
+              "action_hint": "zorks"
+            }
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [
+          "zorked",
+          "zorks"
+        ],
+        "topics": [
+          "computer"
+        ]
+      },
+      "rehearsal": {
+        "mode": "hypothetical",
+        "committed": false,
+        "actual_occurrence": false,
+        "status": "underdetermined",
+        "source_step": 5,
+        "participants": [
+          {
+            "participant": {
+              "type": "Ref",
+              "name": "a",
+              "sort": "entity"
+            },
+            "kind": {
+              "type": "Ref",
+              "name": "person",
+              "sort": "kind"
+            },
+            "kind_evidence": [
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity"
+            ]
+          },
+          {
+            "participant": {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "kind": {
+              "type": "Ref",
+              "name": "computer",
+              "sort": "kind"
+            },
+            "kind_evidence": [
+              "seed:isa:computer:system",
+              "seed:isa:system:agent",
+              "seed:isa:agent:entity"
+            ]
+          }
+        ],
+        "initial": [
+          [
+            {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "online",
+            false,
+            "assumption:state:1"
+          ]
+        ],
+        "steps": [
+          {
+            "meaning": {
+              "type": "Atom",
+              "predicate": "unresolved_action",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "b",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "a",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "surface",
+                  "zorks"
+                ]
+              ]
+            },
+            "status": "underdetermined",
+            "actual_occurrence": false,
+            "committed": false,
+            "complete": false,
+            "mode": "described_action",
+            "evaluated_effects": [
+              [
+                {
+                  "type": "Ref",
+                  "name": "b",
+                  "sort": "entity"
+                },
+                "online",
+                true,
+                "prediction:described_action"
+              ]
+            ],
+            "conditional_conclusions": [],
+            "source_models": [
+              {
+                "model": "scene:5:301",
+                "meaning": {
+                  "type": "Form",
+                  "op": "if",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "unresolved_action",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "computer",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "surface",
+                          "zorks"
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "acquire_state",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "online"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "computer",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "value",
+                                true
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "computer",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                },
+                "binding": [
+                  [
+                    {
+                      "type": "Ref",
+                      "name": "computer",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "b",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "Ref",
+                      "name": "person",
+                      "sort": "kind"
+                    },
+                    {
+                      "type": "Ref",
+                      "name": "a",
+                      "sort": "entity"
+                    }
+                  ]
+                ],
+                "proof": [
+                  {
+                    "type": "Proof",
+                    "conclusion": {
+                      "type": "Atom",
+                      "predicate": "acquire_state",
+                      "roles": [
+                        [
+                          "condition",
+                          {
+                            "type": "Atom",
+                            "predicate": "state",
+                            "roles": [
+                              [
+                                "dimension",
+                                "online"
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "b",
+                                  "sort": "entity"
+                                }
+                              ],
+                              [
+                                "value",
+                                true
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "b",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    },
+                    "rule": "rule",
+                    "premises": [
+                      {
+                        "type": "Proof",
+                        "conclusion": {
+                          "type": "Form",
+                          "op": "if",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "unresolved_action",
+                              "roles": [
+                                [
+                                  "object",
+                                  {
+                                    "type": "Ref",
+                                    "name": "b",
+                                    "sort": "entity"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "a",
+                                    "sort": "entity"
+                                  }
+                                ],
+                                [
+                                  "surface",
+                                  "zorks"
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "acquire_state",
+                              "roles": [
+                                [
+                                  "condition",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "state",
+                                    "roles": [
+                                      [
+                                        "dimension",
+                                        "online"
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "b",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "value",
+                                        true
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "b",
+                                    "sort": "entity"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        },
+                        "rule": "source",
+                        "premises": [],
+                        "roots": [
+                          "scene:5:301"
+                        ]
+                      },
+                      {
+                        "type": "Proof",
+                        "conclusion": {
+                          "type": "Atom",
+                          "predicate": "unresolved_action",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "b",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "a",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "surface",
+                              "zorks"
+                            ]
+                          ]
+                        },
+                        "rule": "source",
+                        "premises": [],
+                        "roots": [
+                          "open-action:assumption"
+                        ]
+                      }
+                    ],
+                    "roots": [
+                      "open-action:assumption",
+                      "scene:5:301"
+                    ]
+                  }
+                ],
+                "proof_verified": true,
+                "proof_status": "supported",
+                "source_trace": {
+                  "seed:isa:physical:entity": {
+                    "source": "core_seed",
+                    "text": "physical is a entity",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:person:physical": {
+                    "source": "core_seed",
+                    "text": "person is a physical",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:agent:entity": {
+                    "source": "core_seed",
+                    "text": "agent is a entity",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:system:agent": {
+                    "source": "core_seed",
+                    "text": "system is a agent",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "seed:isa:computer:system": {
+                    "source": "core_seed",
+                    "text": "computer is a system",
+                    "step": 0,
+                    "phase": 0,
+                    "rule": "seed_taxonomy",
+                    "dependencies": [],
+                    "input": "seed",
+                    "interpretation": []
+                  },
+                  "scene:5:301": {
+                    "source": "scene",
+                    "text": "If a person zorks a computer, the computer becomes online.",
+                    "step": 5,
+                    "phase": 0,
+                    "rule": "retained_meaning",
+                    "dependencies": [],
+                    "input": "u5r1",
+                    "interpretation": [
+                      "source_only_learning",
+                      "conditional_participant:computer",
+                      "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+                    ]
+                  }
+                }
+              }
+            ],
+            "effect_gap": "unmodeled_action_footprint",
+            "assumption_scope": "explicit hypothetical occurrence; matching sources are applied under a shared-sense assumption, not lexical equivalence",
+            "modeled_status": "compatible",
+            "question": "What other states or resources can this action change?",
+            "step": 1
+          }
+        ],
+        "requested_steps": 1,
+        "completed_steps": 0,
+        "state": [
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "dimension": "online",
+            "value": true,
+            "basis": "prediction:step:1"
+          }
+        ],
+        "uncertain_addresses": [
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "a",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "b",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e1",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e2",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          },
+          {
+            "subject": {
+              "type": "Ref",
+              "name": "scene:u1r1:s1:e3",
+              "sort": "entity"
+            },
+            "dimension": "*"
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "surface": "zorked",
+          "input": "u3r1",
+          "report_trace": "scene:3:299",
+          "status": "discrepancy",
+          "roles": {
+            "object": {
+              "type": "Ref",
+              "name": "computer",
+              "sort": "kind"
+            },
+            "subject": {
+              "type": "Ref",
+              "name": "person",
+              "sort": "kind"
+            }
+          },
+          "checks": [
+            {
+              "role": "object",
+              "dimension": "online",
+              "expected": [
+                {
+                  "value": true,
+                  "sources": [
+                    "scene:5:301"
+                  ]
+                }
+              ],
+              "before": false,
+              "after": false,
+              "observation_traces": [
+                "scene:2:298",
+                "scene:4:300"
+              ],
+              "status": "discrepancy"
+            }
+          ],
+          "source_forms": [
+            "zorks"
+          ],
+          "form_scope": "regular_form_candidate",
+          "source_trace": {
+            "seed:isa:physical:entity": {
+              "source": "core_seed",
+              "text": "physical is a entity",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:person:physical": {
+              "source": "core_seed",
+              "text": "person is a physical",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:agent:entity": {
+              "source": "core_seed",
+              "text": "agent is a entity",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:system:agent": {
+              "source": "core_seed",
+              "text": "system is a agent",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:computer:system": {
+              "source": "core_seed",
+              "text": "computer is a system",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "scene:5:301": {
+              "source": "scene",
+              "text": "If a person zorks a computer, the computer becomes online.",
+              "step": 5,
+              "phase": 0,
+              "rule": "retained_meaning",
+              "dependencies": [],
+              "input": "u5r1",
+              "interpretation": [
+                "source_only_learning",
+                "conditional_participant:computer",
+                "retained:4f65dafbf4f036f67ff4344b0f2f417d9e50295ed22c83297c69277e7e0206f3"
+              ]
+            }
+          },
+          "actual_occurrence_verified": false,
+          "causal_law": false,
+          "committed": false
+        }
+      ],
+      "actual_events": 0
+    }
+  ]
+}

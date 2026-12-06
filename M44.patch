@@ -1,0 +1,632 @@
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,24 @@
++# CEMM Grounded Nucleus — Milestone 44
++
++Reintegrates recovered native interaction identities into interpretation, preserves situated discourse across source-only learning, and continues explicit approved source collections across acquisition calls and reopen. Adds dependency-local role-evidence reuse in the existing recovery path. 294/294 tests passed; 3/3 new integration obligations (M43: 0/3). See `VALIDATION.md` for measured results, boundaries and limitations.
++
++```python
++from cemm_grounded import Engine
++with Engine(chronological=True) as e:
++    e.read('My printer is offline.', speaker='customer', addressee='helper')
++    r = e.acquire_support([{'id': 'manual', 'text':
++        'Restart your printer. Then check your zindle.'}],
++        topics=['printer'], source_scope='manuals')
++    assert r['document_targets']
++    r = e.acquire_support([{'id': 'definition', 'text':
++        'A zindle is a device.'}], source_scope='manuals')
++    assert len(r['descriptions']) == 1 and not r['document_gaps']
++```
++
++`source_scope` is explicit permission to resume the named collection, not global retention of all retrieved documents. `drop_support_scope` ends resumability but does not erase journal history or revoke admitted knowledge. Profile 44 requires replay of older journals. Native graph-driven long-range interpretation, general dependency-local updates and durable native checkpoints remain incomplete.
++
++## Previous documentation
++
+ # CEMM Grounded Nucleus — Milestone 42
+ 
+ Source-backed acquisition of incomplete action/consequence models, hypothetical simulation, and discrepancy-driven clarification. Reuses the existing native retained meaning, audit, temporal observation and learning lifecycle. No new seed bindings, dependencies or LLM calls. 278/278 regression tests passed. See `VALIDATION.md` for measured results and scope.
+--- a/VALIDATION.md
++++ b/VALIDATION.md
+@@ -1,71 +1,59 @@
+-# Milestone 43 — continuous source meaning and delayed native reference grounding
++# M44 — integrate recovered meanings with the existing native situation lifecycle
+ 
+-## Release and reproducibility
++## Reproducibility and scope
+ 
+-Based on the locally available M42 archive, preserving M42's consequence-based behavior acquisition. Profile `grounded-episode/43` requires replay of earlier journals. No new seed bindings, dependencies, LLM calls or external services. Python runtime: 13,063 → 13,265 lines (+202; +1.55%). Both seed JSON files are byte-identical to M42.
++Based on the actual M43 archive, preserving its seed and existing native graph, proof, event and transition architecture. Profile `grounded-episode/44` requires replay of older journals. No new seed entries, dependencies, LLM calls, networking, or separate asserted knowledge store. Python runtime 13,265 → 13,383 lines (+118, +0.89%).
+ 
+-- Full release regression: 288/288, 103.892 seconds (278 existing + 10 new). See `evaluation/test_results43_release.txt`.
+-- Focused regression: 10/10, 8.776 seconds. See `evaluation/test_results43_focused.txt`.
+-- Identical development evaluator: M42 1/9, M43 9/9 complete native obligations. See `evaluation/continuous_m42.json` and `evaluation/continuous_m43.json`.
+-- Integrated ten-turn authored support episode: M42 admits no modem function and no ordered plan; M43 acquires one function and one complete ordered plan, and transfers both into an independent episode. See `evaluation/episode_m42.json` and `evaluation/episode_m43.json`.
+-- Frozen general support diagnostic: 30/57 verified obligations, 24/24 problematic turns flagged with clarification questions, zero supported false controls. See `evaluation/support_assessment_m43.json`.
+-- Earlier published troubleshooting diagnostic: 0/3 fully acquired; all three maintain no situated effect. See `evaluation/procedures_m43.json`. M42's three fresh published behavior examples remain prior-version results, not newly rerun here.
++- Full release suite: **294/294** (288 existing + 6 new), 108.384 seconds, `evaluation/test_results44_release.txt`.
++- Existing continuity diagnostic: **9/9** (`evaluation/continuous_m44.json`).
++- New matched integration diagnostic: M43 **0/3**, M44 **3/3** (`evaluation/integration_m43.json`, `evaluation/integration_m44.json`).
++- Frozen support diagnostic: 30/57 verified obligations; 24/24 turns with unmet obligations have questions; 0 supported false controls. `evaluation/support_assessment_m44.json`.
++- Earlier published procedures: 0/3 fully acquired, all remain without unsupported situated effects (`evaluation/procedures_m44.json`).
+ 
+ ```sh
+ python -m unittest discover -s tests -v
+-PYTHONPATH=. python evaluation/continuous43.py /tmp/continuous43.json
+-PYTHONPATH=. python evaluation/continuous_episode43.py /tmp/episode43.json
+-PYTHONPATH=. python evaluation/support_assessment36.py /tmp/support43.json
+-PYTHONPATH=. python evaluation/procedures40.py /tmp/procedures43.json
+-sha256sum -c evaluation/runtime43.sha256
++PYTHONPATH=. python evaluation/situation_integration44.py /tmp/integration44.json
++PYTHONPATH=. python evaluation/continuous43.py /tmp/continuous44.json
++PYTHONPATH=. python evaluation/support_assessment36.py /tmp/support44.json
++PYTHONPATH=. python evaluation/procedures40.py /tmp/procedures44.json
++sha256sum -c evaluation/runtime44.sha256
+ ```
+ 
+-Run the same evaluation scripts with the M42 working directory and M42 runtime on `PYTHONPATH` for baseline comparison. The new corpora are authored development diagnostics, not statistically representative or blind. During development two test assertions initially confused the currently reached `steps` in a plan with total plan length; they were corrected to observe preceding actions and assert native full-graph equivalence, then the whole suite was rerun. The initial comparative evaluator also missed a function nested within `qualified` atoms; both versions were rerun with the same corrected evaluator.
++Run the new integration evaluator with the M43 runtime on PYTHONPATH from a directory outside the M44 package for baseline results. Both versions use the same proof obligations. The persistent-source test uses the new explicit source-scope option on M44 and ordinary two-call acquisition on M43; M43 has no equivalent retained collection. All new cases are authored development diagnostics, not a blind or representative external prose benchmark.
+ 
+-## Architectural changes
++## Three corrected integration boundaries
+ 
+-1. `external_learning.py`: select relevant documents, not isolated topic-matching sentences. Decode adjacent units in a source-local view of the existing native substrate, with instructional participant kinds and discourse focus retained. No customer identity, history, state or occurrences are authorized by a generic source. Context spans are replayable raw evidence; admission independently validates meaning in a clean portable-evidence world and in the receiving episode. Source identity, source-unit ordinal and digest remain attached. Import revalidates the graph; altered context that changes the graph is rejected. Digests are consistency checks, not external authentication.
+-2. `composition.py`: reuse `ordered_request()` for both inline and cross-unit explicit temporal continuations. The native `before` composition stays inside the request; conditional steps retain their guards. Do not publish every prefix of an explicit continuation as a separate completed plan. Unknown attachment scope, unresolved context or missing anchor remain gaps; do not widen a leading conditional by guess. Explicit source-candidate exhaustion generates diagnostics instead of silently omitting units.
+-3. `session.py`, `grounding.py`, `concepts.py`: keep a finite native role-binding frontier only for verified, nonchronological, unattributed ordinary descriptions, with original source and exact operand domains. Re-decode the whole original source under each exact binding before retaining it; reject scope erasure, occurrence, fresh witness, incomplete enumeration and nested source failure. The existing recovered-source projection can then use explicit positive type evidence and positive disjoint type witnesses to narrow alternatives. A unique positively grounded survivor is required, not just the absence of other candidates. Original and later evidence are included in native proof receipts. No event, state write or historical assertion is manufactured. Ambiguity remains if more than one candidate is viable or evidence is absent. Withdrawal and historical queries are checked.
+-4. `relational.py`: support reuse of the existing type graph for role checks. Within a recovery pass cache native type paths and type evidence by operand and expected role, without re-decoding historical sentences. This is bounded local recomputation, not a complete persistent dependency index.
++1. `situations.py`, `world.py`: already validated finite native binding recoveries now supply the original situation identity to the existing situation projection and demonstrative reference mechanism. Availability is determined by the latest required evidence step, not merely the original unresolved source. A later designation requires the original situation plus the resolving evidence. `World.projected` suppresses a direct dependent assertion if the referenced retained root is no longer recovered and includes all current resolving trace dependencies. Historical recovery uses the historical type graph and native role shape rather than current type compatibility for the supported bounded atomic-frame profile; frame/relation overlaps are conservatively excluded from that historical path. No occurrence, state write or arbitrary scoped child is promoted. Existing replay and transition audits remain in place. Only explicitly licensed demonstrative designation of a unique just-resolved atomic situation is covered, not general situation reference or recursive dependency propagation.
++2. `situations.py`, `acquisition.py`, `world.py`: consolidate the existing source-only step predicate previously used for observational windows. A validated documentation admission is not an intervening customer turn. Pronoun resolution can retain the last situated discourse anchor across these steps, but all original compatibility/competing-reference checks remain. Real situated claims, introductions, events, state writes, invalidations and unaccounted gaps block that transparency. This addresses a concrete loss of context caused by reading documentation mid-conversation. It does not remove the general last-clause boundary across arbitrary actual utterances.
++3. `session.py`: explicit durable `source_scope` option to `acquire_support`. A named approved collection retains raw documents and topics in the existing SQLite journal, allowing later acquired definitions to resolve previously blocked passages without resupplying the original document. Scope is opt-in and bounded: up to eight scopes, normal document count/size/unit budgets, and 32 topic names per collection. Changed contents under the same ID are rejected. No implicit reuse of another collection or extension of `seek_support` approval lists. Unadmitted documents are not exported as shared knowledge. `drop_support_scope` ends resumability of the collection but does not erase earlier append-only journal rows or retract already admitted knowledge. Resuming a collection re-authorizes processing of its retained documents; previously withdrawn claims could be reacquired if their documents remain approved. Full source revision/revocation propagation is not implemented. This retains raw inputs, not a durable universal native open-meaning graph; pending units still need decoding on resume.
+ 
+-## Comparative continuity diagnostic
++### Integrated proofs
+ 
+-| Case | M42 | M43 |
+-|---|---|---|
+-| Inline ordered request | 1 | 1 |
+-| Split ordered request | 0 | 1 |
+-| Explicit continuation across paragraphs | 0 | 1 |
+-| Three-step chain | 0 | 1 |
+-| Explicit conditional continuation | 0 | 1 |
+-| Unknown action, then definition | 0 | 1 |
+-| Unknown kind, then definition | 0 | 1 |
+-| Classification plus pronoun-referenced function | 0 | 1 |
+-| Late native reference discrimination | 0 | 1 |
+-| Total | 1/9 | 9/9 |
++- Original: Alex and Sam are unclassified entities; Target is a door; an ambiguous entity opens Target. Later Alex is classified as a door, Sam as a person. M43 supports the recovered interaction but cannot understand the subsequent designation “This is called a process.” M44 verifies the designation of the original retained interaction, including the original and both resolving sources, with no event/effect. A later contradictory classification removes present support, while a prior historical proof remains valid. Withdrawing the resolving source also removes support through replay. A two-person ambiguity remains unresolved.
++- Customer has an offline printer and computer, then reports checking the printer. Two unrelated source-only procedures are acquired; the customer reports “It is online.” M43 records an ambiguous reference. M44 binds to the printer, verifies its online state, leaves the computer offline, and records no gap. If an actual customer turn changes the context to the computer, the computer is updated instead. No source asserts the actual online outcome.
++- First call supplies “Restart your printer. Then check your zindle.” and leaves a category target. A second call provides only “A zindle is a device.” With the explicit persistent scope, the complete ordered procedure is acquired, including after closing/reopening the database. An unrelated source scope cannot access the earlier pending manual. This is retained source continuity, not unrestricted autonomous browsing.
+ 
+-Full graph equality and native proof verification are required, with the modem function additionally requiring verified category. No actual occurrence is created by source admission. The retrospective reference test rejects the alternative, refuses a proof at the earlier time, and includes later evidence in the verified proof.
++## P1: local role evidence reuse
+ 
+-## Integrated example
++`concepts.py:recovered_bindings` now retains a derived per-operand/expected-role cache keyed by exact positive reachable taxonomy paths, expected type ancestry, entity provenance/provisional status, disjointness contract and relevant negative classification evidence. Changes in reachable evidence invalidate the affected role; unrelated new assertions do not. The cached result contains native role evidence and a disjointness witness, not a fact, execution permission or selected interpretation. The source frontier is revalidated and final shape/compatibility still checked. Cache snapshots are replaced rather than mutated, may be shared by internal speculative forks, and are excluded from semantic branch-equivalence comparisons. Independent reconstruction recomputes the evidence. `World.fork` also shares recursively immutable native assertion/claim nodes and immutable occurrence records in internal branches; mutable collections/entities are still independent and ordinary public deepcopy semantics are unchanged.
+ 
+-Authored two-paragraph document:
++Role-check call counts with one fixed, three-role frontier (same instrumented evaluator, 15 passes per unrelated-history size):
+ 
+-> A modem is a device. It is used to connect a computer to a network.
+->
+-> Restart your modem. Then if it is offline, check it. Then restart it.
++| Unrelated assertions | M43 checks/pass | M44 first pass | M44 subsequent passes | M43 median ms | M44 median ms |
++|---:|---:|---:|---:|---:|---:|
++| 0 | 3 | 3 | 0 | 2.477 | 2.401 |
++| 8 | 3 | 0 | 0 | 2.714 | 2.498 |
++| 32 | 3 | 0 | 0 | 3.334 | 2.868 |
++| 64 | 3 | 0 | 0 | 3.802 | 3.291 |
+ 
+-A customer reports ownership, offline state, and desired online state (turns 1–3). M43 learns the two dependent descriptions and the category without creating a customer state or occurrence. Across turns 4–10 it tracks restart, offline observation, check, offline observation, second restart, online observation and an unrelated computer. The progress status sequence is `candidate`, `needs_observation`, `candidate`, `candidate`, `candidate`, `needs_observation`, `goal_met`, `goal_met` (including the state immediately after source acquisition). M42 creates no complete plan and does not acquire the function; its empty document-gap result is a silent omission, not successful comprehension. Independent import starts with no episode entities, events or history. M43 recognizes the same procedure in the independent episode. The scenario tests continuity and goal evaluation, not autonomous language realization, product-domain correctness, or proof of causal efficacy.
++After a relevant contradiction M44 rechecks one operand and reuses two; subsequent passes check none and recovery remains blocked. The focused tests also show two checks after two relevant type additions, one reused role, cache/cold equivalence, isolated forks, restart and withdrawal. Timings are single local diagnostics including Python mock overhead and global graph scans (release test process may have overlapped; not rigorous wall-clock benchmark). They show reduced expensive role-evidence evaluation, not constant-time inference or a complete dependency-index implementation.
+ 
+-## Exact P0/P1 status and remaining architecture
++## Remaining P0/P1 gaps
+ 
+-| Priority | Status |
+-|---|---|
+-| Unified reading/document/dialogue context | Partial: same native decoder/terms and temporal composition; source admission still has a separate bounded projection; no single fully unified open situation lifecycle |
+-| Source-local sentence and paragraph context | Demonstrated on contiguous supported spans, explicit continuations, up to eight preceding units and 16,384 combined characters |
+-| First-class unresolved meaning | Partial: existing concept fragments plus newly retained finite atomic role alternatives; unresolved scope/verb and failed decoder graphs not universally computational operands |
+-| Retrospective native convergence | Demonstrated for finite non-occurring role bindings and category/action learning in the same acquisition run; unrestricted temporal/causal/chronological resolution remains outstanding |
+-| Proposition scope and identity | Improved for explicit sequences, conditional guards, possession and historical/proof boundary controls; arbitrary cross-sentence quantifiers, implicit ordering, branching, exceptions and modal scopes remain unproven |
+-| Comprehension vs assertion/effect | Bounded source validation and recovered-source projection preserve this distinction; no general proof for all meanings |
+-| P1 dependency-local recomputation | Partial: reuses native graph and operand caches within a recovery pass, retries blocked document units; source spans and existing journal replay can still re-decode earlier inputs. Recovery scans open gaps. No durable reverse-dependency index, complete invalidation, or asymptotic speedup benchmark |
++- Active situation integration is bounded: recovered atomic interactions now have stable situation identities and participate in demonstrative resolution, and source-only reads no longer break situated references. The general decoder still has separate clause-local context and no complete native graph-driven long-range interpretation mechanism.
++- Existing retained fragments and finite binding frontiers survive source replay, but unresolved force, attachment, causal/temporal scope and arbitrary alternatives are not universally first-class persistent graphs. No full unified convergence lifecycle yet.
++- Source-local persistence stores raw documents and topics. Reprocessing a named collection can reread previously seen source spans; it does not durably store universal pending native graphs. Source revision and permission revocation need further work. Avoid treating retained raw data as an asserted source fact.
++- Derived role cache still scans retained gaps, rebuilds a type graph and calculates dependency signatures. It is not a reverse-dependency index, does not cover general predicates or transitive dependent meanings, and is not a validated persistent semantic checkpoint. Whole-world copy and historical journal replay remain for numerous operations.
++- Maintain separate scope for comprehension, assertion and effects. The reported protections cover the supported native profiles, not all forms of prose. Broader published support comprehension is unchanged.
+ 
+-Remaining work should remove the boundary between source-span decoding and a persistent open situation, not add more special-purpose syntax handlers. Persist all document units and their open native graphs, including unresolved scopes and candidates; allow later learning to revisit relevant pending source regions across calls without resupplying the original corpus. Current document-gap receipts are returned to the host, not durably registered as a document working set. Context is bounded and stops at an unresolved chain, with no full long-range active situation memory. The explicit `Then` composition is a deliberately narrow language adapter and not a general discourse model. Standalone and contextual competing meanings are rejected rather than jointly resolved. Category and behavioral model source admission remain single-unit in their existing paths. Extend the existing retained meaning and proof lifecycle with a reverse dependency index over entity identities, roles, kinds, scope and evidence; propagate invalidation on addition, retraction or contradiction and preserve verified history. Measure affected nodes, semantic work units, and latency as unrelated context grows, while holding the dependent graph fixed. Only then claim P1 completion. General support comprehension remains 30/57; the earlier published procedures remain 0/3. No claim of unrestricted comprehension, generalized autonomous source acquisition or production-grade isolation.
++The next foundational work should extend the existing retained native graph lifecycle to general unresolved root/operand/scope constraints, then index their reverse dependencies and validate incremental updates against full replay. It should not add a new situation store or separate parser.
+--- a/cemm_grounded/acquisition.py
++++ b/cemm_grounded/acquisition.py
+@@ -242,12 +242,8 @@
+     # Validated documentation admission is not an event in the customer
+     # episode. It may intervene between a reported action and the answer to
+     # an observation question; do not make that answer temporally unusable.
+-    conceptual={t.step for t in world.traces.values() if 'source_only_learning' in t.interpretation and t.rule in {'source_meaning','retained_meaning'}}
+-    conceptual-={e.step for e in world.events}
+-    conceptual-={world.traces[e.introduction].step for e in world.entities.values()}
+-    conceptual-={step for rows in (*world.history.values(),*world.invalidations.values()) for step,*_ in rows}
+-    conceptual-={world.traces[t].step for t in world.claims if 'source_only_learning' not in world.traces[t].interpretation}
+-    conceptual-={g['step'] for g in world.gaps if 'source_only_learning' not in getattr(world.traces.get(g['detail'].get('retained_trace')),'interpretation',())}
++    from .situations import source_only_steps
++    conceptual=source_only_steps(world)
+     def window(step,direction,participants):
+         values=defaultdict(dict);steps=0
+         for i in range(step+direction,world.step+1 if direction>0 else 0,direction):
+--- a/cemm_grounded/concepts.py
++++ b/cemm_grounded/concepts.py
+@@ -1281,47 +1281,79 @@
+     return {**detail,'retained_trace':tr}
+ 
+ 
+-def recovered_bindings(world,at):
+-    """Reevaluate only the retained role operands against explicit type evidence.
+-
+-    A unique positively grounded survivor and a proven disjoint role in every
+-    rejected alternative are required. Unknown/contradictory types stay open.
+-    No events, state writes, or new source claims are made by this projection.
++def recovered_bindings(world,at,*,metrics=None):
++    """Reevaluate finite native role frontiers against explicit type evidence.
++
++    Role evidence is cached by its exact reachable taxonomy and signed evidence,
++    not by the sentence, clock or global revision. New unrelated evidence cannot
++    invalidate the operand; changed ancestry, contradiction and provenance can.
++    The cache contains no asserted meaning, and replay independently rebuilds it.
+     """
+     from .relational import kind_evidence
+-    from .transitions import role_types
+-    graph=None;typed={};path_cache={}
++    from .transitions import role_types,role_shape
++    graph=None;typed={};path_cache={};negative={}
++    prior=getattr(world,'_derived_binding_cache',{});updated={}
++    if metrics is not None:metrics.update(frontiers=0,role_checks=0,reused_roles=0)
+     for gap in world.gaps:
+         tr=gap['detail'].get('retained_trace')
+         if gap['step']>at or not tr or world.traces[tr].rule!='retained_binding':continue
+         nodes=binding_alternatives(world,gap['detail'],gap['step'])
+         if not nodes:continue
+-        if graph is None:graph=world.kind_edges(at)
+-        types=role_types(world.seed['frames'][nodes[0].predicate]);live=[];evidence=[];later=False
++        if metrics is not None:metrics['frontiers']+=1
++        if graph is None:
++            graph=world.kind_edges(at)
++            for t,n,trace in world.assertions:
++                if t>at or not isinstance(n,Form) or n.op!='not':continue
++                body=n.args[0]
++                if isinstance(body,Atom) and body.predicate=='isa':
++                    roles=dict(body.roles);negative.setdefault(roles.get('subject'),[]).append((roles.get('kind'),trace))
++        def paths(ref):
++            if ref not in path_cache:path_cache[ref]=world.type_paths(ref,at,graph)
++            return path_cache[ref]
++        def evidence(ref,expected):
++            key=(ref,expected)
++            if key in typed:return typed[key]
++            p=paths(ref);target=Ref(expected,'kind');wanted=paths(target)
++            ent=world.entities[ref];intro=world.traces[ent.introduction]
++            # The positive paths contain the exact selected source receipts.
++            # Signed evidence about any reachable ancestor can dispute them.
++            relevant=tuple((r,tuple(negative[r])) for r in (ref,*p) if r in negative)
++            signature=(tuple(p.items()),tuple(wanted.items()),ent.provisional,ent.introduction,intro.step,
++                       intro.step<=at,tuple(tuple(x) for x in world.seed['disjoint']),relevant)
++            cached=prior.get(key)
++            if cached is not None and cached[0]==signature:
++                result=cached[1]
++                if metrics is not None:metrics['reused_roles']+=1
++            else:
++                status,proof=kind_evidence(world,ref,expected,at,graph=graph);witness=()
++                if status is False and target not in p and not any(kind in p for _,rows in relevant for kind,_ in rows):
++                    names={expected}|{r.name for r in wanted}
++                    witness=next((chain for r,chain in p.items() if chain and any((a==r.name and b in names) or (b==r.name and a in names) for a,b in world.seed['disjoint'])),())
++                result=(status,proof,witness)
++                if metrics is not None:metrics['role_checks']+=1
++            updated[key]=(signature,result);typed[key]=result
++            return result
++        spec=world.seed['frames'][nodes[0].predicate];types=role_types(spec);live=[];proofs=[];later=False
+         for node in nodes:
+             rejected=False;proven=True;deps=[]
+             for role,ref in node.roles:
+-                expected=types[role];key=(ref,expected)
+-                if key not in typed:typed[key]=kind_evidence(world,ref,expected,at,graph=graph)
+-                status,proof=typed[key]
+-                if ref not in path_cache:path_cache[ref]=world.type_paths(ref,at,graph)
+-                paths=path_cache[ref];target=Ref(expected,'kind')
+-                if status is True:
+-                    deps.extend(proof);continue
++                status,proof,witness=evidence(ref,types[role])
++                if status is True:deps.extend(proof);continue
+                 proven=False
+-                if status is not False or target in paths:continue
+-                wanted={expected}|{r.name for r in world.type_paths(target,at,graph)}
+-                witnesses=[p for r,p in paths.items() if any((a==r.name and b in wanted) or (b==r.name and a in wanted) for a,b in world.seed['disjoint'])]
+-                # Do not use inconsistent negative classifications to reject a
+-                # candidate; the positive disjoint witness must itself be sound.
+-                witnesses=[p for p in witnesses if p and not any(isinstance(n,Form) and n.op=='not' and isinstance(n.args[0],Atom) and n.args[0].predicate=='isa' and dict(n.args[0].roles).get('subject')==ref and dict(n.args[0].roles).get('kind') in paths for t,n,_ in world.assertions if t<=at)]
+-                if witnesses:
+-                    rejected=True;deps.extend(witnesses[0]);later|=any(world.traces[k].step>gap['step'] for k in witnesses[0]);break
+-            evidence.extend(deps)
++                if witness:
++                    rejected=True;deps.extend(witness);later|=any(world.traces[k].step>gap['step'] for k in witness);break
++            proofs.extend(deps)
+             if not rejected:live.append((node,proven))
+-        if len(live)==1 and live[0][1] and later and constraints(world,live[0][0]):
+-            node=live[0][0]
+-            yield tr,node,[node],tuple(dict.fromkeys((tr,*evidence)))
++        if len(live)==1 and live[0][1] and later:
++            node=live[0][0];roles=dict(node.roles)
++            # Historical narrowing uses historical positive role evidence above;
++            # never let a later classification rewrite that historical result.
++            # The bounded atomic-frame profile has only exact entity operands.
++            valid=constraints(world,node) if at==world.step else (node.predicate not in world.seed.get('relations',{}) and role_shape(spec,roles) and all(roles[a]!=roles[b] for a,b in spec.get('distinct',()) if a in roles and b in roles))
++            if valid:yield tr,node,[node],tuple(dict.fromkeys((tr,*proofs)))
++    # Replace, never mutate: speculative forks may share this derived snapshot.
++    world._derived_binding_cache=updated
++
+ 
+ def recovered_sources(world, at=None):
+     """Reconsider unresolved conceptual relations against current evidence.
+--- a/cemm_grounded/grounding.py
++++ b/cemm_grounded/grounding.py
+@@ -59,7 +59,7 @@
+         # Compare the entire semantic world, excluding diagnostic observations.
+         return {k:(frozenset(v) if k=='interpretation_refs' else v)
+                 for k,v in trial.__dict__.items()
+-                if not k.startswith(('decoding_','_decode_')) and k not in {'diagnostics','trace_limit'}}
++                if not k.startswith(('decoding_','_decode_','_derived_')) and k not in {'diagnostics','trace_limit'}}
+     first=commitments(candidates[0][2])
+     def same(trial):
+         other=commitments(trial)
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/43'
++    PROFILE = 'grounded-episode/44'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+@@ -32,6 +32,7 @@
+         self.seq = 0
+         self.records = []
+         self.questions = {}
++        self.support_scopes = {}
+         self.confirmations = {}
+         self.modal_senses = {}
+         self.lessons = {}
+@@ -92,6 +93,8 @@
+         elif op=='native_unbind':
+             self.native_words.pop(data['surface'],None);self.cursor=0
+         elif op=='append': self.records.extend(data)
++        elif op=='support_scope':self.support_scopes[data['scope']]=data
++        elif op=='drop_support_scope':self.support_scopes.pop(data['scope'],None)
+         elif op=='source_knowledge':
+             self.definitions.update({v['surface']:v for v in data['definitions']})
+             self.records.extend(data['records']);self._rebuild_seed();self.cursor=0
+@@ -684,9 +687,41 @@
+         from .external_learning import acquire
+         return acquire(self,documents,max_rounds=max_rounds,max_candidates=max_candidates)
+ 
+-    def acquire_support(self,documents,*,topics=None,max_rounds=8,max_candidates=64):
+-        from .external_learning import acquire_support
+-        return acquire_support(self,documents,topics=topics,max_rounds=max_rounds,max_candidates=max_candidates)
++    def acquire_support(self,documents,*,topics=None,max_rounds=8,max_candidates=64,source_scope=None):
++        """Continue a bounded, explicitly approved document collection if named.
++
++        Raw source evidence and topics survive independent acquisition calls and
++        reopen. Ordinary stateless calls and adapter approval lists stay isolated.
++        Unresolved source units are never admitted merely by being retained.
++        """
++        from .external_learning import acquire_support,document_units,_ready
++        if source_scope is None:return acquire_support(self,documents,topics=topics,max_rounds=max_rounds,max_candidates=max_candidates)
++        _ready(self);document_units(documents)
++        if not isinstance(source_scope,str) or not 0<len(source_scope)<=128:raise Gap('invalid_source_scope')
++        if source_scope not in self.support_scopes and len(self.support_scopes)>=8:raise Gap('source_scope_budget')
++        if type(max_rounds) is not int or not 0<=max_rounds<=32 or type(max_candidates) is not int or not 0<=max_candidates<=256:raise Gap('invalid_acquisition_budget')
++        prior=self.support_scopes.get(source_scope,{})
++        merged={d['id']:d for d in prior.get('documents',[])}
++        for d in documents:
++            if d['id'] in merged and d!=merged[d['id']]:raise Gap('retained_source_changed')
++            merged[d['id']]=d
++        docs=list(merged.values());document_units(docs)
++        if topics is None:topics=prior.get('topics')
++        if topics is None:topics=sorted({ent.kind for ent in self.w.entities.values() if ent.display is None and ent.kind!='person'} | {q['subject']['name'] for q in self.clarifications(limit=self.MAX_UNITS) if q['kind']=='category'})
++        if not isinstance(topics,(tuple,list)) or len(topics)>32 or any(not isinstance(t,str) or not 0<len(t)<=128 for t in topics):raise Gap('invalid_learning_topics')
++        topics=list(dict.fromkeys([*prior.get('topics',[]),*topics]))
++        if len(topics)>32:raise Gap('invalid_learning_topics')
++        row={'scope':source_scope,'documents':docs,'topics':topics}
++        if row!=prior:self._append('support_scope',row)
++        result=acquire_support(self,docs,topics=topics,max_rounds=max_rounds,max_candidates=max_candidates)
++        return {**result,'source_scope':source_scope,'retained_documents':len(docs)}
++
++    def drop_support_scope(self,source_scope):
++        """Stop resuming a source collection; admitted evidence stays separate."""
++        from .external_learning import _ready
++        _ready(self)
++        if source_scope not in self.support_scopes:raise Gap('unknown_source_scope')
++        self._append('drop_support_scope',{'scope':source_scope})
+ 
+     def seek_support(self,retrieve,*,approved_ids,topics=None,max_queries=8,max_candidates=64):
+         from .external_learning import seek_support
+--- a/cemm_grounded/situations.py
++++ b/cemm_grounded/situations.py
+@@ -142,6 +142,34 @@
+         seen.update(children)
+     return all(not composite(n) or root in world.compositions for root,(n,_) in world.claims.items() if world.traces[root].step<=at)
+ 
++def source_only_steps(world):
++    """Conceptual evidence is not an interruption of the situated discourse.
++
++    Require source receipts, not a lexical cue; any situated claim, effect,
++    occurrence or unaccounted gap prevents a step from being transparent.
++    """
++    steps={t.step for t in world.traces.values() if 'source_only_learning' in t.interpretation and t.rule in {'source_meaning','retained_meaning'}}
++    steps-={e.step for e in world.events}
++    steps-={world.traces[e.introduction].step for e in world.entities.values()}
++    steps-={step for rows in (*world.history.values(),*world.invalidations.values()) for step,*_ in rows}
++    steps-={world.traces[t].step for t in world.claims if 'source_only_learning' not in world.traces[t].interpretation}
++    steps-={g['step'] for g in world.gaps if 'source_only_learning' not in getattr(world.traces.get(g['detail'].get('retained_trace')),'interpretation',())}
++    return steps
++
++
++def recovered_situations(world,at,recovered=None):
++    """The existing native recovery projection supplies stable situation roots.
++
++    A recovered description has an original identity but becomes available only
++    when all resolving evidence exists. No occurrence, state write, or scoped
++    child is promoted. The same rows are used by decoding and proof projection.
++    """
++    from .concepts import recovered_bindings
++    for tr,node,leaves,deps in recovered_bindings(world,at) if recovered is None else recovered:
++        if world.traces[tr].rule=='retained_binding' and isinstance(node,Atom) and node.predicate in world.seed['frames'] and leaves==[node]:
++            yield tr,node,deps,max(world.traces[d].step for d in deps)
++
++
+ def designation_candidates(world,label):
+     """Immediate, positively introduced situation candidates; native category
+     constraints narrow explicit demonstrative naming, not recency alone.
+@@ -178,6 +206,12 @@
+         event=next((e for e in world.events if e.trace==trace),None)
+         sid=event.id if event else Ref(trace,'situation')
+         rows.append((sid,trace))
++    # A late-resolved native root participates in reference resolution at
++    # its evidence-availability step, not at its earlier ambiguous step.
++    for trace,node,deps,ready in recovered_situations(world,world.step-1):
++        category=world.seed.get('situation_categories',{}).get(node.predicate)
++        if ready==world.step-1 and category and world.compatibility(kind,category) is True:
++            rows.append((Ref(trace,'situation'),trace))
+     return rows
+ 
+ 
+@@ -193,9 +227,11 @@
+     else:return None
+     if (trace in world.claims and trace in world.traces and world.traces[trace].step<at
+             and world.traces[trace].rule=='source_meaning' and trace not in world.compositions):return trace
++    if ref.sort=='situation' and trace in world.traces and world.traces[trace].rule in {'retained_meaning','retained_binding'}:
++        if any(tr==trace and ready<at for tr,_,_,ready in recovered_situations(world,at-1)):return trace
+     return None
+ 
+-def projection(world,at):
++def projection(world,at,recovered=None):
+     """Derive situation identity and relationships from validated claims.
+     Occurrences use existing event IDs; state/proposition claims use trace IDs.
+     No separate fact store or special question evaluator.
+@@ -237,6 +273,8 @@
+             out.append((atom('situation_link',source=x,target=y,kind=kind,facet='when' if kind in {'before','temporal_context'} else 'how' if kind=='method' else 'why'),deps,'explicit_situation_link'))
+         for i,k,v in attrs:
+             x,xd=local[i];out.append((atom('qualifier',id=x,kind=k,value=v),(root,)+xd,'explicit_situation_qualifier'))
++    for tr,node,deps,_ in recovered_situations(world,at,recovered):
++        out.append((atom('situation',id=Ref(tr,'situation'),content=node,mode='assertion'),deps,'recovered_situation_identity'))
+     # Describe fixed roles of existential actions without exposing witnesses.
+     # Only produce this view for frames that have a closed quantified situation;
+     # ordinary source graphs retain their existing lightweight projections.
+--- a/cemm_grounded/world.py
++++ b/cemm_grounded/world.py
+@@ -108,6 +108,13 @@
+         # share the complete map; public deepcopy still produces its own copy.
+         records=getattr(self,'decoding_records',None)
+         if records is not None:memo[id(records)]=records
++        cache=getattr(self,'_derived_binding_cache',None)
++        if cache is not None:memo[id(cache)]=cache
++        # Native terms are recursively immutable. Share them inside speculative
++        # forks, but retain independent mutable lists, maps and entity records.
++        for _,node,tr in self.assertions:memo[id(node)]=node
++        for node,_ in self.claims.values():memo[id(node)]=node
++        for event in self.events:memo[id(event)]=event
+         return deepcopy(self,memo)
+ 
+     def kind_edges(self, at=None):
+@@ -350,7 +357,9 @@
+         alternatives. Recency cannot turn that ambiguity into a fact. Generic
+         kind reference uses the separate surface-adapter focus path.
+         """
+-        if self.discourse_step not in {self.step,self.step-1}:return None
++        if self.discourse_step not in {self.step,self.step-1}:
++            from .situations import source_only_steps
++            if self.discourse_step<0 or not set(range(self.discourse_step+1,self.step))<=source_only_steps(self):return None
+         def eligible(ref):
+             return (ref in self.entities and not self.entities[ref].provisional
+                     and self.compatibility(ref,expected) is not False
+@@ -602,6 +611,11 @@
+         # Opaque causal/temporal/qualified roots retain exact source meanings.
+         from .transitions import state_exclusion
+         out=[];excluded_cache={}
++        from .concepts import recovered_sources
++        recovered=list(recovered_sources(self,at))
++        # References to a recovered root must carry its resolving evidence.
++        # Do not expose a dependent assertion when that root is disputed.
++        recovered_deps={tr:deps for tr,_,_,deps in recovered}
+         for t,node,tr in self.assertions:
+             if t>at:continue
+             if tr in self.compositions and isinstance(node,Form) and node.op=='and':
+@@ -614,7 +628,11 @@
+                 if address not in excluded_cache:excluded_cache[address]={trace for _,trace in self.exclusions(*address,at)}
+                 if tr not in excluded_cache[address]:continue
+                 rule='state_exclusion_at_time'
+-            out.append((node,(tr,),rule))
++            dependencies=[tr]
++            refs=[x.split(':',1)[1] for x in self.traces[tr].interpretation if x.startswith('meaning_reference:') and x.split(':',1)[1] in self.traces and self.traces[x.split(':',1)[1]].rule in {'retained_meaning','retained_binding'}]
++            if any(ref not in recovered_deps for ref in refs):continue
++            for ref in refs:dependencies.extend(recovered_deps[ref])
++            out.append((node,tuple(dict.fromkeys(dependencies)),rule))
+         for (ref,slot) in self.history:
+             values=self.values(ref,slot,at)
+             for value,tr in values:
+@@ -647,8 +665,7 @@
+                         for alternative,other in values:
+                             if isinstance(alternative,Number) and alternative!=value:
+                                 out.append((negate(n),(other,),'functional_quantity_conflict'))
+-        from .concepts import recovered_sources
+-        for tr,node,rows,deps in recovered_sources(self,at):
++        for tr,node,rows,deps in recovered:
+             out.extend((part,deps,'recovered_source_meaning') for part in rows)
+         # Class inheritance uses explicit seed/source edges only, not arbitrary
+         # generic properties as universal rules.
+@@ -658,7 +675,7 @@
+             for parent,chain in self.type_paths(sub,at,graph).items():
+                 if chain:out.append((atom('isa',subject=sub,kind=parent),chain,'taxonomy_transitivity'))
+         from .situations import projection
+-        out.extend(projection(self,at))
++        out.extend(projection(self,at,recovered))
+         from .concepts import role_conflicts
+         blocked={tr for tr,_ in role_conflicts(self,at)}
+         if blocked:
+--- /dev/null
++++ b/evaluation/situation_integration44.py
+@@ -0,0 +1,53 @@
++"""Same bounded authored integration diagnostics, runnable on M43 or M44."""
++import inspect,json,sys,time,statistics
++from pathlib import Path
++from unittest.mock import patch
++from cemm_grounded import Engine,Ref,atom
++from cemm_grounded.concepts import recovered_bindings
++import cemm_grounded.relational as relational
++
++PREFIX='Alex is an entity. Sam is an entity. Target is a door. The entity opens the Target.'
++LATE='Alex is a door. Sam is a person.'
++MANUAL={'id':'manual','text':'Restart your printer. Then check your zindle.'}
++DEFINITION={'id':'definition','text':'A zindle is a device.'}
++
++def turn(e,s):return e.read(s,speaker='customer',addressee='helper')
++def supported(e,node):
++    a=e.ask_meaning(node);return bool(a['status']=='supported' and e.verify(a)),a
++rows=[]
++with Engine(diagnostics=False) as e:
++    e.read(PREFIX);e.read(LATE);tr,node,_,deps=next(recovered_bindings(e.w,e.w.step));e.read('This is called a process.')
++    ok,a=supported(e,atom('designation',subject=Ref(tr,'situation'),label='process'))
++    rows.append({'case':'recovered_situation_feedback','passed':ok and set(deps)<=set(a.get('trace',{})) and not e.w.events,'answer':a})
++with Engine(chronological=True,diagnostics=False) as e:
++    for s in ['My printer is offline.','My computer is offline.','I checked my printer.']:turn(e,s)
++    e.acquire_support([{'id':'manual','text':'Restart your printer. Restart your computer.'}],topics=['printer','computer']);turn(e,'It is online.')
++    refs={v.kind:r for r,v in e.w.entities.items()};ok,a=supported(e,atom('state',subject=refs['printer'],dimension='online',value=True))
++    rows.append({'case':'situated_context_across_knowledge_acquisition','passed':ok and [v for v,_ in e.w.values(refs['computer'],'online')]==[False],'answer':a,'gaps':e.w.gaps})
++with Engine(chronological=True,diagnostics=False) as e:
++    turn(e,'My printer is offline.');kwargs={'source_scope':'manuals'} if 'source_scope' in inspect.signature(e.acquire_support).parameters else {}
++    a=e.acquire_support([MANUAL],topics=['printer'],**kwargs);b=e.acquire_support([DEFINITION],topics=['printer'],**kwargs)
++    good=False;proof=None
++    if len(b['descriptions'])==1:
++        from cemm_grounded.model import decode
++        good,proof=supported(e,decode(b['descriptions'][0]['meaning']))
++    rows.append({'case':'retained_source_without_resupply','passed':good and not e.w.events and not b['document_gaps'],'first':a,'second':b,'answer':proof})
++
++perf=[]
++with Engine(diagnostics=False) as e:
++    e.read(PREFIX);e.read(LATE)
++    def run(repeats=15):
++        counts=[];times=[];outputs=[]
++        for _ in range(repeats):
++            t=time.perf_counter()
++            with patch.object(relational,'kind_evidence',wraps=relational.kind_evidence) as spy:
++                result=list(recovered_bindings(e.w,e.w.step));counts.append(spy.call_count)
++            times.append((time.perf_counter()-t)*1000);outputs.append(len(result))
++        return {'role_checks_per_pass':counts,'median_ms':round(statistics.median(times),3),'recovered_counts':outputs}
++    for count in (0,8,32,64):
++        while len(e.records)<6+count:
++            e.observe(atom('isa',subject=Ref('unrelated'+str(len(e.records)),'kind'),kind=Ref('device','kind')))
++        perf.append({'unrelated_assertions':count,**run()})
++    e.read('Sam is not a person.');perf.append({'after':'contradiction',**run(3)})
++result={'profile':Engine.PROFILE,'passed':sum(x['passed'] for x in rows),'total':len(rows),'cases':rows,'role_recovery':perf,'note':'Role-check calls instrumented; timings include Python mock overhead and global graph scans. Not an end-to-end speed claim.'}
++Path(sys.argv[1]).write_text(json.dumps(result,indent=2,ensure_ascii=False));print(result['profile'],result['passed'],result['total']);print([(r.get('unrelated_assertions',r.get('after')),r['role_checks_per_pass'][:3],r['median_ms'],r['recovered_counts'][0]) for r in perf])
+--- /dev/null
++++ b/tests/test_situation_integration44.py
+@@ -0,0 +1,78 @@
++"""Native situation feedback, source continuity and operand-local recovery."""
++import tempfile
++import unittest
++from pathlib import Path
++from cemm_grounded import Engine, Ref, Gap, atom, verify_transitions
++from cemm_grounded.concepts import recovered_bindings
++from cemm_grounded.situations import source_only_steps
++
++PREFIX='Alex is an entity. Sam is an entity. Target is a door. The entity opens the Target.'
++LATE='Alex is a door. Sam is a person.'
++NAME='This is called a process.'
++MANUAL={'id':'manual','text':'Restart your printer. Then check your zindle.'}
++DEFINITION={'id':'definition','text':'A zindle is a device.'}
++
++def turn(e,text):return e.read(text,speaker='customer',addressee='helper')
++def probe(e):
++    metrics={};rows=list(recovered_bindings(e.w,e.w.step,metrics=metrics));return rows,metrics
++
++class SituationIntegration(unittest.TestCase):
++    def test_recovered_identity_is_input_to_next_interpretation(self):
++        with Engine(diagnostics=False) as e:
++            e.read(PREFIX);self.assertFalse(probe(e)[0]);e.read(LATE)
++            tr,node,_,deps=probe(e)[0][0]
++            situation=atom('situation',id=Ref(tr,'situation'),content=node,mode='assertion')
++            self.assertNotEqual(e.ask_meaning(situation,at=4)['status'],'supported')
++            a=e.ask_meaning(situation);self.assertTrue(e.verify(a));self.assertTrue(set(deps)<=set(a['trace']))
++            e.read(NAME);q=atom('designation',subject=Ref(tr,'situation'),label='process')
++            a=e.ask_meaning(q);self.assertTrue(e.verify(a));self.assertTrue(set(deps)<=set(a['trace']))
++            self.assertEqual(len(e.w.events),0);self.assertFalse(e.w.history)
++            e.read('Sam is not a person.');self.assertNotEqual(e.ask_meaning(q)['status'],'supported')
++            self.assertTrue(e.verify(e.ask_meaning(q,at=7)));self.assertTrue(verify_transitions(e.w)['valid'])
++            e.withdraw(6);self.assertNotEqual(e.ask_meaning(q)['status'],'supported');self.assertTrue(verify_transitions(e.w)['valid'])
++    def test_no_recovered_situation_without_discrimination(self):
++        with Engine(diagnostics=False) as e:
++            e.read(PREFIX+' Alex is a person. Sam is a person. '+NAME)
++            self.assertFalse(probe(e)[0]);self.assertFalse(any(getattr(n,'predicate',None)=='designation' for n,_ in e.w.claims.values()));self.assertFalse(e.w.events)
++    def test_source_learning_does_not_advance_situated_discourse(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            for s in ['My printer is offline.','My computer is offline.','I checked my printer.']:turn(e,s)
++            r=e.acquire_support([{'id':'d','text':'Restart your printer. Restart your computer.'}],topics=['printer','computer'])
++            self.assertEqual(len(r['descriptions']),2);self.assertEqual(source_only_steps(e.w),{4,5})
++            turn(e,'It is online.');printer=next(r for r,v in e.w.entities.items() if v.kind=='printer');computer=next(r for r,v in e.w.entities.items() if v.kind=='computer')
++            self.assertTrue(e.verify(e.ask_meaning(atom('state',subject=printer,dimension='online',value=True))))
++            self.assertEqual([v for v,_ in e.w.values(computer,'online')],[False]);self.assertFalse(e.w.gaps)
++    def test_source_learning_does_not_erase_actual_interruption(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            for s in ['My printer is offline.','My computer is offline.','I checked my printer.','My computer is offline.']:turn(e,s)
++            e.acquire_support([{'id':'d','text':'Restart your printer. Restart your computer.'}],topics=['printer','computer'])
++            turn(e,'It is online.');computer=next(r for r,v in e.w.entities.items() if v.kind=='computer');printer=next(r for r,v in e.w.entities.items() if v.kind=='printer')
++            self.assertEqual([v for v,_ in e.w.values(computer,'online')],[True]);self.assertEqual([v for v,_ in e.w.values(printer,'online')],[False])
++    def test_document_scope_resumes_without_resupplying_original_source(self):
++        with tempfile.TemporaryDirectory() as td:
++            p=Path(td)/'episode.db'
++            with Engine(p,chronological=True,diagnostics=False) as e:
++                turn(e,'My printer is offline.');a=e.acquire_support([MANUAL],topics=['printer'],source_scope='manuals')
++                self.assertFalse(a['descriptions']);self.assertTrue(a['document_targets']);self.assertFalse(e.export_knowledge()['evidence'])
++                with self.assertRaisesRegex(Gap,'retained_source_changed'):e.acquire_support([{'id':'manual','text':'Restart your phone.'}],source_scope='manuals')
++            with Engine(p,diagnostics=False) as e:
++                # A distinct source scope cannot read the unresolved manual.
++                r=e.acquire_support([DEFINITION],topics=['printer'],source_scope='other');self.assertFalse(r['descriptions'])
++                r=e.acquire_support([DEFINITION],source_scope='manuals');self.assertEqual(r['retained_documents'],2);self.assertEqual(len(r['descriptions']),1);self.assertFalse(r['document_gaps'])
++                self.assertFalse(e.w.events);self.assertTrue(e.export_knowledge()['evidence']);e.drop_support_scope('manuals')
++            with Engine(p,diagnostics=False) as e:
++                self.assertNotIn('manuals',e.support_scopes);self.assertIn('other',e.support_scopes);self.assertTrue(e.export_knowledge()['evidence'])
++    def test_role_cache_local_invalidation_and_replay(self):
++        with tempfile.TemporaryDirectory() as td:
++            p=Path(td)/'episode.db'
++            with Engine(p,diagnostics=False) as e:
++                e.read(PREFIX);_,m=probe(e);self.assertEqual(m['role_checks'],3)
++                _,m=probe(e);self.assertEqual(m['role_checks'],0);self.assertEqual(m['reused_roles'],3)
++                e.read(LATE);rows,m=probe(e);self.assertEqual(m['role_checks'],2);self.assertEqual(m['reused_roles'],1);self.assertEqual(len(rows),1)
++                e.read('Water is a liquid. Ice is cold. A box is a container.');warm,m=probe(e);self.assertEqual(m['role_checks'],0);self.assertEqual(m['reused_roles'],3);self.assertEqual(rows,warm)
++                old=e.w.fork();e.read('Sam is not a person.');cold,m=probe(e);self.assertEqual(m['role_checks'],1);self.assertFalse(cold);self.assertEqual(list(recovered_bindings(old,old.step)),rows)
++                e.w._derived_binding_cache={};self.assertEqual(probe(e)[0],cold)
++            with Engine(p,diagnostics=False) as e:
++                self.assertFalse(probe(e)[0]);e.withdraw(len(e.records));self.assertEqual(len(probe(e)[0]),1)
++
++if __name__=='__main__':unittest.main()

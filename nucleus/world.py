@@ -109,14 +109,20 @@ class World:
         # share the complete map; public deepcopy still produces its own copy.
         records=getattr(self,'decoding_records',None)
         if records is not None:memo[id(records)]=records
+<<<<<<< HEAD:nucleus/world.py
         for field in ('_derived_binding_cache','_derived_binding_types','_derived_frontier_index'):
             cache=getattr(self,field,None)
             if cache is not None:memo[id(cache)]=cache
+=======
+        cache=getattr(self,'_derived_binding_cache',None)
+        if cache is not None:memo[id(cache)]=cache
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
         # Native terms are recursively immutable. Share them inside speculative
         # forks, but retain independent mutable lists, maps and entity records.
         for _,node,tr in self.assertions:memo[id(node)]=node
         for node,_ in self.claims.values():memo[id(node)]=node
         for event in self.events:memo[id(event)]=event
+<<<<<<< HEAD:nucleus/world.py
         # Retained partial trees and attention candidates are native immutable
         # terms too. They need not be reconstructed in every speculative parse
         # branch. Memoize descendants because the queue holds exact subterms;
@@ -144,6 +150,8 @@ class World:
                 share_term(target.get('fragment'))
                 for candidate in target.get('candidates',()):share_term(candidate)
             for result in attention.results.values():share_term(result.get('selected'))
+=======
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
         return deepcopy(self,memo)
 
     def kind_edges(self, at=None):
@@ -730,12 +738,15 @@ class World:
         # References to a recovered root must carry its resolving evidence.
         # Do not expose a dependent assertion when that root is disputed.
         recovered_deps={tr:deps for tr,_,_,deps in recovered}
+<<<<<<< HEAD:nucleus/world.py
         meaning_dependencies={}
         for receipt,t in self.traces.items():
             refs=tuple(marker.split(':',1)[1] for marker in t.interpretation
                        if marker.startswith('meaning_reference:') and
                        getattr(self.traces.get(marker.split(':',1)[1]),'rule',None) in {'retained_meaning','retained_binding'})
             if refs:meaning_dependencies[receipt]=refs
+=======
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
         for t,node,tr in self.assertions:
             if t>at:continue
             signed = node.args[0] if isinstance(node, Form) and node.op == 'not' else node
@@ -754,7 +765,11 @@ class World:
                 if tr not in excluded_cache[address]:continue
                 rule='state_exclusion_at_time'
             dependencies=[tr]
+<<<<<<< HEAD:nucleus/world.py
             refs=meaning_dependencies.get(tr,())
+=======
+            refs=[x.split(':',1)[1] for x in self.traces[tr].interpretation if x.startswith('meaning_reference:') and x.split(':',1)[1] in self.traces and self.traces[x.split(':',1)[1]].rule in {'retained_meaning','retained_binding'}]
+>>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
             if any(ref not in recovered_deps for ref in refs):continue
             for ref in refs:dependencies.extend(recovered_deps[ref])
             out.append((node,tuple(dict.fromkeys(dependencies)),rule))
@@ -819,7 +834,7 @@ class World:
         from .grounding import atoms
         if query is not None and any(term.predicate=='situation_content' for term in atoms(query)):
             for node, deps, rule in tuple(out):
-                if rule=='situation_identity':
+                if rule in {'situation_identity','recovered_situation_identity'}:
                     roles=dict(node.roles)
                     out.append((atom('situation_content',id=roles['id'],content=roles['content']),
                                 deps,'situation_source_content'))

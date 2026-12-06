@@ -142,6 +142,43 @@ def check_compositions(world,at):
         seen.update(children)
     return all(not composite(n) or root in world.compositions for root,(n,_) in world.claims.items() if world.traces[root].step<=at)
 
+def source_only_steps(world):
+    """Conceptual evidence is not an interruption of the situated discourse.
+
+    Require source receipts, not a lexical cue; any situated claim, effect,
+    occurrence or unaccounted gap prevents a step from being transparent.
+    """
+    steps={t.step for t in world.traces.values() if 'source_only_learning' in t.interpretation and t.rule in {'source_meaning','retained_meaning'}}
+    if not steps:return steps
+    steps-={e.step for e in world.events}
+    steps-={world.traces[e.introduction].step for e in world.entities.values()}
+    steps-={step for rows in (*world.history.values(),*world.invalidations.values()) for step,*_ in rows}
+    steps-={world.traces[t].step for t in world.claims if 'source_only_learning' not in world.traces[t].interpretation}
+    steps-={g['step'] for g in world.gaps if 'source_only_learning' not in getattr(world.traces.get(g['detail'].get('retained_trace')),'interpretation',())}
+    return steps
+
+
+def situated_antecedent_step(world, step):
+    """Find the last discourse input at or before step, across document admissions."""
+    documents = source_only_steps(world)
+    while step in documents:
+        step -= 1
+    return step
+
+
+def recovered_situations(world,at,recovered=None):
+    """The existing native recovery projection supplies stable situation roots.
+
+    A recovered description has an original identity but becomes available only
+    when all resolving evidence exists. No occurrence, state write, or scoped
+    child is promoted. The same rows are used by decoding and proof projection.
+    """
+    from .concepts import recovered_bindings
+    for tr,node,leaves,deps in recovered_bindings(world,at) if recovered is None else recovered:
+        if world.traces[tr].rule=='retained_binding' and isinstance(node,Atom) and node.predicate in world.seed['frames'] and leaves==[node]:
+            yield tr,node,deps,max(world.traces[d].step for d in deps)
+
+
 def designation_candidates(world,label):
     """Immediate, positively introduced situation candidates; native category
     constraints narrow explicit demonstrative naming, not recency alone.
@@ -156,16 +193,24 @@ def designation_candidates(world,label):
     # A known process/event head provides a semantic type constraint. An
     # unknown arbitrary label cannot distinguish a thing from its situation.
     if not any(world.compatibility(kind,k) is True for k in ('process','event')):return []
-    if any(g['step']==world.step-1 for g in world.gaps):return []
-    return [(ref,tr) for tr,node,ref,category in discourse_antecedents(world, world.step-1)
+    step = situated_antecedent_step(world, world.step-1)
+    if any(g['step']==step for g in world.gaps):return []
+    return [(ref,tr) for tr,node,ref,category,_ in discourse_antecedents(world, step, at=world.step-1)
             if category and world.compatibility(kind,category) is True]
 
 
-def discourse_antecedents(world, step, *, include_partial=False):
-    """Keep known participants of a denial without turning its content into an occurrence."""
+def discourse_antecedents(world, step, *, at=None, include_partial=False):
+    """Source-local referents and the evidence available at the requested step."""
     from .relational import description_report
     from .language import unresolved
     from .reasoning import free_vars
+    if not include_partial:
+        # A name can follow the original mention or the evidence that settled it.
+        # Reconsidering an earlier name uses only evidence alive at query time.
+        for trace,node,deps,ready in recovered_situations(world, step if at is None else at):
+            if step in (world.traces[trace].step, ready):
+                category = world.seed.get('situation_categories', {}).get(node.predicate)
+                yield trace, node, Ref(trace,'situation'), category, deps
     if not include_partial and any(g['step']==step and g['reason']!='unknown_effect_outcome' for g in world.gaps):
         return
     for trace,(node,_) in world.claims.items():
@@ -174,7 +219,7 @@ def discourse_antecedents(world, step, *, include_partial=False):
         if unresolved(node) or free_vars(node) or description_report(world,node,step)[0] is not True:continue
         if isinstance(node,Form) and node.op=='generic':node=node.args[0]
         if isinstance(node,Form) and node.op=='not' and isinstance(node.args[0],Atom):
-            yield trace,node.args[0],None,None
+            yield trace,node.args[0],None,None,(trace,)
             continue
         if not isinstance(node,Atom):continue
         category=world.seed.get('situation_categories',{}).get(node.predicate)
@@ -185,11 +230,23 @@ def discourse_antecedents(world, step, *, include_partial=False):
         # assertion is an actual occurrence. Preserve the projected identity.
         event=next((e for e in world.events if e.trace==trace),None)
         sid=event.id if event else Ref(trace,'situation')
-        yield trace, node, sid, category
+        yield trace, node, sid, category, (trace,)
 
 
-def situation_source(world,ref,at=None):
-    """Return the source trace of a previously asserted situation identity."""
+def source_evidence(world,trace,at):
+    """Return the original or currently recovered meaning and its proof dependencies."""
+    owner = world.traces.get(trace)
+    if owner is None or owner.step > at:
+        return None
+    if owner.rule == 'source_meaning' and trace in world.claims and trace not in world.compositions:
+        return world.claims[trace][0], (trace,)
+    if owner.rule == 'retained_binding':
+        return next(((node,deps) for tr,node,deps,_ in recovered_situations(world,at) if tr==trace), None)
+    return None
+
+
+def situation_evidence(world,ref,at=None):
+    """Evidence for a named situation as it stood before the reference."""
     at=world.step if at is None else at
     if not isinstance(ref,Ref):return None
     if ref.sort=='event':
@@ -198,11 +255,14 @@ def situation_source(world,ref,at=None):
         trace=ref.name
         if any(e.trace==trace and e.step<at for e in world.events):return None
     else:return None
-    if (trace in world.claims and trace in world.traces and world.traces[trace].step<at
-            and world.traces[trace].rule=='source_meaning' and trace not in world.compositions):return trace
-    return None
+    return source_evidence(world, trace, at-1)
 
-def projection(world,at):
+
+def situation_source(world,ref,at=None):
+    evidence = situation_evidence(world,ref,at)
+    return evidence[1][0] if evidence else None
+
+def projection(world,at,recovered=None):
     """Derive situation identity and relationships from validated claims.
     Occurrences use existing event IDs; state/proposition claims use trace IDs.
     No separate fact store or special question evaluator.
@@ -244,6 +304,8 @@ def projection(world,at):
             out.append((atom('situation_link',source=x,target=y,kind=kind,facet='when' if kind in {'before','temporal_context'} else 'how' if kind=='method' else 'why'),deps,'explicit_situation_link'))
         for i,k,v in attrs:
             x,xd=local[i];out.append((atom('qualifier',id=x,kind=k,value=v),(root,)+xd,'explicit_situation_qualifier'))
+    for tr,node,deps,_ in recovered_situations(world,at,recovered):
+        out.append((atom('situation',id=Ref(tr,'situation'),content=node,mode='assertion'),deps,'recovered_situation_identity'))
     # Describe fixed roles of existential actions without exposing witnesses.
     # Only produce this view for frames that have a closed quantified situation;
     # ordinary source graphs retain their existing lightweight projections.

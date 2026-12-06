@@ -1,0 +1,471 @@
+[
+  {
+    "source": "Uranus rotates on its side.",
+    "url": "https://spaceplace.nasa.gov/all-about-uranus/en/",
+    "verb": "rotates",
+    "lemma": "rotate",
+    "predicates": [
+      "rotate"
+    ],
+    "subjects": [
+      "uranus"
+    ],
+    "content_words": [
+      "uranus",
+      "rotates",
+      "side"
+    ],
+    "variants": [
+      {
+        "input": "Uranus tulvo on its pravin.",
+        "substitutions": {
+          "rotates": "tulvo",
+          "side": "pravin"
+        }
+      },
+      {
+        "input": "Zevran tulvo on its side.",
+        "substitutions": {
+          "uranus": "zevran",
+          "rotates": "tulvo"
+        }
+      },
+      {
+        "input": "Zevran rotates on its pravin.",
+        "substitutions": {
+          "uranus": "zevran",
+          "side": "pravin"
+        }
+      }
+    ]
+  },
+  {
+    "source": "Lava flows down the path of least resistance.",
+    "url": "https://www.usgs.gov/observatories/hvo/frequently-asked-questions-and-answers-about-lava-flow-hazards",
+    "verb": "flows",
+    "lemma": "flow",
+    "predicates": [
+      "motion"
+    ],
+    "subjects": [
+      "lava"
+    ],
+    "content_words": [
+      "lava",
+      "flows",
+      "down",
+      "path",
+      "least",
+      "resistance"
+    ],
+    "variants": [
+      {
+        "input": "Zevran tulvo pravin the path of least resistance.",
+        "substitutions": {
+          "lava": "zevran",
+          "flows": "tulvo",
+          "down": "pravin"
+        }
+      },
+      {
+        "input": "Zevran flows down the jorvek of least kelmir.",
+        "substitutions": {
+          "lava": "zevran",
+          "path": "jorvek",
+          "resistance": "kelmir"
+        }
+      },
+      {
+        "input": "Lava tulvo pravin the path of nuldra resistance.",
+        "substitutions": {
+          "flows": "tulvo",
+          "down": "pravin",
+          "least": "nuldra"
+        }
+      },
+      {
+        "input": "Zevran flows down the jorvek of nuldra resistance.",
+        "substitutions": {
+          "lava": "zevran",
+          "path": "jorvek",
+          "least": "nuldra"
+        }
+      },
+      {
+        "input": "Lava tulvo pravin the jorvek of least kelmir.",
+        "substitutions": {
+          "flows": "tulvo",
+          "down": "pravin",
+          "path": "jorvek",
+          "resistance": "kelmir"
+        }
+      },
+      {
+        "input": "Zevran flows down the jorvek of nuldra kelmir.",
+        "substitutions": {
+          "lava": "zevran",
+          "path": "jorvek",
+          "least": "nuldra",
+          "resistance": "kelmir"
+        }
+      },
+      {
+        "input": "Zevran flows pravin the path of nuldra kelmir.",
+        "substitutions": {
+          "lava": "zevran",
+          "down": "pravin",
+          "least": "nuldra",
+          "resistance": "kelmir"
+        }
+      },
+      {
+        "input": "Zevran flows pravin the jorvek of nuldra resistance.",
+        "substitutions": {
+          "lava": "zevran",
+          "down": "pravin",
+          "path": "jorvek",
+          "least": "nuldra"
+        }
+      }
+    ]
+  },
+  {
+    "source": "Water moves from the ground to the atmosphere and then returns to the ground.",
+    "url": "https://www.noaa.gov/jetstream/ll-water-cycle-craft",
+    "verb": "moves",
+    "lemma": "move",
+    "predicates": [
+      "motion",
+      "go"
+    ],
+    "subjects": [
+      "water"
+    ],
+    "content_words": [
+      "water",
+      "moves",
+      "ground",
+      "atmosphere",
+      "returns"
+    ],
+    "variants": [
+      {
+        "input": "Water tulvo from the pravin to the jorvek and then returns to the pravin.",
+        "substitutions": {
+          "moves": "tulvo",
+          "ground": "pravin",
+          "atmosphere": "jorvek"
+        }
+      },
+      {
+        "input": "Water moves from the pravin to the jorvek and then nuldra to the pravin.",
+        "substitutions": {
+          "ground": "pravin",
+          "atmosphere": "jorvek",
+          "returns": "nuldra"
+        }
+      },
+      {
+        "input": "Zevran moves from the ground to the jorvek and then nuldra to the ground.",
+        "substitutions": {
+          "water": "zevran",
+          "atmosphere": "jorvek",
+          "returns": "nuldra"
+        }
+      },
+      {
+        "input": "Water tulvo from the pravin to the atmosphere and then nuldra to the pravin.",
+        "substitutions": {
+          "moves": "tulvo",
+          "ground": "pravin",
+          "returns": "nuldra"
+        }
+      },
+      {
+        "input": "Zevran moves from the pravin to the jorvek and then nuldra to the pravin.",
+        "substitutions": {
+          "water": "zevran",
+          "ground": "pravin",
+          "atmosphere": "jorvek",
+          "returns": "nuldra"
+        }
+      },
+      {
+        "input": "Zevran tulvo from the pravin to the atmosphere and then nuldra to the pravin.",
+        "substitutions": {
+          "water": "zevran",
+          "moves": "tulvo",
+          "ground": "pravin",
+          "returns": "nuldra"
+        }
+      },
+      {
+        "input": "Zevran tulvo from the pravin to the jorvek and then returns to the pravin.",
+        "substitutions": {
+          "water": "zevran",
+          "moves": "tulvo",
+          "ground": "pravin",
+          "atmosphere": "jorvek"
+        }
+      },
+      {
+        "input": "Zevran tulvo from the ground to the jorvek and then nuldra to the ground.",
+        "substitutions": {
+          "water": "zevran",
+          "moves": "tulvo",
+          "atmosphere": "jorvek",
+          "returns": "nuldra"
+        }
+      }
+    ]
+  },
+  {
+    "source": "A ringing bell vibrates simultaneously at a low-pitched fundamental tone and at many higher-pitched overtones, producing a pleasant musical sound.",
+    "url": "https://www.hawaii.edu/news/2020/07/08/ringing-of-global-atmosphere/",
+    "verb": "vibrates",
+    "lemma": "vibrate",
+    "predicates": [
+      "vibrate",
+      "oscillate",
+      "oscillation",
+      "motion"
+    ],
+    "subjects": [
+      "bell",
+      "ringing bell"
+    ],
+    "content_words": [
+      "ringing",
+      "bell",
+      "vibrates",
+      "simultaneously",
+      "low-pitched",
+      "fundamental",
+      "tone",
+      "higher-pitched",
+      "overtones",
+      "producing",
+      "pleasant",
+      "musical",
+      "sound"
+    ],
+    "variants": [
+      {
+        "input": "A zevran bell pravin jorvek at a nuldra fundamental tone and at many higher-pitched vordal, producing a pleasant rijven lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "vibrates": "pravin",
+          "simultaneously": "jorvek",
+          "low-pitched": "nuldra",
+          "overtones": "vordal",
+          "musical": "rijven",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A ringing tulvo vibrates jorvek at a low-pitched kelmir felnor and at many yandru overtones, producing a sorlek musical lorpik.",
+        "substitutions": {
+          "bell": "tulvo",
+          "simultaneously": "jorvek",
+          "fundamental": "kelmir",
+          "tone": "felnor",
+          "higher-pitched": "yandru",
+          "pleasant": "sorlek",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A zevran bell vibrates simultaneously at a nuldra fundamental felnor and at many yandru vordal, producing a sorlek musical lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "low-pitched": "nuldra",
+          "tone": "felnor",
+          "higher-pitched": "yandru",
+          "overtones": "vordal",
+          "pleasant": "sorlek",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A ringing bell vibrates jorvek at a low-pitched fundamental felnor and at many yandru vordal, pelnis a sorlek musical lorpik.",
+        "substitutions": {
+          "simultaneously": "jorvek",
+          "tone": "felnor",
+          "higher-pitched": "yandru",
+          "overtones": "vordal",
+          "producing": "pelnis",
+          "pleasant": "sorlek",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A zevran tulvo pravin jorvek at a low-pitched kelmir tone and at many higher-pitched overtones, producing a sorlek rijven lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "bell": "tulvo",
+          "vibrates": "pravin",
+          "simultaneously": "jorvek",
+          "fundamental": "kelmir",
+          "pleasant": "sorlek",
+          "musical": "rijven",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A ringing bell vibrates jorvek at a nuldra kelmir felnor and at many yandru vordal, pelnis a sorlek musical sound.",
+        "substitutions": {
+          "simultaneously": "jorvek",
+          "low-pitched": "nuldra",
+          "fundamental": "kelmir",
+          "tone": "felnor",
+          "higher-pitched": "yandru",
+          "overtones": "vordal",
+          "producing": "pelnis",
+          "pleasant": "sorlek"
+        }
+      },
+      {
+        "input": "A zevran tulvo pravin jorvek at a low-pitched fundamental tone and at many yandru vordal, producing a pleasant rijven lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "bell": "tulvo",
+          "vibrates": "pravin",
+          "simultaneously": "jorvek",
+          "higher-pitched": "yandru",
+          "overtones": "vordal",
+          "musical": "rijven",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A zevran tulvo pravin simultaneously at a nuldra fundamental felnor and at many higher-pitched overtones, pelnis a pleasant rijven lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "bell": "tulvo",
+          "vibrates": "pravin",
+          "low-pitched": "nuldra",
+          "tone": "felnor",
+          "producing": "pelnis",
+          "musical": "rijven",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A zevran bell pravin jorvek at a nuldra kelmir felnor and at many yandru overtones, pelnis a pleasant rijven sound.",
+        "substitutions": {
+          "ringing": "zevran",
+          "vibrates": "pravin",
+          "simultaneously": "jorvek",
+          "low-pitched": "nuldra",
+          "fundamental": "kelmir",
+          "tone": "felnor",
+          "higher-pitched": "yandru",
+          "producing": "pelnis",
+          "musical": "rijven"
+        }
+      },
+      {
+        "input": "A zevran bell vibrates jorvek at a nuldra kelmir tone and at many yandru vordal, pelnis a sorlek rijven sound.",
+        "substitutions": {
+          "ringing": "zevran",
+          "simultaneously": "jorvek",
+          "low-pitched": "nuldra",
+          "fundamental": "kelmir",
+          "higher-pitched": "yandru",
+          "overtones": "vordal",
+          "producing": "pelnis",
+          "pleasant": "sorlek",
+          "musical": "rijven"
+        }
+      },
+      {
+        "input": "A zevran tulvo pravin jorvek at a nuldra fundamental tone and at many higher-pitched vordal, pelnis a sorlek musical lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "bell": "tulvo",
+          "vibrates": "pravin",
+          "simultaneously": "jorvek",
+          "low-pitched": "nuldra",
+          "overtones": "vordal",
+          "producing": "pelnis",
+          "pleasant": "sorlek",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A zevran bell vibrates jorvek at a nuldra kelmir felnor and at many higher-pitched vordal, pelnis a pleasant rijven lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "simultaneously": "jorvek",
+          "low-pitched": "nuldra",
+          "fundamental": "kelmir",
+          "tone": "felnor",
+          "overtones": "vordal",
+          "producing": "pelnis",
+          "musical": "rijven",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A zevran bell pravin jorvek at a nuldra kelmir tone and at many yandru vordal, pelnis a sorlek musical lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "vibrates": "pravin",
+          "simultaneously": "jorvek",
+          "low-pitched": "nuldra",
+          "fundamental": "kelmir",
+          "higher-pitched": "yandru",
+          "overtones": "vordal",
+          "producing": "pelnis",
+          "pleasant": "sorlek",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A ringing tulvo pravin jorvek at a nuldra kelmir tone and at many higher-pitched vordal, pelnis a sorlek rijven lorpik.",
+        "substitutions": {
+          "bell": "tulvo",
+          "vibrates": "pravin",
+          "simultaneously": "jorvek",
+          "low-pitched": "nuldra",
+          "fundamental": "kelmir",
+          "overtones": "vordal",
+          "producing": "pelnis",
+          "pleasant": "sorlek",
+          "musical": "rijven",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A zevran tulvo vibrates simultaneously at a nuldra kelmir tone and at many yandru vordal, pelnis a sorlek rijven lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "bell": "tulvo",
+          "low-pitched": "nuldra",
+          "fundamental": "kelmir",
+          "higher-pitched": "yandru",
+          "overtones": "vordal",
+          "producing": "pelnis",
+          "pleasant": "sorlek",
+          "musical": "rijven",
+          "sound": "lorpik"
+        }
+      },
+      {
+        "input": "A zevran bell pravin simultaneously at a low-pitched kelmir felnor and at many yandru vordal, pelnis a sorlek rijven lorpik.",
+        "substitutions": {
+          "ringing": "zevran",
+          "vibrates": "pravin",
+          "fundamental": "kelmir",
+          "tone": "felnor",
+          "higher-pitched": "yandru",
+          "overtones": "vordal",
+          "producing": "pelnis",
+          "pleasant": "sorlek",
+          "musical": "rijven",
+          "sound": "lorpik"
+        }
+      }
+    ]
+  }
+]

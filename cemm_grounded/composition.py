@@ -81,6 +81,28 @@ def instructional_participants(world,node):
     return {v for k in keys if (v:=roles.get(k)) is not None and (isinstance(v,Ref) and v.sort=='kind' or isinstance(v,Atom) and v.predicate=='possessed')}
 
 
+
+def directive_body(node):
+    """The same native request scope is used inside and across input units."""
+    if isinstance(node,Form) and node.op=='request':
+        body=node.args[0]
+        if isinstance(body,Atom) or isinstance(body,Form) and body.op=='before':return body
+    if isinstance(node,Form) and node.op=='if':return Form('if',(node.args[0],directive_body(node.args[1])))
+    raise Gap('procedure_step_not_directive')
+
+
+def ordered_request(nodes):
+    """Canonical right-associated precedence; do not infer order from AND."""
+    def leaves(n):
+        if isinstance(n,Form) and n.op=='before':
+            yield from leaves(n.args[0]);yield from leaves(n.args[1])
+        else:yield n
+    steps=[step for node in nodes for step in leaves(directive_body(node))]
+    if not 1<=len(steps)<=8:raise Gap('procedure_step_budget')
+    result=steps[-1]
+    for step in reversed(steps[:-1]):result=Form('before',(step,result))
+    return Form('request',(result,))
+
 def nominal_function(g,words,text,decode):
     """An explicitly classified noun owns its following purpose description.
     Missing purpose knowledge preserves the classification and scoped gap.
@@ -330,17 +352,12 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 g.w.conditional_participants=tuple(sorted(local,key=repr))
                 node,occ=child(part)
                 if occ:raise Gap('procedure_occurrence_unresolved')
-                def body(n):
-                    if isinstance(n,Form) and n.op=='request' and isinstance(n.args[0],Atom):return n.args[0]
-                    if isinstance(n,Form) and n.op=='if':return Form('if',(n.args[0],body(n.args[1])))
-                    raise Gap('procedure_step_not_directive')
-                steps.append(body(node));local.update(instructional_participants(g.w,node))
+                directive_body(node)
+                steps.append(node);local.update(instructional_participants(g.w,node))
         finally:
             if previous is None:g.w.__dict__.pop('conditional_participants',None)
             else:g.w.conditional_participants=previous
-        result=steps[-1]
-        for step in reversed(steps[:-1]):result=Form('before',(step,result))
-        return Form('request',(result,)),False
+        return ordered_request(steps),False
     # An explicit fronted comparison qualifies a separately decoded matrix.
     # It is neither an identity assertion nor a causal link.
     if not query and anchor is None and low[0]=='like' and ',' in low:

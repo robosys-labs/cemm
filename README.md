@@ -2,7 +2,7 @@
 
 A grounded cognitive engine capable of bounded autonomous semantic learning, knowledge-gap detection, recursive conceptual acquisition and persistent reasoning over acquired knowledge.
 
-CEMM builds meaning from entities, their states, and their relationships. When it encounters an unfamiliar concept, it can retain what it knows, identify the missing connection, and learn a classification from supplied text. Acquired knowledge can then support later conversation and reasoning.
+CEMM builds meaning from entities, their states, and their relationships. When a word is unfamiliar, CEMM can keep the parts of the sentence it understands and look for the missing meaning in supplied text. Learning a definition can change how it reads an earlier sentence.
 
 ## A first conversation
 
@@ -34,6 +34,8 @@ A sentence can contribute useful meaning even when a concept is unfamiliar. CEMM
 
 ![Decoding a workstation statement](docs/diagrams/03-decoding.svg)
 
+“Heat travels through space. This norp is called vema.” CEMM can keep two readings of *vema* open. The name might describe heat travelling, or it might include the route through space. If the speaker explains that *norp* means *process*, the fuller reading gains support. The shorter one remains possible.
+
 ## Learning from text
 
 An open category can guide CEMM toward relevant passages in a supplied collection of documents. It checks a candidate classification and its dependencies, records the source, and adds the supported knowledge to the episode. If a dependency remains unresolved or evidence conflicts, the question stays open.
@@ -44,7 +46,9 @@ The learned category can be reused in later turns, while the original entity rem
 
 ![A workstation concept and its changing state](docs/diagrams/05-concept-continuity.svg)
 
-The current autonomous acquisition path learns conceptual classifications from documents supplied to `acquire_from`. For experiment results, supported operations and reproducibility, see [VALIDATION.md](VALIDATION.md). Earlier development notes are in the [milestone history](docs/milestone-history.md).
+`acquire_from` learns classifications. `acquire_support` can also learn action meanings, expected outcomes and ordered instructions. A manual might say “Restart your printer. Then check your zindle.” The second step stays open. If a later document explains that a zindle is a device, CEMM can recover the whole procedure. Passing `source_scope="manuals"` on both calls also works when the episode is closed and reopened between documents.
+
+[Experiments and results](VALIDATION.md) · [Milestone history](docs/milestone-history.md)
 
 ## Counting and sharing
 

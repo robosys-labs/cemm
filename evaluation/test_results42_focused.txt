@@ -1,0 +1,20 @@
+test_autonomous_document_search_and_native_rehearsal (test_behavior_learning42.BehavioralAcquisition.test_autonomous_document_search_and_native_rehearsal) ... ok
+test_comparison_uses_temporal_observations_and_preserves_uncertainty (test_behavior_learning42.BehavioralAcquisition.test_comparison_uses_temporal_observations_and_preserves_uncertainty) ... ok
+test_competing_outcomes_no_selected_prediction (test_behavior_learning42.BehavioralAcquisition.test_competing_outcomes_no_selected_prediction) ... ok
+test_consequence_inference_is_not_a_transition (test_behavior_learning42.BehavioralAcquisition.test_consequence_inference_is_not_a_transition) ... ok
+test_cross_session_source_only_persistence_and_withdrawal (test_behavior_learning42.BehavioralAcquisition.test_cross_session_source_only_persistence_and_withdrawal) ... ok
+test_different_roles_not_conflated (test_behavior_learning42.BehavioralAcquisition.test_different_roles_not_conflated) ... ok
+test_document_acquisition_does_not_interrupt_observation_window (test_behavior_learning42.BehavioralAcquisition.test_document_acquisition_does_not_interrupt_observation_window) ... ok
+test_document_only_action_dependency (test_behavior_learning42.BehavioralAcquisition.test_document_only_action_dependency) ... ok
+test_generic_you_and_multiple_effects (test_behavior_learning42.BehavioralAcquisition.test_generic_you_and_multiple_effects) ... ok
+test_historical_boundary (test_behavior_learning42.BehavioralAcquisition.test_historical_boundary) ... ok
+test_no_unbound_or_ambiguous_effect_or_situated_source (test_behavior_learning42.BehavioralAcquisition.test_no_unbound_or_ambiguous_effect_or_situated_source) ... ok
+test_private_category_does_not_license_shared_model (test_behavior_learning42.BehavioralAcquisition.test_private_category_does_not_license_shared_model) ... ok
+test_recursive_category_acquisition_from_action_source (test_behavior_learning42.BehavioralAcquisition.test_recursive_category_acquisition_from_action_source) ... ok
+test_source_model_survives_later_grounding_and_withdrawal (test_behavior_learning42.BehavioralAcquisition.test_source_model_survives_later_grounding_and_withdrawal) ... ok
+test_tampered_portable_source_rejected_atomically (test_behavior_learning42.BehavioralAcquisition.test_tampered_portable_source_rejected_atomically) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 8.343s
+
+OK

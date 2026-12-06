@@ -1,6 +1,6 @@
 """Resolve a pointed description against source-owned participants and situations."""
 from .model import Atom, Form, Ref, atom, decode, encode
-from .situations import discourse_antecedents, situation_source
+from .situations import discourse_antecedents, situated_antecedent_step, situation_evidence, source_evidence
 
 
 def grounded_kind(world, name, at):
@@ -10,10 +10,11 @@ def grounded_kind(world, name, at):
 
 def candidates(world, source_step, description, at):
     """Use the original discourse, even when the description is explained later."""
+    source_step = situated_antecedent_step(world, source_step)
     target = Ref(description, 'kind') if description is not None else None
     choices = {}
     graph = world.kind_edges(at)
-    for source, node, situation, category in discourse_antecedents(world, source_step):
+    for _, node, situation, category, support in discourse_antecedents(world, source_step, at=at):
         referents = []
         if category:
             referents.append((situation, Ref(category, 'kind')))
@@ -24,13 +25,13 @@ def candidates(world, source_step, description, at):
                 referents.append((ref, ref))
         for ref, kind in referents:
             if target is None:
-                choices.setdefault(ref, (source,))
+                choices.setdefault(ref, support)
                 continue
             paths = world.type_paths(kind, at, graph)
             if kind != target and target not in paths:
                 continue
             type_evidence = [t for t in paths.get(target, ()) if world.traces[t].step]
-            choices.setdefault(ref, (source, *type_evidence))
+            choices.setdefault(ref, tuple(dict.fromkeys((*support, *type_evidence))))
     return choices
 
 
@@ -56,12 +57,13 @@ def reference_label(world, ref, origin, term):
 
 
 def partial_antecedents(world, step, description, at):
+    step = situated_antecedent_step(world, step)
     gaps = [g for g in world.gaps if g['step'] == step and g['reason'] != 'unknown_effect_outcome']
     if not gaps:
         return
     open_spans = list(dict.fromkeys(g['detail'].get('surface') or g['text'] for g in gaps))
     fragments = []
-    for trace, node, ref, category in discourse_antecedents(world, step, include_partial=True):
+    for trace, node, ref, category, _ in discourse_antecedents(world, step, include_partial=True):
         if ref and category:
             fragments.append({'meaning':encode(node), 'referent':encode(ref), 'trace':trace, 'unintegrated':open_spans})
     if not fragments:
@@ -136,7 +138,7 @@ def retained(world, at=None, *, label=None):
         options = []
         for ref, origins in choices.items():
             origin = origins[0]
-            term = world.claims[origin][0]
+            term, _ = source_evidence(world, origin, at)
             options.append({'label':reference_label(world,ref,origin,term),'referent':encode(ref), 'meaning':encode(term),
                             'source':world.traces[origin].text, 'antecedent':world.traces[origin].input_id,
                             'evidence':[*deps, *origins]})
@@ -197,10 +199,10 @@ def definition_candidates(world, label, at, subject=None):
         ref = dict(name.roles)['subject']
         if status == 'disputed' or isinstance(subject, Ref) and ref != subject:
             continue
-        origin = fragment['trace'] if fragment else situation_source(world, ref, at + 1)
-        if origin is None:
+        source = (decode(fragment['meaning']), (fragment['trace'],)) if fragment else situation_evidence(world, ref, at+1)
+        if source is None:
             continue
-        content = decode(fragment['meaning']) if fragment else world.claims[origin][0]
+        content, support = source
         if isinstance(content, Form) and content.op == 'generic':
             content = content.args[0]
         options = [(part, 'frame_projection') for part in frame_projections(world.seed, content)]
@@ -218,7 +220,7 @@ def definition_candidates(world, label, at, subject=None):
                 row['unintegrated'] = fragment['unintegrated']
                 if 'subject_text' in fragment:
                     row['subject_text'] = fragment['subject_text']
-            for trace in (origin, *deps):
+            for trace in (*support, *deps):
                 if trace not in row['evidence']:
                     row['evidence'].append(trace)
     return [row for (_, meaning), row in readings.items() if meaning not in attested]
