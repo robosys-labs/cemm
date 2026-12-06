@@ -16,28 +16,6 @@ def role_shape(spec, roles):
     return set(spec['roles']) <= set(roles) <= set(role_types(spec))
 
 
-def effect_rows(spec, roles):
-    """Only an expressed optional role can license its additional writes."""
-    rows = list(spec.get('effects', ()))
-    for role, adjunct in spec.get('adjuncts', {}).items():
-        if role in roles:
-            rows.extend(adjunct.get('effects', ()))
-    return rows
-
-
-def general_frame_reading(seed, node):
-    """Re-express a specialized reading with the same operands and binders."""
-    if isinstance(node, Form) and node.op == 'exists':
-        content = general_frame_reading(seed, node.args[0])
-        return Form(node.op, (content,), node.var, node.domain) if content is not None else None
-    if isinstance(node, Atom):
-        parent = seed['frames'].get(node.predicate, {}).get('general_frame')
-        roles = dict(node.roles)
-        if parent in seed['frames'] and role_shape(seed['frames'][parent], roles):
-            return atom(parent, **roles)
-    return None
-
-
 def state_rows(condition, depth=0):
     """Finite typed state constraints, preserving each native bearer.
 
@@ -145,9 +123,6 @@ def possible_changes(spec, roles):
     A wildcard covers all instance state slots, never identity or taxonomy.
     """
     from .world import Gap
-    if spec.get('collection_effect'):
-        from .collections import addresses
-        return tuple(addresses(roles))
     changes=spec.get('may_change',{})
     explicit=result_assignments(spec,roles)
     if explicit is not None:
@@ -189,20 +164,7 @@ def frame_projections(seed,node):
             return value
         types=role_types(spec)
         plain={k:(v if types.get(k)=='meaning' else reference(v)) for k,v in roles.items()}
-        # The result-bearing role survives dropping a route or a manner. Each
-        # projection still describes the same source occurrence.
-        required=set(spec['roles'])
-        result_roles={r for r in roles if spec.get('adjuncts',{}).get(r,{}).get('effects')}
-        selections=[required]
-        if result_roles:
-            selections.append(required|result_roles)
-        candidates=[atom(node.predicate,**plain)]
-        for values in (roles,plain):
-            for retained in selections:
-                candidates.append(atom(node.predicate,**{k:v for k,v in values.items() if k in retained}))
-        if spec.get('general_frame'):
-            candidates.extend(parent for candidate in [node,*candidates]
-                              if (parent:=general_frame_reading(seed,candidate)) is not None)
+        candidates=[atom(node.predicate,**values) for values in (plain,{k:v for k,v in roles.items() if k in spec['roles']},{k:v for k,v in plain.items() if k in spec['roles']})]
         return list(dict.fromkeys(n for n in candidates if n!=node))
     if node.predicate in {'occurred','situation'} and 'content' in roles:
         return [atom(node.predicate,**{**roles,'content':n}) for n in frame_projections(seed,roles['content'])]
@@ -211,12 +173,6 @@ def frame_projections(seed,node):
 
 def state_value(seed, dimension, value):
     from .world import Gap
-    if isinstance(dimension, str) and dimension.startswith(('count/', 'portion/')):
-        parts = dimension.split('/')
-        if len(parts) != (2 if parts[0] == 'count' else 3) or not all(parts[1:]):
-            raise Gap('invalid_collection_dimension')
-        from .collections import cardinal
-        return cardinal(value)
     spec=seed.get('dimensions',{}).get(dimension)
     if spec is None:
         unit=seed.get('property_units',{}).get(dimension)
@@ -269,10 +225,8 @@ def occurrence_bearers(roles, spec):
     This pure contract extraction is also used by the independent auditor.
     """
     required={role for role in ('subject','controller') if role in role_types(spec)}
-    required.update(row[0] for row in effect_rows(spec,roles))
+    required.update(row[0] for row in spec.get('effects',()))
     required.update(spec.get('may_change',{}))
-    if spec.get('collection_effect'):
-        required.update(r for r in ('source', 'destination') if r in roles)
     complement=spec.get('state_complement')
     if complement:required.add(complement[0])
     result=[(role,roles.get(role)) for role in sorted(required)]
@@ -356,9 +310,6 @@ def effects(seed, spec, roles, read):
     state read, or a bounded binary expression in the existing computation algebra.
     """
     from .world import Gap
-    if spec.get('collection_effect'):
-        from .collections import collection_effects
-        return [] if spec.get('unspecified_quantity') else collection_effects(roles, read)
     snapshot={};writes=[];addresses=set();budget=[128];dependencies=[]
     def expression(expr,depth=0):
         budget[0]-=1
@@ -376,7 +327,7 @@ def effects(seed, spec, roles, read):
         if isinstance(expr,dict) and set(expr)=={'op','left','right'}:
             return atom('compute:'+expr['op'],left=expression(expr['left'],depth+1),right=expression(expr['right'],depth+1))
         raise Gap('invalid_effect_expression')
-    for role,dimension,rhs in effect_rows(spec,roles):
+    for role,dimension,rhs in spec['effects']:
         subject=roles[role];address=(subject,dimension)
         if address in addresses:raise Gap('duplicate_effect_address')
         addresses.add(address)

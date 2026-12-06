@@ -382,7 +382,11 @@ class ContinuousMeaning:
                     native.reading_definition_owners[uid]['source_envelope']=deepcopy(envelope)
                     native.reading_definition_owners[uid]['attribution_valid']=valid
                     for gap in native.gaps[gaps:]:
+<<<<<<< HEAD
                         if gap.get('reason') in {'explicit_action_definition','explicit_property_definition'} and gap.get('input')==uid:
+=======
+                        if gap.get('reason')=='explicit_action_definition' and gap.get('input')==uid:
+>>>>>>> 527c35ab (Simplify repo)
                             gap['detail']['source_envelope']=deepcopy(envelope)
                             gap['detail']['attribution_valid']=valid
             elif unowned_quotation(tokens) and not owned_quotation(tokens,native.seed):
@@ -501,7 +505,11 @@ class ContinuousMeaning:
         if lexical:
             result['lexical_dependencies']=lexical
             for dependency in lexical:
+<<<<<<< HEAD
                 source=dependency.get('source')
+=======
+                source=dependency['source']
+>>>>>>> 527c35ab (Simplify repo)
                 if source in getattr(native,'prose_sources',{}):result['reading_evidence'][source]=native.prose_sources[source]
         if answer['status']!='supported':
             from .acquisition import query_active_relational_learning
@@ -513,10 +521,16 @@ class ContinuousMeaning:
 
     @staticmethod
     def _reading_lexical_dependencies(native,answer):
+<<<<<<< HEAD
         definitions={**getattr(native,'reading_reviewed_knowledge',{}),**getattr(native,'reading_reviewed_properties',{}),**getattr(native,'reading_definitions',{})}
         used={item for trace in answer.get('trace',{}).values() for item in trace.get('interpretation',())
               if isinstance(item,str) and item in definitions}
         used.update(item for item in answer.get('query_learning',()) if item in definitions)
+=======
+        definitions=getattr(native,'reading_definitions',{})
+        used={item for trace in answer.get('trace',{}).values() for item in trace.get('interpretation',())
+              if isinstance(item,str) and item in definitions}
+>>>>>>> 527c35ab (Simplify repo)
         pending=list(used)
         while pending:
             dependency=definitions[pending.pop()].get('depends_on')

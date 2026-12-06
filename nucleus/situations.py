@@ -197,6 +197,7 @@ def grounded_subtrees(node, occurrence=False):
 
 
 
+<<<<<<< HEAD
 def _open_conditional_ownership(world,node,text):
     """Keep failed consequent ownership local when lexical meaning closes.
 
@@ -231,6 +232,8 @@ def _open_conditional_ownership(world,node,text):
     return visit(node)
 
 
+=======
+>>>>>>> 527c35ab (Simplify repo)
 def admit_source_meaning(world,node,text,prior_entities,occurrence=False):
     """One source-to-world projection gate for requests and statements.
 
@@ -242,7 +245,10 @@ def admit_source_meaning(world,node,text,prior_entities,occurrence=False):
     active=getattr(world,'active_reading',False) and not world.chronological
     if active:
         from .composition import controlled_subject
+<<<<<<< HEAD
         node=_open_conditional_ownership(world,node,text)
+=======
+>>>>>>> 527c35ab (Simplify repo)
         # Reference alternatives are interpretations of a source, not an
         # explicit author assertion of a logical disjunction. Retain that
         # distinction and leave the original source available for refinement.
@@ -1004,6 +1010,7 @@ def active_role_rows(world,at,*,ownership=False):
                         if isinstance(body,(Atom,Form)) and not free_vars(body) and constraints(world,body):
                             yield row(atom('described_part',content=body,context=part),deps,'active_owned_role_description',source,address,trace,reference_preferred)
 
+<<<<<<< HEAD
 def preferred_taxonomy_rows(world,rows,graph,at):
     """Compose usable category links only inside the owned reading view.
 
@@ -1050,6 +1057,8 @@ def preferred_taxonomy_rows(world,rows,graph,at):
                     'reference_preferred':True,'premise_owners':chain}
 
 
+=======
+>>>>>>> 527c35ab (Simplify repo)
 def positive_open_attachments(node):
     """Inspect positive source-owned attachments, without promoting scoped operands."""
     if isinstance(node,Atom):

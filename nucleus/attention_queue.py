@@ -423,6 +423,7 @@ class ActiveAttention:
                 self.index.setdefault(ref,set()).add(key)
 
     def _native_models(self,target):
+<<<<<<< HEAD
         from .reasoning import semantic_key,_literal
         node=target['fragment']
         keys=set(self.conditional_index.get(semantic_key(node),()))
@@ -450,10 +451,31 @@ class ActiveAttention:
             if (owned is None and isinstance(core,Atom) and core.predicate=='state'
                     and any(isinstance(marker,str) and marker.startswith('conditional_operands:') for marker in interpretation)
                     and conditional_result_ownership(world,guard,result,interpretation,provisional=True) is None):return
+=======
+        from .reasoning import semantic_key
+        node=target['fragment']
+        keys=set(self.conditional_index.get(semantic_key(node),()))
+        if isinstance(node,Atom):keys.update(self.native_guard_index.get(node.predicate,()))
+        return tuple(key for key in sorted(keys,key=repr) if self.conditional_models[key]['scope']==target.get('scope'))
+
+    def _register_model(self,world,trace,root,key,scope=None):
+        from .concepts import action_rule_parts,guarded_action_view,conditional_result_ownership
+        parts=action_rule_parts(root,provisional=True)
+        if parts is None:
+            # Fully native explicit rules already belong to the same reasoner.
+            # Index their exact guard for consequence-driven contextual reuse;
+            # this does not infer an action sense from an unknown description.
+            from .model import Form
+            from .reasoning import free_vars,semantic_key
+            from .grounding import constraints
+            if not isinstance(root,Form) or root.op!='if' or free_vars(root) or not constraints(world,root):return
+            guard,result=map(world.normalize,root.args)
+>>>>>>> 527c35ab (Simplify repo)
             from .native_contracts import operator_shape
             # A partial result or participant must not erase an independently
             # retained native premise. Unknown action guards use their own
             # existing adapter; arbitrary open fragments are not predicates.
+<<<<<<< HEAD
             native=isinstance(core,Atom) and operator_shape(world,core)['valid']
             property_guard=owned is not None and owned['property_guard']
             if unresolved(guard) and not native and not property_guard:return
@@ -462,15 +484,28 @@ class ActiveAttention:
             self.targets[key]={'kind':'native_conditional_model','fragment':root,'trace':trace,'scope':scope}
             self.conditional_index.setdefault(semantic_key(guard),set()).add(key)
             if native or property_guard:self.native_guard_index.setdefault((core.predicate,literal[1]),set()).add(key)
+=======
+            native=isinstance(guard,Atom) and operator_shape(world,guard)['valid']
+            if unresolved(guard) and not native:return
+            self.conditional_models[key]={'raw':root,'guard':guard,'result':result,'trace':trace,'scope':scope}
+            self.targets[key]={'kind':'native_conditional_model','fragment':root,'trace':trace,'scope':scope}
+            self.conditional_index.setdefault(semantic_key(guard),set()).add(key)
+            if native:self.native_guard_index.setdefault(guard.predicate,set()).add(key)
+>>>>>>> 527c35ab (Simplify repo)
             dependencies=self.dependencies(world,root)
             for ref in dependencies:self.index.setdefault(ref,set()).add(key)
             self.pending[key]=None
             for candidate,target in self.targets.items():
                 fragment=target['fragment']
+<<<<<<< HEAD
                 candidate_literal=_literal(fragment)
                 if (target['kind']=='native_consequence' and target.get('scope')==scope
                         and (semantic_key(fragment)==semantic_key(guard) or (native or property_guard) and candidate_literal is not None
                              and (candidate_literal[0].predicate,candidate_literal[1])==(core.predicate,literal[1]))):
+=======
+                if (target['kind']=='native_consequence' and target.get('scope')==scope
+                        and (semantic_key(fragment)==semantic_key(guard) or native and isinstance(fragment,Atom) and fragment.predicate==guard.predicate)):
+>>>>>>> 527c35ab (Simplify repo)
                     for ref in dependencies:self.index.setdefault(ref,set()).add(candidate)
                     self.pending[candidate]=None
             return
@@ -733,7 +768,11 @@ class ActiveAttention:
             if preferred:self.action_reference_sources[source]=deps
             # Scope and exact occurrence guard are shared with answering.
             self.action_owned[key]=(deps,preferred,scope)
+<<<<<<< HEAD
             if isinstance(part,Form) and part.op in {'if','forall'}:
+=======
+            if isinstance(part,Form) and part.op=='if':
+>>>>>>> 527c35ab (Simplify repo)
                 self._register_model(world,trace,part,key,scope)
                 continue
             neg=isinstance(part,Form) and part.op=='not'
@@ -811,32 +850,52 @@ class ActiveAttention:
         from .model import Form
         from .concepts import open_description_parts
         from .native_contracts import operator_shape
+<<<<<<< HEAD
         from .reasoning import free_vars,_literal
+=======
+        from .reasoning import free_vars
+>>>>>>> 527c35ab (Simplify repo)
         from .grounding import constraints
         from .situations import portable_occurrence
         node=part;path=address
         while isinstance(node,Atom) and node.predicate=='unresolved_fragment' and dict(node.roles).get('reason') in {'native_event_attachment_open','event_operand_attachment_open','event_voice_open'}:
             node=dict(node.roles).get('content');path=(*path,'content')
+<<<<<<< HEAD
         literal=_literal(node);core=literal[0] if literal is not None else None
         open_property=isinstance(core,Atom) and core.predicate=='unresolved_property' and open_description_parts(core) is not None
         if (not isinstance(core,Atom) or not (operator_shape(world,core)['valid'] or open_property)
+=======
+        open_property=isinstance(node,Atom) and node.predicate=='unresolved_property' and open_description_parts(node) is not None
+        if (not isinstance(node,Atom) or not (operator_shape(world,node)['valid'] or open_property)
+>>>>>>> 527c35ab (Simplify repo)
                 or free_vars(node) or not constraints(world,node)
                 or not portable_occurrence(world.active_roots.get(source,{}),path)):return
         key=(source,address)
         if key in self.targets:return
+<<<<<<< HEAD
         contextual=context_owner is not None or part!=node or any(isinstance(value,(Atom,Form)) for _,value in core.roles)
         role_path=path;body=node
         while isinstance(body,Form) and body.op=='not':role_path=(*role_path,0);body=body.args[0]
+=======
+        contextual=context_owner is not None or part!=node or any(isinstance(value,(Atom,Form)) for _,value in node.roles)
+>>>>>>> 527c35ab (Simplify repo)
         owner=part if context_owner is None else context_owner
         owner_address=address if context_address is None else context_address
         self.targets[key]={'kind':'native_consequence','fragment':node,'trace':trace,'scope':scope,
             'owned_native_trigger':True,'projection_address':path,
             'context_owner_address':owner_address,'context_owner':owner,
             'context_guard':owner if contextual else None,
+<<<<<<< HEAD
             'role_addresses':{role:(*role_path,role) for role,_ in core.roles}}
         self.action_owned[key]=(deps,preferred,scope)
         for ref in self.dependencies(world,node):self.index.setdefault(ref,set()).add(key)
         for model_key in self.native_guard_index.get((core.predicate,literal[1]),()):
+=======
+            'role_addresses':{role:(*path,role) for role,_ in node.roles}}
+        self.action_owned[key]=(deps,preferred,scope)
+        for ref in self.dependencies(world,node):self.index.setdefault(ref,set()).add(key)
+        for model_key in self.native_guard_index.get(node.predicate,()):
+>>>>>>> 527c35ab (Simplify repo)
             for ref in self.dependencies(world,self.conditional_models[model_key]['raw']):self.index.setdefault(ref,set()).add(key)
         if open_property or contextual or self._native_models(self.targets[key]):self.pending[key]=None
 
@@ -1097,7 +1156,11 @@ class ActiveAttention:
         derived by the native reasoner from the preceding guarded rule. The
         original source context, role bindings and model ancestry stay attached.
         """
+<<<<<<< HEAD
         from .concepts import guarded_action_view,open_description_parts
+=======
+        from .concepts import guarded_action_view
+>>>>>>> 527c35ab (Simplify repo)
         from .grounding import digest
         target=self.targets[key];origin=target.get('origin_action',key)
         ancestry=target.get('action_ancestry',(target['fragment'],))
@@ -1105,12 +1168,19 @@ class ActiveAttention:
         continuations=[(c,n) for c in result.get('expectations',()) for n in dict.fromkeys((c['result'],*c['outcomes']))]
         for candidate,node in continuations:
             from .model import Form
+<<<<<<< HEAD
             from .reasoning import free_vars,_literal
             view=guarded_action_view(node,instances=True)
             if node in ancestry or not isinstance(node,(Atom,Form)) or free_vars(node):continue
             literal=_literal(node)
             open_property=literal is not None and literal[0].predicate=='unresolved_property' and open_description_parts(literal[0]) is not None
             if view is None and unresolved(node) and not open_property:continue
+=======
+            from .reasoning import free_vars
+            view=guarded_action_view(node,instances=True)
+            if node in ancestry or not isinstance(node,(Atom,Form)) or free_vars(node):continue
+            if view is None and unresolved(node):continue
+>>>>>>> 527c35ab (Simplify repo)
             model_key=candidate.get('source_key')
             if model_key is None:continue
             address=('@consequence',digest((origin,node)))
@@ -1144,7 +1214,11 @@ class ActiveAttention:
 
     def evaluate_consequence(self,world,key,target):
         """Reuse owned native conditionals with one coherent participant binding."""
+<<<<<<< HEAD
         from .concepts import native_condition_match,property_condition_match,bind_action_result,action_operand_evidence
+=======
+        from .concepts import native_condition_match,bind_action_participants
+>>>>>>> 527c35ab (Simplify repo)
         from .reasoning import substitute
         from .transitions import result_assignments,state_rows
         from .grounding import constraints
@@ -1158,6 +1232,7 @@ class ActiveAttention:
             model=self.conditional_models[model_key]
             if model['scope']!=target.get('scope') or model_key[0]==key[0] or not self._source_current(world,*model_key):continue
             if not constraints(view,model['raw']):continue
+<<<<<<< HEAD
             property_guard=model.get('property_guard',False)
             matcher=property_condition_match if property_guard else native_condition_match
             fit=matcher(view,model['guard'],target['fragment'],provisional_identity=True,nominal_world=nominal_view)
@@ -1177,16 +1252,28 @@ class ActiveAttention:
                     type_obligations.append({'role':variable.name,'operand':member,'expected':domain.name,'status':'unknown'})
             if incompatible:continue
             result=world.normalize(substitute(bind_action_result(model,mapping),mapping))
+=======
+            fit=native_condition_match(view,model['guard'],target['fragment'],provisional_identity=True,nominal_world=nominal_view)
+            if fit is None:continue
+            mapping,evidence,form_match=fit
+            result=world.normalize(substitute(bind_action_participants(model['result'],mapping),mapping))
+>>>>>>> 527c35ab (Simplify repo)
             if not constraints(world,result):continue
             status,proof,obligations=description_report(view,result,world.step)
             if status is False:continue
             rows=result_assignments(world.seed['frames'].get(result.predicate,{}),dict(result.roles)) if isinstance(result,Atom) else None
             if rows is None:rows=state_rows(result)
             outcomes=tuple(world.normalize(atom('state',subject=r,dimension=slot,value=v)) for r,slot,v in rows or ())
+<<<<<<< HEAD
             basis=tuple(dict.fromkeys((*deps,*self._source_dependencies(model_key[0],model['trace'],model_key[1]),*model.get('ownership_dependencies',()),*proof,*(trace for proof in evidence.values() for trace in proof))))
             candidates.append({'model':model['trace'],'description':model['raw'],'result':result,'outcomes':outcomes,
                 'mode':'native_conditional','form_match':form_match,'role_evidence':evidence,'obligations':[*type_obligations,*obligations],
                 'guard_requirements':tuple(dict.fromkeys(requirements)),
+=======
+            basis=tuple(dict.fromkeys((*deps,*self._source_dependencies(model_key[0],model['trace'],model_key[1]),*proof,*(trace for proof in evidence.values() for trace in proof))))
+            candidates.append({'model':model['trace'],'description':model['raw'],'result':result,'outcomes':outcomes,
+                'mode':'native_conditional','form_match':form_match,'role_evidence':evidence,'obligations':obligations,
+>>>>>>> 527c35ab (Simplify repo)
                 'dependencies':basis,'source_key':model_key})
         return target['fragment'],candidates,tuple(dict.fromkeys((*deps,*(t for c in candidates for t in c['dependencies'])))),()
 
@@ -2032,9 +2119,13 @@ class ActiveAttention:
                     if model_key is not None and (model_key in self.pending or not self._source_current(world,*model_key)):continue
                     if target['kind']=='native_action' and c['description'].args[0]==trigger and target.get('context_guard') is None:continue
                     for n in dict.fromkeys((c['result'],*c['outcomes'])):
+<<<<<<< HEAD
                         requirements=c.get('guard_requirements',())
                         premise=Form('and',(trigger,*requirements)) if requirements else trigger
                         yield row(Form('if',(premise,n)),c['dependencies'],'active_operational_expectation_rule',key,model_key)
+=======
+                        yield row(Form('if',(trigger,n)),c['dependencies'],'active_operational_expectation_rule',key,model_key)
+>>>>>>> 527c35ab (Simplify repo)
                 continue
             if target['kind'] in {'native_relation','native_inflection'}:
                 branches=result.get('branches',())

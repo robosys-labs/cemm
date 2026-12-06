@@ -27,21 +27,6 @@ def _check(world, at=None):
     for key,trace in world.traces.items():
         if trace.rule.startswith('frame_effect:') and trace.dependencies:by_root.setdefault(trace.dependencies[0],[]).append(key)
     def pos(row):return row[0],phases.get(row[-1],0)
-    from .open_paths import checked_address
-    for gap in world.gaps:
-        if (gap['step'] > at or not world.chronological
-                or not (gap['detail'].get('possible_location_change') or gap['detail'].get('open_interactions'))):
-            continue
-        try:
-            address = checked_address(world,gap)
-        except Gap:
-            errors.append('invalid_open_path_receipt')
-            continue
-        if address is None:
-            continue
-        trace = gap['detail']['possible_location_change']['trace']
-        phases[trace] = world.traces[trace].phase
-        expected_invalidations.setdefault(address,[]).append((gap['step'],trace))
     def existed(ref, step):
         # Reconstruct existence at the claim's own time; a later entity or a
         # provisional interpretation cannot repair an earlier event receipt.
@@ -51,11 +36,6 @@ def _check(world, at=None):
         introduced=world.traces.get(entity.introduction)
         return introduced is not None and introduced.step<=step
     def values(ref,slot,strict=True):
-        if world.chronological and slot.startswith('count/'):
-            from .collections import count_versions
-            versions = count_versions(world, ref, slot, position, history=expected,
-                                      invalidations=expected_invalidations, position=pos, before=strict)
-            return next(reversed(versions.values()))
         rows=[r for r in expected.get((ref,slot),[]) if pos(r)<position or not strict and pos(r)==position]
         if rows and world.chronological:
             invalid=[r for address in ((ref,slot),(ref,'*')) for r in expected_invalidations.get(address,[]) if pos(r)<position or not strict and pos(r)==position]
@@ -154,14 +134,8 @@ def _check(world, at=None):
         for ref in t.interpretation:
             if not ref.startswith('designation:'):continue
             key=ref[len('designation:'):];prior=world.claims.get(key)
-            valid = (prior and key in world.traces and world.traces[key].step<t.step and isinstance(prior[0],Atom))
-            if valid and prior[0].predicate=='pointed_name':
-                from .discourse_reference import retained
-                valid = any(row and row[1][0]==key and all('meaning_reference:'+dep in t.interpretation for dep in row[1][1:])
-                            for row,_ in retained(world,t.step-1))
-            else:
-                valid = valid and prior[0].predicate=='designation'
-            if not valid:errors.append('invalid_designation_dependency')
+            if not prior or key not in world.traces or world.traces[key].step>=t.step or not isinstance(prior[0],Atom) or prior[0].predicate!='designation':
+                errors.append('invalid_designation_dependency')
         negative = isinstance(node, Form) and node.op == 'not' and isinstance(node.args[0], Atom)
         body = node.args[0] if negative else node
         if occurrence and root not in world.compositions:
@@ -177,12 +151,7 @@ def _check(world, at=None):
         consumed = False
         is_event = False
         footprint=()
-        from .collections import observation
-        count = observation(body) if world.chronological and not negative and 'count_transfer' in world.seed['frames'] else None
-        if count is not None:
-            direct = consumed = True
-            writes = [(*count, ())]
-        elif body.predicate == 'state' and isinstance(roles.get('subject'), Ref) and roles['subject'].sort != 'kind' and (not negative or type(roles.get('value')) is bool):
+        if body.predicate == 'state' and isinstance(roles.get('subject'), Ref) and roles['subject'].sort != 'kind' and (not negative or type(roles.get('value')) is bool):
             direct = True;consumed=True
             writes = [(roles['subject'], roles['dimension'], state_value(world.seed,roles['dimension'],not roles['value'] if negative else roles['value']),())]
         elif body.predicate == 'in' and not negative and roles['subject'].sort != 'kind':
@@ -215,8 +184,7 @@ def _check(world, at=None):
                     expected_assertions.append((t.step,atom('occurred',event=event_id,content=body),root))
                 if schema.get('stative') or (occurrence and world.chronological):
                     consumed=bool(schema.get('stative'))
-                    from .measurements import effect_reader
-                    try:writes=effects(world.seed,schema,roles,effect_reader(world,values,t.step,phase))
+                    try:writes=effects(world.seed,schema,roles,values)
                     except Gap as e:
                         if str(e).startswith(('unresolved_effect_input:','effect_constraint:')):unresolved.add((root,str(e)))
                         else:errors.append('invalid_effect_program')
@@ -269,7 +237,7 @@ def _check(world, at=None):
     if not validate_retained(world,at):errors.append('retained_source_receipt_mismatch')
     if actual != expected: errors.append('slot_history_mismatch')
     actual_invalidations={k:[r for r in rows if r[0]<=at] for k,rows in world.invalidations.items()}
-    if {k:v for k,v in actual_invalidations.items() if v}!={k:sorted(v,key=pos) for k,v in expected_invalidations.items()}:errors.append('uncertain_effect_history_mismatch')
+    if {k:v for k,v in actual_invalidations.items() if v}!=expected_invalidations:errors.append('uncertain_effect_history_mismatch')
     event_rows = [(e.id,e.meaning,e.step,e.trace) for e in world.events if e.step <= at]
     if event_rows != expected_events: errors.append('event_history_mismatch')
     if [row for row in world.assertions if row[0]<=at]!=expected_assertions:errors.append('assertion_history_mismatch')

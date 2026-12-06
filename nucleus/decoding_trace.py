@@ -336,7 +336,6 @@ class DecodeTrace:
                 'retained_gaps': gaps,
                 'failure': final_failure, 'truncated': bool(self.dropped), 'dropped_events': self.dropped,
                 'event_limit': self.limit, 'initial_coverage': self.coverage,
-                'initial_cues': getattr(self, 'initial_cues', []),
                 'source_claims': source_claims, 'word_integration': self._integration(terms),
                 'diagnosis': {'observed_faults': faults,
                               'pending_operands': self._pending_operands(world, gaps),

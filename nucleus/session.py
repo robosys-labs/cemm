@@ -18,13 +18,17 @@ from .acquisition import repeated_schema, definition_entries, regular_forms, con
 
 class Engine:
     MAX_UNITS = 256
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/session.py
 <<<<<<< HEAD:nucleus/session.py
 <<<<<<< HEAD:nucleus/session.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
     # Ordinary source collections have their own existing document-unit cap.
     # A cold reconstruction may exceed a single situated episode's allowance.
     MAX_PROSE_UNITS = 2048
     PROFILE = 'grounded-episode/65'
+<<<<<<< HEAD
 =======
     PROFILE = 'grounded-episode/44'
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
@@ -34,6 +38,8 @@ class Engine:
 =======
     PROFILE = 'grounded-episode/55'
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
 
     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
@@ -48,10 +54,14 @@ class Engine:
         self.records = []
         self.questions = {}
         self.support_scopes = {}
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/session.py
         self._prose_cache = {}
 =======
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
+=======
+        self._prose_cache = {}
+>>>>>>> 527c35ab (Simplify repo)
         self.confirmations = {}
         self.modal_senses = {}
         self.lessons = {}
@@ -113,7 +123,10 @@ class Engine:
             self.native_words.pop(data['surface'],None);self.cursor=0
         elif op=='append': self.records.extend(data)
         elif op=='support_scope':self.support_scopes[data['scope']]=data
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/session.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
         elif op=='search_progress':
             # Scheduling metadata shares the source journal without copying
             # every retained raw document on each unsuccessful provider call.
@@ -121,30 +134,22 @@ class Engine:
         elif op=='drop_support_scope':
             self.support_scopes.pop(data['scope'],None)
             self._prose_cache.pop(data['scope'],None)
+<<<<<<< HEAD
 =======
         elif op=='drop_support_scope':self.support_scopes.pop(data['scope'],None)
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
         elif op=='source_knowledge':
             self.definitions.update({v['surface']:v for v in data['definitions']})
             self.records.extend(data['records']);self._rebuild_seed();self.cursor=0
-        elif op=='definition_choice':
-            chosen=data['definition']
-            if chosen['id']!=data['prior']:self._revoke({data['prior']})
-            inputs=set(data['inputs'])
-            for i,row in enumerate(self.records):
-                if row['id'] in inputs:self.records[i]={**row, 'reviewed':True}
-            self.definitions[chosen['surface']]={**chosen,'episode_choice':True,
-                                                'reviewed_sources':data.get('reviewed_sources',[])}
-            self._rebuild_seed();self.cursor=0
         elif op=='replace':
-            changed_definition_evidence = self.records[data['index']].get('kind') == 'definition_evidence'
             self.records[data['index']]=data['record'];self.cursor=0
             self.assumptions={k:v for k,v in self.assumptions.items() if v['step']<=data['index']}
             # Induced rules rely on a retained episode prefix, not on the
             # continued existence of trace identifiers after reinterpretation.
             roots={v['id'] for v in self.direct_lessons.values() if v.get('schema_through',0)>data['index']}
-            if roots:self._revoke(roots)
-            if roots or changed_definition_evidence:self._rebuild_seed()
+            if roots:self._revoke(roots);self._rebuild_seed()
         elif op in ('lesson','definition','unlearn'):
             if op=='lesson':self.direct_lessons[data['surface']]=data
             elif op=='definition':self.definitions[data['surface']]=data
@@ -205,13 +210,7 @@ class Engine:
         for k,lesson in self.nominal_lessons.items():
             if 'head' in lesson:self.seed['kinds'][k]=[lesson['head']]
             else:self.seed.setdefault('nominal_modifiers',{})[k]={'role':lesson['role'],'domains':[lesson['domain']]}
-        disputes = {}
-        for row in self.records:
-            if row['active'] and row.get('kind') == 'definition_evidence' and not row.get('reviewed'):
-                disputes.setdefault(row['against'], []).append(row)
-        pending=list(self.direct_lessons.values())
-        definitions=[row for row in self.definitions.values() if row['id'] not in disputes]
-        blocked={}
+        pending=list(self.direct_lessons.values());definitions=list(self.definitions.values());blocked={}
         def add(lesson):
             frame=lesson['frame'];surface=lesson['surface']
             if 'phrase_target' in lesson:
@@ -219,7 +218,6 @@ class Engine:
                 self.lessons[surface]=lesson;return
             if lesson.get('base'):self.seed.setdefault('imperative_aliases',[]).append(surface)
             if lesson.get('role_domains'):self.seed.setdefault('action_role_domains',{})[surface]=deepcopy(lesson['role_domains'])
-            if lesson.get('role_defaults'):self.seed.setdefault('surface_role_defaults',{})[surface]=deepcopy(lesson['role_defaults'])
             if 'schema' in lesson:self.seed['frames'][frame]=deepcopy(lesson['schema'])
             forms=self.seed['frames'][frame]['forms']
             if surface not in forms:forms.append(surface)
@@ -253,13 +251,6 @@ class Engine:
                 definitions.remove(declaration);progress=True
             if not progress:break
         self.pending_definitions={v['surface']:{**v,'reason':blocked.get(v['surface'],'definition_target_ungrounded')} for v in definitions}
-        for row in self.definitions.values():
-            if row['id'] in disputes:
-                sources = [dict(text=row['text'], external_source=row['external_source'], positive=True)]
-                sources.extend({k: other[k] for k in ('id','text','external_source','positive')}
-                               for other in disputes[row['id']])
-                self.pending_definitions[row['surface']] = {
-                    **row, 'reason':'competing_source_definitions', 'sources':sources}
 
     def _append(self,op,data):
         """A stale writer cannot append against a different evidence revision."""
@@ -275,58 +266,22 @@ class Engine:
         self._apply(op,json.loads(payload));self.seq+=1
 
     @staticmethod
-    def _participant(world, name, text):
-        if name is None:
-            return None
-        if not isinstance(name, str) or not 0 < len(name) <= 256:
-            raise Gap('invalid_transcript_participant')
-        label = name.casefold()
-        candidates = []
-        for entity in world.entities.values():
-            if entity.label != label or entity.provisional:
-                continue
-            compatible = True if entity.kind == 'person' else world.compatibility(entity.ref, 'person')
-            if compatible is True or entity.display is not None and compatible is not False:
-                candidates.append(entity)
-        if len(candidates) > 1:
-            raise Gap('name_collision:' + label)
-        if not candidates:
-            # A provisional mention or an object with the same label is a
-            # separate witness. Its earlier claims keep their original subject.
-            ref = world.introduce(name, 'person', text=text)
-            world.entities[ref].display = name
-            return ref
-        entity, = candidates
-        if entity.display is None:
-            entity.display = name
-        person = Ref('person', 'kind')
-        if entity.kind != 'person' and person not in world.type_paths(entity.ref):
-            # A prior proper name can be grounded while its kind is still open.
-            # Record the participant's type as source metadata, like a new
-            # native introduction, without assigning the sentence a proposition.
-            claim = atom('isa', subject=entity.ref, kind=person)
-            trace = world.trace(text, 'introduce_entity')
-            world.claims[trace] = (claim, False)
-            world.assertions.append((world.step, claim, trace))
-        return entity.ref
-
-    @staticmethod
     def _process(world,record):
-        """Retain source attribution when propositional interpretation fails."""
+        """Atomic reading: only explicit partial fragments retain provisional witnesses."""
         trial=world.fork();trial.step+=1;trial.input_id=record['id'];trial.holes.clear();trial.interpretation_refs.clear()
         if not record['active']:
             world.step=trial.step;world.input_id=trial.input_id;return
-        if record.get('kind') == 'definition_evidence':
-            world.step=trial.step;world.input_id=record['id']
-            world.trace(record['text'],'definition_disagreement')
-            return
         unit=record['text']
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/session.py
         observer=None;trace_failure=None;participants_established=False
 =======
         observer=None;trace_failure=None
         participants = attribution = None
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
+=======
+        observer=None;trace_failure=None;participants_established=False
+>>>>>>> 527c35ab (Simplify repo)
         if getattr(trial,'diagnostics',False) and record.get('kind')!='introduce':
             from .decoding_trace import DecodeTrace
             observer=DecodeTrace(world,unit,record['id'],trial.trace_limit,'native' if record.get('kind')=='native' else 'text')
@@ -382,6 +337,7 @@ class Engine:
                     if isinstance(n,Form):return all(valid(v) for v in n.args) and valid(n.domain)
                     return True
                 if not valid(node):raise Gap('stale_native_identity',{'meaning':record['meaning']})
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/session.py
                 from .situations import admit_source_meaning
                 admit_source_meaning(trial,node,unit,set(trial.entities),record['occurrence']);world.__dict__.update(trial.__dict__);return
@@ -405,6 +361,17 @@ class Engine:
                 attribution = trial
                 trial = trial.fork()
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
+=======
+                from .situations import admit_source_meaning
+                admit_source_meaning(trial,node,unit,set(trial.entities),record['occurrence']);world.__dict__.update(trial.__dict__);return
+            for field in ('speaker','addressee'):
+                name=record[field]
+                setattr(trial,field,trial.introduce(name,'person',named=True,attributed=True,text=unit) if name else None)
+            participants_established=True
+            if record.get('reply_context') is not None:
+                from .clarification import apply_reading_reply_context
+                apply_reading_reply_context(trial,record['reply_context'])
+>>>>>>> 527c35ab (Simplify repo)
             prior_entities=set(trial.entities)
             decision=getattr(trial,'source_assumptions',{}).get(record['id'])
             restore=None
@@ -443,6 +410,7 @@ class Engine:
                 from .grounding import resolve
                 if node is None:node=Form('request',(resolve(trial,g.pred(trial.addressee,tokens,unit,scoped=True)),))
                 node=finish_root(node)
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/session.py
                 from .situations import admit_source_meaning
                 admit_source_meaning(trial,node,unit,prior_entities)
@@ -456,6 +424,10 @@ class Engine:
                     for n,o in known:trial.admit(n,unit,occurrence=o)
                 else:trial.admit(node,unit)
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
+=======
+                from .situations import admit_source_meaning
+                admit_source_meaning(trial,node,unit,prior_entities)
+>>>>>>> 527c35ab (Simplify repo)
             elif unit.endswith('?'):
                 trial.inquiry_scope=True
                 try:node,_=Grounder(trial).decode(unit,query=True)
@@ -466,6 +438,7 @@ class Engine:
             else:
                 node,occ=Grounder(trial).decode(unit)
                 node=finish_root(node,occ)
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/session.py
                 from .situations import admit_source_meaning
                 admit_source_meaning(trial,node,unit,prior_entities,occ)
@@ -479,14 +452,22 @@ class Engine:
                     for n,o in known:trial.admit(n,unit,occurrence=o)
                 else:trial.admit(node,unit,occurrence=occ)
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
+=======
+                from .situations import admit_source_meaning
+                admit_source_meaning(trial,node,unit,prior_entities,occ)
+>>>>>>> 527c35ab (Simplify repo)
             trial.holes.clear();trial.__dict__.pop('_decode_open_mode',None);trial.__dict__.pop('_decode_open_domains',None)
             if restore:trial.forms,trial.seed,trial.confirmations=restore
             world.__dict__.update(trial.__dict__)
         except Gap as e:
             trace_failure=e
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/session.py
             world.step+=1;world.input_id=record['id']
 <<<<<<< HEAD:nucleus/session.py
+=======
+            world.step+=1;world.input_id=record['id']
+>>>>>>> 527c35ab (Simplify repo)
             # The attributed identity is supplied by the source envelope, not
             # inferred by decoding its body. Recreate only this independent
             # evidence at the original step, never a failed branch's witnesses,
@@ -498,6 +479,7 @@ class Engine:
                     setattr(world,field,world.introduce(name,'person',named=True,attributed=True,text=unit) if name else None)
             elif record.get('kind') in (None,'text'):
                 world.speaker=world.addressee=None
+<<<<<<< HEAD
 =======
             if attribution is not None:
                 world.__dict__.update(attribution.__dict__)
@@ -505,6 +487,8 @@ class Engine:
                 world.speaker, world.addressee = participants
             world.step=trial.step;world.input_id=record['id']
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
             detail=e.detail
             if str(e)=='ambiguous_reference' and record.get('id') not in getattr(world,'source_assumptions',{}) and record.get('kind') in (None,'text'):
                 from .concepts import retain_binding
@@ -531,20 +515,6 @@ class Engine:
         except Exception as e:
             trace_failure=e;raise
         finally:
-            if record.get('kind') in {None, 'text'} and world.gaps and world.gaps[-1]['input'] == record['id']:
-                gap = world.gaps[-1]
-                fragment = Grounder(world).partial_frame(unit)
-                if fragment is not None:
-                    gap['detail']['partial_frame'] = {**fragment, 'trace':world.trace(unit,'candidate_frame')}
-                for interaction in gap['detail'].get('open_interactions', ()):
-                    interaction['trace'] = world.trace(unit, 'candidate_frame')
-                if gap['detail'].get('open_interactions'):
-                    from .open_paths import possible_path
-                    path = possible_path(world, gap)
-                    if path:
-                        gap['detail']['possible_location_change'] = path
-                        address = decode(path['subject']), path['dimension']
-                        world.invalidations.setdefault(address, []).append((world.step, path['trace']))
             if observer is not None:
                 world.decoding_records={**world.decoding_records,record['id']:observer.finish(world,trace_failure)}
                 world.decoding_observer=None;world._decode_selected=set()
@@ -635,7 +605,7 @@ class Engine:
         if addressee is not None:row['addressee']=addressee.strip()
         row.update(id=f'u{step}r{row["revision"]}',active=text is not None,text=row['text'] if text is None else text.strip())
         if text is not None:
-            for key in ('label','entity_kind','meaning','occurrence','subject','parent','external_source','projected','learning_question','requirements','context','against','positive'):row.pop(key,None)
+            for key in ('label','entity_kind','meaning','occurrence','subject','parent','external_source','projected','learning_question','requirements','context'):row.pop(key,None)
             row['kind']='text'
         self._append('replace',{'index':step-1,'record':row});self.w=self._blank()
         return self.resume(max_units)
@@ -662,8 +632,6 @@ class Engine:
         active={v['id']:v for v in [*self.lessons.values(),*self.nominal_lessons.values(),*self.property_lessons.values(),*self.modal_senses.values(),*self.assumptions.values(),*self.native_words.values()]};out={}
         queue=[x for t in answer.get('trace',{}).values() for x in t['interpretation'] if x in active]
         queue.extend(x for x in answer.get('query_learning',[]) if x in active)
-        queue.extend(x for row in answer.get('candidate_definitions', ())
-                     for x in row.get('lexical_evidence', ()) if x in active)
         while queue:
             key=queue.pop()
             if key in out:continue
@@ -772,8 +740,11 @@ class Engine:
                         'literal_query':encode(n),'selected_query':answer['query'],
                         'selection':'exact_supported_capable_function'}
             property_ids={v['id'] for v in [*self.property_lessons.values(),*self.native_words.values()]}
+<<<<<<< HEAD
             property_ids.update(getattr(world,'reading_reviewed_knowledge',{}))
             property_ids.update(getattr(world,'reading_definitions',{}))
+=======
+>>>>>>> 527c35ab (Simplify repo)
             owned_roles=[marker[len('query_owned_role:'):] for marker in trial.interpretation_refs
                          if isinstance(marker,str) and marker.startswith('query_owned_role:')]
             if active and owned_roles and 'query_interpretation' not in answer:
@@ -794,10 +765,7 @@ class Engine:
             if query_lessons:answer['query_learning']=query_lessons
             aliases=[x[12:] for x in trial.interpretation_refs if x.startswith('designation:') and x[12:] in world.traces]
             if aliases:
-                answer['query_designations']=sorted(set(aliases))
-                support=[x.removeprefix('meaning_reference:') for x in trial.interpretation_refs
-                         if x.startswith('meaning_reference:')]
-                answer.setdefault('trace',{}).update(world.explain_trace(aliases+support))
+                answer['query_designations']=sorted(set(aliases));answer.setdefault('trace',{}).update(world.explain_trace(aliases))
                 if world.gaps:answer['complete']=False
             # A query pronoun may depend on unresolved discourse, even when
             # its currently selected native state has sufficient evidence.
@@ -1102,6 +1070,7 @@ class Engine:
         if source_scope not in self.support_scopes and len(self.support_scopes)>=8:raise Gap('source_scope_budget')
         if type(max_rounds) is not int or not 0<=max_rounds<=32 or type(max_candidates) is not int or not 0<=max_candidates<=256:raise Gap('invalid_acquisition_budget')
         prior=self.support_scopes.get(source_scope,{})
+        if prior.get('mode') in {'ordinary_reading','conversational_reading'}:raise Gap('source_scope_mode_mismatch')
         merged={d['id']:d for d in prior.get('documents',[])}
         for d in documents:
             if d['id'] in merged and d!=merged[d['id']]:raise Gap('retained_source_changed')
@@ -1125,6 +1094,7 @@ class Engine:
         self._append('drop_support_scope',{'scope':source_scope})
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
 
+<<<<<<< HEAD
         Raw source evidence and topics survive independent acquisition calls and
         reopen. Ordinary stateless calls and adapter approval lists stay isolated.
         Unresolved source units are never admitted merely by being retained.
@@ -1159,6 +1129,8 @@ class Engine:
         if source_scope not in self.support_scopes:raise Gap('unknown_source_scope')
         self._append('drop_support_scope',{'scope':source_scope})
 
+=======
+>>>>>>> 527c35ab (Simplify repo)
     def seek_support(self,retrieve,*,approved_ids,topics=None,max_queries=8,max_candidates=64,
                      source_scope=None,goal=None,unit_budget=128):
         """Retrieve approved evidence for the selected native reading context."""
@@ -1248,7 +1220,7 @@ class Engine:
         supported=self.verify_support(answer)
         state=('disputed' if supported and answer['status']=='conflict' else
                'complete' if supported and answer.get('complete') else
-               'partial' if supported else 'tentative' if answer.get('tentative') or answer.get('candidate_definitions') else 'unresolved')
+               'partial' if supported else 'tentative' if answer.get('tentative') else 'unresolved')
         questions=self.clarifications(query,limit=question_budget) if isinstance(query,str) and state!='complete' and question_budget else []
         if state=='partial':questions=[q for q in questions if q.get('native_overlap',0)>0]
         result={'state':state,'support_verified':supported,'answer':answer,
@@ -1282,17 +1254,7 @@ class Engine:
             elif grounded_head(self.w,original) or gap_resolved(self.w,original):continue
             g=deepcopy(original);detail=g['detail'];reason=g['reason'];kind='composition';question='What does this statement mean?';proposal=None
             target=detail.get('target',digest([g['input'],reason,detail]))
-            if detail.get('open_interactions'):
-                from .acquisition import interaction_priorities
-                detail['open_interactions'] = interaction_priorities(self.w, original)
-                interactions = [r for r in detail['open_interactions'] if r['preferred']]
-                if len(interactions) == 1:
-                    kind = 'lexical_action'
-                    question = f'What does “{interactions[0]["surface"]}” mean in “{g["text"]}”?'
-                else:
-                    words = ', '.join('“'+row['surface']+'”' for row in interactions)
-                    question = f'Which word describes the action in “{g["text"]}” ({words})?'
-            elif reason.startswith(('unknown_action:','unknown_action_candidate:')):
+            if reason.startswith(('unknown_action:','unknown_action_candidate:')):
                 kind='lexical_action';surface=reason.split(':',1)[1]
                 candidates=detail.get('candidates',word_candidates(self.w,surface))
                 matches=observed.get(surface,{})
@@ -1379,7 +1341,7 @@ class Engine:
             known=declaration['known'];reason=declaration['reason']
             out.append({'id':digest(['definition',declaration]),'revision':self.seq,'kind':'definition','state':'open',
                         'gap':{'step':0,'input':declaration['id'],'text':declaration['text'],'reason':reason,
-                               'detail':{'surface':surface,'dependency':known,**({'sources':deepcopy(declaration['sources'])} if 'sources' in declaration else {})}},
+                               'detail':{'surface':surface,'dependency':known}},
                         'question':f'What action does {known} mean?' if reason=='definition_target_ungrounded' else f'How should the conflicting definition of {surface} be corrected?', 'proposal':None})
         return out
 
@@ -1420,10 +1382,7 @@ class Engine:
                     and not any(any(relevance(t)[:2]) for t in targets)):
                 return None
         if targets and targets[0]['kind']=='lexical_action':
-            gap=targets[0]['gap']
-            preferred=[r['surface'] for r in gap['detail'].get('open_interactions', ()) if r['preferred']]
-            surface=preferred[0] if preferred else gap['reason'].split(':',1)[-1]
-            seen=set();item=None
+            surface=targets[0]['gap']['reason'].split(':',1)[-1];seen=set();item=None
             while surface not in seen:
                 seen.add(surface)
                 candidates=[d for d in self.pending_definitions.values() if surface==d['surface'] or
@@ -1623,12 +1582,7 @@ class Engine:
         world=self.w if at is None else self._reconstruct(at)
         ref=label if isinstance(label,Ref) else Ref(label.casefold(),'kind')
         if ref.sort!='kind':raise Gap('concept_handle_requires_kind')
-        result = profile(world,ref)
-        from .discourse_reference import definition_candidates
-        candidates = definition_candidates(world, ref.name, world.step)
-        if candidates:
-            result['candidate_definitions'] = candidates
-        return result
+        return profile(world,ref)
 
     def rehearse_proportion(self,meaning,*,reference,scenario,at=None):
         """Compare hypothetical assignments under a source-backed proportion.
@@ -1864,11 +1818,7 @@ class Engine:
 
     def render(self,answer):
         status=answer['status']
-        if status == 'unknown' and answer.get('last_known_locations'):
-            places = [self.w.entities[decode(row['value'])].label for row in answer['last_known_locations']]
-            return 'Current location unknown. Last reported location was ' + ' or '.join(places) + '.'
-        candidates = answer.get('candidate_definitions', ())
-        if candidates or answer.get('bindings') and status!='unknown':
+        if answer.get('bindings') and status!='unknown':
             labels={r.name:e.display or e.label for r,e in self.w.entities.items()}
             def render(v):
                 if isinstance(v,str):return v
@@ -1892,29 +1842,13 @@ class Engine:
                 if v.get('type')=='Form':return v['op']+'('+', '.join(render(x) for x in v['args'])+')'
                 return str(v)
             values=[]
-            for row in answer.get('bindings', ()):
+            for row in answer['bindings']:
                 chosen=[row['answer']] if 'answer' in row else [v for k,v in row.items() if not k.startswith('@')]
                 value=', '.join(render(v) for v in chosen)
                 if row.get('relation') in {'cause','causal_type','purpose','method','effect'}:
                     value={'cause':'Reported cause: ','causal_type':'General cause: ','purpose':'Purpose: ','method':'Method: ','effect':'Computed effect of: '}[row['relation']]+value
                 if value not in values:values.append(value)
             rendered='; '.join(values)
-            if rendered and not answer.get('complete'):
-                rendered += ' (understood so far; unresolved context)'
-            if candidates:
-                def possible(row):
-                    meaning = row['meaning']
-                    if row['basis'] == 'open_interaction':
-                        surface = dict(meaning['roles'])['surface']
-                        return f'{row["subject_text"]} {surface} (meaning of “{surface}” unresolved)'
-                    if 'subject_text' in row and meaning.get('type') == 'Atom':
-                        roles = dict(meaning['roles'])
-                        if isinstance(roles.get('subject'), dict) and roles['subject'].get('type') == 'Var':
-                            meaning = {**meaning, 'roles':{**roles, 'subject':row['subject_text']}.items()}
-                    return render(meaning)
-                preferred = [row for row in candidates if row.get('preferred', True)]
-                possibilities = dict.fromkeys(possible(row) for row in preferred)
-                return (rendered + '. ' if rendered else '') + 'Possibly ' + ' or '.join(possibilities)
-            return rendered
+            return rendered if answer.get('complete') else rendered+' (understood so far; unresolved context)'
         if not answer.get('complete'):return 'Unresolved' if status=='unknown' else f'{status.capitalize()} (incomplete interpretation)' 
         return {'supported':'Yes.','denied':'No.','conflict':'Conflicting source evidence.'}.get(status,'Unresolved')

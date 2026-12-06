@@ -1205,6 +1205,7 @@ def _conditional_reference_paths(node,path=()):
         yield from _conditional_reference_paths(node.domain,(*path,'@domain'))
 
 
+<<<<<<< HEAD
 def _conditional_kind_literal(world,result,path):
     """A declared native kind slot owns a label, not a new participant."""
     from .model import Var
@@ -1220,6 +1221,8 @@ def _conditional_kind_literal(world,result,path):
            and path[-1]=='@domain' and isinstance(node.domain,Ref) and node.domain.sort=='kind')
 
 
+=======
+>>>>>>> 527c35ab (Simplify repo)
 def record_conditional_operands(world,guard,result,owners):
     """Compile source NP ownership to immutable native consequence paths.
 
@@ -1239,11 +1242,15 @@ def record_conditional_operands(world,guard,result,owners):
 
 
 def conditional_result_ownership(world,guard,result,interpretation,*,provisional=False,at=None):
+<<<<<<< HEAD
     """Return exact bindings and fixed, independently owned result constants.
 
     Native kind-role labels remain fixed even when their category is unknown;
     such a literal does not establish entity or type evidence for its label.
     """
+=======
+    """Return exact result bindings; independently known kind constants stay fixed."""
+>>>>>>> 527c35ab (Simplify repo)
     import json
     from .grounding import digest
     from .relational import kind_evidence
@@ -1275,12 +1282,17 @@ def conditional_result_ownership(world,guard,result,interpretation,*,provisional
         if owned[path]=='bound' and ref in participants:bound.append(path)
         elif owned[path]=='constant' and provisional:
             status,proof=kind_evidence(world,ref,'entity',world.step if at is None else at)
+<<<<<<< HEAD
             if status is not True and not (status is None and _conditional_kind_literal(world,result,path)):return None
+=======
+            if status is not True:return None
+>>>>>>> 527c35ab (Simplify repo)
             constants.append(path);deps.extend(proof)
         else:return None
     return {'bindings':tuple(bound),'constants':tuple(constants),'dependencies':tuple(dict.fromkeys(deps))}
 
 
+<<<<<<< HEAD
 def _conditional_result_shape(world,node,depth=0):
     """Retain native consequence constructors without opening their scopes."""
     from .model import Var
@@ -1378,6 +1390,8 @@ def property_condition_match(world,pattern,actual,*,provisional_identity=False,n
     return {expected:observed},{'subject':proof},'property_domain_pending',(requirement,),(obligation,)
 
 
+=======
+>>>>>>> 527c35ab (Simplify repo)
 def action_rule_parts(node, *, provisional=False):
     """An open action identity and an explicitly stated consequence.
 
@@ -1571,6 +1585,7 @@ def native_condition_match(world,pattern,actual,*,provisional_identity=False,nom
     is needed. Category transfer still requires independent type evidence and
     keeps complete native operands in the shared participant substitution.
     """
+<<<<<<< HEAD
     from .reasoning import match,_literal
     from .native_contracts import operator_shape
     exact=match(pattern,actual)
@@ -1578,6 +1593,12 @@ def native_condition_match(world,pattern,actual,*,provisional_identity=False,nom
     wanted,observed=_literal(pattern),_literal(actual)
     if wanted is None or observed is None or wanted[1]!=observed[1]:return None
     pattern,actual=wanted[0],observed[0]
+=======
+    from .reasoning import match
+    from .native_contracts import operator_shape
+    exact=match(pattern,actual)
+    if exact is not None:return exact,{},'exact_native_guard'
+>>>>>>> 527c35ab (Simplify repo)
     if (not isinstance(pattern,Atom) or not isinstance(actual,Atom)
             or pattern.predicate!=actual.predicate
             or not operator_shape(world,pattern)['valid'] or not operator_shape(world,actual)['valid']):return None

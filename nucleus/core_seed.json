@@ -954,15 +954,6 @@
       ]
     },
     "go": {
-      "general_frame": "motion",
-      "constant_roles": {
-        "direction": {
-          "sort": "direction",
-          "values": [
-            "return"
-          ]
-        }
-      },
       "selection_facets": {
         "place": [
           "destination"
@@ -986,9 +977,6 @@
         ]
       ],
       "adjuncts": {
-        "direction": {
-          "kind": "sort:direction"
-        },
         "origin": {
           "kind": "place",
           "markers": [
@@ -2085,34 +2073,16 @@
       }
     },
     "motion": {
-      "path_roles": ["destination", "origin", "route", "toward", "away_from"],
       "selection_facets": {
         "place": [
-          "route",
-          "destination"
+          "route"
         ]
       },
       "roles": {
         "subject": "spatial participant"
       },
       "effects": [],
-      "distinct": [
-        [
-          "subject",
-          "destination"
-        ]
-      ],
       "adjuncts": {
-        "destination": {
-          "kind": "place",
-          "effects": [
-            [
-              "subject",
-              "location",
-              "$destination"
-            ]
-          ]
-        },
         "range": {
           "kind": "entity",
           "markers": [
@@ -2170,7 +2140,6 @@
         "direction"
       ],
       "kind_roles": [
-        "destination",
         "range",
         "route",
         "manner",
@@ -2190,7 +2159,10 @@
           "values": [
             "up",
             "down",
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/core_seed.json
+=======
+>>>>>>> 527c35ab (Simplify repo)
             "north",
             "south",
             "east",
@@ -2199,9 +2171,12 @@
             "right",
             "forward",
             "backward"
+<<<<<<< HEAD
 =======
             "return"
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/core_seed.json
+=======
+>>>>>>> 527c35ab (Simplify repo)
           ]
         }
       }
@@ -2310,121 +2285,6 @@
         "subject": "entity"
       },
       "effects": []
-    },
-    "count_gain": {
-      "roles": {
-        "destination": "entity",
-        "item": "sort:kind",
-        "quantity": "quantity:"
-      },
-      "concept_roles": [
-        "item"
-      ],
-      "effects": [],
-      "collection_effect": true
-    },
-    "count_loss": {
-      "roles": {
-        "source": "entity",
-        "item": "sort:kind",
-        "quantity": "quantity:"
-      },
-      "concept_roles": [
-        "item"
-      ],
-      "effects": [],
-      "collection_effect": true
-    },
-    "count_transfer": {
-      "roles": {
-        "source": "entity",
-        "destination": "entity",
-        "item": "sort:kind",
-        "quantity": "quantity:"
-      },
-      "concept_roles": [
-        "item"
-      ],
-      "effects": [],
-      "collection_effect": true,
-      "distinct": [
-        [
-          "source",
-          "destination"
-        ]
-      ]
-    },
-    "count_share": {
-      "roles": {
-        "source": "entity",
-        "item": "sort:kind",
-        "group": "sort:kind",
-        "members": "quantity:",
-        "quantity": "quantity:"
-      },
-      "concept_roles": [
-        "item",
-        "group"
-      ],
-      "effects": [],
-      "collection_effect": true
-    },
-    "count_share_all": {
-      "roles": {
-        "source": "entity",
-        "item": "sort:kind",
-        "group": "sort:kind",
-        "members": "quantity:"
-      },
-      "concept_roles": [
-        "item",
-        "group"
-      ],
-      "effects": [],
-      "collection_effect": true
-    },
-    "count_gain_some": {
-      "roles": {
-        "destination": "entity",
-        "item": "sort:kind"
-      },
-      "concept_roles": [
-        "item"
-      ],
-      "effects": [],
-      "collection_effect": true,
-      "unspecified_quantity": true
-    },
-    "count_loss_some": {
-      "roles": {
-        "source": "entity",
-        "item": "sort:kind"
-      },
-      "concept_roles": [
-        "item"
-      ],
-      "effects": [],
-      "collection_effect": true,
-      "unspecified_quantity": true
-    },
-    "count_transfer_some": {
-      "roles": {
-        "source": "entity",
-        "destination": "entity",
-        "item": "sort:kind"
-      },
-      "concept_roles": [
-        "item"
-      ],
-      "effects": [],
-      "collection_effect": true,
-      "distinct": [
-        [
-          "source",
-          "destination"
-        ]
-      ],
-      "unspecified_quantity": true
     }
   },
   "dimensions": {
@@ -2825,7 +2685,10 @@
         "category"
       ]
     },
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/core_seed.json
+=======
+>>>>>>> 527c35ab (Simplify repo)
     "repeated_action": {
       "roles": {
         "content": "meaning"
@@ -2833,9 +2696,12 @@
       "returns": "entity",
       "grounding_required": true
     },
+<<<<<<< HEAD
 =======
     "repeated_action": {"roles": {"content": "meaning"}, "returns": "entity", "grounding_required": true},
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/core_seed.json
+=======
+>>>>>>> 527c35ab (Simplify repo)
     "prerequisite": {
       "roles": {
         "subject": "entity",
@@ -2957,13 +2823,17 @@
       },
       "returns": "entity",
       "positive_count": "count",
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/core_seed.json
+=======
+>>>>>>> 527c35ab (Simplify repo)
       "role_values": {
         "order": [
           "minimum",
           "maximum"
         ]
       },
+<<<<<<< HEAD
       "grounding_required": true
     },
     "sufficient_count": {
@@ -2978,6 +2848,15 @@
     "sufficient_count": {
       "roles": {"subject": "entity", "object": "entity"},
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/core_seed.json
+=======
+      "grounding_required": true
+    },
+    "sufficient_count": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+>>>>>>> 527c35ab (Simplify repo)
       "returns": "entity",
       "grounding_required": true
     },

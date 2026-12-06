@@ -331,11 +331,15 @@ def constraints(world, node, *, occurrence=False):
     for a,domains in scoped_atoms(node,{}):
         roles = dict(a.roles)
         from .relational import contract, report
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/grounding.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
         if a.predicate=='quotation':
             from .native_contracts import builtin_literal_problem
             if builtin_literal_problem(a):return False
         if contract(world,a) and report(world,a,domains=domains if a.predicate in {'spatial_topology','spatial_order'} else None)[0] is False:return False
+<<<<<<< HEAD
 =======
         if contract(world,a) and report(world,a)[0] is False:return False
         if a.predicate in {'pointed_name','reference_explanation'}:
@@ -346,6 +350,8 @@ def constraints(world, node, *, occurrence=False):
             if operands(world, a) is None:
                 return False
 >>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/grounding.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
         if a.predicate=='designation':
             ref=roles.get('subject')
             if isinstance(ref,Ref) and ref.sort in {'situation','event'}:
@@ -398,10 +404,9 @@ def constraints(world, node, *, occurrence=False):
     # writes must be compatible with established containment. Never apply this
     # as a physical law to possibilities, quotations or requests.
     if occurrence and world.chronological and isinstance(node,Atom):
-        from .transitions import effect_rows
         spec=world.seed['frames'].get(node.predicate,{})
         roles=dict(node.roles)
-        overlay={roles[r]:roles[v[1:]] for r,d,v in effect_rows(spec,roles)
+        overlay={roles[r]:roles[v[1:]] for r,d,v in spec.get('effects',())
                  if d=='location' and isinstance(v,str) and v.startswith('$')
                  and isinstance(roles[r],Ref) and isinstance(roles[v[1:]],Ref)}
         for ref,parent in overlay.items():
@@ -459,7 +464,10 @@ def resolve(world, node, *, limit=512, occurrence=False, final=False):
               'work': min(work, limit), 'exhausted': exhausted,
               'resolution_status':'exhausted' if exhausted else 'ambiguous' if len(solutions)>1 else 'resolved' if solutions else 'incompatible',
               'occurrence':occurrence}
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/grounding.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
     active=getattr(world,'active_reading',False) and not world.chronological and not occurrence
     if exhausted and not (active and final and solutions):
         if final:detail['native_root']=True
@@ -689,6 +697,7 @@ def current_state_terms(node):
         if node.var is not None:yield from current_state_terms(node.domain)
 
 
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/grounding.py
 def deferred_gap_keys(answer):
     """Identity of deferred dependencies, not their containing source unit.
@@ -706,12 +715,15 @@ def gap_key(gap):
 =======
 def state_proof_start(world, body, projection, trace):
     """Earliest evidence needed for a specific current value in an ordered scene.
+=======
+def deferred_gap_keys(answer):
+    """Identity of deferred dependencies, not their containing source unit.
+>>>>>>> 527c35ab (Simplify repo)
 
-    A relative write includes all the earlier values it read, including reads
-    for sibling writes in an atomic transition. An absolute observation starts
-    a new chain. A query about every containing place also depends on possible
-    outer containers beyond the last proven edge.
+    A sentence can contain both an irrelevant attachment and a relevant gap.
+    Group unidentifiable gaps conservatively by their source and reason.
     """
+<<<<<<< HEAD
     if not world.chronological or not isinstance(body,Atom) or not projection or not trace:
         return None
     roles = dict(body.roles)
@@ -737,6 +749,15 @@ def state_proof_start(world, body, projection, trace):
         return None
     return min(receipt['step'] for receipt in trace.values())
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/grounding.py
+=======
+    def key(row):return (row['input'],row['gap'],row.get('target'))
+    coverage=answer.get('coverage',{})
+    return {key(g) for g in coverage.get('irrelevant',[])}-{key(g) for g in coverage.get('blocking',[])}
+
+
+def gap_key(gap):
+    return (gap['input'],gap['reason'],gap.get('detail',{}).get('target'))
+>>>>>>> 527c35ab (Simplify repo)
 
 
 def answer_coverage(world, node, at, projection, trace):
@@ -755,7 +776,6 @@ def answer_coverage(world, node, at, projection, trace):
     result={'blocking':[], 'irrelevant':[]}
     if not gaps:return result
     body=node.args[0] if isinstance(node,Form) and node.op=='not' else node
-    proof_start = state_proof_start(world, body, projection, trace)
     roles=dict(body.roles) if isinstance(body,Atom) else {}
     subject=roles.get('subject')
     allowed={'state_at_time','state_exclusion_at_time','functional_enum_exclusion',
@@ -845,12 +865,6 @@ def answer_coverage(world, node, at, projection, trace):
             reason='descriptive_operand_not_required_for_requested_projection'
         # A repaired fragment may change the antecedent of a later pronoun.
         stable_discourse=not any(t['step']>g['step'] and any(str(x).startswith('discourse:') for x in t['interpretation']) for t in trace.values())
-        if stable_discourse and detail.get('possible_location_change') and eligible and body.predicate=='in':
-            address=(decode(detail['possible_location_change']['subject']),'location')
-            if address not in needed:
-                reason='disjoint_possible_location_change'
-            elif any(tr in trace and world.traces[tr].step>g['step'] for _,tr in world.values(*address,at)):
-                reason='later_grounded_location'
         if g['reason'].startswith(('unresolved_fragment:definition_body:','unresolved_fragment:definition_condition:')) and isinstance(fragment,Atom) and fragment.predicate=='definition' and isinstance(body,Atom) and body.predicate=='isa' and projection:
             reason='definition_body_not_required_for_explicit_classification'
         if isinstance(node,Atom) and node.predicate=='isa' and projection and isinstance(subject,Ref) and subject.sort=='kind':
@@ -887,12 +901,6 @@ def answer_coverage(world, node, at, projection, trace):
                 # A later explicit observation of the already identified state
                 # supersedes an earlier unknown action, not its historical truth.
                 reason='later_direct_state_observation'
-        if (reason is None and proof_start is not None and g['step'] < proof_start
-                and isinstance(fragment,Atom)
-                and ((fragment.predicate=='unresolved_action' and g['reason'].startswith('unknown_action:'))
-                     or (fragment.predicate in world.seed['frames']
-                         and g['reason'].startswith(('unresolved_effect_input:','effect_constraint:'))))):
-            reason = 'state_proof_after_open_action'
         entry={'input':g['input'],'step':g['step'],'gap':g['reason']}
         if detail.get('target'):entry['target']=detail['target']
         if reason:result['irrelevant'].append({**entry,'reason':reason})
@@ -997,7 +1005,10 @@ def modal_context(world, rows, at):
         support=tuple(dict.fromkeys((*deps,*(tr for a in sorted(holes,key=repr) for tr in resolved[(input_id,a)][1]))))
         out.append((replace(node),support,'contextual_modal_composition'))
     return out
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/grounding.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
 
 
 def collection_property_projections(world, node):
@@ -1025,5 +1036,8 @@ def collection_property_projections(world, node):
             item=atom(node.predicate,**{**roles,role:value})
             if constraints(world,item):projections.append(item)
     return tuple(dict.fromkeys(projections))
+<<<<<<< HEAD
 =======
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/grounding.py
+=======
+>>>>>>> 527c35ab (Simplify repo)

@@ -41,13 +41,6 @@ def lexical_index(world):
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/inspection.py
         data=seed.get(table,{})
         for surface in data:add(surface,role,data[surface] if isinstance(data,dict) else surface)
-    for surface, role in seed.get('nominal_reference_markers', {}).items():
-        add(surface, 'function', role)
-    for surface, senses in seed.get('semantic_operators', {}).items():
-        for sense in senses:
-            add(surface, 'operator', sense)
-    for surface, change in seed.get('collection_verbs', {}).items():
-        add(surface, 'collection_change', change)
     for surface,power in seed.get('algebraic_forms',{}).get('powers',{}).items():add(surface,'numeric_operator',{'operation':'pow','exponent':power})
     for surface,relation in seed.get('algebraic_forms',{}).get('relations',{}).items():add(surface,'numeric_relation',relation)
     for surface in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN|{'not','my','your','his','her','its','our','their','where','what','when','how','why','please'}:

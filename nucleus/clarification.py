@@ -3,6 +3,7 @@
 The queue is a projection of retained evidence. Replies use the existing journal,
 typed lessons and source observations; this module stores no parallel truth.
 """
+<<<<<<< HEAD
 from .model import Atom, Form, Ref, Var, atom, decode, encode
 from .grounding import atoms, digest, deferred_gap_keys, gap_key
 
@@ -30,11 +31,19 @@ def reading_source_binders(root,address):
 
 
 def _reading_reply_topic(kind,value,*,variables=()):
+=======
+from .model import Atom, Ref, decode, encode
+from .grounding import atoms, digest, deferred_gap_keys, gap_key
+
+
+def _reading_reply_topic(kind,value):
+>>>>>>> 527c35ab (Simplify repo)
     if kind=='reading_category':
         return ('subject',value) if isinstance(value,Ref) and value.sort=='kind' else None
     if kind not in {'reading_property','reading_relationship'}:return None
     from .concepts import guarded_action_view, open_description_parts
     view=guarded_action_view(value,instances=True)
+<<<<<<< HEAD
     parts=view['action'] if view is not None else open_description_parts(value,variables=bool(variables))
     if parts is None:return None
     roles=parts[1];role='subject' if 'subject' in roles else 'patient'
@@ -169,6 +178,13 @@ def reading_reply_requires_scope(world):
     if not context or not context.get('topic',{}).get('source_owner'):return False
     root,_=_reading_topic_source(context)
     return bool(_reading_reply_scopes(root,context['address']))
+=======
+    parts=view['action'] if view is not None else open_description_parts(value)
+    if parts is None:return None
+    roles=parts[1];role='subject' if 'subject' in roles else 'patient'
+    owner=roles.get(role)
+    return (role,owner) if isinstance(owner,Ref) and owner.sort in {'kind','entity','agent'} else None
+>>>>>>> 527c35ab (Simplify repo)
 
 
 def validate_reading_reply_context(context):
@@ -182,19 +198,30 @@ def validate_reading_reply_context(context):
             or any(not isinstance(part,str) and type(part) is not int for part in context['address'])):
         raise ValueError('reply_context')
     try:
+<<<<<<< HEAD
         value=decode(context['value']);root,binders=_reading_topic_source(context)
         selected=_reading_reply_topic(context['kind'],value,variables={node.var for _,node in binders})
+=======
+        value=decode(context['value']);selected=_reading_reply_topic(context['kind'],value)
+>>>>>>> 527c35ab (Simplify repo)
         if selected is None:raise ValueError('reply_context')
         topic=context.get('topic')
         if context['kind']!='reading_category' and topic is None:raise ValueError('reply_context')
         if topic is not None:
             if (not isinstance(topic,dict) or not {'role','value'}<=set(topic)
+<<<<<<< HEAD
                     or not set(topic)<={'role','value','introduction','source_owner'}
                     or (topic['role'],decode(topic['value']))!=selected):raise ValueError('reply_context')
             introduction=topic.get('introduction')
             if not isinstance(selected[1],Ref):
                 if root is None or introduction is not None:raise ValueError('reply_context')
             elif selected[1].sort!='kind':
+=======
+                    or not set(topic)<={'role','value','introduction'}
+                    or (topic['role'],decode(topic['value']))!=selected):raise ValueError('reply_context')
+            introduction=topic.get('introduction')
+            if selected[1].sort!='kind':
+>>>>>>> 527c35ab (Simplify repo)
                 if (not isinstance(introduction,dict) or set(introduction)!={'source','trace'}
                         or not all(isinstance(v,str) and 0<len(v)<=4096 for v in introduction.values())):
                     raise ValueError('reply_context')
@@ -209,22 +236,31 @@ def validate_reading_reply_context(context):
                     or fields.get('reason')!='descriptive_context_open'
                     or fields.get('context_source')!=owner['source']
                     or fields.get('context')!=decode(owner['context'])):raise ValueError('reply_context')
+<<<<<<< HEAD
     except (TypeError,KeyError,IndexError,AttributeError):raise ValueError('reply_context') from None
+=======
+    except (TypeError,KeyError,AttributeError):raise ValueError('reply_context') from None
+>>>>>>> 527c35ab (Simplify repo)
     return context
 
 
 def reading_reply_context(world,target):
     """Capture the selected native topic and its exact source context owner."""
+<<<<<<< HEAD
     record=getattr(world,'active_roots',{}).get(target['source'],{})
     root=record.get('root')
     try:binders=reading_source_binders(root,target['address'])
     except (KeyError,IndexError,TypeError):binders=()
     selected=_reading_reply_topic(target.get('kind'),decode(target.get('value')),variables={node.var for _,node in binders})
+=======
+    selected=_reading_reply_topic(target.get('kind'),decode(target.get('value')))
+>>>>>>> 527c35ab (Simplify repo)
     if selected is None:return None
     required=('id','kind','value','source','address','question')
     context={key:target[key] for key in required};role,owner=selected
     if target['kind']!='reading_category':
         topic={'role':role,'value':encode(owner)}
+<<<<<<< HEAD
         scopes=_reading_reply_scopes(root,target['address'])
         temporal_owner=scopes is not None and any(
             isinstance(scope,Form) and scope.op=='past' or
@@ -238,11 +274,18 @@ def reading_reply_context(world,target):
             except (KeyError,IndexError,TypeError):return None
             topic['source_owner']={'source':target['source'],'root':encode(root),'address':[*target['address'],role]}
         if isinstance(owner,Ref) and owner.sort!='kind':
+=======
+        if owner.sort!='kind':
+>>>>>>> 527c35ab (Simplify repo)
             entity=world.entities.get(owner)
             trace=world.traces.get(entity.introduction) if entity is not None else None
             if trace is None:return None
             topic['introduction']={'source':trace.input_id,'trace':entity.introduction}
         context['topic']=topic
+<<<<<<< HEAD
+=======
+    record=getattr(world,'active_roots',{}).get(target['source'],{})
+>>>>>>> 527c35ab (Simplify repo)
     root=record.get('root');fields=dict(root.roles) if isinstance(root,Atom) else {}
     if isinstance(root,Atom) and root.predicate=='unresolved_fragment' and fields.get('reason')=='descriptive_context_open':
         from .situations import context_owner_root
@@ -260,6 +303,7 @@ def apply_reading_reply_context(world,context):
     """Use question ownership for a reply, retaining missing dependencies."""
     from copy import deepcopy
     validate_reading_reply_context(context)
+<<<<<<< HEAD
     _,binders=_reading_topic_source(context)
     _,owner=_reading_reply_topic(context['kind'],decode(context['value']),variables={node.var for _,node in binders})
     world.reading_reply_context=deepcopy(context)
@@ -278,6 +322,19 @@ def apply_reading_reply_context(world,context):
         # A bound or structured operand is available to the owned reply
         # adapter, never installed as an unrelated discourse witness.
         world.focus=world.meaning_focus=None
+=======
+    _,owner=_reading_reply_topic(context['kind'],decode(context['value']))
+    world.reading_reply_context=deepcopy(context)
+    world.__dict__.pop('reading_reply_unavailable',None)
+    available=True
+    if owner.sort!='kind':
+        introduction=context['topic']['introduction'];entity=world.entities.get(owner)
+        trace=world.traces.get(entity.introduction) if entity is not None else None
+        available=bool(entity is not None and entity.introduction==introduction['trace']
+                       and trace is not None and trace.input_id==introduction['source'])
+    if available:
+        world.focus=world.meaning_focus=owner
+>>>>>>> 527c35ab (Simplify repo)
     else:
         # Do not rebind an orphaned answer to a different recent participant.
         # Explicit independent clauses remain decodable in the same reply.
@@ -306,6 +363,7 @@ def questions(engine, goal=None):
     if goal is not None:
         answer=engine.ask(goal)
         if answer.get('complete') and answer['status']!='conflict':return []
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/clarification.py
         irrelevant=deferred_gap_keys(answer)
 =======
@@ -318,6 +376,9 @@ def questions(engine, goal=None):
                                   'text':world.traces[t].text,'reason':'measurement_missing'} for t in pending['evidence']],
                      'response':{'evidence':'an observed amount'}}]
 >>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/clarification.py
+=======
+        irrelevant=deferred_gap_keys(answer)
+>>>>>>> 527c35ab (Simplify repo)
     def add(kind,key,question,evidence,**fields):
         ident=digest(['clarification',kind,key])
         item=items.setdefault(ident,{'id':ident,'revision':engine.seq,'kind':kind,'question':question,
@@ -329,41 +390,6 @@ def questions(engine, goal=None):
         gap=target['gap'];detail=gap['detail'];reason=gap['reason']
         if gap_key(gap) in irrelevant:continue
         evidence={k:gap[k] for k in ('input','step','text','reason')}
-        if reason == 'competing_source_definitions' and detail.get('sources'):
-            surface = detail['surface']
-            item = add('definition_review', surface, f'Which meaning of {surface} applies to this episode?',
-                       evidence, surface=surface, sources=detail['sources'],
-                       response={'source':'one of the positive definition sources'})
-            item['targets'].append(target['id'])
-            continue
-        if detail.get('open_interactions'):
-            interactions = [r for r in detail['open_interactions'] if r['preferred']]
-            if len(interactions) == 1:
-                surface = interactions[0]['surface']
-                item = add('action', ('open_interaction', surface), target['question'], evidence, surface=surface,
-                           response={'definition':f'{surface} means <known action form>'})
-            else:
-                item = add('construction', gap['input'], target['question'], evidence, step=gap['step'],
-                           response={'rephrase':'one sentence with an explicit subject and action'})
-            item.setdefault('open_interactions', []).extend(detail['open_interactions'])
-            item['targets'].append(target['id'])
-            continue
-        if detail.get('partial_frame') and (target['kind'] == 'composition' or reason.startswith('unknown_action:')):
-            phrase = ' and '.join(f'“{piece}”' for piece in detail['partial_frame']['unintegrated'])
-            item = add('evidence', gap['input'], f'In “{gap["text"]}”, what do you mean by {phrase}?',
-                       evidence, step=gap['step'], response={'rephrase':'a clarification of this sentence'})
-            item['targets'].append(target['id'])
-            continue
-        if reason in {'unknown_reference_descriptor','demonstrative_reference_unresolved'} and detail.get('descriptor') and 'candidates' in detail:
-            word = detail['descriptor']
-            choices = [{'label':row['label'], 'meaning':row['meaning'],
-                        'reply':{'referent':row['referent']}, 'antecedent':row['antecedent']} for row in detail['candidates']]
-            question = (f'What does “{word}” mean in this sentence?' if reason == 'unknown_reference_descriptor'
-                        else f'Which {word} do you mean?')
-            item = add('pointed_reference',gap['input'],question,evidence,source=gap['input'],
-                       descriptor=word,choices=choices,response={'meaning':'a known description for this use', **({'referent':'one listed referent'} if choices else {})})
-            item['targets'].append(target['id'])
-            continue
         if reason=='native_unbound':
             for row in detail['unknowns']:
                 surface=row['surface']
@@ -575,7 +601,6 @@ def questions(engine, goal=None):
             if value.sort=='kind':yield value
             elif value in world.entities and world.entities[value].kind!='entity':yield Ref(world.entities[value].kind,'kind')
         elif isinstance(value,Atom):
-            if value.predicate=='pointed_name':return
             for _,v in value.roles:yield from categories(v)
         elif isinstance(value,Form):
             yield from categories(value.domain)
@@ -692,6 +717,7 @@ def questions(engine, goal=None):
             if input_id not in item['targets']:item['targets'].append(input_id)
     # Specific type requirements precede broad classification questions. Source
     # order breaks ties; no numeric score is represented as semantic confidence.
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/clarification.py
 <<<<<<< HEAD:nucleus/clarification.py
     order={'native_word':0,'category':0,'property':1,'action':1,'reference':2,'context':2,'modality':3,'nominal':4,'evidence':5,'construction':6}
@@ -703,6 +729,10 @@ def questions(engine, goal=None):
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/clarification.py
     visible=[q for q in items.values() if not all(e['input'] in irrelevant for e in q['evidence'])]
 >>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/clarification.py
+=======
+    order={'native_word':0,'category':0,'property':1,'action':1,'reference':2,'context':2,'modality':3,'nominal':4,'evidence':5,'construction':6}
+    visible=list(items.values())
+>>>>>>> 527c35ab (Simplify repo)
     if goal is not None and not visible:
         unparsed=bool(answer.get('query_gap') or answer.get('modal_sense_unresolved'))
         return [{'id':digest(['unanswered',goal,unparsed]),'revision':engine.seq,
@@ -764,22 +794,6 @@ def respond(engine, target, reply, max_units):
     if kind=='native_word':
         if not isinstance(reply,dict) or not isinstance(reply.get('piece'),dict):raise Gap('native_piece_required')
         result={'accepted':True,**engine.bind_word(target['surface'],reply['piece'],max_units=max_units)}
-    elif kind=='pointed_reference':
-        from .discourse_reference import grounded_kind
-        if isinstance(reply,dict) and set(reply)=={'meaning'} and isinstance(reply['meaning'],str):
-            word=reply['meaning'].strip().casefold()
-            if not grounded_kind(engine.w,word,engine.w.step):
-                raise Gap('reference_description_unknown')
-            roles={'meaning':Ref(word,'kind')}
-            explanation=f'“{target["descriptor"]}” means “{word}” in this sentence.'
-        elif isinstance(reply,dict) and set(reply)=={'referent'}:
-            matches=[row for row in target['choices'] if row['reply']==reply]
-            if len(matches)!=1:raise Gap('unlisted_reference')
-            roles={'referent':decode(reply['referent']),'antecedent':matches[0]['antecedent']}
-            explanation=f'The intended reference is “{matches[0]["label"]}”.'
-        else:raise Gap('reference_explanation_required')
-        node=atom('reference_explanation',source=target['source'],**roles)
-        result={'accepted':True,**engine.observe(node,text=explanation)}
     elif kind=='context' and 'addressee' in target['response']:
         if not isinstance(reply,dict) or 'addressee' not in reply:raise Gap('explicit_addressee_required')
         if not isinstance(reply['addressee'],str):raise Gap('invalid_addressee')
@@ -840,10 +854,6 @@ def respond(engine, target, reply, max_units):
     elif kind=='action' and 'evidence' in target['response'] and isinstance(reply,dict) and 'evidence' in reply:
         if not isinstance(reply['evidence'],str) or not reply['evidence'].strip():raise Gap('explicit_source_evidence_required')
         result={'accepted':True,**engine.read(reply['evidence'],max_units=max_units)}
-    elif kind=='definition_review':
-        from .external_learning import choose_source_definition
-        source=reply.get('source') if isinstance(reply,dict) else None
-        result={'accepted':True,**choose_source_definition(engine,target['surface'],source,max_units)}
     elif kind=='action':
         import re
         definition=reply.get('definition') if isinstance(reply,dict) else reply

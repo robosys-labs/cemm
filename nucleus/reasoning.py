@@ -367,6 +367,7 @@ class Clause:
 
 
 def _clauses(node, proof):
+<<<<<<< HEAD
     """Use owned nested implications without dropping any earlier premise.
 
     A consequent IF/forall is also retained as a closed conclusion when its
@@ -394,6 +395,27 @@ def _clauses(node, proof):
         if any(not free_vars(head)<=bound for head in heads):return tuple(clauses)
         clauses.extend(Clause(tuple(conditions),head,proof) for head in heads)
     return tuple(clauses)
+=======
+    node = _fresh_binders(node)
+    conditions = []
+    while isinstance(node, Form) and node.op == "forall":
+        domain = domain_of(node)
+        if domain is not None:
+            conditions.extend(_conjuncts(domain))
+        node = node.args[0]
+    if isinstance(node, Form) and node.op == "if":
+        conditions.extend(_conjuncts(node.args[0]))
+        node = node.args[1]
+    elif not conditions:
+        return ()
+    if not conditions or len(conditions) > 32 or any(_literal(part) is None for part in conditions):
+        return ()
+    bound = frozenset().union(*(free_vars(part) for part in conditions))
+    heads = _conjuncts(node)
+    if any(_literal(head) is None or not free_vars(head) <= bound for head in heads):
+        return ()
+    return tuple(Clause(tuple(conditions), head, proof) for head in heads)
+>>>>>>> 527c35ab (Simplify repo)
 
 
 class Reasoner:
@@ -469,11 +491,16 @@ class Reasoner:
             if _description_parts(node) is not None:return False
             wanted.add(signature(node));wanted.add(signature(negate(node)))
             if isinstance(node,Form):
+<<<<<<< HEAD
                 if node.op in {'and','or','not'}:return all(demand(c) for c in node.args)
                 # A scoped consequent may contain bound outer slots. Its
                 # exact instantiated key cannot select the unbound source
                 # rule, so retain the existing bounded full-source view.
                 return False
+=======
+                if node.op in {'question','forall','exists'}:return False
+                if node.op in {'and','or','not'}:return all(demand(c) for c in node.args)
+>>>>>>> 527c35ab (Simplify repo)
             return True
         try:closed=all(demand(q) for q in queries)
         except WorkLimit:closed=False
@@ -509,12 +536,18 @@ class Reasoner:
                 if isinstance(root.node,Form) and root.node.op in {'if','forall'}:
                     proof=Proof(root.node,'source',(),(root.id,))
                     for rule in _clauses(root.node,proof):
+<<<<<<< HEAD
                         charge()
                         literal=_literal(rule.head)
                         heads=(('predicate',literal[0].predicate),) if literal is not None else outputs(rule.head)
                         for head in heads:
                             rule_producers[head].append(row)
                             dependencies[head].update(signature(part) for part in rule.body)
+=======
+                        charge();head=('predicate',_literal(rule.head)[0].predicate)
+                        rule_producers[head].append(row)
+                        dependencies[head].update(signature(part) for part in rule.body)
+>>>>>>> 527c35ab (Simplify repo)
                 for key in keys:producers[key].append(row)
             pending=sorted(wanted,key=repr);visited=set()
             while pending:
@@ -649,7 +682,12 @@ class Reasoner:
             goal = pending.pop()
             for rule in self.rules:
                 self._charge()
+<<<<<<< HEAD
                 if goal not in _binder_signatures(rule.head):
+=======
+                head = _literal(rule.head)
+                if head is None or (head[0].predicate, head[1]) != goal:
+>>>>>>> 527c35ab (Simplify repo)
                     continue
                 if rule not in selected_rules: selected_rules.append(rule)
                 for part in rule.body:
@@ -978,6 +1016,7 @@ def proof_dependency_status(reasoner, proofs, *, cache=None, limit=64):
     justifications for the same result.
     """
     cache={} if cache is None else cache
+<<<<<<< HEAD
     stack=[(proof,()) for proof in proofs];seen=set();conflicts=[];incomplete=False
     context_cache={};work=0
     def charge():
@@ -1020,6 +1059,18 @@ def proof_dependency_status(reasoner, proofs, *, cache=None, limit=64):
                 if status in {'supported','conflict'} and opposite.status in {'supported','conflict'}:status='conflict'
                 complete=complete and opposite.complete
             cache[key]=(status,complete)
+=======
+    stack=list(proofs);seen=set();conflicts=[];incomplete=False
+    while stack:
+        proof=stack.pop();term=proof.conclusion
+        key=semantic_key(term)
+        if key in seen:continue
+        if len(seen)>=limit:incomplete=True;break
+        seen.add(key);stack.extend(proof.premises)
+        if free_vars(term) or not (isinstance(term,Atom) or isinstance(term,Form) and term.op=='not' and isinstance(term.args[0],Atom)):continue
+        if key not in cache:
+            a=reasoner.query(term);cache[key]=(a.status,a.complete)
+>>>>>>> 527c35ab (Simplify repo)
         status,complete=cache[key]
         if status=='conflict':conflicts.append(encode(term))
         if not complete:incomplete=True

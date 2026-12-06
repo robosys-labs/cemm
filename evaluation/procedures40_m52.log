@@ -1,2 +1,0 @@
-grounded-episode/52 [(0, True), (0, True), (0, True)]
-[(None, 'candidate'), ('I restarted it.', 'needs_observation'), ('It is offline.', 'candidate'), ('I checked it.', 'goal_not_met'), ('It is online.', 'goal_met')]

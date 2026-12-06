@@ -8,11 +8,15 @@ from pathlib import Path
 import json
 from .seed import load_seed
 from .model import Ref, Var, Atom, Form, Number, Root, atom, encode
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/world.py
 from .reasoning import Reasoner, semantic_key, negate, SOURCE_REASONING_WORK, SOURCE_REASONING_FACTS
 =======
 from .reasoning import Reasoner, semantic_key, negate, literal_query_roots
 >>>>>>> d9c3381f (Bound proof search to the signed query and its rule dependencies):cemm_grounded/world.py
+=======
+from .reasoning import Reasoner, semantic_key, negate, SOURCE_REASONING_WORK, SOURCE_REASONING_FACTS
+>>>>>>> 527c35ab (Simplify repo)
 from .decoding_trace import traced
 
 class Gap(ValueError):
@@ -63,7 +67,6 @@ class World:
     delay_seconds: int | None = None
     entities: dict = field(default_factory=dict)
     traces: dict = field(default_factory=dict)
-    candidate_trace_count: int = field(default=0, init=False)
     assertions: list = field(default_factory=list)
     history: dict = field(default_factory=dict)
     invalidations: dict = field(default_factory=dict)
@@ -132,7 +135,10 @@ class World:
         for _,node,tr in self.assertions:memo[id(node)]=node
         for node,_ in self.claims.values():memo[id(node)]=node
         for event in self.events:memo[id(event)]=event
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/world.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
         # Retained partial trees and attention candidates are native immutable
         # terms too. They need not be reconstructed in every speculative parse
         # branch. Memoize descendants because the queue holds exact subterms;
@@ -160,8 +166,11 @@ class World:
                 share_term(target.get('fragment'))
                 for candidate in target.get('candidates',()):share_term(candidate)
             for result in attention.results.values():share_term(result.get('selected'))
+<<<<<<< HEAD
 =======
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
         return deepcopy(self,memo)
 
     def kind_edges(self, at=None):
@@ -315,14 +324,7 @@ class World:
 
     def trace(self, text, rule, dependencies=()):
         if self.phase_step!=self.step:self.phase_step=self.step;self.phase=0
-        if rule == 'candidate_frame':
-            key = f'{self.source}:candidate_frame:{self.input_id}'
-            if key in self.traces:
-                return key
-            self.candidate_trace_count += 1
-        else:
-            # Journaled selections refer to these source IDs across versions.
-            key = f'{self.source}:{self.step}:{len(self.traces)-self.candidate_trace_count+1}'
+        key = f'{self.source}:{self.step}:{len(self.traces)+1}'
         self.traces[key] = Trace(self.source,text,self.step,rule,tuple(dependencies),self.input_id,tuple(dict.fromkeys(self.interpretation_refs)),self.phase)
         return key
 
@@ -368,17 +370,18 @@ class World:
         return ref
 
     def designations(self,label):
-        return [(owner, tr) for owner, tr, _ in self.designation_evidence(label)]
-
-    def designation_evidence(self,label):
         # Source-local, positive naming evidence only. No synonym substitution
         # under quotation, modality or negation and no global alias registry.
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/world.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
         return [(dict(n.roles)['subject'],tr) for _,n,tr in self.assertions
                 if isinstance(n,Atom) and n.predicate=='designation'
                 and dict(n.roles).get('label','').casefold()==label.casefold()
                 and isinstance(dict(n.roles).get('subject'),Ref) and dict(n.roles)['subject'].sort in {'kind','entity'}
                 and self.reference_visible(dict(n.roles)['subject'])]
+<<<<<<< HEAD
 =======
         from .discourse_reference import retained
         def match(node):
@@ -398,6 +401,8 @@ class World:
                 if owner is not None:
                     yield owner,row[1][0],row[1][1:]
 >>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/world.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
 
     def candidates(self, label=None, expected='entity', *, nonperson=False):
         rows=[]
@@ -450,22 +455,30 @@ class World:
                       if (not a.predicate.startswith('unresolved_') or
                           a.predicate in {'unresolved_action','unresolved_property'} and role in {'subject','object'})
                       and isinstance(value,Ref) and value in self.entities
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/world.py
                       and (not self.entities[value].provisional or getattr(self,'active_reading',False))}
 =======
                       and not self.entities[value].provisional}
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
+=======
+                      and (not self.entities[value].provisional or getattr(self,'active_reading',False))}
+>>>>>>> 527c35ab (Simplify repo)
         domains=getattr(self,'_decode_open_domains',{})
         for a in terms:
             if a.predicate.startswith('unresolved_'):continue
             for _,v in a.roles:
                 if isinstance(v,Var) and v in domains:
                     participants.update(r for r,_,_ in domains[v].candidates
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/world.py
                                         if r in self.entities and (not self.entities[r].provisional or getattr(self,'active_reading',False)))
 =======
                                         if r in self.entities and not self.entities[r].provisional)
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
+=======
+                                        if r in self.entities and (not self.entities[r].provisional or getattr(self,'active_reading',False)))
+>>>>>>> 527c35ab (Simplify repo)
         def matrix(value):
             if isinstance(value,Atom):
                 roles=dict(value.roles)
@@ -556,11 +569,6 @@ class World:
 
     def values(self, ref, slot, at=None, *, phase=None, before=False):
         at=self.step if at is None else at
-        if self.chronological and isinstance(slot, str) and slot.startswith('count/'):
-            from .collections import count_versions
-            through = (at, float('inf') if phase is None else phase)
-            versions = count_versions(self, ref, slot, through, before=phase is not None and before)
-            return next(reversed(versions.values()))
         rows=[(t,v,tr) for t,v,tr in self.history.get((ref,slot),[]) if t<=at]
         def position(row):return row[0],self.traces[row[-1]].phase
         def in_scope(row):return position(row)<(at,phase) if before else position(row)<=(at,phase)
@@ -698,11 +706,6 @@ class World:
                     # reading needs revision or a namesake/sense clarification.
                     self.gaps.append({'step':self.step,'input':self.input_id,'text':text,'reason':'role_grounding_conflict',
                                       'detail':{'meaning':encode(body),'entity':entity.label,'asserted_kind':roles['kind'].name,'prior_requirements':deepcopy(conflicts)}})
-            from .collections import observation
-            count = observation(body) if self.chronological and not negative and 'count_transfer' in self.seed['frames'] else None
-            if count is not None:
-                self.set_slot(*count, tr)
-                return
             if body.predicate=='state' and isinstance(roles.get('subject'),Ref) and roles['subject'].sort!='kind':
                 val=roles.get('value')
                 if not negative or type(val) is bool:
@@ -723,10 +726,7 @@ class World:
                 if spec.get('stative') or (occurrence and self.chronological):
                     writes=[]
                     try:
-                        from .measurements import effect_reader
-                        read = effect_reader(self, lambda r,d:self.values(r,d,phase=self.phase,before=True),
-                                             self.step, self.phase)
-                        writes=effects(self.seed,spec,roles,read)
+                        writes=effects(self.seed,spec,roles,lambda r,d:self.values(r,d,phase=self.phase,before=True))
                     except Gap as e:
                         if not str(e).startswith(('unresolved_effect_input:','effect_constraint:')):raise
                         # A report of an occurrence remains distinct from a
@@ -749,7 +749,7 @@ class World:
         # Keep signed assertions in source-relative evidence, including scopes.
         self.assertions.append((self.step,node,tr))
 
-    def projected(self, at=None, *, query=None):
+    def projected(self, at=None):
         at=self.step if at is None else at
         # Audited child/current-state projections supply naked conjunctions.
         # Otherwise logical and-elimination could revive superseded states.
@@ -778,12 +778,6 @@ class World:
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
         for t,node,tr in self.assertions:
             if t>at:continue
-            signed = node.args[0] if isinstance(node, Form) and node.op == 'not' else node
-            from .measurements import discrete_order_constraint, current_constraint, count_order_equivalent
-            measured_order = discrete_order_constraint(self, signed)
-            measure = signed if isinstance(signed, Atom) and signed.predicate == 'measure_constraint' else measured_order
-            if measure is not None and not current_constraint(self, measure, t, at, phase=self.traces[tr].phase):
-                continue
             if tr in self.compositions and isinstance(node,Form) and node.op=='and':
                 from .situations import positive_link_components
                 out.extend((part,(tr,),'positive_situation_component') for part in positive_link_components(node))
@@ -806,20 +800,10 @@ class World:
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
             if any(ref not in recovered_deps for ref in refs):continue
             for ref in refs:dependencies.extend(recovered_deps[ref])
-            deps = tuple(dict.fromkeys(dependencies))
-            out.append((node,deps,rule))
-            if measure is not None:
-                alternate = measured_order if measured_order is not None else count_order_equivalent(self, measure)
-                if alternate is not None:
-                    out.append((alternate if signed is node else negate(alternate), deps, 'equivalent_count_order'))
+            out.append((node,tuple(dict.fromkeys(dependencies)),rule))
         for (ref,slot) in self.history:
             values=self.values(ref,slot,at)
             for value,tr in values:
-                from .collections import proposition
-                count = proposition(ref, slot, value)
-                if count is not None:
-                    out.append((count,(tr,),'collection_at_time'))
-                    continue
                 if slot=='location':
                     out.append((atom('in',subject=ref,object=value),(tr,),'location'))
                     out.append((atom('contain',subject=value,object=ref),(tr,),'inverse_containment'))
@@ -868,16 +852,6 @@ class World:
             blocked.update(root for root,children in self.compositions.items() if blocked.intersection(children))
             out=[row for row in out if not blocked.intersection(row[1])]
 
-        # A name for a situation denotes its complete source content. Project it
-        # before deriving weaker statements that omit optional frame roles.
-        from .grounding import atoms
-        if query is not None and any(term.predicate=='situation_content' for term in atoms(query)):
-            for node, deps, rule in tuple(out):
-                if rule in {'situation_identity','recovered_situation_identity'}:
-                    roles=dict(node.roles)
-                    out.append((atom('situation_content',id=roles['id'],content=roles['content']),
-                                deps,'situation_source_content'))
-
         from .situations import scoped_projections
         out.extend((part,tr,'scoped_request_projection') for node,tr,_ in tuple(out) for part in scoped_projections(node))
         from .situations import positive_link_components
@@ -898,6 +872,7 @@ class World:
         from .relational import owned_description_rows
         out=chain(out,(row for tr,raw in retained_sources(self,at)
                        for row in owned_description_rows(self,raw,(tr,),at)))
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/world.py
         if getattr(self,'active_reading',False):
             from .situations import active_role_rows,preferred_taxonomy_rows
@@ -920,13 +895,25 @@ class World:
         # Root identifiers are projections; trace dependencies are kept separately.
         roots=[]; provenance={}
 <<<<<<< HEAD:nucleus/world.py
+=======
+        if getattr(self,'active_reading',False):
+            from .situations import active_role_rows
+            out=chain(out,active_role_rows(self,at,ownership=True))
+            attention=getattr(self,'active_attention',None)
+            if attention is not None:out=chain(out,attention.projections(self,at,ownership=True))
+        # Root identifiers are projections; trace dependencies are kept separately.
+        roots=[]; provenance={}
+>>>>>>> 527c35ab (Simplify repo)
         from .situations import conditional_guard_rows
         for row in conditional_guard_rows(out):
             node,tr,rule=row[:3]
             ownership=row[3] if len(row)==4 else None
+<<<<<<< HEAD
 =======
         for node,tr,rule in out:
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
             # All views (including situation identity and derived relation
             # projections) inherit the source's unresolved meaning dependency.
             # A recorded designation cannot certify its referent before recovery.
@@ -963,6 +950,7 @@ class World:
         checked=verify_transitions(self,at)
         if not checked['valid']:
             return {'status':'unknown','complete':False,'proof_verified':False,'transition_audit':checked,'query':encode(node),'gaps':list(self.gaps),'at':self.step if at is None else at}
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/world.py
         roots,prov=self.projected(at)
         from .relational import counted_comparison
@@ -1035,11 +1023,21 @@ class World:
 >>>>>>> 8ec6f8d6 (Compare grounded counts and retain transfers of unknown size):cemm_grounded/world.py
 =======
 =======
+=======
+        roots,prov=self.projected(at)
+        from .relational import counted_comparison
+        compared=counted_comparison(node,roots,prov)
+>>>>>>> 527c35ab (Simplify repo)
         if compared:
             result,deps=compared;key=f'computed_quantity:{self.step if at is None else at}'
             roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
             prov[key]={'rule':'owned_count_computation','dependencies':deps}
-        from .relational import contextual_prerequisites,repetition_evidence
+        from .relational import subtype_count_bound,contextual_prerequisites,repetition_evidence
+        subtype=subtype_count_bound(self,node,roots,prov,self.step if at is None else at)
+        if subtype:
+            result,deps=subtype;key=f'computed_subtype_count:{len(roots)}'
+            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+            prov[key]={'rule':'subtype_count_lower_bound','dependencies':deps}
         derived=contextual_prerequisites(self,node,roots,prov,self.step if at is None else at)
         repeat=repetition_evidence(self,node,roots,prov,self.step if at is None else at)
         if repeat:derived.append(repeat)
@@ -1047,11 +1045,29 @@ class World:
             key=f'computed_context:{len(roots)}'
             roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
             prov[key]={'rule':rule,'dependencies':deps}
+<<<<<<< HEAD
 >>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/world.py
         selected_roots = literal_query_roots(roots, node)
         r = Reasoner(selected_roots, max_work=16000)
         a = r.query(node)
 >>>>>>> d9c3381f (Bound proof search to the signed query and its rule dependencies):cemm_grounded/world.py
+=======
+        if isinstance(node,Atom) and node.predicate=='spatial_order':
+            from .native_directions import spatial_support
+            spatial=spatial_support(self,node,roots,prov)
+            if spatial:
+                result,deps=spatial;key=f'computed_spatial_order:{len(roots)}'
+                roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+                prov[key]={'rule':'native_signed_spatial_order','dependencies':deps}
+        if isinstance(node,Atom) and node.predicate=='spatial_topology':
+            from .native_spatial import topology_support
+            spatial=topology_support(self,node,roots,prov)
+            if spatial:
+                result,deps=spatial;key=f'computed_topology:{len(roots)}'
+                roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+                prov[key]={'rule':'native_qualitative_topology','dependencies':deps}
+        r=Reasoner(roots,max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS); a=r.query(node)
+>>>>>>> 527c35ab (Simplify repo)
         ids=[x['id'] for x in a.evidence]
         def underspecified(n):
             if isinstance(n,Atom):return n.predicate=='modal_unspecified' or any(underspecified(v) for _,v in n.roles)
@@ -1060,15 +1076,19 @@ class World:
         from .grounding import answer_coverage
         projection={i:prov[i] for i in ids};trace=self.explain_trace(k for i in ids for k in prov[i]['dependencies'])
         coverage=answer_coverage(self,node,self.step if at is None else at,projection,trace)
+<<<<<<< HEAD
 <<<<<<< HEAD:nucleus/world.py
 <<<<<<< HEAD:nucleus/world.py
 <<<<<<< HEAD:nucleus/world.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
         binding_results=[]
         for result in a.binding_results:
             owners=tuple(dict.fromkeys((*result['positive_roots'],*result['negative_roots'])))
             binding_results.append({**result,'projection':{i:prov[i] for i in owners},
                 'trace':self.explain_trace(k for i in owners for k in prov[i]['dependencies'])})
         answer={'status':a.status,'complete':a.complete and checked['valid'] and not coverage['blocking'] and a.status!='unknown' and not underspecified(node),
+<<<<<<< HEAD
 =======
 =======
 =======
@@ -1097,6 +1117,8 @@ class World:
                                  'searched_roots':len(selected_roots), 'projected_roots':len(roots)}}
                    if a.reasons else {}),
 >>>>>>> d9c3381f (Bound proof search to the signed query and its rule dependencies):cemm_grounded/world.py
+=======
+>>>>>>> 527c35ab (Simplify repo)
                 'coverage':coverage,
                 'modal_sense_unresolved':underspecified(node), 'transition_audit':checked,
                 'query':encode(node),'bindings':a.bindings,'binding_results':binding_results,
@@ -1107,6 +1129,7 @@ class World:
         if getattr(self,'active_reading',False):
             answer.update(native_complete=answer['complete'],premise_derivation_valid=answer['proof_verified'],
                           complete=False,proof_verified=False,scope='preferred_hypothesis')
+<<<<<<< HEAD
             if a.proof:
                 # Native source rules and attention projections share the
                 # same proof dependencies. The first coherent proof selected
@@ -1117,6 +1140,13 @@ class World:
                 answer.update(dependency_conflicts=conflicts,dependency_check_complete=complete,
                               operational_expectation_used=any(p.get('rule')=='active_operational_expectation_rule'
                                                               for p in projection.values()))
+=======
+            if any(p.get('rule')=='active_operational_expectation_rule' for p in projection.values()):
+                from .reasoning import proof_dependency_status
+                conflicts,complete=proof_dependency_status(r,a.proof)
+                answer.update(dependency_conflicts=conflicts,dependency_check_complete=complete,
+                              operational_expectation_used=True)
+>>>>>>> 527c35ab (Simplify repo)
         return answer
 
     def goal(self, owner, content):
