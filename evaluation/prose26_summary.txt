@@ -1,6 +1,0 @@
-NIST thermometer 1 88.89 80.0 grounded 3 3 [('classification', 'supported', True), ('function is measurement', 'supported', True), ('measured property is temperature', 'supported', True)]
-NASA light bank 1 81.82 60.0 unresolved 0 2 [('light bank is a group composed of lights', 'unmapped', False), ('connectedness of member lights', 'unmapped', False)]
-NASA hydrocarbon 1 50.0 0.0 partial 0 1 [('classification', 'unknown', False)]
-NASA urban heat island 1 64.71 50.0 unresolved 0 2 [('urban heat island is a phenomenon occurring in a city', 'unmapped', False), ('comparative temperatures relative to nearby rural areas', 'unmapped', False)]
-USGS water cycle 1 78.57 57.14 unresolved 0 1 [('water stored at the three described places', 'unmapped', False)]
-USGS water cycle 2 100.0 100.0 unresolved 0 1 [('it refers to water; alternative possible phases', 'unmapped', False)]

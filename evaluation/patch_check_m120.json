@@ -1,7 +1,0 @@
-{
-  "patch_check": "passed",
-  "patch_apply": "passed",
-  "patched_files_identical_to_release": 29,
-  "all_runtime_and_pre_existing_tests_identical_to_release": true,
-  "baseline_archive_unchanged": true
-}

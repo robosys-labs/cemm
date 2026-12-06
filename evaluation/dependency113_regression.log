@@ -1,9 +1,0 @@
-unknown_instances [('Is a norvel blue?', 'correct'), ('Is a norvel gray?', 'correct'), ('Is the gray norvel warm?', 'correct'), ('Is the blue norvel warm?', 'appropriate_abstention'), ('Is a norvel a device?', 'appropriate_abstention')] 
-named_identity_late_type [('Is Nara blue?', 'correct'), ('Is Nara a box?', 'correct'), ('Does a child open Nara?', 'correct'), ('Is Nara a person?', 'appropriate_abstention')] 
-partial_local_action [('Does the child open the box?', 'correct'), ('Is the box blue?', 'correct'), ('Does the child close the box?', 'appropriate_abstention')] 
-location_continuity [('Where is the box?', 'binding_returned'), ('Is the box blue?', 'correct'), ('Does the child open the box?', 'correct'), ('Is the room blue?', 'appropriate_abstention')] 
-state_change_history [('Is the box open?', 'correct'), ('Was the box closed?', 'correct'), ('Who opened the box?', 'binding_returned')] 
-current_conflicting_claims [('Is the box open?', 'conflict_preserved')] 
-partial_owned_dimension [('Why does a person build a box?', 'binding_returned'), ('Is the device blue?', 'correct'), ('Is zorp an ordered property?', 'appropriate_abstention')] 
-scope_and_unknown_operation [('Does a child open a box?', 'appropriate_abstention'), ('Does a child close a box?', 'appropriate_abstention'), ('Is the device blue?', 'correct')] 
-learned_interaction_reopens_identity complete

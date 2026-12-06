@@ -1,0 +1,3324 @@
+{
+  "format": "cemm-grounded-milestone/11",
+  "kinds": {
+    "layer": [
+      "spatial participant"
+    ],
+    "entity": [],
+    "physical": [
+      "entity",
+      "spatial participant"
+    ],
+    "person": [
+      "physical",
+      "living thing",
+      "agent"
+    ],
+    "girl": [
+      "person"
+    ],
+    "boy": [
+      "person"
+    ],
+    "animal": [
+      "physical",
+      "living thing"
+    ],
+    "dog": [
+      "animal"
+    ],
+    "cat": [
+      "animal"
+    ],
+    "place": [
+      "entity",
+      "inanimate",
+      "spatial participant"
+    ],
+    "region": [
+      "place"
+    ],
+    "room": [
+      "place"
+    ],
+    "kitchen": [
+      "room"
+    ],
+    "container": [
+      "physical",
+      "place"
+    ],
+    "box": [
+      "container",
+      "openable"
+    ],
+    "cup": [
+      "container"
+    ],
+    "bottle": [
+      "container",
+      "openable"
+    ],
+    "openable": [
+      "physical",
+      "artifact"
+    ],
+    "door": [
+      "openable"
+    ],
+    "key": [
+      "tool"
+    ],
+    "parcel": [
+      "physical",
+      "artifact"
+    ],
+    "water": [
+      "physical",
+      "substance"
+    ],
+    "artifact": [
+      "physical",
+      "inanimate"
+    ],
+    "shape": [
+      "entity"
+    ],
+    "object": [
+      "physical"
+    ],
+    "account": [
+      "digital object"
+    ],
+    "device": [
+      "artifact"
+    ],
+    "agent": [
+      "entity"
+    ],
+    "geometric shape": [
+      "shape"
+    ],
+    "instrument": [
+      "artifact"
+    ],
+    "inanimate": [
+      "entity"
+    ],
+    "living thing": [
+      "physical"
+    ],
+    "substance": [
+      "physical"
+    ],
+    "liquid": [
+      "substance"
+    ],
+    "gas": [
+      "substance"
+    ],
+    "solid": [
+      "substance"
+    ],
+    "process": [
+      "entity"
+    ],
+    "scientist": [
+      "person"
+    ],
+    "city": [
+      "place"
+    ],
+    "country": [
+      "place"
+    ],
+    "teacher": [
+      "person"
+    ],
+    "plant": [
+      "living thing"
+    ],
+    "tool": [
+      "instrument"
+    ],
+    "energy": [
+      "entity",
+      "spatial participant"
+    ],
+    "pressure": [
+      "ordered property"
+    ],
+    "food": [
+      "physical"
+    ],
+    "air": [
+      "gas"
+    ],
+    "light": [
+      "energy"
+    ],
+    "heat": [
+      "energy"
+    ],
+    "metal": [
+      "substance"
+    ],
+    "material": [
+      "physical"
+    ],
+    "air pressure": [
+      "pressure"
+    ],
+    "communication": [
+      "process"
+    ],
+    "communication tool": [
+      "tool"
+    ],
+    "engineer": [
+      "person"
+    ],
+    "mathematician": [
+      "person"
+    ],
+    "temperature": [
+      "ordered property"
+    ],
+    "sickness": [
+      "entity"
+    ],
+    "arrow": [
+      "physical"
+    ],
+    "direction": [
+      "property dimension"
+    ],
+    "magnetism": [
+      "entity"
+    ],
+    "measurement": [
+      "process"
+    ],
+    "property dimension": [
+      "property referent"
+    ],
+    "humidity": [
+      "property dimension"
+    ],
+    "length": [
+      "ordered property"
+    ],
+    "size": [
+      "ordered property"
+    ],
+    "brightness": [
+      "ordered property"
+    ],
+    "distance": [
+      "ordered property"
+    ],
+    "strength": [
+      "ordered property"
+    ],
+    "thing": [
+      "entity"
+    ],
+    "doctor": [
+      "person"
+    ],
+    "part": [
+      "physical"
+    ],
+    "screw": [
+      "artifact"
+    ],
+    "property expression": [
+      "property referent",
+      "numeric expression"
+    ],
+    "speed": [
+      "motion property",
+      "ordered property"
+    ],
+    "moving fluid": [
+      "physical"
+    ],
+    "wind": [
+      "moving air"
+    ],
+    "blood": [
+      "liquid"
+    ],
+    "voltage": [
+      "property dimension"
+    ],
+    "battery": [
+      "device"
+    ],
+    "vehicle": [
+      "artifact"
+    ],
+    "weight": [
+      "property dimension"
+    ],
+    "height": [
+      "ordered property"
+    ],
+    "motion": [
+      "process"
+    ],
+    "component": [
+      "part"
+    ],
+    "wheel": [
+      "component"
+    ],
+    "handle": [
+      "component"
+    ],
+    "bicycle": [
+      "vehicle"
+    ],
+    "part description": [
+      "entity"
+    ],
+    "functional description": [
+      "entity"
+    ],
+    "moving air": [
+      "air",
+      "moving fluid"
+    ],
+    "motion property": [
+      "property dimension"
+    ],
+    "duration": [
+      "ordered property"
+    ],
+    "average speed": [
+      "speed"
+    ],
+    "semantic definition": [
+      "entity"
+    ],
+    "human": [
+      "person"
+    ],
+    "surface": [
+      "physical"
+    ],
+    "automobile": [
+      "vehicle"
+    ],
+    "activity description": [
+      "process"
+    ],
+    "organization": [
+      "agent"
+    ],
+    "company": [
+      "organization"
+    ],
+    "customer": [
+      "person"
+    ],
+    "user": [
+      "person"
+    ],
+    "technician": [
+      "person"
+    ],
+    "operator": [
+      "person"
+    ],
+    "child": [
+      "person"
+    ],
+    "adult": [
+      "person"
+    ],
+    "system": [
+      "agent"
+    ],
+    "computer": [
+      "device",
+      "system"
+    ],
+    "phone": [
+      "device"
+    ],
+    "printer": [
+      "device"
+    ],
+    "router": [
+      "device"
+    ],
+    "server": [
+      "computer"
+    ],
+    "screen": [
+      "component"
+    ],
+    "network": [
+      "system"
+    ],
+    "software": [
+      "digital object"
+    ],
+    "application": [
+      "software"
+    ],
+    "browser": [
+      "application"
+    ],
+    "website": [
+      "information resource"
+    ],
+    "service": [
+      "entity"
+    ],
+    "information": [
+      "entity"
+    ],
+    "detail": [
+      "information"
+    ],
+    "signal": [
+      "information"
+    ],
+    "support": [
+      "process"
+    ],
+    "help": [
+      "process"
+    ],
+    "money": [
+      "resource"
+    ],
+    "activity": [
+      "process"
+    ],
+    "digital object": [
+      "information"
+    ],
+    "record": [
+      "digital object"
+    ],
+    "document": [
+      "record"
+    ],
+    "message": [
+      "information"
+    ],
+    "email": [
+      "message"
+    ],
+    "notification": [
+      "message"
+    ],
+    "request": [
+      "message"
+    ],
+    "response": [
+      "message"
+    ],
+    "question": [
+      "message"
+    ],
+    "instruction": [
+      "message"
+    ],
+    "report": [
+      "document"
+    ],
+    "file": [
+      "digital object"
+    ],
+    "folder": [
+      "digital object"
+    ],
+    "data": [
+      "digital object"
+    ],
+    "database": [
+      "digital object"
+    ],
+    "identifier": [
+      "information"
+    ],
+    "credential": [
+      "identifier"
+    ],
+    "password": [
+      "credential"
+    ],
+    "code": [
+      "identifier"
+    ],
+    "policy": [
+      "information"
+    ],
+    "rule": [
+      "information"
+    ],
+    "agreement": [
+      "document"
+    ],
+    "profile": [
+      "digital object"
+    ],
+    "ticket": [
+      "record"
+    ],
+    "order": [
+      "record"
+    ],
+    "transaction": [
+      "process"
+    ],
+    "payment": [
+      "transaction"
+    ],
+    "refund": [
+      "transaction"
+    ],
+    "purchase": [
+      "transaction"
+    ],
+    "subscription": [
+      "agreement"
+    ],
+    "issue": [
+      "entity"
+    ],
+    "error": [
+      "issue"
+    ],
+    "problem": [
+      "issue"
+    ],
+    "failure": [
+      "issue"
+    ],
+    "connection": [
+      "entity"
+    ],
+    "operation": [
+      "process"
+    ],
+    "event": [
+      "entity"
+    ],
+    "change": [
+      "process"
+    ],
+    "rotation": [
+      "motion"
+    ],
+    "flow": [
+      "motion"
+    ],
+    "frequency": [
+      "property dimension"
+    ],
+    "rate": [
+      "property dimension"
+    ],
+    "amount": [
+      "property dimension"
+    ],
+    "level": [
+      "ordered property"
+    ],
+    "angle": [
+      "property dimension"
+    ],
+    "position": [
+      "property dimension"
+    ],
+    "mass": [
+      "ordered property"
+    ],
+    "volume": [
+      "ordered property"
+    ],
+    "time": [
+      "property dimension"
+    ],
+    "interval": [
+      "entity"
+    ],
+    "deadline": [
+      "entity"
+    ],
+    "sensor": [
+      "device"
+    ],
+    "shaft": [
+      "component"
+    ],
+    "fluid": [
+      "substance"
+    ],
+    "resource": [
+      "entity"
+    ],
+    "information resource": [
+      "resource",
+      "information"
+    ],
+    "task": [
+      "entity"
+    ],
+    "result": [
+      "entity"
+    ],
+    "status": [
+      "entity"
+    ],
+    "unit": [
+      "entity"
+    ],
+    "number": [
+      "entity"
+    ],
+    "value": [
+      "entity"
+    ],
+    "boundary": [
+      "entity"
+    ],
+    "machine": [
+      "device"
+    ],
+    "button": [
+      "component"
+    ],
+    "slider": [
+      "component"
+    ],
+    "lens": [
+      "instrument"
+    ],
+    "leaf": [
+      "component"
+    ],
+    "sunlight": [
+      "energy"
+    ],
+    "sugar": [
+      "food"
+    ],
+    "source": [
+      "entity"
+    ],
+    "state": [
+      "property dimension"
+    ],
+    "sun": [
+      "object"
+    ],
+    "earth": [
+      "object",
+      "place"
+    ],
+    "atmosphere": [
+      "physical"
+    ],
+    "vapor": [
+      "gas"
+    ],
+    "ice": [
+      "solid"
+    ],
+    "saturated": [
+      "property dimension"
+    ],
+    "drinking glass": [
+      "container"
+    ],
+    "area": [
+      "place"
+    ],
+    "cloud": [
+      "physical"
+    ],
+    "material shape": [
+      "physical"
+    ],
+    "drop": [
+      "material shape"
+    ],
+    "crystal": [
+      "material shape"
+    ],
+    "sky": [
+      "place"
+    ],
+    "phenomenon": [
+      "entity"
+    ],
+    "weather": [
+      "phenomenon"
+    ],
+    "season": [
+      "entity"
+    ],
+    "summer": [
+      "season"
+    ],
+    "autumn": [
+      "season"
+    ],
+    "winter": [
+      "season"
+    ],
+    "spring": [
+      "season"
+    ],
+    "property referent": [
+      "entity"
+    ],
+    "ordered property": [
+      "property dimension"
+    ],
+    "unordered property": [
+      "property dimension"
+    ],
+    "color": [
+      "unordered property"
+    ],
+    "natural process": [
+      "process"
+    ],
+    "shore": [
+      "place"
+    ],
+    "river": [
+      "place"
+    ],
+    "ocean": [
+      "place"
+    ],
+    "sea": [
+      "place"
+    ],
+    "lake": [
+      "place"
+    ],
+    "coast": [
+      "place"
+    ],
+    "tide": [
+      "process"
+    ],
+    "current": [
+      "motion"
+    ],
+    "block": [
+      "physical"
+    ],
+    "fault": [
+      "physical"
+    ],
+    "earthquake": [
+      "event"
+    ],
+    "slip": [
+      "motion"
+    ],
+    "quantity": [
+      "entity"
+    ],
+    "length quantity": [
+      "quantity"
+    ],
+    "time quantity": [
+      "quantity"
+    ],
+    "mass quantity": [
+      "quantity"
+    ],
+    "volume quantity": [
+      "quantity"
+    ],
+    "speed quantity": [
+      "quantity"
+    ],
+    "pump": [
+      "machine"
+    ],
+    "heat pump": [
+      "machine"
+    ],
+    "refrigerator": [
+      "machine"
+    ],
+    "electricity": [
+      "energy"
+    ],
+    "space": [
+      "place",
+      "physical"
+    ],
+    "spatial participant": [
+      "entity"
+    ],
+    "ground": [
+      "physical",
+      "place"
+    ],
+    "groundwater": [
+      "water",
+      "liquid"
+    ],
+    "panel": [
+      "component"
+    ],
+    "array": [
+      "artifact"
+    ],
+    "spacecraft": [
+      "vehicle",
+      "place"
+    ],
+    "control unit": [
+      "device"
+    ],
+    "power": [
+      "resource"
+    ],
+    "stored energy": [
+      "ordered property"
+    ],
+    "force": [
+      "entity"
+    ],
+    "gravity": [
+      "force"
+    ],
+    "precipitation": [
+      "substance"
+    ],
+    "rain": [
+      "precipitation",
+      "liquid"
+    ],
+    "snow": [
+      "precipitation",
+      "solid"
+    ],
+    "hail": [
+      "precipitation",
+      "solid"
+    ],
+    "land": [
+      "place",
+      "physical"
+    ],
+    "numeric expression": [
+      "entity"
+    ],
+    "planet": [
+      "object"
+    ],
+    "orbit": [
+      "motion"
+    ],
+    "orbital period": [
+      "duration"
+    ],
+    "semi-major axis": [
+      "length"
+    ],
+    "elevation": [
+      "ordered property"
+    ],
+    "spatial route": [
+      "spatial participant",
+      "place"
+    ],
+    "staircase": [
+      "spatial route",
+      "physical"
+    ],
+    "stairs": [
+      "spatial route",
+      "physical"
+    ],
+    "road": [
+      "spatial route",
+      "physical"
+    ]
+  },
+  "disjoint": [
+    [
+      "agent",
+      "identifier"
+    ],
+    [
+      "person",
+      "container"
+    ],
+    [
+      "person",
+      "door"
+    ],
+    [
+      "account",
+      "physical"
+    ],
+    [
+      "shape",
+      "physical"
+    ],
+    [
+      "person",
+      "inanimate"
+    ],
+    [
+      "property dimension",
+      "physical"
+    ],
+    [
+      "digital object",
+      "physical"
+    ],
+    [
+      "ordered property",
+      "unordered property"
+    ],
+    [
+      "account",
+      "spatial participant"
+    ],
+    [
+      "shape",
+      "spatial participant"
+    ],
+    [
+      "property dimension",
+      "spatial participant"
+    ],
+    [
+      "digital object",
+      "spatial participant"
+    ]
+  ],
+  "frames": {
+    "notice": {
+      "roles": {
+        "subject": "person",
+        "content": "meaning"
+      },
+      "effects": []
+    },
+    "place": {
+      "roles": {
+        "subject": "person",
+        "object": "physical",
+        "destination": "place"
+      },
+      "effects": [
+        [
+          "object",
+          "location",
+          "$destination"
+        ]
+      ],
+      "distinct": [
+        [
+          "object",
+          "destination"
+        ]
+      ]
+    },
+    "move": {
+      "roles": {
+        "subject": "person",
+        "object": "physical",
+        "destination": "place"
+      },
+      "effects": [
+        [
+          "object",
+          "location",
+          "$destination"
+        ]
+      ],
+      "distinct": [
+        [
+          "object",
+          "destination"
+        ]
+      ]
+    },
+    "go": {
+      "selection_facets": {
+        "place": [
+          "destination"
+        ]
+      },
+      "roles": {
+        "subject": "physical",
+        "destination": "place"
+      },
+      "effects": [
+        [
+          "subject",
+          "location",
+          "$destination"
+        ]
+      ],
+      "distinct": [
+        [
+          "subject",
+          "destination"
+        ]
+      ],
+      "adjuncts": {
+        "origin": {
+          "kind": "place",
+          "markers": [
+            "from"
+          ]
+        },
+        "medium": {
+          "kind": "entity",
+          "markers": [
+            "via"
+          ]
+        },
+        "route": {
+          "kind": "entity",
+          "markers": [
+            "through"
+          ]
+        }
+      },
+      "concept_roles": [
+        "origin",
+        "medium",
+        "route"
+      ],
+      "kind_roles": [
+        "origin",
+        "medium",
+        "route",
+        "destination"
+      ]
+    },
+    "contain": {
+      "roles": {
+        "subject": "container",
+        "object": "physical"
+      },
+      "effects": [
+        [
+          "object",
+          "location",
+          "$subject"
+        ]
+      ],
+      "stative": true,
+      "distinct": [
+        [
+          "subject",
+          "object"
+        ]
+      ]
+    },
+    "open": {
+      "roles": {
+        "subject": "person",
+        "object": "openable"
+      },
+      "effects": [
+        [
+          "object",
+          "open",
+          true
+        ]
+      ],
+      "guards": [
+        [
+          "object",
+          "locked",
+          false
+        ]
+      ]
+    },
+    "close": {
+      "roles": {
+        "subject": "person",
+        "object": "openable"
+      },
+      "effects": [
+        [
+          "object",
+          "open",
+          false
+        ]
+      ]
+    },
+    "give": {
+      "roles": {
+        "subject": "person",
+        "object": "physical",
+        "recipient": "person"
+      },
+      "effects": [
+        [
+          "object",
+          "owner",
+          "$recipient"
+        ]
+      ]
+    },
+    "drink": {
+      "roles": {
+        "subject": "physical",
+        "object": "physical"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "run": {
+      "roles": {
+        "subject": "physical"
+      },
+      "effects": []
+    },
+    "lock": {
+      "roles": {
+        "subject": "person",
+        "object": "entity"
+      },
+      "effects": [
+        [
+          "object",
+          "locked",
+          true
+        ]
+      ]
+    },
+    "unlock": {
+      "roles": {
+        "subject": "person",
+        "object": "entity"
+      },
+      "effects": [
+        [
+          "object",
+          "locked",
+          false
+        ]
+      ],
+      "guards": [
+        [
+          "object",
+          "locked",
+          true
+        ]
+      ]
+    },
+    "activate": {
+      "roles": {
+        "subject": "person",
+        "object": "entity"
+      },
+      "effects": [
+        [
+          "object",
+          "active",
+          true
+        ]
+      ]
+    },
+    "deactivate": {
+      "roles": {
+        "subject": "person",
+        "object": "entity"
+      },
+      "effects": [
+        [
+          "object",
+          "active",
+          false
+        ]
+      ]
+    },
+    "transfer_volume": {
+      "roles": {
+        "source": "container",
+        "destination": "container",
+        "quantity": "quantity:L"
+      },
+      "distinct": [
+        [
+          "source",
+          "destination"
+        ]
+      ],
+      "effects": [
+        [
+          "source",
+          "volume",
+          {
+            "op": "sub",
+            "left": {
+              "read": [
+                "source",
+                "volume"
+              ]
+            },
+            "right": "$quantity"
+          }
+        ],
+        [
+          "destination",
+          "volume",
+          {
+            "op": "add",
+            "left": {
+              "read": [
+                "destination",
+                "volume"
+              ]
+            },
+            "right": "$quantity"
+          }
+        ]
+      ]
+    },
+    "guard": {
+      "roles": {
+        "subject": "person",
+        "object": "entity"
+      },
+      "effects": []
+    },
+    "birth": {
+      "roles": {
+        "subject": "person",
+        "place": "place"
+      },
+      "effects": []
+    },
+    "die": {
+      "roles": {
+        "subject": "physical"
+      },
+      "effects": [
+        [
+          "subject",
+          "alive",
+          false
+        ]
+      ]
+    },
+    "discover": {
+      "roles": {
+        "subject": "person",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "create": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "adjuncts": {
+        "source": {
+          "markers": [
+            "from"
+          ],
+          "kind": "entity"
+        }
+      }
+    },
+    "measure": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "relational_arguments": {
+        "object": "property_of"
+      },
+      "distributive_property_roles": [
+        "object"
+      ]
+    },
+    "live": {
+      "roles": {
+        "subject": "physical",
+        "place": "place"
+      },
+      "effects": []
+    },
+    "use": {
+      "intersective_subject": true,
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "eat": {
+      "roles": {
+        "subject": "physical",
+        "object": "physical"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "heat": {
+      "roles": {
+        "subject": "entity",
+        "object": "physical"
+      },
+      "effects": [],
+      "may_change": {
+        "object": [
+          "hot",
+          "cold",
+          "temperature"
+        ]
+      }
+    },
+    "produce": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "become": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "kind_roles": [
+        "object"
+      ],
+      "category_roles": [
+        "object"
+      ],
+      "adjuncts": {
+        "origin": {
+          "markers": [
+            "from"
+          ],
+          "kind": "entity"
+        },
+        "dimension": {
+          "markers": [],
+          "kind": "property dimension"
+        },
+        "direction": {
+          "markers": [],
+          "kind": "reference",
+          "adverbials": {
+            "back": {
+              "type": "Ref",
+              "name": "return",
+              "sort": "direction"
+            }
+          }
+        }
+      },
+      "transition_origin": "origin"
+    },
+    "happen": {
+      "roles": {
+        "subject": "entity"
+      },
+      "effects": []
+    },
+    "find": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "invent": {
+      "roles": {
+        "subject": "person",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "write": {
+      "roles": {
+        "subject": "person",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "show": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "point": {
+      "roles": {
+        "subject": "physical",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "turn": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "cause": {
+      "roles": {
+        "subject": "entity",
+        "effect": "meaning"
+      },
+      "effects": []
+    },
+    "touch": {
+      "roles": {
+        "subject": "physical",
+        "object": "physical"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "kind_roles": [
+        "object"
+      ]
+    },
+    "access": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "send": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "adjuncts": {
+        "recipient": {
+          "markers": [
+            "to"
+          ],
+          "kind": "entity"
+        }
+      }
+    },
+    "receive": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "adjuncts": {
+        "source": {
+          "markers": [
+            "from"
+          ],
+          "kind": "entity"
+        }
+      }
+    },
+    "request": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "report": {
+      "roles": {
+        "subject": "person",
+        "content": "meaning"
+      },
+      "effects": []
+    },
+    "check": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "read": {
+      "roles": {
+        "subject": "agent",
+        "object": "information"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "observe": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "change": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "may_change": {
+        "object": [
+          "*"
+        ]
+      },
+      "state_range": {
+        "marker": "between",
+        "dimensions": {
+          "form": "phase",
+          "phase": "phase",
+          "state of matter": "phase",
+          "color": "color",
+          "colour": "color"
+        }
+      }
+    },
+    "reset": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "may_change": {
+        "object": [
+          "*"
+        ]
+      }
+    },
+    "restart": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "may_change": {
+        "object": [
+          "active",
+          "online",
+          "connected",
+          "working",
+          "ready",
+          "busy",
+          "failed",
+          "successful"
+        ]
+      }
+    },
+    "start": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "stop": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "install": {
+      "roles": {
+        "subject": "agent",
+        "object": "software"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "remove": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "update": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "may_change": {
+        "object": [
+          "*"
+        ]
+      }
+    },
+    "connect": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "adjuncts": {
+        "destination": {
+          "markers": [
+            "to"
+          ],
+          "kind": "entity"
+        }
+      }
+    },
+    "disconnect": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "fail": {
+      "roles": {
+        "subject": "entity"
+      },
+      "effects": []
+    },
+    "work": {
+      "roles": {
+        "subject": "entity"
+      },
+      "effects": []
+    },
+    "respond": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "pay": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "refund": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "cancel": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "delete": {
+      "roles": {
+        "subject": "agent",
+        "object": "digital object"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "save": {
+      "roles": {
+        "subject": "agent",
+        "object": "digital object"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "return": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "wait": {
+      "roles": {
+        "subject": "agent"
+      },
+      "effects": []
+    },
+    "explain": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "rotate": {
+      "roles": {
+        "subject": "physical"
+      },
+      "effects": []
+    },
+    "understand": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "know": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "provide": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "help": {
+      "roles": {
+        "subject": "agent",
+        "object": "agent"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "detect": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "login": {
+      "roles": {
+        "subject": "person"
+      },
+      "effects": []
+    },
+    "say": {
+      "roles": {
+        "subject": "person",
+        "content": "meaning"
+      },
+      "effects": []
+    },
+    "think": {
+      "roles": {
+        "subject": "person",
+        "content": "meaning"
+      },
+      "effects": []
+    },
+    "believe": {
+      "roles": {
+        "subject": "person",
+        "content": "meaning"
+      },
+      "effects": []
+    },
+    "maintain": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity",
+        "condition": "meaning"
+      },
+      "state_complement": [
+        "object",
+        "condition"
+      ],
+      "concept_roles": [
+        "object"
+      ],
+      "effects": []
+    },
+    "press": {
+      "roles": {
+        "subject": "agent",
+        "object": "physical"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "hold": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "appear": {
+      "roles": {
+        "subject": "entity"
+      },
+      "effects": []
+    },
+    "acquire_state": {
+      "roles": {
+        "subject": "entity",
+        "condition": "meaning"
+      },
+      "state_complement": [
+        "subject",
+        "condition"
+      ],
+      "effects": [],
+      "assign_result": true,
+      "concept_roles": [
+        "subject"
+      ],
+      "may_change": {
+        "subject": [
+          "*"
+        ]
+      }
+    },
+    "see": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "adjuncts": {
+        "instrument": {
+          "markers": [
+            "through",
+            "with"
+          ],
+          "kind": "physical"
+        },
+        "manner": {
+          "markers": [],
+          "kind": "meaning",
+          "adverbials": {
+            "better": {
+              "type": "Atom",
+              "predicate": "relative_quality",
+              "roles": [
+                [
+                  "dimension",
+                  "quality"
+                ],
+                [
+                  "direction",
+                  "increase"
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "originate": {
+      "roles": {
+        "subject": "entity",
+        "source": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "source"
+      ],
+      "stative": true
+    },
+    "requires_resource": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "concept_roles": [
+        "object"
+      ],
+      "effects": [],
+      "stative": true
+    },
+    "cool": {
+      "roles": {
+        "subject": "entity",
+        "object": "physical"
+      },
+      "effects": [],
+      "may_change": {
+        "object": [
+          "hot",
+          "cold",
+          "temperature"
+        ]
+      },
+      "concept_roles": [
+        "object"
+      ]
+    },
+    "composed_of": {
+      "roles": {
+        "subject": "entity",
+        "content": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "content"
+      ],
+      "kind_roles": [
+        "content"
+      ],
+      "stative": true,
+      "describe_nested": true
+    },
+    "part_of": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "stative": true,
+      "adjuncts": {
+        "importance": {
+          "markers": [],
+          "kind": "reference"
+        }
+      }
+    },
+    "float": {
+      "roles": {
+        "subject": "entity",
+        "location": "place"
+      },
+      "effects": [],
+      "concept_roles": [
+        "location"
+      ],
+      "kind_roles": [
+        "location"
+      ],
+      "stative": true
+    },
+    "property_change": {
+      "roles": {
+        "property": "property referent",
+        "direction": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "property",
+        "direction"
+      ],
+      "property_effect": {
+        "role": "property",
+        "relation": "property_of",
+        "subject": "subject",
+        "dimension": "property"
+      },
+      "constant_roles": {
+        "direction": {
+          "sort": "change",
+          "values": [
+            "increase",
+            "decrease",
+            "unspecified"
+          ]
+        }
+      }
+    },
+    "motion": {
+      "selection_facets": {
+        "place": [
+          "route"
+        ]
+      },
+      "roles": {
+        "subject": "spatial participant"
+      },
+      "effects": [],
+      "adjuncts": {
+        "range": {
+          "kind": "entity",
+          "markers": [
+            "between"
+          ]
+        },
+        "route": {
+          "kind": "entity",
+          "markers": [
+            "through"
+          ]
+        },
+        "manner": {
+          "kind": "entity",
+          "markers": [],
+          "adverbials": {
+            "naturally": {
+              "type": "Ref",
+              "name": "natural process",
+              "sort": "kind"
+            }
+          }
+        },
+        "toward": {
+          "kind": "place",
+          "markers": [
+            "toward",
+            "towards"
+          ]
+        },
+        "away_from": {
+          "kind": "place",
+          "markers": [
+            "away-from"
+          ]
+        },
+        "origin": {
+          "kind": "place"
+        },
+        "location": {
+          "kind": "place"
+        },
+        "direction": {
+          "kind": "sort:direction"
+        }
+      },
+      "concept_roles": [
+        "range",
+        "route",
+        "manner",
+        "toward",
+        "away_from",
+        "origin",
+        "location",
+        "direction"
+      ],
+      "kind_roles": [
+        "range",
+        "route",
+        "manner",
+        "toward",
+        "away_from",
+        "origin",
+        "location"
+      ],
+      "may_change": {
+        "subject": [
+          "location"
+        ]
+      },
+      "constant_roles": {
+        "direction": {
+          "sort": "direction",
+          "values": [
+            "up",
+            "down",
+            "north",
+            "south",
+            "east",
+            "west",
+            "left",
+            "right",
+            "forward",
+            "backward"
+          ]
+        }
+      }
+    },
+    "range": {
+      "roles": {
+        "property": "property expression",
+        "lower": "quantity",
+        "upper": "quantity"
+      },
+      "effects": [],
+      "stative": true,
+      "interval_relation": "property_interval"
+    },
+    "transfer": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity",
+        "origin": "place",
+        "destination": "place"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object",
+        "origin",
+        "destination"
+      ],
+      "distinct": [
+        [
+          "origin",
+          "destination"
+        ]
+      ],
+      "kind_roles": [
+        "origin",
+        "destination"
+      ]
+    },
+    "exchange": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity",
+        "counterpart": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object",
+        "counterpart"
+      ],
+      "kind_roles": [
+        "counterpart"
+      ],
+      "distinct": [
+        [
+          "subject",
+          "counterpart"
+        ]
+      ],
+      "may_change": {
+        "subject": [
+          "*"
+        ],
+        "counterpart": [
+          "*"
+        ]
+      }
+    },
+    "charge": {
+      "roles": {
+        "subject": "energy",
+        "object": "device"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "kind_roles": [
+        "object"
+      ],
+      "may_change": {
+        "object": [
+          "stored energy"
+        ]
+      },
+      "local_patient_roles": [
+        "object"
+      ]
+    },
+    "manage": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "may_change": {
+        "object": [
+          "*"
+        ]
+      }
+    },
+    "form": {
+      "roles": {
+        "subject": "entity"
+      },
+      "effects": []
+    }
+  },
+  "dimensions": {
+    "volume": {
+      "unit": "L",
+      "nonnegative": true
+    },
+    "mass": {
+      "unit": "kg",
+      "nonnegative": true
+    },
+    "color": {
+      "type": "enum",
+      "sort": "color",
+      "values": [
+        "red",
+        "blue",
+        "green",
+        "yellow",
+        "black",
+        "white",
+        "orange",
+        "purple",
+        "brown",
+        "gray"
+      ],
+      "functional": true
+    },
+    "phase": {
+      "type": "enum",
+      "sort": "phase",
+      "values": [
+        "solid",
+        "liquid",
+        "gas",
+        "plasma"
+      ],
+      "functional": true,
+      "aliases": {
+        "gaseous": "gas",
+        "vapor": "gas",
+        "vapour": "gas"
+      }
+    },
+    "thermal_level": {
+      "type": "enum",
+      "sort": "thermal_level",
+      "values": [
+        "cold",
+        "cool",
+        "warm",
+        "hot"
+      ],
+      "functional": true
+    },
+    "temperature": {
+      "unit": "K",
+      "nonnegative": true
+    }
+  },
+  "complement_operators": {
+    "make": {
+      "relation": "cause",
+      "content": "appearance"
+    },
+    "give": {
+      "relation": "cause",
+      "content": "acquire_property"
+    },
+    "causative_state": {
+      "relation": "cause",
+      "content": "acquire_state"
+    },
+    "causative_infinitive": {
+      "relation": "cause",
+      "content": "controlled_clause"
+    },
+    "causative_transition": {
+      "relation": "cause",
+      "content": "controlled_transition"
+    }
+  },
+  "relations": {
+    "directional_correspondence": {
+      "roles": {
+        "context": "sort:convention",
+        "domain": "entity",
+        "dimension": "ordered property",
+        "mode": "sort:axis_mode",
+        "direction": "sort:direction",
+        "change": "sort:change"
+      },
+      "returns": "entity",
+      "role_values": {
+        "mode": [
+          "scalar",
+          "bearer"
+        ],
+        "direction": [
+          "up",
+          "down",
+          "north",
+          "south",
+          "east",
+          "west",
+          "left",
+          "right",
+          "forward",
+          "backward"
+        ],
+        "change": [
+          "increase",
+          "decrease"
+        ]
+      },
+      "grounding_required": true
+    },
+    "contextual_meaning": {
+      "roles": {
+        "context": "sort:convention",
+        "content": "meaning"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "spatial_extremum": {
+      "roles": {
+        "subject": "spatial participant",
+        "reference": "spatial participant",
+        "domain": "sort:kind",
+        "rank": "sort:spatial_rank"
+      },
+      "returns_from": "subject",
+      "role_values": {
+        "rank": [
+          "innermost",
+          "outermost"
+        ]
+      },
+      "grounding_required": true,
+      "distinct": [
+        [
+          "subject",
+          "reference"
+        ]
+      ]
+    },
+    "spatial_topology": {
+      "roles": {
+        "subject": "spatial participant",
+        "reference": "spatial participant",
+        "relation": "sort:topology"
+      },
+      "returns_from": "subject",
+      "role_values": {
+        "relation": [
+          "inside",
+          "contains",
+          "outside",
+          "contact",
+          "overlap",
+          "center",
+          "boundary",
+          "separate"
+        ]
+      },
+      "grounding_required": true,
+      "distinct": [
+        [
+          "subject",
+          "reference"
+        ]
+      ]
+    },
+    "preferred_change": {
+      "roles": {
+        "owner": "entity",
+        "property": "property referent",
+        "direction": "sort:change"
+      },
+      "returns": "entity",
+      "role_values": {
+        "direction": [
+          "increase",
+          "decrease"
+        ]
+      },
+      "grounding_required": true,
+      "ordered_change": {
+        "property": "property",
+        "direction": "direction",
+        "values": [
+          "increase",
+          "decrease"
+        ],
+        "kind": "ordered property"
+      }
+    },
+    "spatial_order": {
+      "roles": {
+        "subject": "spatial participant",
+        "reference": "spatial participant",
+        "direction": "sort:direction"
+      },
+      "returns_from": "subject",
+      "role_values": {
+        "direction": [
+          "up",
+          "down",
+          "north",
+          "south",
+          "east",
+          "west"
+        ]
+      },
+      "grounding_required": true,
+      "distinct": [
+        [
+          "subject",
+          "reference"
+        ]
+      ]
+    },
+    "example_of": {
+      "roles": {
+        "subject": "sort:kind",
+        "kind": "sort:kind",
+        "frequency": "sort:frequency"
+      },
+      "returns": "entity",
+      "classification": [
+        "subject",
+        "kind"
+      ],
+      "role_values": {
+        "frequency": [
+          "common",
+          "unspecified"
+        ]
+      }
+    },
+    "property_of": {
+      "roles": {
+        "property": "property dimension",
+        "subject": "entity"
+      },
+      "returns": "property expression",
+      "head": "property",
+      "complement": "subject",
+      "concept_operand": true,
+      "dependent_roles": [
+        {
+          "when_operand": "subject",
+          "predicate": "activity",
+          "operand_role": "property",
+          "match_role": "kind",
+          "allowed_by_category": {
+            "motion property": [
+              "motion"
+            ],
+            "distance": [
+              "motion"
+            ],
+            "duration": [
+              "motion"
+            ]
+          }
+        }
+      ],
+      "dimension_role": "property"
+    },
+    "part_role": {
+      "roles": {
+        "part": "component",
+        "subject": "physical"
+      },
+      "returns": "part description",
+      "head": "part",
+      "complement": "subject",
+      "concept_operand": true
+    },
+    "other_kind": {
+      "roles": {
+        "kind": "sort:kind",
+        "excluded": "sort:kind"
+      },
+      "returns_from": "kind"
+    },
+    "function": {
+      "roles": {
+        "subject": "reference",
+        "content": "meaning"
+      },
+      "returns": "functional description",
+      "action_projection": "function_action"
+    },
+    "definition": {
+      "roles": {
+        "subject": "sort:kind",
+        "kind": "sort:kind",
+        "content": "meaning"
+      },
+      "returns": "semantic definition",
+      "classification": [
+        "subject",
+        "kind"
+      ]
+    },
+    "activity": {
+      "roles": {
+        "kind": "process",
+        "subject": "entity",
+        "aspect": "sort:aspect"
+      },
+      "returns": "activity description",
+      "conditional_roles": [
+        {
+          "condition_role": "kind",
+          "condition_kind": "motion",
+          "role": "subject",
+          "expected": "physical"
+        }
+      ]
+    },
+    "illustrated": {
+      "roles": {
+        "subject": "entity",
+        "examples": "meaning"
+      },
+      "returns_from": "subject"
+    },
+    "in_context": {
+      "roles": {
+        "subject": "entity",
+        "context": "entity"
+      },
+      "returns_from": "subject"
+    },
+    "scalar_threshold": {
+      "roles": {
+        "property": "property expression",
+        "label": "sort:label"
+      },
+      "returns": "property expression",
+      "dimension_role": "property"
+    },
+    "ordered_comparison": {
+      "roles": {
+        "left": "property expression",
+        "right": "property expression",
+        "order": "sort:order"
+      },
+      "returns": "entity",
+      "same_dimension": [
+        "left",
+        "right"
+      ],
+      "role_values": {
+        "order": [
+          "less",
+          "greater"
+        ]
+      }
+    },
+    "possessed": {
+      "roles": {
+        "subject": "entity",
+        "owner": "entity"
+      },
+      "returns_from": "subject",
+      "concept_operand": true,
+      "reference_projection": "subject"
+    },
+    "unrestricted": {
+      "roles": {
+        "subject": "entity"
+      },
+      "returns_from": "subject",
+      "concept_operand": true
+    },
+    "topic": {
+      "roles": {
+        "subject": "entity",
+        "category": "entity",
+        "context": "reference",
+        "observer": "reference",
+        "prominence": "sort:order"
+      },
+      "returns": "entity",
+      "role_values": {
+        "prominence": [
+          "most",
+          "least"
+        ]
+      },
+      "classification": [
+        "subject",
+        "category"
+      ]
+    },
+    "repeated_action": {
+      "roles": {
+        "content": "meaning"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "prerequisite": {
+      "roles": {
+        "subject": "entity",
+        "object": "meaning"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "located": {
+      "roles": {
+        "subject": "entity",
+        "location": "entity",
+        "relation": "sort:spatial"
+      },
+      "returns_from": "subject",
+      "concept_operand": true,
+      "role_values": {
+        "relation": [
+          "in",
+          "on",
+          "at"
+        ]
+      },
+      "grounding_required": true
+    },
+    "illustration": {
+      "roles": {
+        "subject": "entity"
+      },
+      "returns_from": "subject",
+      "grounding_required": true
+    },
+    "physical_form": {
+      "roles": {
+        "subject": "physical",
+        "form": "sort:phase"
+      },
+      "returns_from": "subject",
+      "grounding_required": true,
+      "enum_roles": {
+        "form": "phase"
+      }
+    },
+    "property_restriction": {
+      "roles": {
+        "subject": "entity",
+        "property": "reference"
+      },
+      "returns_from": "subject",
+      "grounding_required": true
+    },
+    "filled": {
+      "roles": {
+        "subject": "physical",
+        "content": "physical"
+      },
+      "returns_from": "subject",
+      "grounding_required": true
+    },
+    "outside_of": {
+      "roles": {
+        "subject": "physical"
+      },
+      "returns": "physical",
+      "grounding_required": true
+    },
+    "associated_material": {
+      "roles": {
+        "subject": "physical",
+        "material": "physical"
+      },
+      "returns_from": "subject",
+      "grounding_required": true
+    },
+    "exemplified": {
+      "roles": {
+        "content": "meaning",
+        "examples": "meaning"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "opposite": {
+      "roles": {
+        "subject": "reference",
+        "object": "reference"
+      },
+      "returns": "entity",
+      "symmetric_roles": [
+        "subject",
+        "object"
+      ]
+    },
+    "causal_role": {
+      "roles": {
+        "effect": "entity",
+        "prominence": "sort:prominence"
+      },
+      "returns": "entity",
+      "referential_slot": true,
+      "grounding_required": true,
+      "causal_effect_role": "effect"
+    },
+    "described_group": {
+      "roles": {
+        "kind": "entity",
+        "quantity": "sort:quantity",
+        "distinction": "sort:distinction"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "count_bound": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity",
+        "count": "quantity",
+        "order": "sort:order"
+      },
+      "returns": "entity",
+      "positive_count": "count",
+      "role_values": {
+        "order": [
+          "minimum",
+          "maximum"
+        ]
+      },
+      "grounding_required": true
+    },
+    "sufficient_count": {
+      "roles": {
+        "subject": "entity",
+        "object": "entity"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "measured_group": {
+      "roles": {
+        "group": "entity",
+        "count": "quantity"
+      },
+      "returns_from": "group",
+      "positive_count": "count",
+      "grounding_required": true
+    },
+    "property_difference": {
+      "roles": {
+        "property": "property dimension",
+        "owners": "entity"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "assessment": {
+      "roles": {
+        "subject": "entity",
+        "property": "sort:evaluation",
+        "degree": "sort:degree",
+        "observer": "reference"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "description_value": {
+      "roles": {
+        "subject": "entity",
+        "value": "entity",
+        "mode": "sort:discourse"
+      },
+      "returns": "entity",
+      "describes_roles": [
+        "value"
+      ],
+      "grounding_required": true,
+      "causal_value_role": "value"
+    },
+    "refinement": {
+      "roles": {
+        "subject": "entity",
+        "prior": "entity",
+        "value": "entity",
+        "mode": "sort:discourse"
+      },
+      "returns": "entity",
+      "describes_roles": [
+        "value"
+      ],
+      "value_projection": "description_value",
+      "grounding_required": true,
+      "causal_value_role": "value"
+    },
+    "alternatives": {
+      "roles": {
+        "content": "meaning"
+      },
+      "returns": "entity",
+      "grounding_required": true,
+      "member_domain": "content",
+      "member_operator": "or"
+    },
+    "member": {
+      "roles": {
+        "subject": "entity"
+      },
+      "returns_from": "subject",
+      "grounding_required": true
+    },
+    "restricted": {
+      "roles": {
+        "subject": "entity",
+        "content": "meaning"
+      },
+      "returns_from": "subject",
+      "describes_roles": [
+        "content"
+      ],
+      "grounding_required": true
+    },
+    "material_form": {
+      "roles": {
+        "subject": "physical",
+        "material": "substance"
+      },
+      "returns_from": "subject",
+      "grounding_required": true
+    },
+    "subtypes_of": {
+      "roles": {
+        "subject": "entity"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "qualitative_count": {
+      "roles": {
+        "subject": "entity",
+        "quantity": "sort:quantity"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "described_part": {
+      "roles": {
+        "content": "meaning",
+        "context": "meaning"
+      },
+      "returns": "entity"
+    },
+    "factor": {
+      "roles": {
+        "content": "entity"
+      },
+      "returns": "entity"
+    },
+    "property_change": {
+      "roles": {
+        "property": "property referent",
+        "direction": "sort:change"
+      },
+      "role_values": {
+        "direction": [
+          "increase",
+          "decrease",
+          "unspecified"
+        ]
+      },
+      "returns": "process",
+      "grounding_required": true,
+      "concept_operand": true,
+      "same_dimension": [
+        "property"
+      ],
+      "ordered_change": {
+        "property": "property",
+        "direction": "direction",
+        "values": [
+          "increase",
+          "decrease"
+        ],
+        "kind": "ordered property"
+      }
+    },
+    "collection": {
+      "roles": {
+        "content": "meaning"
+      },
+      "returns": "entity",
+      "grounding_required": true,
+      "member_domain": "content",
+      "member_operator": "and"
+    },
+    "state_variation": {
+      "roles": {
+        "subject": "entity",
+        "domain": "meaning"
+      },
+      "returns": "process",
+      "grounding_required": true,
+      "state_domain": {
+        "role": "domain",
+        "bearer": "subject"
+      }
+    },
+    "quantity_scale": {
+      "roles": {
+        "unit": "sort:unit",
+        "scale": "sort:quantity_scale"
+      },
+      "returns": "quantity",
+      "role_values": {
+        "unit": [
+          "L",
+          "cm",
+          "day",
+          "g",
+          "h",
+          "kg",
+          "km",
+          "m",
+          "min",
+          "ml",
+          "mm",
+          "s",
+          "K",
+          "°C",
+          "°F"
+        ],
+        "scale": [
+          "dozens",
+          "few",
+          "hundreds",
+          "many",
+          "millions",
+          "several",
+          "thousands"
+        ]
+      },
+      "grounding_required": true
+    },
+    "property_interval": {
+      "roles": {
+        "property": "property expression",
+        "lower": "quantity",
+        "upper": "quantity"
+      },
+      "returns": "entity",
+      "grounding_required": true,
+      "quantity_interval": {
+        "property": "property",
+        "lower": "lower",
+        "upper": "upper"
+      }
+    },
+    "analogy": {
+      "roles": {
+        "subject": "reference",
+        "comparison": "entity"
+      },
+      "returns": "entity",
+      "grounding_required": true
+    },
+    "state_restriction": {
+      "roles": {
+        "subject": "entity",
+        "condition": "meaning"
+      },
+      "returns_from": "subject",
+      "concept_operand": true,
+      "grounding_required": true,
+      "state_condition": {
+        "bearer": "subject",
+        "role": "condition"
+      },
+      "describes_roles": [
+        "condition"
+      ]
+    },
+    "perspective_reference": {
+      "roles": {
+        "subject": "entity",
+        "perspective": "sort:discourse"
+      },
+      "returns_from": "subject",
+      "grounding_required": true
+    },
+    "participant_description": {
+      "roles": {
+        "subject": "entity",
+        "content": "meaning",
+        "role": "sort:role"
+      },
+      "returns_from": "subject",
+      "grounding_required": true,
+      "describes_roles": [
+        "content"
+      ],
+      "participant_binding": {
+        "bearer": "subject",
+        "meaning": "content",
+        "role": "role"
+      }
+    },
+    "rate_change": {
+      "roles": {
+        "property": "property expression",
+        "delta": "quantity",
+        "duration": "quantity"
+      },
+      "returns": "process",
+      "grounding_required": true,
+      "concept_operand": true,
+      "rate_quantity": {
+        "property": "property",
+        "delta": "delta",
+        "duration": "duration"
+      }
+    },
+    "compute:pow": {
+      "roles": {
+        "left": "numeric expression",
+        "right": "quantity"
+      },
+      "returns": "numeric expression",
+      "grounding_required": true,
+      "numeric_power": true
+    },
+    "proportional": {
+      "roles": {
+        "left": "numeric expression",
+        "right": "numeric expression"
+      },
+      "returns": "entity",
+      "grounding_required": true,
+      "numeric_relation": true
+    },
+    "property_transition": {
+      "roles": {
+        "property": "property referent",
+        "initial": "quantity",
+        "final": "quantity",
+        "direction": "sort:change"
+      },
+      "returns": "process",
+      "concept_operand": true,
+      "grounding_required": true,
+      "role_values": {
+        "direction": [
+          "increase",
+          "decrease",
+          "unspecified"
+        ]
+      },
+      "quantity_transition": {
+        "property": "property",
+        "initial": "initial",
+        "final": "final",
+        "direction": "direction"
+      }
+    }
+  },
+  "property_programs": {
+    "average speed": {
+      "inputs": {
+        "distance": {
+          "unit": "m",
+          "nonnegative": true
+        },
+        "duration": {
+          "unit": "s",
+          "positive": true
+        }
+      },
+      "returns": "m/s",
+      "expression": {
+        "type": "Atom",
+        "predicate": "compute:div",
+        "roles": [
+          [
+            "left",
+            {
+              "type": "Var",
+              "name": "distance",
+              "sort": "quantity"
+            }
+          ],
+          [
+            "right",
+            {
+              "type": "Var",
+              "name": "duration",
+              "sort": "quantity"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "qualitative_scales": {
+    "temperature": [
+      "cold",
+      "hot"
+    ]
+  },
+  "property_units": {
+    "length": "m",
+    "height": "m",
+    "distance": "m",
+    "duration": "s",
+    "time": "s",
+    "mass": "kg",
+    "volume": "L",
+    "speed": "m/s",
+    "orbital period": "s",
+    "semi-major axis": "m",
+    "elevation": "m",
+    "temperature": "K"
+  },
+  "situation_categories": {
+    "motion": "motion",
+    "go": "motion",
+    "move": "motion",
+    "run": "motion",
+    "rotate": "rotation",
+    "property_change": "change",
+    "acquire_state": "change",
+    "become": "change",
+    "create": "process",
+    "produce": "process",
+    "happen": "event",
+    "heat": "process",
+    "cool": "process",
+    "open": "process",
+    "close": "process",
+    "contain": "entity",
+    "exchange": "process",
+    "charge": "process",
+    "manage": "process"
+  },
+  "direction_geometry": {
+    "up": {
+      "frame": "gravity",
+      "axis": "vertical",
+      "sign": 1,
+      "ordered_projection": true
+    },
+    "down": {
+      "frame": "gravity",
+      "axis": "vertical",
+      "sign": -1,
+      "ordered_projection": true
+    },
+    "north": {
+      "frame": "geographic",
+      "axis": "north",
+      "sign": 1
+    },
+    "south": {
+      "frame": "geographic",
+      "axis": "north",
+      "sign": -1
+    },
+    "east": {
+      "frame": "geographic",
+      "axis": "east",
+      "sign": 1
+    },
+    "west": {
+      "frame": "geographic",
+      "axis": "east",
+      "sign": -1
+    },
+    "left": {
+      "frame": "observer",
+      "axis": "lateral",
+      "sign": -1
+    },
+    "right": {
+      "frame": "observer",
+      "axis": "lateral",
+      "sign": 1
+    },
+    "forward": {
+      "frame": "observer",
+      "axis": "longitudinal",
+      "sign": 1
+    },
+    "backward": {
+      "frame": "observer",
+      "axis": "longitudinal",
+      "sign": -1
+    }
+  },
+  "topology_geometry": {
+    "inside": {
+      "inverse": "contains",
+      "incompatible": [
+        "outside",
+        "separate"
+      ]
+    },
+    "contains": {
+      "inverse": "inside",
+      "incompatible": [
+        "separate"
+      ]
+    },
+    "outside": {
+      "incompatible": [
+        "inside"
+      ]
+    },
+    "contact": {
+      "inverse": "contact",
+      "incompatible": [
+        "separate"
+      ]
+    },
+    "overlap": {
+      "inverse": "overlap",
+      "incompatible": [
+        "separate"
+      ]
+    },
+    "center": {},
+    "boundary": {},
+    "separate": {
+      "inverse": "separate",
+      "incompatible": [
+        "inside",
+        "contains",
+        "contact",
+        "overlap"
+      ]
+    }
+  },
+  "spatial_part_heads": [
+    "layer"
+  ]
+}

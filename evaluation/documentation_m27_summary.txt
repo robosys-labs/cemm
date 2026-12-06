@@ -1,6 +1,0 @@
-DOE geothermal heat pumps 1 81.82 77.78 unresolved 0 2 ['source_meaning_unresolved']
-DOE geothermal heat pumps 2 72.73 62.5 unresolved 0 2 ['nominal_budget']
-DOE geothermal equipment 1 70.59 50.0 partial 0 2 ['unresolved_nominal_modifier', 'unknown_action:exchanges']
-NASA spacecraft power 1 66.67 33.33 unresolved 0 2 ['function_word_in_predicate:from']
-NASA Hubble power control 1 50.0 22.22 unresolved 0 2 ['nominal_budget']
-{'source_words': 65, 'lexically_available_words': 44, 'nonfunction_words': 42, 'lexically_available_nonfunction_words': 21, 'obligations': 10, 'mapped_obligations': 4, 'complete_verified_obligations': 0, 'sound_supported_foils': 0}

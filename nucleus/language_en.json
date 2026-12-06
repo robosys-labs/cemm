@@ -1,0 +1,3274 @@
+{
+  "properties": {
+    "open": [
+      "open",
+      true
+    ],
+    "closed": [
+      "open",
+      false
+    ],
+    "active": [
+      "active",
+      true
+    ],
+    "inactive": [
+      "active",
+      false
+    ],
+    "locked": [
+      "locked",
+      true
+    ],
+    "unlocked": [
+      "locked",
+      false
+    ],
+    "hot": [
+      "hot",
+      true
+    ],
+    "alive": [
+      "alive",
+      true
+    ],
+    "dead": [
+      "alive",
+      false
+    ],
+    "thirsty": [
+      "thirsty",
+      true
+    ],
+    "cold": [
+      "cold",
+      true
+    ],
+    "available": [
+      "available",
+      true
+    ],
+    "unavailable": [
+      "available",
+      false
+    ],
+    "online": [
+      "online",
+      true
+    ],
+    "offline": [
+      "online",
+      false
+    ],
+    "enabled": [
+      "enabled",
+      true
+    ],
+    "disabled": [
+      "enabled",
+      false
+    ],
+    "valid": [
+      "valid",
+      true
+    ],
+    "invalid": [
+      "valid",
+      false
+    ],
+    "connected": [
+      "connected",
+      true
+    ],
+    "disconnected": [
+      "connected",
+      false
+    ],
+    "complete": [
+      "complete",
+      true
+    ],
+    "incomplete": [
+      "complete",
+      false
+    ],
+    "pending": [
+      "pending",
+      true
+    ],
+    "cancelled": [
+      "cancelled",
+      true
+    ],
+    "canceled": [
+      "cancelled",
+      true
+    ],
+    "successful": [
+      "successful",
+      true
+    ],
+    "failed": [
+      "failed",
+      true
+    ],
+    "working": [
+      "working",
+      true
+    ],
+    "broken": [
+      "broken",
+      true
+    ],
+    "ready": [
+      "ready",
+      true
+    ],
+    "busy": [
+      "busy",
+      true
+    ],
+    "empty": [
+      "empty",
+      true
+    ],
+    "full": [
+      "full",
+      true
+    ],
+    "visible": [
+      "visible",
+      true
+    ],
+    "invisible": [
+      "visible",
+      false
+    ],
+    "expired": [
+      "expired",
+      true
+    ],
+    "verified": [
+      "verified",
+      true
+    ],
+    "unverified": [
+      "verified",
+      false
+    ],
+    "red": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "red",
+        "sort": "color"
+      }
+    ],
+    "blue": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "blue",
+        "sort": "color"
+      }
+    ],
+    "green": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "green",
+        "sort": "color"
+      }
+    ],
+    "yellow": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "yellow",
+        "sort": "color"
+      }
+    ],
+    "black": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "black",
+        "sort": "color"
+      }
+    ],
+    "white": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "white",
+        "sort": "color"
+      }
+    ],
+    "orange": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "orange",
+        "sort": "color"
+      }
+    ],
+    "purple": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "purple",
+        "sort": "color"
+      }
+    ],
+    "brown": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "brown",
+        "sort": "color"
+      }
+    ],
+    "gray": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "gray",
+        "sort": "color"
+      }
+    ],
+    "grey": [
+      "color",
+      {
+        "type": "Ref",
+        "name": "gray",
+        "sort": "color"
+      }
+    ],
+    "cool": [
+      "thermal_level",
+      {
+        "type": "Ref",
+        "name": "cool",
+        "sort": "thermal_level"
+      }
+    ],
+    "warm": [
+      "thermal_level",
+      {
+        "type": "Ref",
+        "name": "warm",
+        "sort": "thermal_level"
+      }
+    ]
+  },
+  "numbers": {
+    "zero": 0,
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12
+  },
+  "plurals": {
+    "details": "detail",
+    "people": "person",
+    "children": "child",
+    "vertices": "vertex",
+    "feet": "foot",
+    "teeth": "tooth",
+    "sides": "side",
+    "corners": "corner",
+    "wheels": "wheel",
+    "eyes": "eye",
+    "legs": "leg",
+    "faces": "face",
+    "things": "thing",
+    "humans": "human",
+    "companies": "company",
+    "policies": "policy",
+    "activities": "activity",
+    "statuses": "status",
+    "data": "data",
+    "software": "software",
+    "lenses": "lens",
+    "leaves": "leaf"
+  },
+  "modal_forms": {
+    "may": "modal_unspecified",
+    "might": "possible",
+    "will": "future",
+    "must": "modal_unspecified",
+    "can": "modal_unspecified",
+    "could": "modal_unspecified",
+    "should": "modal_unspecified",
+    "would": "modal_unspecified"
+  },
+  "resource_need_forms": [
+    "need",
+    "needs"
+  ],
+  "intent_forms": [
+    "want",
+    "wants",
+    "wanted",
+    "need",
+    "needs",
+    "needed"
+  ],
+  "time_units": [
+    "second",
+    "seconds",
+    "minute",
+    "minutes",
+    "hour",
+    "hours",
+    "day",
+    "days"
+  ],
+  "modifiers": [
+    "straight",
+    "geometric",
+    "physical",
+    "small",
+    "large",
+    "red",
+    "blue",
+    "right",
+    "left",
+    "north",
+    "south",
+    "new",
+    "old",
+    "air",
+    "water",
+    "chemical",
+    "light",
+    "magnetic",
+    "math",
+    "radioactive",
+    "green",
+    "hot",
+    "cold",
+    "human",
+    "natural",
+    "heavy",
+    "strong",
+    "weak",
+    "high",
+    "low",
+    "side",
+    "power-off",
+    "yellow",
+    "black",
+    "white",
+    "orange",
+    "purple",
+    "brown",
+    "gray"
+  ],
+  "mass_nouns": [
+    "water",
+    "air",
+    "food",
+    "light",
+    "heat",
+    "energy",
+    "pressure",
+    "air pressure",
+    "humidity",
+    "length",
+    "strength",
+    "wind",
+    "blood",
+    "speed",
+    "voltage",
+    "weight",
+    "height",
+    "moving air",
+    "gas",
+    "liquid",
+    "human",
+    "information",
+    "data",
+    "software",
+    "help",
+    "support",
+    "time",
+    "money",
+    "sunlight",
+    "sugar",
+    "ice",
+    "vapor",
+    "electricity",
+    "power",
+    "groundwater",
+    "gravity",
+    "rain",
+    "snow",
+    "hail",
+    "precipitation",
+    "land"
+  ],
+  "same_form_tenses": [
+    "reset",
+    "read",
+    "put",
+    "shut"
+  ],
+  "completed_forms": [
+    "noticed",
+    "put",
+    "placed",
+    "moved",
+    "carried",
+    "went",
+    "contained",
+    "opened",
+    "closed",
+    "shut",
+    "gave",
+    "drank",
+    "ran",
+    "locked",
+    "unlocked",
+    "activated",
+    "deactivated",
+    "guarded",
+    "born",
+    "died",
+    "discovered",
+    "found",
+    "created",
+    "made",
+    "built",
+    "founded",
+    "measured",
+    "lived",
+    "used",
+    "ate",
+    "heated",
+    "produced",
+    "became",
+    "happened",
+    "occurred",
+    "invented",
+    "wrote",
+    "written",
+    "showed",
+    "pointed",
+    "turned",
+    "touched",
+    "accessed",
+    "sent",
+    "received",
+    "requested",
+    "reported",
+    "checked",
+    "observed",
+    "changed",
+    "restarted",
+    "started",
+    "stopped",
+    "installed",
+    "removed",
+    "updated",
+    "connected",
+    "disconnected",
+    "failed",
+    "worked",
+    "responded",
+    "paid",
+    "refunded",
+    "cancelled",
+    "canceled",
+    "deleted",
+    "saved",
+    "returned",
+    "waited",
+    "explained",
+    "rotated",
+    "understood",
+    "knew",
+    "known",
+    "provided",
+    "helped",
+    "detected",
+    "loggedin",
+    "said",
+    "thought",
+    "believed",
+    "kept",
+    "pressed",
+    "held",
+    "appeared",
+    "got",
+    "caused",
+    "saw",
+    "cooled",
+    "expanded",
+    "grew",
+    "contracted",
+    "shrank",
+    "warmed",
+    "increased",
+    "decreased",
+    "traveled",
+    "travelled",
+    "flowed",
+    "rose",
+    "fell",
+    "receded",
+    "transferred",
+    "charged",
+    "exchanged",
+    "managed",
+    "formed"
+  ],
+  "word_parts": {
+    "safe": "compound",
+    "re": "repeat",
+    "un": "reverse_or_negative",
+    "mis": "incorrect",
+    "over": "excess",
+    "under": "insufficient",
+    "out": "exceed"
+  },
+  "predicate_phrases": {
+    "was born": "born",
+    "were born": "born",
+    "is born": "born",
+    "change into": "become",
+    "changes into": "becomes",
+    "changed into": "became",
+    "log in": "login",
+    "logs in": "logins",
+    "logged in": "loggedin",
+    "take place": "happen",
+    "turn into": "become",
+    "turns into": "becomes",
+    "turned into": "became",
+    "is made": "consists",
+    "are made": "consist"
+  },
+  "gerunds": {
+    "opening": "open",
+    "closing": "close",
+    "locking": "lock",
+    "unlocking": "unlock",
+    "moving": "move",
+    "drinking": "drink",
+    "eating": "eat",
+    "using": "use",
+    "heating": "heat",
+    "measuring": "measure",
+    "creating": "create",
+    "producing": "produce",
+    "guarding": "guard",
+    "running": "run",
+    "making": "make",
+    "showing": "show",
+    "turning": "turn",
+    "accessing": "access",
+    "sending": "send",
+    "receiving": "receive",
+    "requesting": "request",
+    "reporting": "report",
+    "checking": "check",
+    "reading": "read",
+    "observing": "observe",
+    "changing": "change",
+    "resetting": "reset",
+    "restarting": "restart",
+    "starting": "start",
+    "stopping": "stop",
+    "installing": "install",
+    "removing": "remove",
+    "updating": "update",
+    "connecting": "connect",
+    "disconnecting": "disconnect",
+    "failing": "fail",
+    "working": "work",
+    "responding": "respond",
+    "paying": "pay",
+    "refunding": "refund",
+    "cancelling": "cancel",
+    "canceling": "cancel",
+    "deleting": "delete",
+    "saving": "save",
+    "returning": "return",
+    "waiting": "wait",
+    "explaining": "explain",
+    "rotating": "rotate",
+    "understanding": "understand",
+    "knowing": "know",
+    "providing": "provide",
+    "helping": "help",
+    "detecting": "detect",
+    "saying": "say",
+    "thinking": "think",
+    "believing": "believe",
+    "becoming": "become",
+    "touching": "touch",
+    "traveling": "travel",
+    "travelling": "travel",
+    "keeping": "keep",
+    "pressing": "press",
+    "holding": "hold",
+    "appearing": "appear",
+    "getting": "get",
+    "seeing": "see",
+    "cooling": "cool",
+    "floating": "float",
+    "transferring": "transfer"
+  },
+  "passive_forms": [
+    "invented",
+    "created",
+    "discovered",
+    "made",
+    "built",
+    "founded",
+    "written",
+    "opened",
+    "closed",
+    "locked",
+    "unlocked",
+    "measured",
+    "produced",
+    "shown",
+    "used",
+    "guarded",
+    "accessed",
+    "sent",
+    "received",
+    "requested",
+    "checked",
+    "read",
+    "observed",
+    "changed",
+    "reset",
+    "restarted",
+    "started",
+    "stopped",
+    "installed",
+    "removed",
+    "updated",
+    "connected",
+    "paid",
+    "refunded",
+    "cancelled",
+    "canceled",
+    "deleted",
+    "saved",
+    "returned",
+    "explained",
+    "understood",
+    "known",
+    "provided",
+    "helped",
+    "detected",
+    "cooled",
+    "charged",
+    "managed"
+  ],
+  "example_qualifiers": {
+    "common": "common"
+  },
+  "classification_examples": {
+    "example": "singular",
+    "examples": "plural"
+  },
+  "nominal_resource_modifiers": {
+    "electric": {
+      "resource": "electricity",
+      "domain": "device",
+      "frame": "use"
+    }
+  },
+  "nominal_modifiers": {
+    "natural": "origin",
+    "peripheral": {
+      "role": "system role",
+      "domains": [
+        "artifact"
+      ]
+    },
+    "trans-boundary": {
+      "role": "spatial extent",
+      "domains": [
+        "place",
+        "physical"
+      ]
+    },
+    "different": {
+      "role": "distinction",
+      "domains": [
+        "entity"
+      ]
+    },
+    "mail": {
+      "role": "domain",
+      "domains": [
+        "digital object"
+      ]
+    },
+    "scientific": "domain",
+    "navigational": {
+      "role": "purpose",
+      "domains": [
+        "artifact"
+      ]
+    },
+    "medical": "domain",
+    "musical": {
+      "role": "purpose",
+      "domains": [
+        "artifact"
+      ]
+    },
+    "electrical": "domain",
+    "mechanical": {
+      "role": "mechanism",
+      "domains": [
+        "artifact"
+      ]
+    },
+    "digital": {
+      "role": "mechanism",
+      "domains": [
+        "artifact"
+      ]
+    },
+    "wooden": {
+      "role": "material",
+      "domains": [
+        "artifact",
+        "object",
+        "material",
+        "substance"
+      ]
+    },
+    "metal": {
+      "role": "material",
+      "domains": [
+        "artifact",
+        "object",
+        "material",
+        "substance"
+      ]
+    },
+    "plastic": {
+      "role": "material",
+      "domains": [
+        "artifact",
+        "object",
+        "material",
+        "substance"
+      ]
+    },
+    "magnetic": "property",
+    "chemical": "domain",
+    "geometric": "domain",
+    "physical": "domain",
+    "red": "property",
+    "blue": "property",
+    "green": "property",
+    "small": "size",
+    "large": "size",
+    "heavy": "weight",
+    "hot": "property",
+    "cold": "property",
+    "toothed": "property",
+    "land": "habitat",
+    "water": "medium",
+    "air": "medium",
+    "meteorological": {
+      "role": "domain",
+      "domains": [
+        "artifact"
+      ]
+    },
+    "single-reed": {
+      "role": "mechanism",
+      "domains": [
+        "instrument"
+      ]
+    },
+    "distant": {
+      "role": "property",
+      "domains": [
+        "entity"
+      ]
+    },
+    "woodwind": {
+      "role": "mechanism",
+      "domains": [
+        "instrument"
+      ]
+    },
+    "cooler": {
+      "role": "relative temperature",
+      "domains": [
+        "physical"
+      ]
+    },
+    "online": {
+      "role": "operating context",
+      "domains": [
+        "entity"
+      ]
+    },
+    "offline": {
+      "role": "operating context",
+      "domains": [
+        "entity"
+      ]
+    },
+    "wireless": {
+      "role": "mechanism",
+      "domains": [
+        "artifact",
+        "system"
+      ]
+    },
+    "electronic": {
+      "role": "mechanism",
+      "domains": [
+        "artifact",
+        "information"
+      ]
+    },
+    "automatic": {
+      "role": "mechanism",
+      "domains": [
+        "artifact",
+        "process",
+        "system"
+      ]
+    },
+    "manual": {
+      "role": "mechanism",
+      "domains": [
+        "artifact",
+        "process"
+      ]
+    },
+    "temporary": {
+      "role": "duration",
+      "domains": [
+        "entity"
+      ]
+    },
+    "permanent": {
+      "role": "duration",
+      "domains": [
+        "entity"
+      ]
+    },
+    "public": {
+      "role": "access",
+      "domains": [
+        "entity"
+      ]
+    },
+    "private": {
+      "role": "access",
+      "domains": [
+        "entity"
+      ]
+    },
+    "personal": {
+      "role": "association",
+      "domains": [
+        "entity"
+      ]
+    },
+    "primary": {
+      "role": "rank",
+      "domains": [
+        "entity"
+      ]
+    },
+    "secondary": {
+      "role": "rank",
+      "domains": [
+        "entity"
+      ]
+    },
+    "yellow": "property",
+    "black": "property",
+    "white": "property",
+    "orange": "property",
+    "purple": "property",
+    "brown": "property",
+    "gray": "property",
+    "grey": "property",
+    "sudden": {
+      "role": "onset manner",
+      "domains": [
+        "motion",
+        "process",
+        "event"
+      ]
+    },
+    "solar": {
+      "role": "energy source",
+      "domains": [
+        "artifact",
+        "component"
+      ]
+    },
+    "power": {
+      "role": "controlled resource",
+      "domains": [
+        "artifact"
+      ]
+    }
+  },
+  "non_head_modifiers": [
+    "fake",
+    "former",
+    "alleged",
+    "counterfeit",
+    "imaginary",
+    "fictional",
+    "toy",
+    "possible",
+    "potential",
+    "would-be",
+    "so-called",
+    "artificial",
+    "model",
+    "imitation",
+    "not",
+    "non",
+    "false",
+    "pretend",
+    "cancelled",
+    "canceled",
+    "expired"
+  ],
+  "comparatives": {
+    "bigger": [
+      "size",
+      "increase"
+    ],
+    "larger": [
+      "size",
+      "increase"
+    ],
+    "smaller": [
+      "size",
+      "decrease"
+    ],
+    "brighter": [
+      "brightness",
+      "increase"
+    ],
+    "dimmer": [
+      "brightness",
+      "decrease"
+    ],
+    "closer": [
+      "distance",
+      "decrease"
+    ],
+    "nearer": [
+      "distance",
+      "decrease"
+    ],
+    "farther": [
+      "distance",
+      "increase"
+    ],
+    "further": [
+      "distance",
+      "increase"
+    ],
+    "stronger": [
+      "strength",
+      "increase"
+    ],
+    "weaker": [
+      "strength",
+      "decrease"
+    ],
+    "faster": [
+      "speed",
+      "increase"
+    ],
+    "slower": [
+      "speed",
+      "decrease"
+    ],
+    "hotter": [
+      "temperature",
+      "increase"
+    ],
+    "colder": [
+      "temperature",
+      "decrease"
+    ],
+    "warmer": [
+      "temperature",
+      "increase"
+    ],
+    "cooler": [
+      "temperature",
+      "decrease"
+    ],
+    "higher": [
+      "level",
+      "increase"
+    ],
+    "lower": [
+      "level",
+      "decrease"
+    ],
+    "longer": [
+      "length",
+      "increase"
+    ],
+    "shorter": [
+      "length",
+      "decrease"
+    ]
+  },
+  "activity_forms": {
+    "moving": "motion",
+    "moves": "motion",
+    "traveling": "motion",
+    "travelling": "motion",
+    "travels": "motion",
+    "traveled": "motion",
+    "travelled": "motion",
+    "rotating": "rotation",
+    "rotates": "rotation",
+    "flowing": "flow",
+    "flows": "flow"
+  },
+  "activity_participles": [
+    "traveled",
+    "travelled"
+  ],
+  "clause_frames": {
+    "notice": {
+      "forms": [
+        "notice",
+        "notices",
+        "noticed"
+      ],
+      "frame": "notice",
+      "role": "content"
+    },
+    "say": {
+      "forms": [
+        "say",
+        "says",
+        "said"
+      ],
+      "frame": "say",
+      "role": "content"
+    },
+    "think": {
+      "forms": [
+        "think",
+        "thinks",
+        "thought"
+      ],
+      "frame": "think",
+      "role": "content"
+    },
+    "believe": {
+      "forms": [
+        "believe",
+        "believes",
+        "believed"
+      ],
+      "frame": "believe",
+      "role": "content"
+    },
+    "report": {
+      "forms": [
+        "report",
+        "reports",
+        "reported"
+      ],
+      "frame": "report",
+      "role": "content"
+    }
+  },
+  "activity_nouns": {
+    "rotation": "rotation",
+    "motion": "motion",
+    "flow": "flow"
+  },
+  "modal_phrases": {
+    "is able to": "capable",
+    "is allowed to": "permitted",
+    "is permitted to": "permitted",
+    "is required to": "obligatory",
+    "is obliged to": "obligatory",
+    "are able to": "capable",
+    "are allowed to": "permitted",
+    "are permitted to": "permitted",
+    "are required to": "obligatory",
+    "are obliged to": "obligatory",
+    "am able to": "capable",
+    "am allowed to": "permitted",
+    "am permitted to": "permitted",
+    "am required to": "obligatory",
+    "am obliged to": "obligatory",
+    "was able to": "capable",
+    "was allowed to": "permitted",
+    "was permitted to": "permitted",
+    "was required to": "obligatory",
+    "was obliged to": "obligatory",
+    "were able to": "capable",
+    "were allowed to": "permitted",
+    "were permitted to": "permitted",
+    "were required to": "obligatory",
+    "were obliged to": "obligatory",
+    "be able to": "capable",
+    "be allowed to": "permitted",
+    "be permitted to": "permitted",
+    "be required to": "obligatory",
+    "be obliged to": "obligatory"
+  },
+  "modal_senses": {
+    "can": [
+      "capable",
+      "permitted",
+      "possible"
+    ],
+    "could": [
+      "capable",
+      "permitted",
+      "possible"
+    ],
+    "may": [
+      "permitted",
+      "possible"
+    ],
+    "must": [
+      "obligatory",
+      "necessary"
+    ]
+  },
+  "generic_comparatives": [
+    "higher",
+    "lower"
+  ],
+  "functional_modal_senses": {
+    "function": {
+      "can": "capable"
+    },
+    "see": {
+      "can": "capable"
+    }
+  },
+  "declarative_modal_senses": {
+    "originate": {
+      "can": "possible"
+    },
+    "cause": {
+      "can": "possible"
+    },
+    "property_interval": {
+      "may": "possible",
+      "can": "possible"
+    }
+  },
+  "activity_genitives": {
+    "help": "help"
+  },
+  "nominal_events": {
+    "change": {
+      "frame": "become",
+      "category": "process",
+      "pattern": [
+        [
+          "of"
+        ],
+        "dimension",
+        [
+          "in"
+        ],
+        "subject",
+        [
+          "from"
+        ],
+        "origin",
+        [
+          "to"
+        ],
+        "object"
+      ]
+    }
+  },
+  "topic_selectors": {
+    "concerned about": {
+      "relation": "topic",
+      "prominence": [
+        "most",
+        "least"
+      ]
+    }
+  },
+  "discourse_groups": [
+    "we"
+  ],
+  "prerequisite_forms": {
+    "required": "prerequisite",
+    "needed": "prerequisite",
+    "necessary": "prerequisite"
+  },
+  "participial_connectors": {
+    "use": "means"
+  },
+  "phase_descriptors": {
+    "vapor": [
+      "suffix"
+    ],
+    "liquid": [
+      "prefix"
+    ],
+    "solid": [
+      "prefix"
+    ],
+    "gaseous": [
+      "prefix"
+    ],
+    "vapour": [
+      "suffix"
+    ]
+  },
+  "material_modifiers": {
+    "ice": "ice"
+  },
+  "nominal_properties": {
+    "saturated": "saturated"
+  },
+  "nominal_relations": {
+    "outside": {
+      "relation": "outside_of",
+      "marker": "of",
+      "role": "subject"
+    },
+    "kind": {
+      "relation": "subtypes_of",
+      "marker": "of",
+      "role": "subject"
+    },
+    "type": {
+      "relation": "subtypes_of",
+      "marker": "of",
+      "role": "subject"
+    }
+  },
+  "relational_nouns": {
+    "opposite": {
+      "relation": "opposite",
+      "markers": [
+        "of",
+        "to"
+      ],
+      "value_role": "subject",
+      "complement_role": "object"
+    },
+    "part": {
+      "relation": "part_of",
+      "markers": [
+        "of"
+      ],
+      "value_role": "subject",
+      "complement_role": "object",
+      "qualifiers": {
+        "important": {
+          "importance": {
+            "type": "Ref",
+            "name": "important",
+            "sort": "evaluation"
+          }
+        }
+      }
+    }
+  },
+  "container_nouns": {
+    "glass": "drinking glass",
+    "cup": "cup",
+    "bottle": "bottle"
+  },
+  "predicate_modifiers": {
+    "back": {
+      "frame": "become",
+      "role": "direction",
+      "value": {
+        "type": "Ref",
+        "name": "return",
+        "sort": "direction"
+      }
+    }
+  },
+  "agentless_passives": {
+    "cooled": "cool",
+    "heated": "heat"
+  },
+  "relational_descriptors": {
+    "cause": {
+      "predicate": "causal_role",
+      "pattern": [
+        [
+          "of"
+        ],
+        "effect"
+      ],
+      "defaults": {
+        "prominence": {
+          "name": "unspecified",
+          "sort": "prominence"
+        }
+      },
+      "qualifiers": {
+        "main": {
+          "prominence": {
+            "name": "main",
+            "sort": "prominence"
+          }
+        },
+        "primary": {
+          "prominence": {
+            "name": "main",
+            "sort": "prominence"
+          }
+        }
+      }
+    },
+    "difference": {
+      "predicate": "property_difference",
+      "pattern": [
+        [
+          "in"
+        ],
+        "property",
+        [
+          "between"
+        ],
+        "owners"
+      ]
+    },
+    "differences": {
+      "predicate": "property_difference",
+      "pattern": [
+        [
+          "in"
+        ],
+        "property",
+        [
+          "between"
+        ],
+        "owners"
+      ]
+    },
+    "change": {
+      "predicate": "property_change",
+      "pattern": [
+        [
+          "in"
+        ],
+        "property"
+      ],
+      "defaults": {
+        "direction": {
+          "name": "unspecified",
+          "sort": "change"
+        }
+      }
+    }
+  },
+  "nominal_context_relations": {
+    "with": {
+      "head_kind": "issue",
+      "relation": "in_context"
+    }
+  },
+  "group_descriptors": {
+    "more": {
+      "quantity": "additional",
+      "distinction": "unspecified",
+      "comparison": "greater",
+      "countable": true,
+      "mass": true
+    },
+    "fewer": {
+      "quantity": "reduced",
+      "distinction": "unspecified",
+      "comparison": "less",
+      "countable": true
+    },
+    "less": {
+      "quantity": "reduced",
+      "distinction": "unspecified",
+      "comparison": "less",
+      "mass": true
+    },
+    "different": {
+      "quantity": "plural",
+      "distinction": "distinct"
+    }
+  },
+  "evaluative_properties": {
+    "surprising": "surprising",
+    "important": "important",
+    "unexpected": "unexpected"
+  },
+  "evaluative_degrees": {
+    "a little": "mild",
+    "very": "high",
+    "somewhat": "mild"
+  },
+  "discourse_labels": [
+    "question",
+    "update",
+    "note"
+  ],
+  "discourse_prefixes": {
+    "more specifically": "refinement"
+  },
+  "relative_temporal_adverbs": {
+    "now": {
+      "scope": "current_state",
+      "position": "suffix",
+      "label": "present"
+    },
+    "still": {
+      "scope": "continuing_state",
+      "position": "after_copula",
+      "label": "continuing"
+    },
+    "yesterday": {
+      "scope": "past_action",
+      "position": "suffix",
+      "label": "previous_day"
+    },
+    "already": {
+      "scope": "prior_to_expectation",
+      "position": "after_copula",
+      "label": "already"
+    },
+    "yet": {
+      "scope": "pending_transition",
+      "position": "suffix",
+      "label": "not_yet"
+    },
+    "again": {
+      "scope": "repeated_action",
+      "position": "suffix",
+      "label": "again"
+    }
+  },
+  "discourse_adverbs": {
+    "actually": "emphasis"
+  },
+  "contractions": {
+    "it's": "it is"
+  },
+  "descriptive_questions": {
+    "differs": {
+      "predicate": "property_difference",
+      "answer_role": "property",
+      "marker": "between",
+      "operand_role": "owners"
+    }
+  },
+  "nominal_binary_relations": [
+    {
+      "surface": "compound",
+      "head_kind": "material shape",
+      "complement_kind": "substance",
+      "relation": "material_form",
+      "head_role": "subject",
+      "complement_role": "material"
+    },
+    {
+      "surface": "possessive",
+      "head_kind": "phenomenon",
+      "complement_kind": "place",
+      "relation": "in_context",
+      "head_role": "subject",
+      "complement_role": "context"
+    }
+  ],
+  "qualitative_quantifiers": [
+    "many",
+    "few",
+    "several"
+  ],
+  "compositional_questions": {
+    "made of": {
+      "relation": "composed_of",
+      "subject_role": "subject",
+      "answer_role": "content"
+    }
+  },
+  "recurring_times": {
+    "summer": {
+      "name": "summer",
+      "sort": "season"
+    },
+    "fall": {
+      "name": "autumn",
+      "sort": "season"
+    },
+    "autumn": {
+      "name": "autumn",
+      "sort": "season"
+    },
+    "winter": {
+      "name": "winter",
+      "sort": "season"
+    },
+    "spring": {
+      "name": "spring",
+      "sort": "season"
+    }
+  },
+  "qualitative_verbs": {
+    "expand": {
+      "dimension": "size",
+      "direction": "increase",
+      "particles": [],
+      "base": true
+    },
+    "expands": {
+      "dimension": "size",
+      "direction": "increase",
+      "particles": [],
+      "base": false
+    },
+    "expanded": {
+      "dimension": "size",
+      "direction": "increase",
+      "particles": [],
+      "base": false
+    },
+    "grow": {
+      "dimension": "size",
+      "direction": "increase",
+      "particles": [],
+      "base": true
+    },
+    "grows": {
+      "dimension": "size",
+      "direction": "increase",
+      "particles": [],
+      "base": false
+    },
+    "grew": {
+      "dimension": "size",
+      "direction": "increase",
+      "particles": [],
+      "base": false
+    },
+    "contract": {
+      "dimension": "size",
+      "direction": "decrease",
+      "particles": [],
+      "base": true
+    },
+    "contracts": {
+      "dimension": "size",
+      "direction": "decrease",
+      "particles": [],
+      "base": false
+    },
+    "contracted": {
+      "dimension": "size",
+      "direction": "decrease",
+      "particles": [],
+      "base": false
+    },
+    "shrink": {
+      "dimension": "size",
+      "direction": "decrease",
+      "particles": [],
+      "base": true
+    },
+    "shrinks": {
+      "dimension": "size",
+      "direction": "decrease",
+      "particles": [],
+      "base": false
+    },
+    "shrank": {
+      "dimension": "size",
+      "direction": "decrease",
+      "particles": [],
+      "base": false
+    },
+    "warm": {
+      "dimension": "temperature",
+      "direction": "increase",
+      "particles": [
+        "up"
+      ],
+      "base": true
+    },
+    "warms": {
+      "dimension": "temperature",
+      "direction": "increase",
+      "particles": [
+        "up"
+      ],
+      "base": false
+    },
+    "warmed": {
+      "dimension": "temperature",
+      "direction": "increase",
+      "particles": [
+        "up"
+      ],
+      "base": false
+    },
+    "cool": {
+      "dimension": "temperature",
+      "direction": "decrease",
+      "particles": [
+        "down"
+      ],
+      "base": true
+    },
+    "cools": {
+      "dimension": "temperature",
+      "direction": "decrease",
+      "particles": [
+        "down"
+      ],
+      "base": false
+    },
+    "cooled": {
+      "dimension": "temperature",
+      "direction": "decrease",
+      "particles": [
+        "down"
+      ],
+      "base": false
+    },
+    "increase": {
+      "dimension": "context",
+      "direction": "increase",
+      "particles": [],
+      "base": true
+    },
+    "increases": {
+      "dimension": "context",
+      "direction": "increase",
+      "particles": [],
+      "base": false
+    },
+    "increased": {
+      "dimension": "context",
+      "direction": "increase",
+      "particles": [],
+      "base": false
+    },
+    "decrease": {
+      "dimension": "context",
+      "direction": "decrease",
+      "particles": [],
+      "base": true
+    },
+    "decreases": {
+      "dimension": "context",
+      "direction": "decrease",
+      "particles": [],
+      "base": false
+    },
+    "decreased": {
+      "dimension": "context",
+      "direction": "decrease",
+      "particles": [],
+      "base": false
+    },
+    "rise": {
+      "dimension": "context",
+      "direction": "increase",
+      "particles": [],
+      "base": true,
+      "context_dimensions": {
+        "tide": "level"
+      }
+    },
+    "rises": {
+      "dimension": "context",
+      "direction": "increase",
+      "particles": [],
+      "base": false,
+      "context_dimensions": {
+        "tide": "level"
+      }
+    },
+    "rose": {
+      "dimension": "context",
+      "direction": "increase",
+      "particles": [],
+      "base": false,
+      "context_dimensions": {
+        "tide": "level"
+      }
+    },
+    "fall": {
+      "dimension": "context",
+      "direction": "decrease",
+      "particles": [],
+      "base": true,
+      "context_dimensions": {
+        "tide": "level"
+      }
+    },
+    "falls": {
+      "dimension": "context",
+      "direction": "decrease",
+      "particles": [],
+      "base": false,
+      "context_dimensions": {
+        "tide": "level"
+      }
+    },
+    "fell": {
+      "dimension": "context",
+      "direction": "decrease",
+      "particles": [],
+      "base": false,
+      "context_dimensions": {
+        "tide": "level"
+      }
+    },
+    "recede": {
+      "dimension": "context",
+      "direction": "decrease",
+      "particles": [],
+      "base": true,
+      "context_dimensions": {
+        "tide": "level"
+      }
+    },
+    "recedes": {
+      "dimension": "context",
+      "direction": "decrease",
+      "particles": [],
+      "base": false,
+      "context_dimensions": {
+        "tide": "level"
+      }
+    },
+    "receded": {
+      "dimension": "context",
+      "direction": "decrease",
+      "particles": [],
+      "base": false,
+      "context_dimensions": {
+        "tide": "level"
+      }
+    }
+  },
+  "learnable_lexical_tables": [
+    "qualitative_verbs"
+  ],
+  "surface_alternatives": {
+    "transfer": [
+      "transfer_volume"
+    ],
+    "transfers": [
+      "transfer_volume"
+    ],
+    "transferred": [
+      "transfer_volume"
+    ],
+    "move": [
+      "go",
+      "motion",
+      "transfer"
+    ],
+    "moves": [
+      "go",
+      "motion",
+      "transfer"
+    ],
+    "moved": [
+      "go",
+      "motion",
+      "transfer"
+    ],
+    "fall": [
+      "motion"
+    ],
+    "falls": [
+      "motion"
+    ],
+    "fell": [
+      "motion"
+    ],
+    "rise": [
+      "motion"
+    ],
+    "rises": [
+      "motion"
+    ],
+    "rose": [
+      "motion"
+    ]
+  },
+  "quantity_surfaces": {
+    "mm": "mm",
+    "millimeter": "mm",
+    "millimeters": "mm",
+    "millimetre": "mm",
+    "millimetres": "mm",
+    "cm": "cm",
+    "centimeter": "cm",
+    "centimeters": "cm",
+    "centimetre": "cm",
+    "centimetres": "cm",
+    "m": "m",
+    "meter": "m",
+    "meters": "m",
+    "metre": "m",
+    "metres": "m",
+    "km": "km",
+    "kilometer": "km",
+    "kilometers": "km",
+    "kilometre": "km",
+    "kilometres": "km",
+    "s": "s",
+    "second": "s",
+    "seconds": "s",
+    "minute": "min",
+    "minutes": "min",
+    "hour": "h",
+    "hours": "h",
+    "day": "day",
+    "days": "day",
+    "kg": "kg",
+    "kilogram": "kg",
+    "kilograms": "kg",
+    "g": "g",
+    "gram": "g",
+    "grams": "g",
+    "liter": "L",
+    "liters": "L",
+    "litre": "L",
+    "litres": "L",
+    "ml": "ml",
+    "l": "L",
+    "milliliter": "ml",
+    "milliliters": "ml",
+    "millilitre": "ml",
+    "millilitres": "ml",
+    "k": "K",
+    "kelvin": "K",
+    "kelvins": "K",
+    "°c": "°C",
+    "celsius": "°C",
+    "degree celsius": "°C",
+    "degrees celsius": "°C",
+    "°f": "°F",
+    "fahrenheit": "°F",
+    "degree fahrenheit": "°F",
+    "degrees fahrenheit": "°F"
+  },
+  "quantity_scales": {
+    "few": "few",
+    "several": "several",
+    "many": "many",
+    "dozens of": "dozens",
+    "hundreds of": "hundreds",
+    "thousands of": "thousands",
+    "millions of": "millions"
+  },
+  "frames": {
+    "notice": {
+      "forms": [
+        "notice",
+        "notices",
+        "noticed"
+      ],
+      "pattern": [
+        "content"
+      ]
+    },
+    "place": {
+      "forms": [
+        "put",
+        "puts",
+        "place",
+        "placed",
+        "places"
+      ],
+      "pattern": [
+        "object",
+        [
+          "in",
+          "into",
+          "to"
+        ],
+        "destination"
+      ]
+    },
+    "move": {
+      "forms": [
+        "move",
+        "moves",
+        "moved",
+        "carry",
+        "carried",
+        "carries"
+      ],
+      "pattern": [
+        "object",
+        [
+          "to",
+          "into",
+          "in"
+        ],
+        "destination"
+      ]
+    },
+    "go": {
+      "forms": [
+        "go",
+        "goes",
+        "went"
+      ],
+      "pattern": [
+        [
+          "to",
+          "into"
+        ],
+        "destination"
+      ],
+      "marked_roles": {
+        "to": "destination",
+        "into": "destination",
+        "from": "origin",
+        "via": "medium",
+        "through": "route"
+      }
+    },
+    "contain": {
+      "forms": [
+        "contain",
+        "contains",
+        "contained"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "open": {
+      "forms": [
+        "open",
+        "opens",
+        "opened"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "close": {
+      "forms": [
+        "close",
+        "closes",
+        "closed",
+        "shut",
+        "shuts"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "give": {
+      "forms": [
+        "give",
+        "gives",
+        "gave"
+      ],
+      "pattern": [
+        "object",
+        [
+          "to"
+        ],
+        "recipient"
+      ]
+    },
+    "drink": {
+      "forms": [
+        "drink",
+        "drinks",
+        "drank"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "run": {
+      "forms": [
+        "run",
+        "runs",
+        "ran"
+      ],
+      "pattern": []
+    },
+    "lock": {
+      "forms": [
+        "lock",
+        "locks",
+        "locked"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "unlock": {
+      "forms": [
+        "unlock",
+        "unlocks",
+        "unlocked"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "activate": {
+      "forms": [
+        "activate",
+        "activates",
+        "activated"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "deactivate": {
+      "forms": [
+        "deactivate",
+        "deactivates",
+        "deactivated"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "transfer_volume": {
+      "forms": [],
+      "surface_subject": "source",
+      "kind_roles": [
+        "destination"
+      ],
+      "pattern": [
+        "quantity",
+        [
+          "to",
+          "into"
+        ],
+        "destination"
+      ]
+    },
+    "guard": {
+      "forms": [
+        "guard",
+        "guards",
+        "guarded"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "birth": {
+      "forms": [
+        "born"
+      ],
+      "pattern": [
+        [
+          "in",
+          "at"
+        ],
+        "place"
+      ]
+    },
+    "die": {
+      "forms": [
+        "die",
+        "dies",
+        "died"
+      ],
+      "pattern": []
+    },
+    "discover": {
+      "forms": [
+        "discover",
+        "discovers",
+        "discovered"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "create": {
+      "forms": [
+        "create",
+        "creates",
+        "created",
+        "make",
+        "makes",
+        "made",
+        "build",
+        "builds",
+        "built",
+        "founds",
+        "founded"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "measure": {
+      "forms": [
+        "measure",
+        "measures",
+        "measured"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "live": {
+      "forms": [
+        "live",
+        "lives",
+        "lived"
+      ],
+      "pattern": [
+        [
+          "in",
+          "at"
+        ],
+        "place"
+      ]
+    },
+    "use": {
+      "forms": [
+        "use",
+        "uses",
+        "used"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "eat": {
+      "forms": [
+        "eat",
+        "eats",
+        "ate"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "heat": {
+      "forms": [
+        "heat",
+        "heats",
+        "heated"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "produce": {
+      "forms": [
+        "produce",
+        "produces",
+        "produced"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "become": {
+      "forms": [
+        "become",
+        "becomes",
+        "became"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "happen": {
+      "forms": [
+        "happen",
+        "happens",
+        "happened",
+        "occur",
+        "occurs",
+        "occurred"
+      ],
+      "pattern": []
+    },
+    "find": {
+      "forms": [
+        "find",
+        "finds",
+        "found"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "invent": {
+      "forms": [
+        "invent",
+        "invents",
+        "invented"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "write": {
+      "forms": [
+        "write",
+        "writes",
+        "wrote",
+        "written"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "show": {
+      "forms": [
+        "show",
+        "shows",
+        "showed",
+        "shown"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "point": {
+      "forms": [
+        "point",
+        "points",
+        "pointed"
+      ],
+      "pattern": [
+        [
+          "toward",
+          "towards"
+        ],
+        "object"
+      ],
+      "argument_phrases": {
+        "in the direction of": "toward"
+      }
+    },
+    "turn": {
+      "forms": [
+        "turn",
+        "turns",
+        "turned"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "cause": {
+      "forms": [
+        "cause",
+        "causes",
+        "caused"
+      ],
+      "pattern": []
+    },
+    "touch": {
+      "forms": [
+        "touch",
+        "touches",
+        "touched"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "access": {
+      "forms": [
+        "access",
+        "accesses",
+        "accessed"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "send": {
+      "forms": [
+        "send",
+        "sends",
+        "sent"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "receive": {
+      "forms": [
+        "receive",
+        "receives",
+        "received"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "request": {
+      "forms": [
+        "request",
+        "requests",
+        "requested"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "report": {
+      "forms": [
+        "report",
+        "reports",
+        "reported"
+      ],
+      "pattern": [
+        "content"
+      ]
+    },
+    "check": {
+      "forms": [
+        "check",
+        "checks",
+        "checked"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "read": {
+      "forms": [
+        "read",
+        "reads"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "observe": {
+      "forms": [
+        "observe",
+        "observes",
+        "observed"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "change": {
+      "forms": [
+        "change",
+        "changes",
+        "changed"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "reset": {
+      "forms": [
+        "reset",
+        "resets"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "restart": {
+      "forms": [
+        "restart",
+        "restarts",
+        "restarted"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "start": {
+      "forms": [
+        "start",
+        "starts",
+        "started"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "stop": {
+      "forms": [
+        "stop",
+        "stops",
+        "stopped"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "install": {
+      "forms": [
+        "install",
+        "installs",
+        "installed"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "remove": {
+      "forms": [
+        "remove",
+        "removes",
+        "removed"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "update": {
+      "forms": [
+        "update",
+        "updates",
+        "updated"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "connect": {
+      "forms": [
+        "connect",
+        "connects",
+        "connected"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "disconnect": {
+      "forms": [
+        "disconnect",
+        "disconnects",
+        "disconnected"
+      ],
+      "pattern": [
+        [
+          "from"
+        ],
+        "object"
+      ]
+    },
+    "fail": {
+      "forms": [
+        "fail",
+        "fails",
+        "failed"
+      ],
+      "pattern": []
+    },
+    "work": {
+      "forms": [
+        "work",
+        "works",
+        "worked"
+      ],
+      "pattern": []
+    },
+    "respond": {
+      "forms": [
+        "respond",
+        "responds",
+        "responded"
+      ],
+      "pattern": [
+        [
+          "to"
+        ],
+        "object"
+      ]
+    },
+    "pay": {
+      "forms": [
+        "pay",
+        "pays",
+        "paid"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "refund": {
+      "forms": [
+        "refund",
+        "refunds",
+        "refunded"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "cancel": {
+      "forms": [
+        "cancel",
+        "cancels",
+        "cancelled",
+        "canceled"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "delete": {
+      "forms": [
+        "delete",
+        "deletes",
+        "deleted"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "save": {
+      "forms": [
+        "save",
+        "saves",
+        "saved"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "return": {
+      "forms": [
+        "return",
+        "returns",
+        "returned"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "wait": {
+      "forms": [
+        "wait",
+        "waits",
+        "waited"
+      ],
+      "pattern": []
+    },
+    "explain": {
+      "forms": [
+        "explain",
+        "explains",
+        "explained"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "rotate": {
+      "forms": [
+        "rotate",
+        "rotates",
+        "rotated"
+      ],
+      "pattern": []
+    },
+    "understand": {
+      "forms": [
+        "understand",
+        "understands",
+        "understood"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "know": {
+      "forms": [
+        "know",
+        "knows",
+        "knew",
+        "known"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "provide": {
+      "forms": [
+        "provide",
+        "provides",
+        "provided"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "help": {
+      "forms": [
+        "help",
+        "helps",
+        "helped"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "detect": {
+      "forms": [
+        "detect",
+        "detects",
+        "detected"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "login": {
+      "forms": [
+        "login",
+        "logins",
+        "loggedin"
+      ],
+      "pattern": []
+    },
+    "say": {
+      "forms": [
+        "say",
+        "says",
+        "said"
+      ],
+      "pattern": [
+        "content"
+      ]
+    },
+    "think": {
+      "forms": [
+        "think",
+        "thinks",
+        "thought"
+      ],
+      "pattern": [
+        "content"
+      ]
+    },
+    "believe": {
+      "forms": [
+        "believe",
+        "believes",
+        "believed"
+      ],
+      "pattern": [
+        "content"
+      ]
+    },
+    "maintain": {
+      "forms": [
+        "keep",
+        "keeps",
+        "kept"
+      ],
+      "pattern": [
+        "object",
+        "condition"
+      ]
+    },
+    "press": {
+      "forms": [
+        "press",
+        "presses",
+        "pressed"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "hold": {
+      "forms": [
+        "hold",
+        "holds",
+        "held"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "appear": {
+      "forms": [
+        "appear",
+        "appears",
+        "appeared"
+      ],
+      "pattern": []
+    },
+    "acquire_state": {
+      "forms": [
+        "get",
+        "gets",
+        "got"
+      ],
+      "pattern": [
+        "condition"
+      ]
+    },
+    "see": {
+      "forms": [
+        "see",
+        "sees",
+        "saw",
+        "seen"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "originate": {
+      "forms": [
+        "come",
+        "comes",
+        "originate",
+        "originates"
+      ],
+      "pattern": [
+        [
+          "from"
+        ],
+        "source"
+      ]
+    },
+    "requires_resource": {
+      "forms": [
+        "require",
+        "requires",
+        "need",
+        "needs"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "cool": {
+      "forms": [
+        "cool",
+        "cools",
+        "cooled"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "composed_of": {
+      "forms": [
+        "consist",
+        "consists"
+      ],
+      "pattern": [
+        [
+          "of"
+        ],
+        "content"
+      ]
+    },
+    "part_of": {
+      "forms": [
+        "partof"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "float": {
+      "forms": [
+        "float",
+        "floats"
+      ],
+      "pattern": [
+        [
+          "in"
+        ],
+        "location"
+      ]
+    },
+    "property_change": {
+      "forms": [
+        "expand",
+        "expands",
+        "expanded",
+        "grow",
+        "grows",
+        "grew",
+        "contract",
+        "contracts",
+        "contracted",
+        "shrink",
+        "shrinks",
+        "shrank",
+        "warm",
+        "warms",
+        "warmed",
+        "increase",
+        "increases",
+        "increased",
+        "decrease",
+        "decreases",
+        "decreased",
+        "rise",
+        "rises",
+        "rose",
+        "fall",
+        "falls",
+        "fell",
+        "recede",
+        "recedes",
+        "receded"
+      ],
+      "pattern": []
+    },
+    "motion": {
+      "forms": [
+        "travel",
+        "travels",
+        "traveled",
+        "travelled",
+        "flow",
+        "flows",
+        "flowed"
+      ],
+      "pattern": [],
+      "argument_phrases": {
+        "away from": "away-from"
+      },
+      "adjuncts": {
+        "origin": {
+          "markers": [
+            "from"
+          ]
+        },
+        "location": {
+          "markers": [
+            "on",
+            "in",
+            "at"
+          ]
+        },
+        "direction": {
+          "markers": [],
+          "adverbials": {
+            "downward": {
+              "type": "Ref",
+              "name": "down",
+              "sort": "direction"
+            },
+            "downwards": {
+              "type": "Ref",
+              "name": "down",
+              "sort": "direction"
+            },
+            "upward": {
+              "type": "Ref",
+              "name": "up",
+              "sort": "direction"
+            },
+            "upwards": {
+              "type": "Ref",
+              "name": "up",
+              "sort": "direction"
+            },
+            "up": {
+              "type": "Ref",
+              "name": "up",
+              "sort": "direction"
+            },
+            "down": {
+              "type": "Ref",
+              "name": "down",
+              "sort": "direction"
+            }
+          }
+        }
+      }
+    },
+    "range": {
+      "forms": [
+        "range",
+        "ranges",
+        "ranged"
+      ],
+      "pattern": []
+    },
+    "transfer": {
+      "forms": [
+        "transfer",
+        "transfers",
+        "transferred"
+      ],
+      "pattern": [
+        "object",
+        [
+          "from"
+        ],
+        "origin",
+        [
+          "to",
+          "into"
+        ],
+        "destination"
+      ]
+    },
+    "exchange": {
+      "forms": [
+        "exchange",
+        "exchanges",
+        "exchanged"
+      ],
+      "pattern": [
+        "object",
+        [
+          "with"
+        ],
+        "counterpart"
+      ]
+    },
+    "charge": {
+      "forms": [
+        "charge",
+        "charges",
+        "charged"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "manage": {
+      "forms": [
+        "manage",
+        "manages",
+        "managed"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "form": {
+      "forms": [
+        "form",
+        "forms",
+        "formed"
+      ],
+      "pattern": []
+    }
+  },
+  "complement_operators": {
+    "make": {
+      "forms": [
+        "make",
+        "makes",
+        "made"
+      ],
+      "marker": [
+        "look",
+        "appear"
+      ]
+    },
+    "give": {
+      "forms": [
+        "give",
+        "gives",
+        "gave"
+      ]
+    },
+    "causative_state": {
+      "forms": [
+        "make",
+        "makes",
+        "made",
+        "cause",
+        "causes",
+        "caused"
+      ]
+    },
+    "causative_infinitive": {
+      "forms": [
+        "cause",
+        "causes",
+        "caused"
+      ],
+      "marker": [
+        "to"
+      ]
+    },
+    "causative_transition": {
+      "forms": [
+        "change",
+        "changes",
+        "changed"
+      ],
+      "marker": [
+        "to",
+        "into"
+      ]
+    }
+  },
+  "nominal_participant_markers": {
+    "from": {
+      "frame": "originate",
+      "bearer": "subject",
+      "complement": "source"
+    }
+  },
+  "surface_role_defaults": {
+    "fall": {
+      "frame": "motion",
+      "roles": {
+        "direction": {
+          "type": "Ref",
+          "name": "down",
+          "sort": "direction"
+        }
+      }
+    },
+    "falls": {
+      "frame": "motion",
+      "roles": {
+        "direction": {
+          "type": "Ref",
+          "name": "down",
+          "sort": "direction"
+        }
+      }
+    },
+    "fell": {
+      "frame": "motion",
+      "roles": {
+        "direction": {
+          "type": "Ref",
+          "name": "down",
+          "sort": "direction"
+        }
+      }
+    },
+    "rise": {
+      "frame": "motion",
+      "roles": {
+        "direction": {
+          "type": "Ref",
+          "name": "up",
+          "sort": "direction"
+        }
+      }
+    },
+    "rises": {
+      "frame": "motion",
+      "roles": {
+        "direction": {
+          "type": "Ref",
+          "name": "up",
+          "sort": "direction"
+        }
+      }
+    },
+    "rose": {
+      "frame": "motion",
+      "roles": {
+        "direction": {
+          "type": "Ref",
+          "name": "up",
+          "sort": "direction"
+        }
+      }
+    }
+  },
+  "abstract_nominal_suffixes": [
+    "ation",
+    "tion",
+    "sion",
+    "ness"
+  ],
+  "algebraic_forms": {
+    "powers": {
+      "square": 2,
+      "cube": 3
+    },
+    "relations": {
+      "proportional to": "proportional",
+      "directly proportional to": "proportional"
+    }
+  },
+  "progressive_comparatives": {
+    "higher": {
+      "direction": "increase",
+      "spatial_direction": "up",
+      "spatial_property": "elevation"
+    },
+    "lower": {
+      "direction": "decrease",
+      "spatial_direction": "down",
+      "spatial_property": "elevation"
+    }
+  },
+  "relational_state_forms": {
+    "connected": {
+      "frame": "connect",
+      "marker": "to"
+    }
+  },
+  "aspectual_state_forms": {
+    "stopped": "cessation"
+  },
+  "eventive_nominals": {
+    "update": "event"
+  },
+  "operational_state_bearers": {
+    "working": [
+      "device",
+      "software",
+      "system"
+    ]
+  },
+  "direction_surfaces": {
+    "up": "up",
+    "down": "down",
+    "north": "north",
+    "south": "south",
+    "east": "east",
+    "west": "west",
+    "left": "left",
+    "right": "right",
+    "forward": "forward",
+    "backward": "backward",
+    "upward": "up",
+    "upwards": "up",
+    "downward": "down",
+    "downwards": "down",
+    "northward": "north",
+    "northwards": "north",
+    "southward": "south",
+    "southwards": "south",
+    "eastward": "east",
+    "eastwards": "east",
+    "westward": "west",
+    "westwards": "west",
+    "forwards": "forward",
+    "backwards": "backward"
+  },
+  "spatial_relation_surfaces": {
+    "above": "up",
+    "below": "down",
+    "under": "down",
+    "north of": "north",
+    "south of": "south",
+    "east of": "east",
+    "west of": "west",
+    "left of": "left",
+    "right of": "right",
+    "in front of": "forward",
+    "behind": "backward"
+  },
+  "directional_progressives": {
+    "going": "go",
+    "moving": "move",
+    "travelling": "travel",
+    "traveling": "travel",
+    "flowing": "flow"
+  },
+  "directional_certainty_surfaces": [
+    "for sure",
+    "certainly",
+    "definitely"
+  ],
+  "topology_surfaces": {
+    "inside": "inside",
+    "within": "inside",
+    "outside": "outside",
+    "outside of": "outside",
+    "in contact with": "contact",
+    "overlapping": "overlap",
+    "separate from": "separate",
+    "at the center of": "center",
+    "at the centre of": "center",
+    "at the boundary of": "boundary",
+    "at the edge of": "boundary"
+  },
+  "spatial_locative_surfaces": [
+    "located",
+    "situated"
+  ],
+  "ordered_preference_surfaces": [
+    "prefer",
+    "prefers"
+  ],
+  "spatial_rank_surfaces": {
+    "innermost": "innermost",
+    "outermost": "outermost"
+  },
+  "causal_connectors": [
+    {
+      "tokens": [
+        "because",
+        "of"
+      ],
+      "cause_side": "right",
+      "cause_operand": "nominal"
+    },
+    {
+      "tokens": [
+        "as",
+        "a",
+        "result",
+        "of"
+      ],
+      "cause_side": "right",
+      "cause_operand": "nominal"
+    },
+    {
+      "tokens": [
+        "because"
+      ],
+      "cause_side": "right",
+      "cause_operand": "clause"
+    },
+    {
+      "tokens": [
+        "so"
+      ],
+      "cause_side": "left",
+      "cause_operand": "clause",
+      "comma_before": true
+    }
+  ]
+}

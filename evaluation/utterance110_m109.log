@@ -1,2 +1,0 @@
-[('mixed_force', False, 0), ('interrupted', False, 0), ('postposed', False, 0), ('vocative', False, 0), ('turn_one', False, 0), ('turn_two', False, 0), ('partial_prefix', False, 0)]
-[('no_recipient', True), ('conflict', True), ('conditional', True), ('unbalanced', False)]

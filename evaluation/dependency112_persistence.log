@@ -1,8 +1,0 @@
-test_reading_reopens_without_source_resubmission (__main__.DurableDependencyChecks.test_reading_reopens_without_source_resubmission) ... ok
-test_rejected_source_budget_does_not_poison_durable_source (__main__.DurableDependencyChecks.test_rejected_source_budget_does_not_poison_durable_source) ... ok
-test_stale_source_replacement_cannot_erase_newer_revision (__main__.DurableDependencyChecks.test_stale_source_replacement_cannot_erase_newer_revision) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 2.712s
-
-OK

@@ -1,9 +1,0 @@
-# Local Python artifacts and managed worktrees
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.pytest-*/
-*.egg-info/
-.worktrees/
-/archive/
-/hybrid_mvp/

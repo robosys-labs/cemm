@@ -1,8 +1,0 @@
-thermal unknown supported supported supported unknown supported supported unknown unknown
-color unknown supported supported supported unknown supported supported unknown unknown
-availability unknown supported supported supported denied supported supported unknown unknown
-containment unknown supported supported supported unknown supported supported unknown unknown
-thermal_action unknown supported supported supported unknown supported supported unknown unknown
-access unknown unknown unknown unknown unknown unknown unknown unknown unknown
-published ['unknown', 'unknown'] ['supported', 'supported'] ['supported', 'supported'] ['supported', 'supported'] unknown
-{'before': 0, 'before_new': 0, 'after': 5, 'after_fresh': 5, 'corrected': 5, 'old_after_correction': 0, 'transfer': 5, 'foil': 0, 'retained': 5, 'retained_foil': 0, 'withdrawn': 0, 'withdrawn_fresh': 0, 'episodes': 6, 'identified_needs': 6, 'published_before': 0, 'published_after': 2, 'published_transfer': 2, 'published_retained': 2, 'scope_false_positive': False}
