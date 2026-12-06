@@ -1,0 +1,381 @@
+{
+  "headline": "Independent confirmation on 48 terminal location questions and two underdetermined controls",
+  "source": "Weston, Bordes, Chopra, Rush, van Merriënboer, Joulin and Mikolov, bAbI tasks v1.2, English Task 1.",
+  "split": "The English 1k and 10k test files are identical. The 10k training split is held out from development of this CEMM revision. This evaluation performs no model training.",
+  "reference": "https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz",
+  "eligible": 1739,
+  "source_stories": 2000,
+  "cases_sha256": "05aeb5fff5110b5af8e14030146767f3cb89d5c14c3e8417c08f659170a4663b",
+  "inputs": {
+    "file": "nucleus51_confirmation_inputs.json",
+    "sha256": "ae14395055fd606e33185b8b442cb9d20a47005e29881648522a52081ab45d5d"
+  },
+  "evaluator": {
+    "file": "nucleus51_confirmation.py",
+    "sha256": "c5f835173ed03f46ece015d769113ddf2bf77980d8b762f1ecafe7322825d997"
+  },
+  "audit": {
+    "file": "nucleus51_confirmation_proofs.py",
+    "sha256": "95b94c448d146ed426c3d30c56fe61e85bfa7f15ec5c5e87984b36e495258dd3"
+  },
+  "reproduce": [
+    "python -m evaluation.nucleus51_confirmation babi_tasks_1-20_v1-2.tar.gz confirmation.json",
+    "python -m evaluation.nucleus51_confirmation_proofs babi_tasks_1-20_v1-2.tar.gz confirmation.json learned.json"
+  ],
+  "design": "Drop a 10k training story if any sequence of preceding statements at any of its five questions matches a queried statement prefix of either 1k English split. Deduplication ignores case, punctuation, whitespace, and which person was queried. Rank remaining terminal inputs by SHA-256 of the fixed salt followed by normalized statements and question. Take the first 48 stories, skipping any with a queried statement prefix already selected. No answers or runtime behavior enter selection.",
+  "arms": {
+    "unassisted": null,
+    "matched": "To journey means to travel.",
+    "unrelated": "To brindel means to travel."
+  },
+  "metric": "A strict pass requires one correct place, supported status, full proof verification, and every annotated supporting line in the trace. Report all single bindings, checked fragments, stale or incorrect fragments, incorrect complete answers and no-bindings separately. A fragment is never credited as a complete answer.",
+  "builds": {
+    "first_freeze": {
+      "raw": {
+        "file": "nucleus51_confirmation_first_freeze.json",
+        "sha256": "c6e2c5ba5ff60b176050cfe2dd3c4778a47b8e7eae1c7692193dc4e11470059d"
+      },
+      "learned_proof_audit": {
+        "file": "nucleus51_confirmation_first_proofs.json",
+        "sha256": "13636c9d0fea44ed9d9c608ad6c44fe8e6cfd529168c1f565a0cc7b8a52776b4"
+      },
+      "normalized_runtime_sha256": "ff89e8faccbc4be0b73219712f1a108742568b6f154cba4c34f63f53430584a3",
+      "seconds": 80.65,
+      "locations": {
+        "unassisted": {
+          "total": 48,
+          "exact": 43,
+          "exact_full": 0,
+          "exact_fragment": 43,
+          "wrong_binding": 3,
+          "wrong_complete": 0,
+          "wrong_fragment": 3,
+          "stale_fragment": 3,
+          "no_binding": 2,
+          "consulted": 0,
+          "changed": 46,
+          "changed_exact_full": 0,
+          "admitted": 0,
+          "statuses": {
+            "supported": 46,
+            "unknown": 2
+          }
+        },
+        "matched": {
+          "total": 48,
+          "exact": 48,
+          "exact_full": 0,
+          "exact_fragment": 48,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 0,
+          "consulted": 44,
+          "changed": 46,
+          "changed_exact_full": 0,
+          "admitted": 44,
+          "statuses": {
+            "supported": 48
+          }
+        },
+        "unrelated": {
+          "total": 48,
+          "exact": 43,
+          "exact_full": 0,
+          "exact_fragment": 43,
+          "wrong_binding": 3,
+          "wrong_complete": 0,
+          "wrong_fragment": 3,
+          "stale_fragment": 3,
+          "no_binding": 2,
+          "consulted": 44,
+          "changed": 46,
+          "changed_exact_full": 0,
+          "admitted": 0,
+          "statuses": {
+            "supported": 46,
+            "unknown": 2
+          }
+        }
+      },
+      "unknown": {
+        "episodes": 2,
+        "current_abstained": 0,
+        "current_bindings": [
+          [
+            "garden"
+          ],
+          [
+            "kitchen"
+          ]
+        ],
+        "current_complete": 0,
+        "current_fragment": 2,
+        "known": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        },
+        "historical": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        },
+        "unaffected": {
+          "exact_full": 0,
+          "exact_fragment": 2
+        },
+        "resolved": {
+          "exact_full": 0,
+          "exact_fragment": 2
+        }
+      },
+      "supported_by_journey_lesson": {
+        "stories": 5,
+        "complete": 0,
+        "fragment": 5
+      }
+    },
+    "second_freeze": {
+      "raw": {
+        "file": "nucleus51_confirmation_second_freeze.json",
+        "sha256": "2dad5f5a3111b5bb17d43c5cdd6fb67921339daad061b47d8efefe46b5d5a8a6"
+      },
+      "learned_proof_audit": {
+        "file": "nucleus51_confirmation_second_proofs.json",
+        "sha256": "13636c9d0fea44ed9d9c608ad6c44fe8e6cfd529168c1f565a0cc7b8a52776b4"
+      },
+      "normalized_runtime_sha256": "2c3dc6bfe8eedb15e12565442687f433ab26e0fc18d4f8bd750cf6fd77df75c2",
+      "seconds": 137.118,
+      "locations": {
+        "unassisted": {
+          "total": 48,
+          "exact": 43,
+          "exact_full": 0,
+          "exact_fragment": 43,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 5,
+          "consulted": 0,
+          "changed": 46,
+          "changed_exact_full": 0,
+          "admitted": 0,
+          "statuses": {
+            "supported": 43,
+            "unknown": 5
+          }
+        },
+        "matched": {
+          "total": 48,
+          "exact": 48,
+          "exact_full": 0,
+          "exact_fragment": 48,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 0,
+          "consulted": 44,
+          "changed": 46,
+          "changed_exact_full": 0,
+          "admitted": 44,
+          "statuses": {
+            "supported": 48
+          }
+        },
+        "unrelated": {
+          "total": 48,
+          "exact": 43,
+          "exact_full": 0,
+          "exact_fragment": 43,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 5,
+          "consulted": 44,
+          "changed": 46,
+          "changed_exact_full": 0,
+          "admitted": 0,
+          "statuses": {
+            "supported": 43,
+            "unknown": 5
+          }
+        }
+      },
+      "unknown": {
+        "episodes": 2,
+        "current_abstained": 2,
+        "current_bindings": [
+          [],
+          []
+        ],
+        "current_complete": 0,
+        "current_fragment": 0,
+        "known": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        },
+        "historical": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        },
+        "unaffected": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        },
+        "resolved": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        }
+      },
+      "supported_by_journey_lesson": {
+        "stories": 5,
+        "complete": 0,
+        "fragment": 5
+      }
+    }
+  },
+  "paired_second_freeze": {
+    "matched": {
+      "gained_exact_full": 0,
+      "lost_exact_full": 0,
+      "gained_gold_fragment": 5,
+      "lost_gold_fragment": 0
+    },
+    "unrelated": {
+      "gained_exact_full": 0,
+      "lost_exact_full": 0,
+      "gained_gold_fragment": 0,
+      "lost_gold_fragment": 0
+    }
+  },
+  "revised_opaque_control_repeat_identical": true,
+  "original_sample_development_replay": {
+    "original_frozen_record": {
+      "file": "nucleus51_results.json",
+      "sha256": "94183baaffda4c97021d0c6f7b6c0dbbd2ddcbbf970f697dd5c746e94416148a"
+    },
+    "raw_replay": {
+      "file": "nucleus51_development_second_freeze.json",
+      "sha256": "aff5a088856fdba9888167757b9a44495f0e48fadb6535cc7bc74d7ad2c1d097"
+    },
+    "first": {
+      "locations": {
+        "population": 200,
+        "tested": 168,
+        "outcomes": {
+          "no_binding": 10,
+          "exact_without_required_proof": 107,
+          "proved_exact": 28,
+          "wrong_without_complete_proof": 23
+        },
+        "changed": 130,
+        "changed_outcomes": {
+          "exact_without_required_proof": 92,
+          "wrong_without_complete_proof": 23,
+          "proved_exact": 15
+        },
+        "stale_proved": 0,
+        "ordinals": {
+          "2": 39,
+          "3": 47,
+          "4": 43,
+          "5": 39
+        },
+        "exact_binding": 135,
+        "exact_gold_fragment": 135,
+        "wrong_verified_fragment": 23
+      },
+      "prose": {
+        "clean": {
+          "proved": 0,
+          "tentative": 3
+        },
+        "visible": {
+          "proved": 0,
+          "tentative": 2
+        },
+        "hidden": {
+          "proved": 0,
+          "tentative": 0
+        },
+        "matched": {
+          "proved": 0,
+          "tentative": 2
+        },
+        "unrelated": {
+          "proved": 0,
+          "tentative": 0
+        }
+      },
+      "controls": {
+        "arms": 6,
+        "passed": 6,
+        "expected_proofs": 4,
+        "positive_proved": 4,
+        "false_probes": 22,
+        "false_confirmed": 0
+      }
+    },
+    "revised": {
+      "locations": {
+        "population": 200,
+        "tested": 168,
+        "outcomes": {
+          "no_binding": 33,
+          "exact_without_required_proof": 93,
+          "proved_exact": 42
+        },
+        "changed": 130,
+        "changed_outcomes": {
+          "exact_without_required_proof": 81,
+          "proved_exact": 26,
+          "no_binding": 23
+        },
+        "stale_proved": 0,
+        "ordinals": {
+          "2": 39,
+          "3": 47,
+          "4": 43,
+          "5": 39
+        },
+        "exact_binding": 135,
+        "exact_gold_fragment": 135,
+        "wrong_verified_fragment": 0
+      },
+      "prose": {
+        "clean": {
+          "proved": 0,
+          "tentative": 3
+        },
+        "visible": {
+          "proved": 0,
+          "tentative": 2
+        },
+        "hidden": {
+          "proved": 0,
+          "tentative": 0
+        },
+        "matched": {
+          "proved": 0,
+          "tentative": 2
+        },
+        "unrelated": {
+          "proved": 0,
+          "tentative": 0
+        }
+      },
+      "controls": {
+        "arms": 6,
+        "passed": 6,
+        "expected_proofs": 4,
+        "positive_proved": 4,
+        "false_probes": 22,
+        "false_confirmed": 0
+      }
+    },
+    "interpretation": "The prior sample identified the stale-answer issue before the second revision. Its replay is a development comparison."
+  }
+}

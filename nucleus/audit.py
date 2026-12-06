@@ -27,6 +27,21 @@ def _check(world, at=None):
     for key,trace in world.traces.items():
         if trace.rule.startswith('frame_effect:') and trace.dependencies:by_root.setdefault(trace.dependencies[0],[]).append(key)
     def pos(row):return row[0],phases.get(row[-1],0)
+    from .open_paths import checked_address
+    for gap in world.gaps:
+        if (gap['step'] > at or not world.chronological
+                or not (gap['detail'].get('possible_location_change') or gap['detail'].get('open_interactions'))):
+            continue
+        try:
+            address = checked_address(world,gap)
+        except Gap:
+            errors.append('invalid_open_path_receipt')
+            continue
+        if address is None:
+            continue
+        trace = gap['detail']['possible_location_change']['trace']
+        phases[trace] = world.traces[trace].phase
+        expected_invalidations.setdefault(address,[]).append((gap['step'],trace))
     def existed(ref, step):
         # Reconstruct existence at the claim's own time; a later entity or a
         # provisional interpretation cannot repair an earlier event receipt.
@@ -249,7 +264,7 @@ def _check(world, at=None):
     if not validate_retained(world,at):errors.append('retained_source_receipt_mismatch')
     if actual != expected: errors.append('slot_history_mismatch')
     actual_invalidations={k:[r for r in rows if r[0]<=at] for k,rows in world.invalidations.items()}
-    if {k:v for k,v in actual_invalidations.items() if v}!=expected_invalidations:errors.append('uncertain_effect_history_mismatch')
+    if {k:v for k,v in actual_invalidations.items() if v}!={k:sorted(v,key=pos) for k,v in expected_invalidations.items()}:errors.append('uncertain_effect_history_mismatch')
     event_rows = [(e.id,e.meaning,e.step,e.trace) for e in world.events if e.step <= at]
     if event_rows != expected_events: errors.append('event_history_mismatch')
     if [row for row in world.assertions if row[0]<=at]!=expected_assertions:errors.append('assertion_history_mismatch')

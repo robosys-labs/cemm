@@ -29,6 +29,16 @@ For “Sound travels one mile every 5 seconds,” CEMM retained sound moving. Th
 
 On the earlier 32 bAbI development stories, verified locations rose from 2 to 20. The separate first holdout covered 168 different stories and scored a later question in each. A pass required the exact place, a verified current answer and the publisher’s supporting sentence in the proof. Full passes rose from **2/168 to 28/168**. On 23 stories the first revision still offered an old place as a fragment-supported current answer after an unfamiliar intervening action. None of those wrong answers passed complete verification. [Independent results and examples](evaluation/nucleus51_results.json) · [bAbI task definitions](https://github.com/facebookarchive/bAbI-tasks)
 
+## Current and last-known location
+
+“Daniel travelled to the kitchen. Daniel journeyed to the garden.” With *journey* ungrounded, the second sentence identifies Daniel and bounds a possible destination. A possible change is enough to interrupt the inference that Daniel is still in the kitchen. His current location stays open, his last confirmed location is the kitchen, and the trace points to both sentences. The sentence contributes no observed arrival or evidence that a garden exists. Supplying “To journey means to travel” allows CEMM to replay the episode and verify the garden as Daniel’s current location.
+
+The same rule applies to present-tense verbs. A question, a negation, a modal construction or movement by a different person leaves the prior location available. An unfamiliar noun after *to* can remain untyped. An explicit observation of Daniel’s location, a sourced definition of the verb, or a withdrawal of the intervening sentence can settle the question. [Current and historical location tests](tests/test_open_path_persistence.py)
+
+The second revision passed 414 tests and 171 subtests. On a development replay of the previous 168 stories, all 135 correct bindings remained, 42 had complete proofs, and all 23 stale bindings became explicit unknowns. Two new controls also checked the queried actor’s history, a different actor’s current location and a later observation. [Paired replays and controls](evaluation/nucleus51_confirmation_results.json)
+
+The second holdout used the last question in each of 48 bAbI stories. The official English 1k and 10k test files are byte-identical. We therefore drew from the official English 10k **training** file and excluded any story sharing a queried fact prefix with either English 1k split. Each arm started a fresh chronological episode. Without help, 43 answers had the correct place and supporting sentence, while five stayed unknown. With the sourced definition “To journey means to travel,” all 48 had the correct place and supporting sentence. An unrelated definition reproduced the unaided result. All three arms had zero complete answers on the second revision. [Sampling rules](evaluation/nucleus51_confirmation_inputs.json) · [Results and proof audit](evaluation/nucleus51_confirmation_results.json)
+
 ## Regression results
 
 The first nucleus revision passed 409 tests and 159 subtests. On the earlier masked prose set, a matching verb glossary recovered 10/19 hidden-verb cases, up from 8/19. Both unrelated-glossary runs recovered 0/19. The counting controls produced 11/13 numeric answers and retained uncertainty in 3/3 underdetermined problems. The unchanged support assessment scored 38/57 with zero supported false controls. The Milestone 51 diagnostic verified all six semantic cases and all four planning stages. [Regression results](evaluation/nucleus51_regressions.json)
@@ -40,6 +50,7 @@ Run from the checkout root. The location evaluator takes the English 1k `qa1_sin
 ```sh
 python -m unittest discover -s tests -q
 python -m evaluation.nucleus51_eval qa1_single-supporting-fact_test.txt heldout.json
+python -m evaluation.nucleus51_confirmation babi_tasks_1-20_v1-2.tar.gz locations48.json
 python -m evaluation.meaning_glosses glosses.json
 python -m evaluation.support_goal51 support-goals.json
 python -m evaluation.counting_problems evaluation/counting_stories.json counting.json

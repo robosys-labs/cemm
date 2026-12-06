@@ -2085,6 +2085,7 @@
       }
     },
     "motion": {
+      "path_roles": ["destination", "origin", "route", "toward", "away_from"],
       "selection_facets": {
         "place": [
           "route",

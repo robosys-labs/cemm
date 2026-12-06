@@ -1012,6 +1012,7 @@ class World:
         coverage=answer_coverage(self,node,self.step if at is None else at,projection,trace)
 <<<<<<< HEAD:nucleus/world.py
 <<<<<<< HEAD:nucleus/world.py
+<<<<<<< HEAD:nucleus/world.py
         binding_results=[]
         for result in a.binding_results:
             owners=tuple(dict.fromkeys((*result['positive_roots'],*result['negative_roots'])))
@@ -1020,6 +1021,10 @@ class World:
         answer={'status':a.status,'complete':a.complete and checked['valid'] and not coverage['blocking'] and a.status!='unknown' and not underspecified(node),
 =======
 =======
+=======
+        from .open_paths import last_known_locations
+        historical=last_known_locations(self,node,self.step if at is None else at) if a.status=='unknown' else []
+>>>>>>> adf75ba4 (Preserve last-known locations across unresolved path predicates):cemm_grounded/world.py
         candidates = []
         if isinstance(node, Form) and node.op == 'and' and len(node.args) == 2:
             name, content = node.args
@@ -1033,6 +1038,7 @@ class World:
 >>>>>>> 670b7572 (Keep source-backed partial definitions until later evidence resolves them):cemm_grounded/world.py
         return {'status':a.status,'complete':a.complete and checked['valid'] and not coverage['blocking'] and a.status!='unknown' and not underspecified(node),
                 **({'candidate_definitions':candidates} if candidates else {}),
+                **({'last_known_locations':historical} if historical else {}),
                 **({'measurement':pending} if pending else {}),
 >>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/world.py
                 'coverage':coverage,

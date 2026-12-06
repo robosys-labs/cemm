@@ -38,6 +38,8 @@ A sentence can contribute useful meaning even when a concept is unfamiliar. CEMM
 
 “John travelled to the garden” puts John in the garden in a chronological episode. “John travelled toward the garden” gives his direction and leaves his arrival open. CEMM uses the same distinction when it rehearses a possible journey.
 
+After John arrives in the garden, “John flisked to the cellar” leaves his current location open. The garden is his last-known location. Learning “To flisk means to travel” lets CEMM reread the sentence and place John in the cellar.
+
 ## Learning from text
 
 An open category can guide CEMM toward relevant passages in a supplied collection of documents. It checks a candidate classification and its dependencies, records the source, and adds the supported knowledge to the episode. If a dependency remains unresolved or evidence conflicts, the question stays open.

@@ -845,6 +845,12 @@ def answer_coverage(world, node, at, projection, trace):
             reason='descriptive_operand_not_required_for_requested_projection'
         # A repaired fragment may change the antecedent of a later pronoun.
         stable_discourse=not any(t['step']>g['step'] and any(str(x).startswith('discourse:') for x in t['interpretation']) for t in trace.values())
+        if stable_discourse and detail.get('possible_location_change') and eligible and body.predicate=='in':
+            address=(decode(detail['possible_location_change']['subject']),'location')
+            if address not in needed:
+                reason='disjoint_possible_location_change'
+            elif any(tr in trace and world.traces[tr].step>g['step'] for _,tr in world.values(*address,at)):
+                reason='later_grounded_location'
         if g['reason'].startswith(('unresolved_fragment:definition_body:','unresolved_fragment:definition_condition:')) and isinstance(fragment,Atom) and fragment.predicate=='definition' and isinstance(body,Atom) and body.predicate=='isa' and projection:
             reason='definition_body_not_required_for_explicit_classification'
         if isinstance(node,Atom) and node.predicate=='isa' and projection and isinstance(subject,Ref) and subject.sort=='kind':

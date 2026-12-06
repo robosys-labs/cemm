@@ -443,6 +443,13 @@ class Engine:
                     gap['detail']['partial_frame'] = {**fragment, 'trace':world.trace(unit,'candidate_frame')}
                 for interaction in gap['detail'].get('open_interactions', ()):
                     interaction['trace'] = world.trace(unit, 'candidate_frame')
+                if gap['detail'].get('open_interactions'):
+                    from .open_paths import possible_path
+                    path = possible_path(world, gap)
+                    if path:
+                        gap['detail']['possible_location_change'] = path
+                        address = decode(path['subject']), path['dimension']
+                        world.invalidations.setdefault(address, []).append((world.step, path['trace']))
             if observer is not None:
                 world.decoding_records={**world.decoding_records,record['id']:observer.finish(world,trace_failure)}
                 world.decoding_observer=None;world._decode_selected=set()
@@ -1762,6 +1769,9 @@ class Engine:
 
     def render(self,answer):
         status=answer['status']
+        if status == 'unknown' and answer.get('last_known_locations'):
+            places = [self.w.entities[decode(row['value'])].label for row in answer['last_known_locations']]
+            return 'Current location unknown. Last reported location was ' + ' or '.join(places) + '.'
         candidates = answer.get('candidate_definitions', ())
         if candidates or answer.get('bindings') and status!='unknown':
             labels={r.name:e.display or e.label for r,e in self.w.entities.items()}
