@@ -134,8 +134,14 @@ def _check(world, at=None):
         for ref in t.interpretation:
             if not ref.startswith('designation:'):continue
             key=ref[len('designation:'):];prior=world.claims.get(key)
-            if not prior or key not in world.traces or world.traces[key].step>=t.step or not isinstance(prior[0],Atom) or prior[0].predicate!='designation':
-                errors.append('invalid_designation_dependency')
+            valid = (prior and key in world.traces and world.traces[key].step<t.step and isinstance(prior[0],Atom))
+            if valid and prior[0].predicate=='pointed_name':
+                from .discourse_reference import retained
+                valid = any(row and row[1][0]==key and all('meaning_reference:'+dep in t.interpretation for dep in row[1][1:])
+                            for row,_ in retained(world,t.step-1))
+            else:
+                valid = valid and prior[0].predicate=='designation'
+            if not valid:errors.append('invalid_designation_dependency')
         negative = isinstance(node, Form) and node.op == 'not' and isinstance(node.args[0], Atom)
         body = node.args[0] if negative else node
         if occurrence and root not in world.compositions:

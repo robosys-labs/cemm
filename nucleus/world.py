@@ -342,13 +342,36 @@ class World:
         return ref
 
     def designations(self,label):
+        return [(owner, tr) for owner, tr, _ in self.designation_evidence(label)]
+
+    def designation_evidence(self,label):
         # Source-local, positive naming evidence only. No synonym substitution
         # under quotation, modality or negation and no global alias registry.
+<<<<<<< HEAD:nucleus/world.py
         return [(dict(n.roles)['subject'],tr) for _,n,tr in self.assertions
                 if isinstance(n,Atom) and n.predicate=='designation'
                 and dict(n.roles).get('label','').casefold()==label.casefold()
                 and isinstance(dict(n.roles).get('subject'),Ref) and dict(n.roles)['subject'].sort in {'kind','entity'}
                 and self.reference_visible(dict(n.roles)['subject'])]
+=======
+        from .discourse_reference import retained
+        def match(node):
+            if not isinstance(node, Atom) or node.predicate!='designation':
+                return None
+            roles = dict(node.roles)
+            name, owner = roles.get('label'), roles.get('subject')
+            if isinstance(name,str) and name.casefold()==label.casefold() and isinstance(owner,Ref) and owner.sort in {'kind','entity'}:
+                return owner
+        for _,node,tr in self.assertions:
+            owner=match(node)
+            if owner is not None:
+                yield owner,tr,()
+        for row,_ in retained(self):
+            if row:
+                owner=match(row[0])
+                if owner is not None:
+                    yield owner,row[1][0],row[1][1:]
+>>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/world.py
 
     def candidates(self, label=None, expected='entity', *, nonperson=False):
         rows=[]
@@ -816,7 +839,12 @@ class World:
             result = calculation(self, query, at)
             if result is not None:
                 out = chain(out, (result,))
+<<<<<<< HEAD:nucleus/world.py
 >>>>>>> 8ec6f8d6 (Compare grounded counts and retain transfers of unknown size):cemm_grounded/world.py
+=======
+        from .discourse_reference import retained
+        out = chain(out, (row for row,_ in retained(self,at) if row is not None))
+>>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/world.py
         # Root identifiers are projections; trace dependencies are kept separately.
         roots=[]; provenance={}
         from .situations import conditional_guard_rows

@@ -329,6 +329,16 @@ def questions(engine, goal=None):
         gap=target['gap'];detail=gap['detail'];reason=gap['reason']
         if gap_key(gap) in irrelevant:continue
         evidence={k:gap[k] for k in ('input','step','text','reason')}
+        if reason in {'unknown_reference_descriptor','demonstrative_reference_unresolved'} and detail.get('descriptor') and 'candidates' in detail:
+            word = detail['descriptor']
+            choices = [{'label':row['label'], 'meaning':row['meaning'],
+                        'reply':{'referent':row['referent']}, 'antecedent':row['antecedent']} for row in detail['candidates']]
+            question = (f'What does “{word}” mean in this sentence?' if reason == 'unknown_reference_descriptor'
+                        else f'Which {word} do you mean?')
+            item = add('pointed_reference',gap['input'],question,evidence,source=gap['input'],
+                       descriptor=word,choices=choices,response={'meaning':'a known description for this use', **({'referent':'one listed referent'} if choices else {})})
+            item['targets'].append(target['id'])
+            continue
         if reason=='native_unbound':
             for row in detail['unknowns']:
                 surface=row['surface']
@@ -540,6 +550,7 @@ def questions(engine, goal=None):
             if value.sort=='kind':yield value
             elif value in world.entities and world.entities[value].kind!='entity':yield Ref(world.entities[value].kind,'kind')
         elif isinstance(value,Atom):
+            if value.predicate=='pointed_name':return
             for _,v in value.roles:yield from categories(v)
         elif isinstance(value,Form):
             yield from categories(value.domain)
@@ -648,8 +659,13 @@ def questions(engine, goal=None):
             if input_id not in item['targets']:item['targets'].append(input_id)
     # Specific type requirements precede broad classification questions. Source
     # order breaks ties; no numeric score is represented as semantic confidence.
+<<<<<<< HEAD:nucleus/clarification.py
     order={'native_word':0,'category':0,'property':1,'action':1,'reference':2,'context':2,'modality':3,'nominal':4,'evidence':5,'construction':6}
     visible=list(items.values())
+=======
+    order={'native_word':0,'category':0,'property':1,'action':1,'reference':2,'pointed_reference':2,'context':2,'modality':3,'nominal':4,'evidence':5,'construction':6}
+    visible=[q for q in items.values() if not all(e['input'] in irrelevant for e in q['evidence'])]
+>>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/clarification.py
     if goal is not None and not visible:
         unparsed=bool(answer.get('query_gap') or answer.get('modal_sense_unresolved'))
         return [{'id':digest(['unanswered',goal,unparsed]),'revision':engine.seq,
@@ -711,6 +727,22 @@ def respond(engine, target, reply, max_units):
     if kind=='native_word':
         if not isinstance(reply,dict) or not isinstance(reply.get('piece'),dict):raise Gap('native_piece_required')
         result={'accepted':True,**engine.bind_word(target['surface'],reply['piece'],max_units=max_units)}
+    elif kind=='pointed_reference':
+        from .discourse_reference import grounded_kind
+        if isinstance(reply,dict) and set(reply)=={'meaning'} and isinstance(reply['meaning'],str):
+            word=reply['meaning'].strip().casefold()
+            if not grounded_kind(engine.w,word,engine.w.step):
+                raise Gap('reference_description_unknown')
+            roles={'meaning':Ref(word,'kind')}
+            explanation=f'“{target["descriptor"]}” means “{word}” in this sentence.'
+        elif isinstance(reply,dict) and set(reply)=={'referent'}:
+            matches=[row for row in target['choices'] if row['reply']==reply]
+            if len(matches)!=1:raise Gap('unlisted_reference')
+            roles={'referent':decode(reply['referent']),'antecedent':matches[0]['antecedent']}
+            explanation=f'The intended reference is “{matches[0]["label"]}”.'
+        else:raise Gap('reference_explanation_required')
+        node=atom('reference_explanation',source=target['source'],**roles)
+        result={'accepted':True,**engine.observe(node,text=explanation)}
     elif kind=='context' and 'addressee' in target['response']:
         if not isinstance(reply,dict) or 'addressee' not in reply:raise Gap('explicit_addressee_required')
         if not isinstance(reply['addressee'],str):raise Gap('invalid_addressee')

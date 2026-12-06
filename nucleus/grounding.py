@@ -330,6 +330,9 @@ def constraints(world, node, *, occurrence=False):
         if contract(world,a) and report(world,a,domains=domains if a.predicate in {'spatial_topology','spatial_order'} else None)[0] is False:return False
 =======
         if contract(world,a) and report(world,a)[0] is False:return False
+        if a.predicate in {'pointed_name','reference_explanation'}:
+            from .discourse_reference import valid_contract
+            if not valid_contract(a):return False
         if a.predicate == 'measure_constraint':
             from .measurements import operands
             if operands(world, a) is None:

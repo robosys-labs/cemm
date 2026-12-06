@@ -3329,6 +3329,11 @@
     "distributes": "share",
     "distributed": "share"
   },
+  "nominal_reference_markers": {
+    "this": "pointing",
+    "that": "pointing",
+    "the": "definite"
+  },
   "semantic_operators": {
     "more": [
       "greater"

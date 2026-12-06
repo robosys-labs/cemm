@@ -650,6 +650,8 @@ def active_gaps(world, at=None):
     existing=[g for g in world.gaps if g['step']<=at]
     from .concepts import role_conflicts
     existing.extend(gap for _,gap in role_conflicts(world,at))
+    from .discourse_reference import retained
+    existing.extend(gap for _,gap in retained(world,at) if gap is not None)
     targets={g['detail'].get('target') for g in existing}
     for tr,(node,_) in world.claims.items():
         # Composite claims are already checked through their admitted scoped

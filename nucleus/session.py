@@ -630,7 +630,10 @@ class Engine:
             if query_lessons:answer['query_learning']=query_lessons
             aliases=[x[12:] for x in trial.interpretation_refs if x.startswith('designation:') and x[12:] in world.traces]
             if aliases:
-                answer['query_designations']=sorted(set(aliases));answer.setdefault('trace',{}).update(world.explain_trace(aliases))
+                answer['query_designations']=sorted(set(aliases))
+                support=[x.removeprefix('meaning_reference:') for x in trial.interpretation_refs
+                         if x.startswith('meaning_reference:')]
+                answer.setdefault('trace',{}).update(world.explain_trace(aliases+support))
                 if world.gaps:answer['complete']=False
             # A query pronoun may depend on unresolved discourse, even when
             # its currently selected native state has sufficient evidence.

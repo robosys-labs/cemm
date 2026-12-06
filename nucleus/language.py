@@ -235,6 +235,7 @@ class Grounder:
             return self.w.mention(self.w.defer(rows,kind,expected))
         label_words=low[1:] if low[0] in ARTICLE else low
         instructional=getattr(self.w,'instructional_scope',False) and not self.w.chronological
+<<<<<<< HEAD:nucleus/language.py
         conversation=getattr(self.w,'conversational_reading',False)
         if conversation and len(words)>1 and low[0] in {'my','your'}:
             # Explicit turn participants already ground this owner. Resolve
@@ -249,6 +250,20 @@ class Grounder:
             except Gap as exc:
                 if not scoped:raise
                 return self.possession_description(words,exc,expected)
+=======
+        if len(low)>1 and self.w.seed.get('nominal_reference_markers',{}).get(low[0])=='pointing':
+            from .discourse_reference import candidates
+            description=' '.join(low[1:])
+            source_step = self.w.step if str(self.w.input_id).startswith('query:') else self.w.step-1
+            choices = candidates(self.w,source_step,description,self.w.step)
+            if len(choices)==1:
+                ref, evidence = next(iter(choices.items()))
+                if ref.sort=='entity' and not as_kind and self.w.compatibility(ref,expected) is not False:
+                    self.w.interpretation_refs.extend('meaning_reference:'+t for t in evidence)
+                    return self.w.mention(ref)
+            raise Gap('demonstrative_reference_unresolved',{'descriptor':description,
+                      'alternatives':[encode(r) for r in choices]})
+>>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/language.py
         if instructional and low[0]=='your' and len(words)>1:
             # Generic reader possession is a scoped native operand, not an
             # actual entity or an assertion of customer ownership.
@@ -436,15 +451,24 @@ class Grounder:
             return self.w.mention(self.w.resolve(expected=expected,nonperson=phrase=='it',defer=True))
         article=low[0] if low[0] in ARTICLE else None
         label=' '.join(low[1:] if article else low).replace(' ,',',')
+<<<<<<< HEAD:nucleus/language.py
         if not label:raise Gap('nominal_label_missing')
         aliases=self.w.designations(label)
         if aliases:
             refs={r for r,_ in aliases}
             exact={r for r,e in self.w.entities.items() if e.label==label and self.w.reference_visible(r)}
+=======
+        aliases=list(self.w.designation_evidence(label))
+        if aliases:
+            refs={r for r,_,_ in aliases}
+            exact={r for r,e in self.w.entities.items() if e.label==label}
+>>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/language.py
             if len(refs|exact)!=1:raise Gap('ambiguous_designation:'+label)
             r=next(iter(refs))
             if self.w.compatibility(r,expected) is False:raise Gap('designation_role_mismatch')
-            self.w.interpretation_refs.extend('designation:'+tr for _,tr in aliases)
+            for _,tr,support in aliases:
+                self.w.interpretation_refs.append('designation:'+tr)
+                self.w.interpretation_refs.extend('meaning_reference:'+origin for origin in support)
             if r.sort=='entity':
                 if as_kind or article in {'a','an'}:raise Gap('designation_instance_scope')
                 return self.w.mention(r)
