@@ -684,7 +684,7 @@ class World:
         # Keep signed assertions in source-relative evidence, including scopes.
         self.assertions.append((self.step,node,tr))
 
-    def projected(self, at=None):
+    def projected(self, at=None, *, query=None):
         at=self.step if at is None else at
         # Audited child/current-state projections supply naked conjunctions.
         # Otherwise logical and-elimination could revive superseded states.
@@ -795,12 +795,20 @@ class World:
         from .relational import owned_description_rows
         out=chain(out,(row for tr,raw in retained_sources(self,at)
                        for row in owned_description_rows(self,raw,(tr,),at)))
+<<<<<<< HEAD:nucleus/world.py
         if getattr(self,'active_reading',False):
             from .situations import active_role_rows,preferred_taxonomy_rows
             active_rows=list(active_role_rows(self,at,ownership=True))
             out=chain(out,active_rows,preferred_taxonomy_rows(self,active_rows,graph,at))
             attention=getattr(self,'active_attention',None)
             if attention is not None:out=chain(out,attention.projections(self,at,ownership=True))
+=======
+        if query is not None:
+            from .collections import calculation
+            result = calculation(self, query, at)
+            if result is not None:
+                out = chain(out, (result,))
+>>>>>>> 8ec6f8d6 (Compare grounded counts and retain transfers of unknown size):cemm_grounded/world.py
         # Root identifiers are projections; trace dependencies are kept separately.
         roots=[]; provenance={}
         from .situations import conditional_guard_rows
@@ -843,6 +851,7 @@ class World:
         checked=verify_transitions(self,at)
         if not checked['valid']:
             return {'status':'unknown','complete':False,'proof_verified':False,'transition_audit':checked,'query':encode(node),'gaps':list(self.gaps),'at':self.step if at is None else at}
+<<<<<<< HEAD:nucleus/world.py
         roots,prov=self.projected(at)
         from .relational import counted_comparison
         compared=counted_comparison(node,roots,prov)
@@ -878,6 +887,10 @@ class World:
                 roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
                 prov[key]={'rule':'native_qualitative_topology','dependencies':deps}
         r=Reasoner(roots,max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS); a=r.query(node)
+=======
+        roots,prov=self.projected(at, query=node)
+        r=Reasoner(roots,max_work=16000); a=r.query(node)
+>>>>>>> 8ec6f8d6 (Compare grounded counts and retain transfers of unknown size):cemm_grounded/world.py
         ids=[x['id'] for x in a.evidence]
         def underspecified(n):
             if isinstance(n,Atom):return n.predicate=='modal_unspecified' or any(underspecified(v) for _,v in n.roles)

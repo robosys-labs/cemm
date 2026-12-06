@@ -51,6 +51,15 @@ class CountedCollections(unittest.TestCase):
             for name in ['Ana','Ben']:
                 self.assertFalse(e.ask(f'How many shells does {name} have?').get('bindings'))
 
+    def test_compared_balances_follow_changes_and_need_both_observations(self):
+        with Engine(chronological=True) as e:
+            e.read('Nora has 9 cards. Eli has 4 cards. Nora gives Eli 1 card.')
+            self.answer(e, 'How many more cards does Nora have than Eli?', 3)
+            self.answer(e, 'How many cards do Nora and Eli have together?', 13)
+            e.read('Eli gives some cards to Sam.')
+            self.assertFalse(e.ask('How many cards does Eli have?').get('bindings'))
+            self.assertFalse(e.ask('How many more cards does Nora have than Eli?').get('bindings'))
+
     def test_unknown_referent_and_conditional(self):
         with Engine(chronological=True) as e:
             e.read('Ben has 4 shells and 6 pens. Ben shares the rest equally among 2 friends.')

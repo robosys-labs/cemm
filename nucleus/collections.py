@@ -83,3 +83,32 @@ def collection_effects(roles, read):
         writes.append((roles['source'], portion_slot(roles), portion))
     return [(owner, dimension, value, tuple(dict.fromkeys(dependencies)))
             for owner, dimension, value in writes]
+
+
+def calculation(world, query, at):
+    """Derive a requested numerical relation from two visible stock observations."""
+    if not isinstance(query, Atom) or query.predicate != 'collection_calculation':
+        return None
+    roles = dict(query.roles)
+    if set(roles) != {'left','right','item','operation','count'}:
+        return None
+    item = roles['item']
+    op = roles['operation']
+    if not isinstance(item, Ref) or item.sort != 'kind' or op not in {Ref('add','operation'), Ref('sub','operation')}:
+        return None
+    if roles['left'] == roles['right']:
+        return None
+    operands, evidence = [], []
+    for owner in (roles['left'], roles['right']):
+        if owner not in world.entities:
+            return None
+        rows = world.values(owner, balance_slot(item), at)
+        values = {v for v, _ in rows}
+        if len(values) != 1:
+            return None
+        operands.append(values.pop())
+        evidence.extend(trace for _, trace in rows)
+    result = calculate(op.name, *operands)
+    if result.value < 0:
+        return None
+    return atom(query.predicate, **{**roles, 'count':result}), tuple(dict.fromkeys(evidence)), 'collection_calculation'

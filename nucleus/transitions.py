@@ -323,7 +323,7 @@ def effects(seed, spec, roles, read):
     from .world import Gap
     if spec.get('collection_effect'):
         from .collections import collection_effects
-        return collection_effects(roles, read)
+        return [] if spec.get('unspecified_quantity') else collection_effects(roles, read)
     snapshot={};writes=[];addresses=set();budget=[128];dependencies=[]
     def expression(expr,depth=0):
         budget[0]-=1

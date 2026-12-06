@@ -1,0 +1,98 @@
+[
+  [
+    "stock",
+    "Esi had 17 spools.",
+    "How many spools does Esi have?",
+    17
+  ],
+  [
+    "gain",
+    "Otto had 4 tickets. He received 7 more.",
+    "How many tickets does Otto have now?",
+    11
+  ],
+  [
+    "loss",
+    "Zara has 19 tokens. Then Zara loses 6 tokens.",
+    "How many tokens does Zara have left?",
+    13
+  ],
+  [
+    "prior stock",
+    "Cora has 3 shells. Cora receives 8 shells. Cora gives 4 shells away.",
+    "How many shells does Cora have?",
+    7
+  ],
+  [
+    "sender",
+    "Ida had 14 beads. Remy had 2 beads. Remy received 5 beads from Ida.",
+    "How many beads does Ida have?",
+    9
+  ],
+  [
+    "receiver",
+    "Ida had 14 beads. Remy had 2 beads. Remy received 5 beads from Ida.",
+    "How many beads does Remy have?",
+    7
+  ],
+  [
+    "specific lot",
+    "Sana has 27 counters. Sana shares 18 counters evenly among 3 teams.",
+    "How many counters does each team get?",
+    6
+  ],
+  [
+    "left after share",
+    "Sana has 27 counters. Sana shares 18 counters evenly among 3 teams.",
+    "How many counters does Sana have left?",
+    9
+  ],
+  [
+    "remaining lot",
+    "Luz had 29 stamps, gave away 5, then shared the rest equally among 6 clubs.",
+    "How many stamps did each club receive?",
+    4
+  ],
+  [
+    "other item",
+    "Theo has 7 buttons and 14 bells. Theo gives away 6 bells.",
+    "How many buttons does Theo have?",
+    7
+  ],
+  [
+    "comparison",
+    "Nora has 9 cards. Eli has 4 cards.",
+    "How many more cards does Nora have than Eli?",
+    5
+  ],
+  [
+    "container groups",
+    "There are 18 tiles in a box. The tiles are packed into 3 equal bags.",
+    "How many tiles are in each bag?",
+    6
+  ],
+  [
+    "remainder",
+    "Inez has 10 marbles. Inez puts them into groups of 3.",
+    "How many marbles are left over?",
+    1
+  ],
+  [
+    "unspecified amount",
+    "Rosa has 8 beads. Rosa gives some beads to Tess.",
+    "How many beads does Rosa have?",
+    null
+  ],
+  [
+    "ambiguous rest",
+    "Amir has 8 rings and 6 bells. Amir shares the rest equally among 2 teams.",
+    "How many rings does each team get?",
+    null
+  ],
+  [
+    "unknown opening balance",
+    "Nia receives 4 tokens.",
+    "How many tokens does Nia have?",
+    null
+  ]
+]

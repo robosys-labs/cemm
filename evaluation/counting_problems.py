@@ -3,10 +3,12 @@
 Run with PYTHONPATH=. python evaluation/counting_problems.py SVAMP.json output.json
 Dataset: https://github.com/arkilpatel/SVAMP/blob/main/SVAMP.json
 """
+import argparse
 import hashlib
 import json
 import random
-import sys
+import re
+import xml.etree.ElementTree as ET
 from fractions import Fraction
 from pathlib import Path
 
@@ -21,8 +23,11 @@ def probe(body, question, expected):
         for row in answer.get('bindings', []):
             values.extend(v['value']['fraction'] for v in row.values()
                           if isinstance(v, dict) and v.get('type') == 'Number' and not v['unit'])
-        passed = (answer['status'] == 'supported' and len(values) == 1
+        passed = (expected is not None and answer['status'] == 'supported' and len(values) == 1
                   and Fraction(values[0]) == Fraction(str(expected)) and engine.verify(answer))
+        if expected is None:
+            passed = not answer['complete'] and not values
+
         def source_gap(gap):
             trace = engine.decoding_trace(gap['input']) or {}
             rejected = [event for event in trace.get('events', ())
@@ -40,15 +45,43 @@ def probe(body, question, expected):
         }
 
 
-if __name__ == '__main__':
-    raw = Path(sys.argv[1]).read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == '5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e'
-    # Fix and sample indices before inspecting text or running either system.
-    sample = random.Random(40731).sample(json.loads(raw), 30)
-    if '--unseen' in sys.argv[3:]:
+def asdiv_cases(raw, exclusions):
+    assert hashlib.sha256(raw).hexdigest() == 'ef8904068482919ac48c8eeaaf6df344b8a308ba66d048c2d4d87eab82dc4929'
+    def normalized(text):
+        return ' '.join(re.findall(r'[a-z0-9]+', text.lower()))
+    seen = {normalized(r['Body']) for r in json.loads(exclusions.read_bytes())}
+    types = {'Addition','Subtraction','Common-Division','Sum','Difference','Comparison',
+             'TVQ-Final','TVQ-Change','TVQ-Initial','Surplus','Floor-Division'}
+    for problem in ET.fromstring(raw).findall('.//Problem'):
+        if problem.attrib['Grade'] not in {'1','2'} or problem.findtext('Solution-Type') not in types:
+            continue
+        answer = re.fullmatch(r'\s*(\d+)(?:\s*\([^()]*\))?\s*', problem.findtext('Answer') or '')
+        body = problem.findtext('Body') or ''
+        if answer and normalized(body) not in seen:
+            yield {'ID':problem.attrib['ID'], 'Body':body, 'Question':problem.findtext('Question'),
+                   'Answer':int(answer[1])}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('dataset', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--unseen', action='store_true', help='All SVAMP cases outside the development set')
+    parser.add_argument('--exclude-svamp', type=Path, help='Exclude matching SVAMP bodies from ASDiv')
+    args = parser.parse_args()
+    raw = args.dataset.read_bytes()
+    if args.exclude_svamp:
+        sample = asdiv_cases(raw, args.exclude_svamp)
+    elif args.dataset.name == 'counting_stories.json':
+        sample = [{'ID':name,'Body':body,'Question':query,'Answer':answer}
+                  for name,body,query,answer in json.loads(raw)]
+    else:
+        assert hashlib.sha256(raw).hexdigest() == '5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e'
         development = {'chal-717','chal-520','chal-704','chal-468','chal-892',
                        'chal-498','chal-794','chal-902','chal-42','chal-110'}
-        sample = [item for item in json.loads(raw) if item['ID'] not in development]
+        items = json.loads(raw)
+        sample = ([item for item in items if item['ID'] not in development] if args.unseen
+                  else random.Random(40731).sample(items, 30))
     rows = []
     for item in sample:
         try:
@@ -57,5 +90,12 @@ if __name__ == '__main__':
             row = {'body': item['Body'], 'question': item['Question'], 'expected': item['Answer'],
                    'passed': False, 'error': f'{type(error).__name__}: {error}'}
         rows.append(dict(id=item['ID'], **row))
-    Path(sys.argv[2]).write_text(json.dumps(rows, indent=2), encoding='utf-8')
-    print('Exact, complete, replay-verified:', sum(r['passed'] for r in rows), '/', len(rows))
+    args.output.write_text(json.dumps(rows, indent=2), encoding='utf-8')
+    for numeric in (True, False):
+        subset = [r for r in rows if (r['expected'] is not None) == numeric]
+        if subset:
+            print('Numeric' if numeric else 'Unresolved', sum(r['passed'] for r in subset), '/', len(subset))
+
+
+if __name__ == '__main__':
+    main()

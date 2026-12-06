@@ -3006,6 +3006,15 @@
     },
     "count_share_all": {
       "forms": []
+    },
+    "count_gain_some": {
+      "forms": []
+    },
+    "count_loss_some": {
+      "forms": []
+    },
+    "count_transfer_some": {
+      "forms": []
     }
   },
   "complement_operators": {

@@ -36,6 +36,33 @@ def participant(g, words, text, *, query=False):
     raise Gap('collection_participant_unresolved')
 
 
+def compare_counts(g, words, text, aux):
+    low = [w.lower() for w in words]
+    tail = low[aux+1:]
+    if low[2] in {'more', 'fewer'} and 'than' in tail:
+        cut = tail.index('than')
+        if cut < 2 or tail[cut-1] != 'have' or not tail[cut+1:]:
+            return None
+        lhs = participant(g, words[aux+1:aux+cut], text, query=True)
+        rhs = participant(g, words[aux+cut+2:], text, query=True)
+        item = item_ref(g, lhs, low[3:aux])
+        if low[2] == 'fewer':
+            lhs, rhs = rhs, lhs
+        operation = 'sub'
+    elif 'and' in tail and tail[-2:] == ['have','together']:
+        cut = tail.index('and')
+        lhs = participant(g, words[aux+1:aux+1+cut], text, query=True)
+        rhs = participant(g, words[aux+2+cut:-2], text, query=True)
+        item = item_ref(g, lhs, low[2:aux])
+        operation = 'add'
+    else:
+        return None
+    if lhs == rhs:
+        raise Gap('collection_comparison_requires_distinct_owners')
+    return atom('collection_calculation', left=lhs, right=rhs, item=item,
+                operation=Ref(operation, 'operation'), count=Var('count', 'number'))
+
+
 def count_question(g, words, text):
     low = [w.lower() for w in words]
     if low[:2] != ['how','many']:
@@ -43,6 +70,9 @@ def count_question(g, words, text):
     aux = next((i for i in range(2, len(low)) if low[i] in {'do','does','did'}), None)
     if aux is None:
         return None
+    compared = compare_counts(g, words, text, aux)
+    if compared is not None:
+        return compared
     tail = low[aux+1:]
     if len(tail) == 3 and tail[0] == 'each' and tail[2] in {'get','receive'}:
         group = g.singular(tail[1])
@@ -74,7 +104,7 @@ def collection_clause(g, words, text, *, implied_item=None):
     mode = verbs[low[cut]]
     tail = words[cut+1:]
     tokens = low[cut+1:]
-    if not tokens or not (any(g.number(w) is not None for w in tokens) or
+    if not tokens or not (any(g.number(w) is not None or w == 'some' for w in tokens) or
                           mode == 'share' and 'rest' in tokens):
         return None
     if cut == 2 and low[0] != 'the':
@@ -121,17 +151,19 @@ def collection_clause(g, words, text, *, implied_item=None):
         i = tokens.index(marker)
         partner = participant(g, tail[i+1:], text)
         tokens = tokens[:i]
-    elif mode == 'give' and len(tokens) > 1 and g.number(tokens[0]) is None and g.number(tokens[1]) is not None:
+    elif mode == 'give' and len(tokens) > 1 and g.number(tokens[0]) is None and (g.number(tokens[1]) is not None or tokens[1] == 'some'):
         partner = participant(g, tail[:1], text)
         tokens = tokens[1:]
-    if not tokens or g.number(tokens[0]) is None:
+    if not tokens or (g.number(tokens[0]) is None and tokens[0] != 'some'):
         raise Gap('count_change_amount_unresolved')
     noun = tokens[1:]
     if mode == 'give' and noun[-1:] == ['away']:
         noun = noun[:-1]
     if noun[:1] == ['more']:
         noun = noun[1:]
-    roles.update(quantity=Number(g.number(tokens[0])), item=item(noun))
+    roles['item'] = item(noun)
+    if tokens[0] != 'some':
+        roles['quantity'] = Number(g.number(tokens[0]))
     if mode == 'gain':
         roles['destination'] = owner
         if partner is not None:
@@ -141,7 +173,7 @@ def collection_clause(g, words, text, *, implied_item=None):
         if partner is not None:
             roles['destination'] = partner
     frame = ('count_transfer' if partner is not None else 'count_gain' if mode == 'gain' else 'count_loss')
-    return atom(frame, **roles)
+    return atom(frame if 'quantity' in roles else frame + '_some', **roles)
 
 
 def ordered_changes(g, words, text):
