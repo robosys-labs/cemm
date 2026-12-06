@@ -1,0 +1,426 @@
+{
+  "source": "Weston, Bordes, Chopra, Rush, van Merriënboer, Joulin and Mikolov, bAbI tasks v1.2, English Task 1.",
+  "split": "The English 1k and 10k test files are identical. The 10k training split is held out from development of this CEMM revision. This evaluation performs no model training.",
+  "source_member": "tasks_1-20_v1-2/en-10k/qa1_single-supporting-fact_train.txt",
+  "archive_url": "https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz",
+  "frozen_cases_sha256": "fb465e701268a2654c2274131733175beb4f295ad18dead8a45c4964f468fe8c",
+  "eligible": 1683,
+  "selection": "Independently salt and rank terminal fact-plus-question text. Exclude any episode sharing any normalized queried statement prefix with any 1k English train/test story or the earlier 48. Greedily exclude repeated prefixes among the final 20. Query the final question after all ten published statements. Use the unchanged three-arm scorer and verify learned-verb provenance separately for matching gold supports.",
+  "inputs": {
+    "file": "nucleus51_search_confirmation_inputs.json",
+    "sha256": "d835c595971c6ce5631cec27b265a27aa6d0a86f58a20fd953598d4ab3efc788"
+  },
+  "scorer": {
+    "file": "nucleus51_search_confirmation.py",
+    "sha256": "7d3b9d54375ce3125cf51745ec2c2e793e398dc747db6f1cd99403b3083d9e21"
+  },
+  "proof_audit": {
+    "file": "nucleus51_confirmation_proofs.py",
+    "sha256": "95b94c448d146ed426c3d30c56fe61e85bfa7f15ec5c5e87984b36e495258dd3"
+  },
+  "reproduce": "python -m evaluation.nucleus51_search_confirmation babi_tasks_1-20_v1-2.tar.gz results.json",
+  "builds": {
+    "second_freeze": {
+      "raw": {
+        "file": "nucleus51_search_second_freeze.json",
+        "sha256": "5bf2bdf759bb40f99438cf7e6c188a0907bda6bfac1d40976d1abf4a6380d504"
+      },
+      "normalized_runtime_sha256": "2c3dc6bfe8eedb15e12565442687f433ab26e0fc18d4f8bd750cf6fd77df75c2",
+      "seconds": 53.695,
+      "arms": {
+        "unassisted": {
+          "total": 20,
+          "exact": 16,
+          "exact_full": 2,
+          "exact_fragment": 16,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 4,
+          "consulted": 0,
+          "changed": 19,
+          "changed_exact_full": 2,
+          "admitted": 0,
+          "statuses": {
+            "supported": 16,
+            "unknown": 4
+          }
+        },
+        "matched": {
+          "total": 20,
+          "exact": 20,
+          "exact_full": 0,
+          "exact_fragment": 20,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 0,
+          "consulted": 17,
+          "changed": 19,
+          "changed_exact_full": 0,
+          "admitted": 17,
+          "statuses": {
+            "supported": 20
+          }
+        },
+        "unrelated": {
+          "total": 20,
+          "exact": 16,
+          "exact_full": 2,
+          "exact_fragment": 16,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 4,
+          "consulted": 17,
+          "changed": 19,
+          "changed_exact_full": 2,
+          "admitted": 0,
+          "statuses": {
+            "supported": 16,
+            "unknown": 4
+          }
+        }
+      },
+      "gold_journey_cases": 4,
+      "learned_exact_full": 0,
+      "learned_gold_fragment": 4
+    },
+    "third_freeze": {
+      "raw": {
+        "file": "nucleus51_search_third_freeze.json",
+        "sha256": "a4a39d0622e4eb0244962b4aed9c3ea2d6bc6f40d375b3ca615a33e3aaa567ef"
+      },
+      "normalized_runtime_sha256": "46e6c8c6178f61aa98ce4669a6c0ea9ec803a23166f7e3e9163f0005973c4e26",
+      "seconds": 93.039,
+      "arms": {
+        "unassisted": {
+          "total": 20,
+          "exact": 16,
+          "exact_full": 10,
+          "exact_fragment": 16,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 4,
+          "consulted": 0,
+          "changed": 19,
+          "changed_exact_full": 9,
+          "admitted": 0,
+          "statuses": {
+            "supported": 16,
+            "unknown": 4
+          }
+        },
+        "matched": {
+          "total": 20,
+          "exact": 20,
+          "exact_full": 20,
+          "exact_fragment": 20,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 0,
+          "consulted": 17,
+          "changed": 19,
+          "changed_exact_full": 19,
+          "admitted": 17,
+          "statuses": {
+            "supported": 20
+          }
+        },
+        "unrelated": {
+          "total": 20,
+          "exact": 16,
+          "exact_full": 10,
+          "exact_fragment": 16,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 4,
+          "consulted": 17,
+          "changed": 19,
+          "changed_exact_full": 9,
+          "admitted": 0,
+          "statuses": {
+            "supported": 16,
+            "unknown": 4
+          }
+        }
+      },
+      "gold_journey_cases": 4,
+      "learned_exact_full": 4,
+      "learned_gold_fragment": 4
+    }
+  },
+  "paired": {
+    "unassisted": {
+      "gained_complete": 8,
+      "lost_complete": 0,
+      "gained_wrong_complete": 0,
+      "wrong_fragment": 0
+    },
+    "matched": {
+      "gained_complete": 20,
+      "lost_complete": 0,
+      "gained_wrong_complete": 0,
+      "wrong_fragment": 0
+    },
+    "unrelated": {
+      "gained_complete": 8,
+      "lost_complete": 0,
+      "gained_wrong_complete": 0,
+      "wrong_fragment": 0
+    }
+  },
+  "earlier_frozen_receipts": [
+    {
+      "file": "nucleus51_results.json",
+      "sha256": "94183baaffda4c97021d0c6f7b6c0dbbd2ddcbbf970f697dd5c746e94416148a"
+    },
+    {
+      "file": "nucleus51_confirmation_results.json",
+      "sha256": "ea1ef873af017cd7d5dd7ed5bc4cf9b682ebaec9a1f0d793d008d3ea4c9a33fb"
+    }
+  ],
+  "development_replays": {
+    "168": {
+      "raw": {
+        "file": "nucleus51_development_third_freeze.json",
+        "sha256": "2054acd781e7e821915ea66c0cd9ca6ea5fc2d2a4b804764949749bc3c2c6c13"
+      },
+      "locations": {
+        "population": 200,
+        "tested": 168,
+        "outcomes": {
+          "no_binding": 33,
+          "exact_without_required_proof": 65,
+          "proved_exact": 70
+        },
+        "changed": 130,
+        "changed_outcomes": {
+          "exact_without_required_proof": 59,
+          "proved_exact": 48,
+          "no_binding": 23
+        },
+        "stale_proved": 0,
+        "ordinals": {
+          "2": 39,
+          "3": 47,
+          "4": 43,
+          "5": 39
+        }
+      },
+      "exact_gold_fragment": 135,
+      "wrong_fragment": 0,
+      "prose": {
+        "clean": {
+          "proved": 0,
+          "tentative": 3,
+          "named_confirmed": 0
+        },
+        "visible": {
+          "proved": 0,
+          "tentative": 2,
+          "named_confirmed": 0
+        },
+        "hidden": {
+          "proved": 0,
+          "tentative": 0,
+          "named_confirmed": 0
+        },
+        "matched": {
+          "proved": 0,
+          "tentative": 2,
+          "named_confirmed": 0
+        },
+        "unrelated": {
+          "proved": 0,
+          "tentative": 0,
+          "named_confirmed": 0
+        }
+      },
+      "authored_controls": {
+        "arms": 6,
+        "passed": 6,
+        "expected_proofs": 4,
+        "positive_proved": 4,
+        "false_probes": 22,
+        "false_confirmed": 0
+      }
+    },
+    "48": {
+      "raw": {
+        "file": "nucleus51_confirmation_third_freeze.json",
+        "sha256": "14386d9dba06fb78c0dbcf799d501ccad93f8eba223c948d7f5e2936009ccef0"
+      },
+      "arms": {
+        "unassisted": {
+          "total": 48,
+          "exact": 43,
+          "exact_full": 16,
+          "exact_fragment": 43,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 5,
+          "consulted": 0,
+          "changed": 46,
+          "changed_exact_full": 15,
+          "admitted": 0,
+          "statuses": {
+            "supported": 43,
+            "unknown": 5
+          }
+        },
+        "matched": {
+          "total": 48,
+          "exact": 48,
+          "exact_full": 48,
+          "exact_fragment": 48,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 0,
+          "consulted": 44,
+          "changed": 46,
+          "changed_exact_full": 46,
+          "admitted": 44,
+          "statuses": {
+            "supported": 48
+          }
+        },
+        "unrelated": {
+          "total": 48,
+          "exact": 43,
+          "exact_full": 16,
+          "exact_fragment": 43,
+          "wrong_binding": 0,
+          "wrong_complete": 0,
+          "wrong_fragment": 0,
+          "stale_fragment": 0,
+          "no_binding": 5,
+          "consulted": 44,
+          "changed": 46,
+          "changed_exact_full": 15,
+          "admitted": 0,
+          "statuses": {
+            "supported": 43,
+            "unknown": 5
+          }
+        }
+      },
+      "opaque_controls": {
+        "episodes": 2,
+        "current_abstained": 2,
+        "current_bindings": [
+          [],
+          []
+        ],
+        "current_complete": 0,
+        "current_fragment": 0,
+        "known": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        },
+        "historical": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        },
+        "unaffected": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        },
+        "resolved": {
+          "exact_full": 2,
+          "exact_fragment": 2
+        }
+      },
+      "proof_audit": {
+        "file": "nucleus51_confirmation_third_proofs.json",
+        "sha256": "6eb0ea4fd16807ae868f8e8db6ceb2c87a01d27806818f9859334edeb5981ef3"
+      },
+      "audited_supporting_moves": {
+        "stories": 5,
+        "complete": 5,
+        "fragment": 5
+      }
+    }
+  },
+  "learned_move_example": {
+    "story": 656,
+    "question": "Where is Sandra?",
+    "facts": {
+      "1": "Mary travelled to the bathroom.",
+      "2": "Sandra travelled to the hallway.",
+      "4": "Sandra moved to the kitchen.",
+      "5": "John journeyed to the office.",
+      "7": "Daniel travelled to the kitchen.",
+      "8": "Mary travelled to the kitchen.",
+      "10": "Mary went to the garden.",
+      "11": "John travelled to the hallway.",
+      "13": "John travelled to the kitchen.",
+      "14": "Sandra journeyed to the office."
+    },
+    "expected": "office",
+    "support": [
+      14
+    ],
+    "answers": {
+      "unassisted": {
+        "labels": [],
+        "exact_full": false,
+        "exact_fragment": false,
+        "trace_steps": []
+      },
+      "matched": {
+        "labels": [
+          "office"
+        ],
+        "exact_full": true,
+        "exact_fragment": true,
+        "trace_steps": [
+          10
+        ]
+      },
+      "unrelated": {
+        "labels": [],
+        "exact_full": false,
+        "exact_fragment": false,
+        "trace_steps": []
+      }
+    },
+    "lesson_proof": {
+      "story": 656,
+      "gold_steps": [
+        10
+      ],
+      "trace_steps": [
+        10
+      ],
+      "source_verified": true,
+      "cited_lesson": true,
+      "learned_exact_full": true,
+      "learned_exact_fragment": true,
+      "lessons": [
+        {
+          "surface": "journeyed",
+          "frame": "motion",
+          "completed": true,
+          "id": "lesson:external:8ec243decd399f62d79ce68ec49295fbf55e2fa124eb42b2b44c772a581c1be5",
+          "evidence": "To journey means to travel.",
+          "depends_on": null,
+          "base": false
+        }
+      ]
+    }
+  }
+}

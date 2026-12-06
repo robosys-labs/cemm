@@ -8,7 +8,11 @@ from pathlib import Path
 import json
 from .seed import load_seed
 from .model import Ref, Var, Atom, Form, Number, Root, atom, encode
+<<<<<<< HEAD:nucleus/world.py
 from .reasoning import Reasoner, semantic_key, negate, SOURCE_REASONING_WORK, SOURCE_REASONING_FACTS
+=======
+from .reasoning import Reasoner, semantic_key, negate, literal_query_roots
+>>>>>>> d9c3381f (Bound proof search to the signed query and its rule dependencies):cemm_grounded/world.py
 from .decoding_trace import traced
 
 class Gap(ValueError):
@@ -1000,8 +1004,14 @@ class World:
             return {'status':'unknown', 'complete':False, 'bindings':[], 'proof_verified':False,
                     'query':encode(node), 'measurement':pending, 'transition_audit':checked,
                     'gaps':list(self.gaps), 'at':self.step if at is None else at}
+<<<<<<< HEAD:nucleus/world.py
         r=Reasoner(roots,max_work=16000); a=r.query(node)
 >>>>>>> 8ec6f8d6 (Compare grounded counts and retain transfers of unknown size):cemm_grounded/world.py
+=======
+        selected_roots = literal_query_roots(roots, node)
+        r = Reasoner(selected_roots, max_work=16000)
+        a = r.query(node)
+>>>>>>> d9c3381f (Bound proof search to the signed query and its rule dependencies):cemm_grounded/world.py
         ids=[x['id'] for x in a.evidence]
         def underspecified(n):
             if isinstance(n,Atom):return n.predicate=='modal_unspecified' or any(underspecified(v) for _,v in n.roles)
@@ -1040,7 +1050,13 @@ class World:
                 **({'candidate_definitions':candidates} if candidates else {}),
                 **({'last_known_locations':historical} if historical else {}),
                 **({'measurement':pending} if pending else {}),
+<<<<<<< HEAD:nucleus/world.py
 >>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/world.py
+=======
+                **({'inference':{'reasons':list(a.reasons), 'facts':len(r.facts),
+                                 'searched_roots':len(selected_roots), 'projected_roots':len(roots)}}
+                   if a.reasons else {}),
+>>>>>>> d9c3381f (Bound proof search to the signed query and its rule dependencies):cemm_grounded/world.py
                 'coverage':coverage,
                 'modal_sense_unresolved':underspecified(node), 'transition_audit':checked,
                 'query':encode(node),'bindings':a.bindings,'binding_results':binding_results,

@@ -295,6 +295,51 @@ def _clauses(node, proof):
     return tuple(Clause(tuple(conditions), head, proof) for head in heads)
 
 
+def literal_query_roots(roots, query):
+    """Take the backward predicate closure for one signed atom.
+
+    A source conjunction exposes each of its positive conjuncts. Modal and
+    reported content stay scoped. Executable clauses keep all their premises,
+    including type restrictions on bound variables. Retaining both polarities
+    makes a contradictory source visible to the independent proof checker.
+    """
+    target = _literal(query)
+    if target is None:
+        return roots
+
+    def asserted_predicates(node):
+        literal = _literal(node)
+        if literal is not None:
+            yield literal[0].predicate
+        elif isinstance(node, Form) and node.op == "and":
+            for child in node.args:
+                yield from asserted_predicates(child)
+        elif (isinstance(node, Form) and node.op == "not"
+              and isinstance(node.args[0], Form) and node.args[0].op == "not"):
+            yield from asserted_predicates(node.args[0].args[0])
+
+    dependencies = defaultdict(set)
+    outputs = []
+    for root in roots:
+        node = root.node
+        predicates = set(asserted_predicates(node))
+        if isinstance(node, Form) and node.op in {"forall", "if"}:
+            source = Proof(node, "source", (), (root.id,))
+            for clause in _clauses(node, source):
+                head = _literal(clause.head)[0].predicate
+                predicates.add(head)
+                dependencies[head].update(_literal(part)[0].predicate for part in clause.body)
+        outputs.append((root, predicates))
+
+    needed = {target[0].predicate}
+    pending = list(needed)
+    while pending:
+        new = dependencies.get(pending.pop(), set()) - needed
+        needed.update(new)
+        pending.extend(new)
+    return [root for root, predicates in outputs if not predicates.isdisjoint(needed)]
+
+
 class Reasoner:
     """One bounded source view. Rebuild with active roots after any revision."""
 
