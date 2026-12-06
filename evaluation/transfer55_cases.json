@@ -1,0 +1,37 @@
+{
+  "design": "Four authored, synthetic source-controlled lexical transfers. In separate new databases, read one opaque use, supply the matched glossary or the identical definition under an unused head, then present a fresh subject. Credit transfer only for a verified supported answer that cites the matched document SHA-256 and the fresh subject's assertion. Reopen each database, withdraw the matched head on its own branch, and ask again. An established opposite state may correctly reappear after withdrawal. Wrong subjects, static classification, and execution are controls. Domain probes are separate, unassisted questions scored only against their own answers. No source text or criterion changes after freezing.",
+  "cases": [
+    {
+      "id": "support", "mode": "signed_state", "chronological": true,
+      "word": "sarnive", "wrong_word": "telvane", "definition": "to become offline",
+      "initial": "A printer is online. The printer sarnived.",
+      "transfer": "A server is online. A computer is online. The computer sarnived.",
+      "target": "Is the computer offline?", "other_subject": "Is the server offline?",
+      "limits": [["Did the computer restart?", "unsupported recovery mechanism"]]
+    },
+    {
+      "id": "world", "mode": "fixed_target_kind", "chronological": false,
+      "word": "kenvor", "wrong_word": "davret", "definition": "to change into water",
+      "initial": "Snow kenvors.", "transfer": "Ice kenvors.",
+      "target": "Does ice become water?", "other_subject": "Does air become water?",
+      "limits": [["Is ice water?", "current classification does not follow from a change description"]]
+    },
+    {
+      "id": "math", "mode": "fixed_target_kind", "chronological": false,
+      "word": "mesral", "wrong_word": "hestun", "definition": "to change into a number",
+      "initial": "Length mesrals.", "transfer": "Weight mesrals.",
+      "target": "Does weight become a number?", "other_subject": "Does volume become a number?",
+      "limits": [["Is weight a number?", "no current classification"]],
+      "independent_question": "What is seven times six?", "independent_answer": "42"
+    },
+    {
+      "id": "coding", "mode": "signed_state", "chronological": true,
+      "word": "velpine", "wrong_word": "dorvane", "definition": "to become unavailable",
+      "initial": "Lumen is a file. Lumen is available. Lumen velpined.",
+      "transfer": "Nacre is a file. Nacre is available. Vesta is a file. Vesta is available. Vesta velpined.",
+      "target": "Is Vesta unavailable?", "other_subject": "Is Nacre unavailable?",
+      "limits": [["Did Vesta run?", "file availability provides no execution evidence"]],
+      "independent_question": "What does the Python function def twice(x): return x + x return for x = 3?", "independent_answer": "6"
+    }
+  ]
+}

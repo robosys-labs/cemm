@@ -329,6 +329,13 @@ def questions(engine, goal=None):
         gap=target['gap'];detail=gap['detail'];reason=gap['reason']
         if gap_key(gap) in irrelevant:continue
         evidence={k:gap[k] for k in ('input','step','text','reason')}
+        if reason == 'competing_source_definitions' and detail.get('sources'):
+            surface = detail['surface']
+            item = add('definition_review', surface, f'Which meaning of {surface} applies to this episode?',
+                       evidence, surface=surface, sources=detail['sources'],
+                       response={'source':'one of the positive definition sources'})
+            item['targets'].append(target['id'])
+            continue
         if detail.get('open_interactions'):
             interactions = [r for r in detail['open_interactions'] if r['preferred']]
             if len(interactions) == 1:
@@ -607,10 +614,14 @@ def questions(engine, goal=None):
     for node,input_id,step,text in source_nodes:
         for ambiguous in atoms(node):
 <<<<<<< HEAD:nucleus/clarification.py
+<<<<<<< HEAD:nucleus/clarification.py
             if ambiguous.predicate!='modal_unspecified' or (input_id,ambiguous) in resolved:continue
 =======
             if ambiguous.predicate!='modal_unspecified':continue
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/clarification.py
+=======
+            if ambiguous.predicate!='modal_unspecified' or (input_id,ambiguous) in resolved:continue
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/clarification.py
             roles=dict(ambiguous.roles);surface=roles['form'];key=roles.get('shared') or digest([input_id,encode(ambiguous)])
             # The negative member owns the shared question and its independent
             # polarity choice. Its positive sibling uses the same sense only.
@@ -682,10 +693,14 @@ def questions(engine, goal=None):
     # Specific type requirements precede broad classification questions. Source
     # order breaks ties; no numeric score is represented as semantic confidence.
 <<<<<<< HEAD:nucleus/clarification.py
+<<<<<<< HEAD:nucleus/clarification.py
     order={'native_word':0,'category':0,'property':1,'action':1,'reference':2,'context':2,'modality':3,'nominal':4,'evidence':5,'construction':6}
     visible=list(items.values())
 =======
     order={'native_word':0,'category':0,'property':1,'action':1,'reference':2,'pointed_reference':2,'context':2,'modality':3,'nominal':4,'evidence':5,'construction':6}
+=======
+    order={'native_word':0,'category':0,'property':1,'action':1,'definition_review':1,'reference':2,'pointed_reference':2,'context':2,'modality':3,'nominal':4,'evidence':5,'construction':6}
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/clarification.py
     visible=[q for q in items.values() if not all(e['input'] in irrelevant for e in q['evidence'])]
 >>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/clarification.py
     if goal is not None and not visible:
@@ -825,6 +840,10 @@ def respond(engine, target, reply, max_units):
     elif kind=='action' and 'evidence' in target['response'] and isinstance(reply,dict) and 'evidence' in reply:
         if not isinstance(reply['evidence'],str) or not reply['evidence'].strip():raise Gap('explicit_source_evidence_required')
         result={'accepted':True,**engine.read(reply['evidence'],max_units=max_units)}
+    elif kind=='definition_review':
+        from .external_learning import choose_source_definition
+        source=reply.get('source') if isinstance(reply,dict) else None
+        result={'accepted':True,**choose_source_definition(engine,target['surface'],source,max_units)}
     elif kind=='action':
         import re
         definition=reply.get('definition') if isinstance(reply,dict) else reply

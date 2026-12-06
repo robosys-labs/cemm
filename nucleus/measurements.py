@@ -1,7 +1,7 @@
 """Relate observed magnitudes through CEMM's typed computation terms."""
 from collections import defaultdict, deque
 
-from .collections import balance_slot
+from .collections import balance_slot, count_versions
 from .model import Atom, Number, Ref, Var, atom, encode
 from .reasoning import negate
 from .quantities import canonical, calculate
@@ -15,6 +15,32 @@ def measured(owner, property_or_item, *, counted=False):
 
 def constraint(left, operation, right):
     return atom('measure_constraint', test=atom('compute:' + operation, left=left, right=right))
+
+
+def owned_order(left, right, operation):
+    """Express a qualitative comparison of two owners' amounts of the same kind."""
+    if operation not in {'gt','lt'} or not all(isinstance(v,Atom) and v.predicate == 'cardinality_of'
+                                             and set(dict(v.roles)) == {'subject','item'} for v in (left,right)):
+        return None
+    a, b = dict(left.roles), dict(right.roles)
+    if a['item'] != b['item']:
+        return None
+    def amount(roles):
+        return atom('property_of', property=Ref('amount','kind'),
+                    subject=atom('possessed', owner=roles['subject'], subject=roles['item']))
+    return atom('ordered_comparison', left=amount(a), right=amount(b),
+                order=Ref('greater' if operation == 'gt' else 'less','order'))
+
+
+def discrete_order_constraint(world, relation):
+    """Project a strict order onto known count dimensions, retaining both owners."""
+    from .relational import owned_count_operands
+    owned = owned_count_operands(world.seed, relation)
+    if not owned:
+        return None
+    left, right = [measured(owner, kind, counted=True) for owner,kind in owned]
+    order = dict(relation.roles)['order'].name
+    return constraint(left, 'gt' if order == 'greater' else 'lt', right)
 
 
 def address(world, term):
@@ -74,7 +100,18 @@ def operands(world, claim):
     return left, test.predicate[8:], right, delta
 
 
-def current_constraint(world, claim, step, at):
+def count_order_equivalent(world, test):
+    pair = operands(world, test)
+    if pair is None:
+        return None
+    left, operation, right, _ = pair
+    comparison = owned_order(left, right, operation)
+    if comparison is None or discrete_order_constraint(world, comparison) != test:
+        return None
+    return comparison
+
+
+def current_constraint(world, claim, step, at, *, phase=0):
     """An assertion about relative state describes the balances at its source."""
     parsed = operands(world, claim)
     if parsed is None:
@@ -86,6 +123,11 @@ def current_constraint(world, claim, step, at):
         if key is None:
             continue
         ref, slot, _ = key
+        if slot.startswith('count/'):
+            versions = count_versions(world, ref, slot, (at, float('inf')))
+            if any(point > (step, phase) for point in versions):
+                return False
+            continue
         if any(step < t <= at for k in ((ref,slot),(ref,'*')) for t,_ in world.invalidations.get(k, ())):
             return False
         values = {v for v,_ in world.values(ref, slot, step)}
@@ -141,7 +183,7 @@ def increasing_path(graph, start, end):
     return []
 
 
-def resolution(world, query, at, *, relative_to=None, order=None):
+def resolution(world, query, at, *, relative_to=None, order=None, before_phase=None):
     """Solve current connected offsets, keeping comparisons without a scale open."""
     target = query_measure(world, query)
     if target is None or address(world, target[0]) is None:
@@ -150,45 +192,60 @@ def resolution(world, query, at, *, relative_to=None, order=None):
     # A later change starts a new version only on the affected address. The
     # first observation in a version can supply its previously unknown value.
     from bisect import bisect_right
+    horizon = (at, float('inf') if before_phase is None else before_phase)
     snapshots = {}
-    def version(term, position):
-        if not world.chronological and term not in snapshots:
-            snapshots[term] = [], {(0,0): observations(world, term, at)}
-        if term not in snapshots:
-            owner, slot, _ = address(world, term)
-            writes = defaultdict(list)
-            boundaries = set()
-            for key in ((owner, slot), (owner, '*')):
-                for step, trace in world.invalidations.get(key, ()):
-                    if step <= at:
-                        boundaries.add((step, world.traces[trace].phase))
-            for step, value, trace in world.history.get((owner,slot), ()):
-                if step <= at:
-                    writes[step,world.traces[trace].phase].append((value, trace))
-            measured_values, previous = {}, set()
-            start = (0,0)
-            for point in sorted(boundaries | writes.keys()):
-                rows = writes.get(point, [])
-                values = {v for v,_ in rows}
-                if point in boundaries or previous and values and previous != values:
-                    start = point
+
+    def snapshot(term):
+        if not world.chronological:
+            return [], {(0,0): observations(world, term, at)}
+        owner, slot, _ = address(world, term)
+        if slot.startswith('count/'):
+            versions = count_versions(world, owner, slot, horizon, before=before_phase is not None)
+            return list(versions), versions
+        writes = defaultdict(list)
+        boundaries = set()
+        for key in ((owner, slot), (owner, '*')):
+            for step, trace in world.invalidations.get(key, ()):
+                point = step, world.traces[trace].phase
+                if point < horizon:
                     boundaries.add(point)
-                    previous = set()
-                if rows:
-                    previous = values
-                    measured_values[start] = rows
-            snapshots[term] = sorted(boundaries), measured_values
+        for step, value, trace in world.history.get((owner,slot), ()):
+            point = step, world.traces[trace].phase
+            if point < horizon:
+                writes[point].append((value, trace))
+        measured_values, previous = {}, set()
+        start = (0,0)
+        for point in sorted(boundaries | writes.keys()):
+            rows = writes.get(point, [])
+            values = {v for v,_ in rows}
+            if point in boundaries or previous and values and previous != values:
+                start = point
+                boundaries.add(point)
+                previous = set()
+            if rows:
+                previous = values
+                measured_values[start] = rows
+        return sorted(boundaries), measured_values
+
+    def version(term, position):
+        if term not in snapshots:
+            snapshots[term] = snapshot(term)
         boundaries, _ = snapshots[term]
         index = bisect_right(boundaries, position)
         return term, boundaries[index-1] if index else (0,0)
 
     goal, result_role = target
     edges, restrictions, increasing = defaultdict(list), defaultdict(list), defaultdict(list)
-    denied = {n.args[0] for t,n,_ in world.assertions if t <= at and getattr(n,'op',None) == 'not'}
-    for step, claim, trace in world.assertions:
-        if step > at or not isinstance(claim, Atom) or claim.predicate != 'measure_constraint' or claim in denied:
+    assertions = [row for row in world.assertions if (row[0], world.traces[row[-1]].phase) < horizon]
+    denied = {n.args[0] for _,n,_ in assertions if getattr(n,'op',None) == 'not'}
+    denied.update(c for n in tuple(denied) for c in (discrete_order_constraint(world,n),) if c is not None)
+    for step, claim, trace in assertions:
+        if not isinstance(claim, Atom) or claim in denied:
             continue
-        parsed = operands(world, claim)
+        measure = claim if claim.predicate == 'measure_constraint' else discrete_order_constraint(world, claim)
+        if measure is None or measure in denied:
+            continue
+        parsed = operands(world, measure)
         if parsed is None:
             continue
         left, op, right, delta = parsed
@@ -207,10 +264,14 @@ def resolution(world, query, at, *, relative_to=None, order=None):
             restrictions[left].append((left, op, right, trace))
             if not isinstance(right, Number):
                 restrictions[right].append((left, op, right, trace))
-    if not edges and not restrictions:
+    if not edges and not restrictions and goal.predicate != 'cardinality_of':
         return None, None
-    goal_key = version(goal, (at, float('inf')))
+    goal_key = version(goal, horizon)
     if goal_key not in edges and goal_key not in restrictions:
+        if goal.predicate == 'cardinality_of':
+            direct = snapshots[goal][1].get(goal_key[1], ())
+            if len({value for value, _ in direct}) > 1:
+                return None, {'reason': 'conflicting_measurements', 'evidence': [tr for _, tr in direct]}
         return None, None
     def observed(key):
         term, start = key
@@ -267,7 +328,7 @@ def resolution(world, query, at, *, relative_to=None, order=None):
     if incompatible or len(bases) > 1:
         return None, {'reason':'conflicting_measurements','evidence':list(deps)}
     if relative_to is not None:
-        reference_key = version(relative_to, (at, float('inf')))
+        reference_key = version(relative_to, horizon)
         if reference_key not in offsets:
             if order in {'lt', 'gt'}:
                 for relation, source, destination in [('lt',goal_key,reference_key), ('gt',reference_key,goal_key)]:
@@ -279,7 +340,7 @@ def resolution(world, query, at, *, relative_to=None, order=None):
         return (difference, deps, 'measured_comparison'), None
     if base is None:
         reference = next((key[0] for key in offsets if key != goal_key and
-                          version(key[0], (at,float('inf'))) == key), goal)
+                          version(key[0], horizon) == key), goal)
         owner, slot, _ = address(world, reference)
         name = world.entities[owner].display or world.entities[owner].label
         question = (f"What is {name}'s count of {dict(reference.roles)['item'].name}?"
@@ -296,16 +357,22 @@ def effect_reader(world, read, step, phase):
     from .collections import proposition
     def values(owner, slot):
         direct = read(owner, slot)
-        if phase or step < 1 or not (slot.startswith('count/') or 'unit' in world.seed['dimensions'].get(slot, {})):
+        counted = slot.startswith('count/')
+        if step < 1 or not counted and (phase or 'unit' not in world.seed['dimensions'].get(slot, {})):
             return direct
         key = Var('value', 'number')
         query = proposition(owner, slot, key) or atom('state', subject=owner, dimension=slot, value=key)
-        solved, pending = resolution(world, query, step-1)
+        solved, pending = resolution(world, query, step, before_phase=phase)
         if solved:
             node, traces, _ = solved
-            value = dict(node.roles)['count' if slot.startswith('count/') else 'value']
+            value = dict(node.roles)['count' if counted else 'value']
             return [(value, trace) for trace in traces]
         if pending and pending['reason'] == 'conflicting_measurements':
+            if counted:
+                if len({value for value, _ in direct}) > 1:
+                    return direct
+                from .world import Gap
+                raise Gap('unresolved_effect_input:disputed_count:' + slot)
             return []
         return direct
     return values

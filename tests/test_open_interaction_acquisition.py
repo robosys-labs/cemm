@@ -3,10 +3,22 @@ import unittest
 from pathlib import Path
 
 from cemm_grounded import Engine, Ref, atom
-from cemm_grounded.model import encode
+from cemm_grounded.model import decode, encode
 
 
 class OpenInteractionAcquisition(unittest.TestCase):
+    def test_a_determiner_alone_cannot_be_the_subject_of_a_verb(self):
+        with Engine() as engine:
+            engine.read('The heat travels through space.')
+            source, = engine.grounding_report()['sources']
+            self.assertEqual(source['text'], 'The heat travels through space.')
+            claim, = source['claims']
+            self.assertEqual(claim['meaning']['predicate'], 'motion')
+            roles = dict(claim['meaning']['roles'])
+            self.assertEqual(roles['route']['name'], 'space')
+            self.assertEqual(engine.w.entities[decode(roles['subject'])].label, 'heat')
+            self.assertTrue(engine.verify(engine.ask_meaning(decode(claim['meaning']))))
+
     def test_modified_subject_and_predicate_keep_distinct_source_spans(self):
         for subject, verb, adjunct in [
                 ('A ringing bell', 'vibrates', 'simultaneously'),

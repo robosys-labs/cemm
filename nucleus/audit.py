@@ -51,6 +51,11 @@ def _check(world, at=None):
         introduced=world.traces.get(entity.introduction)
         return introduced is not None and introduced.step<=step
     def values(ref,slot,strict=True):
+        if world.chronological and slot.startswith('count/'):
+            from .collections import count_versions
+            versions = count_versions(world, ref, slot, position, history=expected,
+                                      invalidations=expected_invalidations, position=pos, before=strict)
+            return next(reversed(versions.values()))
         rows=[r for r in expected.get((ref,slot),[]) if pos(r)<position or not strict and pos(r)==position]
         if rows and world.chronological:
             invalid=[r for address in ((ref,slot),(ref,'*')) for r in expected_invalidations.get(address,[]) if pos(r)<position or not strict and pos(r)==position]

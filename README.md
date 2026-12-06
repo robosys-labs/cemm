@@ -52,11 +52,19 @@ The learned category can be reused in later turns, while the original entity rem
 
 `acquire_from` learns classifications. `acquire_support` can also learn action meanings, expected outcomes and ordered instructions. A manual might say “Restart your printer. Then check your zindle.” The second step stays open. If a later document explains that a zindle is a device, CEMM can recover the whole procedure. Passing `source_scope="manuals"` on both calls also works when the episode is closed and reopened between documents.
 
+Suppose a box and a door each “lorved.” A glossary says, “To lorve means to become closed.” CEMM can now answer “What lorved?” and identify both objects. The proof for each includes the glossary and the sentence about that object. If a second glossary says that *lorve* means becoming open, the two readings stay available while the result of each event is in doubt.
+
 [Experiments and results](VALIDATION.md) · [Milestone history](docs/milestone-history.md)
 
 ## Counting and sharing
 
 “Maya has 12 apples. Maya gives away 4 apples. Maya divides the rest equally among 2 friends.” In a chronological episode, CEMM can follow the apples through both changes and answer **4 apples per friend**. [Counting experiments and traces](evaluation/COUNTING40.md)
+
+“I have three messages. Do I have enough messages?” leaves a question open. “I need at least three messages” supplies the target and makes the answer yes. If the speaker also reports having one message, CEMM keeps both counts until it can establish what changed.
+
+## Reasoning about a goal
+
+Given “My door is locked. My door is closed. I want my door to be open,” CEMM can work out that unlocking the door would make opening it possible. The door stays closed in the episode until an observation or action changes it. If the lock state is unknown, CEMM asks for that observation.
 
 ## Run the tests
 

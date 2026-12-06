@@ -1,0 +1,16 @@
+specialized_requirement supported supported
+no_invented_requirement unknown unknown
+no_retroactive_requirement unknown unknown
+local_conflict conflict conflict
+planner_blocks_disputed_requirement disputed_requirement disputed_requirement
+no_invented_access 0 0
+first_report_preserved 1 1
+no_fabricated_previous_occurrence unknown unknown
+distinct_report_preserved 2 2
+two_occurrence_repetition supported supported
+historical_repetition_unknown unknown unknown
+withdrawal_reopens_repetition unknown unknown
+already_state supported supported
+not_yet_state denied denied
+no_fabricated_state_event 0 0
+{'profile': 'grounded-episode/54', 'passed': 15, 'total': 15}

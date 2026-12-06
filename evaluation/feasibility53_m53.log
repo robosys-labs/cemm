@@ -1,0 +1,15 @@
+grounded_modal_question violated violated
+no_false_permission unknown unknown
+no_asserted_occurrence 0 0
+native_guard_ordered_plan action_obstructed action_obstructed
+native_guard_single_step action_obstructed action_obstructed
+unique_local_resource candidate candidate
+unavailable_local_resource resource_obstructed resource_obstructed
+minimum_inclusive supported supported
+minimum_shortfall denied denied
+maximum_inclusive supported supported
+maximum_exceeded denied denied
+no_invented_threshold unknown unknown
+goal_relative_sufficiency supported supported
+goal_relative_shortfall denied denied
+{'profile': 'grounded-episode/53', 'passed': 14, 'total': 14}

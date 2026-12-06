@@ -1,0 +1,17 @@
+test_conflicting_or_competing_modal_context_reopens (test_modal_quantity52.ModalQuantity52.test_conflicting_or_competing_modal_context_reopens) ... ok
+test_context_must_be_about_same_participants_and_positive_source (test_modal_quantity52.ModalQuantity52.test_context_must_be_about_same_participants_and_positive_source) ... ok
+test_exact_count_comparison_is_computed_and_replay_verified (test_modal_quantity52.ModalQuantity52.test_exact_count_comparison_is_computed_and_replay_verified) ... ok
+test_explicit_baseline_is_an_owned_amount_comparison_not_a_count (test_modal_quantity52.ModalQuantity52.test_explicit_baseline_is_an_owned_amount_comparison_not_a_count) ... ok
+test_incompatible_quantity_stays_open (test_modal_quantity52.ModalQuantity52.test_incompatible_quantity_stays_open) ... ok
+test_independent_modals_do_not_share_and_negation_requires_scope_evidence (test_modal_quantity52.ModalQuantity52.test_independent_modals_do_not_share_and_negation_requires_scope_evidence) ... ok
+test_mass_and_count_relative_requests (test_modal_quantity52.ModalQuantity52.test_mass_and_count_relative_requests) ... ok
+test_measured_relative_count_and_contract (test_modal_quantity52.ModalQuantity52.test_measured_relative_count_and_contract) ... ok
+test_nominal_resource_goal_is_not_actual_possession (test_modal_quantity52.ModalQuantity52.test_nominal_resource_goal_is_not_actual_possession) ... ok
+test_permission_is_not_ability_and_shared_scope_is_preserved (test_modal_quantity52.ModalQuantity52.test_permission_is_not_ability_and_shared_scope_is_preserved) ... ok
+test_reopen_withdraw_and_historical_cutoff (test_modal_quantity52.ModalQuantity52.test_reopen_withdraw_and_historical_cutoff) ... ok
+test_shared_native_modality_converges_in_either_order (test_modal_quantity52.ModalQuantity52.test_shared_native_modality_converges_in_either_order) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.043s
+
+OK

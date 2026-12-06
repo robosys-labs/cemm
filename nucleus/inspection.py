@@ -31,10 +31,14 @@ def lexical_index(world):
     for spec in seed.get('complement_operators',{}).values():
         for surface in spec['forms']:add(surface,'operator',{'relation':spec['relation'],'content':spec['content']})
 <<<<<<< HEAD:nucleus/inspection.py
+<<<<<<< HEAD:nucleus/inspection.py
     for table,role in [('properties','property'),('nominal_modifiers','modifier'),('nominal_resource_modifiers','modifier'),('classification_examples','classification'),('example_qualifiers','qualifier'),('qualitative_verbs','change'),('comparatives','comparison'),('phase_descriptors','phase'),('activity_forms','activity'),('numbers','number'),('quantity_surfaces','unit'),('quantity_scales','scale'),('group_descriptors','quantity_operator'),('intent_forms','intent'),('modal_forms','modality'),('predicate_phrases','surface_relation'),('relative_temporal_adverbs','qualifier')]:
 =======
     for table,role in [('properties','property'),('nominal_modifiers','modifier'),('nominal_resource_modifiers','modifier'),('classification_examples','classification'),('example_qualifiers','qualifier'),('qualitative_verbs','change'),('comparatives','comparison'),('phase_descriptors','phase'),('activity_forms','activity'),('numbers','number'),('quantity_surfaces','unit'),('quantity_scales','scale'),('intent_forms','intent'),('modal_forms','modality'),('predicate_phrases','surface_relation'),('relative_temporal_adverbs','qualifier')]:
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/inspection.py
+=======
+    for table,role in [('properties','property'),('nominal_modifiers','modifier'),('nominal_resource_modifiers','modifier'),('classification_examples','classification'),('example_qualifiers','qualifier'),('qualitative_verbs','change'),('comparatives','comparison'),('phase_descriptors','phase'),('activity_forms','activity'),('numbers','number'),('quantity_surfaces','unit'),('quantity_scales','scale'),('group_descriptors','quantity_operator'),('intent_forms','intent'),('modal_forms','modality'),('predicate_phrases','surface_relation'),('relative_temporal_adverbs','qualifier')]:
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/inspection.py
         data=seed.get(table,{})
         for surface in data:add(surface,role,data[surface] if isinstance(data,dict) else surface)
     for surface, role in seed.get('nominal_reference_markers', {}).items():

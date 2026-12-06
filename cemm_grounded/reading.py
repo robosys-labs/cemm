@@ -4,7 +4,7 @@ predicate decoder. Unsupported attachments retain an explicit meaning gap.
 """
 from copy import deepcopy
 import re
-from .model import Atom, Form, Ref, Var, atom, encode
+from .model import Atom, Form, Ref, Var, Number, atom, encode
 from .world import Gap
 from .situations import qualified
 from .grounding import atoms
@@ -269,6 +269,33 @@ def partial(owner,words,reason):
     roles={'surface':' '.join(words),'reason':reason}
     if isinstance(owner,(Ref,Atom,Var)):roles['subject']=owner
     return atom('unresolved_fragment',**roles),False
+
+
+def modal_attachment_cut(g, words, *, start=2):
+    """Find one marked nominal suffix. Its relation and scope are still open."""
+    markers = RELATIVE_PREPOSITIONS | {'without'}
+    cuts = []
+    for i in range(start, len(words) - 1):
+        if words[i].lower() not in markers:
+            continue
+        noun = words[i + 1:]
+        if noun[0].lower() == 'no':
+            noun = noun[1:]
+        if g.nominal_boundary(noun, open_label=True):
+            cuts.append(i)
+    return cuts[0] if len(cuts) == 1 else None
+
+
+@traced('modal_attachment', 'words')
+def open_modal_attachment(g, words, node):
+    """The prefix is a candidate under an unresolved qualification of the modal."""
+    from .decoding_trace import SourceToken
+    roles = {'content': node, 'surface': ' '.join(words), 'reason': 'modal_attachment_scope'}
+    if all(isinstance(word, SourceToken) and word.source == words[0].source for word in words):
+        start, end = words[0].start, words[-1].end
+        roles.update(surface=words[0].source[start:end], start=Number(start), end=Number(end))
+    return atom('unresolved_fragment', **roles)
+
 
 def attachment_owner(world,node,prefix):
     """Match the actual preceding nominal against resolved semantic operands.

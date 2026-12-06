@@ -1,6 +1,6 @@
 """Bind lexical direction, reference, and magnitude to native measurements."""
 from .collection_language import item_ref, participant, named_collections
-from .measurements import measured, constraint
+from .measurements import measured, constraint, owned_order
 from .model import Number, Ref, Var, atom, encode
 from .quantities import canonical
 from .world import Gap
@@ -88,6 +88,10 @@ def relative_statement(g, words, text, cues, *, query=False):
     left = measured(owner, label, counted=counted)
     right = comparison_reference(g, tail, text, owner, label, counted, query)
     if amount is None:
+        if counted:
+            comparison = owned_order(left, right, op)
+            if comparison is not None:
+                return comparison
         return constraint(left, op, right)
     operator = 'compute:add' if op == 'gt' else 'compute:sub'
     return constraint(left, 'eq', atom(operator, left=right, right=amount))

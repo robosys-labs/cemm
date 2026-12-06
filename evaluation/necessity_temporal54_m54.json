@@ -1,0 +1,2559 @@
+{
+  "profile": "grounded-episode/54",
+  "passed": 15,
+  "total": 15,
+  "rows": [
+    {
+      "case": "specialized_requirement",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true,
+      "answer": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 8,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "prerequisite",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Atom",
+                "predicate": "access",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "password",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "computed_context:980": {
+            "rule": "contextual_prerequisite",
+            "dependencies": [
+              "scene:4:302",
+              "seed:isa:password:credential",
+              "seed:isa:credential:identifier",
+              "seed:isa:identifier:information",
+              "seed:isa:information:entity",
+              "scene:1:297",
+              "scene:1:295"
+            ]
+          }
+        },
+        "trace": {
+          "scene:1:295": {
+            "source": "scene",
+            "text": "My account is locked.",
+            "step": 1,
+            "phase": 0,
+            "rule": "introduce_entity",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": []
+          },
+          "scene:1:297": {
+            "source": "scene",
+            "text": "My account is locked.",
+            "step": 1,
+            "phase": 0,
+            "rule": "introduce_entity",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": [
+              "discourse:i"
+            ]
+          },
+          "seed:isa:information:entity": {
+            "source": "core_seed",
+            "text": "information is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:identifier:information": {
+            "source": "core_seed",
+            "text": "identifier is a information",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:credential:identifier": {
+            "source": "core_seed",
+            "text": "credential is a identifier",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:password:credential": {
+            "source": "core_seed",
+            "text": "password is a credential",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:4:302": {
+            "source": "scene",
+            "text": "A password is required to access an account.",
+            "step": 4,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u4r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 4,
+        "external_evidence": {
+          "u4r1": {
+            "document": "req",
+            "sha256": "7687900624cea1ba740a9a3c01225d9dbdcf3005044ef7abdd0276b3539846ca",
+            "unit": 1,
+            "projected": false,
+            "text": "A password is required to access an account."
+          }
+        },
+        "revision": 5,
+        "question": "Do I need a password to access my account?"
+      }
+    },
+    {
+      "case": "no_invented_requirement",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true,
+      "answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 8,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "prerequisite",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Atom",
+                "predicate": "access",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "key",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 4,
+        "revision": 5,
+        "question": "Do I need a key to access my account?"
+      }
+    },
+    {
+      "case": "no_retroactive_requirement",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true,
+      "answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "prerequisite",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Atom",
+                "predicate": "access",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "password",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 1,
+        "revision": 5,
+        "question": "Do I need a password to access my account?"
+      }
+    },
+    {
+      "case": "local_conflict",
+      "expected": "conflict",
+      "actual": "conflict",
+      "passed": true,
+      "answer": {
+        "status": "conflict",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 9,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "prerequisite",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Atom",
+                "predicate": "access",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "password",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "computed_context:982": {
+            "rule": "contextual_prerequisite",
+            "dependencies": [
+              "scene:4:302",
+              "seed:isa:password:credential",
+              "seed:isa:credential:identifier",
+              "seed:isa:identifier:information",
+              "seed:isa:information:entity",
+              "scene:1:297",
+              "scene:1:295"
+            ]
+          },
+          "projection:5:7": {
+            "rule": "grounded_relation:asserted",
+            "dependencies": [
+              "scene:5:303",
+              "seed:isa:password:credential",
+              "seed:isa:credential:identifier",
+              "seed:isa:identifier:information",
+              "seed:isa:information:entity"
+            ]
+          }
+        },
+        "trace": {
+          "seed:isa:information:entity": {
+            "source": "core_seed",
+            "text": "information is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:identifier:information": {
+            "source": "core_seed",
+            "text": "identifier is a information",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:credential:identifier": {
+            "source": "core_seed",
+            "text": "credential is a identifier",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:password:credential": {
+            "source": "core_seed",
+            "text": "password is a credential",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:5:303": {
+            "source": "scene",
+            "text": "I do not need a password to access my account.",
+            "step": 5,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u5r1",
+            "interpretation": [
+              "discourse:i",
+              "possession:scene:1:298"
+            ]
+          },
+          "scene:1:295": {
+            "source": "scene",
+            "text": "My account is locked.",
+            "step": 1,
+            "phase": 0,
+            "rule": "introduce_entity",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": []
+          },
+          "scene:1:297": {
+            "source": "scene",
+            "text": "My account is locked.",
+            "step": 1,
+            "phase": 0,
+            "rule": "introduce_entity",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": [
+              "discourse:i"
+            ]
+          },
+          "scene:4:302": {
+            "source": "scene",
+            "text": "A password is required to access an account.",
+            "step": 4,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u4r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 5,
+        "external_evidence": {
+          "u4r1": {
+            "document": "req",
+            "sha256": "7687900624cea1ba740a9a3c01225d9dbdcf3005044ef7abdd0276b3539846ca",
+            "unit": 1,
+            "projected": false,
+            "text": "A password is required to access an account."
+          }
+        },
+        "revision": 7,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "prerequisite",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Atom",
+                "predicate": "access",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "password",
+                "sort": "kind"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "planner_blocks_disputed_requirement",
+      "expected": "disputed_requirement",
+      "actual": "disputed_requirement",
+      "passed": true,
+      "plan": {
+        "source": {
+          "document": "plan",
+          "sha256": "ecedd26a03828c1322ce47e06388e8b75b2a9417b9c3c12c1ecef4f3095d5cf6",
+          "unit": 1
+        },
+        "meaning": {
+          "type": "Form",
+          "op": "if",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "locked"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Atom",
+                    "predicate": "possessed",
+                    "roles": [
+                      [
+                        "owner",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "account",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            },
+            {
+              "type": "Form",
+              "op": "request",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "access",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "account",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "account",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "steps": [
+          {
+            "index": 1,
+            "action": {
+              "type": "Atom",
+              "predicate": "access",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "prerequisites": [
+              {
+                "requirement": {
+                  "type": "Atom",
+                  "predicate": "prerequisite",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "access",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "account",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "password",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                "source_proof": {
+                  "status": "conflict",
+                  "complete": true,
+                  "coverage": {
+                    "blocking": [],
+                    "irrelevant": []
+                  },
+                  "modal_sense_unresolved": false,
+                  "transition_audit": {
+                    "valid": true,
+                    "errors": [],
+                    "claims": 9,
+                    "writes": 1,
+                    "events": 0,
+                    "profile": "typed-boolean/reference/scalar/enum-effects"
+                  },
+                  "query": {
+                    "type": "Atom",
+                    "predicate": "prerequisite",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Atom",
+                          "predicate": "access",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u1r1:s1:e3",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u1r1:s1:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "password",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": [],
+                  "proof_verified": true,
+                  "projection": {
+                    "computed_context:982": {
+                      "rule": "contextual_prerequisite",
+                      "dependencies": [
+                        "scene:4:302",
+                        "seed:isa:password:credential",
+                        "seed:isa:credential:identifier",
+                        "seed:isa:identifier:information",
+                        "seed:isa:information:entity",
+                        "scene:1:297",
+                        "scene:1:295"
+                      ]
+                    },
+                    "projection:5:7": {
+                      "rule": "grounded_relation:asserted",
+                      "dependencies": [
+                        "scene:5:303",
+                        "seed:isa:password:credential",
+                        "seed:isa:credential:identifier",
+                        "seed:isa:identifier:information",
+                        "seed:isa:information:entity"
+                      ]
+                    }
+                  },
+                  "trace": {
+                    "seed:isa:information:entity": {
+                      "source": "core_seed",
+                      "text": "information is a entity",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:identifier:information": {
+                      "source": "core_seed",
+                      "text": "identifier is a information",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:credential:identifier": {
+                      "source": "core_seed",
+                      "text": "credential is a identifier",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "seed:isa:password:credential": {
+                      "source": "core_seed",
+                      "text": "password is a credential",
+                      "step": 0,
+                      "phase": 0,
+                      "rule": "seed_taxonomy",
+                      "dependencies": [],
+                      "input": "seed",
+                      "interpretation": []
+                    },
+                    "scene:5:303": {
+                      "source": "scene",
+                      "text": "I do not need a password to access my account.",
+                      "step": 5,
+                      "phase": 0,
+                      "rule": "source_meaning",
+                      "dependencies": [],
+                      "input": "u5r1",
+                      "interpretation": [
+                        "discourse:i",
+                        "possession:scene:1:298"
+                      ]
+                    },
+                    "scene:1:295": {
+                      "source": "scene",
+                      "text": "My account is locked.",
+                      "step": 1,
+                      "phase": 0,
+                      "rule": "introduce_entity",
+                      "dependencies": [],
+                      "input": "u1r1",
+                      "interpretation": []
+                    },
+                    "scene:1:297": {
+                      "source": "scene",
+                      "text": "My account is locked.",
+                      "step": 1,
+                      "phase": 0,
+                      "rule": "introduce_entity",
+                      "dependencies": [],
+                      "input": "u1r1",
+                      "interpretation": [
+                        "discourse:i"
+                      ]
+                    },
+                    "scene:4:302": {
+                      "source": "scene",
+                      "text": "A password is required to access an account.",
+                      "step": 4,
+                      "phase": 0,
+                      "rule": "source_meaning",
+                      "dependencies": [],
+                      "input": "u4r1",
+                      "interpretation": [
+                        "source_only_learning"
+                      ]
+                    }
+                  },
+                  "gaps": [],
+                  "scope": "source-relative",
+                  "at": 5,
+                  "external_evidence": {
+                    "u4r1": {
+                      "document": "req",
+                      "sha256": "7687900624cea1ba740a9a3c01225d9dbdcf3005044ef7abdd0276b3539846ca",
+                      "unit": 1,
+                      "projected": false,
+                      "text": "A password is required to access an account."
+                    }
+                  },
+                  "revision": 7,
+                  "native_query": {
+                    "type": "Atom",
+                    "predicate": "prerequisite",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Atom",
+                          "predicate": "access",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u1r1:s1:e3",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u1r1:s1:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "password",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                },
+                "status": "disputed_requirement"
+              }
+            ],
+            "native_guards": [],
+            "status": "disputed_requirement"
+          }
+        ],
+        "source_proof": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 9,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Form",
+            "op": "if",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "locked"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Atom",
+                      "predicate": "possessed",
+                      "roles": [
+                        [
+                          "owner",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "account",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              },
+              {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Form",
+                    "op": "before",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "access",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Atom",
+                              "predicate": "possessed",
+                              "roles": [
+                                [
+                                  "owner",
+                                  {
+                                    "type": "Ref",
+                                    "name": "person",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "account",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "check",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Atom",
+                              "predicate": "possessed",
+                              "roles": [
+                                [
+                                  "owner",
+                                  {
+                                    "type": "Ref",
+                                    "name": "person",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "account",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "bindings": [],
+          "proof_verified": true,
+          "projection": {
+            "projection:5:5": {
+              "rule": "grounded_relation:asserted",
+              "dependencies": [
+                "scene:3:301",
+                "seed:isa:person:physical",
+                "seed:isa:physical:entity",
+                "seed:isa:account:digital object",
+                "seed:isa:digital object:information",
+                "seed:isa:information:entity"
+              ]
+            }
+          },
+          "trace": {
+            "seed:isa:information:entity": {
+              "source": "core_seed",
+              "text": "information is a entity",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:digital object:information": {
+              "source": "core_seed",
+              "text": "digital object is a information",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:account:digital object": {
+              "source": "core_seed",
+              "text": "account is a digital object",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:physical:entity": {
+              "source": "core_seed",
+              "text": "physical is a entity",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "seed:isa:person:physical": {
+              "source": "core_seed",
+              "text": "person is a physical",
+              "step": 0,
+              "phase": 0,
+              "rule": "seed_taxonomy",
+              "dependencies": [],
+              "input": "seed",
+              "interpretation": []
+            },
+            "scene:3:301": {
+              "source": "scene",
+              "text": "If your account is locked, access it, then check it.",
+              "step": 3,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "u3r1",
+              "interpretation": [
+                "source_only_learning"
+              ]
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 5,
+          "external_evidence": {
+            "u3r1": {
+              "document": "plan",
+              "sha256": "ecedd26a03828c1322ce47e06388e8b75b2a9417b9c3c12c1ecef4f3095d5cf6",
+              "unit": 1,
+              "projected": false,
+              "text": "If your account is locked, access it, then check it."
+            }
+          },
+          "revision": 7,
+          "native_query": {
+            "type": "Form",
+            "op": "if",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "locked"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Atom",
+                      "predicate": "possessed",
+                      "roles": [
+                        [
+                          "owner",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "account",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              },
+              {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Form",
+                    "op": "before",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "access",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Atom",
+                              "predicate": "possessed",
+                              "roles": [
+                                [
+                                  "owner",
+                                  {
+                                    "type": "Ref",
+                                    "name": "person",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "account",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "check",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Atom",
+                              "predicate": "possessed",
+                              "roles": [
+                                [
+                                  "owner",
+                                  {
+                                    "type": "Ref",
+                                    "name": "person",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "account",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            "var": null,
+            "domain": null
+          }
+        },
+        "possession_proofs": [
+          {
+            "status": "supported",
+            "complete": true,
+            "coverage": {
+              "blocking": [],
+              "irrelevant": []
+            },
+            "modal_sense_unresolved": false,
+            "transition_audit": {
+              "valid": true,
+              "errors": [],
+              "claims": 9,
+              "writes": 1,
+              "events": 0,
+              "profile": "typed-boolean/reference/scalar/enum-effects"
+            },
+            "query": {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            "bindings": [],
+            "proof_verified": true,
+            "projection": {
+              "projection:5:3": {
+                "rule": "asserted",
+                "dependencies": [
+                  "scene:1:298"
+                ]
+              }
+            },
+            "trace": {
+              "scene:1:298": {
+                "source": "scene",
+                "text": "My account is locked.",
+                "step": 1,
+                "phase": 0,
+                "rule": "source_meaning",
+                "dependencies": [],
+                "input": "u1r1",
+                "interpretation": [
+                  "discourse:i"
+                ]
+              }
+            },
+            "gaps": [],
+            "scope": "source-relative",
+            "at": 5,
+            "revision": 7,
+            "native_query": {
+              "type": "Atom",
+              "predicate": "has",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "goal_relevant_participants": true,
+        "entry_proof": {
+          "status": "supported",
+          "complete": true,
+          "coverage": {
+            "blocking": [],
+            "irrelevant": []
+          },
+          "modal_sense_unresolved": false,
+          "transition_audit": {
+            "valid": true,
+            "errors": [],
+            "claims": 9,
+            "writes": 1,
+            "events": 0,
+            "profile": "typed-boolean/reference/scalar/enum-effects"
+          },
+          "query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "locked"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e3",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                true
+              ]
+            ]
+          },
+          "bindings": [],
+          "proof_verified": true,
+          "projection": {
+            "projection:5:8": {
+              "rule": "state_at_time",
+              "dependencies": [
+                "scene:1:299"
+              ]
+            }
+          },
+          "trace": {
+            "scene:1:299": {
+              "source": "scene",
+              "text": "My account is locked.",
+              "step": 1,
+              "phase": 0,
+              "rule": "source_meaning",
+              "dependencies": [],
+              "input": "u1r1",
+              "interpretation": [
+                "discourse:i"
+              ]
+            }
+          },
+          "gaps": [],
+          "scope": "source-relative",
+          "at": 5,
+          "revision": 7,
+          "native_query": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "locked"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e3",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "value",
+                true
+              ]
+            ]
+          }
+        },
+        "status": "disputed_requirement"
+      }
+    },
+    {
+      "case": "no_invented_access",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "case": "first_report_preserved",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "case": "no_fabricated_previous_occurrence",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true,
+      "answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": [
+            {
+              "input": "u2r1",
+              "step": 2,
+              "gap": "unknown_effect_outcome",
+              "reason": "disjoint_possible_effects"
+            }
+          ]
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 7,
+          "writes": 1,
+          "events": 1,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "repeated_action",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Atom",
+                "predicate": "restart",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [
+          {
+            "step": 2,
+            "input": "u2r1",
+            "text": "I restarted it again.",
+            "reason": "unknown_effect_outcome",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "restart",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "claim": "scene:2:301",
+              "phase": 0,
+              "footprint": [
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "active"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "online"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "connected"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "working"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "ready"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "busy"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "failed"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "successful"
+                }
+              ]
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 2,
+        "revision": 5,
+        "question": "Did I restart my printer again?"
+      }
+    },
+    {
+      "case": "distinct_report_preserved",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "case": "two_occurrence_repetition",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true,
+      "answer": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": [
+            {
+              "input": "u2r1",
+              "step": 2,
+              "gap": "unknown_effect_outcome",
+              "reason": "outcome_not_required_for_reported_fact"
+            },
+            {
+              "input": "u3r1",
+              "step": 3,
+              "gap": "unknown_effect_outcome",
+              "reason": "outcome_not_required_for_reported_fact"
+            }
+          ]
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 9,
+          "writes": 1,
+          "events": 2,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "repeated_action",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Atom",
+                "predicate": "restart",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "computed_context:985": {
+            "rule": "distinct_occurrence_repetition",
+            "dependencies": [
+              "scene:2:301",
+              "scene:3:303"
+            ]
+          }
+        },
+        "trace": {
+          "scene:3:303": {
+            "source": "scene",
+            "text": "I restarted it again.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": [
+              "discourse:i",
+              "discourse:it",
+              "discourse:it:unique_participant:u2r1:scene:u1r1:s1:e3"
+            ]
+          },
+          "scene:2:301": {
+            "source": "scene",
+            "text": "I restarted it again.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": [
+              "discourse:i",
+              "discourse:it",
+              "discourse:it:matrix_focus:u1r1:scene:u1r1:s1:e3"
+            ]
+          }
+        },
+        "gaps": [
+          {
+            "step": 2,
+            "input": "u2r1",
+            "text": "I restarted it again.",
+            "reason": "unknown_effect_outcome",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "restart",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "claim": "scene:2:301",
+              "phase": 0,
+              "footprint": [
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "active"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "online"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "connected"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "working"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "ready"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "busy"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "failed"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "successful"
+                }
+              ]
+            }
+          },
+          {
+            "step": 3,
+            "input": "u3r1",
+            "text": "I restarted it again.",
+            "reason": "unknown_effect_outcome",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "restart",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "claim": "scene:3:303",
+              "phase": 0,
+              "footprint": [
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "active"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "online"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "connected"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "working"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "ready"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "busy"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "failed"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "successful"
+                }
+              ]
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 3,
+        "revision": 7,
+        "question": "Did I restart my printer again?"
+      }
+    },
+    {
+      "case": "historical_repetition_unknown",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true,
+      "answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": [
+            {
+              "input": "u2r1",
+              "step": 2,
+              "gap": "unknown_effect_outcome",
+              "reason": "disjoint_possible_effects"
+            }
+          ]
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 7,
+          "writes": 1,
+          "events": 1,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "repeated_action",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Atom",
+                "predicate": "restart",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [
+          {
+            "step": 2,
+            "input": "u2r1",
+            "text": "I restarted it again.",
+            "reason": "unknown_effect_outcome",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "restart",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "claim": "scene:2:301",
+              "phase": 0,
+              "footprint": [
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "active"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "online"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "connected"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "working"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "ready"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "busy"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "failed"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "successful"
+                }
+              ]
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 2,
+        "revision": 7,
+        "question": "Did I restart my printer again?"
+      }
+    },
+    {
+      "case": "withdrawal_reopens_repetition",
+      "expected": "unknown",
+      "actual": "unknown",
+      "passed": true,
+      "answer": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": [
+            {
+              "input": "u3r1",
+              "step": 3,
+              "gap": "unknown_effect_outcome",
+              "reason": "disjoint_possible_effects"
+            }
+          ]
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 7,
+          "writes": 1,
+          "events": 1,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "repeated_action",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Atom",
+                "predicate": "restart",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [
+          {
+            "step": 3,
+            "input": "u3r1",
+            "text": "I restarted it again.",
+            "reason": "unknown_effect_outcome",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "restart",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e3",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "claim": "scene:3:301",
+              "phase": 0,
+              "footprint": [
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "active"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "online"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "connected"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "working"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "ready"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "busy"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "failed"
+                },
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  },
+                  "dimension": "successful"
+                }
+              ]
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 3,
+        "revision": 9,
+        "question": "Did I restart my printer again?"
+      }
+    },
+    {
+      "case": "already_state",
+      "expected": "supported",
+      "actual": "supported",
+      "passed": true,
+      "answer": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "online"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e3",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              true
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:1:5": {
+            "rule": "state_at_time",
+            "dependencies": [
+              "scene:1:300"
+            ]
+          }
+        },
+        "trace": {
+          "scene:1:300": {
+            "source": "scene",
+            "text": "My printer is already online.",
+            "step": 1,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u1r1",
+            "interpretation": [
+              "discourse:i"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 1,
+        "revision": 3,
+        "question": "Is my printer online?"
+      }
+    },
+    {
+      "case": "not_yet_state",
+      "expected": "denied",
+      "actual": "denied",
+      "passed": true,
+      "answer": {
+        "status": "denied",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 8,
+          "writes": 2,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "online"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e3",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              true
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:2:6": {
+            "rule": "state_at_time",
+            "dependencies": [
+              "scene:2:302"
+            ]
+          }
+        },
+        "trace": {
+          "scene:2:302": {
+            "source": "scene",
+            "text": "It is not online yet.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": [
+              "discourse:it",
+              "discourse:it:matrix_focus:u1r1:scene:u1r1:s1:e3"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 2,
+        "revision": 5,
+        "question": "Is my printer online?"
+      }
+    },
+    {
+      "case": "no_fabricated_state_event",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    }
+  ]
+}

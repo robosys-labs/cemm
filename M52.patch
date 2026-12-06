@@ -1,0 +1,698 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,9 @@
++# CEMM Grounded Nucleus — Milestone 52
++
++Focus: native modality selection from matching explicit contextual evidence, shared modal dependencies, relative count/mass quantities and arithmetic comparison of attested counts. Matched development diagnostic 1/14 → 14/14; frozen support 38/57, published 1/9, zero sound false-answer foils. Full regression 359/359. Runtime +190 Python lines; one reusable relation (`measured_group`), no new native kind, frame, dependency or LLM call. Profile 52 requires replay of older journals. See `VALIDATION.md` for scope and limitations.
++
++Previous release documentation follows.
++
+ # CEMM Grounded Nucleus — Milestone 51
+ 
+ Focus: scope-preserving method inquiries, additional-quantity requests, generic exceptions and verified prerequisite evidence in native planning. Matched semantic diagnostic 0/6 → 6/6; resource-planning stages 0/4 → 4/4. Unchanged frozen support benchmark 38/57, published subset 1/9, zero sound false-answer foils. Two missed frozen probes now have richer independently verified meanings, and the raw missed-turn detection rate is 14/16. The existing 339 tests and eight new focused tests passed in separate runs. Runtime +78 Python lines; one new native kind (`detail`), no new frame, relation, dependency or LLM call. Profile 51 requires replay of older journals; native `unless` now uses condition-first order. See `VALIDATION.md` for limits, evaluation receipts and migration.
+diff --git a/VALIDATION.md b/VALIDATION.md
+--- a/VALIDATION.md
++++ b/VALIDATION.md
+@@ -1,87 +1,63 @@
+-# M51 — scope-preserving support inquiries, quantities, exceptions and prerequisite-aware planning
++# M52 — native contextual modality and relative quantity
+ 
+ ## Release
+ 
+-Based on M50. Profile `grounded-episode/51`; older journals require replay. Runtime Python: 13,870 → 13,948 lines (+78, +0.56%). One native category (`detail` as information), two additional lexical index entries, no additional runtime dependencies or LLM calls. No new interaction frame or relational contract. The frozen evaluator is byte-identical to M50 (SHA-256 `1d9945247075ba4d8048212c0636e66dcf630518cc0ee4082b952df3d43dd884`).
++Based on M51, profile `grounded-episode/52`. Older journals require replay. Runtime Python 13,948 → 14,138 lines (+190, +1.36%). No new native entity kinds or interaction frames; one reusable `measured_group` relational contract. No new dependencies or external LLM calls. No inherited test modifications. The frozen support evaluator remains unchanged (SHA-256 `1d9945247075ba4d8048212c0636e66dcf630518cc0ee4082b952df3d43dd884`).
+ 
+-## 1. Frozen support benchmark
++## 1. Modal evidence convergence
+ 
+-| Domain | M50 | M51 |
++The unresolved modal operator remains a native choice between capability, permission and possibility. M52 can resolve a supported direct atomic local-subject modal meaning when another source explicitly grounds the same action, participants and polarity. Evidence may precede or follow the original statement. The existing shared-modal ellipsis dependency propagates the sense, not the polarity, to related actions. Independent modals remain independent. The complete root is projected only when every relevant modal operand resolves. No occurrence is asserted.
++
++Example: `I can receive emails but not send them.` followed by `I am not able to send emails.` supports both the positive receive capability and negative send capability. The projected receive proof depends on the original and resolving source. An explicit lack of permission instead selects permission. Competing senses, contradictory polarity, absent evidence, or withdrawal reopen the meaning. Anchors are restricted to direct factual modal assertions, including direct outer negation, not claims nested in hypothetical or conditional scopes. This is evidence-relative contextual selection, not proof of a speaker's private intentions, or an independently simulated guarantee of capability. The clarification layer no longer asks for a supported resolved leaf. An early gate avoids projection work when the open/anchor pair is absent.
++
++## 2. Relative quantity
++
++| Input | Native result |
++|---|---|
++| Please provide more water. | Request with an additional-quantity mass description |
++| Can you please provide more information? | Request with an additional-quantity information description |
++| Please provide two more messages. | `measured_group(described_group(message, additional), count=2)` |
++| Please provide fewer messages. | Reduced count description |
++| Please provide less water. | Reduced mass description |
++| I need more time. | Resource goal containing an additional-quantity description |
++| I have more messages than you. | Ordered comparison between amounts of possessions of the same kind |
++
++Measured groups carry a relative positive integral unitless count, not a fabricated absolute inventory. Invalid count/quantity combinations are not accepted as grounded nominal objects. Resource goals do not assert possession or action authorization. More/fewer comparisons between supported native counts of the same kind use the existing arithmetic evaluator (greater-than/less-than). If one actor has three messages and another has two, more is supported and fewer is denied. Source evidence accompanies the result; absent or disputed counts leave the comparison unknown. Count comparisons are evaluated on demand instead of materializing all pairs. Replay, source withdrawal and verifier tampering were tested.
++
++## 3. Matched development diagnostic
++
++The same `evaluation/modal_quantity52.py` evaluator was run against M51 and M52. Expected native meanings and foils are defined independently of decoded roots. An absent baseline dialogue identity is marked unmapped, not treated as a successful probe. These are authored development examples with explicit modal anchors, not a blind corpus or a demonstration of fully autonomous pragmatic disambiguation.
++
++| Measurement | M51 | M52 |
+ |---|---:|---:|
+-| Everyday physical world | 6/6 | 6/6 |
+-| General conversation | 7/8 | 7/8 |
+-| Accounts and authentication | 5/8 | 5/8 |
+-| Device and email support | 9/11 | 9/11 |
+-| Billing and orders | 8/9 | 8/9 |
+-| Policies and procedures | 2/6 | 2/6 |
+-| Published support excerpts | 1/9 | 1/9 |
+-| Total | 38/57 | 38/57 |
+-| Missed-obligation turns flagged by runtime | 16/16 | 14/16 |
++| Modal context, relative quantities and arithmetic comparison | 1/14 | 14/14 |
++| Supported false-answer foils | 0 | 0 |
++| Fabricated occurrences | 0 | 0 |
++
++Exact receipts: `evaluation/modal_quantity52_m51.json`, `evaluation/modal_quantity52_m52.json` and corresponding logs.
++
++## 4. Frozen support benchmark
++
++| Measurement | M51 | M52 |
++|---|---:|---:|
++| Verified semantic obligations | 38/57 | 38/57 |
++| Published support subset | 1/9 | 1/9 |
++| Missed-obligation turns flagged | 14/16 | 14/16 |
+ | Sound false-answer foils | 0 | 0 |
+ 
+-No fresh external samples were collected. Two missed frozen probes are now exact source-verifiable richer meanings under the new diagnostic: `How do I reset my password?` preserves a possessed description without creating a password instance, and `Could you please provide more details?` preserves the additional-quantity operand. The old evaluator instead asks for a concrete password identity and an unqualified nominal object respectively. Do not count these as passes in the original score or claim perfect gap detection. The two turns need no clarification according to the current assessor, but this is not an independently established general uncertainty-detection rate. See the exact receipts in `evaluation/support_assessment_m51.json` and the matched comparison below.
++The original corpus's isolated modal inputs lack distinguishing evidence and have not been forced into a majority interpretation. No fresh external sample or corpus frequency estimate was obtained. The original two scope/quantity probe mismatches from M51 remain; they are not counted as verified in the frozen score. Receipt: `evaluation/support_assessment_m52.json`.
+ 
+-## 2. Matched development diagnostic
++## 5. Regression and previous architectural checks
+ 
+-`evaluation/support_goal51.py` was run unchanged against M50 and M51. It uses authored, scope-preserving native queries, an explicit shared dialogue setup and an explicit reply to the unresolved `can` modality in one case. All semantic probes require source-backed, independently replay-verifiable support and reject sound positive foils. No events are fabricated.
++- Full final suite: 359/359 in 146.083 s, including 12 new focused tests and all 347 unchanged inherited tests (`evaluation/test_results52_release.txt`).
++- Focused tests: `tests/test_modal_quantity52.py`; independent focused receipt `evaluation/test_results52_focused.txt`.
++- Continuous comprehension 9/9; situation integration 3/3; scope retention 7/7; direct native roots 7/7; open continuity 5/5 and 5/5 controls.
++- M40 procedure progress preserves the expected candidate/observation/unmet-goal/achieved-goal sequence.
++- M51 scope-preserving inquiry/quantity/exception diagnostic 6/6 and resource-planning stages 4/4.
++- The `*_m52.json` and `*_m52.log` files in `evaluation/` preserve these receipts.
+ 
+-| Semantic obligation | M50 | M51 |
+-|---|---|---|
+-| Method inquiry with described password | Fail | Pass |
+-| Method inquiry with existing password | Fail | Pass |
+-| Request for more details | Fail | Pass |
+-| Request for more messages | Fail | Pass |
+-| Explicit permission with exception | Fail | Pass |
+-| Exception with ambiguous `can`, after clarification | Fail | Pass |
+-| Total | 0/6 | 6/6 |
++Reproduce the full suite from the release root with `python -m unittest discover -s tests`. Run `PYTHONPATH=. python evaluation/modal_quantity52.py` for the targeted diagnostic (see script for output argument). Use the corresponding M51 runtime on PYTHONPATH for baseline comparison. `M52.patch` contains the source and focused test/diagnostic changes. `evaluation/runtime52.sha256` records runtime files.
+ 
+-Zero sound false-answer foils on both versions. These are targeted development cases, not a blind holdout. The clarification-supplied case is not counted as autonomous comprehension on the frozen corpus.
++## 6. Limits and next work
+ 
+-## 3. Prerequisite-aware candidate reasoning
+-
+-Acquired meaning-valued requirements now participate in both single-step support options and ordered procedure progress. A positive, source-verifiable atomic generic prerequisite is matched against the proposed action using explicit case bindings and supported native kinds. The requirement must have the same frame and role structure. A resource kind requires a caller-provided binding; the engine does not search other customer episodes or invent a witness. A candidate additionally requires supported local possession/association and explicit availability. Missing evidence is not proof of absence. These are conservative planning checks, not sufficient conditions for success or authority to execute.
+-
+-| Stage (same approved authored documents and customer case) | M50 | M51 |
+-|---|---|---|
+-| Resource not bound | candidate | needs_resource_binding |
+-| Resource associated; availability unknown | candidate | needs_resource_observation |
+-| Explicitly available resource | candidate without prerequisite proof | candidate with verified prerequisite evidence |
+-| Explicitly unavailable resource | candidate | resource_obstructed |
+-| Correct stage with verified requirement evidence | 0/4 | 4/4 |
+-
+-The test also verifies that another person's resource cannot satisfy the customer's requirement, withdrawing the requirement removes its planning constraint, and subsequent resource unavailability does not invalidate an already observed occurrence. Goal-directed search distinguishes missing resource evidence from a failed action. Generic quantified requirements, nested prerequisites, resource discovery/binding without the caller, implicit availability, and arbitrary feasibility reasoning remain outstanding. Requirement checking scans current claims; it is not general dependency-local scheduling.
+-
+-## 4. Architecture and semantic boundaries
+-
+-- **Inquiries:** a method question uses the existing `inquiry` and `selection` meanings. When a possessive target lacks a concrete referent, the query can retain the existing native possessed description; actual possession and action are not asserted. Source-recorded inquiries with answer variables are now indexed for exact native proof lookup without being used as fact/rule witnesses. Their selection variables are not bound to facts by this mechanism. Known and described targets both work, including reopen/withdrawal. Answer generation for the method itself is a separate obligation.
+-- **Additional quantity:** requests such as `provide more details` use the existing `described_group` relation with `additional` quantity and unspecified distinction. A plural noun operand is required by this English adapter mapping. `detail` is seeded as a kind of information. No exact number, particular comparison baseline, new individual, or performed provision is inferred. Other comparative quantities remain incomplete.
+-- **Exceptions:** reuse the existing descriptive scope for generic trailing and leading `unless`. Canonical native ordering is condition then consequence, consistent with `if`; the guarded modality remains intact. Prior consumers of the old `unless` ordering must migrate. A literal permission is understood directly; the ambiguous modal `can` still requires clarification. The root does not assert either the permission outside its guard or the completion state. General exception application to execution and arbitrary nested scope remain incomplete.
+-- **Planning:** uses verified existing native proofs rather than a new workflow or knowledge subsystem. Resource evidence and rule applicability are bounded as described above. No claim of new causal laws, actual event, success probability, or general authorization.
+-
+-## 5. Verification
+-
+-- M50's unchanged regression suite: 339/339, 122.529 s (`evaluation/test_results51_pre.txt`).
+-- New focused suite: 8/8, 20.939 s (`evaluation/test_results51_focused.txt`). Both were run on the M51 runtime; separate runs, 347 tests passed in total. No inherited test assertions were changed.
+-- Matched semantic diagnostic: M50 0/6, M51 6/6; prerequisite stages M50 0/4, M51 4/4.
+-- Continuous comprehension 9/9; situation integration 3/3; retained scopes 7/7 and 7/7 controls; direct native root 7/7; open continuity 5/5 and 5/5 controls. Existing authored procedural progress sequence still yields candidate → observation → candidate → goal not met → goal met.
+-- Frozen support score unchanged; no new end-to-end speed measurement or blind published benchmark is claimed.
+-
+-## 6. Reproduce
+-
+-From unpacked M51 root:
+-
+-```sh
+-PYTHONPATH=. python -m unittest discover -s tests -v
+-PYTHONPATH=. python evaluation/support_assessment36.py /tmp/support51.json
+-PYTHONPATH=. python evaluation/support_goal51.py /tmp/matched51.json
+-# Use absolute path to unpacked M50 root, from M51 directory:
+-PYTHONPATH=/path/to/M50 python evaluation/support_goal51.py /tmp/matched50.json
+-for b in continuous43 situation_integration44 open_scope45 native_root46 open_continuity47 procedures40; do
+-  PYTHONPATH=. python evaluation/$b.py /tmp/${b}_m51.json
+-done
+-sha256sum -c evaluation/runtime51.sha256
+-```
+-
+-## 7. Remaining priorities
+-
+-Resolve contextual modality and reported inability without forcing a particular interpretation; handle remaining ordinary inquiries and implicit action arguments; acquire unfamiliar action definitions and resource conditions from external prose; extend exception and prerequisite reasoning to nested and quantified meanings; complete dependency-local semantic scheduling and persistence. Run fresh multi-turn published support passages with a precommitted scope-preserving evaluator instead of modifying the frozen gold. The strict published subset remains 1/9 and general support comprehension 38/57.
++The contextual modal path currently requires a matching direct explicit modal anchor or the existing shared-scope dependency. It does not yet infer intended modality reliably from ordinary failure observations, resource constraints, policy evidence, speech acts or general goals. Ability, permission and possibility are not conflated; plain `Can you help me?` can remain an inquiry with unresolved pragmatic force. Additional/reduced quantities do not yet handle arbitrary unit-bearing differences, dynamic baseline changes, all comparative constructions or `no more`. Possession comparisons are bounded to exact native counts. General semantic dependency-local propagation and persistence remain outstanding; some modal projection work scans rows. No claims of production comprehension accuracy, population frequency, arbitrary natural language understanding or successful action execution follow from these tests.
+diff --git a/cemm_grounded/clarification.py b/cemm_grounded/clarification.py
+--- a/cemm_grounded/clarification.py
++++ b/cemm_grounded/clarification.py
+@@ -261,9 +261,17 @@
+                         if requirement not in item['requirements']:item['requirements'].append(requirement)
+     fallback={'can':['capable','permitted','possible'],'could':['capable','permitted','possible'],
+               'may':['permitted','possible'],'must':['obligatory','necessary']}
++    resolved=set()
++    from .grounding import modal_context_possible
++    if modal_context_possible(world):
++        _,provenance=world.projected()
++        for row in provenance.values():
++            if row['rule']!='contextual_modal_resolution':continue
++            tr=row['dependencies'][0];n=world.claims[tr][0]
++            resolved.add((world.traces[tr].input_id,n))
+     for node,input_id,step,text in source_nodes:
+         for ambiguous in atoms(node):
+-            if ambiguous.predicate!='modal_unspecified':continue
++            if ambiguous.predicate!='modal_unspecified' or (input_id,ambiguous) in resolved:continue
+             roles=dict(ambiguous.roles);surface=roles['form'];key=roles.get('shared') or digest([input_id,encode(ambiguous)])
+             # The negative member owns the shared question and its independent
+             # polarity choice. Its positive sibling uses the same sense only.
+diff --git a/cemm_grounded/core_seed.json b/cemm_grounded/core_seed.json
+--- a/cemm_grounded/core_seed.json
++++ b/cemm_grounded/core_seed.json
+@@ -2605,6 +2605,15 @@
+       "returns": "entity",
+       "grounding_required": true
+     },
++    "measured_group": {
++      "roles": {
++        "group": "entity",
++        "count": "quantity"
++      },
++      "returns_from": "group",
++      "positive_count": "count",
++      "grounding_required": true
++    },
+     "property_difference": {
+       "roles": {
+         "property": "property dimension",
+diff --git a/cemm_grounded/grounding.py b/cemm_grounded/grounding.py
+--- a/cemm_grounded/grounding.py
++++ b/cemm_grounded/grounding.py
+@@ -576,3 +576,102 @@
+         if reason:result['irrelevant'].append({**entry,'reason':reason})
+         else:result['blocking'].append(entry)
+     return result
++
++
++def modal_context_possible(world):
++    from .model import Form
++    if not world.chronological:return False
++    senses={v for vs in world.seed.get('modal_senses',{}).values() for v in vs}
++    has_open=has_anchor=False
++    for _,node,_ in world.assertions:
++        if isinstance(node,Atom) and node.predicate=='modal_unspecified':has_open=True
++        if isinstance(node,Form):
++            n=node.args[0] if node.op=='not' else node
++            if isinstance(n,Form) and n.op in senses:has_anchor=True
++        if has_open and has_anchor:return True
++    return False
++
++
++def modal_context(world, rows, at):
++    """Converge explicit native modal readings, not English verb defaults.
++
++    A direct, grounded source reading of the *same action and participants*
++    is an anchor, not evidence that an action occurred. Shared ellipsis can
++    transfer the selected sense (never polarity) to its other operand. Keep
++    competing readings open. The projection is recomputed from active sources,
++    so neither a later contradiction nor withdrawal leaves a stale choice.
++    """
++    if not world.chronological:return []
++    from .model import Form
++    from .composition import controlled_subject
++    from .relational import description_report
++    forms=world.seed.get('modal_senses',{});senses={v for vs in forms.values() for v in vs}
++    anchors={};groups={};roots=[]
++    for node,deps,_ in rows:
++        if not deps:continue
++        tr=deps[0];source=world.claims.get(tr)
++        if not source or source!=(node,False) or world.traces[tr].rule!='source_meaning':continue
++        if isinstance(node,Atom) and node.predicate=='modal_unspecified':
++            r=dict(node.roles);actor=controlled_subject(r['content'])
++            if not isinstance(actor,Ref) or actor not in world.entities or world.entities[actor].provisional:continue
++            group=r.get('shared') or (world.traces[tr].input_id,node)
++            groups.setdefault(group,{})[tr]=(node,deps)
++            continue
++        if isinstance(node,Form) and node.op in {'and','contrast'}:roots.append((node,deps));continue
++        body=node;scope=None
++        if isinstance(body,Form) and body.op=='not':scope='outer';body=body.args[0]
++        if not isinstance(body,Form) or body.op not in senses:continue
++        sense=body.op;content=body.args[0]
++        if isinstance(content,Form) and content.op=='not':
++            if scope:continue
++            scope='inner';content=content.args[0]
++        if not isinstance(content,Atom) or any(a.predicate.startswith('unresolved_') or a.predicate=='modal_unspecified' for a in atoms(content)):continue
++        actor=controlled_subject(content)
++        if not isinstance(actor,Ref) or actor not in world.entities or world.entities[actor].provisional:continue
++        anchors.setdefault(semantic_key(content),{}).setdefault((sense,scope),deps)
++    if not anchors or not groups:return []
++    out=[];resolved={}
++    for members in groups.values():
++        options=[];evidence=[];valid=True
++        for tr,(node,deps) in members.items():
++            r=dict(node.roles);licensed=set(forms.get(r['form'],()))
++            candidates={k:v for k,v in anchors.get(semantic_key(r['content']),{}).items() if k[0] in licensed}
++            # A contradictory or competing explicit reading cannot select a sense.
++            if len(candidates)>1:valid=False;break
++            if candidates:
++                choice,proof=next(iter(candidates.items()))
++                if bool(choice[1])!=bool(r.get('negated')):valid=False;break
++                options.append(choice[0]);evidence.extend(proof)
++        if not valid or len(set(options))!=1:continue
++        sense=options[0]
++        for tr,(node,deps) in members.items():
++            r=dict(node.roles)
++            if sense not in forms.get(r['form'],()):continue
++            scope=None
++            if r.get('negated'):
++                # An ellipsis shares its sense, not the scope of negation.
++                matched=anchors.get(semantic_key(r['content']),{})
++                choices=[k[1] for k in matched if k[0]==sense and k[1]]
++                if len(choices)!=1:continue
++                scope=choices[0]
++            result=Form(sense,(Form('not',(r['content'],)) if scope=='inner' else r['content'],))
++            if scope=='outer':result=Form('not',(result,))
++            if description_report(world,result,at)[0] is not True:continue
++            support=tuple(dict.fromkeys((*deps,*evidence)))
++            out.append((result,support,'contextual_modal_resolution'))
++            resolved[(world.traces[tr].input_id,node)]=(result,support)
++    # Preserve the original composition root if every modal operand converged.
++    for node,deps in roots:
++        input_id=world.traces[deps[0]].input_id
++        holes={a for a in atoms(node) if a.predicate=='modal_unspecified'}
++        if not holes or any((input_id,a) not in resolved for a in holes):continue
++        def replace(n):
++            if isinstance(n,Atom):
++                if (input_id,n) in resolved:return resolved[(input_id,n)][0]
++                from .model import atom
++                return atom(n.predicate,**{k:replace(v) for k,v in n.roles})
++            if isinstance(n,Form):return Form(n.op,tuple(replace(v) for v in n.args),n.var,replace(n.domain))
++            return n
++        support=tuple(dict.fromkeys((*deps,*(tr for a in sorted(holes,key=repr) for tr in resolved[(input_id,a)][1]))))
++        out.append((replace(node),support,'contextual_modal_composition'))
++    return out
+diff --git a/cemm_grounded/inspection.py b/cemm_grounded/inspection.py
+--- a/cemm_grounded/inspection.py
++++ b/cemm_grounded/inspection.py
+@@ -30,7 +30,7 @@
+         for f in (frame,*alternate_frames(seed,surface,frame)):add(surface,'relation',f)
+     for spec in seed.get('complement_operators',{}).values():
+         for surface in spec['forms']:add(surface,'operator',{'relation':spec['relation'],'content':spec['content']})
+-    for table,role in [('properties','property'),('nominal_modifiers','modifier'),('nominal_resource_modifiers','modifier'),('classification_examples','classification'),('example_qualifiers','qualifier'),('qualitative_verbs','change'),('comparatives','comparison'),('phase_descriptors','phase'),('activity_forms','activity'),('numbers','number'),('quantity_surfaces','unit'),('quantity_scales','scale'),('intent_forms','intent'),('modal_forms','modality'),('predicate_phrases','surface_relation'),('relative_temporal_adverbs','qualifier')]:
++    for table,role in [('properties','property'),('nominal_modifiers','modifier'),('nominal_resource_modifiers','modifier'),('classification_examples','classification'),('example_qualifiers','qualifier'),('qualitative_verbs','change'),('comparatives','comparison'),('phase_descriptors','phase'),('activity_forms','activity'),('numbers','number'),('quantity_surfaces','unit'),('quantity_scales','scale'),('group_descriptors','quantity_operator'),('intent_forms','intent'),('modal_forms','modality'),('predicate_phrases','surface_relation'),('relative_temporal_adverbs','qualifier')]:
+         data=seed.get(table,{})
+         for surface in data:add(surface,role,data[surface] if isinstance(data,dict) else surface)
+     for surface,power in seed.get('algebraic_forms',{}).get('powers',{}).items():add(surface,'numeric_operator',{'operation':'pow','exponent':power})
+diff --git a/cemm_grounded/language.py b/cemm_grounded/language.py
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -511,6 +511,14 @@
+                 content=self.pred(bearer,['is']+tail[i+2:],text,query,True)
+                 from .transitions import state_rows
+                 if state_rows(content) is not None:return atom('goal',owner=s,content=content)
++            # A relative resource nominal is a desired possession/availability,
++            # not an actual possession or an invented resource instance.
++            from .relational import descriptor
++            described=descriptor(self,tail,text,query)
++            if isinstance(described,Atom) and described.predicate in {'described_group','measured_group'}:
++                group=dict(described.roles).get('group',described)
++                if dict(group.roles).get('quantity') in {Ref('additional','quantity'),Ref('reduced','quantity')}:
++                    return atom('goal',owner=s,content=atom('has',subject=s,object=described))
+             raise Gap('goal_content_unresolved')
+         # Coordinated transitive verbs can share one explicit final object.
+         # The same frame contracts license this inside assertions and scopes.
+@@ -675,6 +683,18 @@
+             if tail[0].lower()=='not':return Form('not',(self.pred(s,[head]+tail[1:],text,query,True),))
+             if tail[0].lower() in self.w.seed.get('passive_forms',()) or tail[0].lower() in self.w.seed['completed_forms']:
+                 return Form('perfect',(self.pred(s,tail,text,query,True),))
++            relative=self.w.seed.get('group_descriptors',{}).get(tail[0].lower(),{})
++            than=[i for i,w in enumerate(tail) if w.lower()=='than']
++            if relative.get('comparison') and than:
++                if len(than)!=1 or not 1<than[0]<len(tail)-1:raise Gap('relative_quantity_baseline_unresolved')
++                from .relational import descriptor,bind
++                i=than[0];group=descriptor(self,tail[:i],text,query)
++                if not isinstance(group,Atom) or group.predicate!='described_group':raise Gap('relative_quantity_operand_unresolved')
++                kind=dict(group.roles)['kind']
++                other=self.np(tail[i+1:],text,query=query,allow_new=False)
++                left=bind(self.w,Ref('amount','kind'),atom('possessed',subject=kind,owner=s),relation='property_of')
++                right=bind(self.w,Ref('amount','kind'),atom('possessed',subject=kind,owner=other),relation='property_of')
++                return atom('ordered_comparison',left=left,right=right,order=Ref(relative['comparison'],'order'))
+             # A declared quantitative property is a state operand, not a
+             # possessed object or count of items. The native dimension table
+             # determines admissible units independently of the surface form.
+diff --git a/cemm_grounded/language_en.json b/cemm_grounded/language_en.json
+--- a/cemm_grounded/language_en.json
++++ b/cemm_grounded/language_en.json
+@@ -396,6 +396,7 @@
+     "software",
+     "help",
+     "support",
++    "time",
+     "money",
+     "sunlight",
+     "sugar",
+@@ -1354,7 +1355,21 @@
+     "more": {
+       "quantity": "additional",
+       "distinction": "unspecified",
+-      "plural_only": true
++      "comparison": "greater",
++      "countable": true,
++      "mass": true
++    },
++    "fewer": {
++      "quantity": "reduced",
++      "distinction": "unspecified",
++      "comparison": "less",
++      "countable": true
++    },
++    "less": {
++      "quantity": "reduced",
++      "distinction": "unspecified",
++      "comparison": "less",
++      "mass": true
+     },
+     "different": {
+       "quantity": "plural",
+diff --git a/cemm_grounded/relational.py b/cemm_grounded/relational.py
+--- a/cemm_grounded/relational.py
++++ b/cemm_grounded/relational.py
+@@ -12,11 +12,21 @@
+     if low[0] in {'a','an','the'}:words=words[1:];low=low[1:]
+     if not low:return None
+     from .world import Gap
+-    if low[0] in g.w.seed.get('group_descriptors',{}):
+-        spec=g.w.seed['group_descriptors'][low[0]]
+-        if spec.get('plural_only') and (len(low)<2 or g.nominal_head(low[-1])==low[-1]):return None
+-        kind=g.np(words[1:],text,query=query,concept=True,as_kind=True,allow_new=False)
+-        return atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
++    descriptors=g.w.seed.get('group_descriptors',{})
++    amount=g.number(low[0]) if len(low)>2 and low[1] in descriptors and descriptors[low[1]].get('comparison') else None
++    i=1 if amount is not None else 0
++    if low[i] in descriptors:
++        spec=descriptors[low[i]];noun=low[i+1:]
++        if not noun:return None
++        plural=g.nominal_head(noun[-1])!=noun[-1]
++        mass=' '.join(noun) in g.w.seed.get('mass_nouns',())
++        if spec.get('comparison'):
++            if not (plural and spec.get('countable') or mass and spec.get('mass')):raise Gap('relative_quantity_domain_unresolved')
++            if amount is not None and (not plural or amount<=0):raise Gap('relative_count_requires_positive_integer')
++        elif spec.get('plural_only') and not plural:return None
++        kind=g.np(words[i+1:],text,query=query,concept=True,as_kind=True,allow_new=False)
++        group=atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
++        return atom('measured_group',group=group,count=Number(amount)) if amount is not None else group
+     specs=g.w.seed.get('relational_descriptors',{})
+     chosen=None;prefix=[]
+     for i in range(min(3,len(low))):
+@@ -262,6 +272,10 @@
+             invalid|=state is False
+             missing.append({'role':'interval','expected':'ordered dimensionally compatible quantity bounds',
+                             'status':'incompatible' if state is False else 'unknown'})
++    if spec.get('positive_count'):
++        count=roles[spec['positive_count']]
++        if not isinstance(count,Number) or count.unit or count.value.denominator!=1 or count.value<=0:
++            invalid=True;missing.append({'role':spec['positive_count'],'expected':'positive integer count','status':'incompatible'})
+     if spec.get('numeric_power'):
+         exponent=roles['right']
+         if not isinstance(exponent,Number) or exponent.unit or exponent.value.denominator!=1 or not 1<=exponent.value<=8:
+@@ -688,3 +702,43 @@
+     subject=g.np(actor,text,query=query,as_kind=True)
+     if not isinstance(subject,Ref) or subject.sort!='kind':raise Gap('activity_bearer_unresolved')
+     return bind(g.w,head,atom('activity',kind=Ref(activity,'kind'),subject=subject,aspect=Ref(aspect,'aspect')),relation='property_of')
++
++
++def counted_comparison(node, roots, provenance):
++    """Query-local computation on explicitly attested owned counts.
++
++    Resolve exactly the two requested operands. Conflicting counts remain
++    unresolved; do not generate all pairwise comparisons or count witnesses.
++    """
++    body=node.args[0] if isinstance(node,Form) and node.op=='not' else node
++    if not isinstance(body,Atom) or body.predicate!='ordered_comparison':return None
++    roles=dict(body.roles)
++    if set(roles)!={'left','right','order'} or roles['order'] not in {Ref('greater','order'),Ref('less','order')}:return None
++    addresses=[]
++    for name in ('left','right'):
++        operand=roles[name]
++        if not isinstance(operand,Atom) or operand.predicate!='property_of':return None
++        r=dict(operand.roles);owned=r.get('subject')
++        if r.get('property')!=Ref('amount','kind') or not isinstance(owned,Atom) or owned.predicate!='possessed':return None
++        r=dict(owned.roles);owner,kind=r.get('owner'),r.get('subject')
++        if not isinstance(owner,Ref) or owner.sort!='entity' or not isinstance(kind,Ref) or kind.sort!='kind':return None
++        addresses.append((owner,kind))
++    if addresses[0][1]!=addresses[1][1]:return None
++    positives={k:{} for k in addresses};negatives={k:set() for k in addresses}
++    for root in roots:
++        n=root.node;negative=isinstance(n,Form) and n.op=='not';n=n.args[0] if negative else n
++        if not isinstance(n,Atom) or n.predicate!='count':continue
++        r=dict(n.roles);key=(r.get('subject'),r.get('object'));count=r.get('count')
++        if key not in positives or not isinstance(count,Number) or count.unit or count.value.denominator!=1 or count.value<0:continue
++        if negative:negatives[key].add(count)
++        else:positives[key].setdefault(count,provenance[root.id]['dependencies'])
++    values=[];deps=[]
++    for key in addresses:
++        if len(positives[key])!=1:return None
++        count,proof=next(iter(positives[key].items()))
++        if count in negatives[key]:return None
++        values.append(count);deps.extend(proof)
++    from .computation import evaluate
++    op='gt' if roles['order'].name=='greater' else 'lt'
++    holds=evaluate(atom('compute:'+op,left=values[0],right=values[1]))
++    return (body if holds else Form('not',(body,))),tuple(dict.fromkeys(deps))
+diff --git a/cemm_grounded/session.py b/cemm_grounded/session.py
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/51'
++    PROFILE = 'grounded-episode/52'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+diff --git a/cemm_grounded/world.py b/cemm_grounded/world.py
+--- a/cemm_grounded/world.py
++++ b/cemm_grounded/world.py
+@@ -715,6 +715,9 @@
+                    for part in frame_projections(self.seed,node))
+         from .relational import validate_projection
+         out=validate_projection(self,out,at)
++        from .grounding import modal_context,modal_context_possible
++        if modal_context_possible(self):
++            out=list(out);out.extend(modal_context(self,out,at))
+         from itertools import chain
+         from .concepts import retained_sources
+         from .relational import owned_description_rows
+@@ -759,6 +762,12 @@
+         if not checked['valid']:
+             return {'status':'unknown','complete':False,'proof_verified':False,'transition_audit':checked,'query':encode(node),'gaps':list(self.gaps),'at':self.step if at is None else at}
+         roots,prov=self.projected(at)
++        from .relational import counted_comparison
++        compared=counted_comparison(node,roots,prov)
++        if compared:
++            result,deps=compared;key=f'computed_quantity:{self.step if at is None else at}'
++            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
++            prov[key]={'rule':'owned_count_computation','dependencies':deps}
+         r=Reasoner(roots,max_work=16000); a=r.query(node)
+         ids=[x['id'] for x in a.evidence]
+         def underspecified(n):
+diff --git a/evaluation/modal_quantity52.py b/evaluation/modal_quantity52.py
+new file mode 100644
+--- /dev/null
++++ b/evaluation/modal_quantity52.py
+@@ -0,0 +1,49 @@
++"""Matched development diagnostic for native modal context and relative quantities.
++Run against either M51 or M52 with PYTHONPATH pointing to the selected runtime.
++All positive obligations and foils are declared independently of decoded roots.
++"""
++import json,sys
++from pathlib import Path
++from cemm_grounded import Engine,Ref,Form,Number,atom
++from cemm_grounded.model import encode
++
++K=lambda n:Ref(n,'kind')
++F=lambda op,*args:Form(op,args)
++A=lambda p,s,o:atom(p,subject=s,object=o)
++
++def group(k,d='additional'):
++    return atom('described_group',kind=K(k),quantity=Ref(d,'quantity'),distinction=Ref('unspecified','distinction'))
++
++def owned(k,s):return atom('property_of',property=K('amount'),subject=atom('possessed',subject=K(k),owner=s))
++def comparison(k,s,h,order):return atom('ordered_comparison',left=owned(k,s),right=owned(k,h),order=Ref(order,'order'))
++
++CASES=[
++ ('modal_context_before','I am not able to send emails. I can receive emails but not send them.',lambda s,h:F('capable',A('receive',s,K('email'))),lambda s,h:F('permitted',A('receive',s,K('email')))),
++ ('modal_context_after','I can receive emails but not send them. I am not able to send emails.',lambda s,h:F('capable',A('receive',s,K('email'))),lambda s,h:A('receive',s,K('email'))),
++ ('permission_context','I am not allowed to send emails. I can receive emails but not send them.',lambda s,h:F('permitted',A('receive',s,K('email'))),lambda s,h:F('capable',A('receive',s,K('email')))),
++ ('ordinary_plural_request','Please provide more messages.',lambda s,h:F('request',A('provide',h,group('message'))),lambda s,h:A('provide',h,group('message'))),
++ ('mass_request','Please provide more water.',lambda s,h:F('request',A('provide',h,group('water'))),lambda s,h:A('provide',h,group('water'))),
++ ('polite_information_request','Can you please provide more information?',lambda s,h:F('request',A('provide',h,group('information'))),lambda s,h:A('provide',h,group('information'))),
++ ('exact_additional_count','Please provide two more messages.',lambda s,h:F('request',A('provide',h,atom('measured_group',group=group('message'),count=Number(2)))),lambda s,h:F('request',A('provide',h,atom('measured_group',group=group('message'),count=Number(3))))),
++ ('reduced_count','Please provide fewer messages.',lambda s,h:F('request',A('provide',h,group('message','reduced'))),lambda s,h:F('request',A('provide',h,group('message')))),
++ ('reduced_mass','Please provide less water.',lambda s,h:F('request',A('provide',h,group('water','reduced'))),lambda s,h:F('request',A('provide',h,group('water')))),
++ ('time_goal','I need more time.',lambda s,h:atom('goal',owner=s,content=A('has',s,group('time'))),lambda s,h:A('has',s,group('time'))),
++ ('help_goal','I need more help.',lambda s,h:atom('goal',owner=s,content=A('has',s,group('help'))),lambda s,h:A('has',s,group('help'))),
++ ('relative_possession','I have more messages than you.',lambda s,h:comparison('message',s,h,'greater'),lambda s,h:comparison('message',s,h,'less')),
++ ('relative_mass','I have less water than you.',lambda s,h:comparison('water',s,h,'less'),lambda s,h:comparison('water',s,h,'greater')),
++ ('derived_count_comparison','I have three messages. You have two messages.',lambda s,h:comparison('message',s,h,'greater'),lambda s,h:comparison('message',s,h,'less')),
++]
++
++out=[]
++for label,text,gold,foil in CASES:
++    with Engine(chronological=True,diagnostics=False) as e:
++        e.read(text,speaker='customer',addressee='helper');s,h=e.w.speaker,e.w.addressee
++        if not isinstance(s,Ref) or not isinstance(h,Ref):
++            a=b={'status':'unmapped_identity'};verified=incorrect=False
++        else:
++            a=e.ask_meaning(gold(s,h));b=e.ask_meaning(foil(s,h));verified=a['status']=='supported' and e.verify(a)
++            incorrect=b['status'] in ('supported','conflict') and e.verify_support(b)
++        out.append({'case':label,'text':text,'verified':verified,'incorrect_foil':incorrect,'answer':a,'foil':b,'questions':e.clarifications(),'events':len(e.w.events)})
++        print(label,verified,incorrect)
++result={'verified':sum(r['verified'] for r in out),'total':len(out),'incorrect_foils':sum(r['incorrect_foil'] for r in out),'events':sum(r['events'] for r in out),'cases':out}
++Path(sys.argv[1]).write_text(json.dumps(result,indent=2,ensure_ascii=False));print({k:v for k,v in result.items() if k!='cases'})
+diff --git a/tests/test_modal_quantity52.py b/tests/test_modal_quantity52.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_modal_quantity52.py
+@@ -0,0 +1,132 @@
++"""M52 native modality convergence and relative quantities."""
++import tempfile,unittest
++from pathlib import Path
++from cemm_grounded import Engine,Ref,Form,Number,atom
++from cemm_grounded.audit import verify_transitions
++from cemm_grounded.relational import report
++
++K=lambda name:Ref(name,'kind')
++F=lambda op,*args:Form(op,args)
++
++def turn(e,text,speaker='customer',addressee='helper'):
++    return e.read(text,speaker=speaker,addressee=addressee)
++
++def supported(e,node):
++    answer=e.ask_meaning(node)
++    return answer['status']=='supported' and e.verify(answer)
++
++def group(k,q='additional'):
++    return atom('described_group',kind=K(k),quantity=Ref(q,'quantity'),distinction=Ref('unspecified','distinction'))
++
++def action(p,s,o):return atom(p,subject=s,object=o)
++
++def modal_questions(e):return [q for q in e.clarifications() if q['kind']=='modality']
++
++def contextual(e):
++    roots,prov=e.w.projected()
++    return [(r.node,prov[r.id]) for r in roots if prov[r.id]['rule']=='contextual_modal_resolution']
++
++class ModalQuantity52(unittest.TestCase):
++    def test_shared_native_modality_converges_in_either_order(self):
++        for sentences in [('I am not able to send emails.','I can receive emails but not send them.'),('I can receive emails but not send them.','I am not able to send emails.')]:
++            with self.subTest(sentences=sentences),Engine(chronological=True,diagnostics=False) as e:
++                for text in sentences:turn(e,text)
++                receive=action('receive',e.w.speaker,K('email'));send=action('send',e.w.speaker,K('email'))
++                yes=F('capable',receive);no=F('not',F('capable',send))
++                self.assertTrue(supported(e,yes));self.assertTrue(supported(e,no));self.assertEqual(len(contextual(e)),2)
++                p=e.ask_meaning(yes);self.assertTrue(any(row['rule']=='contextual_modal_resolution' for row in p['projection'].values()))
++                self.assertTrue(set(sentences)<=set(row['text'] for row in p['trace'].values()))
++                self.assertFalse(modal_questions(e));self.assertFalse(supported(e,F('permitted',receive)))
++                self.assertFalse(supported(e,receive));self.assertFalse(supported(e,send));self.assertFalse(e.w.events)
++                self.assertTrue(verify_transitions(e.w)['valid'])
++    def test_permission_is_not_ability_and_shared_scope_is_preserved(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'I am not allowed to send emails. I can receive emails but not send them.')
++            receive=action('receive',e.w.speaker,K('email'));send=action('send',e.w.speaker,K('email'))
++            self.assertTrue(supported(e,F('permitted',receive)));self.assertTrue(supported(e,F('not',F('permitted',send))))
++            self.assertFalse(supported(e,F('capable',receive)));self.assertFalse(modal_questions(e));self.assertFalse(e.w.events)
++            roots,prov=e.w.projected();root=next(r.node for r in roots if prov[r.id]['rule']=='contextual_modal_composition')
++            self.assertTrue(supported(e,root))
++    def test_conflicting_or_competing_modal_context_reopens(self):
++        for other in ['I am allowed to send emails.','I am able to send emails.']:
++            with self.subTest(other=other),Engine(chronological=True,diagnostics=False) as e:
++                turn(e,'I am not able to send emails. I can receive emails but not send them.')
++                q=F('capable',action('receive',e.w.speaker,K('email')));self.assertTrue(supported(e,q))
++                turn(e,other);self.assertFalse(supported(e,q));self.assertTrue(modal_questions(e));self.assertFalse(contextual(e))
++    def test_reopen_withdraw_and_historical_cutoff(self):
++        with tempfile.TemporaryDirectory() as folder:
++            db=Path(folder)/'episode.db'
++            with Engine(db,chronological=True,diagnostics=False) as e:
++                turn(e,'I can receive emails but not send them.');q=F('capable',action('receive',e.w.speaker,K('email')))
++                self.assertFalse(supported(e,q));turn(e,'I am not able to send emails.');self.assertTrue(supported(e,q))
++                self.assertEqual(e.ask_meaning(q,at=1)['status'],'unknown')
++            with Engine(db,diagnostics=False) as e:
++                self.assertTrue(supported(e,q));e.withdraw(2);self.assertFalse(supported(e,q));self.assertEqual(len(modal_questions(e)),1)
++    def test_context_must_be_about_same_participants_and_positive_source(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'I am not able to send emails.',speaker='helper',addressee='customer')
++            turn(e,'I can receive emails but not send them.')
++            self.assertFalse(contextual(e));self.assertEqual(len(modal_questions(e)),1)
++            self.assertFalse(supported(e,F('capable',action('receive',e.w.speaker,K('email')))))
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'If I am not able to send emails, I check my computer.')
++            turn(e,'I can receive emails but not send them.')
++            self.assertFalse(contextual(e));self.assertTrue(modal_questions(e))
++    def test_independent_modals_do_not_share_and_negation_requires_scope_evidence(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'I am not able to send emails. I can receive emails but I cannot send them.')
++            self.assertEqual(len(contextual(e)),1);self.assertEqual(len(modal_questions(e)),1)
++            self.assertFalse(supported(e,F('capable',action('receive',e.w.speaker,K('email')))))
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'I am able to receive emails. I can receive emails but not send them.')
++            self.assertEqual(len(contextual(e)),1);self.assertEqual(len(modal_questions(e)),1)
++            self.assertFalse(supported(e,F('not',F('capable',action('send',e.w.speaker,K('email'))))))
++    def test_mass_and_count_relative_requests(self):
++        for text,k,d in [('Can you please provide more information?','information','additional'),('Please provide more water.','water','additional'),('Please provide more messages.','message','additional'),('Please provide fewer messages.','message','reduced'),('Please provide less water.','water','reduced')]:
++            with self.subTest(text=text),Engine(chronological=True,diagnostics=False) as e:
++                turn(e,text);a=action('provide',e.w.addressee,group(k,d))
++                self.assertTrue(supported(e,F('request',a)));self.assertFalse(supported(e,a));self.assertFalse(e.w.events)
++                self.assertFalse(e.clarifications())
++                self.assertFalse(supported(e,F('request',action('provide',e.w.addressee,group(k,'reduced' if d=='additional' else 'additional')))))
++    def test_measured_relative_count_and_contract(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'Please provide two more messages.');g=group('message');m=atom('measured_group',group=g,count=Number(2));q=F('request',action('provide',e.w.addressee,m))
++            self.assertTrue(supported(e,q));self.assertFalse(e.w.events)
++            for number in (Number(0),Number(-2),Number('3/2'),Number(2,'L')):
++                bad=atom('measured_group',group=g,count=number);self.assertIs(report(e.w,bad)[0],False)
++                self.assertFalse(supported(e,F('request',action('provide',e.w.addressee,bad))))
++            self.assertFalse(supported(e,F('request',action('provide',e.w.addressee,atom('measured_group',group=g,count=Number(3))))))
++    def test_nominal_resource_goal_is_not_actual_possession(self):
++        for text,k in [('I need more time.','time'),('I want more water.','water'),('I need more help.','help')]:
++            with self.subTest(text=text),Engine(chronological=True,diagnostics=False) as e:
++                turn(e,text);has=action('has',e.w.speaker,group(k));q=atom('goal',owner=e.w.speaker,content=has)
++                self.assertTrue(supported(e,q));self.assertFalse(supported(e,has));self.assertFalse(e.w.events or e.w.history)
++    def test_explicit_baseline_is_an_owned_amount_comparison_not_a_count(self):
++        for text,k,order in [('I have more messages than you.','message','greater'),('I have fewer messages than you.','message','less'),('I have more water than you.','water','greater')]:
++            with self.subTest(text=text),Engine(chronological=True,diagnostics=False) as e:
++                turn(e,text)
++                def owned(who):return atom('property_of',property=K('amount'),subject=atom('possessed',subject=K(k),owner=who))
++                l,r=owned(e.w.speaker),owned(e.w.addressee);q=atom('ordered_comparison',left=l,right=r,order=Ref(order,'order'))
++                self.assertTrue(supported(e,q));self.assertFalse(supported(e,atom('ordered_comparison',left=l,right=r,order=Ref('less' if order=='greater' else 'greater','order'))))
++                self.assertFalse(supported(e,atom('count',subject=e.w.speaker,object=K(k),count=Number(2))));self.assertFalse(e.w.events)
++    def test_exact_count_comparison_is_computed_and_replay_verified(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'I have three messages. You have two messages.')
++            yes=e.ask('Do I have more messages than you?');no=e.ask('Do I have fewer messages than you?')
++            self.assertEqual(yes['status'],'supported');self.assertTrue(e.verify(yes))
++            self.assertEqual(no['status'],'denied');self.assertTrue(e.verify(no))
++            self.assertTrue(any(p['rule']=='owned_count_computation' for p in yes['projection'].values()))
++            self.assertEqual(len({t['input'] for t in yes['trace'].values()}),2)
++            tampered={**yes,'status':'denied'};self.assertFalse(e.verify(tampered))
++            turn(e,'I have one message.');self.assertEqual(e.ask('Do I have more messages than you?')['status'],'unknown')
++            e.withdraw(3);self.assertEqual(e.ask('Do I have more messages than you?')['status'],'supported')
++            e.withdraw(2);self.assertEqual(e.ask('Do I have more messages than you?')['status'],'unknown')
++            self.assertFalse(e.w.events)
++
++    def test_incompatible_quantity_stays_open(self):
++        for text in ['Please provide fewer water.','Please provide two more water.','Please provide zero more messages.']:
++            with self.subTest(text=text),Engine(chronological=True,diagnostics=False) as e:
++                turn(e,text);self.assertTrue(e.w.gaps);self.assertFalse(e.w.events)
++                self.assertFalse(any(isinstance(n,Form) and n.op=='request' for n,_ in e.w.claims.values()))
++
++if __name__=='__main__':unittest.main()

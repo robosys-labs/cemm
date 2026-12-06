@@ -556,6 +556,11 @@ class World:
 
     def values(self, ref, slot, at=None, *, phase=None, before=False):
         at=self.step if at is None else at
+        if self.chronological and isinstance(slot, str) and slot.startswith('count/'):
+            from .collections import count_versions
+            through = (at, float('inf') if phase is None else phase)
+            versions = count_versions(self, ref, slot, through, before=phase is not None and before)
+            return next(reversed(versions.values()))
         rows=[(t,v,tr) for t,v,tr in self.history.get((ref,slot),[]) if t<=at]
         def position(row):return row[0],self.traces[row[-1]].phase
         def in_scope(row):return position(row)<(at,phase) if before else position(row)<=(at,phase)
@@ -774,10 +779,11 @@ class World:
         for t,node,tr in self.assertions:
             if t>at:continue
             signed = node.args[0] if isinstance(node, Form) and node.op == 'not' else node
-            if isinstance(signed, Atom) and signed.predicate == 'measure_constraint':
-                from .measurements import current_constraint
-                if not current_constraint(self, signed, t, at):
-                    continue
+            from .measurements import discrete_order_constraint, current_constraint, count_order_equivalent
+            measured_order = discrete_order_constraint(self, signed)
+            measure = signed if isinstance(signed, Atom) and signed.predicate == 'measure_constraint' else measured_order
+            if measure is not None and not current_constraint(self, measure, t, at, phase=self.traces[tr].phase):
+                continue
             if tr in self.compositions and isinstance(node,Form) and node.op=='and':
                 from .situations import positive_link_components
                 out.extend((part,(tr,),'positive_situation_component') for part in positive_link_components(node))
@@ -800,7 +806,12 @@ class World:
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
             if any(ref not in recovered_deps for ref in refs):continue
             for ref in refs:dependencies.extend(recovered_deps[ref])
-            out.append((node,tuple(dict.fromkeys(dependencies)),rule))
+            deps = tuple(dict.fromkeys(dependencies))
+            out.append((node,deps,rule))
+            if measure is not None:
+                alternate = measured_order if measured_order is not None else count_order_equivalent(self, measure)
+                if alternate is not None:
+                    out.append((alternate if signed is node else negate(alternate), deps, 'equivalent_count_order'))
         for (ref,slot) in self.history:
             values=self.values(ref,slot,at)
             for value,tr in values:
@@ -990,10 +1001,24 @@ class World:
         r=Reasoner(roots,max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS); a=r.query(node)
 =======
         roots,prov=self.projected(at, query=node)
-        from .measurements import resolution
-        result, pending = resolution(self, node, self.step if at is None else at)
+        from .measurements import resolution, discrete_order_constraint, check_comparison
+        from .relational import counted_comparison
+        compared = counted_comparison(node, roots, prov, seed=self.seed)
+        cutoff = self.step if at is None else at
+        result, pending = resolution(self, node, cutoff)
+        positive = node.args[0] if isinstance(node,Form) and node.op == 'not' else node
+        order = discrete_order_constraint(self, positive)
+        if order is not None:
+            derived, issue = check_comparison(self, order, cutoff)
+            if issue:
+                pending = issue
+            if derived and compared is None:
+                conclusion, deps, rule = derived
+                if any(isinstance(self.claims[t][0], Atom)
+                       and self.claims[t][0].predicate in {'measure_constraint','ordered_comparison'}
+                       for t in deps if t in self.claims):
+                    result = (positive if conclusion == order else negate(positive), deps, rule)
         if isinstance(node, Atom) and node.predicate == 'measure_constraint':
-            from .measurements import check_comparison
             result, pending = check_comparison(self, node, self.step if at is None else at)
         if result is not None:
             conclusion, deps, rule = result
@@ -1005,9 +1030,24 @@ class World:
                     'query':encode(node), 'measurement':pending, 'transition_audit':checked,
                     'gaps':list(self.gaps), 'at':self.step if at is None else at}
 <<<<<<< HEAD:nucleus/world.py
+<<<<<<< HEAD:nucleus/world.py
         r=Reasoner(roots,max_work=16000); a=r.query(node)
 >>>>>>> 8ec6f8d6 (Compare grounded counts and retain transfers of unknown size):cemm_grounded/world.py
 =======
+=======
+        if compared:
+            result,deps=compared;key=f'computed_quantity:{self.step if at is None else at}'
+            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+            prov[key]={'rule':'owned_count_computation','dependencies':deps}
+        from .relational import contextual_prerequisites,repetition_evidence
+        derived=contextual_prerequisites(self,node,roots,prov,self.step if at is None else at)
+        repeat=repetition_evidence(self,node,roots,prov,self.step if at is None else at)
+        if repeat:derived.append(repeat)
+        for result,deps,rule in derived:
+            key=f'computed_context:{len(roots)}'
+            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+            prov[key]={'rule':rule,'dependencies':deps}
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/world.py
         selected_roots = literal_query_roots(roots, node)
         r = Reasoner(selected_roots, max_work=16000)
         a = r.query(node)

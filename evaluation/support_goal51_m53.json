@@ -1,0 +1,1567 @@
+{
+  "profile": "grounded-episode/53",
+  "semantic": [
+    {
+      "case": "method with described password",
+      "positive": {
+        "meaning": {
+          "type": "Atom",
+          "predicate": "inquiry",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "reset",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Atom",
+                                "predicate": "possessed",
+                                "roles": [
+                                  [
+                                    "owner",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u1r1:s1:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "password",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u1r1:s1:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation_link",
+                    "roles": [
+                      [
+                        "facet",
+                        "how"
+                      ],
+                      [
+                        "kind",
+                        {
+                          "type": "Var",
+                          "name": "relation",
+                          "sort": "text"
+                        }
+                      ],
+                      [
+                        "source",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "target",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Var",
+                          "name": "answer",
+                          "sort": "meaning"
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@related_mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            [
+              "owner",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "status": "supported",
+        "verified": true,
+        "proof_verified": true,
+        "source": true
+      },
+      "foils": [
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "reset",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "possessed",
+                  "roles": [
+                    [
+                      "owner",
+                      {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "password",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "inquiry",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Form",
+                  "op": "and",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "situation",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "reset",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Atom",
+                                  "predicate": "possessed",
+                                  "roles": [
+                                    [
+                                      "owner",
+                                      {
+                                        "type": "Ref",
+                                        "name": "scene:u1r1:s1:e1",
+                                        "sort": "entity"
+                                      }
+                                    ],
+                                    [
+                                      "subject",
+                                      {
+                                        "type": "Ref",
+                                        "name": "password",
+                                        "sort": "kind"
+                                      }
+                                    ]
+                                  ]
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "scene:u1r1:s1:e1",
+                                  "sort": "entity"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "id",
+                          {
+                            "type": "Var",
+                            "name": "@situation",
+                            "sort": "any"
+                          }
+                        ],
+                        [
+                          "mode",
+                          {
+                            "type": "Var",
+                            "name": "@mode",
+                            "sort": "text"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "situation_link",
+                      "roles": [
+                        [
+                          "facet",
+                          "why"
+                        ],
+                        [
+                          "kind",
+                          {
+                            "type": "Var",
+                            "name": "relation",
+                            "sort": "text"
+                          }
+                        ],
+                        [
+                          "source",
+                          {
+                            "type": "Var",
+                            "name": "@related",
+                            "sort": "any"
+                          }
+                        ],
+                        [
+                          "target",
+                          {
+                            "type": "Var",
+                            "name": "@situation",
+                            "sort": "any"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "situation",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Var",
+                            "name": "answer",
+                            "sort": "meaning"
+                          }
+                        ],
+                        [
+                          "id",
+                          {
+                            "type": "Var",
+                            "name": "@related",
+                            "sort": "any"
+                          }
+                        ],
+                        [
+                          "mode",
+                          {
+                            "type": "Var",
+                            "name": "@related_mode",
+                            "sort": "text"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              [
+                "owner",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        }
+      ],
+      "passed": true,
+      "assessment": "no_detected_gap"
+    },
+    {
+      "case": "method with known password",
+      "positive": {
+        "meaning": {
+          "type": "Atom",
+          "predicate": "inquiry",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "reset",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u2r1:s2:e1",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u1r1:s1:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation_link",
+                    "roles": [
+                      [
+                        "facet",
+                        "how"
+                      ],
+                      [
+                        "kind",
+                        {
+                          "type": "Var",
+                          "name": "relation",
+                          "sort": "text"
+                        }
+                      ],
+                      [
+                        "source",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "target",
+                        {
+                          "type": "Var",
+                          "name": "@situation",
+                          "sort": "any"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "situation",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Var",
+                          "name": "answer",
+                          "sort": "meaning"
+                        }
+                      ],
+                      [
+                        "id",
+                        {
+                          "type": "Var",
+                          "name": "@related",
+                          "sort": "any"
+                        }
+                      ],
+                      [
+                        "mode",
+                        {
+                          "type": "Var",
+                          "name": "@related_mode",
+                          "sort": "text"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            [
+              "owner",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "status": "supported",
+        "verified": true,
+        "proof_verified": true,
+        "source": true
+      },
+      "foils": [
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "reset",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:u2r1:s2:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "inquiry",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Form",
+                  "op": "and",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "situation",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "reset",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Ref",
+                                  "name": "scene:u2r1:s2:e1",
+                                  "sort": "entity"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "scene:u1r1:s1:e1",
+                                  "sort": "entity"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "id",
+                          {
+                            "type": "Var",
+                            "name": "@situation",
+                            "sort": "any"
+                          }
+                        ],
+                        [
+                          "mode",
+                          {
+                            "type": "Var",
+                            "name": "@mode",
+                            "sort": "text"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "situation_link",
+                      "roles": [
+                        [
+                          "facet",
+                          "why"
+                        ],
+                        [
+                          "kind",
+                          {
+                            "type": "Var",
+                            "name": "relation",
+                            "sort": "text"
+                          }
+                        ],
+                        [
+                          "source",
+                          {
+                            "type": "Var",
+                            "name": "@related",
+                            "sort": "any"
+                          }
+                        ],
+                        [
+                          "target",
+                          {
+                            "type": "Var",
+                            "name": "@situation",
+                            "sort": "any"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "situation",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Var",
+                            "name": "answer",
+                            "sort": "meaning"
+                          }
+                        ],
+                        [
+                          "id",
+                          {
+                            "type": "Var",
+                            "name": "@related",
+                            "sort": "any"
+                          }
+                        ],
+                        [
+                          "mode",
+                          {
+                            "type": "Var",
+                            "name": "@related_mode",
+                            "sort": "text"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              [
+                "owner",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e1",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        }
+      ],
+      "passed": true,
+      "assessment": "no_detected_gap"
+    },
+    {
+      "case": "Could you please provide more details?",
+      "positive": {
+        "meaning": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "provide",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Atom",
+                    "predicate": "described_group",
+                    "roles": [
+                      [
+                        "distinction",
+                        {
+                          "type": "Ref",
+                          "name": "unspecified",
+                          "sort": "distinction"
+                        }
+                      ],
+                      [
+                        "kind",
+                        {
+                          "type": "Ref",
+                          "name": "detail",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "quantity",
+                        {
+                          "type": "Ref",
+                          "name": "additional",
+                          "sort": "quantity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e2",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "status": "supported",
+        "verified": true,
+        "proof_verified": true,
+        "source": true
+      },
+      "foils": [
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "provide",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "described_group",
+                  "roles": [
+                    [
+                      "distinction",
+                      {
+                        "type": "Ref",
+                        "name": "unspecified",
+                        "sort": "distinction"
+                      }
+                    ],
+                    [
+                      "kind",
+                      {
+                        "type": "Ref",
+                        "name": "detail",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "quantity",
+                      {
+                        "type": "Ref",
+                        "name": "additional",
+                        "sort": "quantity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e2",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Form",
+            "op": "request",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "provide",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Atom",
+                      "predicate": "described_group",
+                      "roles": [
+                        [
+                          "distinction",
+                          {
+                            "type": "Ref",
+                            "name": "distinct",
+                            "sort": "distinction"
+                          }
+                        ],
+                        [
+                          "kind",
+                          {
+                            "type": "Ref",
+                            "name": "detail",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "quantity",
+                          {
+                            "type": "Ref",
+                            "name": "plural",
+                            "sort": "quantity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e2",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        }
+      ],
+      "passed": true,
+      "assessment": "no_detected_gap"
+    },
+    {
+      "case": "Please provide more messages.",
+      "positive": {
+        "meaning": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "provide",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Atom",
+                    "predicate": "described_group",
+                    "roles": [
+                      [
+                        "distinction",
+                        {
+                          "type": "Ref",
+                          "name": "unspecified",
+                          "sort": "distinction"
+                        }
+                      ],
+                      [
+                        "kind",
+                        {
+                          "type": "Ref",
+                          "name": "message",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "quantity",
+                        {
+                          "type": "Ref",
+                          "name": "additional",
+                          "sort": "quantity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e2",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "status": "supported",
+        "verified": true,
+        "proof_verified": true,
+        "source": true
+      },
+      "foils": [
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "provide",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Atom",
+                  "predicate": "described_group",
+                  "roles": [
+                    [
+                      "distinction",
+                      {
+                        "type": "Ref",
+                        "name": "unspecified",
+                        "sort": "distinction"
+                      }
+                    ],
+                    [
+                      "kind",
+                      {
+                        "type": "Ref",
+                        "name": "message",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "quantity",
+                      {
+                        "type": "Ref",
+                        "name": "additional",
+                        "sort": "quantity"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "scene:u1r1:s1:e2",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Form",
+            "op": "request",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "provide",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Atom",
+                      "predicate": "described_group",
+                      "roles": [
+                        [
+                          "distinction",
+                          {
+                            "type": "Ref",
+                            "name": "distinct",
+                            "sort": "distinction"
+                          }
+                        ],
+                        [
+                          "kind",
+                          {
+                            "type": "Ref",
+                            "name": "message",
+                            "sort": "kind"
+                          }
+                        ],
+                        [
+                          "quantity",
+                          {
+                            "type": "Ref",
+                            "name": "plural",
+                            "sort": "quantity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e2",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        }
+      ],
+      "passed": true,
+      "assessment": "no_detected_gap"
+    },
+    {
+      "case": "A customer is permitted to cancel an order unless the order is complete.",
+      "positive": {
+        "meaning": {
+          "type": "Form",
+          "op": "unless",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "complete"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "order",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            },
+            {
+              "type": "Form",
+              "op": "permitted",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "cancel",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "order",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "customer",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "status": "supported",
+        "verified": true,
+        "proof_verified": true,
+        "source": true
+      },
+      "foils": [
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "cancel",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "order",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "customer",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Form",
+            "op": "permitted",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "cancel",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "order",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "customer",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "complete"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "order",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                true
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Form",
+            "op": "unless",
+            "args": [
+              {
+                "type": "Form",
+                "op": "permitted",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "cancel",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "order",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "customer",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "complete"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "order",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        }
+      ],
+      "passed": true,
+      "assessment": "no_detected_gap",
+      "initial_questions": [],
+      "clarification_supplied": false
+    },
+    {
+      "case": "A customer can cancel an order unless the order is complete.",
+      "positive": {
+        "meaning": {
+          "type": "Form",
+          "op": "unless",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "complete"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "order",
+                    "sort": "kind"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            },
+            {
+              "type": "Form",
+              "op": "permitted",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "cancel",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Ref",
+                        "name": "order",
+                        "sort": "kind"
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "customer",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "status": "supported",
+        "verified": true,
+        "proof_verified": true,
+        "source": true
+      },
+      "foils": [
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "cancel",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "order",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "customer",
+                  "sort": "kind"
+                }
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Form",
+            "op": "permitted",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "cancel",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "order",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "customer",
+                      "sort": "kind"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "state",
+            "roles": [
+              [
+                "dimension",
+                "complete"
+              ],
+              [
+                "subject",
+                {
+                  "type": "Ref",
+                  "name": "order",
+                  "sort": "kind"
+                }
+              ],
+              [
+                "value",
+                true
+              ]
+            ]
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        },
+        {
+          "meaning": {
+            "type": "Form",
+            "op": "unless",
+            "args": [
+              {
+                "type": "Form",
+                "op": "permitted",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "cancel",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "order",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "customer",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  [
+                    "dimension",
+                    "complete"
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "order",
+                      "sort": "kind"
+                    }
+                  ],
+                  [
+                    "value",
+                    true
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "status": "unknown",
+          "verified": false,
+          "proof_verified": false,
+          "source": false
+        }
+      ],
+      "passed": true,
+      "assessment": "no_detected_gap",
+      "initial_questions": [
+        {
+          "kind": "modality",
+          "question": "What does can mean here: ability, permission, possibility?"
+        }
+      ],
+      "clarification_supplied": true
+    }
+  ],
+  "resource_stages": [
+    {
+      "observation": null,
+      "expected": "needs_resource_binding",
+      "plan": "needs_resource_binding",
+      "option": "needs_resource_binding",
+      "requirement_verified": true,
+      "events": 0,
+      "passed": true
+    },
+    {
+      "observation": "I have a password.",
+      "expected": "needs_resource_observation",
+      "plan": "needs_resource_observation",
+      "option": "needs_resource_observation",
+      "requirement_verified": true,
+      "events": 0,
+      "passed": true
+    },
+    {
+      "observation": "My password is available.",
+      "expected": "candidate",
+      "plan": "candidate",
+      "option": "candidate",
+      "requirement_verified": true,
+      "events": 0,
+      "passed": true
+    },
+    {
+      "observation": "My password is unavailable.",
+      "expected": "resource_obstructed",
+      "plan": "resource_obstructed",
+      "option": "resource_obstructed",
+      "requirement_verified": true,
+      "events": 0,
+      "passed": true
+    }
+  ]
+}

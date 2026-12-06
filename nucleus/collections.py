@@ -1,7 +1,8 @@
 """Cardinality state and conservative transfers of discrete items."""
+from bisect import bisect_right
 from urllib.parse import quote, unquote
 
-from .model import Atom, Number, Ref, atom
+from .model import Atom, Number, Ref, atom, decode
 from .quantities import calculate
 
 
@@ -22,6 +23,61 @@ def observation(node):
     owner, item = roles['subject'], roles['object']
     if isinstance(owner, Ref) and owner.sort == 'entity' and isinstance(item, Ref) and item.sort == 'kind':
         return owner, balance_slot(item), roles['count']
+
+
+def count_versions(world, owner, slot, through, *, history=None, invalidations=None,
+                   position=None, before=False):
+    """Group reports by the source transitions that could change this balance.
+
+    Unqualified reports within a version corroborate or disagree. A positive
+    unresolved action involving this owner can interrupt persistence without
+    assigning a value. A later observation starts with its own evidence.
+    """
+    history = world.history if history is None else history
+    invalidations = world.invalidations if invalidations is None else invalidations
+    position = position or (lambda row: (row[0], world.traces[row[-1]].phase))
+
+    def visible(point):
+        return point < through if before else point <= through
+
+    changes = {}
+    for address in ((owner, slot), (owner, '*')):
+        for row in invalidations.get(address, ()):
+            point = position(row)
+            if visible(point):
+                changes.setdefault(point, set()).add(row[-1])
+    for gap in world.gaps:
+        point = (gap['step'], 0)
+        if not visible(point) or not gap['reason'].startswith(('unknown_action:', 'unknown_action_candidate:')):
+            continue
+        detail = gap['detail']
+        content = decode(detail.get('meaning'))
+        if content is None:
+            alternatives = [r for r in detail.get('open_interactions', ()) if r.get('preferred')]
+            if len(alternatives) == 1:
+                content = decode(alternatives[0]['meaning'])
+        if isinstance(content, Atom) and content.predicate == 'unresolved_action':
+            roles = dict(content.roles)
+            if owner in roles.values() and roles.get('surface') == gap['reason'].partition(':')[2]:
+                changes.setdefault(point, set())
+
+    visible_rows = [r for r in history.get((owner, slot), ()) if visible(position(r))]
+    boundaries = {(0, 0), *changes}
+    for row in visible_rows:
+        if world.traces[row[-1]].rule.startswith('frame_effect:'):
+            boundaries.add(position(row))
+    ordered = sorted(boundaries)
+    versions = {start: [] for start in ordered}
+    for row in visible_rows:
+        _, value, proof = row
+        point = position(row)
+        if point in changes:
+            receipt = world.traces[proof]
+            if not receipt.rule.startswith('frame_effect:') or changes[point] != set(receipt.dependencies[:1]):
+                continue
+        start = ordered[bisect_right(ordered, point) - 1]
+        versions[start].append((value, proof))
+    return versions
 
 
 def proposition(owner, slot, value):

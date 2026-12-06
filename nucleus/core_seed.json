@@ -2825,6 +2825,7 @@
         "category"
       ]
     },
+<<<<<<< HEAD:nucleus/core_seed.json
     "repeated_action": {
       "roles": {
         "content": "meaning"
@@ -2832,6 +2833,9 @@
       "returns": "entity",
       "grounding_required": true
     },
+=======
+    "repeated_action": {"roles": {"content": "meaning"}, "returns": "entity", "grounding_required": true},
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/core_seed.json
     "prerequisite": {
       "roles": {
         "subject": "entity",
@@ -2953,6 +2957,7 @@
       },
       "returns": "entity",
       "positive_count": "count",
+<<<<<<< HEAD:nucleus/core_seed.json
       "role_values": {
         "order": [
           "minimum",
@@ -2966,6 +2971,13 @@
         "subject": "entity",
         "object": "entity"
       },
+=======
+      "role_values": {"order": ["minimum", "maximum"]},
+      "grounding_required": true
+    },
+    "sufficient_count": {
+      "roles": {"subject": "entity", "object": "entity"},
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/core_seed.json
       "returns": "entity",
       "grounding_required": true
     },

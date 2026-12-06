@@ -310,10 +310,14 @@
     "should": "modal_unspecified",
     "would": "modal_unspecified"
   },
+<<<<<<< HEAD:nucleus/language_en.json
   "resource_need_forms": [
     "need",
     "needs"
   ],
+=======
+  "resource_need_forms": ["need", "needs"],
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language_en.json
   "intent_forms": [
     "want",
     "wants",
@@ -1410,6 +1414,9 @@
       "quantity": "additional",
       "distinction": "unspecified",
 <<<<<<< HEAD:nucleus/language_en.json
+<<<<<<< HEAD:nucleus/language_en.json
+=======
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language_en.json
       "comparison": "greater",
       "countable": true,
       "mass": true
@@ -1425,9 +1432,12 @@
       "distinction": "unspecified",
       "comparison": "less",
       "mass": true
+<<<<<<< HEAD:nucleus/language_en.json
 =======
       "plural_only": true
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language_en.json
+=======
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language_en.json
     },
     "different": {
       "quantity": "plural",
@@ -1487,8 +1497,15 @@
 =======
     "now": {"scope": "current_state", "position": "suffix", "label": "present"},
     "still": {"scope": "continuing_state", "position": "after_copula", "label": "continuing"},
+<<<<<<< HEAD:nucleus/language_en.json
     "yesterday": {"scope": "past_action", "position": "suffix", "label": "previous_day"}
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language_en.json
+=======
+    "yesterday": {"scope": "past_action", "position": "suffix", "label": "previous_day"},
+    "already": {"scope": "prior_to_expectation", "position": "after_copula", "label": "already"},
+    "yet": {"scope": "pending_transition", "position": "suffix", "label": "not_yet"},
+    "again": {"scope": "repeated_action", "position": "suffix", "label": "again"}
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language_en.json
   },
   "discourse_adverbs": {
     "also": "additive",

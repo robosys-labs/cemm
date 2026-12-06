@@ -971,6 +971,7 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 prefix=[w for w in low[:i+1] if w!='not']
                 phrases=[p.split() for p in seed.get('modal_phrases',{'is able to':'capable','is allowed to':'permitted','is required to':'obligatory'})]
                 if prefix[-2] in set(seed['intent_forms'])|{'used'} or any(prefix[-len(p):]==p for p in phrases):continue
+                if any(prefix[j] in seed.get('resource_need_forms',()) and prefix[j+1] in {'a','an'} and 'to' not in prefix[j+2:-1] for j in range(len(prefix)-3)):continue
                 # A declared controller owns its first complement boundary.
                 # Claiming it as purpose would discard an already grounded
                 # causal/other higher-order relationship.
@@ -1043,7 +1044,11 @@ def wh(g,words,text):
     low=[w.lower() for w in words];q=low[0]
     quantity=qualitative_existence(g,words,text,query=True)
     if quantity is not None:return quantity
-    if q not in {'who','what','when','why','how','where'} or len(words)<3:return None
+    if q not in {'who','what','when','why','how','where'} or len(words)<2:return None
+    if len(words)==2:
+        frame=g.w.seed['frames'].get(g.w.forms.get(low[1]),{})
+        bound=g.w.seed.get('surface_role_defaults',{}).get(low[1],{}).get('bound_meaning')
+        if q not in {'who','what'} or not frame or frame['pattern'] and not bound:return None
     if q=='what' and low[1:3]==['happens','as'] and not g.w.chronological:
         trial=g.w.fork();gg=type(g)(trial);trial.descriptive_scope=True
         condition,occ=compose(gg,words[3:],text,query=True) or gg.clause(words[3:],text,True)

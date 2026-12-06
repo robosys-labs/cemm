@@ -997,6 +997,7 @@ def modal_context(world, rows, at):
         support=tuple(dict.fromkeys((*deps,*(tr for a in sorted(holes,key=repr) for tr in resolved[(input_id,a)][1]))))
         out.append((replace(node),support,'contextual_modal_composition'))
     return out
+<<<<<<< HEAD:nucleus/grounding.py
 
 
 def collection_property_projections(world, node):
@@ -1024,3 +1025,5 @@ def collection_property_projections(world, node):
             item=atom(node.predicate,**{**roles,role:value})
             if constraints(world,item):projections.append(item)
     return tuple(dict.fromkeys(projections))
+=======
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/grounding.py

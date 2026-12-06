@@ -1,0 +1,371 @@
+--- a/cemm_grounded/core_seed.json
++++ b/cemm_grounded/core_seed.json
+@@ -63,7 +63,7 @@
+       "openable"
+     ],
+     "key": [
+-      "physical"
++      "tool"
+     ],
+     "parcel": [
+       "physical",
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/54'
++    PROFILE = 'grounded-episode/55'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+@@ -1268,6 +1268,14 @@
+         return {**result,'status':assessment['status'],'requirements':assessment['resources'],
+                 'guards':assessment['guards'],'action_assessment':assessment}
+ 
++    def plan_goal(self,meaning,*,owner=None,bindings=None,max_steps=4,max_simulations=64):
++        """Discover bounded native routes to an explicitly established goal.
++
++        Returned routes are hypothetical, not proofs of permission or success.
++        """
++        from .external_learning import plan_goal
++        return plan_goal(self,meaning,owner=owner,bindings=bindings,max_steps=max_steps,max_simulations=max_simulations)
++
+     def simulate_interaction(self,meaning,*,at=None):
+         """Read-only native feasibility and conditional effects, not truth."""
+         if not self._current():raise Gap('stale_session_reopen')
+--- a/cemm_grounded/external_learning.py
++++ b/cemm_grounded/external_learning.py
+@@ -728,16 +728,24 @@
+     for node,occ in world.claims.values():
+         if occ or not isinstance(node,Atom) or node.predicate!='prerequisite' or node in seen:continue
+         seen.add(node);r=dict(node.roles);target=r['object'];resource=r['subject']
+-        if not isinstance(target,Atom) or target.predicate!=action.predicate or not isinstance(resource,Ref) or resource.sort!='kind':continue
++        if not isinstance(resource,Ref) or resource.sort!='kind':continue
++        # An existential requirement may be relevant without applying to this
++        # particular instance. Use its domain only for relevance, never as a
++        # universal rule or as proof of the specialized requirement.
++        scoped=isinstance(target,Form) and target.op=='exists' and isinstance(target.domain,Ref) and target.domain.sort=='kind' and isinstance(target.args[0],Atom)
++        pattern=atom(target.args[0].predicate,**{k:target.domain if v==target.var else v for k,v in target.args[0].roles}) if scoped else target
++        if not isinstance(pattern,Atom) or pattern.predicate!=action.predicate:continue
+         from .relational import action_pattern_evidence
+-        if action_pattern_evidence(world,target,action,world.step,mapping) is None:continue
++        if action_pattern_evidence(world,pattern,action,world.step,mapping) is None:continue
+         # The specialized requirement includes native classification evidence
+         # and any independently established opposing requirement.
+         proof=engine.ask_meaning(atom('prerequisite',subject=resource,object=action))
+         row={'requirement':encode(node),'source_proof':proof}
+         rows.append(row)
+         if proof['status']!='supported' or not engine.verify(proof):
+-            row['status']='disputed_requirement' if proof['status']=='conflict' else 'needs_requirement_evidence';continue
++            row['status']='disputed_requirement' if proof['status']=='conflict' else 'needs_requirement_scope' if scoped else 'needs_requirement_evidence'
++            if scoped:row['scoped_source_proof']=engine.ask_meaning(node)
++            continue
+         def association(item):
+             return [engine.ask_meaning(atom('has',subject=actor,object=item)),engine.ask_meaning(atom('owner',subject=item,object=actor))]
+         def associated(proofs):
+@@ -1001,9 +1009,136 @@
+     relevant=[p for p in before['plans'] if p.get('goal_relevant_participants')]
+     if any(p['status']=='candidate' for p in relevant):return {**out,'status':'candidate_available'}
+     if any(p['status'] in {'needs_observation','disputed','needs_goal_clarification','needs_action_evidence','disputed_action'} for p in relevant):return {**out,'status':'needs_observation'}
+-    if any(p['status'] in {'needs_resource_binding','needs_resource_observation','needs_requirement_evidence','disputed_requirement','disputed_resource'} for p in relevant):return {**out,'status':'needs_resource_evidence'}
++    if any(p['status'] in {'needs_resource_binding','needs_resource_observation','needs_requirement_evidence','needs_requirement_scope','disputed_requirement','disputed_resource'} for p in relevant):return {**out,'status':'needs_resource_evidence'}
++    # Try the native causal substrate before searching for another manual.
++    # A caller-supplied desired state alone is not an established intention.
++    if before['goal_source'] is not None:
++        native=plan_goal(engine,target,owner=bindings.get('person'),bindings=bindings)
++        if native['status']=='routes_found':return {**out,'status':'native_candidate_available','native_plan':native}
++        if native['status']=='needs_action_evidence':return {**out,'status':'needs_observation','native_plan':native}
++        out['native_plan']=native
+     objective={'kind':'unmet_state_goal','topics':topics,'desired_states':[{'dimension':dict(a.roles)['dimension'],'value':encode(dict(a.roles)['value'])} for a in atoms(target) if a.predicate=='state'],'goal_proof':before['goal_proof']}
+     # The adapter receives topic labels only, not the local goal proof or IDs.
+     result=seek_support(engine,retrieve,approved_ids=approved_ids,topics=topics,max_queries=max_queries,max_candidates=max_candidates,_episode_targets=False)
+     after=support_progress(engine,bindings,after_step=after_step,goal=target)
+     return {**out,'status':'alternative_candidate' if any(p.get('goal_relevant_participants') and p['status']=='candidate' for p in after['plans']) else 'knowledge_gap_remains','learning_objective':objective,'learning':result,'after':after}
++
++
++def plan_goal(engine,meaning,*,owner=None,bindings=None,max_steps=4,max_simulations=64):
++    """Bounded effect-to-guard closure over existing native contracts, then rehearsal.
++
++    Only deterministic, boolean-state native actions with fully grounded roles
++    are in this profile. No inferred occurrence, authorization or global necessity.
++    """
++    from .model import atom
++    from .transitions import actual_instance, instance_frame, possible_changes, state_rows
++    _ready(engine);world=engine.w
++    if type(max_steps) is not int or not 1<=max_steps<=8 or type(max_simulations) is not int or not 1<=max_simulations<=128:raise Gap('goal_plan_budget')
++    owner=world.speaker if owner is None else owner
++    if not actual_instance(world,owner) or not isinstance(meaning,(Atom,Form)):raise Gap('goal_plan_requires_local_owner')
++    mapping={} if bindings is None else _support_binding(engine,bindings)[0]
++    goal=atom('goal',owner=owner,content=meaning);proof=engine.ask_meaning(goal)
++    result={'goal':encode(goal),'goal_proof':proof,'routes':[],'blockers':[],
++            'committed':False,'authorizes_action':False,'actual_occurrence':False,
++            'simulations':0,'search_complete':False,'shared_intermediate_actions':[],'open_constraints':[],
++            'scope':'bounded deterministic native boolean transitions; expand observed obstructions only; no global necessity or authorization'}
++    def finish(status,**extra):return {**result,'status':status,**extra}
++    if proof['status']!='supported' or not engine.verify(proof):return finish('needs_goal_evidence')
++    def modeled(action):
++        spec=world.seed['frames'].get(action.predicate,{})
++        if not spec or spec.get('stative') or spec.get('assign_result') or spec.get('property_effect'):return False
++        roles=dict(action.roles);writes=spec.get('effects',())
++        if not writes or any(type(v) is not bool or s in {'location','owner','available'} for _,s,v in writes):return False
++        if any(type(v) is not bool for _,_,v in spec.get('guards',())):return False
++        if not instance_frame(world,roles,spec) or roles.get('subject')!=owner:return False
++        return set(possible_changes(spec,roles))<={(roles[r],s) for r,s,_ in writes}
++    # Missing or disputed initial evidence is not a reason to change the
++    # world to manufacture a known guard. Expand only verified obstructions.
++    checked_guards={}
++    def guard_targets(action):
++        roles=dict(action.roles)
++        for role,slot,value in world.seed['frames'][action.predicate].get('guards',()):
++            address=(roles[role],slot,value)
++            if address not in checked_guards:
++                p=engine.ask_meaning(atom('state',subject=address[0],dimension=slot,value=value))
++                checked_guards[address]=p['status']=='denied' and engine.verify(p)
++            if checked_guards[address]:yield address
++    target=state_rows(meaning);final_action=None
++    if target is not None and len(target)==1 and type(target[0][2]) is bool and actual_instance(world,target[0][0]):
++        target=target[0];current=engine.ask_meaning(meaning);result['state_proof']=current
++        if current['status']=='conflict':return finish('disputed_goal_state')
++        if current['status']=='supported' and engine.verify(current):return finish('goal_observed',search_complete=True)
++        if current['status']=='supported' and not engine.verify(current):return finish('needs_goal_state_evidence')
++        needed=[target]
++    elif isinstance(meaning,Atom) and meaning.predicate in world.seed['frames'] and modeled(meaning):
++        final_action=meaning;assessment=engine.assess_goal_action(meaning,owner=owner,bindings=bindings)
++        if assessment['status']=='action_goal_observed':return finish('goal_observed',occurrence_proof=assessment['occurrence_proof'],search_complete=True)
++        target=None;needed=list(guard_targets(meaning))
++    else:return finish('unsupported_goal_profile')
++    # Find producers of the goal and recursively of their required guards.
++    # Bind only the effect bearer and the established goal actor; never guess
++    # other participants. Existing plans() is the native effect index/lookup.
++    candidates=[];seen=set();visited=set()
++    if final_action is not None:candidates.append(final_action);seen.add(final_action)
++    while needed:
++        ref,slot,value=needed.pop(0)
++        if (ref,slot,value) in visited:continue
++        if len(visited)>=32:return finish('search_budget_exhausted')
++        visited.add((ref,slot,value))
++        for row in world.plans(atom('state',subject=ref,dimension=slot,value=value)):
++            name=row['frame'];spec=world.seed['frames'][name];roles={'subject':owner}
++            effect_role=next(iter(row['bound']))
++            if effect_role=='subject' and owner!=ref:continue
++            roles[effect_role]=ref
++            if set(roles)!=set(spec['roles']) or any(kind_evidence(world,r,spec['roles'][k],world.step)[0] is not True for k,r in roles.items()):continue
++            action=atom(name,**roles)
++            if action in seen or not modeled(action):continue
++            seen.add(action);candidates.append(action)
++            needed.extend(guard_targets(action))
++            if len(candidates)>32:return finish('search_budget_exhausted')
++    # An explicit negative permission/capability/possibility or unresolved
++    # resource requirement excludes a route. Unknown permission is not approval.
++    eligible=[];evidence={}
++    for action in candidates:
++        resources=_prerequisite_evidence(engine,action,mapping)
++        modals={sense:engine.ask_meaning(Form(sense,(action,))) for sense in ('permitted','capable','possible')}
++        blocker=_resource_blocker(resources)
++        if not blocker:
++            blocker=next(('modal_'+sense+'_'+p['status'] for sense,p in modals.items() if p['status'] in {'denied','conflict'}),None)
++        evidence[action]={'resources':resources,'modals':modals}
++        if blocker:result['blockers'].append({'action':encode(action),'status':blocker,**evidence[action]})
++        else:eligible.append(action)
++    # Use the same native sequence simulator for every proposed route, rather
++    # than inventing state or treating a guard as an observation. Search in
++    # increasing length; keep all found shortest routes within the budget.
++    frontier=[()];failures=set();open_guards=set()
++    for depth in range(1,max_steps+1):
++        following=[]
++        for prefix in frontier:
++            for action in eligible:
++                if action in prefix:continue # finite, non-repeating boolean profile
++                if result['simulations']>=max_simulations:return finish('routes_found' if result['routes'] else 'search_budget_exhausted')
++                route=(*prefix,action);sim=engine.simulate_sequence(route);result['simulations']+=1
++                if sim['status']!='compatible':
++                    failed=sim['steps'][-1];roles=dict(decode(failed['meaning']).roles)
++                    for guard in failed['guards']:
++                        if guard['status'] not in {'unknown','disputed'}:continue
++                        constraint=(roles[guard['role']],guard['dimension'],decode(guard['required']),guard['status'])
++                        if constraint not in open_guards:
++                            open_guards.add(constraint);result['open_constraints'].append({'bearer':encode(constraint[0]),'dimension':constraint[1],'required':encode(constraint[2]),'status':constraint[3]})
++                    key=(action,sim['status'])
++                    if key not in failures:
++                        failures.add(key);result['blockers'].append({'action':encode(action),'status':sim['status'],'simulation':sim})
++                    continue
++                reached=action==final_action if final_action is not None else any((decode(r['subject']),r['dimension'],decode(r['value']))==target for r in sim['state'])
++                if reached:result['routes'].append({'actions':encode(route),'simulation':sim,'action_evidence':[evidence[a] for a in route]})
++                else:following.append(route)
++        if result['routes']:
++            shared=set(decode(result['routes'][0]['actions'])[:-1])
++            for row in result['routes'][1:]:shared.intersection_update(decode(row['actions'])[:-1])
++            return finish('routes_found',search_complete=True,shared_intermediate_actions=encode(sorted(shared,key=str)))
++        if not following:
++            status='needs_action_evidence' if open_guards else 'no_modeled_route'
++            return finish(status,search_complete=True)
++        frontier=following
++    return finish('search_budget_exhausted')
+--- /dev/null
++++ b/tests/test_native_goal_routes55.py
+@@ -0,0 +1,71 @@
++"""M55: discover native intermediate actions, preserve hypothetical scope."""
++from copy import deepcopy
++import tempfile, unittest
++from pathlib import Path
++from cemm_grounded import Engine, Ref, Gap, atom
++from cemm_grounded.model import decode
++from cemm_grounded.seed import load_seed
++from cemm_grounded.audit import verify_transitions
++
++def turn(e,text):return e.read(text,speaker='customer',addressee='helper')
++def ref(e,k):return next(r for r,v in e.w.entities.items() if v.kind==k and not v.provisional)
++def goal(e):return next(dict(n.roles)['content'] for n,_ in e.w.claims.values() if getattr(n,'predicate',None)=='goal')
++def routes(r):return [[a.predicate for a in decode(x['actions'])] for x in r['routes']]
++def snap(e):return deepcopy((e.seq,e.w.claims,e.w.entities,e.w.history,e.w.events,e.w.gaps))
++
++class NativeGoalRoutes55(unittest.TestCase):
++    def test_intermediate_action_discovered_and_no_actual_transition(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'My door is locked. My door is closed. I want my door to be open.');g=goal(e);before=snap(e);r=e.plan_goal(g)
++            self.assertEqual(r['status'],'routes_found');self.assertEqual(routes(r),[['unlock','open']]);self.assertTrue(r['search_complete']);self.assertTrue(e.verify(r['goal_proof']));self.assertEqual([a.predicate for a in decode(r['shared_intermediate_actions'])],['unlock'])
++            sim=r['routes'][0]['simulation'];self.assertEqual(sim['steps'][1]['guards'][0]['evidence'],['prediction:step:1']);self.assertEqual(sim,e.simulate_sequence(decode(r['routes'][0]['actions'])));self.assertFalse(r['committed'] or r['authorizes_action'] or r['actual_occurrence']);self.assertEqual(before,snap(e));self.assertEqual(e.ask_meaning(g)['status'],'denied');self.assertTrue(verify_transitions(e.w)['valid'])
++            turn(e,'My door is unlocked.');r=e.plan_goal(g);self.assertEqual(routes(r),[['open']]);self.assertFalse(r['shared_intermediate_actions']);turn(e,'My door is open.');self.assertEqual(e.plan_goal(g)['status'],'goal_observed')
++    def test_unknown_guard_and_budget_are_not_impossibility(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'My door is closed. I want my door to be open.');g=goal(e);r=e.plan_goal(g);self.assertEqual(r['status'],'needs_action_evidence');self.assertFalse(r['routes']);self.assertTrue(any(x['dimension']=='locked' for x in r['open_constraints']));self.assertFalse(e.w.events)
++            turn(e,'My door is locked.');r=e.plan_goal(g,max_steps=1);self.assertEqual(r['status'],'search_budget_exhausted');self.assertFalse(r['search_complete']);self.assertFalse(r['shared_intermediate_actions']);self.assertEqual(e.plan_goal(g,max_simulations=1)['status'],'search_budget_exhausted')
++            with self.assertRaises(Gap):e.plan_goal(g,max_steps=0)
++    def test_action_goal_requires_a_new_occurrence(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'My door is unlocked. I opened my door. My door is locked. I want to open my door.');g=goal(e);r=e.plan_goal(g);self.assertEqual(routes(r),[['unlock','open']]);self.assertEqual(len(e.w.events),1)
++            turn(e,'I unlocked my door. I opened my door.');r=e.plan_goal(g);self.assertEqual(r['status'],'goal_observed');self.assertTrue(e.verify(r['occurrence_proof']));self.assertEqual(len(e.w.events),3)
++    def test_explicit_permission_blocks_route(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'My door is locked. My door is closed. I want my door to be open. I am not allowed to unlock my door.');g=goal(e);r=e.plan_goal(g);self.assertFalse(r['routes']);self.assertTrue(any(x['status']=='modal_permitted_denied' for x in r['blockers']));self.assertFalse(e.w.events)
++            e.withdraw(4);self.assertEqual(routes(e.plan_goal(g)),[['unlock','open']])
++    def test_acquired_resource_requirement_reused_by_route_search(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'My account is locked. I want my account to be unlocked.');g=goal(e);docs=[{'id':'password','text':'A password is required to unlock the account.'}];a=e.acquire_support(docs,topics=['password','account']);self.assertEqual(len(a['descriptions']),1)
++            r=e.plan_goal(g);self.assertFalse(r['routes']);self.assertTrue(any(b['status']=='needs_resource_binding' for b in r['blockers']))
++            turn(e,'I have a password. My password is available.');r=e.plan_goal(g);self.assertEqual(routes(r),[['unlock']]);resource=r['routes'][0]['action_evidence'][0]['resources'][0];self.assertTrue(e.verify(resource['source_proof']));self.assertEqual(resource['status'],'resource_evidence_present')
++            turn(e,'My password is unavailable.');self.assertFalse(e.plan_goal(g)['routes']);idx=next(i+1 for i,r in enumerate(e.records) if r.get('external_source',{}).get('document')=='password');e.withdraw(idx);self.assertEqual(routes(e.plan_goal(g)),[['unlock']])
++    def test_resource_typing_preserves_quantified_scope(self):
++        from cemm_grounded import Form, Var
++        with Engine(diagnostics=False) as e:
++            e.read('A key is required to unlock a door.');v=Var('door');k=lambda n:Ref(n,'kind');body=Form('exists',(atom('unlock',subject=k('person'),object=v),),v,k('door'));q=atom('prerequisite',subject=k('key'),object=body);p=e.ask_meaning(q)
++            self.assertEqual(p['status'],'supported');self.assertTrue(e.verify(p));self.assertEqual(e.ask_meaning(body)['status'],'unknown');self.assertFalse(e.w.events or e.w.entities)
++    def test_scoped_requirement_is_not_silently_ignored_or_universalized(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'My door is locked. My door is closed. I want my door to be open.');g=goal(e)
++            result=e.acquire_support([{'id':'key','text':'A key is required to unlock a door.'}],topics=['key','door']);self.assertEqual(len(result['descriptions']),1)
++            r=e.plan_goal(g);self.assertFalse(r['routes']);row=next(b['resources'][0] for b in r['blockers'] if b['status']=='needs_requirement_scope');self.assertTrue(e.verify(row['scoped_source_proof']));self.assertEqual(row['source_proof']['status'],'unknown');self.assertFalse(e.w.events)
++    def test_alternatives_come_from_contracts_not_action_names(self):
++        seed=load_seed();seed['frames']['release_latch']=deepcopy(seed['frames']['unlock']);seed['frames']['release_latch']['forms']=[]
++        with Engine(chronological=True,diagnostics=False,seed=seed) as e:
++            turn(e,'My door is locked. My door is closed. I want my door to be open.');r=e.plan_goal(goal(e));self.assertEqual({tuple(x) for x in routes(r)},{('unlock','open'),('release_latch','open')});self.assertFalse(r['shared_intermediate_actions']);self.assertTrue(r['search_complete']);self.assertFalse(e.w.events)
++    def test_no_unstated_goal_and_reuse_for_account(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'My account is locked.');g=atom('state',subject=ref(e,'account'),dimension='locked',value=False);self.assertEqual(e.plan_goal(g)['status'],'needs_goal_evidence')
++            turn(e,'I want my account to be unlocked.');self.assertEqual(routes(e.plan_goal(g)),[['unlock']]);self.assertFalse(e.w.events)
++    def test_existing_seek_goal_selects_native_route_before_retrieval(self):
++        with Engine(chronological=True,diagnostics=False) as e:
++            turn(e,'My door is locked. My door is closed. I want my door to be open.');calls=[];b={'person':e.w.speaker,'door':ref(e,'door')};r=e.seek_goal(lambda t:calls.append(t) or [],b,approved_ids=[]);self.assertEqual(r['status'],'native_candidate_available');self.assertEqual(routes(r['native_plan']),[['unlock','open']]);self.assertFalse(calls or e.w.events)
++            turn(e,'My door is unlocked.');self.assertEqual(routes(e.seek_goal(lambda t:[],b,approved_ids=[])['native_plan']),[['open']]);turn(e,'My door is open.');self.assertEqual(e.seek_goal(lambda t:[],b,approved_ids=[])['status'],'goal_met')
++    def test_journal_reopen_and_withdrawal(self):
++        with tempfile.TemporaryDirectory() as d:
++            db=Path(d)/'episode.db'
++            with Engine(db,chronological=True,diagnostics=False) as e:
++                turn(e,'My door is locked. My door is closed. I want my door to be open.');g=goal(e);self.assertEqual(routes(e.plan_goal(g)),[['unlock','open']])
++            with Engine(db,diagnostics=False) as e:
++                self.assertEqual(routes(e.plan_goal(g)),[['unlock','open']]);e.withdraw(3);self.assertEqual(e.plan_goal(g)['status'],'needs_goal_evidence')
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/evaluation/native_goal_routes55.py
+@@ -0,0 +1,45 @@
++"""Matched shared-API development probes (M54 and M55).
++Evaluate seek_goal, actual source proofs and the existing sequence simulator.
++Never score a route just for the existence of a new method/field.
++"""
++import json,sys
++from pathlib import Path
++from cemm_grounded import Engine,Ref,Var,Form,atom
++from cemm_grounded.model import decode
++K=lambda n:Ref(n,'kind');rows=[]
++def turn(e,text):return e.read(text,speaker='customer',addressee='helper')
++def ref(e,kind):return next(r for r,v in e.w.entities.items() if v.kind==kind and not v.provisional)
++def add(label,expected,actual,**extra):
++    rows.append({'case':label,'expected':expected,'actual':actual,'passed':expected==actual,**extra});print(label,expected,actual,flush=True)
++def seek(e,k):
++    calls=[];r=e.seek_goal(lambda t:calls.append(t) or [],{'person':e.w.speaker,k:ref(e,k)},approved_ids=[])
++    return r,calls
++
++def verified_routes(e,r):
++    p=r.get('native_plan',{});out=[]
++    for route in p.get('routes',[]):
++        actions=decode(route['actions']);sim=e.simulate_sequence(actions)
++        if sim==route['simulation'] and sim['status']=='compatible' and not sim['committed'] and not sim['actual_occurrence']:out.append([a.predicate for a in actions])
++    return out
++with Engine(chronological=True,diagnostics=False) as e:
++    turn(e,'My door is locked. My door is closed. I want my door to be open.');r,c=seek(e,'door');g=atom('state',subject=ref(e,'door'),dimension='open',value=True)
++    add('discover_intermediate_action',[['unlock','open']],verified_routes(e,r),decision=r['status'],simulations=r.get('native_plan',{}).get('simulations'),retrieval_calls=c)
++    add('native_route_precedes_retrieval',[],c)
++    add('hypothesis_does_not_change_observed_goal','denied',e.ask_meaning(g)['status'])
++    add('no_hypothetical_occurrence',0,len(e.w.events))
++    turn(e,'My door is unlocked.');r,c=seek(e,'door');add('replan_from_current_state',[['open']],verified_routes(e,r),simulations=r.get('native_plan',{}).get('simulations'),retrieval_calls=c)
++    turn(e,'My door is open.');r,c=seek(e,'door');add('stop_on_observed_goal','goal_met',r['status']);add('no_retrieval_after_goal_met',[],c)
++with Engine(chronological=True,diagnostics=False) as e:
++    turn(e,'My door is closed. I want my door to be open.');r,c=seek(e,'door');add('unknown_lock_prompts_observation','needs_observation',r['status'],retrieval_calls=c)
++with Engine(chronological=True,diagnostics=False) as e:
++    turn(e,'My door is locked. My door is closed. I want my door to be open. I am not allowed to unlock my door.');r,c=seek(e,'door');add('explicit_permission_denial_blocks_route',[],verified_routes(e,r),decision=r['status'])
++with Engine(chronological=True,diagnostics=False) as e:
++    turn(e,'My account is locked. I want my account to be unlocked.');r,c=seek(e,'account');add('cross_domain_native_action',[['unlock']],verified_routes(e,r))
++    e.acquire_support([{'id':'requirement','text':'A password is required to unlock the account.'}],topics=['password','account']);r,c=seek(e,'account');add('missing_resource_blocks_route',[],verified_routes(e,r));turn(e,'I have a password. My password is available.');r,c=seek(e,'account');add('acquired_resource_allows_hypothetical_route',[['unlock']],verified_routes(e,r))
++with Engine(diagnostics=False) as e:
++    e.read('A key is required to unlock a door.');v=Var('door');body=Form('exists',(atom('unlock',subject=K('person'),object=v),),v,K('door'));p=e.ask_meaning(atom('prerequisite',subject=K('key'),object=body));add('resource_taxonomy_and_preserved_scope',True,p['status']=='supported' and e.verify(p),status=p['status']);add('no_occurrence_from_prerequisite',0,len(e.w.events))
++with Engine(chronological=True,diagnostics=False) as e:
++    turn(e,'My door is locked. My door is closed. I want my door to be open.');e.acquire_support([{'id':'key','text':'A key is required to unlock a door.'}],topics=['key','door']);a=atom('unlock',subject=e.w.speaker,object=ref(e,'door'));r=e.assess_action(a)
++    add('potentially_relevant_existential_scope_not_ignored','needs_requirement_scope',r['status'])
++    p=e.ask_meaning(atom('prerequisite',subject=K('key'),object=a));add('no_universalization_of_existential','unknown',p['status'])
++result={'profile':Engine.PROFILE,'passed':sum(r['passed'] for r in rows),'total':len(rows),'rows':rows};Path(sys.argv[1]).write_text(json.dumps(result,indent=2)+'\n');print(result['passed'],result['total'])
+--- /dev/null
++++ b/evaluation/external_thread55.py
+@@ -0,0 +1,41 @@
++"""Published forum-thread diagnostic, input text supplied separately.
++
++No raw forum body redistributed. Use the three textual posts in their original
++order from https://support.mozilla.org/en-US/questions/1471452, excluding
++navigation, duplicates, metadata and images; keep version information in the
++first post body. Label participants customer_a, customer_b, forum. The result
++measures reported grounding/gaps, NOT independent semantic correctness.
++Usage: PYTHONPATH=<runtime> python external_thread55.py input.json output.json
++"""
++import hashlib,json,sys
++from collections import Counter
++from pathlib import Path
++from cemm_grounded import Engine, Ref, Form, Var, atom
++from cemm_grounded.model import decode
++K=lambda n:Ref(n,'kind')
++def source_probe(e,q):
++    try:
++        r=e.ask_meaning(q);return {'status':r['status'],'verified':r['status']=='supported' and e.verify(r),'source_steps':sorted({t['step'] for t in r.get('trace',{}).values() if t['step']})}
++    except Exception as exc:return {'status':'query_error','verified':False,'error_type':type(exc).__name__}
++turns=json.loads(Path(sys.argv[1]).read_text());rows=[];probes={}
++with Engine(chronological=True,diagnostics=False) as e:
++    for i,turn in enumerate(turns,1):
++        prior=e.cursor;e.read_transcript([turn]);report=e.grounding_report();sources=report['sources'][prior:]
++        rows.append({'post':i,'speaker':turn['speaker'],'sha256':hashlib.sha256(turn['text'].encode()).hexdigest(),'units':len(sources),'statuses':dict(Counter(s['status'] for s in sources)), 'gap_reasons':dict(Counter(g['reason'] for s in sources for g in s['gaps'])),'turn_assessment':e.assess_turn(from_step=prior+1)['status']})
++        if i==1:
++            actors=[r for r,v in e.w.entities.items() if v.display==turn['speaker'] and not v.provisional];v=Var('computer')
++            if len(actors)==1:
++                actor=actors[0];receive=atom('receive',subject=actor,object=K('email'))
++                probes['first_customer_receives_email_capability']=source_probe(e,Form('capable',(receive,)))
++                probes['first_customer_has_computer']=source_probe(e,Form('exists',(atom('has',subject=actor,object=v),),v,K('computer')))
++                probes['foil_actual_receiving_event']=source_probe(e,Form('past',(receive,)))
++            else:
++                for key in ('first_customer_receives_email_capability','first_customer_has_computer','foil_actual_receiving_event'):probes[key]={'status':'unmapped_identity','verified':False}
++        if i==3:
++            # A report of issue resolution does not itself certify a universal fix.
++            actors=[r for r,v in e.w.entities.items() if v.display==turn['speaker'] and not v.provisional]
++            issues=[r for r,v in e.w.entities.items() if len(actors)==1 and not v.provisional and v.kind=='issue' and source_probe(e,atom('has',subject=actors[0],object=r))['verified']]
++            probes['final_customer_issue_resolved']=source_probe(e,atom('state',subject=issues[0],dimension='resolved',value=True)) if len(issues)==1 else {'status':'unmapped_identity','verified':False}
++    final=e.grounding_report();counts=dict(Counter(s['status'] for s in final['sources']))
++    result={'profile':Engine.PROFILE,'source_url':'https://support.mozilla.org/en-US/questions/1471452','posts':rows,'final_statuses':counts,'semantic_probes':probes,'note':'source grounding classifications are self-diagnostics, not independent accuracy; three selected native probes and one foil are exploratory; no lessons or seed tuning for this thread'}
++Path(sys.argv[2]).write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

@@ -20,6 +20,7 @@ class Engine:
     MAX_UNITS = 256
 <<<<<<< HEAD:nucleus/session.py
 <<<<<<< HEAD:nucleus/session.py
+<<<<<<< HEAD:nucleus/session.py
     # Ordinary source collections have their own existing document-unit cap.
     # A cold reconstruction may exceed a single situated episode's allowance.
     MAX_PROSE_UNITS = 2048
@@ -30,6 +31,9 @@ class Engine:
 =======
     PROFILE = 'grounded-episode/51'
 >>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
+=======
+    PROFILE = 'grounded-episode/55'
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
 
     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
@@ -123,13 +127,24 @@ class Engine:
         elif op=='source_knowledge':
             self.definitions.update({v['surface']:v for v in data['definitions']})
             self.records.extend(data['records']);self._rebuild_seed();self.cursor=0
+        elif op=='definition_choice':
+            chosen=data['definition']
+            if chosen['id']!=data['prior']:self._revoke({data['prior']})
+            inputs=set(data['inputs'])
+            for i,row in enumerate(self.records):
+                if row['id'] in inputs:self.records[i]={**row, 'reviewed':True}
+            self.definitions[chosen['surface']]={**chosen,'episode_choice':True,
+                                                'reviewed_sources':data.get('reviewed_sources',[])}
+            self._rebuild_seed();self.cursor=0
         elif op=='replace':
+            changed_definition_evidence = self.records[data['index']].get('kind') == 'definition_evidence'
             self.records[data['index']]=data['record'];self.cursor=0
             self.assumptions={k:v for k,v in self.assumptions.items() if v['step']<=data['index']}
             # Induced rules rely on a retained episode prefix, not on the
             # continued existence of trace identifiers after reinterpretation.
             roots={v['id'] for v in self.direct_lessons.values() if v.get('schema_through',0)>data['index']}
-            if roots:self._revoke(roots);self._rebuild_seed()
+            if roots:self._revoke(roots)
+            if roots or changed_definition_evidence:self._rebuild_seed()
         elif op in ('lesson','definition','unlearn'):
             if op=='lesson':self.direct_lessons[data['surface']]=data
             elif op=='definition':self.definitions[data['surface']]=data
@@ -190,7 +205,13 @@ class Engine:
         for k,lesson in self.nominal_lessons.items():
             if 'head' in lesson:self.seed['kinds'][k]=[lesson['head']]
             else:self.seed.setdefault('nominal_modifiers',{})[k]={'role':lesson['role'],'domains':[lesson['domain']]}
-        pending=list(self.direct_lessons.values());definitions=list(self.definitions.values());blocked={}
+        disputes = {}
+        for row in self.records:
+            if row['active'] and row.get('kind') == 'definition_evidence' and not row.get('reviewed'):
+                disputes.setdefault(row['against'], []).append(row)
+        pending=list(self.direct_lessons.values())
+        definitions=[row for row in self.definitions.values() if row['id'] not in disputes]
+        blocked={}
         def add(lesson):
             frame=lesson['frame'];surface=lesson['surface']
             if 'phrase_target' in lesson:
@@ -232,6 +253,13 @@ class Engine:
                 definitions.remove(declaration);progress=True
             if not progress:break
         self.pending_definitions={v['surface']:{**v,'reason':blocked.get(v['surface'],'definition_target_ungrounded')} for v in definitions}
+        for row in self.definitions.values():
+            if row['id'] in disputes:
+                sources = [dict(text=row['text'], external_source=row['external_source'], positive=True)]
+                sources.extend({k: other[k] for k in ('id','text','external_source','positive')}
+                               for other in disputes[row['id']])
+                self.pending_definitions[row['surface']] = {
+                    **row, 'reason':'competing_source_definitions', 'sources':sources}
 
     def _append(self,op,data):
         """A stale writer cannot append against a different evidence revision."""
@@ -247,13 +275,58 @@ class Engine:
         self._apply(op,json.loads(payload));self.seq+=1
 
     @staticmethod
+    def _participant(world, name, text):
+        if name is None:
+            return None
+        if not isinstance(name, str) or not 0 < len(name) <= 256:
+            raise Gap('invalid_transcript_participant')
+        label = name.casefold()
+        candidates = []
+        for entity in world.entities.values():
+            if entity.label != label or entity.provisional:
+                continue
+            compatible = True if entity.kind == 'person' else world.compatibility(entity.ref, 'person')
+            if compatible is True or entity.display is not None and compatible is not False:
+                candidates.append(entity)
+        if len(candidates) > 1:
+            raise Gap('name_collision:' + label)
+        if not candidates:
+            # A provisional mention or an object with the same label is a
+            # separate witness. Its earlier claims keep their original subject.
+            ref = world.introduce(name, 'person', text=text)
+            world.entities[ref].display = name
+            return ref
+        entity, = candidates
+        if entity.display is None:
+            entity.display = name
+        person = Ref('person', 'kind')
+        if entity.kind != 'person' and person not in world.type_paths(entity.ref):
+            # A prior proper name can be grounded while its kind is still open.
+            # Record the participant's type as source metadata, like a new
+            # native introduction, without assigning the sentence a proposition.
+            claim = atom('isa', subject=entity.ref, kind=person)
+            trace = world.trace(text, 'introduce_entity')
+            world.claims[trace] = (claim, False)
+            world.assertions.append((world.step, claim, trace))
+        return entity.ref
+
+    @staticmethod
     def _process(world,record):
-        """Atomic reading: only explicit partial fragments retain provisional witnesses."""
+        """Retain source attribution when propositional interpretation fails."""
         trial=world.fork();trial.step+=1;trial.input_id=record['id'];trial.holes.clear();trial.interpretation_refs.clear()
         if not record['active']:
             world.step=trial.step;world.input_id=trial.input_id;return
+        if record.get('kind') == 'definition_evidence':
+            world.step=trial.step;world.input_id=record['id']
+            world.trace(record['text'],'definition_disagreement')
+            return
         unit=record['text']
+<<<<<<< HEAD:nucleus/session.py
         observer=None;trace_failure=None;participants_established=False
+=======
+        observer=None;trace_failure=None
+        participants = attribution = None
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
         if getattr(trial,'diagnostics',False) and record.get('kind')!='introduce':
             from .decoding_trace import DecodeTrace
             observer=DecodeTrace(world,unit,record['id'],trial.trace_limit,'native' if record.get('kind')=='native' else 'text')
@@ -309,6 +382,7 @@ class Engine:
                     if isinstance(n,Form):return all(valid(v) for v in n.args) and valid(n.domain)
                     return True
                 if not valid(node):raise Gap('stale_native_identity',{'meaning':record['meaning']})
+<<<<<<< HEAD:nucleus/session.py
                 from .situations import admit_source_meaning
                 admit_source_meaning(trial,node,unit,set(trial.entities),record['occurrence']);world.__dict__.update(trial.__dict__);return
             for field in ('speaker','addressee'):
@@ -318,6 +392,19 @@ class Engine:
             if record.get('reply_context') is not None:
                 from .clarification import apply_reading_reply_context
                 apply_reading_reply_context(trial,record['reply_context'])
+=======
+                trial.admit(node,unit,occurrence=record['occurrence']);world.__dict__.update(trial.__dict__);return
+            # The source supplies these identities independently of its content.
+            # Validate the entire pair before retaining any new introductions.
+            participants = (None, None)
+            for field in ('speaker','addressee'):
+                setattr(trial, field, Engine._participant(trial, record[field], unit))
+            participants = (trial.speaker, trial.addressee)
+            if (len(trial.claims) != len(world.claims) or
+                    any(ref is not None and world.entities[ref].display is None for ref in participants)):
+                attribution = trial
+                trial = trial.fork()
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
             prior_entities=set(trial.entities)
             decision=getattr(trial,'source_assumptions',{}).get(record['id'])
             restore=None
@@ -397,6 +484,7 @@ class Engine:
             world.__dict__.update(trial.__dict__)
         except Gap as e:
             trace_failure=e
+<<<<<<< HEAD:nucleus/session.py
             world.step+=1;world.input_id=record['id']
 <<<<<<< HEAD:nucleus/session.py
             # The attributed identity is supplied by the source envelope, not
@@ -410,6 +498,13 @@ class Engine:
                     setattr(world,field,world.introduce(name,'person',named=True,attributed=True,text=unit) if name else None)
             elif record.get('kind') in (None,'text'):
                 world.speaker=world.addressee=None
+=======
+            if attribution is not None:
+                world.__dict__.update(attribution.__dict__)
+            elif participants is not None:
+                world.speaker, world.addressee = participants
+            world.step=trial.step;world.input_id=record['id']
+>>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
             detail=e.detail
             if str(e)=='ambiguous_reference' and record.get('id') not in getattr(world,'source_assumptions',{}) and record.get('kind') in (None,'text'):
                 from .concepts import retain_binding
@@ -540,7 +635,7 @@ class Engine:
         if addressee is not None:row['addressee']=addressee.strip()
         row.update(id=f'u{step}r{row["revision"]}',active=text is not None,text=row['text'] if text is None else text.strip())
         if text is not None:
-            for key in ('label','entity_kind','meaning','occurrence','subject','parent','external_source','projected','learning_question','requirements','context'):row.pop(key,None)
+            for key in ('label','entity_kind','meaning','occurrence','subject','parent','external_source','projected','learning_question','requirements','context','against','positive'):row.pop(key,None)
             row['kind']='text'
         self._append('replace',{'index':step-1,'record':row});self.w=self._blank()
         return self.resume(max_units)
@@ -1284,7 +1379,7 @@ class Engine:
             known=declaration['known'];reason=declaration['reason']
             out.append({'id':digest(['definition',declaration]),'revision':self.seq,'kind':'definition','state':'open',
                         'gap':{'step':0,'input':declaration['id'],'text':declaration['text'],'reason':reason,
-                               'detail':{'surface':surface,'dependency':known}},
+                               'detail':{'surface':surface,'dependency':known,**({'sources':deepcopy(declaration['sources'])} if 'sources' in declaration else {})}},
                         'question':f'What action does {known} mean?' if reason=='definition_target_ungrounded' else f'How should the conflicting definition of {surface} be corrected?', 'proposal':None})
         return out
 

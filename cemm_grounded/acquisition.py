@@ -85,7 +85,7 @@ def regular_forms(surface):
 
 
 def modified_action_target(seed, phrase):
-    """Read a generic action whose modifier binds an explicit native constant."""
+    """Read the native arguments fixed by an explicit generic definition."""
     from .external_learning import description_claim
     from .model import Atom, Form, Ref, encode
     from .world import Gap, World
@@ -109,7 +109,9 @@ def modified_action_target(seed, phrase):
     for name,value in roles.items():
         contract = constants.get(name, {})
         if not isinstance(value,Ref) or value.sort!=contract.get('sort') or value.name not in contract.get('values', ()):
-            return None
+            from .bound_actions import source_template
+            binding = source_template(world, phrase, action)
+            return (head, action.predicate, binding) if binding is not None else None
     return head, action.predicate, {'frame':action.predicate, 'roles':{k:encode(v) for k,v in roles.items()}}
 
 
@@ -125,11 +127,13 @@ def definition_entries(seed, lessons, declaration):
     target=seed.get('predicate_phrases',{}).get(known,known)
     frame=bindings.get(target)
     defaults=deepcopy(seed.get('surface_role_defaults',{}).get(target))
-    specialized = frame is None
+    obj = declaration.get('definition_object')
+    fixed_category = bool(obj and 'object' in seed['frames'].get(frame, {}).get('category_roles', ()))
+    specialized = frame is None or fixed_category
     if specialized:
-        match = modified_action_target(seed, known)
+        match = modified_action_target(seed, known+' '+obj if fixed_category else known)
         if match is None:return None
-        if ' ' in surface or declaration.get('definition_object'):raise Gap('action_definition_scope_unresolved')
+        if ' ' in surface or obj and not fixed_category:raise Gap('action_definition_scope_unresolved')
         target, frame, defaults = match
     if ' ' in surface:
         if not declaration.get('external_source') or not infinitive or target not in {seed['frames'][frame]['forms'][0],*seed.get('imperative_aliases',())}:raise Gap('phrase_definition_requires_base_action')
@@ -142,7 +146,7 @@ def definition_entries(seed, lessons, declaration):
     dependency=lessons.get(known,{}).get('id')
     known=target
     domains=deepcopy(seed.get('action_role_domains',{}).get(known,{}))
-    if declaration.get('definition_object'):
+    if obj and not fixed_category:
         from .external_learning import description_claim
         from .model import Atom, Form, Ref
         from .world import World
@@ -187,6 +191,7 @@ def definition_entries(seed, lessons, declaration):
             continue
         entries.append({'surface':form,'frame':frame,'completed':completed,'id':declaration['id'],
                         'evidence':declaration['text'],'depends_on':dependency or lessons.get(known,{}).get('id'),
+                        **({'external_source':deepcopy(declaration['external_source'])} if declaration.get('external_source') else {}),
                         'base':form==surface and len(forms)>1,**({'role_domains':domains} if domains else {}),**({'lexical_parameters':parameters} if parameters else {}),
                         **({'role_defaults':deepcopy(defaults)} if defaults else {}),
                         **({'operator_bindings':operators} if operators else {}),**({'frame_bindings':alternatives} if alternatives else {})})
