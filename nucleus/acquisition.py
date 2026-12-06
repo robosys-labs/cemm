@@ -52,7 +52,6 @@ def regular_forms(surface):
     return forms
 
 
-<<<<<<< HEAD
 def property_lesson_entry(seed,forms,lessons,surface,known):
     """Validate one explicit property equivalence against its native binding.
 
@@ -104,8 +103,6 @@ def reviewed_property_view(base_seed,records):
     return lessons
 
 
-=======
->>>>>>> 527c35ab (Simplify repo)
 def definition_entries(seed, lessons, declaration):
     """Resolve one reviewed lexical definition against the active meaning table.
     None means the target is still ungrounded; conflicts never overwrite forms.
@@ -599,25 +596,15 @@ def observed_outcomes(world,frame):
 # Experimental source-owned recursive structural acquisition. Native Atom/Form,
 # typed variables, substitution and the existing rule evaluator are reused.
 # A generalized structure is an assumption, never an assertion or learned law.
-<<<<<<< HEAD
 def recursive_relational_models(world, *, max_work=512, provisional_inputs=(), composed_examples=False, owned_premises=False, _state=None):
-=======
-def recursive_relational_models(world, *, max_work=512, provisional_inputs=(), composed_examples=False, owned_premises=False):
->>>>>>> 527c35ab (Simplify repo)
     """Anti-unify independently sourced, positively supported native examples.
 
     Exact scope/role shape only. Preserve shared references across nested
     operands; never combine separate source clauses into a causal example.
     Unknown type evidence is an open dependency, not a fabricated category.
-<<<<<<< HEAD
     An internal exact-snapshot state resumes source/tree/pair work. It contains
     native terms and indices only; no World, iterator or suspended Python frame.
     """
-=======
-    """
-    from itertools import combinations
-    from collections import defaultdict
->>>>>>> 527c35ab (Simplify repo)
     from .model import Var, atom
     from .grounding import constraints
     from .reasoning import free_vars, semantic_key
@@ -632,17 +619,12 @@ def recursive_relational_models(world, *, max_work=512, provisional_inputs=(), c
     provisional_inputs=frozenset(provisional_inputs)
     if any(not isinstance(x,str) or not x.startswith(('hypothetical:continuous:','hypothetical:shared-evidence:')) for x in provisional_inputs):
         raise ValueError('recursive_provisional_source')
-<<<<<<< HEAD
     state={} if _state is None else _state
     if not state:
         state.update(phase='scan',sources=tuple(world.claims),source=0,groups=[],group_index={},
                      group=0,pending=None,models={},types={},owners={},verified={},
                      graph=world.kind_edges(),work=0,pairs=0,completed_pairs=0)
     work=0;models=state['models'];graph=state['graph'];types=state['types'];owners=state['owners']
-=======
-    work=0;exhausted=False;groups=defaultdict(list);models={}
-    graph=world.kind_edges();types={};owners={}
->>>>>>> 527c35ab (Simplify repo)
     def owner(tr):
         if tr in owners:return owners[tr]
         owners[tr]=None
@@ -659,7 +641,6 @@ def recursive_relational_models(world, *, max_work=512, provisional_inputs=(), c
                         'dependencies':tuple(dict.fromkeys((tr,record['trace'],*deps)))}
             break
         return owners[tr]
-<<<<<<< HEAD
     def walk(mode,*values):
         return {'mode':mode,'tasks':[('visit',*values)],'values':[],'slots':{}}
     def advance(task):
@@ -709,54 +690,12 @@ def recursive_relational_models(world, *, max_work=512, provisional_inputs=(), c
             elif op=='form':values.append(Form(fields[0],tuple(children),fields[1],fields[2]))
             elif op=='shape_atom':values.append(('atom',fields[0],tuple(zip(fields[1],children))))
             else:values.append(('form',fields[0],tuple(children)))
-=======
-    def charge():
-        nonlocal work
-        work+=1
-        if work>max_work:raise OverflowError('recursive_acquisition_budget')
-    def clean(n):
-        charge()
-        if isinstance(n,Atom):
-            r=dict(n.roles)
-            if n.predicate=='qualified' and set(r)=={'content','occurrence'} and r['occurrence'] is False:
-                return clean(r['content'])
-            return atom(n.predicate,**{k:clean(v) for k,v in n.roles})
-        if isinstance(n,Form):
-            return Form(n.op,tuple(clean(v) for v in n.args),n.var,n.domain)
-        return n
-    def shape(n):
-        charge()
-        if isinstance(n,Ref) and n.sort in {'entity','kind'}:return ('ref',n.sort)
-        if isinstance(n,Atom):
-            if n.predicate not in world.seed['frames'] and n.predicate not in world.seed.get('relations',{}) and n.predicate not in {'in','state','has','isa'}:
-                raise ValueError('unregistered_meaning')
-            return ('atom',n.predicate,tuple((r,shape(v)) for r,v in n.roles))
-        if isinstance(n,Form):
-            if n.op not in {'and','if'} or n.var is not None:raise ValueError('unsupported_scope')
-            return ('form',n.op,tuple(shape(v) for v in n.args))
-        return ('fixed',semantic_key(n))
->>>>>>> 527c35ab (Simplify repo)
     def evidenced_types(v):
         if v not in types:
             candidates=set(world.type_paths(v,graph=graph))
             if v.sort=='kind':candidates.add(v)
             types[v]={k:deps for k in candidates for state,deps in [kind_evidence(world,v,k.name,world.step,graph=graph)] if state is True and all(own_trace(t) for t in deps)}
         return types[v]
-<<<<<<< HEAD
-=======
-    def generalize(a,b,slots):
-        charge()
-        if a==b:return a
-        if isinstance(a,Ref) and isinstance(b,Ref) and a.sort==b.sort and a.sort in {'kind','entity'}:
-            key=(a,b)
-            if key not in slots:slots[key]=Var('r'+str(len(slots)),a.sort)
-            return slots[key]
-        if isinstance(a,Atom) and isinstance(b,Atom) and a.predicate==b.predicate and tuple(k for k,_ in a.roles)==tuple(k for k,_ in b.roles):
-            return atom(a.predicate,**{k:generalize(v,w,slots) for (k,v),(_,w) in zip(a.roles,b.roles)})
-        if isinstance(a,Form) and isinstance(b,Form) and a.op==b.op and a.var is None and b.var is None and len(a.args)==len(b.args):
-            return Form(a.op,tuple(generalize(v,w,slots) for v,w in zip(a.args,b.args)))
-        raise ValueError('structure_mismatch')
->>>>>>> 527c35ab (Simplify repo)
     def allowed_trace(trace):
         tentative={v['id'] for v in getattr(world,'source_assumptions',{}).values() if v.get('status')=='tentative'}
         return all((not str(t['input']).startswith('hypothetical') or t['input'] in provisional_inputs or owner(tr) is not None)
@@ -764,7 +703,6 @@ def recursive_relational_models(world, *, max_work=512, provisional_inputs=(), c
                    and (not owned_premises or t['step']==0 or owner(tr) is not None)
                    for tr,t in trace.items())
     def own_trace(tr):return allowed_trace(world.explain_trace((tr,)))
-<<<<<<< HEAD
     def source_ok(row):
         tr,raw,node=row
         if tr not in state['verified']:
@@ -842,18 +780,11 @@ def recursive_relational_models(world, *, max_work=512, provisional_inputs=(), c
             if state['source']>=len(state['sources']):state['phase']='pairs';continue
             tr=state['sources'][state['source']];state['source']+=1;work+=1
             raw,occ=world.claims[tr]
-=======
-    try:
-        # Group shapes cheaply first. Check source proofs only for actual pairs.
-        for tr,(raw,occ) in world.claims.items():
-            charge()
->>>>>>> 527c35ab (Simplify repo)
             t=world.traces[tr]
             if occ or t.step==0 or t.rule not in {'source_meaning','native_observation'} or not own_trace(tr):continue
             if unresolved(raw) or free_vars(raw):continue
             if isinstance(raw,Atom) and raw.predicate in {'isa','state'}:continue
             if isinstance(raw,Atom) and raw.predicate=='qualified' and not composed_examples:continue
-<<<<<<< HEAD
             state['pending']={'kind':'source','row':(tr,raw),'stage':'clean','walk':walk('clean',raw)}
             continue
         # One pair per shape group per turn. A large early group cannot hide
@@ -876,63 +807,6 @@ def recursive_relational_models(world, *, max_work=512, provisional_inputs=(), c
     return {'models':list(models.values()),'work':work,'exhausted':state['phase']!='done','committed':False,
             'progress':{'phase':state['phase'],'sources_scanned':state['source'],'source_count':len(state['sources']),
                         'pairs_started':state['pairs'],'pairs_checked':state['completed_pairs'],'total_work':state['work']}}
-=======
-            try:
-                node=clean(raw)
-                # Qualified native roots own the joint structure; only a
-                # positive descriptive conjunction adds new evidence here.
-                # Do not count the wrapper around an individual atom twice.
-                if isinstance(raw,Atom) and raw.predicate=='qualified' and not (isinstance(node,Form) and node.op=='and'):continue
-                key=shape(node)
-                if isinstance(node,Atom) and len(node.roles)<2:continue
-            except (ValueError,TypeError):continue
-            groups[key].append((tr,raw,node))
-        verified={}
-        def source_ok(row):
-            tr,raw,node=row
-            if tr not in verified:
-                charge();a=world.ask(raw)
-                valid=a['proof_verified'] or owned_premises and owner(tr) is not None and a.get('premise_derivation_valid')
-                verified[tr]=a['status']=='supported' and valid and not a.get('dependency_conflicts') and tr in a['trace'] and allowed_trace(a['trace']) and constraints(world,node)
-            return verified[tr]
-        for rows in groups.values():
-            for a,b in combinations(rows,2):
-                charge()
-                if world.traces[a[0]].input_id==world.traces[b[0]].input_id or not source_ok(a) or not source_ok(b):continue
-                slots={}
-                try:template=generalize(a[2],b[2],slots)
-                except ValueError:continue
-                if not slots:continue
-                domains=[]
-                for (x,y),slot in slots.items():
-                    charge();xt,yt=evidenced_types(x),evidenced_types(y);common=set(xt)&set(yt)
-                    specific=sorted((k for k in common if not any(k!=j and k in world.type_paths(j,graph=graph) for j in common)),key=lambda k:k.name)
-                    deps=tuple(dict.fromkeys(t for k in specific for t in (*xt[k],*yt[k])))
-                    domains.append({'slot':slot,'kinds':tuple(specific),'traces':deps})
-                # Only explicitly taught IF models can yield a hypothetical rule.
-                # Ordinary joint observations remain reusable structural patterns.
-                rule=None
-                if isinstance(template,Form) and template.op=='if':
-                    body,head=template.args
-                    def literals(n):
-                        if isinstance(n,Form) and n.op=='and':return all(literals(v) for v in n.args)
-                        return isinstance(n,Atom)
-                    if literals(body) and literals(head) and free_vars(head)<=free_vars(body) and all(d['kinds'] for d in domains):
-                        guards=tuple(atom('isa',subject=d['slot'],kind=k) for d in domains for k in d['kinds'])
-                        rule=Form('if',(Form('and',(body,*guards)),head))
-                        for slot in reversed(tuple(slots.values())):rule=Form('forall',(rule,),slot,None)
-                key=digest([encode(template),encode(domains),encode(rule)])
-                m=models.setdefault(key,{'id':key,'template':template,'domains':tuple(domains),'rule':rule,'examples':[],'status':'hypothesis'})
-                for r in (a,b):
-                    if r[0] not in m['examples']:m['examples'].append(r[0])
-    except OverflowError:exhausted=True
-    if owned_premises:
-        for model in models.values():
-            traces=tuple(dict.fromkeys((*model['examples'],*(t for d in model['domains'] for t in d['traces']))))
-            model['owned_sources']=tuple(owners[t] for t in world.explain_trace(traces) if owners.get(t) is not None)
-            model['learning_traces']=traces
-    return {'models':list(models.values()),'work':min(work,max_work),'exhausted':exhausted,'committed':False}
->>>>>>> 527c35ab (Simplify repo)
 
 
 def recursive_relational_candidates(world, roles, models, *, limit=16, contexts=None, max_work=None):
@@ -977,21 +851,15 @@ def recursive_relational_candidates(world, roles, models, *, limit=16, contexts=
 
 
 def _active_candidate_cursor(cache):
-<<<<<<< HEAD
     return {'basis':cache['basis'],'source':0,'part':0,'model':0,
             'pending':None,'fallback':None,'fit':0,'fits':[],'yielded':0,
             'complete':not bool(cache['models']) and cache['model_search_complete']}
-=======
-    return {'basis':cache['basis'],'source':0,'part':0,'model':0,'started':False,
-            'pending':None,'fallback':None,'fit':0,'fits':[],'yielded':0,'complete':not bool(cache['models'])}
->>>>>>> 527c35ab (Simplify repo)
 
 
 def _active_learning_cache(world,max_work):
     if not getattr(world,'active_reading',False):raise ValueError('active_learning_source')
     basis=world.active_attention.interpretation_basis(world)
     cache=getattr(world,'_active_relational_cache',None)
-<<<<<<< HEAD
     if not (cache and cache.get('version')==3 and cache['basis']==basis):
         attention=world.active_attention
         target_sources={source for (source,_),target in attention.targets.items()
@@ -1017,24 +885,6 @@ def _active_learning_cache(world,max_work):
         # or proof already computed against that source basis.
         cache['models'].append(deepcopy(model))
     cache['model_search_complete']=not learned['exhausted'];cache['model_progress']=learned['progress']
-=======
-    if (cache and cache.get('version')==2 and cache['basis']==basis
-            and not (not cache['model_search_complete'] and max_work>cache['model_budget'])):return cache,0
-    attention=world.active_attention
-    target_sources={source for (source,_),target in attention.targets.items()
-                    if target['kind']=='native_action' and target.get('scope') is None}
-    sources=tuple(source for source,record in world.active_roots.items()
-                  if source in target_sources and not record.get('occurrence'))
-    learned=(recursive_relational_models(world,max_work=max_work,owned_premises=True)
-             if sources else {'models':[],'work':0,'exhausted':False})
-    cache={'version':2,'basis':basis,'models':learned['models'],'sources':sources,'model_budget':max_work,
-           'model_search_complete':not learned['exhausted'],'operand_search_complete':True,
-           'parts':{},'total_candidates':None,'last_page':[],'queries':{}}
-    cache['cursor']=_active_candidate_cursor(cache)
-    if not cache['models']:
-        cache['cursor']['complete']=True;cache['total_candidates']=0
-    world._active_relational_cache=cache
->>>>>>> 527c35ab (Simplify repo)
     return cache,learned['work']
 
 
@@ -1051,22 +901,13 @@ def _active_candidate_parts(world,cache,index):
         deps,preferred,scope=attention.action_owned[(owner,address)]
         checked=active_occurrence_dependencies(world,source,record,address,deps,world.step)
         if checked is not None:rows.append((address,target['fragment'],checked[0],preferred or checked[1],scope,target))
-<<<<<<< HEAD
-=======
-    available=tuple(model for model in cache['models']
-                    if all(owner['source']!=source for owner in model.get('owned_sources',())))
->>>>>>> 527c35ab (Simplify repo)
     parts=[]
     for address,part,deps,preferred,scope,scoped in rows:
         if scope is not None:continue
         view=guarded_action_view(part,instances=True)
         if view is not None:
             parts.append({'source':source,'address':address,'part':part,'dependencies':deps,
-<<<<<<< HEAD
                           'preferred':preferred,'scoped':scoped,'roles':view['action'][1]})
-=======
-                          'preferred':preferred,'scoped':scoped,'roles':view['action'][1],'models':available})
->>>>>>> 527c35ab (Simplify repo)
     if len(cache['parts'])>=4:cache['parts'].pop(next(iter(cache['parts'])))
     cache['parts'][source]=parts
     return parts
@@ -1102,15 +943,10 @@ def _finish_active_candidate(world,owned,candidate,model,fits):
 def _next_active_candidate(world,cache,cursor,budget):
     """One resumable role binding; budget counts dispatch/fit work, not proof CPU.
 
-<<<<<<< HEAD
     Models are outermost in the stream, so newly discovered models append
     opportunities without changing any already visited candidate ordinal.
     Replaying the exact-basis stream supplies compatible subsets with at most
     one pending candidate per cursor; no yielded catalogue is retained.
-=======
-    No yielded catalogue is kept. Replaying this exact-basis stream supplies
-    later compatible subsets with at most one pending candidate per cursor.
->>>>>>> 527c35ab (Simplify repo)
     """
     from .reasoning import match
     if cursor['basis']!=cache['basis']:raise ValueError('active_candidate_cursor_stale')
@@ -1118,7 +954,6 @@ def _next_active_candidate(world,cache,cursor,budget):
         if budget[0]<=0:return False
         budget[0]-=1;budget[1]+=1;return True
     while not cursor['complete']:
-<<<<<<< HEAD
         if cursor['model']>=len(cache['models']):
             if cache['model_search_complete']:
                 cursor['complete']=True;cache['total_candidates']=cursor['yielded']
@@ -1133,19 +968,6 @@ def _next_active_candidate(world,cache,cursor,budget):
             cursor.update(source=cursor['source']+1,part=0)
             continue
         owned=parts[cursor['part']]
-=======
-        if cursor['source']>=len(cache['sources']):
-            cursor['complete']=True;cache['total_candidates']=cursor['yielded'];return None
-        parts=_active_candidate_parts(world,cache,cursor['source'])
-        if cursor['part']>=len(parts):
-            if not spend():return None
-            cursor.update(source=cursor['source']+1,part=0,model=0,started=False)
-            continue
-        owned=parts[cursor['part']]
-        if not cursor['started']:
-            if not spend():return None
-            cursor['started']=True
->>>>>>> 527c35ab (Simplify repo)
         if cursor['pending'] is not None:
             candidate,model=cursor['pending'];bindings=match(model['template'],candidate['meaning']) or {}
             rejected=False
@@ -1161,11 +983,7 @@ def _next_active_candidate(world,cache,cursor,budget):
                 cursor['fits'].append({**fit,'signed_status':answer['status'],
                     'traces':tuple(dict.fromkeys((*fit['traces'],*answer.get('trace',{}))))})
             result=None if rejected else _finish_active_candidate(world,owned,candidate,model,cursor['fits'])
-<<<<<<< HEAD
             cursor.update(pending=None,fit=0,fits=[],part=cursor['part']+1)
-=======
-            cursor.update(pending=None,fit=0,fits=[])
->>>>>>> 527c35ab (Simplify repo)
             if result is not None:
                 cursor['yielded']+=1;return result
             continue
@@ -1184,30 +1002,18 @@ def _next_active_candidate(world,cache,cursor,budget):
             cache['operand_search_complete']&=not detail['exhausted']
             cursor['fallback']=None
             if detail['candidates']:cursor['pending']=(decode(detail['candidates'][0]),model)
-<<<<<<< HEAD
             else:cursor.update(part=cursor['part']+1)
             continue
         if not spend():return None
         model=cache['models'][cursor['model']]
         if any(owner['source']==owned['source'] for owner in model.get('owned_sources',())):
             cursor.update(part=cursor['part']+1);continue
-=======
-            continue
-        if cursor['model']>=len(owned['models']):
-            cursor.update(part=cursor['part']+1,model=0,started=False)
-            continue
-        if not spend():return None
-        model=owned['models'][cursor['model']];cursor['model']+=1
->>>>>>> 527c35ab (Simplify repo)
         found=recursive_relational_candidates(world,owned['roles'],(model,),limit=1,max_work=1)
         if found['candidates']:cursor['pending']=(found['candidates'][0],model)
         elif (isinstance(owned['part'],Atom) and owned['part'].predicate=='unresolved_action'
               and 'attachment' in dict(owned['part'].roles)):
             cursor['fallback']=(model,0)
-<<<<<<< HEAD
         else:cursor.update(part=cursor['part']+1)
-=======
->>>>>>> 527c35ab (Simplify repo)
     return None
 
 
@@ -1216,10 +1022,7 @@ def _active_discovery_status(cache):
     return {'discovery_complete':candidate_complete and cache['model_search_complete'] and cache['operand_search_complete'],
             'candidate_discovery_complete':candidate_complete,'pending_candidate_discovery':not candidate_complete,
             'model_search_complete':cache['model_search_complete'],'pending_model_discovery':not cache['model_search_complete'],
-<<<<<<< HEAD
             'model_discovery_progress':deepcopy(cache.get('model_progress',{})),
-=======
->>>>>>> 527c35ab (Simplify repo)
             'operand_search_complete':cache['operand_search_complete'],
             'pending_discovery':not candidate_complete or not cache['model_search_complete'] or not cache['operand_search_complete']}
 
@@ -1227,13 +1030,8 @@ def _active_discovery_status(cache):
 def refresh_active_relational_learning(world, *, max_work=512, limit=16):
     """Advance a bounded candidate page over exact, independently owned sources.
 
-<<<<<<< HEAD
     Model induction, candidate and signed-fit continuations share the same
     bounded call without storing all candidate combinations.
-=======
-    Model induction has its existing separate bound. Candidate and signed-fit
-    continuations survive page/work exhaustion without storing all candidates.
->>>>>>> 527c35ab (Simplify repo)
     """
     if type(max_work) is not int or not 1<=max_work<=4096 or type(limit) is not int or not 1<=limit<=32:
         raise ValueError('active_learning_budget')
@@ -1241,12 +1039,8 @@ def refresh_active_relational_learning(world, *, max_work=512, limit=16):
     budget=[max_work-model_work,model_work];page=[];was_complete=cache['cursor']['complete']
     while len(page)<limit and budget[0]>0 and not cache['cursor']['complete']:
         candidate=_next_active_candidate(world,cache,cache['cursor'],budget)
-<<<<<<< HEAD
         if candidate is None:break
         page.append(candidate)
-=======
-        if candidate is not None:page.append(candidate)
->>>>>>> 527c35ab (Simplify repo)
     if page:cache['last_page']=page
     status=_active_discovery_status(cache)
     result={'models':cache['models'],'candidates':page or cache['last_page'],'candidates_generated':len(page),
@@ -1313,11 +1107,7 @@ def restore_active_relational_learning(world, cache):
     """
     basis=world.active_attention.interpretation_basis(world)
     previous=cache.get('basis',())
-<<<<<<< HEAD
     if cache.get('version')!=3 or previous[1:]!=basis[1:]:return False
-=======
-    if cache.get('version')!=2 or previous[1:]!=basis[1:]:return False
->>>>>>> 527c35ab (Simplify repo)
     cursors=[cache['cursor']]
     for state in cache['queries'].values():
         cursors.append(state['single_cursor'])
@@ -1350,12 +1140,8 @@ def query_active_relational_learning(world, query, *, max_work=4096, _resume_at=
     if not cache['sources']:return None
     key=(query,max_work);state=cache['queries'].get(key)
     if state is not None and (state['phase']=='done' or _resume_at is not None and state['attempted']>_resume_at):
-<<<<<<< HEAD
         return {**deepcopy(state['result']),**_active_discovery_status(cache),'reused':True,
                 'branches_checked_now':0,'discovery_work':model_work,
-=======
-        return {**deepcopy(state['result']),'reused':True,'branches_checked_now':0,'discovery_work':0,
->>>>>>> 527c35ab (Simplify repo)
                 'subset_checks_now':0,'candidate_replay_work':0,'candidate_replay_batches_now':0,'resume_pending':False}
     if state is None:
         if len(cache['queries'])>=32:cache['queries'].pop(next(iter(cache['queries'])))
@@ -1393,11 +1179,7 @@ def query_active_relational_learning(world, query, *, max_work=4096, _resume_at=
                     'lexically_resolved':False,'certifies_truth':False}
                 row={**receipt,'query':encode(query),'answer':encode(answer),
                      'conditional_proof_verified':answer['proof_verified']}
-<<<<<<< HEAD
                 definitions={**getattr(world,'reading_reviewed_knowledge',{}),**getattr(world,'reading_reviewed_properties',{}),**getattr(world,'reading_definitions',{})}
-=======
-                definitions=getattr(world,'reading_definitions',{})
->>>>>>> 527c35ab (Simplify repo)
                 used={marker for member in members for trace in member['trace'].values()
                       for marker in trace.get('interpretation',()) if marker in definitions}
                 used.update(marker for trace in answer.get('source_trace',{}).values()

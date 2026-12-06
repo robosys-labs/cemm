@@ -18,28 +18,10 @@ from .acquisition import repeated_schema, definition_entries, regular_forms, con
 
 class Engine:
     MAX_UNITS = 256
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/session.py
-<<<<<<< HEAD:nucleus/session.py
-<<<<<<< HEAD:nucleus/session.py
-=======
->>>>>>> 527c35ab (Simplify repo)
     # Ordinary source collections have their own existing document-unit cap.
     # A cold reconstruction may exceed a single situated episode's allowance.
     MAX_PROSE_UNITS = 2048
     PROFILE = 'grounded-episode/65'
-<<<<<<< HEAD
-=======
-    PROFILE = 'grounded-episode/44'
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
-=======
-    PROFILE = 'grounded-episode/51'
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
-=======
-    PROFILE = 'grounded-episode/55'
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
-=======
->>>>>>> 527c35ab (Simplify repo)
 
     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
@@ -54,14 +36,7 @@ class Engine:
         self.records = []
         self.questions = {}
         self.support_scopes = {}
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/session.py
         self._prose_cache = {}
-=======
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
-=======
-        self._prose_cache = {}
->>>>>>> 527c35ab (Simplify repo)
         self.confirmations = {}
         self.modal_senses = {}
         self.lessons = {}
@@ -123,10 +98,6 @@ class Engine:
             self.native_words.pop(data['surface'],None);self.cursor=0
         elif op=='append': self.records.extend(data)
         elif op=='support_scope':self.support_scopes[data['scope']]=data
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/session.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         elif op=='search_progress':
             # Scheduling metadata shares the source journal without copying
             # every retained raw document on each unsuccessful provider call.
@@ -134,12 +105,6 @@ class Engine:
         elif op=='drop_support_scope':
             self.support_scopes.pop(data['scope'],None)
             self._prose_cache.pop(data['scope'],None)
-<<<<<<< HEAD
-=======
-        elif op=='drop_support_scope':self.support_scopes.pop(data['scope'],None)
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         elif op=='source_knowledge':
             self.definitions.update({v['surface']:v for v in data['definitions']})
             self.records.extend(data['records']);self._rebuild_seed();self.cursor=0
@@ -272,16 +237,7 @@ class Engine:
         if not record['active']:
             world.step=trial.step;world.input_id=trial.input_id;return
         unit=record['text']
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/session.py
         observer=None;trace_failure=None;participants_established=False
-=======
-        observer=None;trace_failure=None
-        participants = attribution = None
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
-=======
-        observer=None;trace_failure=None;participants_established=False
->>>>>>> 527c35ab (Simplify repo)
         if getattr(trial,'diagnostics',False) and record.get('kind')!='introduce':
             from .decoding_trace import DecodeTrace
             observer=DecodeTrace(world,unit,record['id'],trial.trace_limit,'native' if record.get('kind')=='native' else 'text')
@@ -337,8 +293,6 @@ class Engine:
                     if isinstance(n,Form):return all(valid(v) for v in n.args) and valid(n.domain)
                     return True
                 if not valid(node):raise Gap('stale_native_identity',{'meaning':record['meaning']})
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/session.py
                 from .situations import admit_source_meaning
                 admit_source_meaning(trial,node,unit,set(trial.entities),record['occurrence']);world.__dict__.update(trial.__dict__);return
             for field in ('speaker','addressee'):
@@ -348,30 +302,6 @@ class Engine:
             if record.get('reply_context') is not None:
                 from .clarification import apply_reading_reply_context
                 apply_reading_reply_context(trial,record['reply_context'])
-=======
-                trial.admit(node,unit,occurrence=record['occurrence']);world.__dict__.update(trial.__dict__);return
-            # The source supplies these identities independently of its content.
-            # Validate the entire pair before retaining any new introductions.
-            participants = (None, None)
-            for field in ('speaker','addressee'):
-                setattr(trial, field, Engine._participant(trial, record[field], unit))
-            participants = (trial.speaker, trial.addressee)
-            if (len(trial.claims) != len(world.claims) or
-                    any(ref is not None and world.entities[ref].display is None for ref in participants)):
-                attribution = trial
-                trial = trial.fork()
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
-=======
-                from .situations import admit_source_meaning
-                admit_source_meaning(trial,node,unit,set(trial.entities),record['occurrence']);world.__dict__.update(trial.__dict__);return
-            for field in ('speaker','addressee'):
-                name=record[field]
-                setattr(trial,field,trial.introduce(name,'person',named=True,attributed=True,text=unit) if name else None)
-            participants_established=True
-            if record.get('reply_context') is not None:
-                from .clarification import apply_reading_reply_context
-                apply_reading_reply_context(trial,record['reply_context'])
->>>>>>> 527c35ab (Simplify repo)
             prior_entities=set(trial.entities)
             decision=getattr(trial,'source_assumptions',{}).get(record['id'])
             restore=None
@@ -410,24 +340,8 @@ class Engine:
                 from .grounding import resolve
                 if node is None:node=Form('request',(resolve(trial,g.pred(trial.addressee,tokens,unit,scoped=True)),))
                 node=finish_root(node)
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/session.py
                 from .situations import admit_source_meaning
                 admit_source_meaning(trial,node,unit,prior_entities)
-=======
-                if unresolved(node):
-                    from .situations import grounded_subtrees
-                    from .grounding import atoms
-                    known=grounded_subtrees(node)
-                    grounded={v for n,_ in known for a in atoms(n) for _,v in a.roles if isinstance(v,Ref)}
-                    trial.keep_fragment(node,unit,prior_entities,grounded)
-                    for n,o in known:trial.admit(n,unit,occurrence=o)
-                else:trial.admit(node,unit)
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
-=======
-                from .situations import admit_source_meaning
-                admit_source_meaning(trial,node,unit,prior_entities)
->>>>>>> 527c35ab (Simplify repo)
             elif unit.endswith('?'):
                 trial.inquiry_scope=True
                 try:node,_=Grounder(trial).decode(unit,query=True)
@@ -438,36 +352,14 @@ class Engine:
             else:
                 node,occ=Grounder(trial).decode(unit)
                 node=finish_root(node,occ)
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/session.py
                 from .situations import admit_source_meaning
                 admit_source_meaning(trial,node,unit,prior_entities,occ)
-=======
-                if unresolved(node):
-                    from .situations import grounded_subtrees
-                    from .grounding import atoms
-                    known=grounded_subtrees(node,occ)
-                    grounded={v for n,_ in known for a in atoms(n) for _,v in a.roles if isinstance(v,Ref)}
-                    trial.keep_fragment(node,unit,prior_entities,grounded,occurrence=occ)
-                    for n,o in known:trial.admit(n,unit,occurrence=o)
-                else:trial.admit(node,unit,occurrence=occ)
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
-=======
-                from .situations import admit_source_meaning
-                admit_source_meaning(trial,node,unit,prior_entities,occ)
->>>>>>> 527c35ab (Simplify repo)
             trial.holes.clear();trial.__dict__.pop('_decode_open_mode',None);trial.__dict__.pop('_decode_open_domains',None)
             if restore:trial.forms,trial.seed,trial.confirmations=restore
             world.__dict__.update(trial.__dict__)
         except Gap as e:
             trace_failure=e
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/session.py
             world.step+=1;world.input_id=record['id']
-<<<<<<< HEAD:nucleus/session.py
-=======
-            world.step+=1;world.input_id=record['id']
->>>>>>> 527c35ab (Simplify repo)
             # The attributed identity is supplied by the source envelope, not
             # inferred by decoding its body. Recreate only this independent
             # evidence at the original step, never a failed branch's witnesses,
@@ -479,16 +371,6 @@ class Engine:
                     setattr(world,field,world.introduce(name,'person',named=True,attributed=True,text=unit) if name else None)
             elif record.get('kind') in (None,'text'):
                 world.speaker=world.addressee=None
-<<<<<<< HEAD
-=======
-            if attribution is not None:
-                world.__dict__.update(attribution.__dict__)
-            elif participants is not None:
-                world.speaker, world.addressee = participants
-            world.step=trial.step;world.input_id=record['id']
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/session.py
-=======
->>>>>>> 527c35ab (Simplify repo)
             detail=e.detail
             if str(e)=='ambiguous_reference' and record.get('id') not in getattr(world,'source_assumptions',{}) and record.get('kind') in (None,'text'):
                 from .concepts import retain_binding
@@ -497,20 +379,6 @@ class Engine:
                 # the discarded speculative entities, claims, or effects.
                 if detail.get('retained_trace') and detail.get('native_root') and not detail.get('query_root'):
                     world.remember_discourse(decode(detail['meaning']))
-=======
-            detail=e.detail
-            if str(e)=='ambiguous_reference' and record.get('id') not in getattr(world,'source_assumptions',{}) and record.get('kind') in (None,'text'):
-                from .concepts import retain_binding
-<<<<<<< HEAD:nucleus/session.py
-                detail=retain_binding(world,detail,unit)
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
-=======
-                detail=retain_binding(world,detail,unit,record,decoded_trial=trial)
-                # Commit only discourse over an audited native root, never
-                # the discarded speculative entities, claims, or effects.
-                if detail.get('retained_trace') and detail.get('native_root') and not detail.get('query_root'):
-                    world.remember_discourse(decode(detail['meaning']))
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
             world.gaps.append({'step':world.step,'input':record['id'],'text':unit,'reason':str(e),'detail':detail})
         except Exception as e:
             trace_failure=e;raise
@@ -740,11 +608,8 @@ class Engine:
                         'literal_query':encode(n),'selected_query':answer['query'],
                         'selection':'exact_supported_capable_function'}
             property_ids={v['id'] for v in [*self.property_lessons.values(),*self.native_words.values()]}
-<<<<<<< HEAD
             property_ids.update(getattr(world,'reading_reviewed_knowledge',{}))
             property_ids.update(getattr(world,'reading_definitions',{}))
-=======
->>>>>>> 527c35ab (Simplify repo)
             owned_roles=[marker[len('query_owned_role:'):] for marker in trial.interpretation_refs
                          if isinstance(marker,str) and marker.startswith('query_owned_role:')]
             if active and owned_roles and 'query_interpretation' not in answer:
@@ -1056,8 +921,6 @@ class Engine:
 
     def acquire_support(self,documents,*,topics=None,max_rounds=8,max_candidates=64,source_scope=None):
         """Continue a bounded, explicitly approved document collection if named.
-<<<<<<< HEAD:nucleus/session.py
-=======
 
         Raw source evidence and topics survive independent acquisition calls and
         reopen. Ordinary stateless calls and adapter approval lists stay isolated.
@@ -1092,45 +955,7 @@ class Engine:
         _ready(self)
         if source_scope not in self.support_scopes:raise Gap('unknown_source_scope')
         self._append('drop_support_scope',{'scope':source_scope})
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
 
-<<<<<<< HEAD
-        Raw source evidence and topics survive independent acquisition calls and
-        reopen. Ordinary stateless calls and adapter approval lists stay isolated.
-        Unresolved source units are never admitted merely by being retained.
-        """
-        from .external_learning import acquire_support,document_units,_ready
-        if source_scope is None:return acquire_support(self,documents,topics=topics,max_rounds=max_rounds,max_candidates=max_candidates)
-        _ready(self);document_units(documents)
-        if not isinstance(source_scope,str) or not 0<len(source_scope)<=128:raise Gap('invalid_source_scope')
-        if source_scope not in self.support_scopes and len(self.support_scopes)>=8:raise Gap('source_scope_budget')
-        if type(max_rounds) is not int or not 0<=max_rounds<=32 or type(max_candidates) is not int or not 0<=max_candidates<=256:raise Gap('invalid_acquisition_budget')
-        prior=self.support_scopes.get(source_scope,{})
-        if prior.get('mode') in {'ordinary_reading','conversational_reading'}:raise Gap('source_scope_mode_mismatch')
-        merged={d['id']:d for d in prior.get('documents',[])}
-        for d in documents:
-            if d['id'] in merged and d!=merged[d['id']]:raise Gap('retained_source_changed')
-            merged[d['id']]=d
-        docs=list(merged.values());document_units(docs)
-        if topics is None:topics=prior.get('topics')
-        if topics is None:topics=sorted({ent.kind for ent in self.w.entities.values() if ent.display is None and ent.kind!='person'} | {q['subject']['name'] for q in self.clarifications(limit=self.MAX_UNITS) if q['kind']=='category'})
-        if not isinstance(topics,(tuple,list)) or len(topics)>32 or any(not isinstance(t,str) or not 0<len(t)<=128 for t in topics):raise Gap('invalid_learning_topics')
-        topics=list(dict.fromkeys([*prior.get('topics',[]),*topics]))
-        if len(topics)>32:raise Gap('invalid_learning_topics')
-        row={'scope':source_scope,'documents':docs,'topics':topics}
-        if row!=prior:self._append('support_scope',row)
-        result=acquire_support(self,docs,topics=topics,max_rounds=max_rounds,max_candidates=max_candidates)
-        return {**result,'source_scope':source_scope,'retained_documents':len(docs)}
-
-    def drop_support_scope(self,source_scope):
-        """Stop resuming a source collection; admitted evidence stays separate."""
-        from .external_learning import _ready
-        _ready(self)
-        if source_scope not in self.support_scopes:raise Gap('unknown_source_scope')
-        self._append('drop_support_scope',{'scope':source_scope})
-
-=======
->>>>>>> 527c35ab (Simplify repo)
     def seek_support(self,retrieve,*,approved_ids,topics=None,max_queries=8,max_candidates=64,
                      source_scope=None,goal=None,unit_budget=128):
         """Retrieve approved evidence for the selected native reading context."""

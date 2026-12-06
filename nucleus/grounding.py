@@ -172,15 +172,7 @@ def select_interpretation(world, candidates, errors, *, missing, ambiguous, coll
         # Compare the entire semantic world, excluding diagnostic observations.
         return {k:(frozenset(v) if k=='interpretation_refs' else v)
                 for k,v in trial.__dict__.items()
-<<<<<<< HEAD:nucleus/grounding.py
-<<<<<<< HEAD:nucleus/grounding.py
                 if (k=='_decode_open_domains' or not k.startswith(('decoding_','_decode_','_derived_'))) and k not in {'diagnostics','trace_limit'}}
-=======
-                if not k.startswith(('decoding_','_decode_','_derived_')) and k not in {'diagnostics','trace_limit'}}
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/grounding.py
-=======
-                if (k=='_decode_open_domains' or not k.startswith(('decoding_','_decode_','_derived_'))) and k not in {'diagnostics','trace_limit'}}
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/grounding.py
     first=commitments(candidates[0][2])
     def same(trial):
         other=commitments(trial)
@@ -331,27 +323,10 @@ def constraints(world, node, *, occurrence=False):
     for a,domains in scoped_atoms(node,{}):
         roles = dict(a.roles)
         from .relational import contract, report
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/grounding.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         if a.predicate=='quotation':
             from .native_contracts import builtin_literal_problem
             if builtin_literal_problem(a):return False
         if contract(world,a) and report(world,a,domains=domains if a.predicate in {'spatial_topology','spatial_order'} else None)[0] is False:return False
-<<<<<<< HEAD
-=======
-        if contract(world,a) and report(world,a)[0] is False:return False
-        if a.predicate in {'pointed_name','reference_explanation'}:
-            from .discourse_reference import valid_contract
-            if not valid_contract(a):return False
-        if a.predicate == 'measure_constraint':
-            from .measurements import operands
-            if operands(world, a) is None:
-                return False
->>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/grounding.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         if a.predicate=='designation':
             ref=roles.get('subject')
             if isinstance(ref,Ref) and ref.sort in {'situation','event'}:
@@ -464,20 +439,9 @@ def resolve(world, node, *, limit=512, occurrence=False, final=False):
               'work': min(work, limit), 'exhausted': exhausted,
               'resolution_status':'exhausted' if exhausted else 'ambiguous' if len(solutions)>1 else 'resolved' if solutions else 'incompatible',
               'occurrence':occurrence}
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/grounding.py
-=======
->>>>>>> 527c35ab (Simplify repo)
     active=getattr(world,'active_reading',False) and not world.chronological and not occurrence
     if exhausted and not (active and final and solutions):
         if final:detail['native_root']=True
-=======
-    if exhausted:
-<<<<<<< HEAD:nucleus/grounding.py
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/grounding.py
-=======
-        if final:detail['native_root']=True
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/grounding.py
         raise Gap('binding_budget', detail)
     selected = world.confirmations.get(signature)
     if selected is not None:
@@ -697,8 +661,6 @@ def current_state_terms(node):
         if node.var is not None:yield from current_state_terms(node.domain)
 
 
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/grounding.py
 def deferred_gap_keys(answer):
     """Identity of deferred dependencies, not their containing source unit.
 
@@ -712,52 +674,6 @@ def deferred_gap_keys(answer):
 
 def gap_key(gap):
     return (gap['input'],gap['reason'],gap.get('detail',{}).get('target'))
-=======
-def state_proof_start(world, body, projection, trace):
-    """Earliest evidence needed for a specific current value in an ordered scene.
-=======
-def deferred_gap_keys(answer):
-    """Identity of deferred dependencies, not their containing source unit.
->>>>>>> 527c35ab (Simplify repo)
-
-    A sentence can contain both an irrelevant attachment and a relevant gap.
-    Group unidentifiable gaps conservatively by their source and reason.
-    """
-<<<<<<< HEAD
-    if not world.chronological or not isinstance(body,Atom) or not projection or not trace:
-        return None
-    roles = dict(body.roles)
-    subject = world.entities.get(roles.get('subject'))
-    if subject is None or subject.provisional:
-        return None
-    allowed = {
-        'count': {'collection_at_time'},
-        'state': {'state_at_time','state_exclusion_at_time','functional_enum_exclusion','functional_quantity_conflict'},
-        'owner': {'owner'},
-        'in': {'location','containment_transitivity'},
-    }.get(body.predicate, ())
-    if any(p['rule'] not in allowed for p in projection.values()):
-        return None
-    if body.predicate=='in' and free_vars(body):
-        return None
-    if body.predicate=='state' and not isinstance(roles.get('dimension'), str):
-        return None
-    if body.predicate=='count' and not isinstance(roles.get('object'), Ref):
-        return None
-    if any(str(tag).startswith(('discourse:','provisional:'))
-           for receipt in trace.values() for tag in receipt['interpretation']):
-        return None
-    return min(receipt['step'] for receipt in trace.values())
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/grounding.py
-=======
-    def key(row):return (row['input'],row['gap'],row.get('target'))
-    coverage=answer.get('coverage',{})
-    return {key(g) for g in coverage.get('irrelevant',[])}-{key(g) for g in coverage.get('blocking',[])}
-
-
-def gap_key(gap):
-    return (gap['input'],gap['reason'],gap.get('detail',{}).get('target'))
->>>>>>> 527c35ab (Simplify repo)
 
 
 def answer_coverage(world, node, at, projection, trace):
@@ -1005,10 +921,6 @@ def modal_context(world, rows, at):
         support=tuple(dict.fromkeys((*deps,*(tr for a in sorted(holes,key=repr) for tr in resolved[(input_id,a)][1]))))
         out.append((replace(node),support,'contextual_modal_composition'))
     return out
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/grounding.py
-=======
->>>>>>> 527c35ab (Simplify repo)
 
 
 def collection_property_projections(world, node):
@@ -1036,8 +948,3 @@ def collection_property_projections(world, node):
             item=atom(node.predicate,**{**roles,role:value})
             if constraints(world,item):projections.append(item)
     return tuple(dict.fromkeys(projections))
-<<<<<<< HEAD
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/grounding.py
-=======
->>>>>>> 527c35ab (Simplify repo)

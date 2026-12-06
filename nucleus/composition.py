@@ -149,7 +149,6 @@ def controlled_subject(node,*,outer=False):
     if isinstance(node,Atom) and node.predicate=='goal':return dict(node.roles).get('owner')
     return subject(node)
 
-<<<<<<< HEAD
 def property_condition_bearers(node):
     """Read local property participants without projecting any guard scope."""
     from .grounding import condition_bearer
@@ -170,8 +169,6 @@ def scoped_condition_arguments(node):
     if isinstance(node,Atom):return any(scoped_condition_arguments(value) for _,value in node.roles)
     return False
 
-=======
->>>>>>> 527c35ab (Simplify repo)
 def purpose_content(node,goal,occurrence=False):
     """Attach a purpose within the unique descriptive scope that owns it."""
     from .grounding import atoms
@@ -895,7 +892,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 if description is not None:return description
             i=positions[0];op=connectors[low[i]]
             prior_entities=set(g.w.entities)
-<<<<<<< HEAD
             conditional_member=None;member_before=None;conditional_binders=[];conditional_scope=False
             def owned_conditional(node):
                 binders=([(conditional_member,Ref('entity','kind'))] if conditional_member is not None else [])+conditional_binders
@@ -937,11 +933,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                     from .grounding import digest
                     conditional_member=Var('@conditional:'+digest(
                         [g.w.input_id,depth,[str(w) for w in condition_words]])[:16],'any')
-=======
-            if i==0:
-                if not commas:raise Gap('clause_boundary_unresolved')
-                end=commas[0];condition_words=words[1:end];main_words=words[end+1:]
->>>>>>> 527c35ab (Simplify repo)
                 if op=='if' and getattr(g.w,'instructional_scope',False) and main_words[:1] and main_words[0].lower()=='then':main_words=main_words[1:]
                 previous=g.w.__dict__.get('descriptive_scope');had='descriptive_scope' in g.w.__dict__
                 generic_you=(not g.w.chronological and low[0] in {'when','while','as'} and g.w.speaker is None and g.w.addressee is None and condition_words[:1] and condition_words[0].lower()=='you' and main_words[:1] and main_words[0].lower()=='you')
@@ -977,7 +968,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                             condition,co=partial(None,condition_words,'temporal_antecedent_unresolved')
                     else:
                         prior_child=g.w.__dict__.get('_decode_clause_owner')
-<<<<<<< HEAD
                         prior_scope=g.w.__dict__.get('_conditional_participant_scope')
                         prior_member=dict(g.w.bound_refs) if conditional_member is not None else None
                         if conditional_member is not None:
@@ -1019,15 +1009,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                                 and condition.var.name.startswith('@argument:')):
                             conditional_binders.append((condition.var,condition.domain))
                             condition=condition.args[0]
-=======
-                        if op=='if' and getattr(g.w,'active_reading',False):
-                            g.w._decode_clause_owner=tuple(condition_words)
-                        try:
-                            condition,co=scoped_child(g,decode,condition_words,None,'condition',no_witness=generic_temporal)
-                        finally:
-                            if prior_child is None:g.w.__dict__.pop('_decode_clause_owner',None)
-                            else:g.w._decode_clause_owner=prior_child
->>>>>>> 527c35ab (Simplify repo)
                         def consequence(condition,co):
                             # An open action exposes participant identities locally.
                             # Only explicit references may bind its consequence;
@@ -1036,7 +1017,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                             if (op=='if' or open_temporal) and not co and not g.w.chronological and isinstance(condition,Atom) and (condition.predicate=='unresolved_action' or condition.predicate in seed['frames'] or getattr(g.w,'_decode_scoped_operations',False) and condition.predicate=='unresolved_property'):
                                 # Known and open actions share the same local participant scope.
                                 values=tuple(v for k,v in condition.roles if k!='surface' and k not in seed['frames'].get(condition.predicate,{}).get('constant_roles',{}))
-<<<<<<< HEAD
                                 bound_members={v for v,_ in conditional_binders}|({conditional_member} if conditional_member is not None else set())
                                 if (all(isinstance(v,Ref) and v.sort=='kind' or v in bound_members for v in values)
                                         and len(set(values))==len(values)):local=values
@@ -1048,9 +1028,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                                 if bearers and all(isinstance(v,Ref) and v.sort=='kind'
                                         or conditional_member is not None and v==conditional_member for v in bearers):
                                     local=tuple(sorted(bearers,key=repr))
-=======
-                                if all(isinstance(v,Ref) and v.sort=='kind' for v in values) and len(set(values))==len(values):local=values
->>>>>>> 527c35ab (Simplify repo)
                             if op=='if' and not co and not local and not g.w.chronological and getattr(g.w,'active_reading',False):
                                 from .concepts import guarded_action_view
                                 view=guarded_action_view(condition)
@@ -1073,7 +1050,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                                             and len(set(values))==len(values)):local=values
                             if op=='if' and not co and getattr(g.w,'instructional_scope',False):
                                 local=tuple(sorted(set(local)|instructional_participants(g.w,condition),key=repr))
-<<<<<<< HEAD
                             hidden_arguments=conditional_scope and scoped_condition_arguments(condition)
                             if hidden_arguments and not local:
                                 # A modal/negative argument stays under its
@@ -1094,10 +1070,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                             prior_scope=g.w.__dict__.get('_conditional_participant_scope')
                             if conditional_scope:
                                 g.w._conditional_participant_scope=('result',depth,tuple(map(str,condition_words)))
-=======
-                            prior=g.w.__dict__.get('conditional_participants');had_local='conditional_participants' in g.w.__dict__
-                            if local:g.w.conditional_participants=local
->>>>>>> 527c35ab (Simplify repo)
                             # An explicitly retained controller is a source-local
                             # possessive candidate, even while the predicate and
                             # its quantity-bearing operand are unresolved.
@@ -1125,7 +1097,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                             prior_operands=g.w.__dict__.get('_conditional_operand_owners')
                             if op=='if' and local:g.w._conditional_operand_owners=[]
                             try:
-<<<<<<< HEAD
                                 main,mo=scoped_child(g,decode,main_words,anchor,'matrix',
                                                     no_witness=generic_temporal or conditional_scope or bool(local))
                                 if op=='if' and local and not mo:
@@ -1147,18 +1118,11 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                                         for value,mode in g.w._conditional_operand_owners:
                                             inherited=lineage.get(value,'open') if mode=='bound' else mode
                                             prior_operands.append(_ConditionalOperand((value,inherited)))
-=======
-                                main,mo=scoped_child(g,decode,main_words,anchor,'matrix',no_witness=generic_temporal or bool(local))
-                                if op=='if' and local and not mo:
-                                    from .concepts import record_conditional_operands
-                                    record_conditional_operands(g.w,condition,main,g.w._conditional_operand_owners)
->>>>>>> 527c35ab (Simplify repo)
                             finally:
                                 if prior_operands is None:g.w.__dict__.pop('_conditional_operand_owners',None)
                                 else:g.w._conditional_operand_owners=prior_operands
                                 if had_local:g.w.conditional_participants=prior
                                 else:g.w.__dict__.pop('conditional_participants',None)
-<<<<<<< HEAD
                                 if prior_reference_scope is None:g.w.__dict__.pop('_conditional_reference_scope',None)
                                 else:g.w._conditional_reference_scope=prior_reference_scope
                                 if had_generic_scope:g.w.generic_condition_scope=prior_generic_scope
@@ -1167,8 +1131,6 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                                 else:g.w._conditional_participant_domains=prior_domains
                                 if prior_scope is None:g.w.__dict__.pop('_conditional_participant_scope',None)
                                 else:g.w._conditional_participant_scope=prior_scope
-=======
->>>>>>> 527c35ab (Simplify repo)
                                 if had_owner:g.w.native_operand_owner=prior_owner
                                 else:g.w.__dict__.pop('native_operand_owner',None)
                                 if had_candidates:g.w.native_operand_candidates=prior_candidates
@@ -1199,13 +1161,8 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                             surface=(words[0].source[words[0].start:words[-1].end]
                                      if all(hasattr(w,'source') and w.source==words[0].source for w in words)
                                      else ' '.join(words))
-<<<<<<< HEAD
                             return owned_conditional(atom('unresolved_fragment',surface=surface,
                                         reason='interpretation_alternatives',content=Form('or',tuple(branches))))
-=======
-                            return atom('unresolved_fragment',surface=surface,
-                                        reason='interpretation_alternatives',content=Form('or',tuple(branches))),False
->>>>>>> 527c35ab (Simplify repo)
                         main,mo=consequence(condition,co)
                 finally:
                     if had:g.w.descriptive_scope=previous
@@ -1323,11 +1280,7 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                     # Both guard operators own the condition first. Neither
                     # branch asserts an occurrence or an exception outcome.
                     a=Form('past',(main,)) if mo else main;b=Form('past',(condition,)) if co else condition
-<<<<<<< HEAD
                     return owned_conditional(Form(op,(b,a)))
-=======
-                    return Form(op,(b,a)),False
->>>>>>> 527c35ab (Simplify repo)
                 return Form(op,(a,b)),False
             def factual(n):
                 return not scope_root(n) or isinstance(n,Form) and n.op=='not' and isinstance(n.args[0],Atom) and n.args[0].predicate in {'state','isa','in','has'}

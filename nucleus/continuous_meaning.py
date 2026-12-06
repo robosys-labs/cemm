@@ -311,6 +311,8 @@ class ContinuousMeaning:
                 start+=1
         checkpoints=list(cache['checkpoints'][:start]) if start else []
         rows=deepcopy(cache['rows'][:start]) if start else []
+        replay_document=getattr(self,'_reading_replay_document',None)
+        replay_units=list(cache.get('replay_units',())[:start]) if cache and start else []
         # An empty reading-memory view may still have queued native work.
         # Resume its last inspected frontier instead of restarting the same
         # first checks on every call. Replacing a nonempty target with empty
@@ -350,11 +352,17 @@ class ContinuousMeaning:
             checked+=count;revised+=changed
         for i in range(start,stop):
             text=units[i];uid=f'{self._active_source_prefix}{i}'
+            replay_before=native.fork() if replay_document is not None else None
+            if replay_before is not None:
+                from .reading_replay_dependencies import capture_dependencies
+                replay_observer=capture_dependencies(native,replay_document,baseline=replay_before)
             reply_context=self.reply_context if i==0 else None
             if reply_context is not None:
                 from .clarification import apply_reading_reply_context
                 apply_reading_reply_context(native,reply_context)
-            prior=set(native.claims);gaps=len(native.gaps);previous_entities=set(native.entities)
+            from .reading_replay_dependencies import pause_dependencies
+            with pause_dependencies(native):
+                prior=set(native.claims);gaps=len(native.gaps);previous_entities=set(native.entities)
             speaker=native.entities.get(native.speaker);addressee=native.entities.get(native.addressee)
             envelope=(self.source_envelope if self.source_envelope is not None else
                       {'speaker':speaker.label if speaker else None,'addressee':addressee.label if addressee else None})
@@ -382,11 +390,7 @@ class ContinuousMeaning:
                     native.reading_definition_owners[uid]['source_envelope']=deepcopy(envelope)
                     native.reading_definition_owners[uid]['attribution_valid']=valid
                     for gap in native.gaps[gaps:]:
-<<<<<<< HEAD
                         if gap.get('reason') in {'explicit_action_definition','explicit_property_definition'} and gap.get('input')==uid:
-=======
-                        if gap.get('reason')=='explicit_action_definition' and gap.get('input')==uid:
->>>>>>> 527c35ab (Simplify repo)
                             gap['detail']['source_envelope']=deepcopy(envelope)
                             gap['detail']['attribution_valid']=valid
             elif unowned_quotation(tokens) and not owned_quotation(tokens,native.seed):
@@ -406,13 +410,21 @@ class ContinuousMeaning:
                 lexical_checks+=local_checks;lexical_rejections+=local_rejected
                 lexical_opener_decodes+=opener_decodes
             native.__dict__.pop('reading_reply_context',None)
-            native.reading_unit_scopes={**getattr(native,'reading_unit_scopes',{}),
-                                       uid:reading_definition_scope(native,uid)}
+            unit_scope=reading_definition_scope(native,uid)
+            with pause_dependencies(native):
+                native.reading_unit_scopes={**getattr(native,'reading_unit_scopes',{}),uid:unit_scope}
             record=native.active_roots.get(uid,{})
             # An undecoded source has its own evidence identity. It is not
             # evidence of an effect on every active participant.
             observation_record=record or {'root':None,'occurrence':False,'source':text,
                 'trace':native.trace(text,'active_unresolved_source')}
+            if replay_before is not None:
+                from .reading_replay_dependencies import finish_dependencies
+                from .reading_replay_capsules import capture_unit
+                guard=finish_dependencies(native,replay_observer)
+                capsule=capture_unit(replay_before,native,uid)
+                if capsule is not None:capsule['guard']=guard
+                replay_units.append(capsule)
             if not declaration:native.active_attention.observe_source(native,uid,observation_record)
             refine()
             claims=[_record(n,'preferred_native',occurrence=o,trace=t) for t,(n,o) in native.claims.items()
@@ -456,7 +468,7 @@ class ContinuousMeaning:
         from .acquisition import refresh_active_relational_learning
         acquired=refresh_active_relational_learning(native,max_work=min(4096,self.limit))
         self._active_cache={'text':self.text,'spans':locations[:stop],'rows':deepcopy(rows),'checkpoints':checkpoints,'world':native,
-                            'source_context':deepcopy(context)}
+                            'source_context':deepcopy(context),'replay_units':replay_units}
         return {'units':rows,'native_world':deepcopy(native),'source_complete':False,
                 'support_verified':False,'committed':False,'view':'active_understanding',
                 'work':{'units_generated':stop-start,'units_reused':start,'pending_units':len(units)-stop,
@@ -505,11 +517,7 @@ class ContinuousMeaning:
         if lexical:
             result['lexical_dependencies']=lexical
             for dependency in lexical:
-<<<<<<< HEAD
                 source=dependency.get('source')
-=======
-                source=dependency['source']
->>>>>>> 527c35ab (Simplify repo)
                 if source in getattr(native,'prose_sources',{}):result['reading_evidence'][source]=native.prose_sources[source]
         if answer['status']!='supported':
             from .acquisition import query_active_relational_learning
@@ -521,16 +529,10 @@ class ContinuousMeaning:
 
     @staticmethod
     def _reading_lexical_dependencies(native,answer):
-<<<<<<< HEAD
         definitions={**getattr(native,'reading_reviewed_knowledge',{}),**getattr(native,'reading_reviewed_properties',{}),**getattr(native,'reading_definitions',{})}
         used={item for trace in answer.get('trace',{}).values() for item in trace.get('interpretation',())
               if isinstance(item,str) and item in definitions}
         used.update(item for item in answer.get('query_learning',()) if item in definitions)
-=======
-        definitions=getattr(native,'reading_definitions',{})
-        used={item for trace in answer.get('trace',{}).values() for item in trace.get('interpretation',())
-              if isinstance(item,str) and item in definitions}
->>>>>>> 527c35ab (Simplify repo)
         pending=list(used)
         while pending:
             dependency=definitions[pending.pop()].get('depends_on')

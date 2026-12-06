@@ -1532,7 +1532,6 @@ def restrictor(g,prefix,tail,text):
     """A subject-restrictive generic denotes a bound subpopulation, not the
     entire kind. Reuse the native safe Horn fragment for its consequences."""
     low=[w.lower() for w in prefix]
-<<<<<<< HEAD
     active=getattr(g.w,'active_reading',False)
     if g.w.chronological or not low or low[0] not in {'a','an'} and not active:return None
     kind=g.kind(prefix)
@@ -1544,17 +1543,11 @@ def restrictor(g,prefix,tail,text):
                 or any(e.display and e.label==' '.join(low) for e in g.w.entities.values())):return None
     v=Var('@restricted','entity');results=[]
     finite={'is','are','has','have'}|set(g.w.forms)|set(g.w.seed['modal_forms'])
-=======
-    if g.w.chronological or not low or low[0] not in {'a','an'}:return None
-    kind=g.kind(prefix);v=Var('@restricted','entity');results=[]
-    finite={'is','are','has','have'}|set(g.w.forms)
->>>>>>> 527c35ab (Simplify repo)
     for i in range(1,len(tail)-1):
         if tail[i].lower() not in finite:continue
         if any(x.lower() in g.w.seed['completed_forms'] and not g.w.seed['frames'][g.w.forms[x.lower()]].get('stative') for x in (tail[0],tail[i]) if x.lower() in g.w.forms):continue
         trial=g.w.fork();gg=type(g)(trial)
         try:
-<<<<<<< HEAD
             if active:
                 from .composition import compose,scoped_child
                 def decode(tokens,owner):
@@ -1567,11 +1560,6 @@ def restrictor(g,prefix,tail,text):
             else:condition=gg.pred(v,tail[:i],text,scoped=True)
             body=gg.pred(v,tail[i:],text,scoped=True)
             if not active and any(a.predicate.startswith('unresolved_') for n in (condition,body) for a in atoms(n)):continue
-=======
-            condition=gg.pred(v,tail[:i],text,scoped=True)
-            body=gg.pred(v,tail[i:],text,scoped=True)
-            if any(a.predicate.startswith('unresolved_') for n in (condition,body) for a in atoms(n)):continue
->>>>>>> 527c35ab (Simplify repo)
             from .grounding import resolve
             domain=Form('and',(atom('isa',subject=v,kind=Ref(kind,'kind')),condition))
             n=resolve(trial,Form('forall',(body,),v,domain))
@@ -1580,13 +1568,9 @@ def restrictor(g,prefix,tail,text):
         except Gap:continue
     from .reasoning import semantic_key
     if len({semantic_key(n) for n,_ in results})!=1:return None
-<<<<<<< HEAD
     n,trial=results[0];trial.holes.clear()
     if active:return accept_bound_description(g,trial,n)
     g.w.__dict__.update(trial.__dict__);return n,False
-=======
-    n,trial=results[0];trial.holes.clear();g.w.__dict__.update(trial.__dict__);return n,False
->>>>>>> 527c35ab (Simplify repo)
 
 
 def repaired_relative(g,owner,tail,text,decode,preposition):
@@ -2350,12 +2334,8 @@ def structures(g,words,text,depth,anchor,decode):
             tail=words[i+1:j]
         else:
             # A generic subject restrictor can become a native scoped rule.
-<<<<<<< HEAD
             if (preposition is None and anchor is None
                     and (low[0] in {'a','an'} or getattr(g.w,'active_reading',False))):
-=======
-            if preposition is None and anchor is None and low[0] in {'a','an'}:
->>>>>>> 527c35ab (Simplify repo)
                 try:restricted=restrictor(g,words[:i],words[i+1:],text)
                 except Gap:restricted=None
                 if restricted is not None:return restricted
@@ -2507,20 +2487,12 @@ def quantified_description(g,words,text,*,query=False):
     return accept_bound_description(g,trial,root)
 
 
-<<<<<<< HEAD
 def accept_bound_description(g,trial,root,*,outer_bound=()):
     """Keep an owned binder and its lexical evidence without a live witness."""
     from .grounding import constraints
     from .reasoning import free_vars
     if (free_vars(root)-set(outer_bound) or any(not isinstance(v,Var) for v in outer_bound)
             or not constraints(trial,root)):raise Gap('quantifier_incompatible_roles')
-=======
-def accept_bound_description(g,trial,root):
-    """Keep an owned binder and its lexical evidence without a live witness."""
-    from .grounding import constraints
-    from .reasoning import free_vars
-    if free_vars(root) or not constraints(trial,root):raise Gap('quantifier_incompatible_roles')
->>>>>>> 527c35ab (Simplify repo)
     if not bound_references_unchanged(g.w,trial) or trial.claims!=g.w.claims:raise Gap('quantifier_witness_unresolved')
     # Resolving an existing reference can update its mention timestamp. Keep
     # its identity, but do not let a bound description change discourse order.

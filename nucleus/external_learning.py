@@ -402,7 +402,6 @@ def _negative_action_definition(text):
     return _action_definition(normalized) if n else None
 
 
-<<<<<<< HEAD
 def _property_definition(text):
     """An explicit bounded property equivalence, resolved by the native table."""
     from .language import ARTICLE,BE,HAVE,AUX,PRONOUN,FUNCTION_WORDS
@@ -429,8 +428,6 @@ def _reading_definition(text):
     return None
 
 
-=======
->>>>>>> 527c35ab (Simplify repo)
 def reading_definition_scope(world,source=None):
     """Return an exact current native context owner, never a topic name."""
     roots=getattr(world,'active_roots',{})
@@ -479,16 +476,13 @@ def process_reading_lexicon(world,record):
         Engine._process(before,record)
         if reading_definition_scope(before,source)!=expected:
             world.__dict__.clear();world.__dict__.update(before.__dict__)
-            world.reading_scoped_checks={**getattr(world,'reading_scoped_checks',{}),
-                                         source:{'basis':overlay['basis'],'rejected':True}}
+            from .reading_replay_dependencies import pause_dependencies
+            with pause_dependencies(world):
+                world.reading_scoped_checks={**getattr(world,'reading_scoped_checks',{}),
+                                             source:{'basis':overlay['basis'],'rejected':True}}
             return 1,1,1
-<<<<<<< HEAD
     fields=('seed','forms','learned_forms','learned_frames','learned_kinds','learned_modifiers','reading_action_declarations','property_lessons')
     original={field:getattr(world,field,{}) for field in fields}
-=======
-    fields=('seed','forms','learned_forms','learned_frames','learned_kinds','learned_modifiers','reading_action_declarations')
-    original={field:getattr(world,field) for field in fields}
->>>>>>> 527c35ab (Simplify repo)
     if opener:world.reading_context_opener=expected
     for field in fields:setattr(world,field,overlay[field] if field in {'seed','reading_action_declarations'} else dict(overlay[field]))
     try:
@@ -501,8 +495,10 @@ def process_reading_lexicon(world,record):
         world.__dict__.clear();world.__dict__.update(before.__dict__)
         if not opener:Engine._process(world,record)
     # Rejection is a completed owned check, not permission to retry forever.
-    world.reading_scoped_checks={**getattr(world,'reading_scoped_checks',{}),
-                                 source:{'basis':overlay['basis'],'rejected':rejected}}
+    from .reading_replay_dependencies import pause_dependencies
+    with pause_dependencies(world):
+        world.reading_scoped_checks={**getattr(world,'reading_scoped_checks',{}),
+                                     source:{'basis':overlay['basis'],'rejected':rejected}}
     return 1,int(rejected),int(opener)
 
 
@@ -514,14 +510,9 @@ def retain_reading_definition(world,text,source):
     declaration's receipt and is checked by the collection lexical view.
     """
     if getattr(world,'language_adapter','en')!='en':return False
-<<<<<<< HEAD
     declaration=_reading_definition(text)
     if declaration is None:return False
     kind,pair,positive=declaration
-=======
-    positive=_action_definition(text);negative=_negative_action_definition(text)
-    if not positive and not negative:return False
->>>>>>> 527c35ab (Simplify repo)
     from copy import deepcopy
     world.step+=1;world.input_id=source;world.holes.clear();world.interpretation_refs.clear()
     context=deepcopy(getattr(world,'active_open_context',None))
@@ -529,12 +520,13 @@ def retain_reading_definition(world,text,source):
         scope=reading_definition_scope(world)
         context['root']=scope[1] if scope else None
     dependencies=(context['trace'],) if context and context.get('trace') in world.traces else ()
-<<<<<<< HEAD
     trace=world.trace(text,'reading_'+kind+'_definition',dependencies)
     owner={'source':source,'text':text,'pair':pair,
            'positive':positive,'context':context,'trace':trace,
            **({'definition_kind':kind} if kind!='action' else {})}
-    world.reading_definition_owners={**getattr(world,'reading_definition_owners',{}),source:owner}
+    from .reading_replay_dependencies import pause_dependencies
+    with pause_dependencies(world):
+        world.reading_definition_owners={**getattr(world,'reading_definition_owners',{}),source:owner}
     world.gaps.append({'step':world.step,'input':source,'text':text,
                       'reason':'explicit_'+kind+'_definition','detail':deepcopy(owner)})
     return True
@@ -550,31 +542,12 @@ def _definition_record(portable,*,kind='action',negative=False):
     if kind=='property':
         return {**portable,'surface':surface,'known':known,'definition_kind':'property','positive':not negative,
                 'id':'property_lesson:external:'+_identity(portable)}
-=======
-    trace=world.trace(text,'reading_action_definition',dependencies)
-    owner={'source':source,'text':text,'pair':positive or negative,
-           'positive':bool(positive),'context':context,'trace':trace}
-    world.reading_definition_owners={**getattr(world,'reading_definition_owners',{}),source:owner}
-    world.gaps.append({'step':world.step,'input':source,'text':text,
-                      'reason':'explicit_action_definition','detail':deepcopy(owner)})
-    return True
-
-
-def _definition_record(portable):
-    if not isinstance(portable,dict) or set(portable)!={'text','external_source'}:raise Gap('invalid_shared_action_definition')
-    text,source=portable['text'],portable['external_source']
-    if not isinstance(text,str) or not 0<len(text)<=4096 or not isinstance(source,dict) or set(source)!={'document','sha256','unit'} or not isinstance(source['document'],str) or not 0<len(source['document'])<=2048 or not isinstance(source['sha256'],str) or not re.fullmatch('[a-f0-9]{64}',source['sha256']) or type(source['unit']) is not int or not 1<=source['unit']<=2048:raise Gap('invalid_shared_action_definition')
-    pair=_action_definition(text)
-    if pair is None:raise Gap('explicit_action_definition_required')
-    surface,known,obj=pair
->>>>>>> 527c35ab (Simplify repo)
     return {**portable,**({'definition_object':obj} if obj else {}),'surface':surface,'known':known,'infinitive':True,'id':'lesson:external:'+_identity(portable)}
 
 
 def _portable_definition(row):return {k:row[k] for k in ('text','external_source')}
 
 
-<<<<<<< HEAD
 def _source_world(engine,definitions=None,*,strict=False,property_definitions=(),reviewed_properties=(),reviewed_knowledge=None,action_declarations=None):
     """Rebuild a source lexicon using the same journal definition closure.
 
@@ -791,36 +764,6 @@ def _source_property_definitions(scratch,definitions,*,reviewed=None):
                     'reviewed_prior':{'id':reviewed[surface]['id'],'binding':deepcopy(reviewed[surface]['binding'])}}
                    for surface,row in reviewed_denials.values())
     return [_portable_definition(row) for row in accepted.values()],omitted
-=======
-def _source_world(engine,definitions=None,*,strict=False):
-    """Rebuild a source-only lexicon using the same journal definition closure."""
-    from .session import Engine
-    from .world import World
-    from .acquisition import definition_entries
-    from copy import deepcopy
-    if definitions is None:definitions=[_portable_definition(r) for r in engine.definitions.values() if r.get('external_source')]
-    if not isinstance(definitions,list) or len(definitions)>64:raise Gap('definition_budget')
-    if not definitions:return World(seed=deepcopy(engine.base_seed)),[],[]
-    accepted=[];omitted=[];pending=[_definition_record(p) for p in definitions]
-    if len({r['surface'] for r in pending})!=len(pending):raise Gap('conflicting_source_definitions')
-    with Engine(seed=engine.base_seed,diagnostics=False) as scratch:
-        while pending:
-            progress=False
-            for row in pending[:]:
-                try:
-                    if row['surface'] in scratch.seed['kinds'] or row['surface'] in scratch.seed['properties']:raise Gap('action_definition_collides_with_grounded_concept')
-                    entries=definition_entries(scratch.seed,scratch.lessons,row)
-                    if entries is None:continue
-                    if not entries:raise Gap('action_definition_already_grounded')
-                    scratch._apply('definition',row);accepted.append(_portable_definition(row))
-                except Gap as exc:
-                    omitted.append({'source':row['external_source'],'reason':str(exc)})
-                pending.remove(row);progress=True
-            if not progress:break
-        omitted.extend({'source':r['external_source'],'reason':'definition_target_ungrounded'} for r in pending)
-        if strict and omitted:raise Gap('external_action_definition_not_revalidated',{'omitted':omitted})
-        return scratch._blank(),accepted,omitted
->>>>>>> 527c35ab (Simplify repo)
 
 
 def _stage_source_definitions(engine,definitions):

@@ -33,7 +33,6 @@ def _receipt_view(receipt):
     return reader,work
 
 
-<<<<<<< HEAD
 def _need_parts(value,*,root=None,address=()):
     view=guarded_action_view(value,instances=True)
     parts=view['action'] if view is not None else open_description_parts(value)
@@ -49,11 +48,6 @@ def _need_parts(value,*,root=None,address=()):
     variables=free_vars(value)
     if not variables or not variables<={node.var for _,node in binders}:return None
     return open_description_parts(value,variables=True)
-=======
-def _need_parts(value):
-    view=guarded_action_view(value,instances=True)
-    return view['action'] if view is not None else open_description_parts(value)
->>>>>>> 527c35ab (Simplify repo)
 
 
 def _goal_progress(world, native_goal, answer, sources):
@@ -97,7 +91,6 @@ def questions(engine, source_scope, goal=None, *, limit=8, unit_budget=128):
 def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer,*,limit):
     world = reader._active_cache['world']
     goal_refs = _references(native_goal) if native_goal is not None else set()
-<<<<<<< HEAD
     related_goal_refs=set(goal_refs);source_relevance={}
     if goal_refs:
         graph=world.kind_edges()
@@ -105,8 +98,6 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             if value.sort in {'kind','entity','agent'}:
                 try:related_goal_refs.update(world.type_paths(value,graph=graph))
                 except Gap:pass
-=======
->>>>>>> 527c35ab (Simplify repo)
     catalog = {row['source']: row for row in getattr(reader, '_reading_sources', ())}
     collection = engine.support_scopes.get(source_scope,{})
     conversational = collection.get('mode') == 'conversational_reading'
@@ -114,7 +105,6 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
     unread=set(getattr(reader,'_reading_pending_sources',()))
     progress=_goal_progress(world,native_goal,answer,catalog)
     if progress and progress['qualified']:return []
-<<<<<<< HEAD
     items, seen = [], set();evidence=_Evidence(world);answered_categories=None
 
     def category_already_answered(value):
@@ -135,9 +125,6 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                 # Incomplete exploration cannot certify that a need is gone.
                 answered_categories.clear()
         return value in answered_categories
-=======
-    items, seen = [], set();evidence=_Evidence(world)
->>>>>>> 527c35ab (Simplify repo)
 
     def search_topics(source,kind,value):
         if kind=='reading_category' and isinstance(value,Ref):return [value.name]
@@ -175,10 +162,7 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                       'response': {'evidence': 'An ordinary additional description of the participant, relationship, condition or consequence.'},
                       **({'source_mode':'conversational_reading',
                           'speaker':turn.get('speaker'),'addressee':turn.get('addressee')} if conversational else {}),
-<<<<<<< HEAD
                       **({'goal_relevance':source_relevance[source]} if source in source_relevance else {}),
-=======
->>>>>>> 527c35ab (Simplify repo)
                       **fields}
         if conversational and kind in {'reading_property','reading_relationship'}:
             from .clarification import reading_reply_context
@@ -186,7 +170,6 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             topic=context.get('topic') if context else None
             if topic:
                 owner=decode(topic['value']);entity=world.entities.get(owner)
-<<<<<<< HEAD
                 item['topic']=topic
                 if isinstance(owner,Ref):
                     label=(entity.display or entity.label) if entity else owner.name
@@ -194,14 +177,6 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                         item['question']=question.replace('for this participant?',f'for {label}?',1)
                     else:
                         item['question']=f'Regarding {label}, '+question[0].lower()+question[1:]
-=======
-                label=(entity.display or entity.label) if entity else owner.name
-                item['topic']=topic
-                if kind=='reading_property':
-                    item['question']=question.replace('for this participant?',f'for {label}?',1)
-                else:
-                    item['question']=f'Regarding {label}, '+question[0].lower()+question[1:]
->>>>>>> 527c35ab (Simplify repo)
         items.append(item)
 
     # A known relationship with opposing sources needs evidence correction,
@@ -242,15 +217,11 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
     for source, record in world.active_roots.items():
         if source not in catalog or source in unread: continue
         root = record['root']
-<<<<<<< HEAD
         if goal_refs and not (_references(root) & goal_refs):
             # A class-level condition can explain a goal about one current
             # member. Missing relevance is otherwise an open dependency,
             # not evidence that this source cannot clarify the goal.
             source_relevance[source]='native_type' if _references(root)&related_goal_refs else 'unresolved'
-=======
-        if goal_refs and not (_references(root) & goal_refs): continue
->>>>>>> 527c35ab (Simplify repo)
         metric = assess_meaning(world, root, exclude_sources=(source,))
         produced = False
         for row in metric['obligations']:
@@ -270,10 +241,7 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                         value,address=domain,domain_address
             if isinstance(value, Ref) and value.sort == 'kind':
                 if not bound and defined_subject(source,root,row,value):continue
-<<<<<<< HEAD
                 if category_already_answered(value):continue
-=======
->>>>>>> 527c35ab (Simplify repo)
                 add(source, address, 'reading_category',
                     f'What kind of thing is {value.name} in this description? An independent description can clarify this participant.',
                     value, metric, role=row['role'], central=row['central_role'] == 'subject',
@@ -282,11 +250,7 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             elif row['component'] == 'predicate':
                 try: node = native_at(root, address)
                 except (KeyError, IndexError, TypeError): continue
-<<<<<<< HEAD
                 info=_need_parts(node,root=root,address=address)
-=======
-                info=_need_parts(node)
->>>>>>> 527c35ab (Simplify repo)
                 if info is None: continue
                 surface,roles=info
                 property_need=node.predicate=='unresolved_property'
@@ -296,11 +260,7 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                     node, metric, roles=encode(roles),
                     central=True, retained_scope=row['scope'])
                 produced = True
-<<<<<<< HEAD
             elif isinstance(value,(Atom,Form)) and row['status'] in {'unresolved_structure','unresolved_attachment','unresolved_context','unresolved_operand','unknown_operand'}:
-=======
-            elif isinstance(value,(Atom,Form)) and row['status'] in {'unresolved_structure','unresolved_attachment','unresolved_context'}:
->>>>>>> 527c35ab (Simplify repo)
                 add(source,address,'reading_structure',
                     'Which participants and relationships belong together in this unresolved description? An additional sentence can clarify them.',
                     value,metric,central=False,retained_scope=row['scope'])
@@ -309,15 +269,10 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             add(source, (), 'reading_structure',
                 'Which participants and relationships belong together in this unresolved description? An additional sentence can clarify them.',
                 root, metric, central=False)
-<<<<<<< HEAD
     accepted_declarations={source for row in getattr(world,'reading_definitions',{}).values()
                            for source in (row['source'],*row.get('equivalent_sources',()))}
     for source, record in catalog.items():
         if source in world.active_roots or source in unread or source in accepted_declarations: continue
-=======
-    for source, record in catalog.items():
-        if source in world.active_roots or source in unread: continue
->>>>>>> 527c35ab (Simplify repo)
         # A missing tree cannot supply semantic relevance to a goal. Preserve
         # an explicit definition's known RHS as an inquiry link, not an
         # installed alias or an invented grounding measurement.
@@ -332,7 +287,6 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             forms={form for form,_ in regular_forms(surface)}
             relevant=any(a.predicate==predicate or dict(a.roles).get('surface') in forms
                          for a in atoms(native_goal))
-<<<<<<< HEAD
         add(source, (), 'reading_structure',
             'This source has no retained native relationship. Can you describe its participants and their relationship in an additional sentence?',
             record.get('text',''), {}, central=False,
@@ -340,15 +294,6 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             **({'goal_relevance':'unresolved'} if goal_refs and not relevant else {}))
     priority = {'reading_category': 0, 'reading_relationship': 1, 'reading_property': 1, 'reading_structure': 2}
     items.sort(key=lambda row: (row.get('goal_relevance')=='unresolved',not row.get('central',False), priority[row['kind']], row['document'] or '', row['unit'] or 0, repr(row['address'])))
-=======
-        if goal_refs and not relevant: continue
-        add(source, (), 'reading_structure',
-            'This source has no retained native relationship. Can you describe its participants and their relationship in an additional sentence?',
-            record.get('text',''), {}, central=False,
-            **({'definition_surface':definition[0],'search_topics':[definition[0]]} if definition else {}))
-    priority = {'reading_category': 0, 'reading_relationship': 1, 'reading_property': 1, 'reading_structure': 2}
-    items.sort(key=lambda row: (not row.get('central',False), priority[row['kind']], row['document'] or '', row['unit'] or 0, repr(row['address'])))
->>>>>>> 527c35ab (Simplify repo)
     return items[:limit]
 
 

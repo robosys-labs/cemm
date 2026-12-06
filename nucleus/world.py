@@ -8,15 +8,7 @@ from pathlib import Path
 import json
 from .seed import load_seed
 from .model import Ref, Var, Atom, Form, Number, Root, atom, encode
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/world.py
 from .reasoning import Reasoner, semantic_key, negate, SOURCE_REASONING_WORK, SOURCE_REASONING_FACTS
-=======
-from .reasoning import Reasoner, semantic_key, negate, literal_query_roots
->>>>>>> d9c3381f (Bound proof search to the signed query and its rule dependencies):cemm_grounded/world.py
-=======
-from .reasoning import Reasoner, semantic_key, negate, SOURCE_REASONING_WORK, SOURCE_REASONING_FACTS
->>>>>>> 527c35ab (Simplify repo)
 from .decoding_trace import traced
 
 class Gap(ValueError):
@@ -116,29 +108,14 @@ class World:
         # share the complete map; public deepcopy still produces its own copy.
         records=getattr(self,'decoding_records',None)
         if records is not None:memo[id(records)]=records
-<<<<<<< HEAD:nucleus/world.py
-<<<<<<< HEAD:nucleus/world.py
         for field in ('_derived_binding_cache','_derived_binding_types','_derived_frontier_index'):
             cache=getattr(self,field,None)
             if cache is not None:memo[id(cache)]=cache
-=======
-        cache=getattr(self,'_derived_binding_cache',None)
-        if cache is not None:memo[id(cache)]=cache
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
-=======
-        for field in ('_derived_binding_cache','_derived_binding_types','_derived_frontier_index'):
-            cache=getattr(self,field,None)
-            if cache is not None:memo[id(cache)]=cache
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
         # Native terms are recursively immutable. Share them inside speculative
         # forks, but retain independent mutable lists, maps and entity records.
         for _,node,tr in self.assertions:memo[id(node)]=node
         for node,_ in self.claims.values():memo[id(node)]=node
         for event in self.events:memo[id(event)]=event
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/world.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         # Retained partial trees and attention candidates are native immutable
         # terms too. They need not be reconstructed in every speculative parse
         # branch. Memoize descendants because the queue holds exact subterms;
@@ -166,11 +143,6 @@ class World:
                 share_term(target.get('fragment'))
                 for candidate in target.get('candidates',()):share_term(candidate)
             for result in attention.results.values():share_term(result.get('selected'))
-<<<<<<< HEAD
-=======
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         return deepcopy(self,memo)
 
     def kind_edges(self, at=None):
@@ -372,37 +344,11 @@ class World:
     def designations(self,label):
         # Source-local, positive naming evidence only. No synonym substitution
         # under quotation, modality or negation and no global alias registry.
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/world.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         return [(dict(n.roles)['subject'],tr) for _,n,tr in self.assertions
                 if isinstance(n,Atom) and n.predicate=='designation'
                 and dict(n.roles).get('label','').casefold()==label.casefold()
                 and isinstance(dict(n.roles).get('subject'),Ref) and dict(n.roles)['subject'].sort in {'kind','entity'}
                 and self.reference_visible(dict(n.roles)['subject'])]
-<<<<<<< HEAD
-=======
-        from .discourse_reference import retained
-        def match(node):
-            if not isinstance(node, Atom) or node.predicate!='designation':
-                return None
-            roles = dict(node.roles)
-            name, owner = roles.get('label'), roles.get('subject')
-            if isinstance(name,str) and name.casefold()==label.casefold() and isinstance(owner,Ref) and owner.sort in {'kind','entity'}:
-                return owner
-        for _,node,tr in self.assertions:
-            owner=match(node)
-            if owner is not None:
-                yield owner,tr,()
-        for row,_ in retained(self):
-            if row:
-                owner=match(row[0])
-                if owner is not None:
-                    yield owner,row[1][0],row[1][1:]
->>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/world.py
-=======
->>>>>>> 527c35ab (Simplify repo)
 
     def candidates(self, label=None, expected='entity', *, nonperson=False):
         rows=[]
@@ -455,30 +401,14 @@ class World:
                       if (not a.predicate.startswith('unresolved_') or
                           a.predicate in {'unresolved_action','unresolved_property'} and role in {'subject','object'})
                       and isinstance(value,Ref) and value in self.entities
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/world.py
                       and (not self.entities[value].provisional or getattr(self,'active_reading',False))}
-=======
-                      and not self.entities[value].provisional}
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
-=======
-                      and (not self.entities[value].provisional or getattr(self,'active_reading',False))}
->>>>>>> 527c35ab (Simplify repo)
         domains=getattr(self,'_decode_open_domains',{})
         for a in terms:
             if a.predicate.startswith('unresolved_'):continue
             for _,v in a.roles:
                 if isinstance(v,Var) and v in domains:
                     participants.update(r for r,_,_ in domains[v].candidates
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/world.py
                                         if r in self.entities and (not self.entities[r].provisional or getattr(self,'active_reading',False)))
-=======
-                                        if r in self.entities and not self.entities[r].provisional)
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
-=======
-                                        if r in self.entities and (not self.entities[r].provisional or getattr(self,'active_reading',False)))
->>>>>>> 527c35ab (Simplify repo)
         def matrix(value):
             if isinstance(value,Atom):
                 roles=dict(value.roles)
@@ -761,21 +691,12 @@ class World:
         # References to a recovered root must carry its resolving evidence.
         # Do not expose a dependent assertion when that root is disputed.
         recovered_deps={tr:deps for tr,_,_,deps in recovered}
-<<<<<<< HEAD:nucleus/world.py
-<<<<<<< HEAD:nucleus/world.py
-=======
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
         meaning_dependencies={}
         for receipt,t in self.traces.items():
             refs=tuple(marker.split(':',1)[1] for marker in t.interpretation
                        if marker.startswith('meaning_reference:') and
                        getattr(self.traces.get(marker.split(':',1)[1]),'rule',None) in {'retained_meaning','retained_binding'})
             if refs:meaning_dependencies[receipt]=refs
-<<<<<<< HEAD:nucleus/world.py
-=======
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
-=======
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
         for t,node,tr in self.assertions:
             if t>at:continue
             if tr in self.compositions and isinstance(node,Form) and node.op=='and':
@@ -789,15 +710,7 @@ class World:
                 if tr not in excluded_cache[address]:continue
                 rule='state_exclusion_at_time'
             dependencies=[tr]
-<<<<<<< HEAD:nucleus/world.py
-<<<<<<< HEAD:nucleus/world.py
             refs=meaning_dependencies.get(tr,())
-=======
-            refs=[x.split(':',1)[1] for x in self.traces[tr].interpretation if x.startswith('meaning_reference:') and x.split(':',1)[1] in self.traces and self.traces[x.split(':',1)[1]].rule in {'retained_meaning','retained_binding'}]
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
-=======
-            refs=meaning_dependencies.get(tr,())
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
             if any(ref not in recovered_deps for ref in refs):continue
             for ref in refs:dependencies.extend(recovered_deps[ref])
             out.append((node,tuple(dict.fromkeys(dependencies)),rule))
@@ -872,48 +785,18 @@ class World:
         from .relational import owned_description_rows
         out=chain(out,(row for tr,raw in retained_sources(self,at)
                        for row in owned_description_rows(self,raw,(tr,),at)))
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/world.py
         if getattr(self,'active_reading',False):
             from .situations import active_role_rows,preferred_taxonomy_rows
             active_rows=list(active_role_rows(self,at,ownership=True))
             out=chain(out,active_rows,preferred_taxonomy_rows(self,active_rows,graph,at))
             attention=getattr(self,'active_attention',None)
             if attention is not None:out=chain(out,attention.projections(self,at,ownership=True))
-=======
-        if query is not None:
-            from .collections import calculation
-            result = calculation(self, query, at)
-            if result is not None:
-                out = chain(out, (result,))
-<<<<<<< HEAD:nucleus/world.py
->>>>>>> 8ec6f8d6 (Compare grounded counts and retain transfers of unknown size):cemm_grounded/world.py
-=======
-        from .discourse_reference import retained
-        out = chain(out, (row for row,_ in retained(self,at) if row is not None))
->>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/world.py
         # Root identifiers are projections; trace dependencies are kept separately.
         roots=[]; provenance={}
-<<<<<<< HEAD:nucleus/world.py
-=======
-        if getattr(self,'active_reading',False):
-            from .situations import active_role_rows
-            out=chain(out,active_role_rows(self,at,ownership=True))
-            attention=getattr(self,'active_attention',None)
-            if attention is not None:out=chain(out,attention.projections(self,at,ownership=True))
-        # Root identifiers are projections; trace dependencies are kept separately.
-        roots=[]; provenance={}
->>>>>>> 527c35ab (Simplify repo)
         from .situations import conditional_guard_rows
         for row in conditional_guard_rows(out):
             node,tr,rule=row[:3]
             ownership=row[3] if len(row)==4 else None
-<<<<<<< HEAD
-=======
-        for node,tr,rule in out:
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
-=======
->>>>>>> 527c35ab (Simplify repo)
             # All views (including situation identity and derived relation
             # projections) inherit the source's unresolved meaning dependency.
             # A recorded designation cannot certify its referent before recovery.
@@ -950,8 +833,6 @@ class World:
         checked=verify_transitions(self,at)
         if not checked['valid']:
             return {'status':'unknown','complete':False,'proof_verified':False,'transition_audit':checked,'query':encode(node),'gaps':list(self.gaps),'at':self.step if at is None else at}
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/world.py
         roots,prov=self.projected(at)
         from .relational import counted_comparison
         compared=counted_comparison(node,roots,prov)
@@ -987,87 +868,6 @@ class World:
                 roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
                 prov[key]={'rule':'native_qualitative_topology','dependencies':deps}
         r=Reasoner(roots,max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS); a=r.query(node)
-=======
-        roots,prov=self.projected(at, query=node)
-        from .measurements import resolution, discrete_order_constraint, check_comparison
-        from .relational import counted_comparison
-        compared = counted_comparison(node, roots, prov, seed=self.seed)
-        cutoff = self.step if at is None else at
-        result, pending = resolution(self, node, cutoff)
-        positive = node.args[0] if isinstance(node,Form) and node.op == 'not' else node
-        order = discrete_order_constraint(self, positive)
-        if order is not None:
-            derived, issue = check_comparison(self, order, cutoff)
-            if issue:
-                pending = issue
-            if derived and compared is None:
-                conclusion, deps, rule = derived
-                if any(isinstance(self.claims[t][0], Atom)
-                       and self.claims[t][0].predicate in {'measure_constraint','ordered_comparison'}
-                       for t in deps if t in self.claims):
-                    result = (positive if conclusion == order else negate(positive), deps, rule)
-        if isinstance(node, Atom) and node.predicate == 'measure_constraint':
-            result, pending = check_comparison(self, node, self.step if at is None else at)
-        if result is not None:
-            conclusion, deps, rule = result
-            key = 'measurement:' + str(len(roots))
-            roots.append(Root(key, self.source, ' | '.join(self.traces[d].text for d in deps), conclusion))
-            prov[key] = {'rule':rule, 'dependencies':deps}
-        if pending and pending['reason'] == 'conflicting_measurements':
-            return {'status':'unknown', 'complete':False, 'bindings':[], 'proof_verified':False,
-                    'query':encode(node), 'measurement':pending, 'transition_audit':checked,
-                    'gaps':list(self.gaps), 'at':self.step if at is None else at}
-<<<<<<< HEAD:nucleus/world.py
-<<<<<<< HEAD:nucleus/world.py
-        r=Reasoner(roots,max_work=16000); a=r.query(node)
->>>>>>> 8ec6f8d6 (Compare grounded counts and retain transfers of unknown size):cemm_grounded/world.py
-=======
-=======
-=======
-        roots,prov=self.projected(at)
-        from .relational import counted_comparison
-        compared=counted_comparison(node,roots,prov)
->>>>>>> 527c35ab (Simplify repo)
-        if compared:
-            result,deps=compared;key=f'computed_quantity:{self.step if at is None else at}'
-            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
-            prov[key]={'rule':'owned_count_computation','dependencies':deps}
-        from .relational import subtype_count_bound,contextual_prerequisites,repetition_evidence
-        subtype=subtype_count_bound(self,node,roots,prov,self.step if at is None else at)
-        if subtype:
-            result,deps=subtype;key=f'computed_subtype_count:{len(roots)}'
-            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
-            prov[key]={'rule':'subtype_count_lower_bound','dependencies':deps}
-        derived=contextual_prerequisites(self,node,roots,prov,self.step if at is None else at)
-        repeat=repetition_evidence(self,node,roots,prov,self.step if at is None else at)
-        if repeat:derived.append(repeat)
-        for result,deps,rule in derived:
-            key=f'computed_context:{len(roots)}'
-            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
-            prov[key]={'rule':rule,'dependencies':deps}
-<<<<<<< HEAD
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/world.py
-        selected_roots = literal_query_roots(roots, node)
-        r = Reasoner(selected_roots, max_work=16000)
-        a = r.query(node)
->>>>>>> d9c3381f (Bound proof search to the signed query and its rule dependencies):cemm_grounded/world.py
-=======
-        if isinstance(node,Atom) and node.predicate=='spatial_order':
-            from .native_directions import spatial_support
-            spatial=spatial_support(self,node,roots,prov)
-            if spatial:
-                result,deps=spatial;key=f'computed_spatial_order:{len(roots)}'
-                roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
-                prov[key]={'rule':'native_signed_spatial_order','dependencies':deps}
-        if isinstance(node,Atom) and node.predicate=='spatial_topology':
-            from .native_spatial import topology_support
-            spatial=topology_support(self,node,roots,prov)
-            if spatial:
-                result,deps=spatial;key=f'computed_topology:{len(roots)}'
-                roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
-                prov[key]={'rule':'native_qualitative_topology','dependencies':deps}
-        r=Reasoner(roots,max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS); a=r.query(node)
->>>>>>> 527c35ab (Simplify repo)
         ids=[x['id'] for x in a.evidence]
         def underspecified(n):
             if isinstance(n,Atom):return n.predicate=='modal_unspecified' or any(underspecified(v) for _,v in n.roles)
@@ -1076,49 +876,12 @@ class World:
         from .grounding import answer_coverage
         projection={i:prov[i] for i in ids};trace=self.explain_trace(k for i in ids for k in prov[i]['dependencies'])
         coverage=answer_coverage(self,node,self.step if at is None else at,projection,trace)
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/world.py
-<<<<<<< HEAD:nucleus/world.py
-<<<<<<< HEAD:nucleus/world.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         binding_results=[]
         for result in a.binding_results:
             owners=tuple(dict.fromkeys((*result['positive_roots'],*result['negative_roots'])))
             binding_results.append({**result,'projection':{i:prov[i] for i in owners},
                 'trace':self.explain_trace(k for i in owners for k in prov[i]['dependencies'])})
         answer={'status':a.status,'complete':a.complete and checked['valid'] and not coverage['blocking'] and a.status!='unknown' and not underspecified(node),
-<<<<<<< HEAD
-=======
-=======
-=======
-        from .open_paths import last_known_locations
-        historical=last_known_locations(self,node,self.step if at is None else at) if a.status=='unknown' else []
->>>>>>> adf75ba4 (Preserve last-known locations across unresolved path predicates):cemm_grounded/world.py
-        candidates = []
-        if isinstance(node, Form) and node.op == 'and' and len(node.args) == 2:
-            name, content = node.args
-            if (isinstance(name, Atom) and name.predicate == 'designation'
-                    and isinstance(content, Atom) and content.predicate == 'situation_content'):
-                owner, definition = dict(name.roles), dict(content.roles)
-                if (set(owner) == {'subject', 'label'} and isinstance(owner['label'], str)
-                        and owner['subject'] == definition.get('id') and definition.get('content') == Var('answer','meaning')):
-                    from .discourse_reference import definition_candidates
-                    candidates = definition_candidates(self, owner['label'], self.step if at is None else at, owner['subject'])
->>>>>>> 670b7572 (Keep source-backed partial definitions until later evidence resolves them):cemm_grounded/world.py
-        return {'status':a.status,'complete':a.complete and checked['valid'] and not coverage['blocking'] and a.status!='unknown' and not underspecified(node),
-                **({'candidate_definitions':candidates} if candidates else {}),
-                **({'last_known_locations':historical} if historical else {}),
-                **({'measurement':pending} if pending else {}),
-<<<<<<< HEAD:nucleus/world.py
->>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/world.py
-=======
-                **({'inference':{'reasons':list(a.reasons), 'facts':len(r.facts),
-                                 'searched_roots':len(selected_roots), 'projected_roots':len(roots)}}
-                   if a.reasons else {}),
->>>>>>> d9c3381f (Bound proof search to the signed query and its rule dependencies):cemm_grounded/world.py
-=======
->>>>>>> 527c35ab (Simplify repo)
                 'coverage':coverage,
                 'modal_sense_unresolved':underspecified(node), 'transition_audit':checked,
                 'query':encode(node),'bindings':a.bindings,'binding_results':binding_results,
@@ -1129,7 +892,6 @@ class World:
         if getattr(self,'active_reading',False):
             answer.update(native_complete=answer['complete'],premise_derivation_valid=answer['proof_verified'],
                           complete=False,proof_verified=False,scope='preferred_hypothesis')
-<<<<<<< HEAD
             if a.proof:
                 # Native source rules and attention projections share the
                 # same proof dependencies. The first coherent proof selected
@@ -1140,13 +902,6 @@ class World:
                 answer.update(dependency_conflicts=conflicts,dependency_check_complete=complete,
                               operational_expectation_used=any(p.get('rule')=='active_operational_expectation_rule'
                                                               for p in projection.values()))
-=======
-            if any(p.get('rule')=='active_operational_expectation_rule' for p in projection.values()):
-                from .reasoning import proof_dependency_status
-                conflicts,complete=proof_dependency_status(r,a.proof)
-                answer.update(dependency_conflicts=conflicts,dependency_check_complete=complete,
-                              operational_expectation_used=True)
->>>>>>> 527c35ab (Simplify repo)
         return answer
 
     def goal(self, owner, content):

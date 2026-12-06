@@ -310,20 +310,10 @@
     "should": "modal_unspecified",
     "would": "modal_unspecified"
   },
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language_en.json
-=======
->>>>>>> 527c35ab (Simplify repo)
   "resource_need_forms": [
     "need",
     "needs"
   ],
-<<<<<<< HEAD
-=======
-  "resource_need_forms": ["need", "needs"],
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language_en.json
-=======
->>>>>>> 527c35ab (Simplify repo)
   "intent_forms": [
     "want",
     "wants",
@@ -1404,29 +1394,15 @@
     }
   },
   "nominal_context_relations": {
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language_en.json
-=======
->>>>>>> 527c35ab (Simplify repo)
     "with": {
       "head_kind": "issue",
       "relation": "in_context"
     }
-<<<<<<< HEAD
-=======
-    "with": {"head_kind": "issue", "relation": "in_context"}
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language_en.json
-=======
->>>>>>> 527c35ab (Simplify repo)
   },
   "group_descriptors": {
     "more": {
       "quantity": "additional",
       "distinction": "unspecified",
-<<<<<<< HEAD:nucleus/language_en.json
-<<<<<<< HEAD:nucleus/language_en.json
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language_en.json
       "comparison": "greater",
       "countable": true,
       "mass": true
@@ -1442,12 +1418,6 @@
       "distinction": "unspecified",
       "comparison": "less",
       "mass": true
-<<<<<<< HEAD:nucleus/language_en.json
-=======
-      "plural_only": true
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language_en.json
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language_en.json
     },
     "different": {
       "quantity": "plural",
@@ -1473,10 +1443,6 @@
     "more specifically": "refinement"
   },
   "relative_temporal_adverbs": {
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language_en.json
-=======
->>>>>>> 527c35ab (Simplify repo)
     "now": {
       "scope": "current_state",
       "position": "suffix",
@@ -1507,21 +1473,6 @@
       "position": "suffix",
       "label": "again"
     }
-<<<<<<< HEAD
-=======
-    "now": {"scope": "current_state", "position": "suffix", "label": "present"},
-    "still": {"scope": "continuing_state", "position": "after_copula", "label": "continuing"},
-<<<<<<< HEAD:nucleus/language_en.json
-    "yesterday": {"scope": "past_action", "position": "suffix", "label": "previous_day"}
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language_en.json
-=======
-    "yesterday": {"scope": "past_action", "position": "suffix", "label": "previous_day"},
-    "already": {"scope": "prior_to_expectation", "position": "after_copula", "label": "already"},
-    "yet": {"scope": "pending_transition", "position": "suffix", "label": "not_yet"},
-    "again": {"scope": "repeated_action", "position": "suffix", "label": "again"}
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language_en.json
-=======
->>>>>>> 527c35ab (Simplify repo)
   },
   "discourse_adverbs": {
     "actually": "emphasis"
@@ -3190,8 +3141,6 @@
       "spatial_property": "elevation"
     }
   },
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language_en.json
   "relational_state_forms": {
     "connected": {
       "frame": "connect",
@@ -3322,216 +3271,4 @@
       "comma_before": true
     }
   ]
-=======
-  "collection_verbs": {
-    "gets": "gain",
-    "got": "gain",
-    "receives": "gain",
-    "received": "gain",
-    "gains": "gain",
-    "gained": "gain",
-    "buys": "gain",
-    "bought": "gain",
-    "collects": "gain",
-    "collected": "gain",
-    "loses": "loss",
-    "lost": "loss",
-    "eats": "loss",
-    "ate": "loss",
-    "gives": "give",
-    "gave": "give",
-    "sends": "give",
-    "sent": "give",
-    "donates": "give",
-    "donated": "give",
-    "shares": "share",
-    "shared": "share",
-    "divides": "share",
-    "divided": "share",
-    "splits": "share",
-    "split": "share",
-    "distributes": "share",
-    "distributed": "share"
-  },
-  "nominal_reference_markers": {
-    "this": "pointing",
-    "that": "pointing",
-    "the": "definite"
-  },
-  "semantic_operators": {
-    "more": [
-      "greater"
-    ],
-    "fewer": [
-      "less"
-    ],
-    "less": [
-      "less"
-    ],
-    "than": [
-      "reference"
-    ],
-    "additional": [
-      "increase"
-    ],
-    "extra": [
-      "increase"
-    ],
-    "at least": [
-      "lower_bound"
-    ],
-    "at most": [
-      "upper_bound"
-    ],
-    "because": [
-      "cause"
-    ],
-    "unless": [
-      "exception"
-    ],
-    "if": [
-      "condition"
-    ],
-    "not": [
-      "negation"
-    ]
-  },
-=======
->>>>>>> 527c35ab (Simplify repo)
-  "relational_state_forms": {
-    "connected": {
-      "frame": "connect",
-      "marker": "to"
-    }
-  },
-  "aspectual_state_forms": {
-    "stopped": "cessation"
-  },
-  "eventive_nominals": {
-    "update": "event"
-  },
-  "operational_state_bearers": {
-<<<<<<< HEAD
-    "working": ["device", "software", "system"]
-  }
->>>>>>> b1bd2a38 (Track counted collections through transfers and equal sharing):cemm_grounded/language_en.json
-=======
-    "working": [
-      "device",
-      "software",
-      "system"
-    ]
-  },
-  "direction_surfaces": {
-    "up": "up",
-    "down": "down",
-    "north": "north",
-    "south": "south",
-    "east": "east",
-    "west": "west",
-    "left": "left",
-    "right": "right",
-    "forward": "forward",
-    "backward": "backward",
-    "upward": "up",
-    "upwards": "up",
-    "downward": "down",
-    "downwards": "down",
-    "northward": "north",
-    "northwards": "north",
-    "southward": "south",
-    "southwards": "south",
-    "eastward": "east",
-    "eastwards": "east",
-    "westward": "west",
-    "westwards": "west",
-    "forwards": "forward",
-    "backwards": "backward"
-  },
-  "spatial_relation_surfaces": {
-    "above": "up",
-    "below": "down",
-    "under": "down",
-    "north of": "north",
-    "south of": "south",
-    "east of": "east",
-    "west of": "west",
-    "left of": "left",
-    "right of": "right",
-    "in front of": "forward",
-    "behind": "backward"
-  },
-  "directional_progressives": {
-    "going": "go",
-    "moving": "move",
-    "travelling": "travel",
-    "traveling": "travel",
-    "flowing": "flow"
-  },
-  "directional_certainty_surfaces": [
-    "for sure",
-    "certainly",
-    "definitely"
-  ],
-  "topology_surfaces": {
-    "inside": "inside",
-    "within": "inside",
-    "outside": "outside",
-    "outside of": "outside",
-    "in contact with": "contact",
-    "overlapping": "overlap",
-    "separate from": "separate",
-    "at the center of": "center",
-    "at the centre of": "center",
-    "at the boundary of": "boundary",
-    "at the edge of": "boundary"
-  },
-  "spatial_locative_surfaces": [
-    "located",
-    "situated"
-  ],
-  "ordered_preference_surfaces": [
-    "prefer",
-    "prefers"
-  ],
-  "spatial_rank_surfaces": {
-    "innermost": "innermost",
-    "outermost": "outermost"
-  },
-  "causal_connectors": [
-    {
-      "tokens": [
-        "because",
-        "of"
-      ],
-      "cause_side": "right",
-      "cause_operand": "nominal"
-    },
-    {
-      "tokens": [
-        "as",
-        "a",
-        "result",
-        "of"
-      ],
-      "cause_side": "right",
-      "cause_operand": "nominal"
-    },
-    {
-      "tokens": [
-        "because"
-      ],
-      "cause_side": "right",
-      "cause_operand": "clause"
-    },
-    {
-      "tokens": [
-        "so"
-      ],
-      "cause_side": "left",
-      "cause_operand": "clause",
-      "comma_before": true
-    }
-  ]
->>>>>>> 527c35ab (Simplify repo)
 }

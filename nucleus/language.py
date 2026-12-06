@@ -6,6 +6,7 @@ import re
 from .model import Atom, Form, Ref, Var, Number, atom, encode
 from .world import World, Gap
 from .decoding_trace import traced, source_tokens
+from .reading_replay_dependencies import nominal_reader
 
 ARTICLE={'a','an','the'}
 BE={'is','are','was','were','be','am'}
@@ -181,6 +182,7 @@ class Grounder:
             if any(w in reserved for w in words[:-1]):raise Gap('nominal_scope_unresolved:'+label)
             if not allow_label and not shape(self.w.seed,label) and any(w not in self.w.seed['modifiers'] for w in words[:-1]):raise Gap('unresolved_nominal:'+label)
         return label
+    @nominal_reader
     @traced('nominal','words')
     def np(self,words,text,*,expected='entity',query=False,as_kind=False,subject=False,allow_new=True,concept=False,relation=None,allow_label=False):
         before=len(self.w.interpretation_refs)
@@ -235,10 +237,6 @@ class Grounder:
             return self.w.mention(self.w.defer(rows,kind,expected))
         label_words=low[1:] if low[0] in ARTICLE else low
         instructional=getattr(self.w,'instructional_scope',False) and not self.w.chronological
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         conversation=getattr(self.w,'conversational_reading',False)
         if conversation and len(words)>1 and low[0] in {'my','your'}:
             # Explicit turn participants already ground this owner. Resolve
@@ -253,23 +251,6 @@ class Grounder:
             except Gap as exc:
                 if not scoped:raise
                 return self.possession_description(words,exc,expected)
-<<<<<<< HEAD
-=======
-        if len(low)>1 and self.w.seed.get('nominal_reference_markers',{}).get(low[0])=='pointing':
-            from .discourse_reference import candidates
-            description=' '.join(low[1:])
-            source_step = self.w.step if str(self.w.input_id).startswith('query:') else self.w.step-1
-            choices = candidates(self.w,source_step,description,self.w.step)
-            if len(choices)==1:
-                ref, evidence = next(iter(choices.items()))
-                if ref.sort=='entity' and not as_kind and self.w.compatibility(ref,expected) is not False:
-                    self.w.interpretation_refs.extend('meaning_reference:'+t for t in evidence)
-                    return self.w.mention(ref)
-            raise Gap('demonstrative_reference_unresolved',{'descriptor':description,
-                      'alternatives':[encode(r) for r in choices]})
->>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         if instructional and low[0]=='your' and len(words)>1:
             # Generic reader possession is a scoped native operand, not an
             # actual entity or an assertion of customer ownership.
@@ -280,12 +261,8 @@ class Grounder:
         if (local or getattr(self.w,'_conditional_reference_scope',False)) and (low[0]=='the' or phrase in {'it','he','she','him','her'}):
             # Scope-owned reference, not a new scene witness or recency guess.
             if low[0]=='the':
-<<<<<<< HEAD:nucleus/language.py
                 domains=getattr(self.w,'_conditional_participant_domains',{})
                 matches=[r for r in local if (getattr(domains.get(r,r),'name',None) if isinstance(r,(Ref,Var)) else getattr(dict(r.roles).get('subject'),'name',None))==' '.join(label_words) and self.w.compatibility(domains.get(r,r),expected) is not False]
-=======
-                matches=[r for r in local if (r.name if isinstance(r,Ref) else getattr(dict(r.roles).get('subject'),'name',None))==' '.join(label_words) and self.w.compatibility(r,expected) is not False]
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
                 if not matches and not self.w.chronological and getattr(self.w,'generic_condition_scope',False):
                     # An explicitly named distinct category can be a new
                     # participant of a generic rule, never a scene witness.
@@ -295,14 +272,9 @@ class Grounder:
                         return ref
                 if not matches:raise Gap('conditional_reference_unresolved')
             else:
-<<<<<<< HEAD
                 domains=getattr(self.w,'_conditional_participant_domains',{})
                 matches=[r for r in local if self.w.compatibility(domains.get(r,r),expected) is not False and
                     (self.w.compatibility(domains.get(r,r),'person') is not True if phrase=='it' else self.w.compatibility(domains.get(r,r),'person') is not False)]
-=======
-                matches=[r for r in local if self.w.compatibility(r,expected) is not False and
-                    (self.w.compatibility(r,'person') is not True if phrase=='it' else self.w.compatibility(r,'person') is not False)]
->>>>>>> 527c35ab (Simplify repo)
             # A source-local exploratory decoder can enumerate these native
             # bindings. The normal reader still abstains; no recency choice.
             if len(matches)>1 and getattr(self.w,'_decode_scoped_operations',False):
@@ -316,7 +288,6 @@ class Grounder:
             ref=matches[0]
             self.w.interpretation_refs.append('conditional_participant:'+ (ref.name if isinstance(ref,(Ref,Var)) else dict(ref.roles)['subject'].name))
             return ref
-<<<<<<< HEAD
         reply_context=getattr(self.w,'reading_reply_context',None)
         if (not query and phrase in {'it','they','them','he','she','him','her'}
                 and isinstance(reply_context,dict) and reply_context.get('topic',{}).get('source_owner')):
@@ -329,8 +300,6 @@ class Grounder:
                     or phrase in {'he','she','him','her'} and self.w.compatibility(owner,'person') is not True):
                 raise Gap('meaning_topic_role_mismatch')
             return owner
-=======
->>>>>>> 527c35ab (Simplify repo)
         unavailable=getattr(self.w,'reading_reply_unavailable',None)
         if phrase in {'it','he','she','him','her'} and unavailable is not None:
             topic=getattr(self.w,'meaning_focus',None)
@@ -469,31 +438,11 @@ class Grounder:
             return self.w.mention(self.w.resolve(expected=expected,nonperson=phrase=='it',defer=True))
         article=low[0] if low[0] in ARTICLE else None
         label=' '.join(low[1:] if article else low).replace(' ,',',')
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-<<<<<<< HEAD:nucleus/language.py
         if not label:raise Gap('nominal_label_missing')
         aliases=self.w.designations(label)
         if aliases:
             refs={r for r,_ in aliases}
             exact={r for r,e in self.w.entities.items() if e.label==label and self.w.reference_visible(r)}
-=======
-=======
-        if not label:
-            raise Gap('missing_nominal_operand')
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language.py
-        aliases=list(self.w.designation_evidence(label))
-        if aliases:
-            refs={r for r,_,_ in aliases}
-            exact={r for r,e in self.w.entities.items() if e.label==label}
->>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/language.py
-=======
-        if not label:raise Gap('nominal_label_missing')
-        aliases=self.w.designations(label)
-        if aliases:
-            refs={r for r,_ in aliases}
-            exact={r for r,e in self.w.entities.items() if e.label==label and self.w.reference_visible(r)}
->>>>>>> 527c35ab (Simplify repo)
             if len(refs|exact)!=1:raise Gap('ambiguous_designation:'+label)
             r=next(iter(refs))
             if self.w.compatibility(r,expected) is False:raise Gap('designation_role_mismatch')
@@ -668,24 +617,9 @@ class Grounder:
             if k.lower()=='and':
                 chunk=words[start:i];start=i+1
                 if not chunk or self.number(chunk[0].lower()) is None:raise Gap('counted_nominal_required')
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
                 n=self.number(chunk[0].lower());kind=self.kind(chunk[1:])
                 if n<0 or getattr(n,'denominator',1)!=1:raise Gap('count_requires_nonnegative_integer')
                 parts.append(atom('count',subject=s,object=Ref(kind,'kind'),count=Number(n)))
-=======
-                n = self.number(chunk[0].lower())
-                item = Ref(self.kind(chunk[1:]), 'kind')
-                if self.w.chronological and 'count_transfer' in self.w.seed['frames']:
-                    from .collection_language import item_ref
-                    item = item_ref(self, s, [w.lower() for w in chunk[1:]])
-                parts.append(atom('count', subject=s, object=item, count=Number(n)))
->>>>>>> b1bd2a38 (Track counted collections through transfers and equal sharing):cemm_grounded/language.py
-=======
-                n=self.number(chunk[0].lower());kind=self.kind(chunk[1:])
-                if n<0 or getattr(n,'denominator',1)!=1:raise Gap('count_requires_nonnegative_integer')
-                parts.append(atom('count',subject=s,object=Ref(kind,'kind'),count=Number(n)))
->>>>>>> 527c35ab (Simplify repo)
         return parts[0] if len(parts)==1 else Form('and',tuple(parts))
     def count_bound(self,s,words):
         low=[w.lower() for w in words]
@@ -1050,20 +984,11 @@ class Grounder:
                 return atom('description_value',subject=s,value=value,mode=Ref(mode,'discourse'))
             relational=self.relational_complement(tail,text,s,query)
             if relational is not None:return relational
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
             if getattr(self.w,'active_reading',False) and not self.w.chronological:
                 from .spatial_frontier import spatial_complement
                 spatial=spatial_complement(self,s,tail,text,query)
                 if spatial is not None:
                     return Form('past',(spatial,)) if head in {'was','were'} else spatial
-<<<<<<< HEAD
-=======
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
             # A copular relation is a description of endpoints, not a
             # performed transitive action or a passive with a guessed actor.
             relation=self.w.seed.get('relational_state_forms',{}).get(rest[0])
@@ -1084,10 +1009,6 @@ class Grounder:
                 return self.nominal_classification(s,tail,text,query)
             operational=(len(rest)==1 and rest[0] in self.w.seed['properties'] and any(self.w.compatibility(s,k) is True
                          for k in self.w.seed.get('operational_state_bearers',{}).get(rest[0],())))
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
             progressive=self.w.seed.get('gerunds',{}).get(rest[0])
             if (getattr(self.w,'active_reading',False) and not self.w.chronological
                     and rest[0].endswith('ing') and rest[0] not in self.w.seed['kinds']
@@ -1098,13 +1019,6 @@ class Grounder:
                 progressive=rest[0] if rest[0] in self.w.forms else self.participle_base(rest[0])
             if progressive is not None and not operational:
                 ongoing=Form('ongoing',(self.pred(s,[progressive]+tail[1:],text,query,True),))
-<<<<<<< HEAD
-=======
-            if rest[0] in self.w.seed.get('gerunds',{}) and not operational:
-                ongoing=Form('ongoing',(self.pred(s,[self.w.seed['gerunds'][rest[0]]]+tail[1:],text,query,True),))
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
                 return Form('past',(ongoing,)) if head in {'was','were'} else ongoing
             if not query and not self.w.chronological and len(rest)>1 and rest[0].endswith('ing') and rest[0].isalpha() and rest[0] not in self.w.seed['kinds'] and rest[0] not in self.w.seed['properties']:
                 # The independent operand boundary distinguishes an open
@@ -1305,10 +1219,6 @@ class Grounder:
                     trial=nested
                 except Gap:pass
                 self.w.__dict__.update(trial.__dict__)
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
                 return conjunction((possession_root(obj),False),(attachment,False))[0]
             if tail[:1] and [w.lower() for w in tail[:2]]==['the','same'] and isinstance(obj,Ref) and self.w.chronological:
                 # "I have the same phone" can mean the same model rather
@@ -1316,13 +1226,6 @@ class Grounder:
                 associations=[dict(n.roles)['subject'] for _,n,_ in self.w.assertions if isinstance(n,Atom) and n.predicate=='has' and dict(n.roles).get('object')==obj]
                 if s not in associations:raise Gap('same_identity_vs_kind_unresolved')
             return possession_root(obj)
-<<<<<<< HEAD
-=======
-                return conjunction((atom('has',subject=s,object=obj),False),(attachment,False))[0]
-            return atom('has',subject=s,object=obj)
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         if self.w.forms.get(head)=='become' and tail:
             condition=[x.lower() for x in tail]
             if len(condition)==1 and condition[0] in self.w.seed['properties'] or len(condition)==2 and condition[0]=='not' and condition[1] in self.w.seed['properties']:
@@ -1404,19 +1307,7 @@ class Grounder:
         op,tail=selected
         neg=bool(tail and tail[0].lower()=='not');tail=tail[1:] if neg else tail
         previous=getattr(self.w,'modal_operand_scope',False);self.w.modal_operand_scope=True
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-<<<<<<< HEAD:nucleus/language.py
         try:content=self.scoped_predicate(s,tail,text,query)
-=======
-        try:content=self.pred(s,tail,text,query,True)
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
-        try:content,attachment=self.modal_operand(s,tail,text,query)
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language.py
-=======
-        try:content=self.scoped_predicate(s,tail,text,query)
->>>>>>> 527c35ab (Simplify repo)
         finally:
             if previous:self.w.modal_operand_scope=previous
             else:self.w.__dict__.pop('modal_operand_scope',None)
@@ -1498,10 +1389,6 @@ class Grounder:
             if self.w.compatibility(domain,options.get('expected','entity')) is False:raise Gap('scoped_argument_type')
             binders.append((value,domain))
             return value
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         trial=self.w.fork() if getattr(self.w,'operand_activation',False) and not query and not self.w.chronological and scoped and (as_kind or getattr(self.w,'active_reading',False)) and options.get('concept') and any(w.lower() in self.open_markers() for w in words) else None
         had_owner='native_operand_owner' in self.w.__dict__;prior_owner=getattr(self.w,'native_operand_owner',None)
         if getattr(self.w,'active_reading',False) and owner is not None:self.w.native_operand_owner=owner
@@ -1512,20 +1399,11 @@ class Grounder:
                 from .reading import retain_owned_operand
                 try:return retain_owned_operand(self,words,text,expected,exc)
                 except Gap:pass
-<<<<<<< HEAD
-=======
-        try:return self.np(words,text,query=query,allow_new=not scoped,as_kind=as_kind,**options)
-        except Gap as exc:
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
             # A scoped possessive can be a description without an instantiated
             # referent. The modal never asserts possession or creates an event.
             if not ((query and getattr(self.w,'inquiry_scope',False)) or
                     (not query and scoped and getattr(self.w,'modal_operand_scope',False))):raise
             return self.possession_description(words,exc,expected)
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
         finally:
             if had_owner:self.w.native_operand_owner=prior_owner
             else:self.w.__dict__.pop('native_operand_owner',None)
@@ -1533,21 +1411,6 @@ class Grounder:
     def possession_description(self,words,error,expected):
         """Retain an explicit owner and kind without inventing an instance."""
         if (not (self.w.chronological or getattr(self.w,'conversational_reading',False)) or str(error)!='missing_possession'
-=======
-
-    def possession_description(self,words,error,expected):
-        """Retain an explicit owner and kind without inventing an instance."""
-        if (not self.w.chronological or str(error)!='missing_possession'
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
-        finally:
-            if had_owner:self.w.native_operand_owner=prior_owner
-            else:self.w.__dict__.pop('native_operand_owner',None)
-
-    def possession_description(self,words,error,expected):
-        """Retain an explicit owner and kind without inventing an instance."""
-        if (not (self.w.chronological or getattr(self.w,'conversational_reading',False)) or str(error)!='missing_possession'
->>>>>>> 527c35ab (Simplify repo)
             or not words or words[0].lower() not in {'my','your'}):raise error
         from .model import decode
         owner=decode(error.detail['owner']);kind=Ref(error.detail['kind'],'kind')
@@ -2008,10 +1871,6 @@ class Grounder:
             else:result.append(tail[i]);i+=1
         return result
 
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
     def quantity_argument_start(self, words):
         """An independently recognizable scalar supplies a role boundary."""
         if len(words)<2:return False
@@ -2082,12 +1941,6 @@ class Grounder:
         return value if isinstance(value,Number) and value.unit else None
 
     def open_clause_cuts(self, words):
-<<<<<<< HEAD
-=======
-    def open_clause_cuts(self, words, *, incomplete=False):
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         """Generate missing predicate boundaries from nominal anchors.
 
         The language adapter supplies ordering and function words. A novel
@@ -2224,10 +2077,6 @@ class Grounder:
         spec=self.w.seed['frames'][frame]; roles={spec.get('surface_subject','subject'):s}; pos=0;binders=[]
         from .grounding import conceptual_operand
         generic=not self.w.chronological and (conceptual_operand(self.w,s) or getattr(self.w,'descriptive_scope',False))
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         marked=spec.get('marked_roles')
         if marked and tail and tail[0].lower() in marked:
             from .transitions import role_types
@@ -2237,15 +2086,8 @@ class Grounder:
                 if role in roles or i+1==end:raise Gap('marked_role_boundary:'+role)
                 roles[role]=self.operand(tail[i+1:end],text,key=role,binders=binders,owner=s,
                     expected=types[role],query=query,scoped=scoped,concept=generic or role in spec.get('concept_roles',()),
-<<<<<<< HEAD
                     as_kind=generic,kind_literal=role in spec.get('category_roles',()))
             node=atom(frame,**roles);self.w.check_frame(node);return self.bind_arguments(node,binders)
-=======
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
-                    as_kind=generic)
-            node=atom(frame,**roles);self.w.check_frame(node);return self.bind_arguments(node,binders)
->>>>>>> 527c35ab (Simplify repo)
         # A maintained/result condition is a meaning-valued argument, not a
         # postcondition to execute merely because the phrase was mentioned.
         if spec.get('state_complement'):
@@ -2333,11 +2175,7 @@ class Grounder:
                     if self.w.compatibility(domain,spec['roles'][part]) is not True:raise Gap('role_domain_unresolved:'+part)
                     value=Var('@role:'+part,'entity');binders.append((value,domain));roles[part]=value
                 else:
-<<<<<<< HEAD
                     options=dict(key=part,binders=binders,owner=s,expected=spec['roles'][part],query=query,scoped=scoped,concept=part in spec.get('concept_roles',()) or getattr(self.w,'active_reading',False) and generic,relation=spec.get('relational_arguments',{}).get(part),kind_literal=part in spec.get('category_roles',()),as_kind=generic and (part in spec.get('kind_roles',()) or scoped and part in spec.get('concept_roles',()) and bool(chunk) and chunk[0].lower() in {'a','an'}))
-=======
-                    options=dict(key=part,binders=binders,owner=s,expected=spec['roles'][part],query=query,scoped=scoped,concept=part in spec.get('concept_roles',()) or getattr(self.w,'active_reading',False) and generic,relation=spec.get('relational_arguments',{}).get(part),as_kind=generic and (part in spec.get('kind_roles',()) or scoped and part in spec.get('concept_roles',()) and bool(chunk) and chunk[0].lower() in {'a','an'}))
->>>>>>> 527c35ab (Simplify repo)
                     if getattr(self.w,'active_reading',False) and generic and not query and any(w in {'and','or'} for w in low_chunk):
                         # A coordinated nominal belongs to the existing native
                         # collection algebra, not an opaque compound label.
@@ -2386,11 +2224,7 @@ class Grounder:
                             surface=' '.join(str(w) for w in tail),reason='spatial_attachment_ambiguous')
         return self.bind_arguments(node,binders)
     def reading_property_reply(self,words,text):
-<<<<<<< HEAD
         """Bind a value or owned pronoun clause to its selected native bearer.
-=======
-        """Bind an explicit value fragment to its selected native bearer.
->>>>>>> 527c35ab (Simplify repo)
 
         The question supplies the participant, not a lexical equivalence for
         its unfamiliar property. Whole clauses and marked force keep their
@@ -2398,17 +2232,12 @@ class Grounder:
         completed here, without rewriting the raw source.
         """
         context=getattr(self.w,'reading_reply_context',None)
-<<<<<<< HEAD
         if (not isinstance(context,dict) or context.get('kind') not in {'reading_property','reading_relationship'}
-=======
-        if (not isinstance(context,dict) or context.get('kind')!='reading_property'
->>>>>>> 527c35ab (Simplify repo)
                 or not getattr(self.w,'active_reading',False) or self.w.chronological
                 or not getattr(self.w,'conversational_reading',False)
                 or list(words)!=self.tokens(text) or text.rstrip().endswith('?')
                 or any(getattr(self.w,k,False) for k in ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))):
             return None
-<<<<<<< HEAD
         from .clarification import reading_reply_operand,reading_reply_scoped
         low=[word.lower() for word in words]
         owned=bool(context.get('topic',{}).get('source_owner'))
@@ -2427,21 +2256,6 @@ class Grounder:
         node=reading_reply_scoped(self.w,node)
         self.w.mention(target);self.w.focus=target if isinstance(target,Ref) else None;self.w.meaning_focus=None
         self.w.remember_discourse(node,focus=target if isinstance(target,Ref) else None)
-=======
-        low=[word.lower() for word in words];negative=low[:1]==['not']
-        values=low[1:] if negative else low
-        if len(values)!=1 or values[0] not in self.w.seed['properties']:return None
-        from .model import decode
-        target=decode(context['topic']['value'])
-        if not isinstance(target,Ref) or target.sort not in {'kind','entity','agent'}:return None
-        if (getattr(self.w,'reading_reply_unavailable',None)==target
-                or target.sort!='kind' and target not in self.w.entities):
-            raise Gap('reading_reply_owner_unavailable')
-        node=self.property_state(target,values[0])
-        if negative:node=Form('not',(node,))
-        self.w.mention(target);self.w.focus=target;self.w.meaning_focus=None
-        self.w.remember_discourse(node,focus=target)
->>>>>>> 527c35ab (Simplify repo)
         return node,False
 
     def reading_category_reply(self,words,text):
@@ -2474,18 +2288,8 @@ class Grounder:
             from .native_pieces import decode_text
             return decode_text(self.w,text,query)
         words=self.tokens(text);low=[w.lower() for w in words]
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
         if not query and len(low)>3 and low[0] in self.w.seed.get('discourse_labels',()) and low[1] in {':','-','—','–'}:
             return self.decode_words(words[2:],text,query)
-=======
-        from .meaning_cues import retrieve
-        self.cues = retrieve(self.w, words) if 0 < len(words) <= 80 else None
->>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/language.py
-=======
-        if not query and len(low)>3 and low[0] in self.w.seed.get('discourse_labels',()) and low[1] in {':','-','—','–'}:
-            return self.decode_words(words[2:],text,query)
->>>>>>> 527c35ab (Simplify repo)
         for phrase in self.w.seed.get('discourse_prefixes',{}):
             parts=phrase.split()
             if not query and low[:len(parts)+1]==parts+[',']:
@@ -2542,10 +2346,6 @@ class Grounder:
                 candidates.append((node,occurrence,trial))
                 if operation=='reading_category_reply':category_reply=candidates[-1]
             except Gap as exc:errors.append(exc)
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         if category_reply is not None and len(candidates)>1:
             # A requested whole category can compete with the generic open
             # clause fallback's newly invented subject/predicate split. Keep
@@ -2666,7 +2466,6 @@ class Grounder:
                 tail=tail[i:]
         domain=atom('unresolved_fragment',subject=v,surface=' '.join(restriction),reason='quantifier_domain_unresolved',**({'owner':owner} if owner in self.w.entities else {}))
         trial=self.w.fork()
-<<<<<<< HEAD
         try:
             body=type(self)(trial).pred(v,tail,text,scoped=True)
             if trial.entities!=self.w.entities:raise Gap('quantifier_witness_unresolved')
@@ -2675,53 +2474,12 @@ class Grounder:
         from .reasoning import negate
         root=Form('forall',(negate(body),),v,domain)
         raise Gap('negative_quantifier_domain_unresolved',{'surface':' '.join(words),'meaning':encode(root)})
-=======
-        try:
-            return select_interpretation(self.w,candidates,errors,
-                missing='source_meaning_unresolved',ambiguous='source_force_ambiguous',collect_failures=True)
-        except Gap as exc:
-            structural = {
-                    'unknown_action','unknown_action_candidate','unknown_finite_predicate',
-                    'nominal_budget','unresolved_nominal','nominal_scope_unresolved'}
-            structural_failure = not exc.detail and str(exc).split(':',1)[0] in structural
-            rejected = exc.detail.get('rejected_alternatives', ())
-            open_force = (str(exc) == 'source_meaning_unresolved' and
-                          any(not a['detail'] and a['reason'].split(':',1)[0] in structural for a in rejected))
-            alternatives = exc.detail.get('alternatives', ())
-            open_boundaries = (str(exc) == 'clause_meaning_ambiguous' and alternatives
-                               and all(a['meaning'].get('predicate') == 'unresolved_action' for a in alternatives))
-            if structural_failure or open_boundaries or open_force:
-                interactions = self.open_interactions(words, text)
-                if interactions:
-                    if open_boundaries or open_force:
-                        exc.detail['open_interactions'] = interactions
-                        raise
-                    preferred = [row for row in interactions if row['preferred']]
-                    surface = preferred[0]['surface']
-                    reason = ('unknown_action_candidate:'+surface if len(preferred) == 1
-                              else 'open_predicate_boundary')
-                    if len(preferred) == 1 and str(exc) == 'unknown_action:'+surface:
-                        reason = str(exc)
-                    raise Gap(reason, {'open_interactions':interactions, 'parse_gap':str(exc)}) from exc
-            raise
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
-        try:
-            body=type(self)(trial).pred(v,tail,text,scoped=True)
-            if trial.entities!=self.w.entities:raise Gap('quantifier_witness_unresolved')
-        except Gap:
-            body=atom('unresolved_fragment',subject=v,surface=' '.join(tail),reason='quantifier_predicate_unresolved')
-        from .reasoning import negate
-        root=Form('forall',(negate(body),),v,domain)
-        raise Gap('negative_quantifier_domain_unresolved',{'surface':' '.join(words),'meaning':encode(root)})
->>>>>>> 527c35ab (Simplify repo)
 
     @traced('declarative','words')
     def _decode_words(self,words,text,query=False):
         if not words or len(words)>80:raise Gap('token_budget')
         low=[x.lower() for x in words]
         from .composition import compose, wh
-<<<<<<< HEAD
         marker=self.w.seed.get('relative_temporal_adverbs',{}).get(low[0],{})
         if (not query and not self.w.chronological and getattr(self.w,'active_reading',False)
                 and marker.get('scope')=='current_state'):
@@ -2733,8 +2491,6 @@ class Grounder:
             self.w.__dict__.update(trial.__dict__)
             return qualified(node,occurrence=occ,
                 time=Ref(f'{self.w.source}:{self.w.input_id}:{marker["label"]}','relative_time')),False
-=======
->>>>>>> 527c35ab (Simplify repo)
         if getattr(self.w,'active_reading',False) and not self.w.chronological:
             from .reading import existential_description
             existential=existential_description(self,words,text,query=query)
@@ -2992,7 +2748,6 @@ class Grounder:
         # not license inventing an earlier observation. Historical reports do
         # not execute past effects against today's ordered state.
         low=[w.lower() for w in words]
-<<<<<<< HEAD:nucleus/language.py
         if (self.w.chronological or getattr(self.w,'active_reading',False)) and not query and len(low)>2:
             present=low[0] in {'is','are','am'};markers=self.w.seed.get('relative_temporal_adverbs',{})
             prefix=markers.get(low[1],{});suffix=markers.get(low[-1],{})
@@ -3003,39 +2758,14 @@ class Grounder:
             if ongoing or current or historical or repeated:
                 from .situations import qualified
                 body=words[:-1] if current or historical or repeated else words
-=======
-        if self.w.chronological and not query and len(low)>2:
-            present=low[0] in {'is','are','am'};markers=self.w.seed.get('relative_temporal_adverbs',{})
-            prefix=markers.get(low[1],{});suffix=markers.get(low[-1],{})
-            ongoing=present and prefix.get('scope') in {'continuing_state','prior_to_expectation'} and prefix.get('position')=='after_copula'
-            current=present and suffix.get('scope') in {'current_state','pending_transition'} and suffix.get('position')=='suffix' and (suffix.get('scope')!='pending_transition' or 'not' in low[1:-1])
-            historical=suffix.get('scope')=='past_action' and suffix.get('position')=='suffix' and (low[0] in self.w.seed.get('same_form_tenses',()) or low[0] in self.w.seed['completed_forms'])
-            repeated=suffix.get('scope')=='repeated_action' and suffix.get('position')=='suffix' and low[0] in self.w.seed['completed_forms']
-            if ongoing or current or historical or repeated:
-                from .situations import qualified
-<<<<<<< HEAD:nucleus/language.py
-                body=words[:-1] if current or historical else words
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
-                body=words[:-1] if current or historical or repeated else words
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language.py
                 if ongoing:body=body[:1]+body[2:]
                 if historical and low[0] in self.w.seed.get('same_form_tenses',()):body=['did']+body
                 trial=self.w.fork();n,occ=type(self)(trial).anchored(s,body,text,query)
                 signed=n.args[0] if isinstance(n,Form) and n.op=='not' else n
-<<<<<<< HEAD:nucleus/language.py
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language.py
                 if repeated:
                     if not occ or not isinstance(n,Atom):raise Gap('repetition_scope_unresolved')
                     self.w.__dict__.update(trial.__dict__)
                     return qualified(n,occurrence=True,time=Ref(f'{self.w.source}:{self.w.input_id}:{suffix["label"]}','relative_time')),False
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language.py
                 if historical:
                     if not occ or not isinstance(n,Atom):raise Gap('relative_past_scope_unresolved')
                     n=Form('past',(n,));label=suffix['label']
@@ -3044,20 +2774,11 @@ class Grounder:
                     label=(prefix if ongoing else suffix)['label']
                 self.w.__dict__.update(trial.__dict__)
                 return qualified(n,time=Ref(f'{self.w.source}:{self.w.input_id}:{label}','relative_time')),False
-<<<<<<< HEAD:nucleus/language.py
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language.py
         if query and self.w.chronological and getattr(self.w,'past_query',False) and len(low)>1 and self.w.seed.get('relative_temporal_adverbs',{}).get(low[-1],{}).get('scope')=='repeated_action' and low[0] in self.w.forms:
             trial=self.w.fork();n,occ=type(self)(trial).anchored(s,words[:-1],text,True)
             if not isinstance(n,Atom) or n.predicate not in self.w.seed['frames'] or self.w.seed['frames'][n.predicate].get('stative'):raise Gap('repetition_scope_unresolved')
             self.w.__dict__.update(trial.__dict__)
             return atom('repeated_action',content=n),False
-<<<<<<< HEAD:nucleus/language.py
-=======
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language.py
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/language.py
         from .grounding import conceptual_operand
         if not query and self.w.chronological and low[:1] and low[0]=='now' and len(low)>1 and low[1] in {'have','has'}:
             return self.anchored(s,words[1:],text,query)
@@ -3208,9 +2929,9 @@ class Grounder:
                     forms=trial.seed['frames'][trial.forms[low[cut]]]['forms']
                     if low[cut]+'s' in forms or low[cut]+'es' in forms:is_kind=True
                 if not query and not trial.chronological and low[cut]=='is' and not trial.candidates(' '.join(low[:cut])):
-                    from .nominals import references
+                    from .concepts import claim_concept_attested
                     label=Ref(' '.join(low[:cut]),'kind')
-                    if low[cut+1:cut+4] in (['a','kind','of'],['a','type','of']) or (low[0] not in ARTICLE and (label.name in trial.seed['kinds'] or any(label in references(n) for n,_ in trial.claims.values()))):is_kind=True
+                    if low[cut+1:cut+4] in (['a','kind','of'],['a','type','of']) or (low[0] not in ARTICLE and (label.name in trial.seed['kinds'] or claim_concept_attested(trial,label))):is_kind=True
                 if (not query and not trial.chronological and low[cut] not in finite and
                         low[0] in {'a','an'} and not low[cut].endswith('ed')):is_kind=True
                 if not query and not trial.chronological and low[0] not in ARTICLE|PRONOUN and low[cut] not in trial.seed['completed_forms']:
@@ -3357,7 +3078,6 @@ class Grounder:
                                and is_kind and low[cut] in finite and g.owned_nominal_boundary(words[:cut])
                                and low[0] in {'a','an'} and len(cuts)==1)
                 nominal_before=trial.fork() if owned_quantity or owned_generic else None
-<<<<<<< HEAD
                 fresh_subject=(not query and not trial.chronological
                     and not getattr(trial,'instructional_scope',False)
                     and getattr(trial,'_conditional_participant_scope',())[:1]==('result',)
@@ -3380,11 +3100,6 @@ class Grounder:
                     else:
                         s=descriptor if descriptor is not None else g.np(words[:cut],text,query=query,as_kind=is_kind or described or genitive_kind,subject=True,concept=described or genitive_kind,
                                allow_label=is_kind and (literal_classification or low[cut] not in finite or low[cut] in {'is','are'} and low[cut+1:cut+2] in (['a'],['an'])))
-=======
-                try:
-                    s=descriptor if descriptor is not None else g.np(words[:cut],text,query=query,as_kind=is_kind or described or genitive_kind,subject=True,concept=described or genitive_kind,
-                           allow_label=is_kind and (literal_classification or low[cut] not in finite or low[cut] in {'is','are'} and low[cut+1:cut+2] in (['a'],['an'])))
->>>>>>> 527c35ab (Simplify repo)
                 except Gap as exc:
                     from .grounding import blocking_gap
                     if nominal_before is None or blocking_gap(exc):raise
@@ -3399,7 +3114,6 @@ class Grounder:
                     # Snapshot before the predicate can introduce other operands.
                     partial_subjects.append((s,cut,trial.fork()))
                 node,occurrence=g.anchored(s,words[cut:],text,query)
-<<<<<<< HEAD
                 if subject_binding is not None:
                     if occurrence:raise Gap('quantifier_witness_unresolved')
                     from .reading import accept_bound_description
@@ -3408,8 +3122,6 @@ class Grounder:
                     g=type(self)(bound_before)
                     node,occurrence=accept_bound_description(g,trial,root,outer_bound=enclosing)
                     trial=g.w
-=======
->>>>>>> 527c35ab (Simplify repo)
                 if generic_preference and not occurrence:
                     from .reading import open_attachment
                     # The alternative is descriptive evidence, not an

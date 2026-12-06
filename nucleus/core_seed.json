@@ -2159,10 +2159,6 @@
           "values": [
             "up",
             "down",
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/core_seed.json
-=======
->>>>>>> 527c35ab (Simplify repo)
             "north",
             "south",
             "east",
@@ -2171,12 +2167,6 @@
             "right",
             "forward",
             "backward"
-<<<<<<< HEAD
-=======
-            "return"
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/core_seed.json
-=======
->>>>>>> 527c35ab (Simplify repo)
           ]
         }
       }
@@ -2685,10 +2675,6 @@
         "category"
       ]
     },
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/core_seed.json
-=======
->>>>>>> 527c35ab (Simplify repo)
     "repeated_action": {
       "roles": {
         "content": "meaning"
@@ -2696,12 +2682,6 @@
       "returns": "entity",
       "grounding_required": true
     },
-<<<<<<< HEAD
-=======
-    "repeated_action": {"roles": {"content": "meaning"}, "returns": "entity", "grounding_required": true},
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/core_seed.json
-=======
->>>>>>> 527c35ab (Simplify repo)
     "prerequisite": {
       "roles": {
         "subject": "entity",
@@ -2823,17 +2803,12 @@
       },
       "returns": "entity",
       "positive_count": "count",
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/core_seed.json
-=======
->>>>>>> 527c35ab (Simplify repo)
       "role_values": {
         "order": [
           "minimum",
           "maximum"
         ]
       },
-<<<<<<< HEAD
       "grounding_required": true
     },
     "sufficient_count": {
@@ -2841,22 +2816,6 @@
         "subject": "entity",
         "object": "entity"
       },
-=======
-      "role_values": {"order": ["minimum", "maximum"]},
-      "grounding_required": true
-    },
-    "sufficient_count": {
-      "roles": {"subject": "entity", "object": "entity"},
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/core_seed.json
-=======
-      "grounding_required": true
-    },
-    "sufficient_count": {
-      "roles": {
-        "subject": "entity",
-        "object": "entity"
-      },
->>>>>>> 527c35ab (Simplify repo)
       "returns": "entity",
       "grounding_required": true
     },

@@ -93,6 +93,7 @@ def _document_reader(memory,document,unit_budget,source_scope=None):
         reply_context=document.get('reply_to'))
     prefix=_document_prefix(document,source_scope)
     reader._active_source_prefix=prefix
+    reader._reading_replay_document=deepcopy(document)
     reader.base.reading_document_prefix=_conversation_prefix(source_scope) if conversation else prefix
     reader.base.conversational_reading=conversation
     return reader
@@ -249,55 +250,41 @@ def _refinement_work(memory):
 
 
 def _discover_definitions(units,sources,prior,budget):
-    """Recognize a bounded raw prefix, separately from native replay work.
+    """Recognize bounded new raw sources, separately from native replay work.
 
-    Source/version identities, not cached truth, own this disposable cursor.
-    A changed unit invalidates every later declaration before any old lexical
-    view can be reused. Unvisited units cannot supply a definition.
+    Recognition depends only on the exact raw unit/version. An unrelated
+    earlier edit does not erase that observation. Contextual authority still
+    requires the separately checked native owner; this cache supplies none.
     """
-<<<<<<< HEAD
     from .external_learning import _reading_definition
-=======
-    from .external_learning import _action_definition,_negative_action_definition
->>>>>>> 527c35ab (Simplify repo)
     identities=tuple(row['source'] for row in sources)
-    old=prior.get('sources',()) if prior else ();start=0
-    for before,after in zip(old,identities):
-        if before!=after:break
-        start+=1
-    rows=[row for row in prior.get('rows',()) if row['index']<start] if prior else []
-    stop=min(len(units),start+budget)
-    for index in range(start,stop):
+    known=set(prior.get('sources',())) if prior else set()
+    previous={row['source']:row for row in prior.get('rows',())} if prior else {}
+    rows=[];checked=[];scanned=0
+    for index,source in enumerate(identities):
+        if source in known:
+            checked.append(source)
+            if source in previous:rows.append({**previous[source],'index':index})
+            continue
+        if scanned>=budget:continue
+        scanned+=1;checked.append(source)
         text,external=units[index]
-<<<<<<< HEAD
         declaration=_reading_definition(text)
         if declaration:
             kind,pair,positive=declaration
-            rows.append({'index':index,'source':identities[index],'text':text,
+            rows.append({'index':index,'source':source,'text':text,
                          'external_source':external,'pair':pair,'positive':positive,
                          **({'definition_kind':kind} if kind!='action' else {})})
-=======
-        positive=_action_definition(text);negative=_negative_action_definition(text)
-        if positive or negative:
-            rows.append({'index':index,'source':identities[index],'text':text,
-                         'external_source':external,'pair':positive or negative,'positive':bool(positive)})
->>>>>>> 527c35ab (Simplify repo)
-    return {'sources':identities[:stop],'rows':rows},stop-start
+    return {'sources':tuple(checked),'rows':rows},scanned
 
 
 def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,prior=None,context=None):
     """Reuse the existing compiler on one coherent set of owned declarations."""
-<<<<<<< HEAD
     from .external_learning import _action_definition,_reading_definition,_definition_record
     groups={};denied=set();blocked=[];declarations={}
     property_rows=[row for row in rows if row.get('definition_kind')=='property']
     for row in rows:
         if row.get('definition_kind')=='property':continue
-=======
-    from .external_learning import _action_definition,_definition_record
-    groups={};denied=set();blocked=[];declarations={}
-    for row in rows:
->>>>>>> 527c35ab (Simplify repo)
         surface,known,obj=row['pair']
         declarations.setdefault(surface,[]).append({'source':row['source'],'text':row['text'],
             'known':known,'definition_object':obj,'positive':row['positive']})
@@ -306,7 +293,6 @@ def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,p
     declarations=_source_record({surface:tuple(records) for surface,records in declarations.items()})
     definitions=list(bundle['action_definitions']);owners={}
     external={_action_definition(row['text'])[0] for row in definitions}
-<<<<<<< HEAD
     property_denials={(row['pair'][0],row['pair'][1]) for row in property_rows if not row['positive']}
     property_surfaces={row['pair'][0] for row in property_rows
                        if row['positive'] and row['pair'][:2] not in property_denials}
@@ -317,13 +303,6 @@ def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,p
         if len(available)!=1 or surface in external or surface in mixed:
             blocked.extend({'source':row['source'],'text':row['text'],
                 'reason':'conflicting_source_definitions' if len(available)>1 or surface in external or surface in mixed else 'denied_source_definition'}
-=======
-    for surface,alternatives in groups.items():
-        available={pair:members for pair,members in alternatives.items() if (surface,*pair) not in denied}
-        if len(available)!=1 or surface in external:
-            blocked.extend({'source':row['source'],'text':row['text'],
-                'reason':'conflicting_source_definitions' if len(available)>1 or surface in external else 'denied_source_definition'}
->>>>>>> 527c35ab (Simplify repo)
                 for members in alternatives.values() for row in members)
             continue
         members=next(iter(available.values()));row=members[0]
@@ -335,7 +314,6 @@ def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,p
         definitions.append(portable);owners[declaration['id']]={**declaration,'source':row['source'],'source_scope':source_scope,
             'equivalent_sources':[member['source'] for member in members],
             'owner':{'source':row['source'],'context':({'source':owner['source'],'root':encode(owner['root'])} if owner else None),'decoded':True}}
-<<<<<<< HEAD
     property_definitions=[]
     for row in property_rows:
         if row['pair'][0] in mixed:
@@ -376,20 +354,6 @@ def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,p
     return {'basis':basis,'interpretation_basis':digest([accepted,declarations,
                 getattr(lexicon,'property_lessons',{}),getattr(lexicon,'reading_reviewed_properties',{}),
                 getattr(lexicon,'reading_reviewed_knowledge',{})]),'world':lexicon,
-=======
-    basis=digest([engine.base_digest,definitions,declarations,source_scope,context])
-    if prior and prior['basis']==basis:
-        return {**prior,'blocked':blocked}
-    lexicon,accepted,omitted=_source_world(engine,definitions,strict=False)
-    active={_definition_record(row)['id'] for row in accepted}
-    owned={key:row for key,row in owners.items() if key in active}
-    for row in owned.values():
-        dependency=lexicon.learned_forms.get(row['known'])
-        row['depends_on']=dependency if dependency!=row['id'] else None
-    lexicon.reading_definitions=owned
-    lexicon.reading_action_declarations=declarations
-    return {'basis':basis,'interpretation_basis':digest([accepted,declarations]),'world':lexicon,
->>>>>>> 527c35ab (Simplify repo)
             'accepted':accepted,'owned':owned,'omitted':omitted,'blocked':blocked}
 
 
@@ -407,11 +371,7 @@ def _definition_view(engine,bundle,discovery,prior=None,source_scope=None,source
         if owner.get('attribution_valid') is False:
             blocked.append({'source':row['source'],'text':row['text'],'reason':'definition_attribution_rejected'});continue
         if context is None:global_rows.append(row);continue
-<<<<<<< HEAD
         blocked.append({'source':row['source'],'text':row['text'],'reason':'scoped_'+row.get('definition_kind','action')+'_definition',
-=======
-        blocked.append({'source':row['source'],'text':row['text'],'reason':'scoped_action_definition',
->>>>>>> 527c35ab (Simplify repo)
                         'boundary':'collection_wide','owner':encode(owner)})
         if context.get('root') is not None:
             scoped.setdefault((context['source'],context['root']),[]).append(row)
@@ -433,7 +393,6 @@ def _definition_view(engine,bundle,discovery,prior=None,source_scope=None,source
         all_owned.update(local)
         if view['interpretation_basis']!=global_view['interpretation_basis']:
             native=view['world']
-<<<<<<< HEAD
             overlays[scope]=_SourceRecord({'basis':view['interpretation_basis'],'seed':native.seed,'forms':native.forms,
                 'learned_forms':{surface:markers.get(marker,marker) for surface,marker in native.learned_forms.items()},
                 'learned_frames':native.learned_frames,'learned_kinds':native.learned_kinds,
@@ -441,12 +400,6 @@ def _definition_view(engine,bundle,discovery,prior=None,source_scope=None,source
                 'property_lessons':{surface:{**lesson,'id':markers.get(lesson['id'],lesson['id']),
                     'depends_on':markers.get(lesson.get('depends_on'),lesson.get('depends_on'))}
                     for surface,lesson in getattr(native,'property_lessons',{}).items()},
-=======
-            overlays[scope]=_SourceRecord({'basis':view['basis'],'seed':native.seed,'forms':native.forms,
-                'learned_forms':{surface:markers.get(marker,marker) for surface,marker in native.learned_forms.items()},
-                'learned_frames':native.learned_frames,'learned_kinds':native.learned_kinds,
-                'learned_modifiers':native.learned_modifiers,
->>>>>>> 527c35ab (Simplify repo)
                 'reading_action_declarations':native.reading_action_declarations})
         public.append({'owner':application,'accepted':{key:row for key,row in local.items() if row['owner']['context'] is not None},
                        'blocked':deepcopy(view['blocked']),'omitted':deepcopy(view['omitted'])})
@@ -465,7 +418,6 @@ def _document_lexical_basis(documents,lexical):
                     if view['document']==document['id']]) for document in documents]
 
 
-<<<<<<< HEAD
 def _changed_lexical_documents(before,after,documents,memory=None,sources=()):
     """Conservatively locate uses of changed native lexical contracts.
 
@@ -539,10 +491,6 @@ def _install_reading_lexicons(world,lexical,unit_scopes):
     world.reading_definitions=deepcopy(lexical['all_owned'])
     world.reading_reviewed_properties=deepcopy(getattr(lexical['world'],'reading_reviewed_properties',{}))
     world.reading_reviewed_knowledge=deepcopy(getattr(lexical['world'],'reading_reviewed_knowledge',{}))
-=======
-def _install_reading_lexicons(world,lexical,unit_scopes):
-    world.reading_definitions=deepcopy(lexical['all_owned'])
->>>>>>> 527c35ab (Simplify repo)
     world.reading_action_declarations=lexical['world'].reading_action_declarations
     world.reading_context_lexicons=lexical['world'].reading_context_lexicons
     world.reading_lexical_owners=dict(unit_scopes)
@@ -631,14 +579,28 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
     owner_sources=set(discovery['sources'])
     owners={key:owner for key,owner in cache.get('definition_owners',{}).items() if key in owner_sources} if cache else {}
     valid_sources={row['source'] for row in sources}
+    owners={key:owner for key,owner in owners.items()
+            if owner.get('context') is None or owner['context'].get('source') in valid_sources}
+    if conversation and cache:
+        unchanged=[]
+        for old,new in zip(cache.get('raw_documents',()),documents):
+            if old!=new:break
+            unchanged.append(new)
+        unchanged_sources={row['source'] for row in _reading_sources(unchanged,source_scope)}
+        # Raw recognition is context-free; a chat declaration's authority is
+        # not. A revised predecessor can move a formerly global declaration
+        # into a context even when the declaration's own bytes are unchanged.
+        owners={key:owner for key,owner in owners.items() if key in unchanged_sources}
     decoded_sources=set(cache.get('decoded_sources',())) & valid_sources if cache else set()
     unit_scopes={key:scope for key,scope in cache.get('definition_scopes',{}).items()
                  if key in valid_sources and (scope is None or scope[0] in valid_sources)} if cache else {}
     lexical=_definition_view(engine,bundle,discovery,cache.get('definition_view') if cache else None,source_scope,owners)
-<<<<<<< HEAD
     basis=digest([engine.base_digest,bundle,mode])
     document_bases=_document_lexical_basis(documents,lexical)
     compatible=cache is not None and cache['basis']==basis
+    from .reading_replay import capture_document, lexical_current, admit_document, report_view, property_only_hole
+    capsule_pool={key:value for key,value in cache.get('capsule_pool',{}).items()
+                  if any(doc['id']==key for doc in documents)} if compatible else {}
     changed_documents=set()
     if compatible:
         applied=cache.get('applied_definition_view',cache['definition_view'])
@@ -646,28 +608,16 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
                          cache['checkpoints'][-1] if cache['checkpoints'] else None)
         changed_documents=_changed_lexical_documents(applied['global_view'],lexical['global_view'],
             documents,previous_memory,_reading_sources(cache['raw_documents'],source_scope))
-=======
-    basis=digest([engine.base_digest,bundle,lexical['global_interpretation_basis'],mode])
-    document_bases=_document_lexical_basis(documents,lexical)
-    compatible=cache is not None and cache['basis']==basis
->>>>>>> 527c35ab (Simplify repo)
     start=0
     if compatible:
         previous_bases=cache.get('document_bases',())
         for index,(old,new) in enumerate(zip(cache['documents'],documents)):
-<<<<<<< HEAD
             if (old!=new or new['id'] in changed_documents or index>=len(previous_bases)
                     or previous_bases[index]!=document_bases[index]):break
             start+=1
     pending=cache.get('pending_document') if compatible else None
     resume=bool(pending and start==len(cache['documents']) and start<len(documents)
                 and documents[start]['id'] not in changed_documents
-=======
-            if old!=new or index>=len(previous_bases) or previous_bases[index]!=document_bases[index]:break
-            start+=1
-    pending=cache.get('pending_document') if compatible else None
-    resume=bool(pending and start==len(cache['documents']) and start<len(documents)
->>>>>>> 527c35ab (Simplify repo)
                 and pending['document']==documents[start] and pending.get('lexical_basis')==document_bases[start])
     def blank(view):
         from .attention_queue import ActiveAttention
@@ -698,6 +648,8 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
           'units_replayed':0,'lexical_scope_checks':0,'lexical_scope_rejections':0,'lexical_opener_decodes':0,'lexical_invalidated_units':0,
           'reply_context_units_decoded':0,'reply_context_history_lookups':0,'reply_context_migrations':0,
           'reply_context_pending':[],
+          'capsule_units_checked':0,'capsule_documents_rejected':0,
+          'capsule_documents_reused':0,'capsule_units_reused':0,
           'replay_required':bool(invalidated),'invalidated_documents':invalidated,
           'cold_rebuild':not bool(start or resume)}
     def refine():
@@ -710,6 +662,15 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
     remaining=unit_budget;continuation=None;partial_report=None;partial_receipts=[]
     for index,doc in enumerate(documents[start:],start):
         tagged=_document_units([doc])
+        capsule=capsule_pool.get(doc['id'])
+        if (not (resume and index==start)
+                and lexical_current(capsule,doc,lexical,document_bases[index])
+                and admit_document(memory,capsule,source_scope,work)):
+            reused+=len(tagged);work['units_reused']+=len(tagged);work['documents_reused']+=1
+            decoded_sources.update(capsule['sources'])
+            receipts.append(deepcopy(capsule['receipts']))
+            refine();reports.append(report_view(capsule,memory));checkpoints.append(memory.fork())
+            continue
         if remaining<=0 and tagged:break
         if conversation and _legacy_reply(doc):
             from .clarification import reading_reply_context
@@ -766,6 +727,10 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
                           'memory':memory.fork(),'units':done,'receipts':retained,'lexical_basis':document_bases[index]}
             partial_report=report;partial_receipts=retained
             break
+        capsule=capture_document(doc,document_reader,lexical,document_bases[index],report,retained,
+            {prefix+str(i):memory.prose_sources[prefix+str(i)] for i in range(done)})
+        if capsule is None:capsule_pool.pop(doc['id'],None)
+        else:capsule_pool[doc['id']]=capsule
         receipts.append(retained);reports.append(report);checkpoints.append(memory.fork())
     if start==len(documents):
         refine()
@@ -800,7 +765,6 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
             unsafe.add(by_source[source])
     # An owned correction/denial cannot keep answering under a removed alias
     # merely because its dependent replay has exhausted this call's allowance.
-<<<<<<< HEAD
     if global_changed:
         unsafe.update(_changed_lexical_documents(lexical['global_view'],ready_lexical['global_view'],
                                                 documents,memory,sources))
@@ -810,35 +774,43 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
     lexical_pending=bool(affected or scoped_pending)
     if affected:
         cutoff=min(affected)
-=======
-    changed={key for key,row in lexical['owned'].items() if ready_lexical['owned'].get(key)!=row}
-    unsafe_global=global_changed and any(changed.intersection(trace.interpretation) for trace in memory.traces.values())
-    lexical_pending=global_changed or bool(scoped_pending)
-    reconstructed=reused+work['units_decoded']-work['reply_context_units_decoded']
-    if unsafe_global or unsafe:
-        cutoff=0 if unsafe_global else min(i for i,doc in enumerate(documents) if doc['id'] in unsafe)
->>>>>>> 527c35ab (Simplify repo)
         safe_units=sum(len(_document_units([doc])) for doc in documents[:cutoff])
         work['lexical_invalidated_units']=reconstructed-safe_units
         memory=checkpoints[cutoff-1].fork() if cutoff else blank(ready_lexical)
         checkpoints=checkpoints[:cutoff];reports=reports[:cutoff];receipts=receipts[:cutoff]
         continuation=None;partial_report=None;partial_receipts=[];reconstructed=safe_units
-<<<<<<< HEAD
     lexical=ready_lexical
-=======
-        # A retained prefix still carries its prior accepted native forms.
-        # Metadata-only changes can reuse it; new global forms must enter
-        # through the existing cold lexical rebuild on the next replay.
-        if not (cutoff and global_changed and lexical['accepted']!=ready_lexical['accepted']):
-            lexical=ready_lexical;basis=digest([engine.base_digest,bundle,lexical['global_interpretation_basis'],mode])
-    if not global_changed and not scoped_pending:lexical=ready_lexical
->>>>>>> 527c35ab (Simplify repo)
     _install_reading_lexicons(memory,lexical,unit_scopes)
     ready_bases=_document_lexical_basis(documents,ready_lexical)
     document_bases=[None if doc['id'] in scoped_pending else ready_bases[i] for i,doc in enumerate(documents)]
     if continuation:
         pending_index=len(checkpoints)
         continuation['lexical_basis']=(None if continuation['document']['id'] in scoped_pending else ready_bases[pending_index])
+    # Ordered checkpoints remain the decoder's only base. Independently
+    # validated later sources can supplement the public view across a bounded
+    # lexical hole, without becoming backward evidence for its reconstruction.
+    ready_sources={row['source'] for row in sources[:reconstructed]}
+    supplemental_reports={};supplemental_receipts=[];supplemental_units=0
+    if not continuation and len(checkpoints)<len(documents):
+        supplemented=memory.fork();admitted=False
+        for index,doc in enumerate(documents[len(checkpoints):],len(checkpoints)):
+            capsule=capsule_pool.get(doc['id'])
+            if (doc['id'] not in scoped_pending
+                    and lexical_current(capsule,doc,lexical,document_bases[index])
+                    and admit_document(supplemented,capsule,source_scope,work)):
+                admitted=True;ready_sources.update(capsule['sources'])
+                supplemental_units+=len(capsule['units'])
+                supplemental_reports[doc['id']]=report_view(capsule,supplemented)
+                supplemental_receipts.extend(deepcopy(capsule['receipts']))
+                work['units_reused']+=len(capsule['units']);work['documents_reused']+=1
+            elif property_only_hole(capsule,doc,lexical,document_bases[index]):
+                if supplemented.step!=capsule['start_step']:break
+                supplemented.step=capsule['end_step']
+            else:break
+        if admitted:
+            memory=supplemented
+            refine()
+    reconstructed=len(ready_sources)
     pending_units=len(units)-reconstructed
     from .audit import verify_transitions
     audit=verify_transitions(memory)
@@ -849,14 +821,17 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
                 reconstructed_units=reconstructed,source_reconstruction_complete=pending_units==0,
                 lexical_replay_pending=lexical_pending,reconstruction_complete=pending_units==0 and not lexical_pending)
     work['lexical_replay_required']|=lexical_pending
+    if work['capsule_documents_reused']:work['cold_rebuild']=False
     work['exhausted']|=bool(pending_units) or lexical_pending;work['completed']&=not pending_units and not lexical_pending
     reader=ContinuousMeaning(memory,active_understanding=True,continue_discourse=conversation)
     if conversation:reader.base.reading_document_prefix=_conversation_prefix(source_scope)
     reader._reading_sources=sources
-    reader._reading_pending_sources=frozenset(row['source'] for row in reader._reading_sources[reconstructed:])
-    result={'reader':reader,'documents':reports+([partial_report] if partial_report else []),
-            'retained':[r for group in receipts for r in group]+partial_receipts,'partial_sources':_source_reports(memory),
-            'units_read':reconstructed,'words_read':sum(len(text.split()) for text,_ in units[:reconstructed]),
+    reader._reading_pending_sources=frozenset(row['source'] for row in sources if row['source'] not in ready_sources)
+    report_rows={row['id']:row for row in reports+([partial_report] if partial_report else [])}
+    report_rows.update(supplemental_reports)
+    result={'reader':reader,'documents':[report_rows[doc['id']] for doc in documents if doc['id'] in report_rows],
+            'retained':[r for group in receipts for r in group]+partial_receipts+supplemental_receipts,'partial_sources':_source_reports(memory),
+            'units_read':reconstructed,'words_read':sum(len(row['text'].split()) for row in sources if row['source'] in ready_sources),
             'source_scope':source_scope,'source_mode':mode,'work':work,'audit':audit,'committed':False,'certifies_truth':False,'authorizes_action':False}
     result['definition_view']={'accepted':deepcopy(lexical['owned']),
                                'pending':deepcopy(ready_lexical['owned']) if lexical_pending else {},
@@ -866,13 +841,10 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
            'reports':deepcopy(reports),'receipts':deepcopy(receipts),
            'pending_document':continuation,'reconstruction_complete':pending_units==0 and not lexical_pending,
            'lexical_replay_pending':lexical_pending,'lexical_basis':lexical['interpretation_basis'],
-<<<<<<< HEAD
            'definition_discovery':discovery,'definition_view':ready_lexical,
            'applied_definition_view':lexical,'definition_owners':owners,
-=======
-           'definition_discovery':discovery,'definition_view':ready_lexical,'definition_owners':owners,
->>>>>>> 527c35ab (Simplify repo)
            'definition_scopes':unit_scopes,'document_bases':document_bases[:len(checkpoints)],
+           'capsule_pool':capsule_pool,'ready_sources':tuple(row['source'] for row in sources if row['source'] in ready_sources),
            'decoded_sources':tuple(source for source in (row['source'] for row in sources) if source in decoded_sources)}
     # Use only the remaining native allowance for retrospective decoding.
     # Named collections retain the same continuation when the allowance ends.
@@ -884,6 +856,8 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
                       'learning_work','definition_units_scanned','lexical_scope_checks','lexical_scope_rejections',
                       'lexical_invalidated_units','lexical_opener_decodes','units_replayed',
                       'reply_context_units_decoded','reply_context_history_lookups','reply_context_migrations'):
+            later[field]+=work[field]
+        for field in ('capsule_units_checked','capsule_documents_rejected','capsule_documents_reused','capsule_units_reused'):
             later[field]+=work[field]
         later['learning_exhausted']|=work['learning_exhausted']
         later['lexical_replay_required']=True
@@ -1010,6 +984,8 @@ def query_view(engine,source_scope,*,unit_budget=128):
               'lexical_scope_checks':0,'lexical_scope_rejections':0,'lexical_opener_decodes':0,'lexical_invalidated_units':0,
               'reply_context_units_decoded':0,'reply_context_history_lookups':0,'reply_context_migrations':0,
               'reply_context_pending':[],
+              'capsule_units_checked':0,'capsule_documents_rejected':0,
+              'capsule_documents_reused':0,'capsule_units_reused':0,
               'replay_required':False,'invalidated_documents':0,
               'cold_rebuild':False,'view_reused':True,'pending_units':0,
               'total_units':cache['query_units'],'reconstructed_units':cache['query_units'],

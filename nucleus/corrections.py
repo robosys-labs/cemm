@@ -10,11 +10,7 @@ import re
 from .model import Atom,Form,Ref,atom,encode,decode
 from .world import Gap
 from .language import Grounder,unresolved
-<<<<<<< HEAD
 from .reasoning import free_vars,semantic_key
-=======
-from .reasoning import free_vars
->>>>>>> 527c35ab (Simplify repo)
 from .reading import split_units
 from .situations import descriptive_addresses
 
@@ -51,7 +47,6 @@ def _atomic(world,node,*,partial=False):
     predicates={'state','isa','in','owner'}
     if partial:predicates.update(('unresolved_action','unresolved_property'))
     if value.predicate not in world.seed['frames'] and value.predicate not in predicates:return None
-<<<<<<< HEAD
     subject=dict(value.roles).get('subject')
     if not isinstance(subject,Ref):
         from .grounding import conceptual_operand
@@ -80,12 +75,6 @@ def _selected_bound_source(world,node,*,replacement=None):
             and not free_vars(changed))
 
 
-=======
-    if not isinstance(dict(value.roles).get('subject'),Ref):return None
-    return value
-
-
->>>>>>> 527c35ab (Simplify repo)
 def _decode(world,text,input_id,step,*,speaker=None,addressee=None,diagnostics=False,reply_context=None):
     """Decode in an isolated source position; no observations are committed."""
     trial=world.fork();trial.input_id=input_id;trial.step=step
@@ -132,11 +121,7 @@ def _editable_root(source):
     supplies this exact outer context during normal source reconstruction.
     Other scopes still require their existing owned edit path.
     """
-<<<<<<< HEAD
     root=source['root'];scope=source.get('reply_to',{}).get('context_owner') or source.get('reply_context_owner')
-=======
-    root=source['root'];scope=source.get('reply_to',{}).get('context_owner')
->>>>>>> 527c35ab (Simplify repo)
     if scope is not None and isinstance(root,Atom) and root.predicate=='unresolved_fragment':
         fields=dict(root.roles)
         if (fields.get('reason')=='descriptive_context_open'
@@ -182,11 +167,7 @@ def _preview_edit(world,source,body,replacement,address,*,explicit_whole=False):
     expected_root,owner_address=_editable_root(source)
     if address[:len(owner_address)]!=owner_address:raise Gap('correction_address_changed')
     address=address[len(owner_address):]
-<<<<<<< HEAD
     if not _same_meaning(world,old,expected_root):raise Gap('correction_source_context_changed')
-=======
-    if _canonical(world,old)!=_canonical(world,expected_root):raise Gap('correction_source_context_changed')
->>>>>>> 527c35ab (Simplify repo)
     expected=_replace_at(old,address,replacement)
     if not address:
         text=body
@@ -196,11 +177,7 @@ def _preview_edit(world,source,body,replacement,address,*,explicit_whole=False):
         for event in observer.events:
             if event['stage']!='clause' or event.get('outcome')!='success' or event.get('span_origin')!='exact':continue
             value=observer.values.get(event['id'])
-<<<<<<< HEAD
             if _same_meaning(world,value,target) and event.get('span'):
-=======
-            if _canonical(world,value)==_canonical(world,target) and event.get('span'):
->>>>>>> 527c35ab (Simplify repo)
                 spans.add(tuple(event['span']))
         if len(spans)!=1:raise Gap('correction_clause_span_ambiguous')
         start,end=next(iter(spans))
@@ -212,11 +189,7 @@ def _preview_edit(world,source,body,replacement,address,*,explicit_whole=False):
         # A new opener would replace the inherited question context during
         # admission. This path edits its body, not the enclosing situation.
         raise Gap('correction_changes_owned_context')
-<<<<<<< HEAD
     if (actual_occurrence!=occurrence and not explicit_whole) or not _same_meaning(world,current,expected):
-=======
-    if (actual_occurrence!=occurrence and not explicit_whole) or _canonical(world,current)!=_canonical(world,expected):
->>>>>>> 527c35ab (Simplify repo)
         raise Gap('correction_changes_unowned_meaning')
     return text
 
@@ -294,15 +267,11 @@ def correct(engine,text,*,step=None,source_scope=None,document_id=None,unit_inde
                 sources.append({'step':world.traces[record['trace']].step,'input':source_id,'document':report['id'],'unit':index,
                                 'text':row['text'],'root':root,'occurrence':bool(record.get('occurrence')),
                                 'speaker':document.get('speaker'),'addressee':document.get('addressee'),
-<<<<<<< HEAD
                                 **({'reply_to':document['reply_to']} if index==1 and 'reply_to' in document else {}),
                                 # Later units retain an exact inherited scope,
                                 # but never borrow the first reply's topic.
                                 **({'reply_context_owner':document['reply_to']['context_owner']}
                                    if index>1 and document.get('reply_to',{}).get('context_owner') else {})})
-=======
-                                **({'reply_to':document['reply_to']} if index==1 and 'reply_to' in document else {})})
->>>>>>> 527c35ab (Simplify repo)
         if unit_index is not None and not sources:raise Gap('unknown_prose_unit')
     explicit=step is not None or document_id is not None and unit_index is not None
     # An exact source selection, or the sole source owned by this speaker,
@@ -314,15 +283,10 @@ def correct(engine,text,*,step=None,source_scope=None,document_id=None,unit_inde
             speaker=speaker,addressee=addressee,reply_context=reply_context)
     except Gap as error:return receipt('correction_replacement_unresolved:'+str(error))
     new=_atomic(world,replacement)
-<<<<<<< HEAD
     whole_source=(sources[0] if explicit and len(sources)==1 and (
         _atomic(world,_editable_root(sources[0])[0],partial=True) is not None or
         not free_vars(replacement) and _selected_bound_source(world,_editable_root(sources[0])[0],replacement=replacement)) else None)
     # Exact selection of one atomic or bound source supplies correction intent.
-=======
-    whole_source=(sources[0] if explicit and len(sources)==1 and _atomic(world,_editable_root(sources[0])[0],partial=True) is not None else None)
-    # Exact selection of a single atomic source supplies correction intent.
->>>>>>> 527c35ab (Simplify repo)
     # The selected source or replacement may retain unresolved meaning;
     # source revision must not require global semantic certification.
     if new is None and whole_source is None:return receipt('correction_requires_atomic_replacement')
@@ -348,28 +312,17 @@ def correct(engine,text,*,step=None,source_scope=None,document_id=None,unit_inde
     if speaker is not None and selected.get('speaker')!=speaker:return receipt('correction_speaker_mismatch',candidates)
     if addressee is not None and selected.get('addressee')!=addressee:return receipt('correction_addressee_mismatch',candidates)
     if (selected['occurrence']==replacement_occurrence
-<<<<<<< HEAD
             and _same_meaning(world,selected['part'],replacement)):
-=======
-            and _canonical(world,selected['part'])==_canonical(world,replacement)):
->>>>>>> 527c35ab (Simplify repo)
         return {**receipt('correction_already_current',candidates),'status':'unchanged'}
     if source_scope is None:
         prefix=engine._reconstruct(selected['step']-1)
     else:
-<<<<<<< HEAD
         from .prose_memory import _read_collection,_document_reader,_install_reading_lexicons
         index=next(i for i,d in enumerate(documents) if d['id']==selected['document'])
         if index:prefix=cache['checkpoints'][index-1].fork()
         else:prefix=_read_collection(engine,[],None,unit_budget)[0]['reader'].base.fork()
         _install_reading_lexicons(prefix,cache.get('applied_definition_view',cache['definition_view']),
                                  cache.get('definition_scopes',{}))
-=======
-        from .prose_memory import _read_collection,_document_reader
-        index=next(i for i,d in enumerate(documents) if d['id']==selected['document'])
-        if index:prefix=cache['checkpoints'][index-1].fork()
-        else:prefix=_read_collection(engine,[],None,unit_budget)[0]['reader'].base.fork()
->>>>>>> 527c35ab (Simplify repo)
         doc=documents[index];span=next(r for r in _unit_spans(doc['text']) if r[0]==selected['unit'])
         reader=_document_reader(prefix,doc,selected['unit'],source_scope)
         prefix=reader.feed(doc['text'][:span[2]])['native_world']
@@ -377,11 +330,7 @@ def correct(engine,text,*,step=None,source_scope=None,document_id=None,unit_inde
         replacement_at_source,_,_=_decode(prefix,body,selected['input'],selected['step'],
                                           speaker=selected.get('speaker'),addressee=selected.get('addressee'),
                                           reply_context=selected.get('reply_to'))
-<<<<<<< HEAD
         if not _same_meaning(world,replacement_at_source,replacement):
-=======
-        if _canonical(world,replacement_at_source)!=_canonical(world,replacement):
->>>>>>> 527c35ab (Simplify repo)
             return receipt('correction_replacement_reference_changed',candidates)
         revised_text=_preview_edit(prefix,selected,body,replacement_at_source,selected['address'],explicit_whole=whole_source is not None)
     except Gap as error:return receipt(str(error),candidates)

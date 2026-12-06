@@ -12,10 +12,6 @@ def descriptor(g,words,text,query=False):
     if low[0] in {'a','an','the'}:words=words[1:];low=low[1:]
     if not low:return None
     from .world import Gap
-<<<<<<< HEAD:nucleus/relational.py
-<<<<<<< HEAD:nucleus/relational.py
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/relational.py
     descriptors=g.w.seed.get('group_descriptors',{})
     amount=g.number(low[0]) if len(low)>2 and low[1] in descriptors and descriptors[low[1]].get('comparison') else None
     i=1 if amount is not None else 0
@@ -31,16 +27,6 @@ def descriptor(g,words,text,query=False):
         kind=g.np(words[i+1:],text,query=query,concept=True,as_kind=True,allow_new=False)
         group=atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
         return atom('measured_group',group=group,count=Number(amount)) if amount is not None else group
-<<<<<<< HEAD:nucleus/relational.py
-=======
-    if low[0] in g.w.seed.get('group_descriptors',{}):
-        spec=g.w.seed['group_descriptors'][low[0]]
-        if spec.get('plural_only') and (len(low)<2 or g.nominal_head(low[-1])==low[-1]):return None
-        kind=g.np(words[1:],text,query=query,concept=True,as_kind=True,allow_new=False)
-        return atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
->>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/relational.py
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/relational.py
     specs=g.w.seed.get('relational_descriptors',{})
     chosen=None;prefix=[]
     for i in range(min(3,len(low))):
@@ -77,15 +63,7 @@ def contract(world, value):
     return world.seed.get('relations', {}).get(value.predicate) if isinstance(value, Atom) else None
 
 
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/relational.py
 def kind_evidence(world, value, expected, at, *, graph=None, provisional_identity=False):
-=======
-def kind_evidence(world, value, expected, at, *, graph=None):
->>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/relational.py
-=======
-def kind_evidence(world, value, expected, at, *, graph=None, provisional_identity=False):
->>>>>>> 527c35ab (Simplify repo)
     """Positive, time-bounded category evidence, not discourse expectations."""
     from .nominals import pending_compatibility
     pending=pending_compatibility(value,expected)
@@ -302,10 +280,6 @@ def report(world, value, at=None, depth=0, *, domains=None):
             invalid|=state is False
             missing.append({'role':'interval','expected':'ordered dimensionally compatible quantity bounds',
                             'status':'incompatible' if state is False else 'unknown'})
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/relational.py
-=======
->>>>>>> 527c35ab (Simplify repo)
     transition=spec.get('quantity_transition')
     if transition:
         from .transitions import property_transition_check
@@ -314,11 +288,6 @@ def report(world, value, at=None, depth=0, *, domains=None):
             invalid|=state is False
             missing.append({'role':'transition','expected':'dimensionally compatible ordered state endpoints and direction',
                             'status':'incompatible' if state is False else 'unknown'})
-<<<<<<< HEAD
-=======
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/relational.py
-=======
->>>>>>> 527c35ab (Simplify repo)
     if spec.get('positive_count'):
         count=roles[spec['positive_count']]
         if not isinstance(count,Number) or count.unit or count.value.denominator!=1 or count.value<=0:
@@ -774,38 +743,6 @@ def descriptive_operand(g,words,text,*,query,as_kind,allow_new,relation):
     return bind(g.w,head,atom('activity',kind=Ref(activity,'kind'),subject=subject,aspect=Ref(aspect,'aspect')),relation='property_of')
 
 
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/relational.py
-=======
-def owned_count_operands(seed, relation):
-    """The two counted collections in an explicit comparison of owned amounts."""
-    if not isinstance(relation, Atom) or relation.predicate != 'ordered_comparison':
-        return None
-    roles = dict(relation.roles)
-    if set(roles) != {'left','right','order'} or roles['order'] not in {Ref('greater','order'), Ref('less','order')}:
-        return None
-    operands = []
-    for name in ('left','right'):
-        term = roles[name]
-        if not isinstance(term, Atom) or term.predicate != 'property_of':
-            return None
-        prop = dict(term.roles)
-        owned = prop.get('subject')
-        if prop.get('property') != Ref('amount','kind') or not isinstance(owned, Atom) or owned.predicate != 'possessed':
-            return None
-        args = dict(owned.roles)
-        owner, kind = args.get('owner'), args.get('subject')
-        if not isinstance(owner,Ref) or owner.sort != 'entity' or not isinstance(kind,Ref) or kind.sort != 'kind':
-            return None
-        if kind.name in seed.get('mass_nouns', ()):
-            return None
-        operands.append((owner, kind))
-    return operands if operands[0][1] == operands[1][1] else None
-
-
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/relational.py
-=======
->>>>>>> 527c35ab (Simplify repo)
 def count_evidence(addresses, roots, provenance, *, queried_bound=None):
     """Shared exact count inputs; never resolve contradictory counts by recency."""
     positives={k:{} for k in addresses};negatives={k:set() for k in addresses};bounds={k:[] for k in addresses}
@@ -832,10 +769,6 @@ def count_evidence(addresses, roots, provenance, *, queried_bound=None):
     return values,deps
 
 
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/relational.py
-=======
->>>>>>> 527c35ab (Simplify repo)
 def subtype_count_bound(world,node,roots,provenance,at):
     """A counted subtype witnesses a lower bound of its proven supertype.
 
@@ -878,12 +811,6 @@ def subtype_count_bound(world,node,roots,provenance,at):
 
 
 def counted_comparison(node, roots, provenance):
-<<<<<<< HEAD
-=======
-def counted_comparison(node, roots, provenance, *, seed=None):
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/relational.py
-=======
->>>>>>> 527c35ab (Simplify repo)
     """Query-local computation on explicitly attested counts and thresholds."""
     body=node.args[0] if isinstance(node,Form) and node.op=='not' else node
     if not isinstance(body,Atom):return None
@@ -892,20 +819,10 @@ def counted_comparison(node, roots, provenance, *, seed=None):
         expected={'subject','object','count','order'} if body.predicate=='count_bound' else {'subject','object'}
         if set(roles)!=expected:return None
         owner,kind=roles.get('subject'),roles.get('object')
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/relational.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         # An explicitly stated generic count supports arithmetic about that
         # same owner and part. Goal sufficiency remains an actual-owner query.
         owner_sorts={'entity','kind'} if body.predicate=='count_bound' else {'entity'}
         if not isinstance(owner,Ref) or owner.sort not in owner_sorts or not isinstance(kind,Ref) or kind.sort!='kind':return None
-<<<<<<< HEAD
-=======
-        if not isinstance(owner,Ref) or owner.sort!='entity' or not isinstance(kind,Ref) or kind.sort!='kind':return None
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/relational.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         if body.predicate=='sufficient_count':
             # Enough is relative to an actual stated target. Do not supply a
             # default count or choose between independent goals.
@@ -930,10 +847,6 @@ def counted_comparison(node, roots, provenance, *, seed=None):
         values,proof=result;deps.extend(proof);values.append(bound)
         op='ge' if order.name=='minimum' else 'le'
     elif body.predicate=='ordered_comparison':
-<<<<<<< HEAD
-<<<<<<< HEAD:nucleus/relational.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         if set(roles)!={'left','right','order'} or roles['order'] not in {Ref('greater','order'),Ref('less','order')}:return None
         addresses=[]
         for name in ('left','right'):
@@ -945,14 +858,6 @@ def counted_comparison(node, roots, provenance, *, seed=None):
             if not isinstance(owner,Ref) or owner.sort!='entity' or not isinstance(kind,Ref) or kind.sort!='kind':return None
             addresses.append((owner,kind))
         if addresses[0][1]!=addresses[1][1]:return None
-<<<<<<< HEAD
-=======
-        addresses = owned_count_operands(seed or {}, body)
-        if not addresses:
-            return None
->>>>>>> 0616a01f (Integrate Milestones 52–55 and preserve the sources of learned meanings):cemm_grounded/relational.py
-=======
->>>>>>> 527c35ab (Simplify repo)
         result=count_evidence(addresses,roots,provenance)
         if result is None:return None
         values,deps=result;op='gt' if roles['order'].name=='greater' else 'lt'
