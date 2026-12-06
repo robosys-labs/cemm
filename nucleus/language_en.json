@@ -2991,6 +2991,21 @@
         "formed"
       ],
       "pattern": []
+    },
+    "count_gain": {
+      "forms": []
+    },
+    "count_loss": {
+      "forms": []
+    },
+    "count_transfer": {
+      "forms": []
+    },
+    "count_share": {
+      "forms": []
+    },
+    "count_share_all": {
+      "forms": []
     }
   },
   "complement_operators": {
@@ -3141,6 +3156,7 @@
       "spatial_property": "elevation"
     }
   },
+<<<<<<< HEAD:nucleus/language_en.json
   "relational_state_forms": {
     "connected": {
       "frame": "connect",
@@ -3271,4 +3287,36 @@
       "comma_before": true
     }
   ]
+=======
+  "collection_verbs": {
+    "gets": "gain",
+    "got": "gain",
+    "receives": "gain",
+    "received": "gain",
+    "gains": "gain",
+    "gained": "gain",
+    "buys": "gain",
+    "bought": "gain",
+    "collects": "gain",
+    "collected": "gain",
+    "loses": "loss",
+    "lost": "loss",
+    "eats": "loss",
+    "ate": "loss",
+    "gives": "give",
+    "gave": "give",
+    "sends": "give",
+    "sent": "give",
+    "donates": "give",
+    "donated": "give",
+    "shares": "share",
+    "shared": "share",
+    "divides": "share",
+    "divided": "share",
+    "splits": "share",
+    "split": "share",
+    "distributes": "share",
+    "distributed": "share"
+  }
+>>>>>>> b1bd2a38 (Track counted collections through transfers and equal sharing):cemm_grounded/language_en.json
 }

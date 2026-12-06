@@ -615,9 +615,18 @@ class Grounder:
             if k.lower()=='and':
                 chunk=words[start:i];start=i+1
                 if not chunk or self.number(chunk[0].lower()) is None:raise Gap('counted_nominal_required')
+<<<<<<< HEAD:nucleus/language.py
                 n=self.number(chunk[0].lower());kind=self.kind(chunk[1:])
                 if n<0 or getattr(n,'denominator',1)!=1:raise Gap('count_requires_nonnegative_integer')
                 parts.append(atom('count',subject=s,object=Ref(kind,'kind'),count=Number(n)))
+=======
+                n = self.number(chunk[0].lower())
+                item = Ref(self.kind(chunk[1:]), 'kind')
+                if self.w.chronological and 'count_transfer' in self.w.seed['frames']:
+                    from .collection_language import item_ref
+                    item = item_ref(self, s, [w.lower() for w in chunk[1:]])
+                parts.append(atom('count', subject=s, object=item, count=Number(n)))
+>>>>>>> b1bd2a38 (Track counted collections through transfers and equal sharing):cemm_grounded/language.py
         return parts[0] if len(parts)==1 else Form('and',tuple(parts))
     def count_bound(self,s,words):
         low=[w.lower() for w in words]
@@ -2477,6 +2486,20 @@ class Grounder:
     def _decode_words(self,words,text,query=False):
         if not words or len(words)>80:raise Gap('token_budget')
         low=[x.lower() for x in words]
+        if self.w.chronological and 'count_transfer' in self.w.seed['frames']:
+            from .collection_language import count_question, collection_clause, ordered_changes
+            if query:
+                meaning = count_question(self, words, text)
+                if meaning is not None:
+                    return meaning, False
+            else:
+                ordered = ordered_changes(self, words, text)
+                if ordered is not None:
+                    return ordered, False
+                clause_words = words[1:] if low[0] == 'then' else words
+                event = collection_clause(self, clause_words, text)
+                if event is not None:
+                    return event, True
         from .composition import compose, wh
         marker=self.w.seed.get('relative_temporal_adverbs',{}).get(low[0],{})
         if (not query and not self.w.chronological and getattr(self.w,'active_reading',False)

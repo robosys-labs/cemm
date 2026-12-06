@@ -2275,6 +2275,78 @@
         "subject": "entity"
       },
       "effects": []
+    },
+    "count_gain": {
+      "roles": {
+        "destination": "entity",
+        "item": "sort:kind",
+        "quantity": "quantity:"
+      },
+      "concept_roles": [
+        "item"
+      ],
+      "effects": [],
+      "collection_effect": true
+    },
+    "count_loss": {
+      "roles": {
+        "source": "entity",
+        "item": "sort:kind",
+        "quantity": "quantity:"
+      },
+      "concept_roles": [
+        "item"
+      ],
+      "effects": [],
+      "collection_effect": true
+    },
+    "count_transfer": {
+      "roles": {
+        "source": "entity",
+        "destination": "entity",
+        "item": "sort:kind",
+        "quantity": "quantity:"
+      },
+      "concept_roles": [
+        "item"
+      ],
+      "effects": [],
+      "collection_effect": true,
+      "distinct": [
+        [
+          "source",
+          "destination"
+        ]
+      ]
+    },
+    "count_share": {
+      "roles": {
+        "source": "entity",
+        "item": "sort:kind",
+        "group": "sort:kind",
+        "members": "quantity:",
+        "quantity": "quantity:"
+      },
+      "concept_roles": [
+        "item",
+        "group"
+      ],
+      "effects": [],
+      "collection_effect": true
+    },
+    "count_share_all": {
+      "roles": {
+        "source": "entity",
+        "item": "sort:kind",
+        "group": "sort:kind",
+        "members": "quantity:"
+      },
+      "concept_roles": [
+        "item",
+        "group"
+      ],
+      "effects": [],
+      "collection_effect": true
     }
   },
   "dimensions": {

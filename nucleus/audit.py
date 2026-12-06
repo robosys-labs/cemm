@@ -151,7 +151,12 @@ def _check(world, at=None):
         consumed = False
         is_event = False
         footprint=()
-        if body.predicate == 'state' and isinstance(roles.get('subject'), Ref) and roles['subject'].sort != 'kind' and (not negative or type(roles.get('value')) is bool):
+        from .collections import observation
+        count = observation(body) if world.chronological and not negative and 'count_transfer' in world.seed['frames'] else None
+        if count is not None:
+            direct = consumed = True
+            writes = [(*count, ())]
+        elif body.predicate == 'state' and isinstance(roles.get('subject'), Ref) and roles['subject'].sort != 'kind' and (not negative or type(roles.get('value')) is bool):
             direct = True;consumed=True
             writes = [(roles['subject'], roles['dimension'], state_value(world.seed,roles['dimension'],not roles['value'] if negative else roles['value']),())]
         elif body.predicate == 'in' and not negative and roles['subject'].sort != 'kind':

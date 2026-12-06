@@ -636,6 +636,11 @@ class World:
                     # reading needs revision or a namesake/sense clarification.
                     self.gaps.append({'step':self.step,'input':self.input_id,'text':text,'reason':'role_grounding_conflict',
                                       'detail':{'meaning':encode(body),'entity':entity.label,'asserted_kind':roles['kind'].name,'prior_requirements':deepcopy(conflicts)}})
+            from .collections import observation
+            count = observation(body) if self.chronological and not negative and 'count_transfer' in self.seed['frames'] else None
+            if count is not None:
+                self.set_slot(*count, tr)
+                return
             if body.predicate=='state' and isinstance(roles.get('subject'),Ref) and roles['subject'].sort!='kind':
                 val=roles.get('value')
                 if not negative or type(val) is bool:
@@ -717,6 +722,11 @@ class World:
         for (ref,slot) in self.history:
             values=self.values(ref,slot,at)
             for value,tr in values:
+                from .collections import proposition
+                count = proposition(ref, slot, value)
+                if count is not None:
+                    out.append((count,(tr,),'collection_at_time'))
+                    continue
                 if slot=='location':
                     out.append((atom('in',subject=ref,object=value),(tr,),'location'))
                     out.append((atom('contain',subject=value,object=ref),(tr,),'inverse_containment'))

@@ -123,6 +123,9 @@ def possible_changes(spec, roles):
     A wildcard covers all instance state slots, never identity or taxonomy.
     """
     from .world import Gap
+    if spec.get('collection_effect'):
+        from .collections import addresses
+        return tuple(addresses(roles))
     changes=spec.get('may_change',{})
     explicit=result_assignments(spec,roles)
     if explicit is not None:
@@ -173,6 +176,12 @@ def frame_projections(seed,node):
 
 def state_value(seed, dimension, value):
     from .world import Gap
+    if isinstance(dimension, str) and dimension.startswith(('count/', 'portion/')):
+        parts = dimension.split('/')
+        if len(parts) != (2 if parts[0] == 'count' else 3) or not all(parts[1:]):
+            raise Gap('invalid_collection_dimension')
+        from .collections import cardinal
+        return cardinal(value)
     spec=seed.get('dimensions',{}).get(dimension)
     if spec is None:
         unit=seed.get('property_units',{}).get(dimension)
@@ -227,6 +236,8 @@ def occurrence_bearers(roles, spec):
     required={role for role in ('subject','controller') if role in role_types(spec)}
     required.update(row[0] for row in spec.get('effects',()))
     required.update(spec.get('may_change',{}))
+    if spec.get('collection_effect'):
+        required.update(r for r in ('source', 'destination') if r in roles)
     complement=spec.get('state_complement')
     if complement:required.add(complement[0])
     result=[(role,roles.get(role)) for role in sorted(required)]
@@ -310,6 +321,9 @@ def effects(seed, spec, roles, read):
     state read, or a bounded binary expression in the existing computation algebra.
     """
     from .world import Gap
+    if spec.get('collection_effect'):
+        from .collections import collection_effects
+        return collection_effects(roles, read)
     snapshot={};writes=[];addresses=set();budget=[128];dependencies=[]
     def expression(expr,depth=0):
         budget[0]-=1
