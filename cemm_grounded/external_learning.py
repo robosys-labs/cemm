@@ -175,7 +175,9 @@ def _description_contract(world,node,*,informative=True):
             r=dict(n.roles);p=n.predicate
             if p=='qualified':return set(r)=={'content','occurrence'} and r['occurrence'] is False and safe(r['content'],domains,scoped)
             if p=='isa':return all(isinstance(v,Ref) and v.sort=='kind' for v in r.values()) and set(r)=={'subject','kind'} and kind_evidence(world,r['subject'],r['kind'].name,world.step)[0] is True
-            if p=='function':return set(r)=={'subject','content'} and safe(r['subject'],domains) and safe(r['content'],domains,True)
+            if p in {'function','prerequisite'}:
+                content='content' if p=='function' else 'object'
+                return set(r)=={'subject',content} and safe(r['subject'],domains) and safe(r[content],domains,True)
             if p=='possessed':return scoped and set(r)=={'owner','subject'} and r['owner']==Ref('person','kind') and safe(r['subject'],domains,True)
             if p=='state':
                 if not scoped or set(r)!={'subject','dimension','value'} or not safe(r['subject'],domains,True) or not safe(r['value'],domains,True):return False
@@ -220,7 +222,7 @@ def _description_contract(world,node,*,informative=True):
     def has_description(n):
         if isinstance(n,Atom):
             if n.predicate=='qualified':return has_description(dict(n.roles)['content'])
-            return n.predicate=='function'
+            return n.predicate in {'function','prerequisite'}
         return isinstance(n,Form) and (n.op in {'if','purpose','means','capable','request'} or n.op=='and' and any(has_description(x) for x in n.args))
     if informative and not has_description(node):raise Gap('no_new_description')
     return node
@@ -453,7 +455,14 @@ def _stage_source_definitions(engine,definitions):
 
 def _native_action_targets(engine):
     from .relational import active_gaps
-    return {g['reason'].split(':',1)[1] for g in active_gaps(engine.w) if g['reason'].startswith(('unknown_action:','unknown_action_candidate:')) and g['reason'].split(':',1)[1] not in engine.w.forms}
+    from .acquisition import interaction_priorities
+    targets=set()
+    for gap in active_gaps(engine.w):
+        if gap['detail'].get('open_interactions'):
+            targets.update(r['surface'] for r in interaction_priorities(engine.w, gap) if r['preferred'])
+        elif gap['reason'].startswith(('unknown_action:','unknown_action_candidate:')):
+            targets.add(gap['reason'].split(':',1)[1])
+    return targets.difference(engine.w.forms)
 
 
 def _document_action_targets(attempts):
@@ -462,6 +471,7 @@ def _document_action_targets(attempts):
     for item in attempts:
         detail=item.get('detail',{})
         reason=item['result']
+        out.update(row['surface'] for row in detail.get('open_interactions', ()) if row['preferred'])
         if detail.get('action_hint'):out.add(detail['action_hint'])
         if reason.startswith(('unknown_action:','unknown_action_candidate:')):out.add(reason.split(':',1)[1])
         for value in detail.get('fragments',[]):
@@ -469,6 +479,20 @@ def _document_action_targets(attempts):
             if n.predicate=='unresolved_action' or n.predicate=='unresolved_fragment' and roles.get('reason','').endswith('unknown_finite_predicate'):
                 if surface:out.add(surface.split()[0])
     return {s for s in out if re.fullmatch('[a-z]+',s)}
+
+
+def _missing_action_dependency(world, phrase):
+    from .acquisition import modified_action_target
+    target = world.seed.get('predicate_phrases',{}).get(phrase, phrase)
+    if target in world.forms or modified_action_target(world.seed,phrase) is not None:
+        return None
+    head, space, tail = phrase.partition(' ')
+    if space and head not in world.forms and any(
+        tail in role.get('adverbials', {}) for frame in world.seed['frames'].values()
+        for role in frame.get('adjuncts', {}).values()
+    ):
+        return head
+    return phrase
 
 
 def _learn_actions(engine,units,hints,passages,*,remaining,rounds):
@@ -504,9 +528,9 @@ def _learn_actions(engine,units,hints,passages,*,remaining,rounds):
             # Resolve only through independently admitted source meanings, not
             # private lessons, user-specific events or statistical similarity.
             clean,accepted,_=_source_world(engine)
-            target=clean.seed.get('predicate_phrases',{}).get(known,known)
-            if target not in clean.forms:
-                targets.add(known);attempts.append({'surface':surface,'dependency':known,'result':'definition_target_ungrounded'});continue
+            missing = _missing_action_dependency(clean, known)
+            if missing:
+                targets.add(missing);attempts.append({'surface':surface,'dependency':missing,'result':'definition_target_ungrounded'});continue
             try:
                 _source_world(engine,accepted+[p],strict=True)
                 _,rows=_stage_source_definitions(engine,[p])
@@ -521,7 +545,7 @@ def _learn_actions(engine,units,hints,passages,*,remaining,rounds):
             # source definition. Retry only if the frontier has expanded.
             if not any(s not in options and s not in blocked and relevant(s) and s not in engine.definitions and s not in engine.w.forms and s not in engine.w.seed.get('predicate_phrases',{}) for s in groups):break
     clean,_,_=_source_world(engine)
-    pending=sorted(t for t in targets if t not in clean.forms and t not in clean.seed.get('predicate_phrases',{}))
+    pending=sorted({dep for t in targets if (dep:=_missing_action_dependency(clean,t)) is not None})
     return learned,attempts,pending,remaining,used
 
 
@@ -712,6 +736,52 @@ def _possession(engine,node,bind):
     return possession,missing
 
 
+def _prerequisite_evidence(engine,action,mapping):
+    """Project positive, atomic generic resource requirements onto a proposed act.
+
+    A missing association is uncertainty, not proof of absence. This is a
+    conservative planning check, not an entailment of feasibility or execution.
+    """
+    from .model import atom
+    world=engine.w;rows=[];seen=set()
+    if not isinstance(action,Atom):return rows
+    actual=dict(action.roles);actor=actual.get('subject')
+    if actor not in world.entities:return rows
+    for node,occ in world.claims.values():
+        if occ or not isinstance(node,Atom) or node.predicate!='prerequisite' or node in seen:continue
+        seen.add(node);r=dict(node.roles);target=r['object'];resource=r['subject']
+        if not isinstance(target,Atom) or target.predicate!=action.predicate or not isinstance(resource,Ref) or resource.sort!='kind':continue
+        expected=dict(target.roles)
+        if expected.keys()!=actual.keys():continue
+        # Native kinds may match a known subtype. Exact case bindings, when
+        # provided, remain authoritative; no cross-customer witness search.
+        def applies(pattern,value):
+            if not isinstance(pattern,Ref) or pattern.sort!='kind':return pattern==value
+            if pattern in mapping:return mapping[pattern]==value
+            return value in world.entities and kind_evidence(world,value,pattern.name,world.step)[0] is True
+        if not all(applies(v,actual[k]) for k,v in expected.items()):continue
+        proof=engine.ask_meaning(node);row={'requirement':encode(node),'source_proof':proof}
+        rows.append(row)
+        if proof['status']!='supported' or not engine.verify(proof):
+            row['status']='disputed_requirement' if proof['status']=='conflict' else 'needs_requirement_evidence';continue
+        item=mapping.get(resource)
+        if item is None:
+            row.update(status='needs_resource_binding',resource=encode(resource));continue
+        row['resource']=encode(item)
+        evidence=[engine.ask_meaning(atom('has',subject=actor,object=item)),engine.ask_meaning(atom('owner',subject=item,object=actor))]
+        available=engine.ask_meaning(atom('state',subject=item,dimension='available',value=True))
+        row['association_proofs']=evidence;row['availability_proof']=available
+        if any(p['status']=='conflict' for p in [*evidence,available]):row['status']='disputed_resource'
+        elif available['status']=='denied' and engine.verify(available):row['status']='resource_obstructed'
+        elif any(p['status']=='supported' and engine.verify(p) for p in evidence) and available['status']=='supported' and engine.verify(available):row['status']='resource_evidence_present'
+        else:row['status']='needs_resource_observation'
+    return rows
+
+
+def _resource_blocker(rows):
+    return next((r['status'] for r in rows if r['status']!='resource_evidence_present'),None)
+
+
 def support_options(engine,bindings):
     """Bind an explicitly sourced conditional action to a current case.
 
@@ -752,7 +822,9 @@ def support_options(engine,bindings):
             out.append({'status':'needs_possession','missing':missing,'source':record['external_source'],'source_proof':source});continue
         evidence=engine.ask_meaning(bound_guard)
         status='candidate' if evidence['status']=='supported' and engine.verify(evidence) else 'not_applicable' if evidence['status']=='denied' and engine.verify(evidence) else 'disputed' if evidence['status']=='conflict' else 'needs_observation'
-        out.append({'status':status,'condition':encode(bound_guard),'action':encode(bound_action),'source':record['external_source'],'source_proof':source,'condition_proof':evidence,'directive':directive,'possession_proofs':possession});seen.add((bound_guard,bound_action,directive))
+        requirements=_prerequisite_evidence(engine,bound_action,mapping) if status=='candidate' else []
+        status=_resource_blocker(requirements) or status
+        out.append({'status':status,'condition':encode(bound_guard),'action':encode(bound_action),'source':record['external_source'],'source_proof':source,'condition_proof':evidence,'directive':directive,'possession_proofs':possession,'prerequisites':requirements});seen.add((bound_guard,bound_action,directive))
     return {'options':out,'authorizes_action':False,'predicts_success':False}
 
 
@@ -844,6 +916,9 @@ def support_progress(engine,bindings,*,after_step=0,goal=None):
                     cursor=ev.step if ev else world.step;item['status']='skipped';continue
                 if status!='supported':item['status']=row['status']='disputed' if status=='conflict' else 'needs_observation';break
             if ev is None:
+                requirements=_prerequisite_evidence(engine,wanted,mapping);item['prerequisites']=requirements
+                blocker=_resource_blocker(requirements)
+                if blocker:item['status']=row['status']=blocker;break
                 item['status']=row['status']='candidate';row['next_action']=item['action'];break
             status,evidence=proof_status(atom('occurred',event=ev.id,content=ev.meaning));item['occurrence_proof']=evidence
             if status!='supported':item['status']=row['status']='needs_observation';break
@@ -907,6 +982,7 @@ def seek_goal(engine,retrieve,bindings,*,approved_ids,after_step=0,goal=None,max
     relevant=[p for p in before['plans'] if p.get('goal_relevant_participants')]
     if any(p['status']=='candidate' for p in relevant):return {**out,'status':'candidate_available'}
     if any(p['status'] in {'needs_observation','disputed','needs_goal_clarification'} for p in relevant):return {**out,'status':'needs_observation'}
+    if any(p['status'] in {'needs_resource_binding','needs_resource_observation','needs_requirement_evidence','disputed_requirement','disputed_resource'} for p in relevant):return {**out,'status':'needs_resource_evidence'}
     objective={'kind':'unmet_state_goal','topics':topics,'desired_states':[{'dimension':dict(a.roles)['dimension'],'value':encode(dict(a.roles)['value'])} for a in atoms(target) if a.predicate=='state'],'goal_proof':before['goal_proof']}
     # The adapter receives topic labels only, not the local goal proof or IDs.
     result=seek_support(engine,retrieve,approved_ids=approved_ids,topics=topics,max_queries=max_queries,max_candidates=max_candidates,_episode_targets=False)

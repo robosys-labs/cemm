@@ -1,0 +1,10 @@
+test_native_multi_operand_root_persists_and_replays (test_native_root46.NativeOpenRoot.test_native_multi_operand_root_persists_and_replays) ... ok
+test_native_receipt_exact_root_check (test_native_root46.NativeOpenRoot.test_native_receipt_exact_root_check) ... ok
+test_one_source_decode_and_exact_two_operand_scope (test_native_root46.NativeOpenRoot.test_one_source_decode_and_exact_two_operand_scope) ... ok
+test_question_preserves_force_and_never_asserts (test_native_root46.NativeOpenRoot.test_question_preserves_force_and_never_asserts) ... ok
+test_shared_actor_is_one_native_operand (test_native_root46.NativeOpenRoot.test_shared_actor_is_one_native_operand) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.518s
+
+OK

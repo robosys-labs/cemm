@@ -234,20 +234,55 @@ def topical_description(g,words,text):
     return None
 
 def prerequisite_description(g,words,text):
-    """Resource necessity for an occurrence is distinct from an obligation."""
+    """Resource necessity is scoped to a native action, not an obligation
+    imposed on the resource. Preserve ordinary agent-controlled modals.
+    """
     low=[w.lower() for w in words];forms=g.w.seed.get('prerequisite_forms',{})
-    if not low or low[0]!='for' or ',' not in words or low[-1] not in forms:return None
-    boundary=words.index(',')
-    if boundary<4 or low[-2] not in {'is','are'}:return None
-    cuts=[i for i in range(2,boundary) if low[i]=='to']
-    if len(cuts)!=1:raise Gap('prerequisite_event_boundary')
-    i=cuts[0];process=g.np(words[1:i],text,as_kind=True)
-    event,occ=g.anchored(process,words[i+1:boundary],text)
-    if occ or not isinstance(event,Atom) or event.predicate!='happen':raise Gap('prerequisite_event_unresolved')
-    resource=g.np(words[boundary+1:-2],text,concept=True,as_kind=True)
-    node=atom(forms[low[-1]],subject=process,object=resource)
-    g.w.focus=resource
-    return node,False
+    if not low:return None
+    # An explicitly fronted occurrence supplies the original process anchor.
+    if low[0]=='for' and ',' in words and low[-1] in forms:
+        boundary=words.index(',')
+        if boundary<4 or low[-2] not in {'is','are'}:return None
+        cuts=[i for i in range(2,boundary) if low[i]=='to']
+        if len(cuts)!=1:raise Gap('prerequisite_event_boundary')
+        i=cuts[0];process=g.np(words[1:i],text,as_kind=True)
+        event,occ=g.anchored(process,words[i+1:boundary],text)
+        if occ or not isinstance(event,Atom) or event.predicate!='happen':raise Gap('prerequisite_event_unresolved')
+        resource=g.np(words[boundary+1:-2],text,concept=True,as_kind=True)
+        g.w.focus=resource
+        return atom(forms[low[-1]],subject=resource,object=event),False
+    # Only a fully consumed, generic resource + infinitival action reading.
+    # If the subject could control the action, do not silently choose the
+    # resource reading instead of an obligation (or vice versa).
+    cuts=[i for i in range(1,len(low)-3) if low[i] in {'is','are'}
+          and low[i+1] in forms and low[i+2]=='to']
+    fronted=low[0]=='to' and ',' in words and len(words)>5 and low[-2] in {'is','are'} and low[-1] in forms
+    if fronted:
+        boundary=words.index(',');resource_words=words[boundary+1:-2];action_words=words[1:boundary];relation=forms[low[-1]]
+    elif len(cuts)==1:
+        i=cuts[0];resource_words=words[:i];action_words=words[i+3:];relation=forms[low[i+1]]
+    else:return None
+    if not resource_words or not action_words or resource_words[0].lower() not in {'a','an'}:return None
+    frame=g.w.seed['frames'].get(g.w.forms.get(action_words[0].lower()),{})
+    expected=frame.get('roles',{}).get(frame.get('surface_subject','subject'))
+    if not expected:return None
+    trial=g.w.fork();gg=type(g)(trial)
+    resource=gg.np(resource_words,text,as_kind=True,concept=True,allow_new=False)
+    actor=Ref('person','kind')  # same generic instructional recipient as ordinary documentation
+    if not fronted and trial.compatibility(resource,expected) is not False:return None
+    if trial.compatibility(actor,expected) is not True:return None
+    prior=set(trial.entities);trial.descriptive_scope=True
+    body=gg.pred(actor,action_words,text,scoped=True)
+    from .grounding import constraints, resolve
+    from .reasoning import free_vars
+    body=resolve(trial,body)
+    trial.__dict__.pop('descriptive_scope',None)
+    leaf=body
+    while isinstance(leaf,Form) and leaf.op=='exists':leaf=leaf.args[0]
+    if set(trial.entities)!=prior or free_vars(body) or not isinstance(leaf,Atom) or leaf.predicate not in trial.seed['frames'] or not constraints(trial,body):raise Gap('prerequisite_action_unresolved')
+    trial.focus=resource;g.w.__dict__.update(trial.__dict__)
+    return atom(relation,subject=resource,object=body),False
+
 
 def qualitative_existence(g,words,text,query=False):
     """Qualitative cardinality names a domain without manufacturing members."""
@@ -599,7 +634,11 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 generic_you=(not g.w.chronological and low[0] in {'when','while','as'} and g.w.speaker is None and g.w.addressee is None and condition_words[:1] and condition_words[0].lower()=='you' and main_words[:1] and main_words[0].lower()=='you')
                 generic_temporal=temporal_as or generic_you
                 old_generic=g.w.__dict__.get('generic_addressee');had_generic='generic_addressee' in g.w.__dict__
-                if generic_temporal:g.w.descriptive_scope=True
+                generic_rule=(op in {'if','unless'} and not g.w.chronological and not prior_entities
+                              and not getattr(g.w,'instructional_scope',False) and g.w.speaker is None and g.w.addressee is None)
+                prior_rule=g.w.__dict__.get('generic_condition_scope');had_rule='generic_condition_scope' in g.w.__dict__
+                if generic_temporal or generic_rule:g.w.descriptive_scope=True
+                if generic_rule:g.w.generic_condition_scope=True
                 if generic_you:g.w.generic_addressee=True
                 try:
                     # Cataphora: the explicitly named matrix subject is a
@@ -639,27 +678,86 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                     else:g.w.__dict__.pop('descriptive_scope',None)
                     if had_generic:g.w.generic_addressee=old_generic
                     else:g.w.__dict__.pop('generic_addressee',None)
+                    if had_rule:g.w.generic_condition_scope=prior_rule
+                    else:g.w.__dict__.pop('generic_condition_scope',None)
                 if generic_temporal:
                     if co or mo or set(g.w.entities)!=prior_entities:raise Gap('generic_temporal_scope_unresolved')
                     g.w.interpretation_refs.append('generic_temporal_association:causality_unasserted')
                     return Form('generic',(Form('while',(qualified(main),qualified(condition))),)),False
             else:
                 main_words=words[:i-1] if words[i-1]==',' else words[:i]
-                main,mo=child(main_words)
+                generic_exception=(op=='unless' and not g.w.chronological and not prior_entities
+                                   and not getattr(g.w,'instructional_scope',False) and g.w.speaker is None and g.w.addressee is None)
+                prior_exception_scope=g.w.__dict__.get('descriptive_scope');had_exception_scope='descriptive_scope' in g.w.__dict__
+                if generic_exception:g.w.descriptive_scope=True
+                try:main,mo=child(main_words)
+                finally:
+                    if had_exception_scope:g.w.descriptive_scope=prior_exception_scope
+                    else:g.w.__dict__.pop('descriptive_scope',None)
                 generic_when=(not g.w.chronological and low[i]=='when' and isinstance(main,Atom)
                               and main.predicate=='happen' and isinstance(dict(main.roles).get('subject'),Ref)
                               and dict(main.roles)['subject'].sort=='kind')
                 prior_scope=g.w.__dict__.get('descriptive_scope');had_scope='descriptive_scope' in g.w.__dict__
-                if generic_when:g.w.descriptive_scope=True
+                if generic_when or generic_exception:g.w.descriptive_scope=True
                 prior_local=g.w.__dict__.get('conditional_participants');had_local='conditional_participants' in g.w.__dict__
                 if op=='if' and not mo and getattr(g.w,'instructional_scope',False):
                     g.w.conditional_participants=tuple(sorted(instructional_participants(g.w,main),key=repr))
-                try:condition,co=scoped_child(g,decode,words[i+1:],None,'condition',no_witness=generic_when)
+                # Contrast may omit the controller and repeat the matrix
+                # modal implicitly. Keep the actual modality/scope alternatives
+                # and use the existing native antecedent resolver for objects.
+                tail=words[i+1:];owner=None;shared_ellipsis=False
+                matrix=main.args[0] if isinstance(main,Form) and main.op=='not' else main
+                modal_root=(isinstance(matrix,Atom) and matrix.predicate=='modal_unspecified' or
+                    isinstance(matrix,Form) and matrix.op in {'capable','permitted','possible','obligatory','necessary'})
+                local_modal=op=='contrast' and not mo and modal_root and controlled_subject(main) is not None
+                if local_modal and tail:
+                    if tail[0].lower() in seed['modal_forms']:
+                        owner=controlled_subject(main)
+                    elif len(tail)>1 and tail[0].lower()=='not' and tail[1].lower() in g.w.forms:
+                        forms=[w for w in low[:i] if w in seed['modal_forms']]
+                        if len(forms)==1:
+                            owner=controlled_subject(main);tail=[forms[0]]+tail;shared_ellipsis=True
+                prior_semantic=g.w.__dict__.get('semantic_antecedents');had_semantic='semantic_antecedents' in g.w.__dict__
+                if local_modal:
+                    # Only conceptual plural operands license this local
+                    # extension; singular scene witnesses are not 'them'.
+                    from .grounding import atoms
+                    referents={v for a in atoms(main) for role,v in a.roles if role=='object' and isinstance(v,Ref)}
+                    if referents and all(r.sort=='kind' for r in referents):g.w.semantic_antecedents=main
+                try:
+                    nominal=tail[1].lower() if len(tail)==2 and tail[0].lower()=='the' else None
+                    event_kind=seed.get('eventive_nominals',{}).get(nominal)
+                    if op=='after' and not query and g.w.chronological and event_kind:
+                        candidates=g.w.candidates(nominal)
+                        if candidates:
+                            ref=g.w.defer(candidates,nominal,event_kind)
+                            if g.w.compatibility(ref,event_kind) is not True:raise Gap('temporal_anchor_kind_unresolved')
+                        else:ref=g.w.introduce(nominal,event_kind,text=text)
+                        condition,co=atom('happen',subject=ref),False
+                    else:condition,co=scoped_child(g,decode,tail,owner,'condition',no_witness=generic_when or generic_exception)
                 finally:
+                    if had_semantic:g.w.semantic_antecedents=prior_semantic
+                    else:g.w.__dict__.pop('semantic_antecedents',None)
                     if had_local:g.w.conditional_participants=prior_local
                     else:g.w.__dict__.pop('conditional_participants',None)
                     if had_scope:g.w.descriptive_scope=prior_scope
                     else:g.w.__dict__.pop('descriptive_scope',None)
+                # Ellipsis shares the original modal sense, not the polarity.
+                # Only group a single positive modal and its explicit negative
+                # continuation; repeated independent modals remain independent.
+                if shared_ellipsis and not co and all(isinstance(n,Atom) and n.predicate=='modal_unspecified' for n in (main,condition)):
+                    a,b=dict(main.roles),dict(condition.roles)
+                    if a['form']==b['form'] and not a.get('negated') and b.get('negated'):
+                        from .grounding import digest
+                        key=digest([g.w.input_id,'shared_modal',encode_meaning(main),encode_meaning(condition)])
+                        lesson=g.w.modal_senses.get(key)
+                        if lesson:
+                            g.w.interpretation_refs.append(lesson['id'])
+                            sense=lesson['sense'];main=Form(sense,(a['content'],))
+                            condition=Form('not',(Form(sense,(b['content'],)),)) if lesson['scope']=='outer' else Form(sense,(Form('not',(b['content'],)),))
+                        else:
+                            main=atom('modal_unspecified',**a,shared=key)
+                            condition=atom('modal_unspecified',**b,shared=key)
                 if generic_when:
                     if co or mo or set(g.w.entities)!=prior_entities:raise Gap('generic_condition_scope_unresolved')
                     return Form('generic',(Form('while',(main,condition)),)),False
@@ -668,11 +766,11 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 # Antecedents and temporal descriptions are not occurrences.
                 # Qualified terms retain the source's grammatical aspect.
                 a=qualified(main,mo);b=qualified(condition,co)
-                if op=='if':
-                    # Conditions use propositions, not an asserted event log.
+                if op in {'if','unless'}:
+                    # Both guard operators own the condition first. Neither
+                    # branch asserts an occurrence or an exception outcome.
                     a=Form('past',(main,)) if mo else main;b=Form('past',(condition,)) if co else condition
-                    return Form('if',(b,a)),False
-                if op=='unless':return Form('unless',(a,b)),False
+                    return Form(op,(b,a)),False
                 return Form(op,(a,b)),False
             def factual(n):
                 return not scope_root(n) or isinstance(n,Form) and n.op=='not' and isinstance(n.args[0],Atom) and n.args[0].predicate in {'state','isa','in','has'}
@@ -797,12 +895,16 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 before_right=trial.fork()
                 try:b,bo=decode_trial(right,owner)
                 except Gap as exc:
-                    # Explicitly delimited additive full clauses license partial
-                    # admission. Do not guess shared predicate attachment.
-                    if low[i]!='and' or words[i-1]!=',' or shared or scope_root(a):raise
+                    # An explicit repeated episode participant and finite
+                    # predicate is also a full-clause boundary. Preserve the
+                    # first scoped proposition; do not promote its body.
+                    explicit=(anchor is None and trial.chronological and len(right)>1
+                              and right[0].lower() in {'i','you'} and right[1].lower() in finite)
+                    if low[i]!='and' or shared or (not explicit and (words[i-1]!=',' or scope_root(a))):raise
                     trial.__dict__.update(before_right.__dict__)
                     from .reading import partial
-                    b,bo=partial(None,right,'coordinated_clause:'+str(exc))
+                    owner=trial.speaker if explicit and right[0].lower()=='i' else trial.addressee if explicit else None
+                    b,bo=partial(owner,right,'coordinated_clause:'+str(exc))
                 if low[i]=='or':
                     # Disjunction preserves propositions, never asserts either.
                     # Newly introduced witnesses would otherwise escape scope.

@@ -1,0 +1,511 @@
+{
+  "profile": "grounded-episode/49",
+  "passed": 2,
+  "total": 2,
+  "cases": [
+    {
+      "kind": "modem",
+      "learned": {
+        "committed": [
+          {
+            "step": 2,
+            "subject": {
+              "type": "Ref",
+              "name": "modem",
+              "sort": "kind"
+            },
+            "parent": "device",
+            "source": {
+              "document": "manual",
+              "sha256": "d2137900b06503cf93bb0160c3c05ad32d691aba4f60321727850f6229901d06",
+              "unit": 1
+            },
+            "projected": false,
+            "text": "A modem is a device."
+          }
+        ],
+        "attempts": [
+          {
+            "subject": "modem",
+            "source": {
+              "document": "manual",
+              "sha256": "d2137900b06503cf93bb0160c3c05ad32d691aba4f60321727850f6229901d06",
+              "unit": 1
+            },
+            "result": "candidate"
+          }
+        ],
+        "remaining_candidates": 62,
+        "rounds_used": 1,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "d2137900b06503cf93bb0160c3c05ad32d691aba4f60321727850f6229901d06",
+              "unit": 1
+            },
+            "result": "no_new_description",
+            "detail": {}
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "modem"
+        ]
+      },
+      "answer": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 1,
+          "events": 1,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "not",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "working"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:3:7": {
+            "rule": "state_at_time",
+            "dependencies": [
+              "scene:3:300"
+            ]
+          }
+        },
+        "trace": {
+          "scene:3:300": {
+            "source": "scene",
+            "text": "My modem stopped working.",
+            "step": 3,
+            "phase": 0,
+            "rule": "frame_effect:acquire_state",
+            "dependencies": [
+              "scene:3:299"
+            ],
+            "input": "u3r1",
+            "interpretation": [
+              "discourse:i",
+              "possession:scene:1:297"
+            ]
+          },
+          "scene:3:299": {
+            "source": "scene",
+            "text": "My modem stopped working.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": [
+              "discourse:i",
+              "possession:scene:1:297"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 3,
+        "revision": 7,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "working"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e3",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        }
+      },
+      "after_withdrawal": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "writes": 0,
+          "events": 1,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "not",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "working"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 3,
+        "revision": 9,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "working"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e3",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "zindle",
+      "learned": {
+        "committed": [
+          {
+            "step": 2,
+            "subject": {
+              "type": "Ref",
+              "name": "zindle",
+              "sort": "kind"
+            },
+            "parent": "device",
+            "source": {
+              "document": "manual",
+              "sha256": "5656ed9c57e74a8d7a2e6b7e76ac4c66868b2ca5732c49d647760e88ec8c217d",
+              "unit": 1
+            },
+            "projected": false,
+            "text": "A zindle is a device."
+          }
+        ],
+        "attempts": [
+          {
+            "subject": "zindle",
+            "source": {
+              "document": "manual",
+              "sha256": "5656ed9c57e74a8d7a2e6b7e76ac4c66868b2ca5732c49d647760e88ec8c217d",
+              "unit": 1
+            },
+            "result": "candidate"
+          }
+        ],
+        "remaining_candidates": 62,
+        "rounds_used": 1,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "5656ed9c57e74a8d7a2e6b7e76ac4c66868b2ca5732c49d647760e88ec8c217d",
+              "unit": 1
+            },
+            "result": "no_new_description",
+            "detail": {}
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "zindle"
+        ]
+      },
+      "answer": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 1,
+          "events": 1,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "not",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "working"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:3:7": {
+            "rule": "state_at_time",
+            "dependencies": [
+              "scene:3:300"
+            ]
+          }
+        },
+        "trace": {
+          "scene:3:300": {
+            "source": "scene",
+            "text": "My zindle stopped working.",
+            "step": 3,
+            "phase": 0,
+            "rule": "frame_effect:acquire_state",
+            "dependencies": [
+              "scene:3:299"
+            ],
+            "input": "u3r1",
+            "interpretation": [
+              "discourse:i",
+              "possession:scene:1:297"
+            ]
+          },
+          "scene:3:299": {
+            "source": "scene",
+            "text": "My zindle stopped working.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": [
+              "discourse:i",
+              "possession:scene:1:297"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 3,
+        "revision": 7,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "working"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e3",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        }
+      },
+      "after_withdrawal": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "writes": 0,
+          "events": 1,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "not",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "working"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e3",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 3,
+        "revision": 9,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "state",
+          "roles": [
+            [
+              "dimension",
+              "working"
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e3",
+                "sort": "entity"
+              }
+            ],
+            [
+              "value",
+              false
+            ]
+          ]
+        }
+      },
+      "passed": true
+    }
+  ]
+}

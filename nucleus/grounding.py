@@ -173,10 +173,14 @@ def select_interpretation(world, candidates, errors, *, missing, ambiguous, coll
         return {k:(frozenset(v) if k=='interpretation_refs' else v)
                 for k,v in trial.__dict__.items()
 <<<<<<< HEAD:nucleus/grounding.py
+<<<<<<< HEAD:nucleus/grounding.py
                 if (k=='_decode_open_domains' or not k.startswith(('decoding_','_decode_','_derived_'))) and k not in {'diagnostics','trace_limit'}}
 =======
                 if not k.startswith(('decoding_','_decode_','_derived_')) and k not in {'diagnostics','trace_limit'}}
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/grounding.py
+=======
+                if (k=='_decode_open_domains' or not k.startswith(('decoding_','_decode_','_derived_'))) and k not in {'diagnostics','trace_limit'}}
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/grounding.py
     first=commitments(candidates[0][2])
     def same(trial):
         other=commitments(trial)
@@ -394,9 +398,10 @@ def constraints(world, node, *, occurrence=False):
     # writes must be compatible with established containment. Never apply this
     # as a physical law to possibilities, quotations or requests.
     if occurrence and world.chronological and isinstance(node,Atom):
+        from .transitions import effect_rows
         spec=world.seed['frames'].get(node.predicate,{})
         roles=dict(node.roles)
-        overlay={roles[r]:roles[v[1:]] for r,d,v in spec.get('effects',())
+        overlay={roles[r]:roles[v[1:]] for r,d,v in effect_rows(spec,roles)
                  if d=='location' and isinstance(v,str) and v.startswith('$')
                  and isinstance(roles[r],Ref) and isinstance(roles[v[1:]],Ref)}
         for ref,parent in overlay.items():
@@ -460,7 +465,11 @@ def resolve(world, node, *, limit=512, occurrence=False, final=False):
         if final:detail['native_root']=True
 =======
     if exhausted:
+<<<<<<< HEAD:nucleus/grounding.py
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/grounding.py
+=======
+        if final:detail['native_root']=True
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/grounding.py
         raise Gap('binding_budget', detail)
     selected = world.confirmations.get(signature)
     if selected is not None:
@@ -680,6 +689,7 @@ def current_state_terms(node):
         if node.var is not None:yield from current_state_terms(node.domain)
 
 
+<<<<<<< HEAD:nucleus/grounding.py
 def deferred_gap_keys(answer):
     """Identity of deferred dependencies, not their containing source unit.
 
@@ -693,6 +703,40 @@ def deferred_gap_keys(answer):
 
 def gap_key(gap):
     return (gap['input'],gap['reason'],gap.get('detail',{}).get('target'))
+=======
+def state_proof_start(world, body, projection, trace):
+    """Earliest evidence needed for a specific current value in an ordered scene.
+
+    A relative write includes all the earlier values it read, including reads
+    for sibling writes in an atomic transition. An absolute observation starts
+    a new chain. A query about every containing place also depends on possible
+    outer containers beyond the last proven edge.
+    """
+    if not world.chronological or not isinstance(body,Atom) or not projection or not trace:
+        return None
+    roles = dict(body.roles)
+    subject = world.entities.get(roles.get('subject'))
+    if subject is None or subject.provisional:
+        return None
+    allowed = {
+        'count': {'collection_at_time'},
+        'state': {'state_at_time','state_exclusion_at_time','functional_enum_exclusion','functional_quantity_conflict'},
+        'owner': {'owner'},
+        'in': {'location','containment_transitivity'},
+    }.get(body.predicate, ())
+    if any(p['rule'] not in allowed for p in projection.values()):
+        return None
+    if body.predicate=='in' and free_vars(body):
+        return None
+    if body.predicate=='state' and not isinstance(roles.get('dimension'), str):
+        return None
+    if body.predicate=='count' and not isinstance(roles.get('object'), Ref):
+        return None
+    if any(str(tag).startswith(('discourse:','provisional:'))
+           for receipt in trace.values() for tag in receipt['interpretation']):
+        return None
+    return min(receipt['step'] for receipt in trace.values())
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/grounding.py
 
 
 def answer_coverage(world, node, at, projection, trace):
@@ -711,6 +755,7 @@ def answer_coverage(world, node, at, projection, trace):
     result={'blocking':[], 'irrelevant':[]}
     if not gaps:return result
     body=node.args[0] if isinstance(node,Form) and node.op=='not' else node
+    proof_start = state_proof_start(world, body, projection, trace)
     roles=dict(body.roles) if isinstance(body,Atom) else {}
     subject=roles.get('subject')
     allowed={'state_at_time','state_exclusion_at_time','functional_enum_exclusion',
@@ -836,6 +881,12 @@ def answer_coverage(world, node, at, projection, trace):
                 # A later explicit observation of the already identified state
                 # supersedes an earlier unknown action, not its historical truth.
                 reason='later_direct_state_observation'
+        if (reason is None and proof_start is not None and g['step'] < proof_start
+                and isinstance(fragment,Atom)
+                and ((fragment.predicate=='unresolved_action' and g['reason'].startswith('unknown_action:'))
+                     or (fragment.predicate in world.seed['frames']
+                         and g['reason'].startswith(('unresolved_effect_input:','effect_constraint:'))))):
+            reason = 'state_proof_after_open_action'
         entry={'input':g['input'],'step':g['step'],'gap':g['reason']}
         if detail.get('target'):entry['target']=detail['target']
         if reason:result['irrelevant'].append({**entry,'reason':reason})

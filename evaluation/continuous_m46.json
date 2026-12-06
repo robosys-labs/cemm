@@ -1,0 +1,5542 @@
+{
+  "profile": "grounded-episode/46",
+  "passed": 9,
+  "total": 9,
+  "cases": [
+    {
+      "case": "inline",
+      "source": "Restart your printer, then check it.",
+      "passed": true,
+      "exact_graph": true,
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:2:4": {
+            "rule": "grounded_relation:asserted",
+            "dependencies": [
+              "scene:2:299",
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity",
+              "seed:isa:printer:device",
+              "seed:isa:device:artifact",
+              "seed:isa:artifact:physical"
+            ]
+          }
+        },
+        "trace": {
+          "seed:isa:artifact:physical": {
+            "source": "core_seed",
+            "text": "artifact is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:device:artifact": {
+            "source": "core_seed",
+            "text": "device is a artifact",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:printer:device": {
+            "source": "core_seed",
+            "text": "printer is a device",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:physical:entity": {
+            "source": "core_seed",
+            "text": "physical is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:person:physical": {
+            "source": "core_seed",
+            "text": "person is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:2:299": {
+            "source": "scene",
+            "text": "Restart your printer, then check it.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 2,
+        "external_evidence": {
+          "u2r1": {
+            "document": "manual",
+            "sha256": "ef951253dae725df086ff6dcecf0850b0910d24e340ed53db948ade5c482a0e6",
+            "unit": 1,
+            "projected": false,
+            "text": "Restart your printer, then check it."
+          }
+        },
+        "revision": 5,
+        "native_query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 63,
+        "rounds_used": 0,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [
+          {
+            "kind": "external_description",
+            "text": "Restart your printer, then check it.",
+            "external_source": {
+              "document": "manual",
+              "sha256": "ef951253dae725df086ff6dcecf0850b0910d24e340ed53db948ade5c482a0e6",
+              "unit": 1
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "request",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "restart",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          }
+        ],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "ef951253dae725df086ff6dcecf0850b0910d24e340ed53db948ade5c482a0e6",
+              "unit": 1
+            },
+            "result": "admitted_description"
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "printer"
+        ]
+      },
+      "events": 0
+    },
+    {
+      "case": "split",
+      "source": "Restart your printer. Then check it.",
+      "passed": true,
+      "exact_graph": true,
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:2:4": {
+            "rule": "grounded_relation:asserted",
+            "dependencies": [
+              "scene:2:299",
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity",
+              "seed:isa:printer:device",
+              "seed:isa:device:artifact",
+              "seed:isa:artifact:physical"
+            ]
+          }
+        },
+        "trace": {
+          "seed:isa:artifact:physical": {
+            "source": "core_seed",
+            "text": "artifact is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:device:artifact": {
+            "source": "core_seed",
+            "text": "device is a artifact",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:printer:device": {
+            "source": "core_seed",
+            "text": "printer is a device",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:physical:entity": {
+            "source": "core_seed",
+            "text": "physical is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:person:physical": {
+            "source": "core_seed",
+            "text": "person is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:2:299": {
+            "source": "scene",
+            "text": "Restart your printer.\nThen check it.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 2,
+        "external_evidence": {
+          "u2r1": {
+            "document": "manual",
+            "sha256": "535869da361421da59a7b378da5156cf0048b8152680dc94bf0c44d2a7301384",
+            "unit": 2,
+            "projected": false,
+            "text": "Then check it."
+          }
+        },
+        "revision": 5,
+        "native_query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 62,
+        "rounds_used": 0,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [
+          {
+            "kind": "external_description",
+            "text": "Then check it.",
+            "external_source": {
+              "document": "manual",
+              "sha256": "535869da361421da59a7b378da5156cf0048b8152680dc94bf0c44d2a7301384",
+              "unit": 2
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "request",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "restart",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "context": [
+              "Restart your printer."
+            ]
+          }
+        ],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "535869da361421da59a7b378da5156cf0048b8152680dc94bf0c44d2a7301384",
+              "unit": 1
+            },
+            "result": "retained_context",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "restart",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Atom",
+                          "predicate": "possessed",
+                          "roles": [
+                            [
+                              "owner",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "printer",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "535869da361421da59a7b378da5156cf0048b8152680dc94bf0c44d2a7301384",
+              "unit": 2
+            },
+            "result": "admitted_description"
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "printer"
+        ]
+      },
+      "events": 0
+    },
+    {
+      "case": "paragraph",
+      "source": "Restart your printer.\n\nThen check your printer.",
+      "passed": true,
+      "exact_graph": true,
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:2:4": {
+            "rule": "grounded_relation:asserted",
+            "dependencies": [
+              "scene:2:299",
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity",
+              "seed:isa:printer:device",
+              "seed:isa:device:artifact",
+              "seed:isa:artifact:physical"
+            ]
+          }
+        },
+        "trace": {
+          "seed:isa:artifact:physical": {
+            "source": "core_seed",
+            "text": "artifact is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:device:artifact": {
+            "source": "core_seed",
+            "text": "device is a artifact",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:printer:device": {
+            "source": "core_seed",
+            "text": "printer is a device",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:physical:entity": {
+            "source": "core_seed",
+            "text": "physical is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:person:physical": {
+            "source": "core_seed",
+            "text": "person is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:2:299": {
+            "source": "scene",
+            "text": "Restart your printer.\nThen check your printer.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 2,
+        "external_evidence": {
+          "u2r1": {
+            "document": "manual",
+            "sha256": "5432077e2576be635bed4bfcfa3bc9a6317811a1395817bdc066413958038160",
+            "unit": 2,
+            "projected": false,
+            "text": "Then check your printer."
+          }
+        },
+        "revision": 5,
+        "native_query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 62,
+        "rounds_used": 0,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [
+          {
+            "kind": "external_description",
+            "text": "Then check your printer.",
+            "external_source": {
+              "document": "manual",
+              "sha256": "5432077e2576be635bed4bfcfa3bc9a6317811a1395817bdc066413958038160",
+              "unit": 2
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "request",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "restart",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "context": [
+              "Restart your printer."
+            ]
+          }
+        ],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "5432077e2576be635bed4bfcfa3bc9a6317811a1395817bdc066413958038160",
+              "unit": 1
+            },
+            "result": "retained_context",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "restart",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Atom",
+                          "predicate": "possessed",
+                          "roles": [
+                            [
+                              "owner",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "printer",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "5432077e2576be635bed4bfcfa3bc9a6317811a1395817bdc066413958038160",
+              "unit": 2
+            },
+            "result": "admitted_description"
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "printer"
+        ]
+      },
+      "events": 0
+    },
+    {
+      "case": "three_steps",
+      "source": "Restart your printer. Then check it. Then restart it.",
+      "passed": true,
+      "exact_graph": true,
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "restart",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:2:4": {
+            "rule": "grounded_relation:asserted",
+            "dependencies": [
+              "scene:2:299",
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity",
+              "seed:isa:printer:device",
+              "seed:isa:device:artifact",
+              "seed:isa:artifact:physical"
+            ]
+          }
+        },
+        "trace": {
+          "seed:isa:artifact:physical": {
+            "source": "core_seed",
+            "text": "artifact is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:device:artifact": {
+            "source": "core_seed",
+            "text": "device is a artifact",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:printer:device": {
+            "source": "core_seed",
+            "text": "printer is a device",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:physical:entity": {
+            "source": "core_seed",
+            "text": "physical is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:person:physical": {
+            "source": "core_seed",
+            "text": "person is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:2:299": {
+            "source": "scene",
+            "text": "Restart your printer.\nThen check it.\nThen restart it.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 2,
+        "external_evidence": {
+          "u2r1": {
+            "document": "manual",
+            "sha256": "3a572d28779141e1b1ece4707103907dd306e5317aa287e839658bb24afb1b4c",
+            "unit": 3,
+            "projected": false,
+            "text": "Then restart it."
+          }
+        },
+        "revision": 5,
+        "native_query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "restart",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 61,
+        "rounds_used": 0,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [
+          {
+            "kind": "external_description",
+            "text": "Then restart it.",
+            "external_source": {
+              "document": "manual",
+              "sha256": "3a572d28779141e1b1ece4707103907dd306e5317aa287e839658bb24afb1b4c",
+              "unit": 3
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "request",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "restart",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Form",
+                      "op": "before",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "check",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Atom",
+                                "predicate": "possessed",
+                                "roles": [
+                                  [
+                                    "owner",
+                                    {
+                                      "type": "Ref",
+                                      "name": "person",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "printer",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "restart",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Atom",
+                                "predicate": "possessed",
+                                "roles": [
+                                  [
+                                    "owner",
+                                    {
+                                      "type": "Ref",
+                                      "name": "person",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "printer",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "context": [
+              "Restart your printer.",
+              "Then check it."
+            ]
+          }
+        ],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "3a572d28779141e1b1ece4707103907dd306e5317aa287e839658bb24afb1b4c",
+              "unit": 1
+            },
+            "result": "retained_context",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "restart",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Atom",
+                          "predicate": "possessed",
+                          "roles": [
+                            [
+                              "owner",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "printer",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "3a572d28779141e1b1ece4707103907dd306e5317aa287e839658bb24afb1b4c",
+              "unit": 2
+            },
+            "result": "retained_context",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Form",
+                    "op": "before",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "restart",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Atom",
+                              "predicate": "possessed",
+                              "roles": [
+                                [
+                                  "owner",
+                                  {
+                                    "type": "Ref",
+                                    "name": "person",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "printer",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "check",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Atom",
+                              "predicate": "possessed",
+                              "roles": [
+                                [
+                                  "owner",
+                                  {
+                                    "type": "Ref",
+                                    "name": "person",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "printer",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "3a572d28779141e1b1ece4707103907dd306e5317aa287e839658bb24afb1b4c",
+              "unit": 3
+            },
+            "result": "admitted_description"
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "printer"
+        ]
+      },
+      "events": 0
+    },
+    {
+      "case": "nested_condition",
+      "source": "Restart your printer. Then if it is offline, check it.",
+      "passed": true,
+      "exact_graph": true,
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Form",
+                  "op": "if",
+                  "args": [
+                    {
+                      "type": "Form",
+                      "op": "not",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "state",
+                          "roles": [
+                            [
+                              "dimension",
+                              "online"
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Atom",
+                                "predicate": "possessed",
+                                "roles": [
+                                  [
+                                    "owner",
+                                    {
+                                      "type": "Ref",
+                                      "name": "person",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "printer",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "value",
+                              true
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:2:4": {
+            "rule": "grounded_relation:asserted",
+            "dependencies": [
+              "scene:2:299",
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity",
+              "seed:isa:printer:device",
+              "seed:isa:device:artifact",
+              "seed:isa:artifact:physical"
+            ]
+          }
+        },
+        "trace": {
+          "seed:isa:artifact:physical": {
+            "source": "core_seed",
+            "text": "artifact is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:device:artifact": {
+            "source": "core_seed",
+            "text": "device is a artifact",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:printer:device": {
+            "source": "core_seed",
+            "text": "printer is a device",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:physical:entity": {
+            "source": "core_seed",
+            "text": "physical is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:person:physical": {
+            "source": "core_seed",
+            "text": "person is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:2:299": {
+            "source": "scene",
+            "text": "Restart your printer.\nThen if it is offline, check it.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 2,
+        "external_evidence": {
+          "u2r1": {
+            "document": "manual",
+            "sha256": "22ce28c5668b887e8078822e092c0f4cc7a8bc5209115e274df88f2d6cb331cd",
+            "unit": 2,
+            "projected": false,
+            "text": "Then if it is offline, check it."
+          }
+        },
+        "revision": 5,
+        "native_query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Form",
+                  "op": "if",
+                  "args": [
+                    {
+                      "type": "Form",
+                      "op": "not",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "state",
+                          "roles": [
+                            [
+                              "dimension",
+                              "online"
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Atom",
+                                "predicate": "possessed",
+                                "roles": [
+                                  [
+                                    "owner",
+                                    {
+                                      "type": "Ref",
+                                      "name": "person",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "printer",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "value",
+                              true
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 62,
+        "rounds_used": 0,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [
+          {
+            "kind": "external_description",
+            "text": "Then if it is offline, check it.",
+            "external_source": {
+              "document": "manual",
+              "sha256": "22ce28c5668b887e8078822e092c0f4cc7a8bc5209115e274df88f2d6cb331cd",
+              "unit": 2
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "request",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "restart",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Form",
+                      "op": "if",
+                      "args": [
+                        {
+                          "type": "Form",
+                          "op": "not",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "state",
+                              "roles": [
+                                [
+                                  "dimension",
+                                  "online"
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "possessed",
+                                    "roles": [
+                                      [
+                                        "owner",
+                                        {
+                                          "type": "Ref",
+                                          "name": "person",
+                                          "sort": "kind"
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "printer",
+                                          "sort": "kind"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "value",
+                                  true
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "check",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Atom",
+                                "predicate": "possessed",
+                                "roles": [
+                                  [
+                                    "owner",
+                                    {
+                                      "type": "Ref",
+                                      "name": "person",
+                                      "sort": "kind"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "printer",
+                                      "sort": "kind"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "context": [
+              "Restart your printer."
+            ]
+          }
+        ],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "22ce28c5668b887e8078822e092c0f4cc7a8bc5209115e274df88f2d6cb331cd",
+              "unit": 1
+            },
+            "result": "retained_context",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "restart",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Atom",
+                          "predicate": "possessed",
+                          "roles": [
+                            [
+                              "owner",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "printer",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "22ce28c5668b887e8078822e092c0f4cc7a8bc5209115e274df88f2d6cb331cd",
+              "unit": 2
+            },
+            "result": "admitted_description"
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "printer"
+        ]
+      },
+      "events": 0
+    },
+    {
+      "case": "unknown_action",
+      "source": "Reboot your computer. Then check it.",
+      "passed": true,
+      "exact_graph": true,
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:2:4": {
+            "rule": "grounded_relation:asserted",
+            "dependencies": [
+              "scene:2:299",
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity",
+              "seed:isa:computer:system",
+              "seed:isa:system:agent",
+              "seed:isa:agent:entity"
+            ]
+          }
+        },
+        "trace": {
+          "seed:isa:agent:entity": {
+            "source": "core_seed",
+            "text": "agent is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:system:agent": {
+            "source": "core_seed",
+            "text": "system is a agent",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:computer:system": {
+            "source": "core_seed",
+            "text": "computer is a system",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:physical:entity": {
+            "source": "core_seed",
+            "text": "physical is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:person:physical": {
+            "source": "core_seed",
+            "text": "person is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:2:299": {
+            "source": "scene",
+            "text": "Reboot your computer.\nThen check it.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 2,
+        "external_evidence": {
+          "u2r1": {
+            "document": "manual",
+            "sha256": "8ee4bfdb76da5ca3a9e8b9368dd1cd0203def5954ead5adf6d1bc8643637cfac",
+            "unit": 2,
+            "projected": false,
+            "text": "Then check it."
+          }
+        },
+        "revision": 7,
+        "native_query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "receipt": {
+        "committed": [],
+        "attempts": [],
+        "remaining_candidates": 59,
+        "rounds_used": 1,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [
+          {
+            "kind": "external_description",
+            "text": "Then check it.",
+            "external_source": {
+              "document": "manual",
+              "sha256": "8ee4bfdb76da5ca3a9e8b9368dd1cd0203def5954ead5adf6d1bc8643637cfac",
+              "unit": 2
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "request",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "restart",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "computer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "computer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "context": [
+              "Reboot your computer."
+            ]
+          }
+        ],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "8ee4bfdb76da5ca3a9e8b9368dd1cd0203def5954ead5adf6d1bc8643637cfac",
+              "unit": 1
+            },
+            "result": "source_meaning_unresolved",
+            "detail": {
+              "action_hint": "reboot"
+            }
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "8ee4bfdb76da5ca3a9e8b9368dd1cd0203def5954ead5adf6d1bc8643637cfac",
+              "unit": 2
+            },
+            "result": "source_sequence_anchor_missing",
+            "detail": {}
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "8ee4bfdb76da5ca3a9e8b9368dd1cd0203def5954ead5adf6d1bc8643637cfac",
+              "unit": 1
+            },
+            "result": "retained_context",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "restart",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Atom",
+                          "predicate": "possessed",
+                          "roles": [
+                            [
+                              "owner",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "computer",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "8ee4bfdb76da5ca3a9e8b9368dd1cd0203def5954ead5adf6d1bc8643637cfac",
+              "unit": 2
+            },
+            "result": "admitted_description"
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [
+          {
+            "text": "To reboot means to restart a computer.",
+            "external_source": {
+              "document": "dictionary",
+              "sha256": "ea90e51b137f0e661b8110f905f3dc43063ec220c2f65f5454f9a0df95180e26",
+              "unit": 1
+            }
+          }
+        ],
+        "action_attempts": [
+          {
+            "surface": "reboot",
+            "result": "admitted_action_definition",
+            "source": {
+              "document": "dictionary",
+              "sha256": "ea90e51b137f0e661b8110f905f3dc43063ec220c2f65f5454f9a0df95180e26",
+              "unit": 1
+            }
+          }
+        ],
+        "action_targets": [],
+        "topics": [
+          "computer"
+        ]
+      },
+      "events": 0
+    },
+    {
+      "case": "unknown_kind",
+      "source": "Restart your printer. Then check your zindle.",
+      "passed": true,
+      "exact_graph": true,
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 7,
+          "writes": 1,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "zindle",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:3:5": {
+            "rule": "grounded_relation:asserted",
+            "dependencies": [
+              "scene:3:300",
+              "seed:isa:person:physical",
+              "seed:isa:physical:entity",
+              "seed:isa:printer:device",
+              "seed:isa:device:artifact",
+              "seed:isa:artifact:physical",
+              "scene:2:299"
+            ]
+          }
+        },
+        "trace": {
+          "scene:2:299": {
+            "source": "scene",
+            "text": "A zindle is a device.",
+            "step": 2,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u2r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          },
+          "seed:isa:artifact:physical": {
+            "source": "core_seed",
+            "text": "artifact is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:device:artifact": {
+            "source": "core_seed",
+            "text": "device is a artifact",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:printer:device": {
+            "source": "core_seed",
+            "text": "printer is a device",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:physical:entity": {
+            "source": "core_seed",
+            "text": "physical is a entity",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "seed:isa:person:physical": {
+            "source": "core_seed",
+            "text": "person is a physical",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:3:300": {
+            "source": "scene",
+            "text": "Restart your printer.\nThen check your zindle.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 3,
+        "external_evidence": {
+          "u2r1": {
+            "document": "dictionary",
+            "sha256": "5656ed9c57e74a8d7a2e6b7e76ac4c66868b2ca5732c49d647760e88ec8c217d",
+            "unit": 1,
+            "projected": false,
+            "text": "A zindle is a device."
+          },
+          "u3r1": {
+            "document": "manual",
+            "sha256": "032b3b1c8f81681dfe7c09d66be10d73cef490cc0a325a391245567701c8cb27",
+            "unit": 2,
+            "projected": false,
+            "text": "Then check your zindle."
+          }
+        },
+        "revision": 7,
+        "native_query": {
+          "type": "Form",
+          "op": "request",
+          "args": [
+            {
+              "type": "Form",
+              "op": "before",
+              "args": [
+                {
+                  "type": "Atom",
+                  "predicate": "restart",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "printer",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "type": "Atom",
+                  "predicate": "check",
+                  "roles": [
+                    [
+                      "object",
+                      {
+                        "type": "Atom",
+                        "predicate": "possessed",
+                        "roles": [
+                          [
+                            "owner",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "zindle",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    [
+                      "subject",
+                      {
+                        "type": "Ref",
+                        "name": "person",
+                        "sort": "kind"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "var": null,
+              "domain": null
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      },
+      "receipt": {
+        "committed": [
+          {
+            "step": 2,
+            "subject": {
+              "type": "Ref",
+              "name": "zindle",
+              "sort": "kind"
+            },
+            "parent": "device",
+            "source": {
+              "document": "dictionary",
+              "sha256": "5656ed9c57e74a8d7a2e6b7e76ac4c66868b2ca5732c49d647760e88ec8c217d",
+              "unit": 1
+            },
+            "projected": false,
+            "text": "A zindle is a device."
+          }
+        ],
+        "attempts": [
+          {
+            "subject": "zindle",
+            "source": {
+              "document": "manual",
+              "sha256": "032b3b1c8f81681dfe7c09d66be10d73cef490cc0a325a391245567701c8cb27",
+              "unit": 2
+            },
+            "result": "sequence_without_episode"
+          },
+          {
+            "subject": "zindle",
+            "source": {
+              "document": "dictionary",
+              "sha256": "5656ed9c57e74a8d7a2e6b7e76ac4c66868b2ca5732c49d647760e88ec8c217d",
+              "unit": 1
+            },
+            "result": "candidate"
+          }
+        ],
+        "remaining_candidates": 59,
+        "rounds_used": 1,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [
+          {
+            "kind": "external_description",
+            "text": "Then check your zindle.",
+            "external_source": {
+              "document": "manual",
+              "sha256": "032b3b1c8f81681dfe7c09d66be10d73cef490cc0a325a391245567701c8cb27",
+              "unit": 2
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Form",
+              "op": "request",
+              "args": [
+                {
+                  "type": "Form",
+                  "op": "before",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "restart",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "printer",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "check",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Atom",
+                            "predicate": "possessed",
+                            "roles": [
+                              [
+                                "owner",
+                                {
+                                  "type": "Ref",
+                                  "name": "person",
+                                  "sort": "kind"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Ref",
+                                  "name": "zindle",
+                                  "sort": "kind"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "person",
+                            "sort": "kind"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              "var": null,
+              "domain": null
+            },
+            "context": [
+              "Restart your printer."
+            ]
+          }
+        ],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "032b3b1c8f81681dfe7c09d66be10d73cef490cc0a325a391245567701c8cb27",
+              "unit": 1
+            },
+            "result": "retained_context",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "restart",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Atom",
+                          "predicate": "possessed",
+                          "roles": [
+                            [
+                              "owner",
+                              {
+                                "type": "Ref",
+                                "name": "person",
+                                "sort": "kind"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "printer",
+                                "sort": "kind"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "person",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            }
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "032b3b1c8f81681dfe7c09d66be10d73cef490cc0a325a391245567701c8cb27",
+              "unit": 2
+            },
+            "result": "external_description_scope_or_grounding",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "request",
+                "args": [
+                  {
+                    "type": "Form",
+                    "op": "before",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "restart",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Atom",
+                              "predicate": "possessed",
+                              "roles": [
+                                [
+                                  "owner",
+                                  {
+                                    "type": "Ref",
+                                    "name": "person",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "printer",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "check",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Atom",
+                              "predicate": "possessed",
+                              "roles": [
+                                [
+                                  "owner",
+                                  {
+                                    "type": "Ref",
+                                    "name": "person",
+                                    "sort": "kind"
+                                  }
+                                ],
+                                [
+                                  "subject",
+                                  {
+                                    "type": "Ref",
+                                    "name": "zindle",
+                                    "sort": "kind"
+                                  }
+                                ]
+                              ]
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "person",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "dependencies": [
+                {
+                  "subject": {
+                    "type": "Ref",
+                    "name": "zindle",
+                    "sort": "kind"
+                  },
+                  "requirements": [
+                    {
+                      "role": "object",
+                      "expected": "entity"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "032b3b1c8f81681dfe7c09d66be10d73cef490cc0a325a391245567701c8cb27",
+              "unit": 2
+            },
+            "result": "admitted_description"
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "printer"
+        ]
+      },
+      "events": 0
+    },
+    {
+      "case": "function",
+      "source": "A modem is a device. It is used to connect a computer to a network.",
+      "passed": true,
+      "exact_graph": true,
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 6,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "function",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "exists",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "connect",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Var",
+                          "name": "@argument:destination",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "computer",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "modem",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": {
+                  "type": "Var",
+                  "name": "@argument:destination",
+                  "sort": "entity"
+                },
+                "domain": {
+                  "type": "Ref",
+                  "name": "network",
+                  "sort": "kind"
+                }
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "modem",
+                "sort": "kind"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:3:5": {
+            "rule": "asserted",
+            "dependencies": [
+              "scene:3:299"
+            ]
+          }
+        },
+        "trace": {
+          "scene:3:299": {
+            "source": "scene",
+            "text": "A modem is a device.\nIt is used to connect a computer to a network.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": [
+              "source_only_learning"
+            ]
+          }
+        },
+        "gaps": [],
+        "scope": "source-relative",
+        "at": 3,
+        "external_evidence": {
+          "u3r1": {
+            "document": "manual",
+            "sha256": "5decd566c34fcd50116bec40c84bac6afb2c3d49a8cad351cdd4a29d6aa6577c",
+            "unit": 2,
+            "projected": false,
+            "text": "It is used to connect a computer to a network."
+          }
+        },
+        "revision": 7,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "function",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "exists",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "connect",
+                    "roles": [
+                      [
+                        "destination",
+                        {
+                          "type": "Var",
+                          "name": "@argument:destination",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "computer",
+                          "sort": "kind"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "modem",
+                          "sort": "kind"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": {
+                  "type": "Var",
+                  "name": "@argument:destination",
+                  "sort": "entity"
+                },
+                "domain": {
+                  "type": "Ref",
+                  "name": "network",
+                  "sort": "kind"
+                }
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "modem",
+                "sort": "kind"
+              }
+            ]
+          ]
+        }
+      },
+      "receipt": {
+        "committed": [
+          {
+            "step": 2,
+            "subject": {
+              "type": "Ref",
+              "name": "modem",
+              "sort": "kind"
+            },
+            "parent": "device",
+            "source": {
+              "document": "manual",
+              "sha256": "5decd566c34fcd50116bec40c84bac6afb2c3d49a8cad351cdd4a29d6aa6577c",
+              "unit": 1
+            },
+            "projected": false,
+            "text": "A modem is a device."
+          }
+        ],
+        "attempts": [
+          {
+            "subject": "modem",
+            "source": {
+              "document": "manual",
+              "sha256": "5decd566c34fcd50116bec40c84bac6afb2c3d49a8cad351cdd4a29d6aa6577c",
+              "unit": 1
+            },
+            "result": "candidate"
+          }
+        ],
+        "remaining_candidates": 61,
+        "rounds_used": 1,
+        "open_questions": [],
+        "status": "no_detected_gap",
+        "certifies_truth": false,
+        "authorizes_action": false,
+        "descriptions": [
+          {
+            "kind": "external_description",
+            "text": "It is used to connect a computer to a network.",
+            "external_source": {
+              "document": "manual",
+              "sha256": "5decd566c34fcd50116bec40c84bac6afb2c3d49a8cad351cdd4a29d6aa6577c",
+              "unit": 2
+            },
+            "projected": false,
+            "meaning": {
+              "type": "Atom",
+              "predicate": "function",
+              "roles": [
+                [
+                  "content",
+                  {
+                    "type": "Form",
+                    "op": "exists",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "connect",
+                        "roles": [
+                          [
+                            "destination",
+                            {
+                              "type": "Var",
+                              "name": "@argument:destination",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "computer",
+                              "sort": "kind"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "modem",
+                              "sort": "kind"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": {
+                      "type": "Var",
+                      "name": "@argument:destination",
+                      "sort": "entity"
+                    },
+                    "domain": {
+                      "type": "Ref",
+                      "name": "network",
+                      "sort": "kind"
+                    }
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "modem",
+                    "sort": "kind"
+                  }
+                ]
+              ]
+            },
+            "context": [
+              "A modem is a device."
+            ]
+          }
+        ],
+        "action_models": [],
+        "description_attempts": [
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "5decd566c34fcd50116bec40c84bac6afb2c3d49a8cad351cdd4a29d6aa6577c",
+              "unit": 1
+            },
+            "result": "no_new_description",
+            "detail": {}
+          },
+          {
+            "source": {
+              "document": "manual",
+              "sha256": "5decd566c34fcd50116bec40c84bac6afb2c3d49a8cad351cdd4a29d6aa6577c",
+              "unit": 2
+            },
+            "result": "admitted_description"
+          }
+        ],
+        "document_targets": [],
+        "document_gaps": [],
+        "action_definitions": [],
+        "action_attempts": [],
+        "action_targets": [],
+        "topics": [
+          "modem"
+        ]
+      },
+      "events": 0
+    },
+    {
+      "case": "retrospective_reference",
+      "passed": true,
+      "before": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [
+            {
+              "input": "u4r1",
+              "step": 4,
+              "gap": "ambiguous_reference"
+            }
+          ],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 3,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "open",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:u3r1:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u2r1:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [
+          {
+            "step": 4,
+            "input": "u4r1",
+            "text": "The entity opens the Target.",
+            "reason": "ambiguous_reference",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Var",
+                      "name": "@hole0",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "domains": [
+                {
+                  "variable": {
+                    "type": "Var",
+                    "name": "@hole0",
+                    "sort": "entity"
+                  },
+                  "label": "entity",
+                  "expected": "entity",
+                  "domain": [
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u3r1:s3:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.46153846153846156,
+                      "compatible": true,
+                      "introduced_by": "scene:3:298",
+                      "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u2r1:s2:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.3076923076923077,
+                      "compatible": true,
+                      "introduced_by": "scene:2:296",
+                      "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.23076923076923078,
+                      "compatible": true,
+                      "introduced_by": "scene:1:294",
+                      "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                    }
+                  ]
+                }
+              ],
+              "input": "u4r1",
+              "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+              "alternatives": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u2r1:s2:e1"
+                  }
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u1r1:s1:e1"
+                  }
+                }
+              ],
+              "work": 3,
+              "exhausted": false,
+              "resolution_status": "ambiguous",
+              "occurrence": false,
+              "native_root": true,
+              "query_root": false,
+              "source_roots": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                }
+              ],
+              "retained_trace": "scene:4:300"
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 4,
+        "revision": 3,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "open",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:u3r1:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u2r1:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        }
+      },
+      "after": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": [
+            {
+              "input": "u4r1",
+              "step": 4,
+              "gap": "ambiguous_reference",
+              "reason": "retained_meaning_grounded_by_source"
+            }
+          ]
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "open",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:u3r1:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u2r1:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:6:5": {
+            "rule": "recovered_source_meaning",
+            "dependencies": [
+              "scene:4:300",
+              "scene:3:299",
+              "seed:isa:door:openable",
+              "scene:6:302",
+              "scene:5:301"
+            ]
+          }
+        },
+        "trace": {
+          "scene:5:301": {
+            "source": "scene",
+            "text": "Alex is a door.",
+            "step": 5,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u5r1",
+            "interpretation": []
+          },
+          "scene:6:302": {
+            "source": "scene",
+            "text": "Sam is a person.",
+            "step": 6,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u6r1",
+            "interpretation": []
+          },
+          "seed:isa:door:openable": {
+            "source": "core_seed",
+            "text": "door is a openable",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:3:299": {
+            "source": "scene",
+            "text": "Target is a door.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": []
+          },
+          "scene:4:300": {
+            "source": "scene",
+            "text": "The entity opens the Target.",
+            "step": 4,
+            "phase": 0,
+            "rule": "retained_binding",
+            "dependencies": [],
+            "input": "u4r1",
+            "interpretation": [
+              "binding_frontier:8e5ec85455ba9569e209496c4d7b84c6a23a4039390c9b70f30b61dd7e526a4a"
+            ]
+          }
+        },
+        "gaps": [
+          {
+            "step": 4,
+            "input": "u4r1",
+            "text": "The entity opens the Target.",
+            "reason": "ambiguous_reference",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Var",
+                      "name": "@hole0",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "domains": [
+                {
+                  "variable": {
+                    "type": "Var",
+                    "name": "@hole0",
+                    "sort": "entity"
+                  },
+                  "label": "entity",
+                  "expected": "entity",
+                  "domain": [
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u3r1:s3:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.46153846153846156,
+                      "compatible": true,
+                      "introduced_by": "scene:3:298",
+                      "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u2r1:s2:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.3076923076923077,
+                      "compatible": true,
+                      "introduced_by": "scene:2:296",
+                      "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.23076923076923078,
+                      "compatible": true,
+                      "introduced_by": "scene:1:294",
+                      "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                    }
+                  ]
+                }
+              ],
+              "input": "u4r1",
+              "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+              "alternatives": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u2r1:s2:e1"
+                  }
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u1r1:s1:e1"
+                  }
+                }
+              ],
+              "work": 3,
+              "exhausted": false,
+              "resolution_status": "ambiguous",
+              "occurrence": false,
+              "native_root": true,
+              "query_root": false,
+              "source_roots": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                }
+              ],
+              "retained_trace": "scene:4:300"
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 6,
+        "revision": 5,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "open",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:u3r1:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u2r1:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        }
+      },
+      "foil": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": [
+            {
+              "input": "u4r1",
+              "step": 4,
+              "gap": "ambiguous_reference",
+              "reason": "retained_meaning_grounded_by_source"
+            }
+          ]
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "open",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:u3r1:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [
+          {
+            "step": 4,
+            "input": "u4r1",
+            "text": "The entity opens the Target.",
+            "reason": "ambiguous_reference",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Var",
+                      "name": "@hole0",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "domains": [
+                {
+                  "variable": {
+                    "type": "Var",
+                    "name": "@hole0",
+                    "sort": "entity"
+                  },
+                  "label": "entity",
+                  "expected": "entity",
+                  "domain": [
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u3r1:s3:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.46153846153846156,
+                      "compatible": true,
+                      "introduced_by": "scene:3:298",
+                      "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u2r1:s2:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.3076923076923077,
+                      "compatible": true,
+                      "introduced_by": "scene:2:296",
+                      "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.23076923076923078,
+                      "compatible": true,
+                      "introduced_by": "scene:1:294",
+                      "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                    }
+                  ]
+                }
+              ],
+              "input": "u4r1",
+              "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+              "alternatives": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u2r1:s2:e1"
+                  }
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u1r1:s1:e1"
+                  }
+                }
+              ],
+              "work": 3,
+              "exhausted": false,
+              "resolution_status": "ambiguous",
+              "occurrence": false,
+              "native_root": true,
+              "query_root": false,
+              "source_roots": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                }
+              ],
+              "retained_trace": "scene:4:300"
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 6,
+        "revision": 5,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "open",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:u3r1:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u1r1:s1:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        }
+      },
+      "historical": {
+        "status": "unknown",
+        "complete": false,
+        "coverage": {
+          "blocking": [
+            {
+              "input": "u4r1",
+              "step": 4,
+              "gap": "ambiguous_reference"
+            }
+          ],
+          "irrelevant": []
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 3,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "open",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:u3r1:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u2r1:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": false,
+        "projection": {},
+        "trace": {},
+        "gaps": [
+          {
+            "step": 4,
+            "input": "u4r1",
+            "text": "The entity opens the Target.",
+            "reason": "ambiguous_reference",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Var",
+                      "name": "@hole0",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "domains": [
+                {
+                  "variable": {
+                    "type": "Var",
+                    "name": "@hole0",
+                    "sort": "entity"
+                  },
+                  "label": "entity",
+                  "expected": "entity",
+                  "domain": [
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u3r1:s3:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.46153846153846156,
+                      "compatible": true,
+                      "introduced_by": "scene:3:298",
+                      "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u2r1:s2:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.3076923076923077,
+                      "compatible": true,
+                      "introduced_by": "scene:2:296",
+                      "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.23076923076923078,
+                      "compatible": true,
+                      "introduced_by": "scene:1:294",
+                      "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                    }
+                  ]
+                }
+              ],
+              "input": "u4r1",
+              "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+              "alternatives": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u2r1:s2:e1"
+                  }
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u1r1:s1:e1"
+                  }
+                }
+              ],
+              "work": 3,
+              "exhausted": false,
+              "resolution_status": "ambiguous",
+              "occurrence": false,
+              "native_root": true,
+              "query_root": false,
+              "source_roots": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                }
+              ],
+              "retained_trace": "scene:4:300"
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 4,
+        "revision": 5,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "open",
+          "roles": [
+            [
+              "object",
+              {
+                "type": "Ref",
+                "name": "scene:u3r1:s3:e1",
+                "sort": "entity"
+              }
+            ],
+            [
+              "subject",
+              {
+                "type": "Ref",
+                "name": "scene:u2r1:s2:e1",
+                "sort": "entity"
+              }
+            ]
+          ]
+        }
+      },
+      "events": 0
+    }
+  ]
+}

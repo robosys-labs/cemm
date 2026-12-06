@@ -44,12 +44,73 @@ def repeated_schema(world, surface):
             'status':'hypothesis','relation':'repeated_state_contrast'}
 
 
+def interaction_priorities(world, gap, at=None):
+    """Rank source spans for lexical inquiry using other, independent uses.
+
+    A second uniquely bounded use can support a predicate boundary; it
+    supplies no native meaning, identity, or effects for either source.
+    """
+    rows = gap['detail']['open_interactions']
+    if len(rows) == 1:
+        return rows
+    at = world.step if at is None else at
+    evidence = {row['surface']:[] for row in rows}
+    for other in world.gaps:
+        if other['step'] > at or other['input'] == gap['input'] or other['text'] == gap['text']:
+            continue
+        detail = other['detail']
+        choices = [r for r in detail.get('open_interactions', ()) if r['preferred']]
+        if len(choices) == 1:
+            surface, trace = choices[0]['surface'], choices[0].get('trace')
+        elif (detail.get('retained_trace') and other['reason'].startswith('unknown_action:')
+              and detail.get('meaning', {}).get('predicate') == 'unresolved_action'):
+            surface, trace = detail['surface'], detail['retained_trace']
+        else:
+            continue
+        if surface in evidence and trace and trace not in evidence[surface]:
+            evidence[surface].append(trace)
+    if not any(evidence.values()):
+        return rows
+    priority = max((bool(evidence[r['surface']]), r['preferred']) for r in rows)
+    return [{**r, 'preferred':(bool(evidence[r['surface']]), r['preferred']) == priority,
+             'corroboration':evidence[r['surface']]} for r in rows]
+
+
 def regular_forms(surface):
     past=surface+'d' if surface.endswith('e') else surface[:-1]+'ied' if re.search(r'[^aeiou]y$',surface) else surface+'ed'
     third=surface[:-1]+'ies' if re.search(r'[^aeiou]y$',surface) else surface+'es' if surface.endswith(('s','sh','ch','x','z','o')) else surface+'s'
     forms=[(surface,False),(third,False)]
     if not re.search(r'[^aeiou][aeiou][bcdfghjklmnpqrstvwxyz]$',surface) or surface.endswith(('w','x','y')):forms.append((past,True))
     return forms
+
+
+def modified_action_target(seed, phrase):
+    """Read a generic action whose modifier binds an explicit native constant."""
+    from .external_learning import description_claim
+    from .model import Atom, Form, Ref, encode
+    from .world import Gap, World
+    head, space, _ = phrase.partition(' ')
+    if not space:
+        return None
+    world = World(seed=seed)
+    if head not in world.forms:
+        return None
+    try:
+        request = description_claim(world, phrase+'.')
+    except Gap:
+        return None
+    if not isinstance(request,Form) or request.op!='request' or len(request.args)!=1 or not isinstance(request.args[0],Atom):
+        return None
+    action = request.args[0]
+    roles = dict(action.roles)
+    if roles.pop('subject', None)!=Ref('person','kind') or not roles:
+        return None
+    constants = seed['frames'].get(action.predicate, {}).get('constant_roles', {})
+    for name,value in roles.items():
+        contract = constants.get(name, {})
+        if not isinstance(value,Ref) or value.sort!=contract.get('sort') or value.name not in contract.get('values', ()):
+            return None
+    return head, action.predicate, {'frame':action.predicate, 'roles':{k:encode(v) for k,v in roles.items()}}
 
 
 def definition_entries(seed, lessons, declaration):
@@ -63,7 +124,13 @@ def definition_entries(seed, lessons, declaration):
     # synthesize inflected multiword forms or silently lose lexical parameters.
     target=seed.get('predicate_phrases',{}).get(known,known)
     frame=bindings.get(target)
-    if frame is None:return None
+    defaults=deepcopy(seed.get('surface_role_defaults',{}).get(target))
+    specialized = frame is None
+    if specialized:
+        match = modified_action_target(seed, known)
+        if match is None:return None
+        if ' ' in surface or declaration.get('definition_object'):raise Gap('action_definition_scope_unresolved')
+        target, frame, defaults = match
     if ' ' in surface:
         if not declaration.get('external_source') or not infinitive or target not in {seed['frames'][frame]['forms'][0],*seed.get('imperative_aliases',())}:raise Gap('phrase_definition_requires_base_action')
         if any(p==surface or p.startswith(surface+' ') or surface.startswith(p+' ') for p in seed.get('predicate_phrases',{})):
@@ -92,7 +159,7 @@ def definition_entries(seed, lessons, declaration):
     # Some surface verbs bind a structured property rather than a literal
     # subject role. Retain their declared lexical parameters when teaching an
     # alias; a frame name alone would lose direction and dimension.
-    lexical={name:deepcopy(seed[name][known]) for name in seed.get('learnable_lexical_tables',()) if known in seed.get(name,{})}
+    lexical={name:deepcopy(seed[name][known]) for name in seed.get('learnable_lexical_tables',()) if known in seed.get(name,{}) and not specialized}
     if 'subject' not in seed['frames'][frame]['roles'] and not lexical:raise Gap('frame_without_language_contract')
     if known in seed['completed_forms']:
         if infinitive:raise Gap('completed_form_not_infinitive')
@@ -102,14 +169,15 @@ def definition_entries(seed, lessons, declaration):
         forms=[(surface,False)]
     else:
         forms=regular_forms(surface)
-    operators=[key for key,spec in seed.get('complement_operators',{}).items() if known in spec['forms']]
+    operators=[key for key,spec in seed.get('complement_operators',{}).items() if known in spec['forms'] and not specialized]
     from .language import alternate_frames
-    alternatives=[] if domains else list(alternate_frames(seed,known,frame))
+    alternatives=[] if domains or specialized else list(alternate_frames(seed,known,frame))
     entries=[]
     for form,completed in forms:
         parameters={name:{**value,'base':form==surface and len(forms)>1} for name,value in lexical.items()}
         if form in bindings:
             if bindings[form]!=frame or (form in seed['completed_forms'])!=completed:raise Gap('conflicting_lesson')
+            if defaults!=seed.get('surface_role_defaults',{}).get(form):raise Gap('conflicting_lexical_meaning')
             for name,value in parameters.items():
                 existing=seed.get(name,{}).get(form,{})
                 if {k:v for k,v in existing.items() if k!='base'}!={k:v for k,v in value.items() if k!='base'}:raise Gap('conflicting_lexical_meaning')
@@ -120,6 +188,7 @@ def definition_entries(seed, lessons, declaration):
         entries.append({'surface':form,'frame':frame,'completed':completed,'id':declaration['id'],
                         'evidence':declaration['text'],'depends_on':dependency or lessons.get(known,{}).get('id'),
                         'base':form==surface and len(forms)>1,**({'role_domains':domains} if domains else {}),**({'lexical_parameters':parameters} if parameters else {}),
+                        **({'role_defaults':deepcopy(defaults)} if defaults else {}),
                         **({'operator_bindings':operators} if operators else {}),**({'frame_bindings':alternatives} if alternatives else {})})
     return entries
 

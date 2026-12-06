@@ -1396,15 +1396,20 @@
     }
   },
   "nominal_context_relations": {
+<<<<<<< HEAD:nucleus/language_en.json
     "with": {
       "head_kind": "issue",
       "relation": "in_context"
     }
+=======
+    "with": {"head_kind": "issue", "relation": "in_context"}
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language_en.json
   },
   "group_descriptors": {
     "more": {
       "quantity": "additional",
       "distinction": "unspecified",
+<<<<<<< HEAD:nucleus/language_en.json
       "comparison": "greater",
       "countable": true,
       "mass": true
@@ -1420,6 +1425,9 @@
       "distinction": "unspecified",
       "comparison": "less",
       "mass": true
+=======
+      "plural_only": true
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language_en.json
     },
     "different": {
       "quantity": "plural",
@@ -1445,6 +1453,7 @@
     "more specifically": "refinement"
   },
   "relative_temporal_adverbs": {
+<<<<<<< HEAD:nucleus/language_en.json
     "now": {
       "scope": "current_state",
       "position": "suffix",
@@ -1475,6 +1484,11 @@
       "position": "suffix",
       "label": "again"
     }
+=======
+    "now": {"scope": "current_state", "position": "suffix", "label": "present"},
+    "still": {"scope": "continuing_state", "position": "after_copula", "label": "continuing"},
+    "yesterday": {"scope": "past_action", "position": "suffix", "label": "previous_day"}
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/language_en.json
   },
   "discourse_adverbs": {
     "also": "additive",
@@ -1950,6 +1964,18 @@
         "goes",
         "went"
       ],
+      "adjuncts": {
+        "direction": {
+          "markers": [],
+          "adverbials": {
+            "back": {
+              "type": "Ref",
+              "name": "return",
+              "sort": "direction"
+            }
+          }
+        }
+      },
       "pattern": [
         [
           "to",
@@ -2877,6 +2903,12 @@
         "away from": "away-from"
       },
       "adjuncts": {
+        "destination": {
+          "markers": [
+            "to",
+            "into"
+          ]
+        },
         "origin": {
           "markers": [
             "from"
@@ -2892,6 +2924,11 @@
         "direction": {
           "markers": [],
           "adverbials": {
+            "back": {
+              "type": "Ref",
+              "name": "return",
+              "sort": "direction"
+            },
             "downward": {
               "type": "Ref",
               "name": "down",
@@ -3372,6 +3409,18 @@
     "not": [
       "negation"
     ]
+  },
+  "relational_state_forms": {
+    "connected": {"frame": "connect", "marker": "to"}
+  },
+  "aspectual_state_forms": {
+    "stopped": "cessation"
+  },
+  "eventive_nominals": {
+    "update": "event"
+  },
+  "operational_state_bearers": {
+    "working": ["device", "software", "system"]
   }
 >>>>>>> b1bd2a38 (Track counted collections through transfers and equal sharing):cemm_grounded/language_en.json
 }

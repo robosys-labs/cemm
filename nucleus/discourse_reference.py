@@ -68,6 +68,14 @@ def partial_antecedents(world, step, description, at):
             fragments.append({'meaning':encode(node), 'referent':encode(ref), 'trace':trace, 'unintegrated':open_spans})
     if not fragments:
         fragments = [g['detail']['partial_frame'] for g in gaps if 'partial_frame' in g['detail']]
+    # A pointed unknown name may refer to an open interaction. Its lexical
+    # boundary supplies neither a situation category nor a selectable witness.
+    if description is None:
+        from .acquisition import interaction_priorities
+        for gap in gaps:
+            if gap['detail'].get('open_interactions'):
+                for interaction in interaction_priorities(world, gap, at):
+                    yield interaction, interaction.get('corroboration', [])
     for fragment in fragments:
         category = world.seed['situation_categories'].get(fragment['meaning']['predicate'])
         if not category:
@@ -207,7 +215,7 @@ def definition_candidates(world, label, at, subject=None):
             content = content.args[0]
         options = [(part, 'frame_projection') for part in frame_projections(world.seed, content)]
         if fragment:
-            options.insert(0, (content, 'partial_frame'))
+            options.insert(0, (content, 'open_interaction' if 'predicate_span' in fragment else 'partial_frame'))
         elif status == 'open':
             options.insert(0, (content, 'open_reference'))
         else:
@@ -220,6 +228,11 @@ def definition_candidates(world, label, at, subject=None):
                 row['unintegrated'] = fragment['unintegrated']
                 if 'subject_text' in fragment:
                     row['subject_text'] = fragment['subject_text']
+                if 'lexical_evidence' in fragment:
+                    row['lexical_evidence'] = fragment['lexical_evidence']
+                if 'predicate_span' in fragment:
+                    for key in ('predicate_span','subject_span','marked_arguments','modifiers','boundary_evidence','preferred'):
+                        row[key] = fragment[key]
             for trace in (*support, *deps):
                 if trace not in row['evidence']:
                     row['evidence'].append(trace)

@@ -12,6 +12,7 @@ def descriptor(g,words,text,query=False):
     if low[0] in {'a','an','the'}:words=words[1:];low=low[1:]
     if not low:return None
     from .world import Gap
+<<<<<<< HEAD:nucleus/relational.py
     descriptors=g.w.seed.get('group_descriptors',{})
     amount=g.number(low[0]) if len(low)>2 and low[1] in descriptors and descriptors[low[1]].get('comparison') else None
     i=1 if amount is not None else 0
@@ -27,6 +28,13 @@ def descriptor(g,words,text,query=False):
         kind=g.np(words[i+1:],text,query=query,concept=True,as_kind=True,allow_new=False)
         group=atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
         return atom('measured_group',group=group,count=Number(amount)) if amount is not None else group
+=======
+    if low[0] in g.w.seed.get('group_descriptors',{}):
+        spec=g.w.seed['group_descriptors'][low[0]]
+        if spec.get('plural_only') and (len(low)<2 or g.nominal_head(low[-1])==low[-1]):return None
+        kind=g.np(words[1:],text,query=query,concept=True,as_kind=True,allow_new=False)
+        return atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/relational.py
     specs=g.w.seed.get('relational_descriptors',{})
     chosen=None;prefix=[]
     for i in range(min(3,len(low))):

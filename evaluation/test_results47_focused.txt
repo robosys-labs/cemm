@@ -1,0 +1,12 @@
+test_dependent_situation_view_does_not_bypass_guard (test_open_continuity47.OpenContinuity.test_dependent_situation_view_does_not_bypass_guard) ... ok
+test_designation_before_or_after_disambiguation (test_open_continuity47.OpenContinuity.test_designation_before_or_after_disambiguation) ... ok
+test_native_frontier_preserves_known_participant_only (test_open_continuity47.OpenContinuity.test_native_frontier_preserves_known_participant_only) ... ok
+test_no_global_recency_guess_when_two_same_kind_participants (test_open_continuity47.OpenContinuity.test_no_global_recency_guess_when_two_same_kind_participants) ... ok
+test_nonasserting_scope_not_licensed_as_atomic_description (test_open_continuity47.OpenContinuity.test_nonasserting_scope_not_licensed_as_atomic_description) ... ok
+test_persistence_withdrawal_and_historical_frontier (test_open_continuity47.OpenContinuity.test_persistence_withdrawal_and_historical_frontier) ... ok
+test_unknown_action_preserves_support_participants (test_open_continuity47.OpenContinuity.test_unknown_action_preserves_support_participants) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.317s
+
+OK

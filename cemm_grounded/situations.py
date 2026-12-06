@@ -175,8 +175,31 @@ def recovered_situations(world,at,recovered=None):
     """
     from .concepts import recovered_bindings
     for tr,node,leaves,deps in recovered_bindings(world,at) if recovered is None else recovered:
-        if world.traces[tr].rule=='retained_binding' and isinstance(node,Atom) and node.predicate in world.seed['frames'] and leaves==[node]:
+        if world.traces[tr].rule=='retained_binding' and leaves and leaves[0]==node:
             yield tr,node,deps,max(world.traces[d].step for d in deps)
+
+
+def open_situation(world,trace,at):
+    """A source-local identity, not an assertion of its unresolved content.
+
+    Only an exact finite descriptive root with a shared native category is
+    licensed here. Questions, occurrences, scoped/nonprojectable alternatives
+    and different root categories are not interchangeable situation identities.
+    """
+    from .concepts import binding_alternatives
+    from .grounding import digest
+    t=world.traces.get(trace)
+    if not t or t.rule!='retained_binding' or t.step!=at-1:return None
+    gaps=[g for g in world.gaps if g['step']==t.step]
+    if len(gaps)!=1:return None
+    g=gaps[0];d=g['detail']
+    if (d.get('retained_trace')!=trace or d.get('native_root') is not True
+            or g['input']!=t.input_id or g['text']!=t.text
+            or 'binding_frontier:'+digest({k:v for k,v in d.items() if k!='retained_trace'}) not in t.interpretation):return None
+    nodes=binding_alternatives(world,d,t.step)
+    if not nodes or not all(r['projectable'] for r in d.get('source_roots',())):return None
+    categories={world.seed.get('situation_categories',{}).get(n.predicate) if isinstance(n,Atom) else None for n in nodes}
+    return next(iter(categories)) if len(categories)==1 and None not in categories else None
 
 
 def designation_candidates(world,label):
@@ -194,7 +217,15 @@ def designation_candidates(world,label):
     # unknown arbitrary label cannot distinguish a thing from its situation.
     if not any(world.compatibility(kind,k) is True for k in ('process','event')):return []
     step = situated_antecedent_step(world, world.step-1)
-    if any(g['step']==step for g in world.gaps):return []
+    gaps = [g for g in world.gaps if g['step']==step]
+    if gaps:
+        rows = []
+        for gap in gaps:
+            trace = gap['detail'].get('retained_trace')
+            category = open_situation(world, trace, step+1)
+            if category and world.compatibility(kind,category) is True:
+                rows.append((Ref(trace,'situation'),trace))
+        return rows
     return [(ref,tr) for tr,node,ref,category,_ in discourse_antecedents(world, step, at=world.step-1)
             if category and world.compatibility(kind,category) is True]
 
@@ -208,7 +239,7 @@ def discourse_antecedents(world, step, *, at=None, include_partial=False):
         # A name can follow the original mention or the evidence that settled it.
         # Reconsidering an earlier name uses only evidence alive at query time.
         for trace,node,deps,ready in recovered_situations(world, step if at is None else at):
-            if step in (world.traces[trace].step, ready):
+            if isinstance(node,Atom) and step in (world.traces[trace].step, ready):
                 category = world.seed.get('situation_categories', {}).get(node.predicate)
                 yield trace, node, Ref(trace,'situation'), category, deps
     if not include_partial and any(g['step']==step and g['reason']!='unknown_effect_outcome' for g in world.gaps):
@@ -259,6 +290,11 @@ def situation_evidence(world,ref,at=None):
 
 
 def situation_source(world,ref,at=None):
+    at = world.step if at is None else at
+    if isinstance(ref,Ref) and ref.sort=='situation':
+        step = situated_antecedent_step(world, at-1)
+        if open_situation(world,ref.name,step+1):
+            return ref.name
     evidence = situation_evidence(world,ref,at)
     return evidence[1][0] if evidence else None
 

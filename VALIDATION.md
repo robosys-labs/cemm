@@ -1,55 +1,48 @@
-# Milestone 44 validation
+# Milestone 51 validation
 
-This checkout combines Milestones 41–44 with the existing counting, comparison and tentative-definition work. The integrated suite passes 331 tests. All 28 runtime files in the downloaded Milestone 44 archive match its release manifest. The original release report covers the archive as shipped. [Milestone 44 release report](evaluation/VALIDATION44.md) · [Milestone 40 baseline](evaluation/VALIDATION40.md)
+The checkout includes Milestones 45–51, the earlier counting and tentative-definition work, and the changes described below. The 28 runtime files in the supplied archive matched its release manifest. The release adds scope-preserving questions, exceptions, prerequisite-aware planning and partial meanings for support conversations. [Milestone 51 release notes](evaluation/VALIDATION51.md) · [Prior integrated baseline](evaluation/INTEGRATED44.md)
 
-## What CEMM learns from a definition
+## What changes in a conversation
 
-We gave CEMM “Heat pelks through space. This norp is called vema.” It could identify *pelks* as an unknown action. A separate document then said “To pelk means to travel.” Asked “What is vema?”, CEMM offered two possible meanings, heat travelling through space and heat travelling. It retained the route and the shorter reading without asking the dictionary to define *vema*.
+**A destination can establish a new location.** “John travelled to the garden” supplies a mover, a destination and a completed event. In a chronological episode CEMM can verify John’s new location from that event. “John travelled toward the garden” supplies a direction. The same native role contract controls the actual transition, hypothetical rehearsal and independent proof replay. A route does not supply an arrival. [Endpoint and scope tests](tests/test_motion_endpoints.py)
 
-The same distinction matters when later evidence identifies a participant. In “The entity opens the Target,” either Alex or Sam was initially eligible. Learning that Alex is a door and Sam is a person let CEMM recover Sam opening the target. “This process is called vema” worked before or after the clarification. Contradicting the classification removed support for the current answer. The earlier answer could still be verified at its original step. [Reference tests](tests/test_demonstrative_reference.py)
+**An unknown verb can retain its participants.** When a sentence admits several boundaries between its subject and its predicate, CEMM keeps the alternatives with their exact source spans. A separate use of a word can change which boundary gets a glossary lookup. An indefinite noun can constrain the participant’s kind while its identity stays open. [Open-interaction tests](tests/test_open_interaction_acquisition.py)
 
-## Masked science prose
+**A definition can carry a relation.** After “Heat telns through space,” the glossary entries “To teln means to sorven” and “To sorven means to move downward” supply a native direction. The fuller candidate for the named process is heat moving downward through space. A shorter reading, heat moving, remains possible. The learning survives reopening, and withdrawing the supporting definition retracts the dependent reading. [Definition tests](tests/test_modified_action_definitions.py) · [Answer and evidence](evaluation/nucleus51_regressions.json)
 
-Four previously evaluated public excerpts supplied 35 variants. In each, 50–80% of the listed distinct content words were replaced with opaque words. The score requires the original subject, or its opaque replacement, and the expected native relation together in a tentative definition. It measures that part of the sentence. The four originals and every substitution are recorded with their sources. [Inputs](evaluation/masked_meanings.json)
+**A later observation can settle one question.** If Nia does something unfamiliar to a cog, then reports having seven marbles and getting two more, the count of nine depends on the two later inputs. Withdrawing the seven-marble observation reopens the count when the remaining calculation draws on a balance from before the unknown action. [State proof tests](tests/test_state_proof_boundary.py)
 
-| Evidence available | Correct tentative subject and relation |
-|---|---:|
-| Original verb visible | 9/16 |
-| Verb hidden, before a definition | 0/19 |
-| Verb hidden, definition supplied for an unrelated word | 0/19 |
-| Verb hidden, definition supplied for that word | 8/19 |
+## First frozen experiment
 
-The two glossary conditions start fresh episodes with identical masked text. Only the word being defined changes. For “Uranus tulvo on its pravin,” the gloss “To tulvo means to rotate” recovered Uranus rotating. “On its pravin” stayed unresolved. All nine hidden-verb bell variants still failed. In one, the predicate reader chose *bell* as the unknown action, so the glossary entry for the actual verb was never requested. Two water variants exceeded the noun-phrase budget before the verb could be learned. [Paired results and traces](evaluation/meaning_glosses_m44.json)
+The evaluator, six new public excerpts, expected roles, masking rules and controls were fixed before scoring. Each prose trial recorded the direct native query and the tentative meaning available after a follow-up naming sentence. A correct subject and relation counted as a candidate even when another part of the sentence remained open. Each masking condition replaced 20 of 36 annotated distinct content words across the six excerpts. [Inputs, sources and scoring rules](evaluation/nucleus51_inputs.json) · [Results](evaluation/nucleus51_results.json)
 
-## Fresh location questions
+| Fresh public prose | Integrated 51 baseline | First nucleus revision |
+|---|---:|---:|
+| Correct tentative subject and relation, original text | 2/6 | 3/6 |
+| Masked text with verb visible | 1/6 | 2/6 |
+| Hidden verb, no glossary | 0/6 | 0/6 |
+| Hidden verb, matching glossary | 1/6 | 2/6 |
+| Hidden verb, unrelated glossary | 0/6 | 0/6 |
+| Direct source proof of the subject and relation, original text | 0/6 | 0/6 |
 
-We sampled 32 distinct stories from the 200 stories in the English 1k bAbI Task 1 test split, with seed 44017, and scored the first question in each. CEMM received only the original statements and question in a fresh chronological episode. A pass required the exact place, a verified answer and the dataset’s supporting sentence in the proof. **2/32 passed.** These are independently authored synthetic stories. The runtime was frozen before scoring. [bAbI task definitions](https://github.com/facebookarchive/bAbI-tasks) · [All 32 results](evaluation/location_questions_m44.json)
+For “Sound travels one mile every 5 seconds,” CEMM retained sound moving. The distance per elapsed time remained unbound. For the USGS excerpt beginning “Water seeps into the ground,” restoring the word *seep* still left its native action unknown. Four positive controls verified and all 22 false probes lacked support. [Weather Service excerpt](https://www.weather.gov/ffc/lightning_safety) · [USGS excerpt](https://pubs.usgs.gov/of/1993/ofr93-643/)
 
-“Daniel went to the garden. Mary moved to the bedroom.” produced **bedroom** for “Where is Mary?” In a different story, “John travelled to the garden” reached the native motion frame, but the reader could not bind “to the garden” as a destination. “Where is John?” then returned `missing_reference:john`.
+On the earlier 32 bAbI development stories, verified locations rose from 2 to 20. The separate first holdout covered 168 different stories and scored a later question in each. A pass required the exact place, a verified current answer and the publisher’s supporting sentence in the proof. Full passes rose from **2/168 to 28/168**. On 23 stories the first revision still offered an old place as a fragment-supported current answer after an unfamiliar intervening action. None of those wrong answers passed complete verification. [Independent results and examples](evaluation/nucleus51_results.json) · [bAbI task definitions](https://github.com/facebookarchive/bAbI-tasks)
 
 ## Regression results
 
-| Check | Integrated result |
-|---|---:|
-| Recovering an interaction, retaining conversational focus, and reopening an unfinished source | 3/3 |
-| Continuity across clauses, sentences and later evidence | 9/9 |
-| Counting, changes and sharing | 11/13 numeric answers and 3/3 underdetermined cases |
-| Frozen support assessment | 30/57 verified obligations, 24/24 turns with unmet obligations flagged, 0 supported false controls |
-
-The two counting failures were passive packing into equal bags and finding a remainder after grouping marbles. The three previously published support procedures still yielded zero complete procedures. [Counting cases](evaluation/counting_stories.json) · [Published procedure diagnostic](evaluation/procedures40.py)
+The first nucleus revision passed 409 tests and 159 subtests. On the earlier masked prose set, a matching verb glossary recovered 10/19 hidden-verb cases, up from 8/19. Both unrelated-glossary runs recovered 0/19. The counting controls produced 11/13 numeric answers and retained uncertainty in 3/3 underdetermined problems. The unchanged support assessment scored 38/57 with zero supported false controls. The Milestone 51 diagnostic verified all six semantic cases and all four planning stages. [Regression results](evaluation/nucleus51_regressions.json)
 
 ## Reproduction
 
-Run from the repository root. For the location test, supply `en/qa1_single-supporting-fact_test.txt` from the [bAbI v1.2 data archive](https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz). The scorer checks the input digest.
+Run from the checkout root. The location evaluator takes the English 1k `qa1_single-supporting-fact_test.txt` from the [bAbI v1.2 archive](https://s3.amazonaws.com/text-datasets/babi_tasks_1-20_v1-2.tar.gz) and checks its hash.
 
 ```sh
 python -m unittest discover -s tests -q
+python -m evaluation.nucleus51_eval qa1_single-supporting-fact_test.txt heldout.json
 python -m evaluation.meaning_glosses glosses.json
-python -m evaluation.location_questions qa1_single-supporting-fact_test.txt locations.json
-python -m evaluation.situation_integration44 integration.json
-python -m evaluation.continuous43 continuity.json
+python -m evaluation.support_goal51 support-goals.json
 python -m evaluation.counting_problems evaluation/counting_stories.json counting.json
-python -m evaluation.support_assessment36 support.json
 ```
 
-The episode profile is `grounded-episode/44`. To use an earlier SQLite episode with this runtime, replay its original inputs into a new database.
+The episode profile is `grounded-episode/51`. An existing Milestone 51 journal retains the seed with which it was created. Replay the original inputs into a fresh database to adopt the new seed or to carry an older-profile episode forward.

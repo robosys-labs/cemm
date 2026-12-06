@@ -19,6 +19,7 @@ from .acquisition import repeated_schema, definition_entries, regular_forms, con
 class Engine:
     MAX_UNITS = 256
 <<<<<<< HEAD:nucleus/session.py
+<<<<<<< HEAD:nucleus/session.py
     # Ordinary source collections have their own existing document-unit cap.
     # A cold reconstruction may exceed a single situated episode's allowance.
     MAX_PROSE_UNITS = 2048
@@ -26,6 +27,9 @@ class Engine:
 =======
     PROFILE = 'grounded-episode/44'
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
+=======
+    PROFILE = 'grounded-episode/51'
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
 
     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
@@ -194,6 +198,7 @@ class Engine:
                 self.lessons[surface]=lesson;return
             if lesson.get('base'):self.seed.setdefault('imperative_aliases',[]).append(surface)
             if lesson.get('role_domains'):self.seed.setdefault('action_role_domains',{})[surface]=deepcopy(lesson['role_domains'])
+            if lesson.get('role_defaults'):self.seed.setdefault('surface_role_defaults',{})[surface]=deepcopy(lesson['role_defaults'])
             if 'schema' in lesson:self.seed['frames'][frame]=deepcopy(lesson['schema'])
             forms=self.seed['frames'][frame]['forms']
             if surface not in forms:forms.append(surface)
@@ -351,8 +356,19 @@ class Engine:
                 from .grounding import resolve
                 if node is None:node=Form('request',(resolve(trial,g.pred(trial.addressee,tokens,unit,scoped=True)),))
                 node=finish_root(node)
+<<<<<<< HEAD:nucleus/session.py
                 from .situations import admit_source_meaning
                 admit_source_meaning(trial,node,unit,prior_entities)
+=======
+                if unresolved(node):
+                    from .situations import grounded_subtrees
+                    from .grounding import atoms
+                    known=grounded_subtrees(node)
+                    grounded={v for n,_ in known for a in atoms(n) for _,v in a.roles if isinstance(v,Ref)}
+                    trial.keep_fragment(node,unit,prior_entities,grounded)
+                    for n,o in known:trial.admit(n,unit,occurrence=o)
+                else:trial.admit(node,unit)
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
             elif unit.endswith('?'):
                 trial.inquiry_scope=True
                 try:node,_=Grounder(trial).decode(unit,query=True)
@@ -363,8 +379,19 @@ class Engine:
             else:
                 node,occ=Grounder(trial).decode(unit)
                 node=finish_root(node,occ)
+<<<<<<< HEAD:nucleus/session.py
                 from .situations import admit_source_meaning
                 admit_source_meaning(trial,node,unit,prior_entities,occ)
+=======
+                if unresolved(node):
+                    from .situations import grounded_subtrees
+                    from .grounding import atoms
+                    known=grounded_subtrees(node,occ)
+                    grounded={v for n,_ in known for a in atoms(n) for _,v in a.roles if isinstance(v,Ref)}
+                    trial.keep_fragment(node,unit,prior_entities,grounded,occurrence=occ)
+                    for n,o in known:trial.admit(n,unit,occurrence=o)
+                else:trial.admit(node,unit,occurrence=occ)
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
             trial.holes.clear();trial.__dict__.pop('_decode_open_mode',None);trial.__dict__.pop('_decode_open_domains',None)
             if restore:trial.forms,trial.seed,trial.confirmations=restore
             world.__dict__.update(trial.__dict__)
@@ -393,10 +420,18 @@ class Engine:
                     world.remember_discourse(decode(detail['meaning']))
 =======
             detail=e.detail
-            if str(e)=='ambiguous_reference' and not record.get('speaker') and not record.get('addressee') and not unit.endswith('?') and record.get('id') not in getattr(world,'source_assumptions',{}):
+            if str(e)=='ambiguous_reference' and record.get('id') not in getattr(world,'source_assumptions',{}) and record.get('kind') in (None,'text'):
                 from .concepts import retain_binding
+<<<<<<< HEAD:nucleus/session.py
                 detail=retain_binding(world,detail,unit)
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/session.py
+=======
+                detail=retain_binding(world,detail,unit,record,decoded_trial=trial)
+                # Commit only discourse over an audited native root, never
+                # the discarded speculative entities, claims, or effects.
+                if detail.get('retained_trace') and detail.get('native_root') and not detail.get('query_root'):
+                    world.remember_discourse(decode(detail['meaning']))
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/session.py
             world.gaps.append({'step':world.step,'input':record['id'],'text':unit,'reason':str(e),'detail':detail})
         except Exception as e:
             trace_failure=e;raise
@@ -406,6 +441,8 @@ class Engine:
                 fragment = Grounder(world).partial_frame(unit)
                 if fragment is not None:
                     gap['detail']['partial_frame'] = {**fragment, 'trace':world.trace(unit,'candidate_frame')}
+                for interaction in gap['detail'].get('open_interactions', ()):
+                    interaction['trace'] = world.trace(unit, 'candidate_frame')
             if observer is not None:
                 world.decoding_records={**world.decoding_records,record['id']:observer.finish(world,trace_failure)}
                 world.decoding_observer=None;world._decode_selected=set()
@@ -523,6 +560,8 @@ class Engine:
         active={v['id']:v for v in [*self.lessons.values(),*self.nominal_lessons.values(),*self.property_lessons.values(),*self.modal_senses.values(),*self.assumptions.values(),*self.native_words.values()]};out={}
         queue=[x for t in answer.get('trace',{}).values() for x in t['interpretation'] if x in active]
         queue.extend(x for x in answer.get('query_learning',[]) if x in active)
+        queue.extend(x for row in answer.get('candidate_definitions', ())
+                     for x in row.get('lexical_evidence', ()) if x in active)
         while queue:
             key=queue.pop()
             if key in out:continue
@@ -1141,7 +1180,17 @@ class Engine:
             elif grounded_head(self.w,original) or gap_resolved(self.w,original):continue
             g=deepcopy(original);detail=g['detail'];reason=g['reason'];kind='composition';question='What does this statement mean?';proposal=None
             target=detail.get('target',digest([g['input'],reason,detail]))
-            if reason.startswith(('unknown_action:','unknown_action_candidate:')):
+            if detail.get('open_interactions'):
+                from .acquisition import interaction_priorities
+                detail['open_interactions'] = interaction_priorities(self.w, original)
+                interactions = [r for r in detail['open_interactions'] if r['preferred']]
+                if len(interactions) == 1:
+                    kind = 'lexical_action'
+                    question = f'What does “{interactions[0]["surface"]}” mean in “{g["text"]}”?'
+                else:
+                    words = ', '.join('“'+row['surface']+'”' for row in interactions)
+                    question = f'Which word describes the action in “{g["text"]}” ({words})?'
+            elif reason.startswith(('unknown_action:','unknown_action_candidate:')):
                 kind='lexical_action';surface=reason.split(':',1)[1]
                 candidates=detail.get('candidates',word_candidates(self.w,surface))
                 matches=observed.get(surface,{})
@@ -1269,7 +1318,10 @@ class Engine:
                     and not any(any(relevance(t)[:2]) for t in targets)):
                 return None
         if targets and targets[0]['kind']=='lexical_action':
-            surface=targets[0]['gap']['reason'].split(':',1)[-1];seen=set();item=None
+            gap=targets[0]['gap']
+            preferred=[r['surface'] for r in gap['detail'].get('open_interactions', ()) if r['preferred']]
+            surface=preferred[0] if preferred else gap['reason'].split(':',1)[-1]
+            seen=set();item=None
             while surface not in seen:
                 seen.add(surface)
                 candidates=[d for d in self.pending_definitions.values() if surface==d['surface'] or
@@ -1745,7 +1797,18 @@ class Engine:
             if rendered and not answer.get('complete'):
                 rendered += ' (understood so far; unresolved context)'
             if candidates:
-                possibilities = dict.fromkeys(render(row['meaning']) for row in candidates)
+                def possible(row):
+                    meaning = row['meaning']
+                    if row['basis'] == 'open_interaction':
+                        surface = dict(meaning['roles'])['surface']
+                        return f'{row["subject_text"]} {surface} (meaning of “{surface}” unresolved)'
+                    if 'subject_text' in row and meaning.get('type') == 'Atom':
+                        roles = dict(meaning['roles'])
+                        if isinstance(roles.get('subject'), dict) and roles['subject'].get('type') == 'Var':
+                            meaning = {**meaning, 'roles':{**roles, 'subject':row['subject_text']}.items()}
+                    return render(meaning)
+                preferred = [row for row in candidates if row.get('preferred', True)]
+                possibilities = dict.fromkeys(possible(row) for row in preferred)
                 return (rendered + '. ' if rendered else '') + 'Possibly ' + ' or '.join(possibilities)
             return rendered
         if not answer.get('complete'):return 'Unresolved' if status=='unknown' else f'{status.capitalize()} (incomplete interpretation)' 

@@ -954,6 +954,15 @@
       ]
     },
     "go": {
+      "general_frame": "motion",
+      "constant_roles": {
+        "direction": {
+          "sort": "direction",
+          "values": [
+            "return"
+          ]
+        }
+      },
       "selection_facets": {
         "place": [
           "destination"
@@ -977,6 +986,9 @@
         ]
       ],
       "adjuncts": {
+        "direction": {
+          "kind": "sort:direction"
+        },
         "origin": {
           "kind": "place",
           "markers": [
@@ -2075,14 +2087,31 @@
     "motion": {
       "selection_facets": {
         "place": [
-          "route"
+          "route",
+          "destination"
         ]
       },
       "roles": {
         "subject": "spatial participant"
       },
       "effects": [],
+      "distinct": [
+        [
+          "subject",
+          "destination"
+        ]
+      ],
       "adjuncts": {
+        "destination": {
+          "kind": "place",
+          "effects": [
+            [
+              "subject",
+              "location",
+              "$destination"
+            ]
+          ]
+        },
         "range": {
           "kind": "entity",
           "markers": [
@@ -2140,6 +2169,7 @@
         "direction"
       ],
       "kind_roles": [
+        "destination",
         "range",
         "route",
         "manner",
@@ -2159,6 +2189,7 @@
           "values": [
             "up",
             "down",
+<<<<<<< HEAD:nucleus/core_seed.json
             "north",
             "south",
             "east",
@@ -2167,6 +2198,9 @@
             "right",
             "forward",
             "backward"
+=======
+            "return"
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/core_seed.json
           ]
         }
       }

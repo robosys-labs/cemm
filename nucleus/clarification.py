@@ -329,6 +329,18 @@ def questions(engine, goal=None):
         gap=target['gap'];detail=gap['detail'];reason=gap['reason']
         if gap_key(gap) in irrelevant:continue
         evidence={k:gap[k] for k in ('input','step','text','reason')}
+        if detail.get('open_interactions'):
+            interactions = [r for r in detail['open_interactions'] if r['preferred']]
+            if len(interactions) == 1:
+                surface = interactions[0]['surface']
+                item = add('action', ('open_interaction', surface), target['question'], evidence, surface=surface,
+                           response={'definition':f'{surface} means <known action form>'})
+            else:
+                item = add('construction', gap['input'], target['question'], evidence, step=gap['step'],
+                           response={'rephrase':'one sentence with an explicit subject and action'})
+            item.setdefault('open_interactions', []).extend(detail['open_interactions'])
+            item['targets'].append(target['id'])
+            continue
         if detail.get('partial_frame') and (target['kind'] == 'composition' or reason.startswith('unknown_action:')):
             phrase = ' and '.join(f'“{piece}”' for piece in detail['partial_frame']['unintegrated'])
             item = add('evidence', gap['input'], f'In “{gap["text"]}”, what do you mean by {phrase}?',
@@ -594,7 +606,11 @@ def questions(engine, goal=None):
             resolved.add((world.traces[tr].input_id,n))
     for node,input_id,step,text in source_nodes:
         for ambiguous in atoms(node):
+<<<<<<< HEAD:nucleus/clarification.py
             if ambiguous.predicate!='modal_unspecified' or (input_id,ambiguous) in resolved:continue
+=======
+            if ambiguous.predicate!='modal_unspecified':continue
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/clarification.py
             roles=dict(ambiguous.roles);surface=roles['form'];key=roles.get('shared') or digest([input_id,encode(ambiguous)])
             # The negative member owns the shared question and its independent
             # polarity choice. Its positive sibling uses the same sense only.

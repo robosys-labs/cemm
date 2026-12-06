@@ -110,6 +110,7 @@ class World:
         records=getattr(self,'decoding_records',None)
         if records is not None:memo[id(records)]=records
 <<<<<<< HEAD:nucleus/world.py
+<<<<<<< HEAD:nucleus/world.py
         for field in ('_derived_binding_cache','_derived_binding_types','_derived_frontier_index'):
             cache=getattr(self,field,None)
             if cache is not None:memo[id(cache)]=cache
@@ -117,6 +118,11 @@ class World:
         cache=getattr(self,'_derived_binding_cache',None)
         if cache is not None:memo[id(cache)]=cache
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
+=======
+        for field in ('_derived_binding_cache','_derived_binding_types','_derived_frontier_index'):
+            cache=getattr(self,field,None)
+            if cache is not None:memo[id(cache)]=cache
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
         # Native terms are recursively immutable. Share them inside speculative
         # forks, but retain independent mutable lists, maps and entity records.
         for _,node,tr in self.assertions:memo[id(node)]=node
@@ -440,14 +446,22 @@ class World:
                       if (not a.predicate.startswith('unresolved_') or
                           a.predicate in {'unresolved_action','unresolved_property'} and role in {'subject','object'})
                       and isinstance(value,Ref) and value in self.entities
+<<<<<<< HEAD:nucleus/world.py
                       and (not self.entities[value].provisional or getattr(self,'active_reading',False))}
+=======
+                      and not self.entities[value].provisional}
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
         domains=getattr(self,'_decode_open_domains',{})
         for a in terms:
             if a.predicate.startswith('unresolved_'):continue
             for _,v in a.roles:
                 if isinstance(v,Var) and v in domains:
                     participants.update(r for r,_,_ in domains[v].candidates
+<<<<<<< HEAD:nucleus/world.py
                                         if r in self.entities and (not self.entities[r].provisional or getattr(self,'active_reading',False)))
+=======
+                                        if r in self.entities and not self.entities[r].provisional)
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
         def matrix(value):
             if isinstance(value,Atom):
                 roles=dict(value.roles)
@@ -739,14 +753,20 @@ class World:
         # Do not expose a dependent assertion when that root is disputed.
         recovered_deps={tr:deps for tr,_,_,deps in recovered}
 <<<<<<< HEAD:nucleus/world.py
+<<<<<<< HEAD:nucleus/world.py
+=======
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
         meaning_dependencies={}
         for receipt,t in self.traces.items():
             refs=tuple(marker.split(':',1)[1] for marker in t.interpretation
                        if marker.startswith('meaning_reference:') and
                        getattr(self.traces.get(marker.split(':',1)[1]),'rule',None) in {'retained_meaning','retained_binding'})
             if refs:meaning_dependencies[receipt]=refs
+<<<<<<< HEAD:nucleus/world.py
 =======
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
+=======
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
         for t,node,tr in self.assertions:
             if t>at:continue
             signed = node.args[0] if isinstance(node, Form) and node.op == 'not' else node
@@ -766,10 +786,14 @@ class World:
                 rule='state_exclusion_at_time'
             dependencies=[tr]
 <<<<<<< HEAD:nucleus/world.py
+<<<<<<< HEAD:nucleus/world.py
             refs=meaning_dependencies.get(tr,())
 =======
             refs=[x.split(':',1)[1] for x in self.traces[tr].interpretation if x.startswith('meaning_reference:') and x.split(':',1)[1] in self.traces and self.traces[x.split(':',1)[1]].rule in {'retained_meaning','retained_binding'}]
 >>>>>>> c9bcd094 (Integrate Milestone 44 with source-backed tentative meanings):cemm_grounded/world.py
+=======
+            refs=meaning_dependencies.get(tr,())
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
             if any(ref not in recovered_deps for ref in refs):continue
             for ref in refs:dependencies.extend(recovered_deps[ref])
             out.append((node,tuple(dict.fromkeys(dependencies)),rule))
@@ -880,10 +904,14 @@ class World:
 >>>>>>> 4fdafa0f (Resolve explicit and implicit reference descriptions against the discourse):cemm_grounded/world.py
         # Root identifiers are projections; trace dependencies are kept separately.
         roots=[]; provenance={}
+<<<<<<< HEAD:nucleus/world.py
         from .situations import conditional_guard_rows
         for row in conditional_guard_rows(out):
             node,tr,rule=row[:3]
             ownership=row[3] if len(row)==4 else None
+=======
+        for node,tr,rule in out:
+>>>>>>> 65b85a17 (Integrate Milestone 51 and ground open predicates, motion endpoints and qualified definitions):cemm_grounded/world.py
             # All views (including situation identity and derived relation
             # projections) inherit the source's unresolved meaning dependency.
             # A recorded designation cannot certify its referent before recovery.

@@ -1,0 +1,336 @@
+--- a/cemm_grounded/grounding.py
++++ b/cemm_grounded/grounding.py
+@@ -59,7 +59,7 @@
+         # Compare the entire semantic world, excluding diagnostic observations.
+         return {k:(frozenset(v) if k=='interpretation_refs' else v)
+                 for k,v in trial.__dict__.items()
+-                if not k.startswith(('decoding_','_decode_','_derived_')) and k not in {'diagnostics','trace_limit'}}
++                if (k=='_decode_open_domains' or not k.startswith(('decoding_','_decode_','_derived_'))) and k not in {'diagnostics','trace_limit'}}
+     first=commitments(candidates[0][2])
+     def same(trial):
+         other=commitments(trial)
+@@ -247,12 +247,13 @@
+     return True
+ 
+ 
+-def resolve(world, node, *, limit=512, occurrence=False):
++def resolve(world, node, *, limit=512, occurrence=False, final=False):
+     """Enumerate compatible complete bindings or retain the typed fragment.
+     A budget cutoff is not uniqueness. Query result variables are not holes.
+     """
+     from .world import Gap
+-    holes = [world.holes[v] for v in free_vars(node) if v in world.holes]
++    domains={**getattr(world,'_decode_open_domains',{}),**world.holes}
++    holes = [domains[v] for v in free_vars(node) if v in domains]
+     if not holes:
+         if not constraints(world, node, occurrence=occurrence):
+             raise Gap('incompatible_roles')
+@@ -291,6 +292,7 @@
+               'resolution_status':'exhausted' if exhausted else 'ambiguous' if len(solutions)>1 else 'resolved' if solutions else 'incompatible',
+               'occurrence':occurrence}
+     if exhausted:
++        if final:detail['native_root']=True
+         raise Gap('binding_budget', detail)
+     selected = world.confirmations.get(signature)
+     if selected is not None:
+@@ -299,6 +301,11 @@
+             world.interpretation_refs.append('clarification:'+signature)
+             return matches[0]
+     if len(solutions) != 1:
++        if solutions and getattr(world,'_decode_open_mode',False) and not final:
++            # Keep the live domains when the grammar clears local scratch holes.
++            world._decode_open_domains={**getattr(world,'_decode_open_domains',{}),**{d.variable:d for d in holes}}
++            return node
++        if final:detail['native_root']=True
+         raise Gap('ambiguous_reference' if solutions else 'incompatible_bindings', detail)
+     return next(iter(solutions.values()))[0]
+ 
+--- a/cemm_grounded/world.py
++++ b/cemm_grounded/world.py
+@@ -310,6 +310,10 @@
+         if not rows: raise Gap('missing_reference:'+str(label), {'label': label, 'expected': expected, 'domain': []})
+         if len(rows)==1: return rows[0][0]
+         v=Var(f'@hole{len(self.holes)}','entity')
++        live=set(self.holes)|set(getattr(self,'_decode_open_domains',{}))
++        i=len(live)
++        while v in live:
++            v=Var(f'@hole{i}','entity');i+=1
+         self.holes[v]=Domain(v,str(label),expected,tuple(rows))
+         return v
+ 
+@@ -336,6 +340,13 @@
+         participants={value for a in terms for _,value in a.roles
+                       if isinstance(value,Ref) and value in self.entities
+                       and not self.entities[value].provisional} if not unresolved else set()
++        if not unresolved:
++            domains=getattr(self,'_decode_open_domains',{})
++            for a in terms:
++                for _,v in a.roles:
++                    if isinstance(v,Var) and v in domains:
++                        participants.update(r for r,_,_ in domains[v].candidates
++                                            if r in self.entities and not self.entities[r].provisional)
+         def matrix(value):
+             if isinstance(value,Atom):
+                 roles=dict(value.roles)
+--- a/cemm_grounded/session.py
++++ b/cemm_grounded/session.py
+@@ -18,7 +18,7 @@
+ 
+ class Engine:
+     MAX_UNITS = 256
+-    PROFILE = 'grounded-episode/45'
++    PROFILE = 'grounded-episode/46'
+ 
+     def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+@@ -298,6 +298,20 @@
+                 else:
+                     restore=(trial.forms.copy(),trial.seed,trial.confirmations.copy())
+                     trial.confirmations[decision['target']]=decision['bindings']
++            # Retain finite reference operands until the complete root exists.
++            trial._decode_open_mode=(getattr(trial,'language_adapter','en')=='en')
++            trial._decode_open_domains={}
++            from .grounding import resolve
++            def finish_root(node,occ=False,*,query=False):
++                from .reasoning import free_vars
++                live=set(trial._decode_open_domains)|set(trial.holes)
++                if live.intersection(free_vars(node)):
++                    try:node=resolve(trial,node,occurrence=occ,final=True)
++                    except Gap as exc:
++                        if exc.detail.get('native_root'):exc.detail['query_root']=query
++                        raise
++                    if not query:trial.remember_discourse(node)
++                return node
+             polite=re.match(r'^(?:can|could|would|will)\s+you\s+please\s+(.+?)[?.!]*$',unit,re.I)
+             if getattr(trial,'language_adapter','en')=='en' and (unit.lower().startswith('please ') or polite):
+                 if trial.addressee is None:raise Gap('request_addressee_missing')
+@@ -305,6 +319,7 @@
+                 instruction=getattr(g,'instruction',None);node=instruction(tokens,unit) if instruction else None
+                 from .grounding import resolve
+                 if node is None:node=Form('request',(resolve(trial,g.pred(trial.addressee,tokens,unit,scoped=True)),))
++                node=finish_root(node)
+                 if unresolved(node):
+                     from .situations import grounded_subtrees
+                     from .grounding import atoms
+@@ -315,10 +330,12 @@
+                 else:trial.admit(node,unit)
+             elif unit.endswith('?'):
+                 node,_=Grounder(trial).decode(unit,query=True)
++                node=finish_root(node,query=True)
+                 if unresolved(node):trial.keep_fragment(Form('question',(node,)),unit,prior_entities)
+                 else:trial.admit(atom('inquiry',owner=trial.speaker or trial.self_ref,content=node),unit)
+             else:
+                 node,occ=Grounder(trial).decode(unit)
++                node=finish_root(node,occ)
+                 if unresolved(node):
+                     from .situations import grounded_subtrees
+                     from .grounding import atoms
+@@ -327,7 +344,7 @@
+                     trial.keep_fragment(node,unit,prior_entities,grounded,occurrence=occ)
+                     for n,o in known:trial.admit(n,unit,occurrence=o)
+                 else:trial.admit(node,unit,occurrence=occ)
+-            trial.holes.clear()
++            trial.holes.clear();trial.__dict__.pop('_decode_open_mode',None);trial.__dict__.pop('_decode_open_domains',None)
+             if restore:trial.forms,trial.seed,trial.confirmations=restore
+             world.__dict__.update(trial.__dict__)
+         except Gap as e:
+@@ -336,7 +353,7 @@
+             detail=e.detail
+             if str(e)=='ambiguous_reference' and record.get('id') not in getattr(world,'source_assumptions',{}) and record.get('kind') in (None,'text'):
+                 from .concepts import retain_binding
+-                detail=retain_binding(world,detail,unit,record)
++                detail=retain_binding(world,detail,unit,record,decoded_trial=trial)
+             world.gaps.append({'step':world.step,'input':record['id'],'text':unit,'reason':str(e),'detail':detail})
+         except Exception as e:
+             trace_failure=e;raise
+--- a/cemm_grounded/language.py
++++ b/cemm_grounded/language.py
+@@ -1465,6 +1465,12 @@
+             from .reasoning import semantic_key
+             if len({semantic_key(n) for n,_,_ in successes})!=1:raise Gap('question_meaning_ambiguous')
+             n,occ,trial=successes[0];self.w.interpretation_refs.extend(trial.interpretation_refs)
++            if getattr(self.w,'_decode_open_mode',False):
++                from .reasoning import free_vars
++                def domains(t):return {v:d for v,d in {**getattr(t,'_decode_open_domains',{}),**t.holes}.items() if v in free_vars(n)}
++                live=domains(trial)
++                if any(domains(other)!=live for _,_,other in successes):raise Gap('question_meaning_ambiguous')
++                self.w._decode_open_domains={**self.w._decode_open_domains,**live}
+             if key=='did':
+                 def completed(node):
+                     if isinstance(node,Form) and node.op=='not':return Form('not',(completed(node.args[0]),))
+@@ -1613,6 +1619,14 @@
+             if not constraints(self.w,node):raise Gap('incompatible_roles')
+             return node,occurrence
+         node=resolve(self.w,node,occurrence=occurrence and not query)
++        # An unresolved matrix subject is not a known contextual focus.
++        # Preserve its domain in the same local discourse participants; do
++        # not let an earlier focus masquerade as this subject.
++        if isinstance(s,Var) and s in getattr(self.w,'_decode_open_domains',{}):
++            self.w.focus=None;self.w.meaning_focus=None
++            self.w.remember_discourse(node)
++            self.w.holes.clear()
++            return node,occurrence
+         # Bind focus from the resolved root, not the discarded hole.
+         if isinstance(s,Var):
+             from .grounding import atoms
+--- a/cemm_grounded/concepts.py
++++ b/cemm_grounded/concepts.py
+@@ -1290,6 +1290,13 @@
+         if substitute(raw,{v:rows[bindings[v.name]] for v,rows in choices.items()})!=node or not binding_roles(world,node,step):return ()
+         root=decode(roots[index]['meaning']) if roots is not None else node
+         if not contains(root,node) or not binding_roles(world,root,step):return ()
++        if roots is not None and detail.get('native_root') is True:
++            # Direct receipts must preserve the exact substituted root, not
++            # merely contain it somewhere in a different enclosing scope.
++            from .situations import qualified
++            if type(detail.get('query_root')) is not bool:return ()
++            expected=Form('question',(node,)) if detail['query_root'] else qualified(node,True) if detail['occurrence'] else node
++            if root!=expected or detail['query_root'] and roots[index].get('projectable'):return ()
+         if roots is not None and (type(roots[index].get('projectable')) is not bool or roots[index]['projectable'] and (world.chronological or detail['occurrence'])):return ()
+         key=semantic_key(root)
+         if key in seen:return ()
+@@ -1297,28 +1304,34 @@
+     return tuple(out)
+ 
+ 
+-def retain_binding(world,detail,text,record=None):
++def retain_binding(world,detail,text,record=None,*,decoded_trial=None):
+     from .grounding import digest
+     from .language import Grounder,unresolved
+     from .world import Gap
+     nodes=binding_alternatives(world,detail,world.step)
+-    record=record or {};query=text.endswith('?')
+-    if not nodes or len(nodes)>8:return detail
+-    # Decode the entire source once per finite alternative in its original
+-    # context. The local binding receipt is still the original search target.
+-    # A separate speculative admission check distinguishes a complete root
+-    # from a root that would rewrite history or still needs another decision.
++    record=record or {}
++    # The direct frontier already contains the whole native root. The
++    # legacy local failure path still needs speculative source re-decoding.
++    direct=detail.get('native_root') is True
++    query=detail.get('query_root',text.endswith('?')) if direct else text.endswith('?')
++    if not nodes or len(nodes)>(64 if direct else 8):return detail
++    if direct and (decoded_trial is None or decoded_trial.entities.keys()!=world.entities.keys()
++                   or decoded_trial.claims!=world.claims or decoded_trial.events!=world.events
++                   or decoded_trial.history!=world.history):return detail
+     roots=[]
+     for item,node in zip(detail['alternatives'],nodes):
+         trial=world.fork();trial.holes.clear();trial.interpretation_refs=[]
+         trial.decoding_observer=None
+-        trial.confirmations[detail['target']]=item['bindings']
+-        try:
+-            for field in ('speaker','addressee'):
+-                name=record.get(field)
+-                setattr(trial,field,trial.introduce(name,'person',named=True,text=text) if name else None)
+-            resolved,occ=Grounder(trial).decode(text,query=query)
+-        except Gap:return detail
++        if direct:
++            resolved,occ=node,detail['occurrence']
++        else:
++            trial.confirmations[detail['target']]=item['bindings']
++            try:
++                for field in ('speaker','addressee'):
++                    name=record.get(field)
++                    setattr(trial,field,trial.introduce(name,'person',named=True,text=text) if name else None)
++                resolved,occ=Grounder(trial).decode(text,query=query)
++            except Gap:return detail
+         if trial.entities.keys()!=world.entities.keys() or trial.claims!=world.claims or trial.events!=world.events or trial.history!=world.history:return detail
+         # Query and completed occurrence roots are computationally retained,
+         # never asserted via this retrospective description pathway.
+--- /dev/null
++++ b/tests/test_native_root46.py
+@@ -0,0 +1,63 @@
++"""Direct native variable composition: scope, provenance and no source reparse."""
++import tempfile, unittest
++from pathlib import Path
++from unittest.mock import patch
++from cemm_grounded import Engine, atom, verify_transitions
++from cemm_grounded.model import Form, Var, decode
++from cemm_grounded.reasoning import free_vars
++from cemm_grounded.language import Grounder
++from cemm_grounded.concepts import recovered_bindings, binding_alternatives
++from cemm_grounded.grounding import atoms
++
++PREFIX='Alex is an entity. Sam is an entity. Target is a door.'
++LATE='Alex is a door. Sam is a person.'
++INDEPENDENT='The entity opens the Target before the entity closes the Target.'
++SHARED='The entity opens the Target and closes the Target.'
++
++def refs(e):return {v.display:r for r,v in e.w.entities.items()}
++def frontier(e):return e.w.gaps[-1]['detail']
++
++class NativeOpenRoot(unittest.TestCase):
++    def test_one_source_decode_and_exact_two_operand_scope(self):
++        with Engine(diagnostics=False) as e:
++            e.read(PREFIX);original=Grounder.decode;calls=[]
++            def counted(g,*args,**kw):
++                calls.append(args[0]);return original(g,*args,**kw)
++            with patch.object(Grounder,'decode',counted):e.read(INDEPENDENT)
++            self.assertEqual(calls,[INDEPENDENT]);d=frontier(e);self.assertTrue(d['native_root']);raw=decode(d['meaning'])
++            self.assertEqual(raw.op,'before');self.assertEqual(len(free_vars(raw)),2);self.assertEqual(len(d['source_roots']),4)
++            self.assertFalse(e.w.events or e.w.history);self.assertFalse(list(recovered_bindings(e.w,e.w.step)))
++            e.read(LATE);rows=list(recovered_bindings(e.w,e.w.step));self.assertEqual(len(rows),1)
++            root=rows[0][1];ids=refs(e);self.assertEqual(root.op,'before')
++            for predicate in ('open','close'):
++                a=next(a for a in atoms(root) if a.predicate==predicate)
++                self.assertEqual(dict(a.roles),{'subject':ids['Sam'],'object':ids['Target']})
++            self.assertTrue(e.verify(e.ask_meaning(root)));self.assertFalse(e.w.events or e.w.history)
++            e.withdraw(6);self.assertFalse(list(recovered_bindings(e.w,e.w.step)));self.assertTrue(verify_transitions(e.w)['valid'])
++    def test_shared_actor_is_one_native_operand(self):
++        with Engine(diagnostics=False) as e:
++            e.read(PREFIX+' '+SHARED);d=frontier(e);n=decode(d['meaning']);variables=free_vars(n)
++            self.assertEqual(len(variables),1);self.assertEqual(len(d['source_roots']),2)
++            self.assertEqual({dict(a.roles)['subject'] for a in atoms(n) if a.predicate in ('open','close')},variables)
++            self.assertTrue(verify_transitions(e.w)['valid'])
++    def test_question_preserves_force_and_never_asserts(self):
++        with Engine(diagnostics=False) as e:
++            e.read(PREFIX+' Does the entity open the Target?');d=frontier(e)
++            self.assertTrue(d['native_root'] and d['query_root']);self.assertTrue(all(decode(r['meaning']).op=='question' and not r['projectable'] for r in d['source_roots']))
++            e.read(LATE);self.assertFalse(list(recovered_bindings(e.w,e.w.step)));self.assertTrue(e.clarifications());self.assertFalse(e.w.history or e.w.events)
++    def test_native_receipt_exact_root_check(self):
++        with Engine(diagnostics=False) as e:
++            e.read(PREFIX+' '+INDEPENDENT);d=frontier(e);self.assertTrue(binding_alternatives(e.w,d,e.w.step))
++            from copy import deepcopy
++            from cemm_grounded.model import encode
++            tampered=deepcopy(d);tampered['source_roots'][0]['meaning']=encode(Form('not',(decode(tampered['source_roots'][0]['meaning']),)))
++            self.assertFalse(binding_alternatives(e.w,tampered,e.w.step))
++    def test_native_multi_operand_root_persists_and_replays(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p=Path(tmp)/'episode.db'
++            with Engine(p,diagnostics=False) as e:
++                e.read(PREFIX+' '+INDEPENDENT);receipt=frontier(e);self.assertTrue(receipt['native_root'])
++            with Engine(p,diagnostics=False) as e:
++                self.assertEqual(frontier(e),receipt);e.read(LATE);node=list(recovered_bindings(e.w,e.w.step))[0][1];self.assertTrue(e.verify(e.ask_meaning(node)))
++
++if __name__=='__main__':unittest.main()
+--- /dev/null
++++ b/evaluation/native_root46.py
+@@ -0,0 +1,27 @@
++"""Matched native-root retention diagnostic and top-level source decode counts."""
++import sys,json
++from pathlib import Path
++from unittest.mock import patch
++from cemm_grounded import Engine,verify_transitions,atom
++from cemm_grounded.model import decode
++from cemm_grounded.reasoning import free_vars
++from cemm_grounded.concepts import recovered_bindings
++from cemm_grounded.language import Grounder
++PREFIX='Alex is an entity. Sam is an entity. Target is a door.'
++LATE='Alex is a door. Sam is a person.'
++CASES=[('conditional','If the entity opens the Target, the Target is open.',1,2,True),('negation','The entity does not open the Target.',1,2,True),('question','Does the entity open the Target?',1,2,False),('past','The entity opened the Target.',1,2,False),('shared_actor','The entity opens the Target and closes the Target.',1,2,True),('independent_actors','The entity opens the Target before the entity closes the Target.',2,4,True),('anaphoric_actor','The entity opens the Target before he closes the Target.',2,4,True)]
++rows=[]
++for label,text,holes,alternatives,project in CASES:
++ with Engine(diagnostics=False) as e:
++  e.read(PREFIX);calls=[];original=Grounder.decode
++  def counted(self,*a,**kw):
++   calls.append(a[0]);return original(self,*a,**kw)
++  with patch.object(Grounder,'decode',counted):e.read(text)
++  g=e.w.gaps[-1];d=g['detail'];raw=decode(d.get('meaning'));roots=d.get('source_roots',[])
++  ids={v.display:r for r,v in e.w.entities.items()};a=atom('open',subject=ids['Alex'],object=ids['Target']);b=atom('open',subject=ids['Sam'],object=ids['Target']);c=atom('close',subject=ids['Sam'],object=ids['Target'])
++  before=list(recovered_bindings(e.w,e.w.step));e.read(LATE);after=list(recovered_bindings(e.w,e.w.step));proof=e.ask_meaning(after[0][1]) if after else None
++  controls=not before and not e.w.events and not e.w.history and e.ask_meaning(a)['status']!='supported' and verify_transitions(e.w)['valid']
++  passed=bool(d.get('native_root') and len(free_vars(raw))==holes and len(roots)==alternatives and len(calls)==1 and controls and (len(after)==1 and e.verify(proof) if project else not after))
++  rows.append(dict(case=label,text=text,source_decodes=len(calls),native_root=bool(d.get('native_root')),holes=len(free_vars(raw)),expected_holes=holes,retained_alternatives=len(roots),expected_alternatives=alternatives,recovered=len(after),expected_recovery=project,controls=controls,passed=passed,gap=g,proof=proof))
++result={'profile':Engine.PROFILE,'passed':sum(r['passed'] for r in rows),'total':len(rows),'source_decodes':sum(r['source_decodes'] for r in rows),'cases':rows}
++Path(sys.argv[1]).write_text(json.dumps(result,indent=2));print(result['profile'],result['passed'],result['total'],[(r['case'],r['source_decodes'],r['holes'],r['retained_alternatives'],r['recovered'],r['passed']) for r in rows])

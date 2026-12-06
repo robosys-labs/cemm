@@ -1,0 +1,3483 @@
+{
+  "profile": "grounded-episode/45",
+  "passed": 0,
+  "total": 7,
+  "source_decodes": 19,
+  "cases": [
+    {
+      "case": "conditional",
+      "text": "If the entity opens the Target, the Target is open.",
+      "source_decodes": 3,
+      "native_root": false,
+      "holes": 1,
+      "expected_holes": 1,
+      "retained_alternatives": 2,
+      "expected_alternatives": 2,
+      "recovered": 1,
+      "expected_recovery": true,
+      "controls": true,
+      "passed": false,
+      "gap": {
+        "step": 4,
+        "input": "u4r1",
+        "text": "If the entity opens the Target, the Target is open.",
+        "reason": "ambiguous_reference",
+        "detail": {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:u3r1:s3:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "@hole0",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "domains": [
+            {
+              "variable": {
+                "type": "Var",
+                "name": "@hole0",
+                "sort": "entity"
+              },
+              "label": "entity",
+              "expected": "entity",
+              "domain": [
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.46153846153846156,
+                  "compatible": true,
+                  "introduced_by": "scene:3:298",
+                  "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.3076923076923077,
+                  "compatible": true,
+                  "introduced_by": "scene:2:296",
+                  "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.23076923076923078,
+                  "compatible": true,
+                  "introduced_by": "scene:1:294",
+                  "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                }
+              ]
+            }
+          ],
+          "input": "u4r1",
+          "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+          "alternatives": [
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u2r1:s2:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u2r1:s2:e1"
+              }
+            },
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u1r1:s1:e1"
+              }
+            }
+          ],
+          "work": 3,
+          "exhausted": false,
+          "resolution_status": "ambiguous",
+          "occurrence": false,
+          "source_roots": [
+            {
+              "meaning": {
+                "type": "Form",
+                "op": "if",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "open"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "value",
+                        true
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "projectable": true
+            },
+            {
+              "meaning": {
+                "type": "Form",
+                "op": "if",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "state",
+                    "roles": [
+                      [
+                        "dimension",
+                        "open"
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "value",
+                        true
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "projectable": true
+            }
+          ],
+          "retained_trace": "scene:4:300"
+        }
+      },
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": [
+            {
+              "input": "u4r1",
+              "step": 4,
+              "gap": "ambiguous_reference",
+              "reason": "retained_meaning_grounded_by_source"
+            }
+          ]
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "if",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "open"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:6:5": {
+            "rule": "recovered_source_meaning",
+            "dependencies": [
+              "scene:4:300",
+              "scene:3:299",
+              "seed:isa:door:openable",
+              "scene:6:302",
+              "scene:5:301"
+            ]
+          }
+        },
+        "trace": {
+          "scene:5:301": {
+            "source": "scene",
+            "text": "Alex is a door.",
+            "step": 5,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u5r1",
+            "interpretation": []
+          },
+          "scene:6:302": {
+            "source": "scene",
+            "text": "Sam is a person.",
+            "step": 6,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u6r1",
+            "interpretation": []
+          },
+          "seed:isa:door:openable": {
+            "source": "core_seed",
+            "text": "door is a openable",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:3:299": {
+            "source": "scene",
+            "text": "Target is a door.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": []
+          },
+          "scene:4:300": {
+            "source": "scene",
+            "text": "If the entity opens the Target, the Target is open.",
+            "step": 4,
+            "phase": 0,
+            "rule": "retained_binding",
+            "dependencies": [],
+            "input": "u4r1",
+            "interpretation": [
+              "binding_frontier:b72b8e6fb415b0a71574da820718a51ea577134770c0b3b4e977e15bab225dba"
+            ]
+          }
+        },
+        "gaps": [
+          {
+            "step": 4,
+            "input": "u4r1",
+            "text": "If the entity opens the Target, the Target is open.",
+            "reason": "ambiguous_reference",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Var",
+                      "name": "@hole0",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "domains": [
+                {
+                  "variable": {
+                    "type": "Var",
+                    "name": "@hole0",
+                    "sort": "entity"
+                  },
+                  "label": "entity",
+                  "expected": "entity",
+                  "domain": [
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u3r1:s3:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.46153846153846156,
+                      "compatible": true,
+                      "introduced_by": "scene:3:298",
+                      "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u2r1:s2:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.3076923076923077,
+                      "compatible": true,
+                      "introduced_by": "scene:2:296",
+                      "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.23076923076923078,
+                      "compatible": true,
+                      "introduced_by": "scene:1:294",
+                      "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                    }
+                  ]
+                }
+              ],
+              "input": "u4r1",
+              "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+              "alternatives": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u2r1:s2:e1"
+                  }
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u1r1:s1:e1"
+                  }
+                }
+              ],
+              "work": 3,
+              "exhausted": false,
+              "resolution_status": "ambiguous",
+              "occurrence": false,
+              "source_roots": [
+                {
+                  "meaning": {
+                    "type": "Form",
+                    "op": "if",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u3r1:s3:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u2r1:s2:e1",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "state",
+                        "roles": [
+                          [
+                            "dimension",
+                            "open"
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u3r1:s3:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "value",
+                            true
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "projectable": true
+                },
+                {
+                  "meaning": {
+                    "type": "Form",
+                    "op": "if",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u3r1:s3:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u1r1:s1:e1",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      },
+                      {
+                        "type": "Atom",
+                        "predicate": "state",
+                        "roles": [
+                          [
+                            "dimension",
+                            "open"
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u3r1:s3:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "value",
+                            true
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "projectable": true
+                }
+              ],
+              "retained_trace": "scene:4:300"
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 6,
+        "revision": 7,
+        "native_query": {
+          "type": "Form",
+          "op": "if",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "Atom",
+              "predicate": "state",
+              "roles": [
+                [
+                  "dimension",
+                  "open"
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "value",
+                  true
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "text": "The entity does not open the Target.",
+      "source_decodes": 3,
+      "native_root": false,
+      "holes": 1,
+      "expected_holes": 1,
+      "retained_alternatives": 2,
+      "expected_alternatives": 2,
+      "recovered": 1,
+      "expected_recovery": true,
+      "controls": true,
+      "passed": false,
+      "gap": {
+        "step": 4,
+        "input": "u4r1",
+        "text": "The entity does not open the Target.",
+        "reason": "ambiguous_reference",
+        "detail": {
+          "meaning": {
+            "type": "Form",
+            "op": "not",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Var",
+                      "name": "@hole0",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              }
+            ],
+            "var": null,
+            "domain": null
+          },
+          "domains": [
+            {
+              "variable": {
+                "type": "Var",
+                "name": "@hole0",
+                "sort": "entity"
+              },
+              "label": "entity",
+              "expected": "entity",
+              "domain": [
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.46153846153846156,
+                  "compatible": true,
+                  "introduced_by": "scene:3:298",
+                  "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.3076923076923077,
+                  "compatible": true,
+                  "introduced_by": "scene:2:296",
+                  "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.23076923076923078,
+                  "compatible": true,
+                  "introduced_by": "scene:1:294",
+                  "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                }
+              ]
+            }
+          ],
+          "input": "u4r1",
+          "target": "151ea718a10b7e9b51e7e0f880c1a37b50728187f3f34638d8e519fb0b115cc6",
+          "alternatives": [
+            {
+              "meaning": {
+                "type": "Form",
+                "op": "not",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": {
+                "@hole0": "scene:u2r1:s2:e1"
+              }
+            },
+            {
+              "meaning": {
+                "type": "Form",
+                "op": "not",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "bindings": {
+                "@hole0": "scene:u1r1:s1:e1"
+              }
+            }
+          ],
+          "work": 3,
+          "exhausted": false,
+          "resolution_status": "ambiguous",
+          "occurrence": false,
+          "source_roots": [
+            {
+              "meaning": {
+                "type": "Form",
+                "op": "not",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "projectable": true
+            },
+            {
+              "meaning": {
+                "type": "Form",
+                "op": "not",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "projectable": true
+            }
+          ],
+          "retained_trace": "scene:4:300"
+        }
+      },
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": [
+            {
+              "input": "u4r1",
+              "step": 4,
+              "gap": "ambiguous_reference",
+              "reason": "retained_meaning_grounded_by_source"
+            }
+          ]
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Form",
+          "op": "not",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:6:5": {
+            "rule": "recovered_source_meaning",
+            "dependencies": [
+              "scene:4:300",
+              "scene:3:299",
+              "seed:isa:door:openable",
+              "scene:6:302",
+              "scene:5:301"
+            ]
+          }
+        },
+        "trace": {
+          "scene:5:301": {
+            "source": "scene",
+            "text": "Alex is a door.",
+            "step": 5,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u5r1",
+            "interpretation": []
+          },
+          "scene:6:302": {
+            "source": "scene",
+            "text": "Sam is a person.",
+            "step": 6,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u6r1",
+            "interpretation": []
+          },
+          "seed:isa:door:openable": {
+            "source": "core_seed",
+            "text": "door is a openable",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:3:299": {
+            "source": "scene",
+            "text": "Target is a door.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": []
+          },
+          "scene:4:300": {
+            "source": "scene",
+            "text": "The entity does not open the Target.",
+            "step": 4,
+            "phase": 0,
+            "rule": "retained_binding",
+            "dependencies": [],
+            "input": "u4r1",
+            "interpretation": [
+              "binding_frontier:dccc0aa7371d37e18e1dc7799075a93e83f4dd3233f0eb79f44cfa4eafd6845b"
+            ]
+          }
+        },
+        "gaps": [
+          {
+            "step": 4,
+            "input": "u4r1",
+            "text": "The entity does not open the Target.",
+            "reason": "ambiguous_reference",
+            "detail": {
+              "meaning": {
+                "type": "Form",
+                "op": "not",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Var",
+                          "name": "@hole0",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "domains": [
+                {
+                  "variable": {
+                    "type": "Var",
+                    "name": "@hole0",
+                    "sort": "entity"
+                  },
+                  "label": "entity",
+                  "expected": "entity",
+                  "domain": [
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u3r1:s3:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.46153846153846156,
+                      "compatible": true,
+                      "introduced_by": "scene:3:298",
+                      "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u2r1:s2:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.3076923076923077,
+                      "compatible": true,
+                      "introduced_by": "scene:2:296",
+                      "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.23076923076923078,
+                      "compatible": true,
+                      "introduced_by": "scene:1:294",
+                      "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                    }
+                  ]
+                }
+              ],
+              "input": "u4r1",
+              "target": "151ea718a10b7e9b51e7e0f880c1a37b50728187f3f34638d8e519fb0b115cc6",
+              "alternatives": [
+                {
+                  "meaning": {
+                    "type": "Form",
+                    "op": "not",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u3r1:s3:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u2r1:s2:e1",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u2r1:s2:e1"
+                  }
+                },
+                {
+                  "meaning": {
+                    "type": "Form",
+                    "op": "not",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u3r1:s3:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u1r1:s1:e1",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u1r1:s1:e1"
+                  }
+                }
+              ],
+              "work": 3,
+              "exhausted": false,
+              "resolution_status": "ambiguous",
+              "occurrence": false,
+              "source_roots": [
+                {
+                  "meaning": {
+                    "type": "Form",
+                    "op": "not",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u3r1:s3:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u2r1:s2:e1",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "projectable": true
+                },
+                {
+                  "meaning": {
+                    "type": "Form",
+                    "op": "not",
+                    "args": [
+                      {
+                        "type": "Atom",
+                        "predicate": "open",
+                        "roles": [
+                          [
+                            "object",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u3r1:s3:e1",
+                              "sort": "entity"
+                            }
+                          ],
+                          [
+                            "subject",
+                            {
+                              "type": "Ref",
+                              "name": "scene:u1r1:s1:e1",
+                              "sort": "entity"
+                            }
+                          ]
+                        ]
+                      }
+                    ],
+                    "var": null,
+                    "domain": null
+                  },
+                  "projectable": true
+                }
+              ],
+              "retained_trace": "scene:4:300"
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 6,
+        "revision": 7,
+        "native_query": {
+          "type": "Form",
+          "op": "not",
+          "args": [
+            {
+              "type": "Atom",
+              "predicate": "open",
+              "roles": [
+                [
+                  "object",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  }
+                ],
+                [
+                  "subject",
+                  {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  }
+                ]
+              ]
+            }
+          ],
+          "var": null,
+          "domain": null
+        }
+      }
+    },
+    {
+      "case": "question",
+      "text": "Does the entity open the Target?",
+      "source_decodes": 3,
+      "native_root": false,
+      "holes": 1,
+      "expected_holes": 1,
+      "retained_alternatives": 2,
+      "expected_alternatives": 2,
+      "recovered": 0,
+      "expected_recovery": false,
+      "controls": true,
+      "passed": false,
+      "gap": {
+        "step": 4,
+        "input": "u4r1",
+        "text": "Does the entity open the Target?",
+        "reason": "ambiguous_reference",
+        "detail": {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:u3r1:s3:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "@hole0",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "domains": [
+            {
+              "variable": {
+                "type": "Var",
+                "name": "@hole0",
+                "sort": "entity"
+              },
+              "label": "entity",
+              "expected": "entity",
+              "domain": [
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.46153846153846156,
+                  "compatible": true,
+                  "introduced_by": "scene:3:298",
+                  "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.3076923076923077,
+                  "compatible": true,
+                  "introduced_by": "scene:2:296",
+                  "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.23076923076923078,
+                  "compatible": true,
+                  "introduced_by": "scene:1:294",
+                  "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                }
+              ]
+            }
+          ],
+          "input": "u4r1",
+          "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+          "alternatives": [
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u2r1:s2:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u2r1:s2:e1"
+              }
+            },
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u1r1:s1:e1"
+              }
+            }
+          ],
+          "work": 3,
+          "exhausted": false,
+          "resolution_status": "ambiguous",
+          "occurrence": false,
+          "source_roots": [
+            {
+              "meaning": {
+                "type": "Form",
+                "op": "question",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u2r1:s2:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "projectable": false
+            },
+            {
+              "meaning": {
+                "type": "Form",
+                "op": "question",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "open",
+                    "roles": [
+                      [
+                        "object",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u3r1:s3:e1",
+                          "sort": "entity"
+                        }
+                      ],
+                      [
+                        "subject",
+                        {
+                          "type": "Ref",
+                          "name": "scene:u1r1:s1:e1",
+                          "sort": "entity"
+                        }
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              },
+              "projectable": false
+            }
+          ],
+          "retained_trace": "scene:4:300"
+        }
+      },
+      "proof": null
+    },
+    {
+      "case": "past",
+      "text": "The entity opened the Target.",
+      "source_decodes": 3,
+      "native_root": false,
+      "holes": 1,
+      "expected_holes": 1,
+      "retained_alternatives": 2,
+      "expected_alternatives": 2,
+      "recovered": 0,
+      "expected_recovery": false,
+      "controls": true,
+      "passed": false,
+      "gap": {
+        "step": 4,
+        "input": "u4r1",
+        "text": "The entity opened the Target.",
+        "reason": "ambiguous_reference",
+        "detail": {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:u3r1:s3:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "@hole0",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "domains": [
+            {
+              "variable": {
+                "type": "Var",
+                "name": "@hole0",
+                "sort": "entity"
+              },
+              "label": "entity",
+              "expected": "entity",
+              "domain": [
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.46153846153846156,
+                  "compatible": true,
+                  "introduced_by": "scene:3:298",
+                  "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.3076923076923077,
+                  "compatible": true,
+                  "introduced_by": "scene:2:296",
+                  "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.23076923076923078,
+                  "compatible": true,
+                  "introduced_by": "scene:1:294",
+                  "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                }
+              ]
+            }
+          ],
+          "input": "u4r1",
+          "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+          "alternatives": [
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u2r1:s2:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u2r1:s2:e1"
+              }
+            },
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u1r1:s1:e1"
+              }
+            }
+          ],
+          "work": 3,
+          "exhausted": false,
+          "resolution_status": "ambiguous",
+          "occurrence": true,
+          "source_roots": [
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "qualified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "scene:u3r1:s3:e1",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:u2r1:s2:e1",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "occurrence",
+                    true
+                  ]
+                ]
+              },
+              "projectable": false
+            },
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "qualified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Atom",
+                      "predicate": "open",
+                      "roles": [
+                        [
+                          "object",
+                          {
+                            "type": "Ref",
+                            "name": "scene:u3r1:s3:e1",
+                            "sort": "entity"
+                          }
+                        ],
+                        [
+                          "subject",
+                          {
+                            "type": "Ref",
+                            "name": "scene:u1r1:s1:e1",
+                            "sort": "entity"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "occurrence",
+                    true
+                  ]
+                ]
+              },
+              "projectable": false
+            }
+          ],
+          "retained_trace": "scene:4:300"
+        }
+      },
+      "proof": null
+    },
+    {
+      "case": "shared_actor",
+      "text": "The entity opens the Target and closes the Target.",
+      "source_decodes": 3,
+      "native_root": false,
+      "holes": 1,
+      "expected_holes": 1,
+      "retained_alternatives": 2,
+      "expected_alternatives": 2,
+      "recovered": 1,
+      "expected_recovery": true,
+      "controls": true,
+      "passed": false,
+      "gap": {
+        "step": 4,
+        "input": "u4r1",
+        "text": "The entity opens the Target and closes the Target.",
+        "reason": "ambiguous_reference",
+        "detail": {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "qualified",
+            "roles": [
+              [
+                "content",
+                {
+                  "type": "Form",
+                  "op": "and",
+                  "args": [
+                    {
+                      "type": "Atom",
+                      "predicate": "qualified",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "open",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Ref",
+                                  "name": "scene:u3r1:s3:e1",
+                                  "sort": "entity"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Var",
+                                  "name": "@hole0",
+                                  "sort": "entity"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "occurrence",
+                          false
+                        ]
+                      ]
+                    },
+                    {
+                      "type": "Atom",
+                      "predicate": "qualified",
+                      "roles": [
+                        [
+                          "content",
+                          {
+                            "type": "Atom",
+                            "predicate": "close",
+                            "roles": [
+                              [
+                                "object",
+                                {
+                                  "type": "Ref",
+                                  "name": "scene:u3r1:s3:e1",
+                                  "sort": "entity"
+                                }
+                              ],
+                              [
+                                "subject",
+                                {
+                                  "type": "Var",
+                                  "name": "@hole0",
+                                  "sort": "entity"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "occurrence",
+                          false
+                        ]
+                      ]
+                    }
+                  ],
+                  "var": null,
+                  "domain": null
+                }
+              ],
+              [
+                "occurrence",
+                false
+              ]
+            ]
+          },
+          "domains": [
+            {
+              "variable": {
+                "type": "Var",
+                "name": "@hole0",
+                "sort": "entity"
+              },
+              "label": "entity",
+              "expected": "entity",
+              "domain": [
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.46153846153846156,
+                  "compatible": true,
+                  "introduced_by": "scene:3:298",
+                  "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.3076923076923077,
+                  "compatible": true,
+                  "introduced_by": "scene:2:296",
+                  "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.23076923076923078,
+                  "compatible": true,
+                  "introduced_by": "scene:1:294",
+                  "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                }
+              ]
+            }
+          ],
+          "input": "u4r1",
+          "target": "a1dd18f2ac353a2407a23d8d9aa71f73e2a713a5c4b1c47dbd72e5e942ceab6c",
+          "alternatives": [
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "qualified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Form",
+                      "op": "and",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "open",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u2r1:s2:e1",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "close",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u2r1:s2:e1",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  [
+                    "occurrence",
+                    false
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u2r1:s2:e1"
+              }
+            },
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "qualified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Form",
+                      "op": "and",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "open",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u1r1:s1:e1",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "close",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u1r1:s1:e1",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  [
+                    "occurrence",
+                    false
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u1r1:s1:e1"
+              }
+            }
+          ],
+          "work": 3,
+          "exhausted": false,
+          "resolution_status": "ambiguous",
+          "occurrence": false,
+          "source_roots": [
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "qualified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Form",
+                      "op": "and",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "open",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u2r1:s2:e1",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "close",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u2r1:s2:e1",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  [
+                    "occurrence",
+                    false
+                  ]
+                ]
+              },
+              "projectable": true
+            },
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "qualified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Form",
+                      "op": "and",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "open",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u1r1:s1:e1",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "close",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u1r1:s1:e1",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  [
+                    "occurrence",
+                    false
+                  ]
+                ]
+              },
+              "projectable": true
+            }
+          ],
+          "retained_trace": "scene:4:300"
+        }
+      },
+      "proof": {
+        "status": "supported",
+        "complete": true,
+        "coverage": {
+          "blocking": [],
+          "irrelevant": [
+            {
+              "input": "u4r1",
+              "step": 4,
+              "gap": "ambiguous_reference",
+              "reason": "retained_meaning_grounded_by_source"
+            }
+          ]
+        },
+        "modal_sense_unresolved": false,
+        "transition_audit": {
+          "valid": true,
+          "errors": [],
+          "claims": 5,
+          "writes": 0,
+          "events": 0,
+          "profile": "typed-boolean/reference/scalar/enum-effects"
+        },
+        "query": {
+          "type": "Atom",
+          "predicate": "qualified",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "open",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u3r1:s3:e1",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u2r1:s2:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "close",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u3r1:s3:e1",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u2r1:s2:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            [
+              "occurrence",
+              false
+            ]
+          ]
+        },
+        "bindings": [],
+        "proof_verified": true,
+        "projection": {
+          "projection:6:5": {
+            "rule": "recovered_source_meaning",
+            "dependencies": [
+              "scene:4:300",
+              "scene:3:299",
+              "seed:isa:door:openable",
+              "scene:6:302",
+              "scene:5:301"
+            ]
+          }
+        },
+        "trace": {
+          "scene:5:301": {
+            "source": "scene",
+            "text": "Alex is a door.",
+            "step": 5,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u5r1",
+            "interpretation": []
+          },
+          "scene:6:302": {
+            "source": "scene",
+            "text": "Sam is a person.",
+            "step": 6,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u6r1",
+            "interpretation": []
+          },
+          "seed:isa:door:openable": {
+            "source": "core_seed",
+            "text": "door is a openable",
+            "step": 0,
+            "phase": 0,
+            "rule": "seed_taxonomy",
+            "dependencies": [],
+            "input": "seed",
+            "interpretation": []
+          },
+          "scene:3:299": {
+            "source": "scene",
+            "text": "Target is a door.",
+            "step": 3,
+            "phase": 0,
+            "rule": "source_meaning",
+            "dependencies": [],
+            "input": "u3r1",
+            "interpretation": []
+          },
+          "scene:4:300": {
+            "source": "scene",
+            "text": "The entity opens the Target and closes the Target.",
+            "step": 4,
+            "phase": 0,
+            "rule": "retained_binding",
+            "dependencies": [],
+            "input": "u4r1",
+            "interpretation": [
+              "binding_frontier:1be31f70800533371909b50abd7caedc360cd7a937d85f32f61d301a9ee959b2"
+            ]
+          }
+        },
+        "gaps": [
+          {
+            "step": 4,
+            "input": "u4r1",
+            "text": "The entity opens the Target and closes the Target.",
+            "reason": "ambiguous_reference",
+            "detail": {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "qualified",
+                "roles": [
+                  [
+                    "content",
+                    {
+                      "type": "Form",
+                      "op": "and",
+                      "args": [
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "open",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Var",
+                                      "name": "@hole0",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        },
+                        {
+                          "type": "Atom",
+                          "predicate": "qualified",
+                          "roles": [
+                            [
+                              "content",
+                              {
+                                "type": "Atom",
+                                "predicate": "close",
+                                "roles": [
+                                  [
+                                    "object",
+                                    {
+                                      "type": "Ref",
+                                      "name": "scene:u3r1:s3:e1",
+                                      "sort": "entity"
+                                    }
+                                  ],
+                                  [
+                                    "subject",
+                                    {
+                                      "type": "Var",
+                                      "name": "@hole0",
+                                      "sort": "entity"
+                                    }
+                                  ]
+                                ]
+                              }
+                            ],
+                            [
+                              "occurrence",
+                              false
+                            ]
+                          ]
+                        }
+                      ],
+                      "var": null,
+                      "domain": null
+                    }
+                  ],
+                  [
+                    "occurrence",
+                    false
+                  ]
+                ]
+              },
+              "domains": [
+                {
+                  "variable": {
+                    "type": "Var",
+                    "name": "@hole0",
+                    "sort": "entity"
+                  },
+                  "label": "entity",
+                  "expected": "entity",
+                  "domain": [
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u3r1:s3:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.46153846153846156,
+                      "compatible": true,
+                      "introduced_by": "scene:3:298",
+                      "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u2r1:s2:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.3076923076923077,
+                      "compatible": true,
+                      "introduced_by": "scene:2:296",
+                      "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                    },
+                    {
+                      "ref": {
+                        "type": "Ref",
+                        "name": "scene:u1r1:s1:e1",
+                        "sort": "entity"
+                      },
+                      "score": 0.23076923076923078,
+                      "compatible": true,
+                      "introduced_by": "scene:1:294",
+                      "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                    }
+                  ]
+                }
+              ],
+              "input": "u4r1",
+              "target": "a1dd18f2ac353a2407a23d8d9aa71f73e2a713a5c4b1c47dbd72e5e942ceab6c",
+              "alternatives": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Form",
+                          "op": "and",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "qualified",
+                              "roles": [
+                                [
+                                  "content",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "open",
+                                    "roles": [
+                                      [
+                                        "object",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u3r1:s3:e1",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u2r1:s2:e1",
+                                          "sort": "entity"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "occurrence",
+                                  false
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "qualified",
+                              "roles": [
+                                [
+                                  "content",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "close",
+                                    "roles": [
+                                      [
+                                        "object",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u3r1:s3:e1",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u2r1:s2:e1",
+                                          "sort": "entity"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "occurrence",
+                                  false
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u2r1:s2:e1"
+                  }
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Form",
+                          "op": "and",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "qualified",
+                              "roles": [
+                                [
+                                  "content",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "open",
+                                    "roles": [
+                                      [
+                                        "object",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u3r1:s3:e1",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u1r1:s1:e1",
+                                          "sort": "entity"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "occurrence",
+                                  false
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "qualified",
+                              "roles": [
+                                [
+                                  "content",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "close",
+                                    "roles": [
+                                      [
+                                        "object",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u3r1:s3:e1",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u1r1:s1:e1",
+                                          "sort": "entity"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "occurrence",
+                                  false
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  "bindings": {
+                    "@hole0": "scene:u1r1:s1:e1"
+                  }
+                }
+              ],
+              "work": 3,
+              "exhausted": false,
+              "resolution_status": "ambiguous",
+              "occurrence": false,
+              "source_roots": [
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Form",
+                          "op": "and",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "qualified",
+                              "roles": [
+                                [
+                                  "content",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "open",
+                                    "roles": [
+                                      [
+                                        "object",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u3r1:s3:e1",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u2r1:s2:e1",
+                                          "sort": "entity"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "occurrence",
+                                  false
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "qualified",
+                              "roles": [
+                                [
+                                  "content",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "close",
+                                    "roles": [
+                                      [
+                                        "object",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u3r1:s3:e1",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u2r1:s2:e1",
+                                          "sort": "entity"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "occurrence",
+                                  false
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                },
+                {
+                  "meaning": {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Form",
+                          "op": "and",
+                          "args": [
+                            {
+                              "type": "Atom",
+                              "predicate": "qualified",
+                              "roles": [
+                                [
+                                  "content",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "open",
+                                    "roles": [
+                                      [
+                                        "object",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u3r1:s3:e1",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u1r1:s1:e1",
+                                          "sort": "entity"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "occurrence",
+                                  false
+                                ]
+                              ]
+                            },
+                            {
+                              "type": "Atom",
+                              "predicate": "qualified",
+                              "roles": [
+                                [
+                                  "content",
+                                  {
+                                    "type": "Atom",
+                                    "predicate": "close",
+                                    "roles": [
+                                      [
+                                        "object",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u3r1:s3:e1",
+                                          "sort": "entity"
+                                        }
+                                      ],
+                                      [
+                                        "subject",
+                                        {
+                                          "type": "Ref",
+                                          "name": "scene:u1r1:s1:e1",
+                                          "sort": "entity"
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                ],
+                                [
+                                  "occurrence",
+                                  false
+                                ]
+                              ]
+                            }
+                          ],
+                          "var": null,
+                          "domain": null
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  "projectable": true
+                }
+              ],
+              "retained_trace": "scene:4:300"
+            }
+          }
+        ],
+        "scope": "source-relative",
+        "at": 6,
+        "revision": 7,
+        "native_query": {
+          "type": "Atom",
+          "predicate": "qualified",
+          "roles": [
+            [
+              "content",
+              {
+                "type": "Form",
+                "op": "and",
+                "args": [
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "open",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u3r1:s3:e1",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u2r1:s2:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "Atom",
+                    "predicate": "qualified",
+                    "roles": [
+                      [
+                        "content",
+                        {
+                          "type": "Atom",
+                          "predicate": "close",
+                          "roles": [
+                            [
+                              "object",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u3r1:s3:e1",
+                                "sort": "entity"
+                              }
+                            ],
+                            [
+                              "subject",
+                              {
+                                "type": "Ref",
+                                "name": "scene:u2r1:s2:e1",
+                                "sort": "entity"
+                              }
+                            ]
+                          ]
+                        }
+                      ],
+                      [
+                        "occurrence",
+                        false
+                      ]
+                    ]
+                  }
+                ],
+                "var": null,
+                "domain": null
+              }
+            ],
+            [
+              "occurrence",
+              false
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "independent_actors",
+      "text": "The entity opens the Target before the entity closes the Target.",
+      "source_decodes": 2,
+      "native_root": false,
+      "holes": 1,
+      "expected_holes": 2,
+      "retained_alternatives": 0,
+      "expected_alternatives": 4,
+      "recovered": 0,
+      "expected_recovery": true,
+      "controls": true,
+      "passed": false,
+      "gap": {
+        "step": 4,
+        "input": "u4r1",
+        "text": "The entity opens the Target before the entity closes the Target.",
+        "reason": "ambiguous_reference",
+        "detail": {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:u3r1:s3:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "@hole0",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "domains": [
+            {
+              "variable": {
+                "type": "Var",
+                "name": "@hole0",
+                "sort": "entity"
+              },
+              "label": "entity",
+              "expected": "entity",
+              "domain": [
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.46153846153846156,
+                  "compatible": true,
+                  "introduced_by": "scene:3:298",
+                  "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.3076923076923077,
+                  "compatible": true,
+                  "introduced_by": "scene:2:296",
+                  "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.23076923076923078,
+                  "compatible": true,
+                  "introduced_by": "scene:1:294",
+                  "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                }
+              ]
+            }
+          ],
+          "input": "u4r1",
+          "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+          "alternatives": [
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u2r1:s2:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u2r1:s2:e1"
+              }
+            },
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u1r1:s1:e1"
+              }
+            }
+          ],
+          "work": 3,
+          "exhausted": false,
+          "resolution_status": "ambiguous",
+          "occurrence": false
+        }
+      },
+      "proof": null
+    },
+    {
+      "case": "anaphoric_actor",
+      "text": "The entity opens the Target before he closes the Target.",
+      "source_decodes": 2,
+      "native_root": false,
+      "holes": 1,
+      "expected_holes": 2,
+      "retained_alternatives": 0,
+      "expected_alternatives": 4,
+      "recovered": 0,
+      "expected_recovery": true,
+      "controls": true,
+      "passed": false,
+      "gap": {
+        "step": 4,
+        "input": "u4r1",
+        "text": "The entity opens the Target before he closes the Target.",
+        "reason": "ambiguous_reference",
+        "detail": {
+          "meaning": {
+            "type": "Atom",
+            "predicate": "open",
+            "roles": [
+              [
+                "object",
+                {
+                  "type": "Ref",
+                  "name": "scene:u3r1:s3:e1",
+                  "sort": "entity"
+                }
+              ],
+              [
+                "subject",
+                {
+                  "type": "Var",
+                  "name": "@hole0",
+                  "sort": "entity"
+                }
+              ]
+            ]
+          },
+          "domains": [
+            {
+              "variable": {
+                "type": "Var",
+                "name": "@hole0",
+                "sort": "entity"
+              },
+              "label": "entity",
+              "expected": "entity",
+              "domain": [
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u3r1:s3:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.46153846153846156,
+                  "compatible": true,
+                  "introduced_by": "scene:3:298",
+                  "origin": "4c03c8a8c218540b6d768a276244d0362b997a9572137a0bdec24d9de4536642"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u2r1:s2:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.3076923076923077,
+                  "compatible": true,
+                  "introduced_by": "scene:2:296",
+                  "origin": "088091f3e93a54c188b3254429839e34ef18c7279e7e0b17e2dc2aec64f83311"
+                },
+                {
+                  "ref": {
+                    "type": "Ref",
+                    "name": "scene:u1r1:s1:e1",
+                    "sort": "entity"
+                  },
+                  "score": 0.23076923076923078,
+                  "compatible": true,
+                  "introduced_by": "scene:1:294",
+                  "origin": "79ec6c68f322c7dea96b6b6c5588ffc6d8ffdb45cac0a637b679534113dc3119"
+                }
+              ]
+            }
+          ],
+          "input": "u4r1",
+          "target": "32700150f9e6a940e79880c1c07d7b016f4e9672b84ced4a74cad0f45f8e10f2",
+          "alternatives": [
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u2r1:s2:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u2r1:s2:e1"
+              }
+            },
+            {
+              "meaning": {
+                "type": "Atom",
+                "predicate": "open",
+                "roles": [
+                  [
+                    "object",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u3r1:s3:e1",
+                      "sort": "entity"
+                    }
+                  ],
+                  [
+                    "subject",
+                    {
+                      "type": "Ref",
+                      "name": "scene:u1r1:s1:e1",
+                      "sort": "entity"
+                    }
+                  ]
+                ]
+              },
+              "bindings": {
+                "@hole0": "scene:u1r1:s1:e1"
+              }
+            }
+          ],
+          "work": 3,
+          "exhausted": false,
+          "resolution_status": "ambiguous",
+          "occurrence": false
+        }
+      },
+      "proof": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+test_cessation_is_not_effect_under_negation (test_support_relational49.SupportRelational49.test_cessation_is_not_effect_under_negation) ... ok
+test_cessation_is_not_historical_insertion_or_person_failure (test_support_relational49.SupportRelational49.test_cessation_is_not_historical_insertion_or_person_failure) ... ok
+test_endpoint_relation_transfer_and_scopes (test_support_relational49.SupportRelational49.test_endpoint_relation_transfer_and_scopes) ... ok
+test_endpoint_state_not_performed_action (test_support_relational49.SupportRelational49.test_endpoint_state_not_performed_action) ... ok
+test_generic_conditional_does_not_invent_scene (test_support_relational49.SupportRelational49.test_generic_conditional_does_not_invent_scene) ... ok
+test_generic_conditional_transfer (test_support_relational49.SupportRelational49.test_generic_conditional_transfer) ... ok
+test_reported_transition_and_temporal_anchor (test_support_relational49.SupportRelational49.test_reported_transition_and_temporal_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.298s
+
+OK

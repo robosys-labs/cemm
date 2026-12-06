@@ -1,0 +1,15 @@
+test_chronological_occurrence_receipt_is_not_event (test_open_scope45.OpenScope.test_chronological_occurrence_receipt_is_not_event) ... ok
+test_condition_recovers_complete_scope_and_identity (test_open_scope45.OpenScope.test_condition_recovers_complete_scope_and_identity) ... ok
+test_converged_modal_still_requires_scope_clarification (test_open_scope45.OpenScope.test_converged_modal_still_requires_scope_clarification) ... ok
+test_converged_unasserted_reference_requests_confirmation (test_open_scope45.OpenScope.test_converged_unasserted_reference_requests_confirmation) ... ok
+test_negation_never_becomes_positive_action (test_open_scope45.OpenScope.test_negation_never_becomes_positive_action) ... ok
+test_nonasserting_or_state_writing_roots_survive_without_promotion (test_open_scope45.OpenScope.test_nonasserting_or_state_writing_roots_survive_without_promotion) ... ok
+test_persisted_scope_and_withdrawal (test_open_scope45.OpenScope.test_persisted_scope_and_withdrawal) ... ok
+test_receipt_tampering_rejected_even_after_index_is_warm (test_open_scope45.OpenScope.test_receipt_tampering_rejected_even_after_index_is_warm) ... ok
+test_reverse_type_dependencies_skip_path_construction (test_open_scope45.OpenScope.test_reverse_type_dependencies_skip_path_construction) ... ok
+test_temporal_root_keeps_subordinate_nonoccurring (test_open_scope45.OpenScope.test_temporal_root_keeps_subordinate_nonoccurring) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.732s
+
+OK
