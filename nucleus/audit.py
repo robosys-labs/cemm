@@ -189,7 +189,8 @@ def _check(world, at=None):
                     expected_assertions.append((t.step,atom('occurred',event=event_id,content=body),root))
                 if schema.get('stative') or (occurrence and world.chronological):
                     consumed=bool(schema.get('stative'))
-                    try:writes=effects(world.seed,schema,roles,values)
+                    from .measurements import effect_reader
+                    try:writes=effects(world.seed,schema,roles,effect_reader(world,values,t.step,phase))
                     except Gap as e:
                         if str(e).startswith(('unresolved_effect_input:','effect_constraint:')):unresolved.add((root,str(e)))
                         else:errors.append('invalid_effect_program')

@@ -1,0 +1,103 @@
+"""Bind lexical direction, reference, and magnitude to native measurements."""
+from .collection_language import item_ref, participant
+from .measurements import measured, constraint
+from .model import Number, Ref, Var, atom
+from .quantities import canonical
+from .world import Gap
+
+
+def relative_statement(g, words, text, cues, *, query=False):
+    references = cues.positions('reference')
+    if len(references) != 1:
+        return None
+    boundary, after = references[0]
+    low = [w.lower() for w in words]
+    # Bind the matrix participants only for a direct, affirmative clause.
+    heads = [i for i in (1,2) if i < boundary and low[i] in {'has','have','had','is','was'}]
+    if len(heads) != 1:
+        return None
+    verb = heads[0]
+    if verb == 2 and low[0] != 'the':
+        return None
+    counted = low[verb] in {'has','have','had'}
+    directions = [(i, end, op) for meaning,op in [('greater','gt'),('less','lt')]
+                  for i,end in cues.positions(meaning) if verb < i < boundary]
+    prop = None
+    if not counted:
+        if boundary <= verb+1:
+            return None
+        adj = low[boundary-1]
+        spec = g.w.seed.get('measured_adjectives', {}).get(adj)
+        if not spec:
+            return None
+        prop, op = spec
+        directions = [(boundary-1, boundary, op)]
+    if len(directions) != 1:
+        return None
+    turn, end, op = directions[0]
+    amount_words = words[verb+1:turn]
+    item_words = low[end:boundary]
+    if not counted and item_words:
+        return None
+    if counted and len(amount_words) > 1:
+        return None
+    amount = None
+    if amount_words:
+        if counted:
+            n = g.number(amount_words[0].lower())
+            if n is None:
+                return None
+            amount = Number(n)
+        else:
+            value = g.quantity(amount_words)
+            if not isinstance(value, Number):
+                return None
+            amount = canonical(value)
+            if amount.unit != g.w.seed['dimensions'][prop]['unit']:
+                raise Gap('comparison_dimension_mismatch')
+    if counted and not item_words and amount is None:
+        # A number following the reference marker supplies a bound on one stock.
+        if after+1 >= len(words) or g.number(low[after]) is None:
+            return None
+        owner = participant(g, words[:verb], text, query=query)
+        left = measured(owner, item_ref(g, owner, low[after+1:]), counted=True)
+        return constraint(left, op, Number(g.number(low[after])))
+    if counted and not item_words:
+        return None
+    tail = words[after:]
+    if tail and tail[-1].lower() in {'does','did','has','is','was'}:
+        tail = tail[:-1]
+    owner = participant(g, words[:verb], text, query=query)
+    label = item_ref(g, owner, item_words) if counted else Ref(prop, 'kind')
+    reference = participant(g, tail, text, query=query)
+    left = measured(owner, label, counted=counted)
+    right = measured(reference, label, counted=counted)
+    if amount is None:
+        return constraint(left, op, right)
+    operator = 'compute:add' if op == 'gt' else 'compute:sub'
+    return constraint(left, 'eq', atom(operator, left=right, right=amount))
+
+
+def property_question(g, words, text):
+    low = [w.lower() for w in words]
+    if len(low) < 6 or low[:3] != ['what','is','the'] or low[4] != 'of':
+        return None
+    if 'unit' not in g.w.seed['dimensions'].get(low[3], {}):
+        return None
+    return atom('state', subject=participant(g, words[5:], text, query=True),
+                dimension=low[3], value=Var('value','number'))
+
+
+def relative_question(g, words, text):
+    from .meaning_cues import retrieve
+    low = [w.lower() for w in words]
+    if len(low) < 5 or low[0] not in {'do','does','did','is','was'}:
+        return None
+    end = 3 if low[1] == 'the' else 2
+    if low[0] in {'do','does','did'} and low[end] == 'have':
+        ordered = words[1:]
+    elif low[0] in {'is','was'}:
+        ordered = words[1:end] + words[:1] + words[end:]
+    else:
+        return None
+    return relative_statement(g, ordered, text, retrieve(g.w, ordered, record=False), query=True)

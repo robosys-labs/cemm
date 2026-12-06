@@ -323,10 +323,18 @@ def constraints(world, node, *, occurrence=False):
     for a,domains in scoped_atoms(node,{}):
         roles = dict(a.roles)
         from .relational import contract, report
+<<<<<<< HEAD:nucleus/grounding.py
         if a.predicate=='quotation':
             from .native_contracts import builtin_literal_problem
             if builtin_literal_problem(a):return False
         if contract(world,a) and report(world,a,domains=domains if a.predicate in {'spatial_topology','spatial_order'} else None)[0] is False:return False
+=======
+        if contract(world,a) and report(world,a)[0] is False:return False
+        if a.predicate == 'measure_constraint':
+            from .measurements import operands
+            if operands(world, a) is None:
+                return False
+>>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/grounding.py
         if a.predicate=='designation':
             ref=roles.get('subject')
             if isinstance(ref,Ref) and ref.sort in {'situation','event'}:

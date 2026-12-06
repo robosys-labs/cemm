@@ -98,17 +98,24 @@ def calculation(world, query, at):
         return None
     if roles['left'] == roles['right']:
         return None
-    operands, evidence = [], []
-    for owner in (roles['left'], roles['right']):
-        if owner not in world.entities:
+    from .measurements import measured, resolution, scalar, scalar_query
+    if any(roles[role] not in world.entities or world.entities[roles[role]].provisional for role in ('left', 'right')):
+        return None
+    left, right = (measured(roles[role], item, counted=True) for role in ('left','right'))
+    difference = None
+    if op.name == 'sub':
+        difference, issue = resolution(world, scalar_query(world,left), at, relative_to=right)
+        if issue:
             return None
-        rows = world.values(owner, balance_slot(item), at)
-        values = {v for v, _ in rows}
-        if len(values) != 1:
+    if difference:
+        result, evidence, _ = difference
+    else:
+        a, _ = scalar(world, left, at)
+        b, _ = scalar(world, right, at)
+        if not a or not b:
             return None
-        operands.append(values.pop())
-        evidence.extend(trace for _, trace in rows)
-    result = calculate(op.name, *operands)
+        result = calculate(op.name, a[0], b[0])
+        evidence = (*a[1], *b[1])
     if result.value < 0:
         return None
     return atom(query.predicate, **{**roles, 'count':result}), tuple(dict.fromkeys(evidence)), 'collection_calculation'

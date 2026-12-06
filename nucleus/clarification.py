@@ -306,7 +306,18 @@ def questions(engine, goal=None):
     if goal is not None:
         answer=engine.ask(goal)
         if answer.get('complete') and answer['status']!='conflict':return []
+<<<<<<< HEAD:nucleus/clarification.py
         irrelevant=deferred_gap_keys(answer)
+=======
+        irrelevant={g['input'] for g in answer.get('coverage',{}).get('irrelevant',[])}
+        pending = answer.get('measurement', {})
+        if pending.get('reason') == 'measurement_missing':
+            return [{'id':digest(['measurement',goal,pending]),'revision':engine.seq,'kind':'evidence',
+                     'goal':goal,'question':pending['question'],'targets':[],
+                     'evidence':[{'input':world.traces[t].input_id,'step':world.traces[t].step,
+                                  'text':world.traces[t].text,'reason':'measurement_missing'} for t in pending['evidence']],
+                     'response':{'evidence':'an observed amount'}}]
+>>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/clarification.py
     def add(kind,key,question,evidence,**fields):
         ident=digest(['clarification',kind,key])
         item=items.setdefault(ident,{'id':ident,'revision':engine.seq,'kind':kind,'question':question,

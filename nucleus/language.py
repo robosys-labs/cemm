@@ -2295,13 +2295,21 @@ class Grounder:
             from .native_pieces import decode_text
             return decode_text(self.w,text,query)
         words=self.tokens(text);low=[w.lower() for w in words]
+<<<<<<< HEAD:nucleus/language.py
         if not query and len(low)>3 and low[0] in self.w.seed.get('discourse_labels',()) and low[1] in {':','-','—','–'}:
             return self.decode_words(words[2:],text,query)
+=======
+        from .meaning_cues import retrieve
+        self.cues = retrieve(self.w, words) if 0 < len(words) <= 80 else None
+>>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/language.py
         for phrase in self.w.seed.get('discourse_prefixes',{}):
             parts=phrase.split()
             if not query and low[:len(parts)+1]==parts+[',']:
                 prior=getattr(self.w,'discourse_mode',None);self.w.discourse_mode=phrase
-                try:return self.decode_words(words[len(parts)+1:],text,query)
+                try:
+                    suffix = words[len(parts)+1:]
+                    self.cues = retrieve(self.w, suffix) if 0 < len(suffix) <= 80 else None
+                    return self.decode_words(suffix,text,query)
                 finally:
                     if prior is None:self.w.__dict__.pop('discourse_mode',None)
                     else:self.w.discourse_mode=prior
@@ -2345,6 +2353,7 @@ class Grounder:
                     and not all(not occurrence and fresh_open_split(node) for node,occurrence,_ in candidates)):
                 continue
             trial=self.w.fork();g=type(self)(trial)
+            g.cues = getattr(self, 'cues', None)
             try:
                 result=getattr(g,operation)(words,text)
                 if result is None:continue
@@ -2488,8 +2497,18 @@ class Grounder:
         low=[x.lower() for x in words]
         if self.w.chronological and 'count_transfer' in self.w.seed['frames']:
             from .collection_language import count_question, collection_clause, ordered_changes
+            from .comparative_language import relative_statement, relative_question, property_question
+            cues = getattr(self, 'cues', None)
+            if not query and cues is not None and cues.positions('reference'):
+                relation = relative_statement(self, words, text, cues)
+                if relation is not None:
+                    return relation, False
             if query:
-                meaning = count_question(self, words, text)
+                if cues is not None and cues.positions('reference'):
+                    relation = relative_question(self, words, text)
+                    if relation is not None:
+                        return relation, False
+                meaning = property_question(self, words, text) or count_question(self, words, text)
                 if meaning is not None:
                     return meaning, False
             else:

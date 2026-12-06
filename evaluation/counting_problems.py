@@ -45,19 +45,25 @@ def probe(body, question, expected):
         }
 
 
-def asdiv_cases(raw, exclusions):
+def asdiv_cases(raw, exclusions, grade_three=False):
     assert hashlib.sha256(raw).hexdigest() == 'ef8904068482919ac48c8eeaaf6df344b8a308ba66d048c2d4d87eab82dc4929'
     def normalized(text):
         return ' '.join(re.findall(r'[a-z0-9]+', text.lower()))
     seen = {normalized(r['Body']) for r in json.loads(exclusions.read_bytes())}
     types = {'Addition','Subtraction','Common-Division','Sum','Difference','Comparison',
              'TVQ-Final','TVQ-Change','TVQ-Initial','Surplus','Floor-Division'}
-    for problem in ET.fromstring(raw).findall('.//Problem'):
-        if problem.attrib['Grade'] not in {'1','2'} or problem.findtext('Solution-Type') not in types:
+    problems = ET.fromstring(raw).findall('.//Problem')
+    grades = {'3'} if grade_three else {'1','2'}
+    if grade_three:
+        seen.update(normalized(p.findtext('Body') or '') for p in problems if p.attrib['Grade'] in {'1','2'})
+    for problem in problems:
+        if problem.attrib['Grade'] not in grades or problem.findtext('Solution-Type') not in types:
             continue
         answer = re.fullmatch(r'\s*(\d+)(?:\s*\([^()]*\))?\s*', problem.findtext('Answer') or '')
         body = problem.findtext('Body') or ''
         if answer and normalized(body) not in seen:
+            if grade_three:
+                seen.add(normalized(body))
             yield {'ID':problem.attrib['ID'], 'Body':body, 'Question':problem.findtext('Question'),
                    'Answer':int(answer[1])}
 
@@ -68,10 +74,14 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--unseen', action='store_true', help='All SVAMP cases outside the development set')
     parser.add_argument('--exclude-svamp', type=Path, help='Exclude matching SVAMP bodies from ASDiv')
+    parser.add_argument('--grade-three', action='store_true',
+                        help='Grade 3 only, deduplicated against SVAMP, earlier grades and within the set')
     args = parser.parse_args()
+    if args.grade_three and not args.exclude_svamp:
+        parser.error('--grade-three requires --exclude-svamp')
     raw = args.dataset.read_bytes()
     if args.exclude_svamp:
-        sample = asdiv_cases(raw, args.exclude_svamp)
+        sample = asdiv_cases(raw, args.exclude_svamp, args.grade_three)
     elif args.dataset.name == 'counting_stories.json':
         sample = [{'ID':name,'Body':body,'Question':query,'Answer':answer}
                   for name,body,query,answer in json.loads(raw)]

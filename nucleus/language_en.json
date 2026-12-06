@@ -3326,6 +3326,54 @@
     "split": "share",
     "distributes": "share",
     "distributed": "share"
+  },
+  "semantic_operators": {
+    "more": [
+      "greater"
+    ],
+    "fewer": [
+      "less"
+    ],
+    "less": [
+      "less"
+    ],
+    "than": [
+      "reference"
+    ],
+    "additional": [
+      "increase"
+    ],
+    "extra": [
+      "increase"
+    ],
+    "at least": [
+      "lower_bound"
+    ],
+    "at most": [
+      "upper_bound"
+    ],
+    "because": [
+      "cause"
+    ],
+    "unless": [
+      "exception"
+    ],
+    "if": [
+      "condition"
+    ],
+    "not": [
+      "negation"
+    ]
+  },
+  "measured_adjectives": {
+    "heavier": [
+      "mass",
+      "gt"
+    ],
+    "lighter": [
+      "mass",
+      "lt"
+    ]
   }
 >>>>>>> b1bd2a38 (Track counted collections through transfers and equal sharing):cemm_grounded/language_en.json
 }

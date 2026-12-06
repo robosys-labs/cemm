@@ -33,6 +33,13 @@ def lexical_index(world):
     for table,role in [('properties','property'),('nominal_modifiers','modifier'),('nominal_resource_modifiers','modifier'),('classification_examples','classification'),('example_qualifiers','qualifier'),('qualitative_verbs','change'),('comparatives','comparison'),('phase_descriptors','phase'),('activity_forms','activity'),('numbers','number'),('quantity_surfaces','unit'),('quantity_scales','scale'),('group_descriptors','quantity_operator'),('intent_forms','intent'),('modal_forms','modality'),('predicate_phrases','surface_relation'),('relative_temporal_adverbs','qualifier')]:
         data=seed.get(table,{})
         for surface in data:add(surface,role,data[surface] if isinstance(data,dict) else surface)
+    for surface, spec in seed.get('measured_adjectives', {}).items():
+        add(surface, 'comparison', spec)
+    for surface, senses in seed.get('semantic_operators', {}).items():
+        for sense in senses:
+            add(surface, 'operator', sense)
+    for surface, change in seed.get('collection_verbs', {}).items():
+        add(surface, 'collection_change', change)
     for surface,power in seed.get('algebraic_forms',{}).get('powers',{}).items():add(surface,'numeric_operator',{'operation':'pow','exponent':power})
     for surface,relation in seed.get('algebraic_forms',{}).get('relations',{}).items():add(surface,'numeric_relation',relation)
     for surface in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN|{'not','my','your','his','her','its','our','their','where','what','when','how','why','please'}:

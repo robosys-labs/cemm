@@ -8,11 +8,29 @@ from .world import Gap
 def item_ref(g, owner, words):
     known = {unquote(slot[6:]) for ref, slot in g.w.history
              if ref == owner and slot.startswith('count/')}
+    # A measured collection may have a name before anyone knows its size.
+    from .measurements import operands
+    mentioned = set()
+    for _, claim, _ in g.w.assertions:
+        if not isinstance(claim, Atom) or claim.predicate != 'measure_constraint':
+            continue
+        parts = operands(g.w, claim)
+        if parts is None:
+            continue
+        for term in (parts[0], parts[2]):
+            if isinstance(term, Atom) and term.predicate == 'cardinality_of':
+                roles = dict(term.roles)
+                mention = roles['item'].name
+                mentioned.add(mention)
+                if roles['subject'] == owner:
+                    known.add(mention)
     if not words or words == ['the', 'rest']:
         if len(known) != 1:
             raise Gap('counted_collection_unresolved', {'candidates': sorted(known)})
         return Ref(next(iter(known)), 'kind')
-    if any(w in {'and','or','if','when','then','than','but','not','more','each','every','per'} for w in words):
+    operators = g.w.seed.get('semantic_operators', {})
+    if any(w in {'and','or','if','when','then','but','not','each','every','per'}
+           or set(operators.get(w, ())) & {'greater','less','reference','increase'} for w in words):
         raise Gap('counted_item_scope_unresolved')
     if len(words) == 1 and words[0] in g.w.seed.get('quantity_surfaces', {}):
         raise Gap('quantity_bearer_dimension_unresolved')
@@ -20,6 +38,7 @@ def item_ref(g, owner, words):
     if name not in known:
         # A transfer uses the same item kind at both ends, including "1 apple"
         # at one end and "2 apples" at the other.
+        known.update(mentioned)
         known.update(unquote(slot[6:]) for _, slot in g.w.history if slot.startswith('count/'))
     if name not in known:
         matches = {k for k in known if k == name + 's' or name == k + 's'}
@@ -39,14 +58,17 @@ def participant(g, words, text, *, query=False):
 def compare_counts(g, words, text, aux):
     low = [w.lower() for w in words]
     tail = low[aux+1:]
-    if low[2] in {'more', 'fewer'} and 'than' in tail:
-        cut = tail.index('than')
+    operators = g.w.seed.get('semantic_operators', {})
+    direction = operators.get(low[2], ())
+    markers = [i for i,w in enumerate(tail) if 'reference' in operators.get(w, ())]
+    if ('greater' in direction or 'less' in direction) and len(markers) == 1:
+        cut = markers[0]
         if cut < 2 or tail[cut-1] != 'have' or not tail[cut+1:]:
             return None
         lhs = participant(g, words[aux+1:aux+cut], text, query=True)
         rhs = participant(g, words[aux+cut+2:], text, query=True)
         item = item_ref(g, lhs, low[3:aux])
-        if low[2] == 'fewer':
+        if 'less' in direction:
             lhs, rhs = rhs, lhs
         operation = 'sub'
     elif 'and' in tail and tail[-2:] == ['have','together']:
@@ -159,7 +181,7 @@ def collection_clause(g, words, text, *, implied_item=None):
     noun = tokens[1:]
     if mode == 'give' and noun[-1:] == ['away']:
         noun = noun[:-1]
-    if noun[:1] == ['more']:
+    if noun and set(g.w.seed.get('semantic_operators', {}).get(noun[0], ())) & {'greater', 'increase'}:
         noun = noun[1:]
     roles['item'] = item(noun)
     if tokens[0] != 'some':

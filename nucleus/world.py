@@ -661,7 +661,10 @@ class World:
                 if spec.get('stative') or (occurrence and self.chronological):
                     writes=[]
                     try:
-                        writes=effects(self.seed,spec,roles,lambda r,d:self.values(r,d,phase=self.phase,before=True))
+                        from .measurements import effect_reader
+                        read = effect_reader(self, lambda r,d:self.values(r,d,phase=self.phase,before=True),
+                                             self.step, self.phase)
+                        writes=effects(self.seed,spec,roles,read)
                     except Gap as e:
                         if not str(e).startswith(('unresolved_effect_input:','effect_constraint:')):raise
                         # A report of an occurrence remains distinct from a
@@ -704,6 +707,11 @@ class World:
             if refs:meaning_dependencies[receipt]=refs
         for t,node,tr in self.assertions:
             if t>at:continue
+            signed = node.args[0] if isinstance(node, Form) and node.op == 'not' else node
+            if isinstance(signed, Atom) and signed.predicate == 'measure_constraint':
+                from .measurements import current_constraint
+                if not current_constraint(self, signed, t, at):
+                    continue
             if tr in self.compositions and isinstance(node,Form) and node.op=='and':
                 from .situations import positive_link_components
                 out.extend((part,(tr,),'positive_situation_component') for part in positive_link_components(node))
@@ -889,6 +897,20 @@ class World:
         r=Reasoner(roots,max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS); a=r.query(node)
 =======
         roots,prov=self.projected(at, query=node)
+        from .measurements import resolution
+        result, pending = resolution(self, node, self.step if at is None else at)
+        if isinstance(node, Atom) and node.predicate == 'measure_constraint':
+            from .measurements import check_comparison
+            result, pending = check_comparison(self, node, self.step if at is None else at)
+        if result is not None:
+            conclusion, deps, rule = result
+            key = 'measurement:' + str(len(roots))
+            roots.append(Root(key, self.source, ' | '.join(self.traces[d].text for d in deps), conclusion))
+            prov[key] = {'rule':rule, 'dependencies':deps}
+        if pending and pending['reason'] == 'conflicting_measurements':
+            return {'status':'unknown', 'complete':False, 'bindings':[], 'proof_verified':False,
+                    'query':encode(node), 'measurement':pending, 'transition_audit':checked,
+                    'gaps':list(self.gaps), 'at':self.step if at is None else at}
         r=Reasoner(roots,max_work=16000); a=r.query(node)
 >>>>>>> 8ec6f8d6 (Compare grounded counts and retain transfers of unknown size):cemm_grounded/world.py
         ids=[x['id'] for x in a.evidence]
@@ -899,12 +921,17 @@ class World:
         from .grounding import answer_coverage
         projection={i:prov[i] for i in ids};trace=self.explain_trace(k for i in ids for k in prov[i]['dependencies'])
         coverage=answer_coverage(self,node,self.step if at is None else at,projection,trace)
+<<<<<<< HEAD:nucleus/world.py
         binding_results=[]
         for result in a.binding_results:
             owners=tuple(dict.fromkeys((*result['positive_roots'],*result['negative_roots'])))
             binding_results.append({**result,'projection':{i:prov[i] for i in owners},
                 'trace':self.explain_trace(k for i in owners for k in prov[i]['dependencies'])})
         answer={'status':a.status,'complete':a.complete and checked['valid'] and not coverage['blocking'] and a.status!='unknown' and not underspecified(node),
+=======
+        return {'status':a.status,'complete':a.complete and checked['valid'] and not coverage['blocking'] and a.status!='unknown' and not underspecified(node),
+                **({'measurement':pending} if pending else {}),
+>>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/world.py
                 'coverage':coverage,
                 'modal_sense_unresolved':underspecified(node), 'transition_audit':checked,
                 'query':encode(node),'bindings':a.bindings,'binding_results':binding_results,
