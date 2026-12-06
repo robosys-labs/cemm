@@ -59,6 +59,7 @@ class World:
     delay_seconds: int | None = None
     entities: dict = field(default_factory=dict)
     traces: dict = field(default_factory=dict)
+    candidate_trace_count: int = field(default=0, init=False)
     assertions: list = field(default_factory=list)
     history: dict = field(default_factory=dict)
     invalidations: dict = field(default_factory=dict)
@@ -296,7 +297,14 @@ class World:
 
     def trace(self, text, rule, dependencies=()):
         if self.phase_step!=self.step:self.phase_step=self.step;self.phase=0
-        key = f'{self.source}:{self.step}:{len(self.traces)+1}'
+        if rule == 'candidate_frame':
+            key = f'{self.source}:candidate_frame:{self.input_id}'
+            if key in self.traces:
+                return key
+            self.candidate_trace_count += 1
+        else:
+            # Journaled selections refer to these source IDs across versions.
+            key = f'{self.source}:{self.step}:{len(self.traces)-self.candidate_trace_count+1}'
         self.traces[key] = Trace(self.source,text,self.step,rule,tuple(dependencies),self.input_id,tuple(dict.fromkeys(self.interpretation_refs)),self.phase)
         return key
 
@@ -960,6 +968,7 @@ class World:
         projection={i:prov[i] for i in ids};trace=self.explain_trace(k for i in ids for k in prov[i]['dependencies'])
         coverage=answer_coverage(self,node,self.step if at is None else at,projection,trace)
 <<<<<<< HEAD:nucleus/world.py
+<<<<<<< HEAD:nucleus/world.py
         binding_results=[]
         for result in a.binding_results:
             owners=tuple(dict.fromkeys((*result['positive_roots'],*result['negative_roots'])))
@@ -967,7 +976,20 @@ class World:
                 'trace':self.explain_trace(k for i in owners for k in prov[i]['dependencies'])})
         answer={'status':a.status,'complete':a.complete and checked['valid'] and not coverage['blocking'] and a.status!='unknown' and not underspecified(node),
 =======
+=======
+        candidates = []
+        if isinstance(node, Form) and node.op == 'and' and len(node.args) == 2:
+            name, content = node.args
+            if (isinstance(name, Atom) and name.predicate == 'designation'
+                    and isinstance(content, Atom) and content.predicate == 'situation_content'):
+                owner, definition = dict(name.roles), dict(content.roles)
+                if (set(owner) == {'subject', 'label'} and isinstance(owner['label'], str)
+                        and owner['subject'] == definition.get('id') and definition.get('content') == Var('answer','meaning')):
+                    from .discourse_reference import definition_candidates
+                    candidates = definition_candidates(self, owner['label'], self.step if at is None else at, owner['subject'])
+>>>>>>> 670b7572 (Keep source-backed partial definitions until later evidence resolves them):cemm_grounded/world.py
         return {'status':a.status,'complete':a.complete and checked['valid'] and not coverage['blocking'] and a.status!='unknown' and not underspecified(node),
+                **({'candidate_definitions':candidates} if candidates else {}),
                 **({'measurement':pending} if pending else {}),
 >>>>>>> 4135b49b (Ground comparative language in native measured relationships):cemm_grounded/world.py
                 'coverage':coverage,

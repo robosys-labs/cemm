@@ -161,12 +161,12 @@ def designation_candidates(world,label):
             if category and world.compatibility(kind,category) is True]
 
 
-def discourse_antecedents(world, step):
+def discourse_antecedents(world, step, *, include_partial=False):
     """Keep known participants of a denial without turning its content into an occurrence."""
     from .relational import description_report
     from .language import unresolved
     from .reasoning import free_vars
-    if any(g['step']==step and g['reason']!='unknown_effect_outcome' for g in world.gaps):
+    if not include_partial and any(g['step']==step and g['reason']!='unknown_effect_outcome' for g in world.gaps):
         return
     for trace,(node,_) in world.claims.items():
         t=world.traces[trace]

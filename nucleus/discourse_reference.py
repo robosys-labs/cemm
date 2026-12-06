@@ -1,6 +1,6 @@
 """Resolve a pointed description against source-owned participants and situations."""
-from .model import Atom, Form, Ref, atom, encode
-from .situations import discourse_antecedents
+from .model import Atom, Form, Ref, atom, decode, encode
+from .situations import discourse_antecedents, situation_source
 
 
 def grounded_kind(world, name, at):
@@ -10,7 +10,7 @@ def grounded_kind(world, name, at):
 
 def candidates(world, source_step, description, at):
     """Use the original discourse, even when the description is explained later."""
-    target = Ref(description, 'kind')
+    target = Ref(description, 'kind') if description is not None else None
     choices = {}
     graph = world.kind_edges(at)
     for source, node, situation, category in discourse_antecedents(world, source_step):
@@ -23,6 +23,9 @@ def candidates(world, source_step, description, at):
             if isinstance(ref, Ref) and ref in world.entities and not world.entities[ref].provisional:
                 referents.append((ref, ref))
         for ref, kind in referents:
+            if target is None:
+                choices.setdefault(ref, (source,))
+                continue
             paths = world.type_paths(kind, at, graph)
             if kind != target and target not in paths:
                 continue
@@ -52,6 +55,28 @@ def reference_label(world, ref, origin, term):
     return term.predicate.replace('_',' ')+' ('+', '.join(roles)+')'
 
 
+def partial_antecedents(world, step, description, at):
+    gaps = [g for g in world.gaps if g['step'] == step and g['reason'] != 'unknown_effect_outcome']
+    if not gaps:
+        return
+    open_spans = list(dict.fromkeys(g['detail'].get('surface') or g['text'] for g in gaps))
+    fragments = []
+    for trace, node, ref, category in discourse_antecedents(world, step, include_partial=True):
+        if ref and category:
+            fragments.append({'meaning':encode(node), 'referent':encode(ref), 'trace':trace, 'unintegrated':open_spans})
+    if not fragments:
+        fragments = [g['detail']['partial_frame'] for g in gaps if 'partial_frame' in g['detail']]
+    for fragment in fragments:
+        category = world.seed['situation_categories'].get(fragment['meaning']['predicate'])
+        if not category:
+            continue
+        kind = Ref(category, 'kind')
+        target = Ref(description, 'kind') if description else None
+        paths = world.type_paths(kind, at)
+        if target is None or target == kind or target in paths:
+            yield fragment, [t for t in paths.get(target, ()) if world.traces[t].step]
+
+
 def valid_contract(node):
     roles = dict(node.roles)
     def kind(value):
@@ -68,7 +93,7 @@ def valid_contract(node):
             and isinstance(roles['referent'],Ref) and roles['referent'].sort in {'situation','event','entity'})
 
 
-def retained(world, at=None):
+def retained(world, at=None, *, label=None):
     """Resolve pending names using subsequent evidence about the original use."""
     at = world.step if at is None else at
     explanations = {}
@@ -77,7 +102,9 @@ def retained(world, at=None):
         if step > at or not isinstance(node, Atom):
             continue
         if node.predicate == 'pointed_name':
-            pending.append((step, dict(node.roles), tr))
+            roles = dict(node.roles)
+            if label is None or roles['label'].casefold() == label.casefold():
+                pending.append((step, roles, tr))
         elif node.predicate == 'reference_explanation':
             roles = dict(node.roles)
             explanations.setdefault(roles['source'], []).append((roles,tr))
@@ -90,25 +117,108 @@ def retained(world, at=None):
         if len(glosses) == 1:
             description = next(iter(glosses)).name
             deps.extend(t for r,t in replies if 'meaning' in r)
-        choices = candidates(world, step-1, description, at)
+        known = grounded_kind(world, description, at)
+        choices = candidates(world, step-1, description if known else None, at)
         selections = {r['referent'] for r,_ in replies if 'referent' in r and
                       r['referent'] in choices and
                       world.traces[choices[r['referent']][0]].input_id == r['antecedent']}
         match = next(iter(selections)) if len(selections) == 1 else None
         if match is not None:
             deps.extend(t for r,t in replies if r.get('referent') == match)
-        elif len(choices) == 1 and not selections:
+        elif known and len(choices) == 1 and not selections:
             match = next(iter(choices))
         if match is not None and len(glosses) <= 1:
             args = {k:v for k,v in roles.items() if k != 'descriptor'}
             yield (atom('designation', subject=match, **args), tuple(deps)+choices[match],
                    'resolved_demonstrative'), None
             continue
-        reason = 'demonstrative_reference_unresolved' if grounded_kind(world,description,at) else 'unknown_reference_descriptor'
+        reason = 'demonstrative_reference_unresolved' if known else 'unknown_reference_descriptor'
         options = []
-        for ref, (origin,*_) in choices.items():
+        for ref, origins in choices.items():
+            origin = origins[0]
             term = world.claims[origin][0]
             options.append({'label':reference_label(world,ref,origin,term),'referent':encode(ref), 'meaning':encode(term),
-                            'source':world.traces[origin].text, 'antecedent':world.traces[origin].input_id})
+                            'source':world.traces[origin].text, 'antecedent':world.traces[origin].input_id,
+                            'evidence':[*deps, *origins]})
         detail = {'descriptor':description,'candidates':options,'label':roles['label']}
+        fragments = [{**fragment, 'evidence':[fragment['trace'], *deps, *type_evidence]}
+                     for fragment, type_evidence in partial_antecedents(world, step-1, description if known else None, at)]
+        if fragments:
+            detail['partial_frames'] = fragments
+        detail.update((k, roles[k]) for k in ('frequency','usage') if k in roles)
         yield None, {'step':step,'input':source.input_id,'text':source.text,'reason':reason,'detail':detail}
+
+
+def naming_readings(world, label, at):
+    """Yield source-backed names and open reference choices with their own evidence."""
+    readings = []
+    denied = set()
+    for step, node, tr in world.assertions:
+        if step > at:
+            continue
+        negative = isinstance(node, Form) and node.op == 'not'
+        name = node.args[0] if negative else node
+        if not isinstance(name, Atom) or name.predicate != 'designation':
+            continue
+        roles = dict(name.roles)
+        if (set(roles) != {'subject', 'label'} or not isinstance(roles['label'], str)
+                or roles['label'].casefold() != label.casefold() or not isinstance(roles['subject'], Ref)):
+            continue
+        if negative:
+            denied.add(roles['subject'])
+        else:
+            readings.append((name, (tr,), 'named', None))
+    for resolved, gap in retained(world, at, label=label):
+        if resolved:
+            name, deps, _ = resolved
+            if set(dict(name.roles)) == {'subject', 'label'}:
+                readings.append((name, deps, 'named', None))
+        else:
+            detail = gap['detail']
+            if 'usage' in detail or 'frequency' in detail:
+                continue
+            for choice in detail['candidates']:
+                name = atom('designation', subject=decode(choice['referent']), label=detail['label'])
+                readings.append((name, choice['evidence'], 'open', None))
+            for fragment in detail.get('partial_frames', ()):
+                ref = decode(fragment['referent']) if 'referent' in fragment else Ref(fragment['trace'], 'situation')
+                name = atom('designation', subject=ref, label=detail['label'])
+                readings.append((name, fragment['evidence'], 'partial', fragment))
+    for name, deps, status, fragment in readings:
+        yield name, deps, 'disputed' if dict(name.roles)['subject'] in denied else status, fragment
+
+
+def definition_candidates(world, label, at, subject=None):
+    """Describe what a name might mean from each relevant use in the journal."""
+    from .transitions import frame_projections
+    readings = {}
+    attested = set()
+    for name, deps, status, fragment in naming_readings(world, label, at):
+        ref = dict(name.roles)['subject']
+        if status == 'disputed' or isinstance(subject, Ref) and ref != subject:
+            continue
+        origin = fragment['trace'] if fragment else situation_source(world, ref, at + 1)
+        if origin is None:
+            continue
+        content = decode(fragment['meaning']) if fragment else world.claims[origin][0]
+        if isinstance(content, Form) and content.op == 'generic':
+            content = content.args[0]
+        options = [(part, 'frame_projection') for part in frame_projections(world.seed, content)]
+        if fragment:
+            options.insert(0, (content, 'partial_frame'))
+        elif status == 'open':
+            options.insert(0, (content, 'open_reference'))
+        else:
+            attested.add(content)
+        for meaning, basis in options:
+            row = readings.setdefault((ref, meaning), {
+                'status':'candidate', 'meaning':encode(meaning), 'referent':encode(ref),
+                'basis':basis, 'evidence':[]})
+            if fragment:
+                row['unintegrated'] = fragment['unintegrated']
+                if 'subject_text' in fragment:
+                    row['subject_text'] = fragment['subject_text']
+            for trace in (origin, *deps):
+                if trace not in row['evidence']:
+                    row['evidence'].append(trace)
+    return [row for (_, meaning), row in readings.items() if meaning not in attested]

@@ -511,13 +511,13 @@ def descriptive_designation(g,words,text):
     marker_kind = markers.get(p[0])
     head = p[1:] if marker_kind else p
     descriptor = ' '.join(head)
-    from .discourse_reference import candidates, grounded_kind
+    from .discourse_reference import candidates, grounded_kind, partial_antecedents
     choices = {}
     pointed = marker_kind == 'pointing' and bool(head) and all(w.isalpha() for w in head)
     implicit = marker_kind in {None, 'definite'} and bool(head) and grounded_kind(g.w,descriptor,g.w.step)
     if pointed or implicit:
         choices = candidates(g.w, g.w.step-1, descriptor, g.w.step)
-    if pointed or choices:
+    if pointed or choices or implicit and any(partial_antecedents(g.w, g.w.step-1, descriptor, g.w.step)):
         if len(choices) == 1:
             ref, origins = next(iter(choices.items()))
             g.w.interpretation_refs.extend('meaning_reference:'+tr for tr in origins)

@@ -72,6 +72,64 @@ class Grounder:
                 if Ref(w,'kind') in edges or Ref(w[:-1],'kind') in edges:return w
                 return w[:-2]
         return w[:-1] if w.endswith('s') and len(w)>3 and not w.endswith(('ss','us','is')) else w
+
+    def partial_frame(self, text):
+        """Recover a possible subject and frame when a local modifier remains open."""
+        if self.w.chronological or self.w.language_adapter != 'en' or text.endswith('?'):
+            return None
+        words = self.tokens(text)
+        if not 3 <= len(words) <= 80 or not all(w.isalpha() for w in words):
+            return None
+        low = [w.casefold() for w in words]
+        head = 1 if low[0] in ARTICLE else 0
+        scope_words = (BE | AUX | HAVE | PRONOUN | {'not','never','no','only','without','neither','nor'}
+                       | set(self.w.seed['modal_forms']) | set(self.w.seed['intent_forms']))
+        if low[head] in FUNCTION_WORDS | scope_words:
+            return None
+        i = head + 1
+        prefix = low[:i]
+        unintegrated = []
+        if self.w.seed.get('discourse_adverbs',{}).get(low[i]) in {'additive','emphasis'}:
+            unintegrated.append(low[i])
+            i += 1
+        if i >= len(low)-1 or low[i] not in self.w.forms or low[i] in self.w.seed['completed_forms']:
+            return None
+        verb, tail = low[i], low[i+1:]
+        if any(word in {'if','unless','or','not','never','neither','nor','without'} for word in tail):
+            return None
+        if any(w in {'if','unless','whether','until','or','without','neither','nor','not','never','only','no'}
+               or w in self.w.seed['modal_forms'] for w in tail):
+            return None
+        boundary = tail.index('and') if 'and' in tail else len(tail)
+        if any(w in BE | AUX | HAVE for w in tail[:boundary]):
+            return None
+        trial = self.w.fork()
+        trial.decoding_observer = None
+        g = type(self)(trial)
+        try:
+            matches = {ref for ref, _, _ in trial.candidates(low[head]) if not trial.entities[ref].provisional}
+            if len(matches) > 1:
+                return None
+            subject = next(iter(matches)) if matches else g.np(prefix, text, as_kind=True, concept=True,
+                                                                allow_new=False, allow_label=True)
+            node = g.pred(subject, [verb], text, scoped=True)
+        except Gap:
+            return None
+        if (not isinstance(node, Atom) or node.predicate not in trial.seed['frames']
+                or set(trial.seed['frames'][node.predicate]['roles']) != {'subject'}):
+            return None
+        if 0 < boundary < len(tail):
+            # A complete phrase before a conjunction can supply additional
+            # roles, while the unresolved coordination stays with the source.
+            try:
+                part = g.pred(subject, [verb, *tail[:boundary]], text, scoped=True)
+                if isinstance(part, Atom) and part.predicate == node.predicate and trial.entities.keys() == self.w.entities.keys():
+                    node, tail = part, tail[boundary:]
+            except Gap:
+                pass
+        return {'meaning':encode(node), 'subject_text':' '.join(prefix),
+                'unintegrated':[*unintegrated, ' '.join(tail)]}
+
     def nominal_head(self,w,*,singular_marked=False):
         # Morphology proposes a known category; it cannot rename an unknown
         # entity or concept. An explicitly singular label owns its exact form.

@@ -383,6 +383,11 @@ class Engine:
         except Exception as e:
             trace_failure=e;raise
         finally:
+            if record.get('kind') in {None, 'text'} and world.gaps and world.gaps[-1]['input'] == record['id']:
+                gap = world.gaps[-1]
+                fragment = Grounder(world).partial_frame(unit)
+                if fragment is not None:
+                    gap['detail']['partial_frame'] = {**fragment, 'trace':world.trace(unit,'candidate_frame')}
             if observer is not None:
                 world.decoding_records={**world.decoding_records,record['id']:observer.finish(world,trace_failure)}
                 world.decoding_observer=None;world._decode_selected=set()
@@ -1048,7 +1053,7 @@ class Engine:
         supported=self.verify_support(answer)
         state=('disputed' if supported and answer['status']=='conflict' else
                'complete' if supported and answer.get('complete') else
-               'partial' if supported else 'tentative' if answer.get('tentative') else 'unresolved')
+               'partial' if supported else 'tentative' if answer.get('tentative') or answer.get('candidate_definitions') else 'unresolved')
         questions=self.clarifications(query,limit=question_budget) if isinstance(query,str) and state!='complete' and question_budget else []
         if state=='partial':questions=[q for q in questions if q.get('native_overlap',0)>0]
         result={'state':state,'support_verified':supported,'answer':answer,
@@ -1410,7 +1415,12 @@ class Engine:
         world=self.w if at is None else self._reconstruct(at)
         ref=label if isinstance(label,Ref) else Ref(label.casefold(),'kind')
         if ref.sort!='kind':raise Gap('concept_handle_requires_kind')
-        return profile(world,ref)
+        result = profile(world,ref)
+        from .discourse_reference import definition_candidates
+        candidates = definition_candidates(world, ref.name, world.step)
+        if candidates:
+            result['candidate_definitions'] = candidates
+        return result
 
     def rehearse_proportion(self,meaning,*,reference,scenario,at=None):
         """Compare hypothetical assignments under a source-backed proportion.
@@ -1646,7 +1656,8 @@ class Engine:
 
     def render(self,answer):
         status=answer['status']
-        if answer.get('bindings') and status!='unknown':
+        candidates = answer.get('candidate_definitions', ())
+        if candidates or answer.get('bindings') and status!='unknown':
             labels={r.name:e.display or e.label for r,e in self.w.entities.items()}
             def render(v):
                 if isinstance(v,str):return v
@@ -1670,13 +1681,18 @@ class Engine:
                 if v.get('type')=='Form':return v['op']+'('+', '.join(render(x) for x in v['args'])+')'
                 return str(v)
             values=[]
-            for row in answer['bindings']:
+            for row in answer.get('bindings', ()):
                 chosen=[row['answer']] if 'answer' in row else [v for k,v in row.items() if not k.startswith('@')]
                 value=', '.join(render(v) for v in chosen)
                 if row.get('relation') in {'cause','causal_type','purpose','method','effect'}:
                     value={'cause':'Reported cause: ','causal_type':'General cause: ','purpose':'Purpose: ','method':'Method: ','effect':'Computed effect of: '}[row['relation']]+value
                 if value not in values:values.append(value)
             rendered='; '.join(values)
-            return rendered if answer.get('complete') else rendered+' (understood so far; unresolved context)'
+            if rendered and not answer.get('complete'):
+                rendered += ' (understood so far; unresolved context)'
+            if candidates:
+                possibilities = dict.fromkeys(render(row['meaning']) for row in candidates)
+                return (rendered + '. ' if rendered else '') + 'Possibly ' + ' or '.join(possibilities)
+            return rendered
         if not answer.get('complete'):return 'Unresolved' if status=='unknown' else f'{status.capitalize()} (incomplete interpretation)' 
         return {'supported':'Yes.','denied':'No.','conflict':'Conflicting source evidence.'}.get(status,'Unresolved')

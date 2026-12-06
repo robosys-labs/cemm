@@ -899,30 +899,25 @@ def named_situation_question(g, noun):
     if noun[:1] in (['a'], ['an'], ['the']):
         noun = noun[1:]
     label = ' '.join(noun)
-    from .discourse_reference import retained
-    aliases = [n for _,n,_ in g.w.assertions if isinstance(n, Atom) and n.predicate=='designation']
-    aliases.extend(row[0] for row,_ in retained(g.w) if row)
-    matches = set()
-    for node in aliases:
-        roles = dict(node.roles)
-        name = roles.get('label')
-        if isinstance(name,str) and name.casefold()==label and isinstance(roles.get('subject'),Ref):
-            matches.add(node)
-    if not matches:
+    from .discourse_reference import naming_readings
+    readings = list(naming_readings(g.w, label, g.w.step))
+    names = {node for node, _, status, _ in readings if status != 'disputed'}
+    refs = {dict(node.roles)['subject'] for node in names}
+    if not any(ref.sort in {'event', 'situation'} for ref in refs):
         return None
-    from .reasoning import negate
-    refs = {dict(n.roles)['subject'] for n in matches}
-    if not any(ref.sort in {'event','situation'} for ref in refs):
-        return None
-    if len(refs) != 1 or g.w.candidates(label) or label in g.w.seed['kinds']:
+    confirmed = {node for node, _, status, _ in readings if status == 'named'}
+    if (any(dict(node.roles)['subject'].sort not in {'event','situation'} for node in confirmed)
+            or g.w.candidates(label) or label in g.w.seed['kinds']):
         raise Gap('ambiguous_designation:'+label)
-    if any(n == negate(m) for _,n,_ in g.w.assertions for m in matches):
-        return None
-    unqualified = [m for m in matches if set(dict(m.roles)) == {'subject','label'}]
-    if len(unqualified) != 1:
-        return None
-    situation = atom('situation_content', id=next(iter(refs)), content=Var('answer','meaning'))
-    return Form('and', (unqualified[0], situation))
+    ref = next(iter(refs)) if len(refs) == 1 and confirmed else Var('@referent', 'any')
+    if isinstance(ref, Var) and any(status == 'disputed' for _, _, status, _ in readings):
+        raise Gap('ambiguous_designation:'+label)
+    spellings = {dict(node.roles)['label'] for node in names}
+    if len(spellings) != 1:
+        raise Gap('ambiguous_designation:'+label)
+    name = atom('designation', subject=ref, label=spellings.pop())
+    situation = atom('situation_content', id=ref, content=Var('answer','meaning'))
+    return Form('and', (name, situation))
 
 
 def wh(g,words,text):

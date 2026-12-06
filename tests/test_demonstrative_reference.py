@@ -1,10 +1,150 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from cemm_grounded import Engine, Ref, atom
 from cemm_grounded.model import encode
 
 
 class DemonstrativeReference(unittest.TestCase):
+    def test_candidate_evidence_preserves_existing_journal_trace_ids(self):
+        with Engine() as e:
+            original = e.w.fork()
+            augmented = original.fork()
+            candidate = augmented.trace('An incomplete sentence.', 'candidate_frame')
+            self.assertEqual(original.trace('A later source.', 'source_meaning'),
+                             augmented.trace('A later source.', 'source_meaning'))
+            self.assertEqual(augmented.traces[candidate].rule, 'candidate_frame')
+
+    def test_partial_candidate_survives_reopen_and_later_clarification(self):
+        short = encode(atom('motion', subject=Ref('heat', 'kind')))
+        full = encode(atom('motion', subject=Ref('heat', 'kind'), route=Ref('space', 'kind')))
+        with TemporaryDirectory() as directory:
+            db = Path(directory) / 'session.sqlite'
+            with Engine(db) as e:
+                e.read('Heat travels through space. This norp is called a vema.')
+                before = e.ask('What is a vema?')
+                self.assertEqual(before['status'], 'unknown')
+                self.assertFalse(before.get('bindings'))
+                readings = before['candidate_definitions']
+                self.assertCountEqual([r['meaning'] for r in readings], [full, short])
+                self.assertEqual({r['status'] for r in readings}, {'candidate'})
+                for r in readings:
+                    self.assertEqual({e.w.traces[t].step for t in r['evidence']}, {1, 2})
+                self.assertIn('heat', e.render(before).lower())
+                self.assertEqual(e.assess('What is vema?')['state'], 'tentative')
+                self.assertEqual(e.concept_grounding('vema')['candidate_definitions'], readings)
+            with Engine(db) as e:
+                e.read('Water travels through air.')
+                self.assertEqual(e.ask('What is vema?')['candidate_definitions'], readings)
+                question, = e.clarifications()
+                e.respond(question, {'meaning':'process'})
+                after = e.ask('What is vema?')
+                self.assertTrue(e.verify(after), after)
+                self.assertEqual([r['answer'] for r in after['bindings']], [full])
+                partial, = after['candidate_definitions']
+                self.assertEqual(partial['meaning'], short)
+                self.assertEqual({e.w.traces[t].step for t in partial['evidence']}, {1, 2, 4})
+                self.assertEqual(e.ask('What is vema?', at=2)['candidate_definitions'], readings)
+                e.withdraw(4)
+                self.assertEqual(e.ask('What is vema?')['candidate_definitions'], readings)
+                e.withdraw(1)
+                self.assertFalse(e.ask('What is vema?').get('candidate_definitions'))
+
+    def test_candidate_never_fills_a_missing_route(self):
+        with Engine() as e:
+            e.read('Heat travels. This norp is called a vema.')
+            answer = e.ask('What is vema?')
+            candidate, = answer['candidate_definitions']
+            self.assertEqual(candidate['meaning'], encode(atom('motion', subject=Ref('heat','kind'))))
+            question, = e.clarifications()
+            e.respond(question, question['choices'][0]['reply'])
+            answer = e.ask('What is vema?')
+            self.assertTrue(e.verify(answer), answer)
+            self.assertEqual([r['answer'] for r in answer['bindings']], [candidate['meaning']])
+
+    def test_candidate_follows_the_selected_motion(self):
+        with Engine() as e:
+            e.read('Water travels toward the shore and moves away from the river. This process is called a vema.')
+            meanings = e.ask('What is a vema?')['candidate_definitions']
+            self.assertEqual(len({r['referent']['name'] for r in meanings}), 2)
+            question, = e.clarifications()
+            selection = question['choices'][1]['reply']
+            e.respond(question, selection)
+            answer = e.ask('What is a vema?')
+            self.assertTrue(e.verify(answer), answer)
+            self.assertEqual({r['referent']['name'] for r in answer['candidate_definitions']},
+                             {selection['referent']['name']})
+
+    def test_a_later_use_can_confirm_the_shorter_candidate(self):
+        with Engine() as e:
+            e.read('Heat travels through space. Process is called vema.')
+            first = e.ask('What is vema?')
+            possible, = first['candidate_definitions']
+            e.read('Heat travels. This motion is called vema.')
+            both = e.ask('What is vema?')
+            self.assertTrue(e.verify(both), both)
+            self.assertCountEqual([r['answer'] for r in both['bindings']],
+                                  [first['bindings'][0]['answer'], possible['meaning']])
+            self.assertEqual({t['step'] for t in both['trace'].values()}, {1, 2, 3, 4})
+            self.assertFalse(both.get('candidate_definitions'))
+            e.withdraw(4)
+            self.assertEqual(e.ask('What is vema?')['candidate_definitions'], [possible])
+
+    def test_candidate_keeps_an_unattached_modifier_with_the_source(self):
+        for source, head, action, remainder in [
+                ('Air travels zurnwise.', 'air', 'motion', ['zurnwise']),
+                ('The wheel also rotates on its spindle.', 'wheel', 'rotate', ['also', 'on its spindle'])]:
+            with self.subTest(source=source), Engine(diagnostics=False) as e:
+                e.read(source + ' Process is called navi.')
+                a = e.ask('What is navi?')
+                self.assertFalse(a.get('bindings'))
+                candidate, = a['candidate_definitions']
+                self.assertEqual(candidate['meaning'], encode(atom(action,subject=Ref(head,'kind'))))
+                self.assertEqual(candidate['unintegrated'], remainder)
+                self.assertFalse(e.verify(a))
+                self.assertFalse(e.ask_meaning(atom(action,subject=Ref(head,'kind')))['bindings'])
+                self.assertNotEqual(e.ask_meaning(atom(action,subject=Ref(head,'kind')))['status'],'supported')
+                self.assertEqual({e.w.traces[t].step for t in candidate['evidence']}, {1, 2})
+                e.replace(1, 'Water travels through air.')
+                resolved=e.ask('What is navi?')
+                self.assertTrue(e.verify(resolved), resolved)
+                self.assertEqual(dict(resolved['bindings'][0]['answer']['roles'])['subject']['name'],'water')
+
+    def test_no_positive_candidate_is_cut_from_a_scoped_partial_clause(self):
+        for source in ('Water may travel zurnwise.', 'Water does not travel zurnwise.',
+                       'If water travels zurnwise, air moves.', 'No water travels zurnwise.'):
+            with self.subTest(source=source), Engine() as e:
+                e.read(source + ' This process is called piri.')
+                self.assertFalse(e.ask('What is piri?').get('candidate_definitions'))
+
+    def test_partial_frame_survives_a_long_unresolved_attachment(self):
+        with Engine() as e:
+            source = 'The wheel rotates around an imaginary line connecting its top and bottom.'
+            e.read(source + ' This norp is called zelu.')
+            rows = e.ask('What is zelu?')['candidate_definitions']
+            self.assertEqual(rows[0]['meaning'], encode(atom('rotate',subject=Ref('wheel','kind'))))
+            self.assertEqual(rows[0]['unintegrated'], ['around an imaginary line connecting its top and bottom'])
+
+    def test_partial_reading_uses_frame_valency_and_preserves_numeric_tail(self):
+        for source, head, predicate in [
+                ('Water moves tivward.', 'water', 'motion'),
+                ('A wheel rotates so slowly that a mark passes only 3 times.', 'wheel', 'rotate')]:
+            with self.subTest(source=source), Engine() as e:
+                e.read(source + ' This process is called sanu.')
+                a=e.ask('What is sanu?')
+                self.assertFalse(a.get('bindings'))
+                self.assertIn(encode(atom(predicate,subject=Ref(head,'kind'))),
+                              [row['meaning'] for row in a.get('candidate_definitions',[])])
+
+    def test_failed_complement_does_not_hide_the_bound_frame(self):
+        with Engine() as e:
+            e.read('Air travels in all directions from the source of the wind. This process is called lenu.')
+            a = e.ask('What is lenu?')
+            self.assertFalse(a.get('bindings'))
+            self.assertIn(encode(atom('motion',subject=Ref('air','kind'))),
+                          [row['meaning'] for row in a.get('candidate_definitions',[])])
+
     def test_the_head_identifies_the_earlier_interaction(self):
         for determiner, head in [('This','process'), ('That','motion')]:
             with self.subTest(head=head), Engine() as engine:

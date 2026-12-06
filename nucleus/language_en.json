@@ -1477,6 +1477,7 @@
     }
   },
   "discourse_adverbs": {
+    "also": "additive",
     "actually": "emphasis"
   },
   "contractions": {

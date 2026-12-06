@@ -329,6 +329,12 @@ def questions(engine, goal=None):
         gap=target['gap'];detail=gap['detail'];reason=gap['reason']
         if gap_key(gap) in irrelevant:continue
         evidence={k:gap[k] for k in ('input','step','text','reason')}
+        if detail.get('partial_frame') and (target['kind'] == 'composition' or reason.startswith('unknown_action:')):
+            phrase = ' and '.join(f'“{piece}”' for piece in detail['partial_frame']['unintegrated'])
+            item = add('evidence', gap['input'], f'In “{gap["text"]}”, what do you mean by {phrase}?',
+                       evidence, step=gap['step'], response={'rephrase':'a clarification of this sentence'})
+            item['targets'].append(target['id'])
+            continue
         if reason in {'unknown_reference_descriptor','demonstrative_reference_unresolved'} and detail.get('descriptor') and 'candidates' in detail:
             word = detail['descriptor']
             choices = [{'label':row['label'], 'meaning':row['meaning'],
