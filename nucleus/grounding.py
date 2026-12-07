@@ -288,12 +288,12 @@ def result_candidates(world,roles):
     if set(roles)!={'subject','object','condition'}:return []
     s,o,c=roles['subject'],roles['object'],roles['condition'];out=[]
     for frame,spec in world.seed['frames'].items():
-        if spec.get('state_complement')!=['object','condition']:continue
+        if spec.get('state_complement')!=['object','condition'] or not spec.get('forms'):continue
         try:n=compose_result(world,frame,s,o,c)
         except Gap:continue
         out.append({'meaning':encode(n),'definition':spec['forms'][0],'relation':frame})
     for spec in world.seed.get('complement_operators',{}).values():
-        if spec['content']!='acquire_state':continue
+        if spec['content']!='acquire_state' or not spec.get('forms'):continue
         try:n=compose_result(world,spec['relation'],s,o,c,causal=True)
         except Gap:continue
         out.append({'meaning':encode(n),'definition':spec['forms'][0],'relation':spec['relation']})

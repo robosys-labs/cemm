@@ -1118,6 +1118,27 @@ def retained_sources(world, at):
         seen.add(trace);yield trace,decode(meaning)
 
 
+def open_operand_sort(value, role, *, instances=True, structured=True, variables=False):
+    """The native selector sort of one explicitly owned open operand.
+
+    Entity-bearing controllers and value arguments are different contracts.
+    A retained numeric object is usable even while its dimensional meaning is
+    open; it cannot become an entity or supply a subject/patient. The legacy
+    unstructured observation/model path remains reference-only.
+    """
+    from .model import Var
+    from .reasoning import free_vars
+    sorts={'kind','entity'} if instances else {'kind'}
+    if isinstance(value,Ref):return value.sort if value.sort in sorts else None
+    if isinstance(value,Var):
+        allowed=sorts|({'meaning','any'} if structured else set())
+        if structured and role=='object':allowed|={'quantity','number','value'}
+        return value.sort if variables and value.sort in allowed else None
+    if structured and role=='object' and isinstance(value,Number):return 'quantity'
+    if structured and isinstance(value,(Atom,Form)) and not free_vars(value):return 'meaning'
+    return None
+
+
 def open_action_parts(node, *, instances=False, structured=False):
     """An unresolved action still owns its explicit native participant roles."""
     if not isinstance(node,Atom) or node.predicate!='unresolved_action':return None
@@ -1125,14 +1146,8 @@ def open_action_parts(node, *, instances=False, structured=False):
     allowed=({'subject'},{'subject','object'})
     if structured:allowed=(*allowed,{'patient'},{'patient','attachment'})
     if not isinstance(surface,str) or not surface or set(roles) not in allowed:return None
-    sorts={'kind','entity'} if instances else {'kind'}
-    from .reasoning import free_vars
-    def operand(value):
-        if isinstance(value,Ref):return value.sort in sorts
-        # A native description remains a participant, with its restrictions
-        # intact. This path is opt-in for the disposable active view only.
-        return structured and isinstance(value,(Atom,Form)) and not free_vars(value)
-    if any(not operand(v) for v in roles.values()) or len(set(roles.values()))!=len(roles):return None
+    if (any(open_operand_sort(v,role,instances=instances,structured=structured) is None for role,v in roles.items())
+            or len(set(roles.values()))!=len(roles)):return None
     return surface,roles
 
 
@@ -1143,7 +1158,6 @@ def open_description_parts(node, *, variables=False):
     without acquiring a dimension, value or effect. Query variables may fill
     participant slots, never the unknown surface or arbitrary metadata.
     """
-    from .model import Var
     if not isinstance(node,Atom):return None
     if node.predicate=='unresolved_action' and not variables:
         return open_action_parts(node,instances=True,structured=True)
@@ -1151,12 +1165,8 @@ def open_description_parts(node, *, variables=False):
     roles=dict(node.roles);surface=roles.pop('surface',None)
     allowed=({'subject'},) if node.predicate=='unresolved_property' else ({'subject'},{'subject','object'},{'patient'},{'patient','attachment'})
     if not isinstance(surface,str) or not surface or set(roles) not in allowed:return None
-    from .reasoning import free_vars
-    def owned(value):
-        if isinstance(value,Var):return variables and value.sort in {'kind','entity','meaning','any'}
-        return (isinstance(value,Ref) and value.sort in {'kind','entity'} or
-                isinstance(value,(Atom,Form)) and not free_vars(value))
-    return (surface,roles) if all(owned(value) for value in roles.values()) else None
+    return (surface,roles) if all(open_operand_sort(value,role,variables=variables) is not None
+                                 for role,value in roles.items()) else None
 
 
 def guarded_action_view(node, *, instances=False):
@@ -1450,9 +1460,10 @@ def action_rule_record(world, tr, raw, at=None, *, provisional=False):
     if ownership is None:return None
     deps.extend(ownership['dependencies'])
     for role,ref in roles.items():
-        status,proof=(None,()) if provisional and role=='attachment' else action_operand_evidence(world,ref,'entity',at) if provisional else kind_evidence(world,ref,'entity',at)
+        expected='quantity' if isinstance(ref,Number) else 'entity'
+        status,proof=(None,()) if provisional and role=='attachment' else action_operand_evidence(world,ref,expected,at) if provisional else kind_evidence(world,ref,expected,at)
         if status is False or status is None and not provisional:return None
-        if status is None:obligations.append({'role':role,'operand':ref,'expected':'entity','status':'unknown'})
+        if status is None:obligations.append({'role':role,'operand':ref,'expected':expected,'status':'unknown'})
         deps.extend(proof)
     state,proof,gaps=description_report(world,result,at)
     if state is False or state is None and not provisional:return None
@@ -2708,6 +2719,19 @@ def concept_reference_current(world, decision, seen=()):
     return True
 
 
+def _owned_operand_key(value):
+    """Compare complete owned operands apart from validated source offsets."""
+    from .nominals import pending_semantic_roles
+    if isinstance(value,Atom):
+        fields=pending_semantic_roles(value)
+        return ('atom',value.predicate,tuple((role,_owned_operand_key(child)) for role,child in
+                (fields if fields is not None else value.roles)))
+    if isinstance(value,Form):
+        return ('form',value.op,tuple(_owned_operand_key(child) for child in value.args),
+                value.var,_owned_operand_key(value.domain))
+    return value
+
+
 def active_symbolic_question(g,words,text):
     """Use a retained native operation's identity/role shape for a question.
 
@@ -2718,12 +2742,15 @@ def active_symbolic_question(g,words,text):
     """
     from .world import Gap
     from .model import Var, atom
-    from .reasoning import semantic_key
+    from .reasoning import semantic_key,free_vars
+    from .reading import event_marked_arguments
+    from .situations import native_at
     w=g.w;attention=getattr(w,'active_attention',None)
     if not getattr(w,'active_reading',False) or w.chronological or attention is None:return None
     low=[t.lower() for t in words]
-    wh=low[:2] in (['what','does'],['what','do'],['who','does'],['who','do'])
-    offset=2 if wh else 1
+    quantity=low[:3] in (['how','much','does'],['how','much','do'])
+    wh=quantity or low[:2] in (['what','does'],['what','do'],['who','does'],['who','do'])
+    offset=3 if quantity else 2 if wh else 1
     if not wh and low[:1] not in (['does'],['do']):return None
     if len(words)<offset+2:return None
     current=getattr(w,'active_open_context',None);matches=[]
@@ -2736,13 +2763,21 @@ def active_symbolic_question(g,words,text):
         if scope is None and current:continue
         surface,roles=target['action']
         if 'subject' not in roles:continue
+        if quantity and not isinstance(roles.get('object'),Number):continue
+        if wh and low[0]=='who' and isinstance(roles.get('object'),Number):continue
         for i in range(offset+1,len(words)):
             if low[i] in w.forms:continue  # never override a grounded frame
             link=related_action_forms(low[i],surface)
-            if link is None or (wh and (i!=len(words)-1 or 'object' not in roles)):continue
+            if link is None or (wh and 'object' not in roles):continue
             if not wh and bool(words[i+1:])!=('object' in roles):continue
             trial=w.fork();gg=type(g)(trial)
             def nominal(chunk,ref):
+                if isinstance(ref,Number):
+                    # Construct the same typed value, including an explicitly
+                    # unresolved unit, without asserting that unit's meaning.
+                    value=gg.quantity_operand(chunk,text,'object')
+                    if not isinstance(value,Number):raise Gap('symbolic_quantity_query_unresolved')
+                    return value
                 conceptual=not isinstance(ref,Ref) or ref.sort=='kind'
                 return gg.np(chunk,text,query=True,as_kind=conceptual,concept=conceptual,allow_new=False,allow_label=True)
             try:
@@ -2750,9 +2785,35 @@ def active_symbolic_question(g,words,text):
                 # Surface-form similarity alone is not enough to choose a
                 # different participant's homonymous native action.
                 if subject!=roles['subject']:continue
+                tail=words[i+1:];parsed_object=None
+                if tail:
+                    guard=target.get('context_guard')
+                    address=target.get('role_addresses',{}).get('subject',())
+                    owner=native_at(guard,tuple(address[:-1])) if guard is not None and address else None
+                    attachment=dict(owner.roles).get('attachment') if isinstance(owner,Atom) else None
+                    if wh or attachment is not None:
+                        # Fixed marked operands select an existing owned
+                        # interaction. Decode the entire span through the
+                        # same constructor as the source, without assigning
+                        # a guessed destination/agent role or dropping it.
+                        if attachment is None:continue
+                        try:marked=event_marked_arguments(gg,tail,text)
+                        except Gap as exc:
+                            from .grounding import blocking_gap
+                            if wh or blocking_gap(exc):raise
+                            marked={}
+                        # A literal inquiry may omit the attachment. Keep
+                        # its established typed object decoder and full
+                        # owner; an explicit marker must match exactly.
+                        if wh or 'attachment' in marked:
+                            expected={'attachment'} if wh else {'object','attachment'}
+                            if set(marked)!=expected or any(free_vars(v) for v in marked.values()):continue
+                            if _owned_operand_key(marked['attachment'])!=_owned_operand_key(attachment):continue
+                            parsed_object=marked.get('object')
                 fields={'subject':subject,'surface':surface}
                 if 'object' in roles:
-                    fields['object']=Var('answer','any') if wh else nominal(words[i+1:],roles['object'])
+                    fields['object']=(Var('answer','quantity' if quantity else 'any') if wh else
+                                      parsed_object if parsed_object is not None else nominal(tail,roles['object']))
                 n=atom('unresolved_action',**fields)
                 if target.get('context_guard') is not None:n=atom('described_part',content=n,context=target['context_guard'])
                 if scope is not None:n=atom('described_part',content=n,context=scope[1])
@@ -2782,16 +2843,6 @@ def active_passive_question(g,words,text):
     low=[word.lower() for word in words]
     if (not getattr(w,'active_reading',False) or w.chronological or attention is None
             or len(low)<5 or low[0] not in {'what','who'} or low[1] not in {'is','are'}):return None
-    # The offsets of a valid pending nominal locate its source occurrence;
-    # they do not change the entire modifier-bearing operand being asked for.
-    def operand_key(value):
-        if isinstance(value,Atom):
-            fields=pending_semantic_roles(value)
-            return ('atom',value.predicate,tuple((role,operand_key(child)) for role,child in
-                    (fields if fields is not None else value.roles)))
-        if isinstance(value,Form):
-            return ('form',value.op,tuple(operand_key(child) for child in value.args),value.var,operand_key(value.domain))
-        return value
     def query_operand(value,path=()):
         if isinstance(value,Atom):
             pending=pending_semantic_roles(value) is not None
@@ -2835,7 +2886,7 @@ def active_passive_question(g,words,text):
                 decoded[cache]=(parsed,tuple(trial.interpretation_refs)) if not free_vars(parsed) else None
             except Gap:decoded[cache]=None
         parsed=decoded[cache]
-        if parsed is None or operand_key(parsed[0])!=operand_key(value):continue
+        if parsed is None or _owned_operand_key(parsed[0])!=_owned_operand_key(value):continue
         content=atom('unresolved_action',surface=surface,**{**roles,role:Var('answer','any' if role=='patient' else 'meaning')})
         content=query_operand(content)
         # Each binding carries the actual full owner. This also permits all

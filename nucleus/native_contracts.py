@@ -20,7 +20,13 @@ BUILTIN_ROLES = {
     'count': frozenset(('subject', 'object', 'count')),
     # A standalone source quote owns a proposition without naming a speaker.
     'quotation': frozenset(('content',)),
+    'computation_value': frozenset(('expression', 'value')),
 }
+
+# Computation already has native typed operators. Expose the same contract to
+# construction/diagnostics rather than treating their goals as unknown facts.
+from .computation import BINARY_OPERATIONS
+BUILTIN_ROLES.update({'compute:'+op:frozenset(('left','right')) for op in BINARY_OPERATIONS})
 
 
 def operator_shape(world, node):

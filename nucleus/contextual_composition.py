@@ -195,6 +195,38 @@ def compose_context(world,text,group,groups,inventory,*,limit=16,native_unificat
     return group,info
 
 
+def prevalence_candidate(world,node,tokens,*,selected=None):
+    """M83's existing single-frequency-qualifier interpretation contract.
+
+    `selected` is the source-owned token set when available. Other callers
+    must supply an exact owned positive native occurrence. No new head or
+    lexical equivalence is inferred from arbitrary unknown modifiers.
+    """
+    if not isinstance(node,Atom) or node.predicate!='isa':return None
+    r=dict(node.roles);kind=r.get('kind');subject=r.get('subject')
+    if not all(isinstance(v,Ref) and v.sort=='kind' for v in (kind,subject)):return None
+    low=[str(t).casefold() for t in tokens]
+    spec=shape(world.seed,kind.name)
+    if not spec or spec['blocked'] or len(spec['modifiers'])!=1:return None
+    qualifier=spec['modifiers'][0]
+    if qualifier not in world.seed.get('example_qualifiers',{}):return None
+    head=Ref(spec['head'],'kind')
+    if world.compatibility(head,'artifact') is not True:return None
+    words=kind.name.split();matches=[j for j in range(1,len(low)-len(words)+1) if low[j:j+len(words)]==words and low[j-1] in {'a','an'}]
+    if len(matches)!=1:return None
+    j=matches[0];span=tokens[j:j+len(words)]
+    if selected is not None and any((t.start,t.end) not in selected for t in span):return None
+    q=atom('isa',subject=subject,kind=head)
+    if not constraints(world,q) or world.compatibility(subject,head.name) is False:return None
+    return q,qualifier,(span[0].start,span[-1].end)
+
+
+def prevalence_surface_open(world,text,tokens):
+    """The original M83 exclusions apply equally to a scoped occurrence."""
+    low={str(t).casefold() for t in tokens}
+    return text.rstrip().endswith(('?','!')) or bool(low&(set(world.seed['modal_forms'])|set(world.seed['non_head_modifiers'])|{'if','unless','when','while','although','though','or','not','never','no','according','possibly','maybe','perhaps'}))
+
+
 def prevalence_projection(world,text,group,*,limit=16):
     """Reuse the native example-frequency sense in an owned category phrase.
 
@@ -204,30 +236,15 @@ def prevalence_projection(world,text,group,*,limit=16):
     a provisional source interpretation, not a new lexical/taxonomy lesson.
     """
     if world.chronological or not group or len(group)>limit or any(c.occurrence or c.scope_open or not c.lexical for c in group):return group,[]
-    ts=Grounder(world).tokens(text);low=[str(t).casefold() for t in ts]
-    if text.rstrip().endswith(('?','!')) or set(low)&(set(world.seed['modal_forms'])|set(world.seed['non_head_modifiers'])|{'if','unless','when','while','although','though','or','not','never','no','according','possibly','maybe','perhaps'}):return group,[]
+    ts=Grounder(world).tokens(text)
+    if prevalence_surface_open(world,text,ts):return group,[]
     out=[];receipts=[]
     for c in group:
         additions=[];spans=[]
         for n in positive(c.node):
-            if not isinstance(n,Atom) or n.predicate!='isa':continue
-            r=dict(n.roles);kind=r.get('kind');subject=r.get('subject')
-            if not isinstance(kind,Ref) or not isinstance(subject,Ref):continue
-            spec=shape(world.seed,kind.name)
-            if not spec or spec['blocked'] or len(spec['modifiers'])!=1:continue
-            qualifier=spec['modifiers'][0]
-            if qualifier not in world.seed.get('example_qualifiers',{}):continue
-            head=Ref(spec['head'],'kind')
-            # Frequency-of-example is a native sense; restrict this transfer
-            # to artifacts to avoid mass nouns, lexicalized biological names,
-            # etc. The qualifier itself remains unresolved, not a proved count.
-            if world.compatibility(head,'artifact') is not True:continue
-            words=kind.name.split();matches=[j for j in range(1,len(low)-len(words)+1) if low[j:j+len(words)]==words and low[j-1] in {'a','an'}]
-            if len(matches)!=1:continue
-            j=matches[0];span=ts[j:j+len(words)]
-            if any((t.start,t.end) not in c.selected for t in span):continue
-            q=atom('isa',subject=subject,kind=head)
-            if not constraints(world,q) or world.compatibility(subject,head.name) is False:continue
-            additions.append(q);spans.append((span[0].start,span[-1].end));receipts.append({'meaning':encode(q),'qualifier':qualifier,'status':'provisional_prevalence_restriction','span':spans[-1]})
+            candidate=prevalence_candidate(world,n,ts,selected=c.selected)
+            if candidate is None:continue
+            q,qualifier,span=candidate
+            additions.append(q);spans.append(span);receipts.append({'meaning':encode(q),'qualifier':qualifier,'status':'provisional_prevalence_restriction','span':span})
         out.append(replace(c,node=Form('and',(c.node,*additions)),deferred=tuple(dict.fromkeys((*c.deferred,*spans)))) if additions else c)
     return tuple(out),receipts

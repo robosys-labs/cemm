@@ -52,6 +52,7 @@ def _document_prefix(document,source_scope=None):
         basis=document.get('reply_context_basis')
         if basis is not None and basis!=_reply_source_basis(document):raise Gap('invalid_chat_reply_migration')
         return _conversation_prefix(source_scope)+(basis or digest(document))+':'
+    if 'reply_to' in document:return 'reading:'+digest(document)+':'
     return 'reading:'+sha256((document['id']+'\0'+document['text']).encode()).hexdigest()+':'
 
 
@@ -63,7 +64,7 @@ def _document_units(documents):
     """
     if not isinstance(documents,list):raise Gap('document_budget')
     for doc in documents:
-        if not isinstance(doc,dict) or set(doc) not in ({'id','text'},{'id','text','speaker','addressee'},
+        if not isinstance(doc,dict) or set(doc) not in ({'id','text'},{'id','text','reply_to'},{'id','text','speaker','addressee'},
                                                        {'id','text','speaker','addressee','reply_to'},
                                                        {'id','text','speaker','addressee','reply_to','reply_context_basis'}):
             raise Gap('invalid_document')
@@ -278,6 +279,55 @@ def _discover_definitions(units,sources,prior,budget):
     return {'sources':tuple(checked),'rows':rows},scanned
 
 
+def _compile_spatial_aliases(world, rows, owners, blocked):
+    """Bind explicit, previously unknown connector labels to existing spatial contracts.
+
+    The ordinary property-shaped declaration is lexically ambiguous until its
+    target is resolved. Reuse the same owned definition record, local lexicon
+    and replay lifecycle, not a new relation or a global synonym table.
+    Only a unique direct binding is licensed; alternatives, unresolved denials,
+    or collisions with another lexical family stay open. No new geometry.
+    """
+    from .external_learning import _definition_record
+    from .spatial_frontier import spatial_surfaces
+    base=spatial_surfaces(world)
+    groups={}
+    for row in rows:groups.setdefault(row['pair'][0],[]).append(row)
+    accepted=[];owned={}
+    for surface,members in sorted(groups.items()):
+        # Keep existing senses, including reviewed properties/actions/kinds,
+        # distinct. This first bounded path introduces only an unknown label.
+        if (surface in base or surface in world.forms or surface in world.seed['properties']
+                or surface in world.seed['kinds'] or surface in world.seed.get('nominal_modifiers',{})
+                or surface in world.seed.get('nominal_participant_markers',{})
+                or surface in world.seed.get('direction_surfaces',{})
+                or surface in world.seed.get('spatial_locative_surfaces',())
+                or surface in world.learned_forms or surface in world.learned_kinds):
+            reason='spatial_definition_existing_sense'
+        elif any(row['pair'][1] not in base for row in members):
+            reason='spatial_definition_target_open'
+        else:
+            denied={base[row['pair'][1]] for row in members if not row['positive']}
+            choices={base[row['pair'][1]] for row in members if row['positive']}-denied
+            reason=None if len(choices)==1 else ('conflicting_source_definitions' if choices else 'denied_source_definition')
+        if reason:
+            blocked.extend({'source':row['source'],'text':row['text'],'reason':reason} for row in members)
+            continue
+        mode,value=next(iter(choices))
+        matching=[row for row in members if row['positive'] and base[row['pair'][1]]==(mode,value)]
+        selected=matching[0];portable={k:selected[k] for k in ('text','external_source')}
+        key=_definition_record(portable,kind='property')['id']
+        table='spatial_relation_surfaces' if mode=='order' else 'topology_surfaces'
+        world.seed[table][surface]=value
+        # Reuse the existing surface-to-definition provenance map. This does
+        # not add the surface to the action form table.
+        world.learned_forms[surface]=key
+        owned[key]={**owners[key],'definition_kind':'spatial_relation','binding':{'family':mode,'value':value},
+                    'equivalent_sources':[row['source'] for row in matching],'depends_on':None}
+        accepted.append(portable)
+    return accepted,owned
+
+
 def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,prior=None,context=None):
     """Reuse the existing compiler on one coherent set of owned declarations."""
     from .external_learning import _action_definition,_reading_definition,_definition_record
@@ -314,12 +364,18 @@ def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,p
         definitions.append(portable);owners[declaration['id']]={**declaration,'source':row['source'],'source_scope':source_scope,
             'equivalent_sources':[member['source'] for member in members],
             'owner':{'source':row['source'],'context':({'source':owner['source'],'root':encode(owner['root'])} if owner else None),'decoded':True}}
-    property_definitions=[]
+    # Route direct, unambiguous relation definitions out of the property
+    # compiler. Include every competing declaration for the same surface.
+    # The original property-shaped recognition/ownership remains unchanged.
+    spatial_targets=set(engine.base_seed.get('spatial_relation_surfaces',{}))|set(engine.base_seed.get('topology_surfaces',{}))
+    spatial_labels={row['pair'][0] for row in property_rows if row['pair'][1] in spatial_targets}
+    spatial_rows=[];property_definitions=[]
     for row in property_rows:
         if row['pair'][0] in mixed:
             blocked.append({'source':row['source'],'text':row['text'],'reason':'conflicting_source_definitions'});continue
         portable={key:row[key] for key in ('text','external_source')}
-        property_definitions.append(portable)
+        if row['pair'][0] in spatial_labels:spatial_rows.append(row)
+        else:property_definitions.append(portable)
         if not row['positive']:continue
         declaration=_definition_record(portable,kind='property')
         owner=source_owners[row['source']].get('context')
@@ -328,9 +384,9 @@ def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,p
             'owner':{'source':row['source'],'context':({'source':owner['source'],'root':encode(owner['root'])} if owner else None),'decoded':True}}
     reviewed=engine._reading_property_knowledge()
     reviewed_knowledge=engine._reading_lexical_knowledge()
-    basis=digest([engine.base_digest,definitions,property_definitions,declarations,reviewed,reviewed_knowledge,source_scope,context])
+    basis=digest([engine.base_digest,definitions,property_definitions,spatial_rows,declarations,reviewed,reviewed_knowledge,source_scope,context])
     if prior and prior['basis']==basis:
-        return {**prior,'blocked':blocked}
+        return {**prior,'blocked':[*blocked,*prior.get('spatial_blocked',())]}
     lexicon,accepted,omitted=_source_world(engine,definitions,strict=False,
         property_definitions=property_definitions,reviewed_properties=reviewed,reviewed_knowledge=reviewed_knowledge,
         action_declarations=declarations)
@@ -349,12 +405,16 @@ def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,p
             previous=getattr(lexicon,'reading_reviewed_action_overrides',{}).get(row['surface'])
             if previous:row['reviewed_prior']=deepcopy(previous)
         row['depends_on']=dependency if dependency!=row['id'] else None
+    spatial_blocked=[]
+    spatial_accepted,spatial_owned=_compile_spatial_aliases(lexicon,spatial_rows,owners,spatial_blocked)
+    blocked.extend(spatial_blocked)
+    accepted.extend(spatial_accepted);owned.update(spatial_owned)
     lexicon.reading_definitions=owned
     lexicon.reading_action_declarations=declarations
     return {'basis':basis,'interpretation_basis':digest([accepted,declarations,
                 getattr(lexicon,'property_lessons',{}),getattr(lexicon,'reading_reviewed_properties',{}),
                 getattr(lexicon,'reading_reviewed_knowledge',{})]),'world':lexicon,
-            'accepted':accepted,'owned':owned,'omitted':omitted,'blocked':blocked}
+            'accepted':accepted,'owned':owned,'omitted':omitted,'blocked':blocked,'spatial_blocked':spatial_blocked}
 
 
 def _definition_view(engine,bundle,discovery,prior=None,source_scope=None,source_owners=None):
@@ -433,6 +493,10 @@ def _changed_lexical_documents(before,after,documents,memory=None,sources=()):
             (old.learned_kinds,new.learned_kinds),(old.learned_modifiers,new.learned_modifiers),
             (old.seed['kinds'],new.seed['kinds']),
             (old.seed.get('nominal_modifiers',{}),new.seed.get('nominal_modifiers',{})),
+            (old.seed.get('predicate_phrases',{}),new.seed.get('predicate_phrases',{})),
+            (old.seed.get('predicate_expressions',{}),new.seed.get('predicate_expressions',{})),
+            (old.seed.get('spatial_relation_surfaces',{}),new.seed.get('spatial_relation_surfaces',{})),
+            (old.seed.get('topology_surfaces',{}),new.seed.get('topology_surfaces',{})),
             (old.seed['properties'],new.seed['properties']),
             (getattr(old,'property_lessons',{}),getattr(new,'property_lessons',{})),
             (old.reading_action_declarations,new.reading_action_declarations)):
@@ -622,8 +686,15 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
     def blank(view):
         from .attention_queue import ActiveAttention
         memory=view['world'].fork()
-        for i,p in enumerate(bundle['evidence'],1):_checked_process(engine,memory,_row(engine,p,i))
-        memory.prose_sources={row['source']:_source_record(row['external_source']) for row in view['all_owned'].values()}
+        # Retain the original approved source address for replayed portable
+        # evidence. Its local trace IDs are regenerated, never imported.
+        approved={}
+        for i,p in enumerate(bundle['evidence'],1):
+            row=_row(engine,p,i)
+            _checked_process(engine,memory,row)
+            approved[row['id']]=_source_record({**p['external_source'],
+                'text':p['text'],'evidence_kind':p['kind'],'projected':p['projected']})
+        memory.prose_sources={**approved,**{row['source']:_source_record(row['external_source']) for row in view['all_owned'].values()}}
         memory.diagnostics=False;memory.active_reading=True
         memory.conversational_reading=conversation
         if conversation:memory.reading_document_prefix=_conversation_prefix(source_scope)
@@ -892,11 +963,15 @@ def _publish(engine,documents,source_scope,prior,result,cache,correction=None):
     return result
 
 
-def read_prose(engine,documents=(),*,source_scope=None,unit_budget=128):
+def read_prose(engine,documents=(),*,source_scope=None,unit_budget=128,_reply_to=None):
     _ready(engine)
     if engine.chronological:raise Gap('active_understanding_descriptive_only')
     documents=list(documents) if isinstance(documents,(list,tuple)) else documents
     document_units(documents);prior={}
+    if _reply_to is not None:
+        if len(documents)!=1:raise Gap('reading_reply_requires_single_document')
+        documents=[{**documents[0],'reply_to':deepcopy(_reply_to)}]
+        _document_units(documents)
     if source_scope is not None:
         prior=_scope(engine,source_scope,mode='ordinary_reading')
         merged={d['id']:d for d in prior.get('documents',[])}

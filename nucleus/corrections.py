@@ -82,7 +82,7 @@ def _decode(world,text,input_id,step,*,speaker=None,addressee=None,diagnostics=F
     # Match Engine._process's explicit source envelope. Current-world actors
     # belong to its last turn and cannot resolve this turn's I/you references.
     for field,name in (('speaker',speaker),('addressee',addressee)):
-        setattr(trial,field,trial.introduce(name,'person',named=True,attributed=True,text=text) if name else None)
+        setattr(trial,field,trial.introduce(name,trial.attribution_kind(name),named=True,attributed=True,text=text) if name else None)
     trial.__dict__.pop('reading_reply_context',None)
     if reply_context is not None:
         from .clarification import apply_reading_reply_context

@@ -32,12 +32,22 @@ def reading_source_binders(root,address):
 def _reading_reply_topic(kind,value,*,variables=()):
     if kind=='reading_category':
         return ('subject',value) if isinstance(value,Ref) and value.sort=='kind' else None
-    if kind not in {'reading_property','reading_relationship'}:return None
-    from .concepts import guarded_action_view, open_description_parts
-    view=guarded_action_view(value,instances=True)
-    parts=view['action'] if view is not None else open_description_parts(value,variables=bool(variables))
-    if parts is None:return None
-    roles=parts[1];role='subject' if 'subject' in roles else 'patient'
+    if kind=='reading_structure':
+        # An open predicate may already own its controller. Whole-source
+        # strings, branches and competing matrices supply no such identity.
+        if not isinstance(value,Atom) or value.predicate!='unresolved_fragment':return None
+        roles=dict(value.roles)
+        if (not str(roles.get('reason','')).startswith('predicate_open:')
+                or 'subject' not in roles
+                or not set(roles)<={'subject','surface','reason','start','end'}):return None
+        role='subject'
+    else:
+        if kind not in {'reading_property','reading_relationship'}:return None
+        from .concepts import guarded_action_view, open_description_parts
+        view=guarded_action_view(value,instances=True)
+        parts=view['action'] if view is not None else open_description_parts(value,variables=bool(variables))
+        if parts is None:return None
+        roles=parts[1];role='subject' if 'subject' in roles else 'patient'
     owner=roles.get(role)
     from .reasoning import free_vars
     if free_vars(value)-set(variables):return None
@@ -60,7 +70,7 @@ def _reading_reply_scopes(root,address):
         if isinstance(node,Form) and type(key) is int:
             if node.op=='and' and node.var is None:pass
             elif key==0 and len(node.args)==1 and node.op in {
-                    'forall','exists','not','past','possible','capable','permitted','obligatory','necessary',
+                    'forall','exists','not','past','future','ongoing','possible','capable','permitted','obligatory','necessary',
                     'possibility','capability','permission','obligation','necessity'}:
                 scopes.append(node)
             else:return None
@@ -118,6 +128,9 @@ def _reading_topic_current(world,context):
             matches=[current_binders[index][1].var for index,(_,binder) in enumerate(binders) if binder.var==wanted]
             if len(matches)!=1 or found!=matches[0] or found.sort!=wanted.sort:return None
         elif wanted!=found:return None
+        if 'label' in context['topic']:
+            entity=world.entities.get(wanted)
+            if entity is None or entity.label!=context['topic']['label']:return None
         checked=active_occurrence_dependencies(world,owner['source'],record,tuple(owner['address']),
                                               (record['trace'],),world.step)
         return checked[0] if checked is not None else None
@@ -142,13 +155,45 @@ def reading_reply_operand(world):
     return owner
 
 
+def reading_reply_reference_length(world,words):
+    """Match only the selected pronoun or an exact retained participant label.
+
+    A question may identify one of several same-named participants. That
+    receipt, not cross-document name similarity, licenses the reference.
+    The durable label also prevents an orphaned explicit reply from silently
+    introducing a replacement participant after its original is withdrawn.
+    """
+    context=getattr(world,'reading_reply_context',None)
+    if not context or not context.get('topic',{}).get('source_owner') or not words:return None
+    low=[str(word).casefold() for word in words]
+    if low[0] in {'it','they','them','he','she','him','her'}:return 1
+    # Chat already shares its participant domain. Keep explicit full clauses
+    # (including source corrections) on that ordinary resolver; they are not
+    # elliptical answers inheriting a prior clause's force.
+    if getattr(world,'conversational_reading',False):return None
+    topic=context['topic'];owner=decode(topic['value'])
+    label=topic.get('label')
+    if label is None and isinstance(owner,Ref) and owner.sort=='kind':label=owner.name
+    if not label:return None
+    parts=label.casefold().split()
+    if low[0]=='the' and low[1:len(parts)+1]==parts:return len(parts)+1
+    # An explicitly named kind starts an ordinary independent clause. Only
+    # a definite description or a selected individual name resumes this
+    # topic; otherwise a scope-changing correction could be silently wrapped.
+    if isinstance(owner,Ref) and owner.sort!='kind' and low[:len(parts)]==parts:return len(parts)
+    return None
+
+
 def _reading_wrapped(root,address,node):
     scopes=_reading_reply_scopes(root,address)
     if scopes is None:raise ValueError('reply_context')
-    # An explicit past predicate may repeat the selected source's innermost
-    # past marker. It names that same retained time scope, not a second past.
-    if (scopes and isinstance(scopes[-1],Form) and scopes[-1].op=='past'
-            and isinstance(node,Form) and node.op=='past' and len(node.args)==1
+    # An explicit aspect may repeat the selected source's innermost marker.
+    # Negation and modal operators do not establish that same time identity;
+    # their nesting is retained even when the operator names happen to match.
+    if (scopes and isinstance(scopes[-1],Form) and scopes[-1].var is None
+            and scopes[-1].op in {'past','future','ongoing'}
+            and scopes[-1].domain is None and isinstance(node,Form)
+            and node.op==scopes[-1].op and len(node.args)==1
             and node.var is None and node.domain is None):node=node.args[0]
     for scope in reversed(scopes):
         node=(Form(scope.op,(node,),scope.var,scope.domain) if isinstance(scope,Form) else
@@ -189,8 +234,11 @@ def validate_reading_reply_context(context):
         if context['kind']!='reading_category' and topic is None:raise ValueError('reply_context')
         if topic is not None:
             if (not isinstance(topic,dict) or not {'role','value'}<=set(topic)
-                    or not set(topic)<={'role','value','introduction','source_owner'}
+                    or not set(topic)<={'role','value','introduction','source_owner','label'}
                     or (topic['role'],decode(topic['value']))!=selected):raise ValueError('reply_context')
+            if 'label' in topic and (not isinstance(selected[1],Ref) or selected[1].sort=='kind'
+                    or not isinstance(topic['label'],str) or not 0<len(topic['label'])<=4096):
+                raise ValueError('reply_context')
             introduction=topic.get('introduction')
             if not isinstance(selected[1],Ref):
                 if root is None or introduction is not None:raise ValueError('reply_context')
@@ -213,7 +261,7 @@ def validate_reading_reply_context(context):
     return context
 
 
-def reading_reply_context(world,target):
+def reading_reply_context(world,target,*,source_owned=False):
     """Capture the selected native topic and its exact source context owner."""
     record=getattr(world,'active_roots',{}).get(target['source'],{})
     root=record.get('root')
@@ -230,11 +278,15 @@ def reading_reply_context(world,target):
             isinstance(scope,Form) and scope.op=='past' or
             isinstance(scope,Atom) and scope.predicate=='qualified'
                 and set(dict(scope.roles))!={'content','occurrence'} for scope in scopes)
-        if not isinstance(owner,Ref) or temporal_owner:
+        # Existing simple chat references already share a conversation's
+        # native participant domain. An explicit prose continuation and a
+        # newly owned structure topic must instead carry their exact source
+        # dependency; bound/structured/time-owned chat topics keep theirs.
+        if source_owned or target['kind']=='reading_structure' or not isinstance(owner,Ref) or temporal_owner:
             from .situations import native_at
             try:
                 if native_at(root,target['address'])!=decode(target['value']):return None
-                if _reading_reply_scopes(root,target['address']) is None:return None
+                if scopes is None:return None
             except (KeyError,IndexError,TypeError):return None
             topic['source_owner']={'source':target['source'],'root':encode(root),'address':[*target['address'],role]}
         if isinstance(owner,Ref) and owner.sort!='kind':
@@ -242,6 +294,7 @@ def reading_reply_context(world,target):
             trace=world.traces.get(entity.introduction) if entity is not None else None
             if trace is None:return None
             topic['introduction']={'source':trace.input_id,'trace':entity.introduction}
+            topic['label']=entity.label
         context['topic']=topic
     root=record.get('root');fields=dict(root.roles) if isinstance(root,Atom) else {}
     if isinstance(root,Atom) and root.predicate=='unresolved_fragment' and fields.get('reason')=='descriptive_context_open':

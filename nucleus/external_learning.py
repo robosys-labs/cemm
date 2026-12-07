@@ -387,11 +387,30 @@ def _checked_process(engine,world,row):
 def _action_definition(text):
     """Explicit equivalence, not paraphrase inference or a new action schema."""
     from .language import ARTICLE,BE,HAVE,AUX,PRONOUN,FUNCTION_WORDS
+    # An explicitly introduced generic argument is a parameter, not an
+    # indefinite witness or a category restriction. The RHS must refer to
+    # that parameter; the typed compiler below the source boundary validates
+    # the complete expression. Unsupported templates remain pending.
+    parameterized=re.fullmatch(r'\s*(?:to )?([a-z]+(?: [a-z]+){0,2}) something means to ([a-z]+(?: [a-z]+){1,6})\s*[.!]?\s*',text.casefold())
+    if parameterized:
+        surface,known=parameterized.groups();rhs=known.split()
+        reserved=ARTICLE|BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|{'not','never','always','can','must','may'}
+        forbidden={'never','and','or','if','unless','then','until'}
+        if (surface.split()[0] not in reserved and not set(surface.split()) & (forbidden|{'not'})
+                and rhs.count('it')==1 and rhs[0] not in reserved and not set(rhs) & forbidden):
+            return surface,known,'something'
+        return None
     match=re.fullmatch(r'\s*(?:to )?([a-z]+(?: [a-z]+){0,2}) means to ([a-z]+(?: [a-z]+){0,2}?)(?: (a|an) ([a-z]+(?: [a-z]+){0,2}))?\s*[.!]?\s*',text.casefold())
     if not match:return None
     surface,known,article,obj=match.groups()
     reserved=ARTICLE|BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|{'not','never','always','can','must','may'}
-    if surface==known or surface.split()[0] in reserved or known.split()[0] in reserved or set(surface.split()+known.split()) & {'not','never','and','or','if','unless','then','until'}:return None
+    # The explicit RHS may contain a signed state complement. The native
+    # compiler, not this surface recognizer, validates its state operation.
+    # No scope/negation is accepted on the declared surface itself.
+    rhs=known.split();signed=len(rhs)==3 and rhs[1]=='not' and not obj
+    forbidden={'not','never','and','or','if','unless','then','until'}
+    if (surface==known or surface.split()[0] in reserved or known.split()[0] in reserved
+            or set(surface.split()) & forbidden or set(rhs) & (forbidden-({'not'} if signed else set()))):return None
     if obj and ' ' in surface:return None # do not generalize scoped phrase morphology
     return surface,known,article+' '+obj if obj else None
 
@@ -548,6 +567,36 @@ def _definition_record(portable,*,kind='action',negative=False):
 def _portable_definition(row):return {k:row[k] for k in ('text','external_source')}
 
 
+def _shadow_source_action_bindings(seed,declarations,*,denied=()):
+    """Reserve explicitly owned surface families in a disposable lexicon.
+
+    Native frame contracts remain available. Only their colliding language
+    bindings are hidden, so the ordinary strict definition closure can install
+    a source-owned meaning. Conflicting or pending declarations cannot silently
+    reuse the old sense. The caller never applies this mask to the live seed.
+    """
+    from .acquisition import regular_forms
+    surfaces={surface for surface,rows in (declarations or {}).items()
+              if any(row['positive'] for row in rows)
+              and surface not in seed['kinds'] and surface not in seed['properties']}
+    surfaces.update(denied)
+    forms={form for surface in surfaces if ' ' not in surface
+           for form,_ in regular_forms(surface)}
+    for spec in seed['frames'].values():spec['forms']=[form for form in spec['forms'] if form not in forms]
+    for field in ('completed_forms','imperative_aliases'):
+        if field in seed:seed[field]=[form for form in seed[field] if form not in forms]
+    for field in ('action_role_domains','surface_alternatives','predicate_expressions',*seed.get('learnable_lexical_tables',())):
+        for form in forms:seed.get(field,{}).pop(form,None)
+    for spec in seed.get('complement_operators',{}).values():
+        spec['forms']=[form for form in spec['forms'] if form not in forms]
+    # A whole phrase declaration owns that exact phrase, without generating
+    # English inflections for it. Dependent phrase shortcuts must not silently
+    # borrow a different native meaning through a newly shadowed target.
+    phrases=seed.get('predicate_phrases',{})
+    for phrase,target in tuple(phrases.items()):
+        if phrase in surfaces or target in forms:del phrases[phrase]
+
+
 def _source_world(engine,definitions=None,*,strict=False,property_definitions=(),reviewed_properties=(),reviewed_knowledge=None,action_declarations=None):
     """Rebuild a source lexicon using the same journal definition closure.
 
@@ -561,7 +610,7 @@ def _source_world(engine,definitions=None,*,strict=False,property_definitions=()
     if definitions is None:definitions=[_portable_definition(r) for r in engine.definitions.values() if r.get('external_source')]
     if not isinstance(definitions,list) or len(definitions)>64:raise Gap('definition_budget')
     if not isinstance(property_definitions,(list,tuple)) or len(property_definitions)>2048:raise Gap('definition_budget')
-    if not definitions and not property_definitions and not reviewed_properties and not any((reviewed_knowledge or {}).values()):return World(seed=deepcopy(engine.base_seed)),[],[]
+    if not definitions and not property_definitions and not reviewed_properties and not action_declarations and not any((reviewed_knowledge or {}).values()):return World(seed=deepcopy(engine.base_seed)),[],[]
     accepted=[];omitted=[];pending=[_definition_record(p) for p in definitions]
     if len({r['surface'] for r in pending})!=len(pending):raise Gap('conflicting_source_definitions')
     with Engine(seed=engine.base_seed,diagnostics=False) as scratch:
@@ -614,7 +663,18 @@ def _source_world(engine,definitions=None,*,strict=False,property_definitions=()
         # its original lexical alias is locally shadowed.
         for lesson in frozen.values():
             if 'schema' in lesson:scratch.base_seed['frames'][lesson['frame']]=deepcopy(lesson['schema'])
-        source_rows=tuple(pending);source_ids={row['id'] for row in source_rows};blocked=set()
+        # Base vocabulary is not an irrevocable choice of sense inside an
+        # explicitly owned source. Freeze reviewed meanings first, then hide
+        # colliding base aliases only in this disposable compiler. Portable
+        # acquisition supplies no owned declarations and retains its strict
+        # no-replacement contract.
+        _shadow_source_action_bindings(scratch.base_seed,action_declarations)
+        pending_properties=sorted({_definition_record(p,kind='property',negative=_negative_property_definition(p['text']) is not None)['surface'] for p in property_definitions})
+        source_rows=tuple({**row,'source_owned_expression':True,'expression_pending_properties':pending_properties,
+                           **({'source_owned_phrase':True} if ' ' in row['surface'] else {})}
+                          if any(d['positive'] for d in (action_declarations or {}).get(row['surface'],()))
+                          else row for row in pending)
+        source_ids={row['id'] for row in source_rows};blocked=set();denied_base=set()
         while True:
             # A denial's RHS may become grounded only after source aliases
             # close. Rebuild from the frozen reviewed basis after masking a
@@ -631,7 +691,7 @@ def _source_world(engine,definitions=None,*,strict=False,property_definitions=()
                 for row in pending[:]:
                     try:
                         if row['surface'] in scratch.seed['kinds'] or row['surface'] in scratch.seed['properties']:raise Gap('action_definition_collides_with_grounded_concept')
-                        entries=definition_entries(scratch.seed,scratch.lessons,row)
+                        entries=definition_entries(scratch.seed,scratch.lessons,row,property_lessons=scratch.property_lessons)
                         if entries is None:continue
                         if not entries:raise Gap('action_definition_already_grounded')
                         scratch._apply('definition',row);accepted.append(_portable_definition(row))
@@ -640,27 +700,39 @@ def _source_world(engine,definitions=None,*,strict=False,property_definitions=()
                     pending.remove(row);progress=True
                 if not progress:break
             omitted.extend({'source':row['external_source'],'reason':'definition_target_ungrounded'} for row in pending)
-            challenged=set()
+            challenged=set();challenged_base=set()
+            bindings={form for spec in scratch.seed['frames'].values() for form in spec['forms']}
+            bindings.update(scratch.seed.get('predicate_phrases',{}))
             for surface,records in (action_declarations or {}).items():
                 lesson=scratch.lessons.get(surface)
-                if lesson is None:continue
+                if lesson is None and surface not in bindings:continue
                 for row in records:
                     if row['positive']:continue
                     # Inspect the actual mentioned form, not newly generated
                     # inflections of an already inflected direct lesson.
                     probe={'surface':surface,'known':row['known'],'infinitive':True,'exact':True,
-                           'id':lesson['id'],'text':row['text'],
+                           'id':lesson['id'] if lesson else row['source'],'text':row['text'],'source_owned_expression':True,'expression_pending_properties':pending_properties,
+                           **({'source_owned_phrase':True} if ' ' in surface else {}),
                            **({'definition_object':row['definition_object']} if row['definition_object'] else {})}
-                    try:equivalent=definition_entries(scratch.seed,scratch.lessons,probe)==[]
+                    try:equivalent=definition_entries(scratch.seed,scratch.lessons,probe,property_lessons=scratch.property_lessons)==[]
                     except Gap:equivalent=False
-                    if equivalent:challenged.add(lesson['id'])
+                    if equivalent:
+                        if lesson is None:challenged_base.add(surface)
+                        else:challenged.add(lesson['id'])
             more_reviewed=(challenged & active_reviewed)-shadowed
             more_source=(challenged & source_ids)-blocked
-            if not more_reviewed and not more_source:break
+            more_base=challenged_base-denied_base
+            if not more_reviewed and not more_source and not more_base:break
             # Monotone masks also settle a denial whose newly understood
             # target itself depended on the challenged alias; it cannot
             # reauthenticate the same mapping by oscillating between passes.
             shadowed.update(more_reviewed);blocked.update(more_source)
+            denied_base.update(more_base)
+            # A default surface has no learned-lesson ID. An exact native
+            # equivalence denial still owns its local reading, including when
+            # the RHS only became understandable during this closure pass.
+            # Different or unresolved RHS meanings never establish this mask.
+            _shadow_source_action_bindings(scratch.base_seed,None,denied=more_base)
         property_accepted,property_omitted=_source_property_definitions(scratch,property_definitions,reviewed=reviewed)
         accepted.extend(property_accepted);omitted.extend(property_omitted)
         if strict and omitted:raise Gap('external_action_definition_not_revalidated',{'omitted':omitted})

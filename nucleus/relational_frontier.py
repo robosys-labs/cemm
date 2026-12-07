@@ -91,6 +91,27 @@ def _number_evidence(token_rows,label,unit):
     return out
 
 
+def regular_kind_inflection(world,value,registered):
+    """The M84 bounded productive whole-label morphology contract."""
+    if not isinstance(value,Ref) or value.sort!='kind' or value.name in registered:return None
+    words=value.name.split()
+    if len(words)<2:return None
+    head=words[-1];stem=Grounder(world).singular(head)
+    if head in registered or stem in registered or head in world.forms or stem in world.forms or stem==head or head!=stem+'s' or len(stem)<4 or head.endswith(('ss','us','is','ies','ses','xes','zes','ches','shes','ics')):return None
+    if any(not w.isalpha() or w in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN or w in world.seed['non_head_modifiers'] for w in words):return None
+    return Ref(' '.join(words[:-1]+[stem]),'kind')
+
+
+def nominal_number_span(tokens,value):
+    """An exact, unmarked lower-case nominal occurrence (M84)."""
+    words=value.name.split();low=[str(t).casefold() for t in tokens]
+    matches=[j for j in range(len(tokens)-len(words)+1) if low[j:j+len(words)]==words]
+    if len(matches)!=1:return None
+    j=matches[0]
+    if j and low[j-1] in ARTICLE or any(str(t)!=str(t).casefold() for t in tokens[j:j+len(words)]):return None
+    return (tokens[j].start,tokens[j+len(words)-1].end)
+
+
 def refine_identities(world,groups,rows,*,limit=128):
     """Project provisional singular *kind* handles, not concrete witnesses.
 
@@ -114,23 +135,143 @@ def refine_identities(world,groups,rows,*,limit=128):
         if selected!={(t.start,t.end) for t in ts}:continue
         additions=[];deferred=[]
         for role,value in n.roles:
-            if role not in spec['concept_roles'] or not isinstance(value,Ref) or value.sort!='kind' or value.name in registered:continue
-            words=value.name.split();head=words[-1];stem=g.singular(head)
-            # Known/exact names, plural-only words with recognized stems,
-            # irregular and ambiguous orthographic endings stay untouched.
-            if len(words)<2 or head in registered or stem in registered or head in world.forms or stem in world.forms or stem==head or head!=stem+'s' or len(stem)<4 or head.endswith(('ss','us','is','ies','ses','xes','zes','ches','shes','ics')):continue
-            if any(not w.isalpha() or w in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN or w in world.seed['non_head_modifiers'] for w in words):continue
-            matches=[j for j in range(len(ts)-len(words)+1) if low[j:j+len(words)]==words]
-            if len(matches)!=1:continue
-            j=matches[0];span=(ts[j].start,ts[j+len(words)-1].end)
-            if j and low[j-1] in ARTICLE or any(str(t)!=str(t).casefold() for t in ts[j:j+len(words)]):continue
+            if role not in spec['concept_roles']:continue
+            identity=regular_kind_inflection(world,value,registered)
+            if identity is None:continue
+            span=nominal_number_span(ts,value)
+            if span is None:continue
             if info['checks']>=limit:return groups,{'checks':info['checks'],'exhausted':True,'hypotheses':[]}
             info['checks']+=1;evidence=_number_evidence(token_rows,value.name,i)
             if not evidence:continue
-            identity=Ref(' '.join(words[:-1]+[stem]),'kind');q=atom(n.predicate,**{**dict(n.roles),role:identity})
+            q=atom(n.predicate,**{**dict(n.roles),role:identity})
             if not constraints(world,q):continue
             additions.append(q);deferred.append(span)
             receipts.append({'unit':i,'role':role,'original':encode(value),'hypothesis':encode(identity),'meaning':encode(q),'source_span':span,'evidence':evidence,'status':'provisional_inflection','closed':False})
         if additions:
             out[i]=tuple(replace(c,node=Form('and',(c.node,*additions)),deferred=tuple(dict.fromkeys((*c.deferred,*deferred))),anchors=mention_refs(c)) for c in group)
     return out,info
+
+
+def active_number_rows(world,at,*,limit=128):
+    """Activate M84's existing grammatical identity preference in the native view.
+
+    A grammar cue supplies number, not the truth of its action. The direct
+    stative source relationship, the independent cue and the exact identities
+    remain dependencies; never mutate the original root, taxonomy or lexicon.
+    Use only current native cue ownership, not words found in quotes or forks.
+    """
+    from .situations import (active_constituents, portable_occurrence,
+                             occurrence_guards_at, current_context_requirement)
+    if world.chronological or at!=world.step:return ()
+    roots=getattr(world,'active_roots',{});g=Grounder(world)
+    if not 2<=len(roots)<=32:return ()
+    # Do not build a second source view for passages with no potential
+    # M84 stative whole-label inflection. Most active queries exit here.
+    def possible_matrix(record):
+        n=record.get('root');spec=world.seed['frames'].get(n.predicate,{}) if isinstance(n,Atom) else {}
+        return (spec.get('stative') and not spec.get('effects') and any(
+            role in spec.get('concept_roles',()) and isinstance(value,Ref) and value.sort=='kind'
+            and ' ' in value.name and value.name.endswith('s') for role,value in n.roles))
+    if not any(possible_matrix(r) for r in roots.values()):return ()
+    sources=[];token_rows=[];owned={};denied=set()
+    for source,record in roots.items():
+        trace=record.get('trace')
+        if (record.get('occurrence') or trace not in world.traces or world.traces[trace].step>at
+                or not current_context_requirement(world,record.get('context_requirement'))):continue
+        tokens=g.tokens(record['source']);i=len(sources)
+        if len(tokens)>96:continue
+        sources.append((source,record));token_rows.append((i,tokens,[str(t).casefold() for t in tokens]))
+        owned[i]=tuple(active_constituents(world,source,record,at=at))
+        for path,part,deps,preferred,scope in owned[i]:
+            if scope is None and isinstance(part,Form) and part.op=='not' and len(part.args)==1:
+                denied.add(part.args[0])
+    if not sources:return ()
+    for step,node,_ in world.assertions:
+        if step<=at and isinstance(node,Form) and node.op=='not' and len(node.args)==1:
+            denied.add(node.args[0])
+    graph=world.kind_edges(at);registered=set(world.seed['kinds'])|set(world.learned_kinds)|{r.name for r in graph}
+    def cue_address(node,value,cue,path=(),depth=0):
+        if depth>12:return None
+        if isinstance(node,Form):
+            if node.op not in {'and','contrast'}:return None
+            for j,child in enumerate(node.args):
+                found=cue_address(child,value,cue,(*path,j),depth+1)
+                if found is not None:return found
+            return None
+        if not isinstance(node,Atom):return None
+        fields=dict(node.roles)
+        if node.predicate=='qualified' and fields.get('occurrence') is False and set(fields)=={'content','occurrence'}:
+            return cue_address(fields['content'],value,cue,(*path,'content'),depth+1)
+        if node.predicate=='unresolved_fragment' and fields.get('reason')=='native_event_attachment_open':
+            # Keep fronted local context intact; only the lexical number cue
+            # may cross it, and never the action or any spatial assertion.
+            return cue_address(fields.get('content'),value,cue,(*path,'content'),depth+1)
+        if fields.get('subject')!=value:return None
+        if cue=='plural_agreement' and node.predicate=='isa':return path
+        if cue=='reciprocal_subject' and node.predicate=='unresolved_action':
+            marked=fields.get('attachment')
+            if isinstance(marked,Atom) and marked.predicate=='marked_argument':
+                body=dict(marked.roles).get('value')
+                if isinstance(body,Atom) and body.predicate=='unresolved_fragment':
+                    detail=dict(body.roles)
+                    if detail.get('reason')=='reciprocal_domain_open' and detail.get('domain')==value and detail.get('subject')==value:
+                        return (*path,'attachment','value')
+        return None
+    rows=[];checks=0
+    for i,(source,record) in enumerate(sources):
+        # Use the same direct stative description gate as M84. No branch,
+        # quantified, occurrence or context-qualified matrix is weakened.
+        n=record['root'];spec=world.seed['frames'].get(n.predicate,{}) if isinstance(n,Atom) else {}
+        if not spec.get('stative') or not spec.get('concept_roles') or spec.get('effects') or unresolved(n) or free_vars(n) or not constraints(world,n):continue
+        if not portable_occurrence(record,()) or occurrence_guards_at(world,source,record,()):continue
+        if not any(path==() and part==n and not pref and scope is None for path,part,_,pref,scope in owned[i]):continue
+        if n in denied:continue
+        for role,value in n.roles:
+            if role not in spec['concept_roles'] or not isinstance(value,Ref) or value.sort!='kind':continue
+            if regular_kind_inflection(world,value,registered-{value.name}) is None:continue
+            span=nominal_number_span(token_rows[i][1],value)
+            if span is None:continue
+            checks+=1
+            if checks>limit:return ()
+            cues=[]
+            for evidence in _number_evidence(token_rows,value.name,i):
+                j=evidence['unit'];other,rec=sources[j]
+                # The cue must be a native, positive matrix or the exact
+                # retained reciprocal domain, not an unattached text match.
+                for path,part,deps,pref,scope in owned[j]:
+                    if pref or scope is not None:continue
+                    found=cue_address(part,value,evidence['cue'],path)
+                    if found is None or not portable_occurrence(rec,found):continue
+                    if occurrence_guards_at(world,other,rec,found):continue
+                    cues.append({**evidence,'source':other,'address':found,'trace':rec['trace'],'dependencies':deps});break
+            if not cues:continue
+            # An explicitly plural category description is itself a cue,
+            # not evidence that the plural spelling is an atomic label.
+            # Other independent registrations (including a singular-marked
+            # declaration) continue to block productive morphology.
+            local_registered=registered
+            allowed={c['source'] for c in cues if c['cue']=='plural_agreement'}
+            edges=graph.get(value,())
+            def direct_cue_edges(parent,proof):
+                if not any(c['source'] in allowed and any(
+                        part==atom('isa',subject=value,kind=parent) for _,part,_,_,_ in owned[c['unit']])
+                        for c in cues):return False
+                return all(d in world.traces and world.traces[d].input_id in allowed
+                           for d in ((proof,) if isinstance(proof,str) else proof))
+            if (edges and value.name not in world.seed['kinds'] and value.name not in world.learned_kinds
+                    and all(direct_cue_edges(parent,proof) for parent,proof in edges)):
+                local_registered=registered-{value.name}
+            identity=regular_kind_inflection(world,value,local_registered)
+            if identity is None or identity.name in registered:continue
+            if any(isinstance(n,Atom) and n.predicate=='isa'
+                   and dict(n.roles).get('subject') in {value,identity} for n in denied):continue
+            q=atom(n.predicate,**{**dict(n.roles),role:identity})
+            if q in denied or not constraints(world,q):continue
+            # Retain all current evidence; this is preferred source-relative
+            # morphology, not an independent identity or subtype assertion.
+            deps=tuple(dict.fromkeys((record['trace'],*(d for c in cues for d in c['dependencies']))))
+            rows.append((q,deps,'active_grammatical_kind_inflection',{'source':source,'address':(),
+                         'trace':record['trace'],'reference_preferred':True,
+                         'identity_hypothesis':{'original':encode(value),'alternative':encode(identity),
+                            'role':role,'source_span':span,'evidence':cues,'closed':False}}))
+    return tuple(rows)

@@ -75,11 +75,27 @@ def _goal_progress(world, native_goal, answer, sources):
             if not free_vars(value):
                 bound.append({'binding':binding,'grounding':assess_meaning(world,value,
                               exclude_sources=_assertion_sources(answer,binding))})
+    from .goal_dependencies import goal_dependencies
+    dependencies_view=answer.get('goal_dependencies')
+    if dependencies_view is None:
+        dependencies_view=goal_dependencies(world,native_goal,answer)
+    qualified=bool(known and not variables and metric['qualified_grounding'] or
+                   (known or roles) and any(row['grounding']['qualified_grounding'] for row in bound))
+    computation=answer.get('computation',{})
+    intrinsic=bool(computation.get('mode')=='pure_value_goal' and computation.get('status')=='computed'
+                   and native['status'] in {'supported','denied'}
+                   and (answer.get('premise_derivation_valid') or answer.get('proof_verified'))
+                   and not answer.get('dependency_conflicts'))
     return {'native_status':native['status'],'source_dependencies':sorted(dependencies),
             'grounding_excluded_sources':sorted(excluded),
             'grounding':metric,'binding_grounding':bound,'useful':known or roles,
-            'qualified':bool(known and not variables and metric['qualified_grounding'] or
-                             (known or roles) and any(row['grounding']['qualified_grounding'] for row in bound))}
+            'goal_dependencies':dependencies_view,
+            'needs_resolution':bool(dependencies_view['pending']),
+            # A pure value goal can finish without teaching a source fact.
+            # Keep that result separate from source-owned partial-use credit.
+            'intrinsic_goal_result':intrinsic,
+            'inquiry_complete':bool((qualified or intrinsic) and not dependencies_view['pending']),
+            'qualified':qualified}
 
 
 def questions(engine, source_scope, goal=None, *, limit=8, unit_budget=128):
@@ -104,7 +120,13 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
     documents = {row['id']:row for row in collection.get('documents',())} if conversational else {}
     unread=set(getattr(reader,'_reading_pending_sources',()))
     progress=_goal_progress(world,native_goal,answer,catalog)
-    if progress and progress['qualified']:return []
+    qualified=bool(progress and progress['qualified'])
+    pending_goals=(progress or {}).get('goal_dependencies',{}).get('pending',())
+    if progress and progress['inquiry_complete']:return []
+    goal_addresses={}
+    for row in pending_goals:
+        goal_addresses.setdefault(row['source'],[]).append(tuple(row['address']))
+    goal_sources=set(goal_addresses)
     items, seen = [], set();evidence=_Evidence(world);answered_categories=None
 
     def category_already_answered(value):
@@ -143,6 +165,14 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
         return list(dict.fromkeys(t for t in topics if 0<len(t)<=128))
 
     def add(source, address, kind, question, value, metric, **fields):
+        selected=goal_addresses.get(source,())
+        address=tuple(address)
+        related=any(address[:len(path)]==path or path[:len(address)]==address for path in selected)
+        if qualified:
+            # Keep inquiry local to the affected occurrence, including its
+            # unresolved child operands; a sibling in the same raw sentence
+            # is not made relevant merely by sharing its source identifier.
+            if not related:return
         key = (source, tuple(address), kind, digest(encode(value)))
         if key in seen: return
         seen.add(key)
@@ -163,6 +193,7 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                       **({'source_mode':'conversational_reading',
                           'speaker':turn.get('speaker'),'addressee':turn.get('addressee')} if conversational else {}),
                       **({'goal_relevance':source_relevance[source]} if source in source_relevance else {}),
+                      **({'goal_dependency':True} if related else {}),
                       **fields}
         if conversational and kind in {'reading_property','reading_relationship'}:
             from .clarification import reading_reply_context
@@ -214,8 +245,38 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
         return (answer['status']=='supported' and answer.get('premise_derivation_valid')
                 and not answer.get('dependency_conflicts') and source in _assertion_sources(answer))
 
+    relation_needs={}
+    if isinstance(native_goal,Atom) and (answer or {}).get('native_status')=='unknown':
+        fields=dict(native_goal.roles);owner=fields.get('subject')
+        spec=world.seed['frames'].get(native_goal.predicate,{})
+        descriptive=bool(spec.get('stative') or native_goal.predicate in world.seed.get('relations',{}))
+        if descriptive and isinstance(owner,Ref) and len(fields)==2 and sum(isinstance(v,Var) for v in fields.values())==1:
+            attention=world.active_attention
+            for (source,path),target in attention.targets.items():
+                if source not in catalog or source in unread or target['kind']!='native_relation' or target.get('scope') is not None:continue
+                fragment=target['fragment'];parts=dict(fragment.roles)
+                if (parts.get('reason')!='recursive_nominal_attachment_open' or parts.get('subject')!=owner
+                        or target.get('context_guard')!=fragment or not attention._source_current(world,source,path)):continue
+                if not any(isinstance(c,Atom) and dict(c.roles).get('subject')==owner
+                           and len(c.roles)==2 for c in target.get('candidates',())):continue
+                surface=parts.get('surface')
+                if isinstance(surface,str) and surface.strip():relation_needs.setdefault(source,[]).append((path,fragment,surface,owner))
+
+    # Contract-level prerequisites may be absent even when the preferred
+    # classification is already answerable, or the grounding metric knows a
+    # different type. They are owned by the deferred relation, not a generic
+    # category request. Current goal-matching candidate needs likewise rank
+    # ahead of unrelated open operands without asserting those candidates.
+    prerequisites={}
+    for need in pending_goals:
+        if need['reason'] in {'relational_type_prerequisite','guarded_relational_type_prerequisite'}:
+            prerequisites.setdefault(need['source'],[]).append(need)
+    candidate_needs={(need['source'],tuple(need['address'])) for need in pending_goals
+                     if need['reason']=='goal_relation_candidate'}
+
     for source, record in world.active_roots.items():
         if source not in catalog or source in unread: continue
+        if qualified and source not in goal_sources:continue
         root = record['root']
         if goal_refs and not (_references(root) & goal_refs):
             # A class-level condition can explain a goal about one current
@@ -224,6 +285,58 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             source_relevance[source]='native_type' if _references(root)&related_goal_refs else 'unresolved'
         metric = assess_meaning(world, root, exclude_sources=(source,))
         produced = False
+        # An unresolved native attachment can retain a useful operand even
+        # when each individual word is grounded. A role-selection question
+        # about its exact owner should be able to ask how that attachment
+        # relates to the requested role. This is an inquiry, not an alias or
+        # a promotion of a speculative relation into the source facts.
+        for path,fragment,surface,owner in relation_needs.get(source,()):
+            add(source,path,'reading_structure',
+                f'What does the attachment "{surface}" describe about {owner.name}? An ordinary sentence can clarify its relationship to your question.',
+                fragment,metric,central=True,goal_relation_need=True)
+            produced=True
+        for need in pending_goals:
+            if need['source']!=source or need['reason']!='guarded_relation_confirmation':continue
+            fragment=decode(need['value']);candidate=dict(decode(need['candidate']).roles)['content']
+            if isinstance(candidate,Atom) and candidate.predicate=='isa':
+                fields=dict(candidate.roles);subject=fields.get('subject');kind=fields.get('kind')
+                if isinstance(subject,Ref) and isinstance(kind,Ref):
+                    question=f'Does this description mean that {subject.name} is a kind of {kind.name}? An ordinary sentence can clarify the interpretation.'
+                else:question='Does this description mean the proposed relationship? An ordinary sentence can clarify it.'
+            else:question='Does this description mean the proposed relationship? An ordinary sentence can clarify it.'
+            add(source,need['address'],'reading_structure',question,fragment,metric,central=True,goal_relation_need=True,
+                guarded_candidate=need['candidate'])
+            produced=True
+        for need in pending_goals:
+            if need['source']!=source or need['reason']!='descriptive_context_confirmation':continue
+            fragment=decode(need['value']);guard=dict(decode(need['candidate']).roles)['context']
+            surface=dict(guard.roles).get('surface','this context')
+            add(source,need['address'],'reading_structure',
+                f'What does "{surface}" mean for this relationship? Is the description limited to that context? Please clarify in an ordinary sentence.',
+                fragment,metric,central=True,goal_relation_need=True)
+            produced=True
+        for need in pending_goals:
+            if need['source']!=source or need['reason']!='attachment_controller_confirmation':continue
+            fragment=decode(need['value']);fields=dict(fragment.roles);candidate=decode(need['candidate'])
+            controller=dict(candidate.roles).get('subject') if isinstance(candidate,Atom) else None
+            others=[dict(part.roles).get('subject') for role in ('content','alternative')
+                    if isinstance(part:=fields.get(role),Atom) and part!=candidate]
+            surface=fields.get('surface','this description')
+            if isinstance(controller,Ref) and others and all(isinstance(other,Ref) for other in others):
+                question=f'Does "{surface}" describe {controller.name} or '+ ' or '.join(other.name for other in others)+'? Please describe the intended participant in an ordinary sentence.'
+            else:question=f'Which participant does "{surface}" describe? An ordinary sentence can clarify the relationship.'
+            add(source,need['address'],'reading_structure',question,fragment,metric,central=True,goal_relation_need=True)
+            produced=True
+        for need in prerequisites.get(source,()):
+            value=decode(need['value']);address=need['address'];expected=need['expected']
+            add(source,address,'reading_category',
+                (f'What kind of thing is {value.name} here? An independent description is needed to use this relationship.' if expected=='entity' else
+                 f'Is {value.name} a kind of {expected}? An independent description can clarify this relationship.'),
+                value,metric,central=True,role=address[-1],
+                goal_prerequisite=need['reason']=='relational_type_prerequisite',
+                guarded_prerequisite=need['reason']=='guarded_relational_type_prerequisite',
+                expected_kind=expected,relation_address=need['relation_address'])
+            produced=True
         for row in metric['obligations']:
             if row['grounded']: continue
             value = decode(row['value']); address = row['address']
@@ -242,8 +355,15 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             if isinstance(value, Ref) and value.sort == 'kind':
                 if not bound and defined_subject(source,root,row,value):continue
                 if category_already_answered(value):continue
-                add(source, address, 'reading_category',
-                    f'What kind of thing is {value.name} in this description? An independent description can clarify this participant.',
+                # An ungrounded fixed operand may be a wrongly assigned
+                # participant, not a missing kind definition. Ask without
+                # committing to that role; the same owned reply can teach an
+                # exact phrase or describe the participant.
+                open_role=any(need['source']==source and need['address']==list(address)
+                    and need['reason']=='fixed_goal_operand_unresolved' for need in pending_goals)
+                question=(f'What does {value.name} mean here? Is it a participant, or part of the action?' if open_role else
+                    f'What kind of thing is {value.name} in this description? An independent description can clarify this participant.')
+                add(source, address, 'reading_category',question,
                     value, metric, role=row['role'], central=row['central_role'] == 'subject',
                     retained_scope=row['scope'],**bound)
                 produced = True
@@ -258,7 +378,8 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                           f'What happens when {surface} is used with these participants? Describe a condition, relationship or consequence.')
                 add(source, address, 'reading_property' if property_need else 'reading_relationship',question,
                     node, metric, roles=encode(roles),
-                    central=True, retained_scope=row['scope'])
+                    central=True, retained_scope=row['scope'],
+                    **({'goal_relation_need':True} if (source,tuple(address)) in candidate_needs else {}))
                 produced = True
             elif isinstance(value,(Atom,Form)) and row['status'] in {'unresolved_structure','unresolved_attachment','unresolved_context','unresolved_operand','unknown_operand'}:
                 add(source,address,'reading_structure',
@@ -273,6 +394,7 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                            for source in (row['source'],*row.get('equivalent_sources',()))}
     for source, record in catalog.items():
         if source in world.active_roots or source in unread or source in accepted_declarations: continue
+        if qualified and source not in goal_sources:continue
         # A missing tree cannot supply semantic relevance to a goal. Preserve
         # an explicit definition's known RHS as an inquiry link, not an
         # installed alias or an invented grounding measurement.
@@ -293,7 +415,20 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             **({'definition_surface':definition[0],'search_topics':[definition[0]]} if definition else {}),
             **({'goal_relevance':'unresolved'} if goal_refs and not relevant else {}))
     priority = {'reading_category': 0, 'reading_relationship': 1, 'reading_property': 1, 'reading_structure': 2}
-    items.sort(key=lambda row: (row.get('goal_relevance')=='unresolved',not row.get('central',False), priority[row['kind']], row['document'] or '', row['unit'] or 0, repr(row['address'])))
+    items.sort(key=lambda row: (row.get('goal_relevance')=='unresolved',not row.get('goal_prerequisite',False),not row.get('goal_relation_need',False),not row.get('goal_dependency',False),not row.get('central',False), priority[row['kind']], row['document'] or '', row['unit'] or 0, repr(row['address'])))
+    # Distinguish a failed goal constructor from unknown source meaning.
+    # A rephrased request must never enter the source/evidence journal. Keep
+    # source-owned needs independently available; the query has no source
+    # address or retrieval topic to invent. This mirrors the live query
+    # clarification contract, using the selected reading view instead.
+    if native_goal is None and isinstance(goal,str) and answer and answer.get('query_gap'):
+        gap=answer['query_gap']
+        items.insert(0,{'id':digest(['reading_question',source_scope,goal,gap]),
+            'revision':engine.seq,'mode':'reading_collection','source_scope':source_scope,
+            'kind':'reading_question','goal':goal,'source':None,'document':None,
+            'address':[],'search_topics':[],'query_gap':gap,
+            'question':'Please rephrase your question; I have not resolved what you are asking.',
+            'response':{'question':'an ordinary rephrased question'}})
     return items[:limit]
 
 
@@ -302,10 +437,24 @@ def respond(engine, target, reply, *, unit_budget=128, speaker=None, addressee=N
             or target.get('revision') != engine.seq):
         raise Gap('stale_or_unknown_clarification')
     scope = target.get('source_scope')
-    current = questions(engine, scope, target.get('goal'), limit=engine.MAX_PROSE_UNITS, unit_budget=unit_budget)
+    reader,work=query_view(engine,scope,unit_budget=unit_budget)
+    native,answer=_goal_answer(engine,scope,target.get('goal'),reader,work)
+    current=_questions_from_view(engine,scope,target.get('goal'),reader,work,native,answer,limit=engine.MAX_PROSE_UNITS)
     matches = [q for q in current if q['id'] == target.get('id')]
     if len(matches) != 1 or digest(matches[0]) != digest(target):
         raise Gap('stale_or_unknown_clarification')
+    if target['kind']=='reading_question':
+        if (not isinstance(reply,dict) or set(reply)!={'question'} or not isinstance(reply['question'],str)
+                or not reply['question'].strip()):raise Gap('question_rephrase_required')
+        if speaker is not None or addressee is not None:raise Gap('question_rephrase_participant_envelope_unsupported')
+        revised=reply['question'].strip()
+        native,answer=_goal_answer(engine,scope,revised,reader,work)
+        following=_questions_from_view(engine,scope,revised,reader,work,native,answer,limit=1)
+        return {'accepted':True,'revision':engine.seq,'source_scope':scope,
+                'original_goal':target['goal'],'rephrased_goal':revised,
+                'answer':answer,'next':following[0] if following else None,
+                'reading_work':work,'pending':not work['completed'],
+                'committed':False,'certifies_truth':False,'authorizes_action':False}
     if isinstance(reply, str): text = reply.strip()
     elif isinstance(reply, dict) and set(reply) == {'evidence'} and isinstance(reply['evidence'], str):
         text = reply['evidence'].strip()
@@ -313,17 +462,16 @@ def respond(engine, target, reply, *, unit_budget=128, speaker=None, addressee=N
     if not text: raise Gap('ordinary_reading_evidence_required')
     document_id = 'clarification:' + target['id'] + ':' + str(engine.seq + 1)
     conversational=engine.support_scopes[scope].get('mode')=='conversational_reading'
-    reply_to=None;correction={}
+    # questions() has validated this target against the same cached native
+    # view. The exact owner belongs to the clarification in either input
+    # mode; an unrelated prose document still has no continuation context.
+    from .clarification import reading_reply_context
+    current_world=engine._prose_cache[scope]['query_reader']._active_cache['world']
+    reply_to=reading_reply_context(current_world,target,source_owned=not conversational);correction={}
     if conversational:
         # The old source owns the need, not the authorship of its answer.
         # Keep a reply as a new ordinary turn with explicitly supplied people;
         # it may refine the original meaning but cannot authenticate itself.
-        from .clarification import reading_reply_context
-        # questions() has just validated this target against the same cached
-        # native view. Reuse that snapshot rather than spending another
-        # reconstruction allowance or inheriting an unrelated latest topic.
-        current_world=engine._prose_cache[scope]['query_reader']._active_cache['world']
-        reply_to=reading_reply_context(current_world,target)
         from .prose_memory import read_chat
         receipt=read_chat(engine,[{'id':document_id,'text':text,'speaker':speaker,'addressee':addressee}],
                           source_scope=scope,unit_budget=unit_budget,_reply_to=reply_to)
@@ -341,7 +489,8 @@ def respond(engine, target, reply, *, unit_budget=128, speaker=None, addressee=N
             correction={key:receipt[key] for key in ('status','applied','correction')}
     else:
         if speaker is not None or addressee is not None:raise Gap('reading_reply_participant_requires_chat')
-        receipt = read_prose(engine, [{'id': document_id, 'text': text}], source_scope=scope, unit_budget=unit_budget)
+        receipt = read_prose(engine, [{'id': document_id, 'text': text}], source_scope=scope,
+                             unit_budget=unit_budget,_reply_to=reply_to)
     reader,work=_receipt_view(receipt)
     native,answer=_goal_answer(engine,scope,target.get('goal'),reader,work)
     following=_questions_from_view(engine,scope,target.get('goal'),reader,work,native,answer,limit=1)
@@ -349,9 +498,9 @@ def respond(engine, target, reply, *, unit_budget=128, speaker=None, addressee=N
             'evidence_document': document_id, 'reading_work': work,
             'pending': not work['completed'], 'answer': answer,
             'next': following[0] if following else None,
+            **({'reply_to':reply_to} if reply_to else {}),
             **({'source_mode':'conversational_reading','evidence_turn':document_id,
-                'speaker':speaker,'addressee':addressee,
-                **({'reply_to':reply_to} if reply_to else {})} if conversational else {}),
+                'speaker':speaker,'addressee':addressee} if conversational else {}),
             'committed': False, 'certifies_truth': False, 'authorizes_action': False}
 
 
@@ -465,11 +614,11 @@ def seek(engine, retrieve, *, source_scope, approved_ids, goal=None, topics=None
                          'reading_work':receipt['work'],'resumed_deferred':topic is None})
 
     answer,progress,needs,reading_work=current()
-    if waiting and not (progress and progress['qualified']):
+    if waiting and not (progress and progress['inquiry_complete']):
         admit(list(waiting.values()),None)
         answer,progress,needs,reading_work=current()
     tasks,pending=schedule(needs)
-    while pending and len(queried)<max_queries and remaining and not (progress and progress['qualified']):
+    while pending and len(queried)<max_queries and remaining and not (progress and progress['inquiry_complete']):
         topic=pending.pop(0);queried.append(topic);revision=engine.seq
         hits=retrieve(topic)
         document_units(hits)
@@ -480,6 +629,7 @@ def seek(engine, retrieve, *, source_scope, approved_ids, goal=None, topics=None
         admit(hits,topic)
         answer,progress,needs,reading_work=current();tasks,pending=schedule(needs)
     qualified=bool(progress and progress['qualified'])
+    inquiry_complete=bool(progress and progress['inquiry_complete'])
     current_keys={key for key,_ in tasks}
     agenda={'context':context,'clock':clock,
             'attempts':{key:value for key,value in attempts.items() if key in current_keys},
@@ -496,7 +646,7 @@ def seek(engine, retrieve, *, source_scope, approved_ids, goal=None, topics=None
         for need in needs:need['revision']=engine.seq
         if answer is not None:answer['revision']=engine.seq
     budgets=[]
-    if pending and not qualified:
+    if pending and not inquiry_complete:
         if len(queried)>=max_queries:budgets.append('query_budget')
         if not remaining:budgets.append('candidate_budget')
     budgets.extend(row['reason'] for row in deferred.values())
@@ -505,8 +655,9 @@ def seek(engine, retrieve, *, source_scope, approved_ids, goal=None, topics=None
             'accepted_documents':accepted,'reused_documents':reused,
             'rejected_sources':rejected,'deferred_sources':list(deferred.values()),'runs':runs,
             'search_progress_retained':retained,
-            'remaining_candidates':remaining,'pending_topics':pending if not qualified else [],
+            'remaining_candidates':remaining,'pending_topics':pending if not inquiry_complete else [],
             'answer':answer,'goal_progress':progress,'goal_qualified':qualified,
+            'goal_inquiry_complete':inquiry_complete,
             'open_questions':needs,'reading_work':reading_work,
             'work':{'queries':len(queried),'query_budget':max_queries,
                     'source_units_read':decoded_units,'source_units_accepted':max_candidates-remaining,

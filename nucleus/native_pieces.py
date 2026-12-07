@@ -17,7 +17,7 @@ def validate_piece(seed, piece):
     from .transitions import state_value
     if not isinstance(piece,dict):raise Gap('native_piece_required')
     typ=piece.get('type')
-    fields={'kind':{'type','name'},'property':{'type','dimension','value'},'action':{'type','frame','completed','role_order'},'operator':{'type','op'}}
+    fields={'kind':{'type','name'},'property':{'type','dimension','value'},'action':{'type','frame','completed','role_order'},'operator':{'type','op'},'computation':{'type','operation'}}
     if typ not in fields or not set(piece)<=fields[typ]:raise Gap('native_piece_fields')
     if typ=='kind':
         if piece.get('name') not in seed['kinds']:raise Gap('native_kind_unknown')
@@ -33,6 +33,9 @@ def validate_piece(seed, piece):
         if type(piece.get('completed',False)) is not bool:raise Gap('native_completion_type')
         order=piece.get('role_order')
         if order is not None and (not isinstance(order,list) or len(order)!=len(spec['roles']) or set(order)!=set(spec['roles'])):raise Gap('native_role_order')
+    elif typ=='computation':
+        from .computation import BINARY_OPERATIONS
+        if piece.get('operation') not in BINARY_OPERATIONS:raise Gap('native_computation_unknown')
     elif piece.get('op') not in UNARY|JOINS:raise Gap('native_operator_unknown')
     return piece
 
@@ -58,6 +61,26 @@ def scan(world,text):
     return rows,unknown
 
 def decode_text(world,text,query=False):
+    if query:
+        # The host query supplies inquiry force. Numeric notation and reviewed
+        # native operators use the same pure goal; English question scaffolds
+        # and English number words are not an implicit native-mode fallback.
+        from .decoding_trace import source_tokens
+        from .quantities import exact_number,UNITS
+        tokens=source_tokens(text,{})
+        if len(tokens)>80:raise Gap('native_token_budget')
+        operations={s for s,row in world.native_words.items()
+                    if row['piece']['type']=='computation'}
+        symbols={'+','-','−','*','×','/','÷','^','(',')'}
+        units={v[1] for v in UNITS.values()}-{''}
+        try:
+            numeric=bool(tokens) and all(str(t).casefold() in operations or str(t) in symbols|units
+                                        or exact_number(str(t)) is not None for t in tokens)
+        except ValueError as exc:raise Gap(str(exc)) from exc
+        if numeric:
+            from .language import Grounder
+            value=Grounder(world).computation_goal(['calculate',*tokens],text)
+            if value is not None:return value,False
     rows,unknown=scan(world,text)
     # An unbound lexical item is not evidence for a scope operator. The
     # explicit bound operators delimit their operands before lexical closure.
@@ -88,7 +111,7 @@ def decode_text(world,text,query=False):
         unknowns=[row(t) for t in parts if not row(t)['pieces']]
         if unknowns:raise Gap('native_unbound',{'anchors':[row(t) for t in parts],'unknowns':unknowns})
         parts=[piece(t) for t in parts]
-        if any(p['type']=='operator' for p in parts):raise Gap('native_operator_unowned')
+        if any(p['type'] in {'operator','computation'} for p in parts):raise Gap('native_operator_unowned')
         refs=[Ref(p['name'],'kind') if p['type']=='kind' else decode(p['ref']) for p in parts if p['type'] in {'kind','entity'}]
         properties=[p for p in parts if p['type']=='property'];actions=[p for p in parts if p['type']=='action']
         if len(refs)==1 and len(properties)==1 and not actions:

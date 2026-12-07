@@ -407,7 +407,7 @@ def open_attachment(owner,words,reason,**roles):
     return atom('unresolved_fragment',**fields,**roles)
 
 
-def owned_relation_candidates(world,subject,marker,operand):
+def owned_relation_candidates(world,subject,marker,operand,*,bearer=None):
     """Compatible native structures for one already owned open attachment.
 
     This constructor supplies hypotheses, never marker equivalences or facts.
@@ -435,10 +435,35 @@ def owned_relation_candidates(world,subject,marker,operand):
                     spec['head_role']:subject,spec['complement_role']:operand}))
     elif marker in {'in','on','at'}:
         candidates.append(atom('located',subject=subject,location=operand,relation=Ref(marker,'spatial')))
+    else:
+        # The marker and both operands are already owned. Use the same
+        # native spatial constructor as a complete locative clause; unknown
+        # markers still receive no invented relation or equivalence.
+        from .spatial_frontier import spatial_surfaces,spatial_operand_relation,retain_spatial_binding
+        spec=spatial_surfaces(world).get(marker)
+        if spec is not None:
+            candidate=spatial_operand_relation(world,subject,operand,spec)
+            if candidate is not None:
+                candidates.append(candidate)
+                retain_spatial_binding(world,marker)
     kept={}
     for candidate in candidates:
+        if bearer is not None:
+            # The head licenses the contract; the copular matrix owns the
+            # actual participant. Keep that distinction on every replay.
+            role=world.seed['relations'].get(candidate.predicate,{}).get('returns_from')
+            fields=dict(candidate.roles)
+            if not role or fields.get(role)!=subject:continue
+            candidate=atom(candidate.predicate,**{**fields,role:bearer})
         if constraints(world,candidate):kept[semantic_key(candidate)]=candidate
     return tuple(kept.values())
+
+
+def owned_attachment_candidates(world,fragment):
+    fields=dict(fragment.roles)
+    head=fields.get('head');owner=fields.get('subject')
+    return owned_relation_candidates(world,head if head is not None else owner,
+        fields.get('marker'),fields.get('operand'),bearer=owner if head is not None else None)
 
 
 def recursive_owned_operand(g, words, text, expected='entity', *, limit=24):
@@ -464,7 +489,7 @@ def recursive_owned_operand(g, words, text, expected='entity', *, limit=24):
     # connector before an explicit determiner may be retained as unknown,
     # never assigned a native spatial or material sense by spelling alone.
     markers=(g.open_markers()|set(w.seed.get('nominal_participant_markers',{}))|
-             {s for s in w.seed.get('spatial_relation_surfaces',{}) if ' ' not in s}|{'of','in','on','at'})
+             {s for s in (*w.seed.get('spatial_relation_surfaces',{}),*w.seed.get('topology_surfaces',{})) if ' ' not in s}|{'of','in','on','at'})
     markers-={'to','into','toward','towards','away-from','via'}
     forbidden=BE|HAVE|AUX|PRONOUN|{'if','unless','when','while','because','before','after','not','never','but',';',':','?', '!', '(',')','[',']','"','which','who','that','or','every','each','all','no','some','any'}|set(w.seed['modal_forms'])
     original=w.fork();trial=original.fork();gg=type(g)(trial)
@@ -1160,7 +1185,15 @@ def candidate_classification(g,words,text,*,selector_only=False):
                         from .grounding import constraints
                         if constraints(g.w,node):
                             gaps=[open_attachment(owner,plain[:cut],'category_selector_open',operand=category)]
-                            gaps.extend(open_attachment(owner,inner,'nominal_annotation_open',operand=owner) for _,inner in annotations)
+                            for boundary,inner in annotations:
+                                # The label may annotate a constituent of the
+                                # owned nominal, not the whole category. Keep
+                                # exact text identity; do not infer synonymy,
+                                # type or an instance from an initialism.
+                                designation=nominal_initialism(g, owner, member,
+                                    boundary-cut-1, inner)
+                                gaps.append(designation if designation is not None else
+                                    open_attachment(owner,inner,'nominal_annotation_open',operand=owner))
                             content=Form('and',(node,*gaps))
                             root=open_attachment(owner,words,'native_nominal_preference',content=content)
                             g.w.focus=owner;g.w.remember_discourse(root,focus=owner)
@@ -1316,6 +1349,35 @@ def association_members(g,owner,words,text):
     # guessed category or create an ungrounded witness for any of its members.
     g.w.__dict__.update(trial.__dict__)
     return conjunction(*results)[0]
+
+
+def nominal_initialism(g, owner, tokens, boundary, inner):
+    """An exact label attached at a constituent boundary of an owned kind.
+
+    This is naming evidence only. The full nominal must match its retained
+    owner; a matched initialism can denote its immediately preceding prefix
+    without requiring the unknown prefix to be a registered taxonomy node.
+    Reuse supplement's existing designation contract and initialism check.
+    """
+    if (not isinstance(owner,Ref) or owner.sort!='kind' or len(inner)!=1
+            or not 2<=len(inner[0])<=12 or not inner[0].isalpha()
+            or not inner[0].isupper() or not 0<boundary<=len(tokens)):
+        return None
+    from .language import ARTICLE,FUNCTION_WORDS,BE,HAVE,AUX,PRONOUN
+    start=int(tokens[0].lower() in ARTICLE)
+    bare=[v.lower() for v in tokens[start:]]
+    width=boundary-start
+    if not 2<=width<=7 or ' '.join(bare)!=owner.name:return None
+    if any(not v.isalpha() or v in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN
+           or v in g.w.seed.get('non_head_modifiers',()) for v in bare):return None
+    prefix=bare[:width]
+    # No suffix search: multiple possible expansions must not be selected
+    # by recency or by matching the desired query. The entire preceding
+    # constituent must have the exact initials.
+    if ''.join(v[0] for v in prefix)!=inner[0].lower():return None
+    referent=Ref(' '.join(prefix),'kind')
+    result,_=supplement(g.w,referent,inner,lambda *_: (_ for _ in ()).throw(Gap('initialism_scope')))
+    return result if isinstance(result,Atom) and result.predicate=='designation' else None
 
 
 def attachment_owner(world,node,prefix):
@@ -2178,17 +2240,7 @@ def coordinated_nominal_matrix(g,words,text,decode):
         gg=type(g)(g.w)
         members=[gg.np(chunk,text,as_kind=True,concept=True,allow_new=False,allow_label=True) for chunk in chunks]
         operand=atom('collection',content=Form('and',tuple(atom('member',subject=v) for v in members)))
-        candidates=owned_relation_candidates(g.w,head,'of',operand)
-        # The nominal's head supplies the contract, its matrix subject the
-        # bearer. This rebinding is still a local attachment hypothesis.
-        rebound=[]
-        for candidate in candidates:
-            spec=g.w.seed['relations'][candidate.predicate]
-            role=spec.get('returns_from')
-            r=dict(candidate.roles)
-            if role and r.get(role)==head:
-                value=atom(candidate.predicate,**{**r,role:owner})
-                if constraints(g.w,value):rebound.append(value)
+        rebound=owned_relation_candidates(g.w,head,'of',operand,bearer=owner)
         extra={'operand':operand,'marker':'of','head':head}
         if len(rebound)==1:extra['candidate']=rebound[0]
         elif rebound:extra['candidates']=Form('or',tuple(rebound))
@@ -2216,6 +2268,59 @@ def coordinated_nominal_matrix(g,words,text,decode):
         g.w.__dict__.update(before.__dict__)
         if blocking_gap(exc):raise
         return None
+
+
+def comparative_category_example(g,base,annotations,node,occurrence,anchor):
+    """An explicit example cue belongs to the delimited comparison, not the matrix noun.
+
+    Similarity alone supplies no category edge. Only a positive, simple kind
+    classification and a locally owned `like X (for example)` can use the
+    existing example_of contract. Retain the original comparison and matrix.
+    """
+    from .language import ARTICLE,BE,HAVE,AUX,PRONOUN,FUNCTION_WORDS
+    from .grounding import constraints
+    from .situations import descriptive_components
+    from .relational import classify
+    w=g.w
+    if (anchor is not None or occurrence or w.chronological
+            or not getattr(w,'active_reading',False) or len(annotations)!=1):return None
+    cut,inner=annotations[0];low=[t.lower() for t in base]
+    if ([t.lower() for t in inner]!=['for','example'] or not 4<=cut<len(base)
+            or low[cut]!=',' or low.count(',')!=2 or len(base)>48):return None
+    start=low.index(',')
+    if low[start+1:start+2]!=['like'] or low[cut+1:cut+2]!=['is'] or cut-start<3:return None
+    blocked=(set(w.seed['modal_forms'])|set(w.seed['non_head_modifiers'])|
+             {'not','never','no','if','unless','or','according','perhaps','maybe','possibly',
+              'fiction','fictional','story','dream','pretend','hypothetical','suppose','imagine','only','except','although'})
+    if set(low)&blocked or any(t.startswith(('non-','pseudo-')) for t in low):return None
+    parts=list(descriptive_components(node))
+    if len(parts)!=2:return None
+    matrix,aside=parts
+    if not isinstance(matrix,Atom) or matrix.predicate!='isa' or not isinstance(aside,Atom):return None
+    roles=dict(matrix.roles);subject=roles.get('subject');kind=roles.get('kind')
+    if not all(isinstance(v,Ref) and v.sort=='kind' for v in (subject,kind)):return None
+    extra=dict(aside.roles)
+    if (extra.get('subject')!=subject or not (aside.predicate=='analogy' or
+            aside.predicate=='unresolved_fragment' and str(extra.get('reason','')).startswith('analogy_comparison:'))):return None
+    phrase=base[start+2:cut];labels=[t.lower() for t in phrase]
+    bare=labels[1:] if labels[0] in {'a','an'} else labels
+    if (not bare or len(bare)>4 or labels[0]=='the' or any(
+            not t.isalpha() or t in ARTICLE|BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|set(w.forms)
+            or t in w.seed['properties'] for t in bare)):
+        return None
+    # No invented person, definite referent, unmarked plural or compound
+    # reduction. The explicit example cue licenses a single opaque kind name.
+    if any(str(t)!=str(t).lower() for t in phrase):return None
+    if labels[0] not in {'a','an'} and len(bare)!=1:return None
+    try:label=g.kind(phrase,allow_label=True)
+    except Gap:return None
+    if label!=' '.join(bare) or w.candidates(label):return None
+    member=Ref(label,'kind')
+    if aside.predicate=='analogy' and extra.get('comparison')!=member:return None
+    if aside.predicate=='unresolved_fragment' and extra.get('surface')!=' '.join(phrase):return None
+    if member in {subject,kind}:return None
+    example=classify(w,member,kind,example_frequency=Ref('unspecified','frequency'))
+    return example if constraints(w,example) else None
 
 
 @traced('attachment','words')
@@ -2261,6 +2366,8 @@ def structures(g,words,text,depth,anchor,decode):
                 # Parentheses delimit a predicate operand under a scope owner.
                 return g.anchored(anchor,words,text) if anchor is not None else g.clause(words,text)
         n,o=decode(base,anchor)
+        example=comparative_category_example(g,base,annotations,n,o,anchor)
+        if example is not None:return conjunction((n,o),(example,False))
         if predicate_gloss(g,base,annotations,n,o,text,depth,anchor):return n,o
         # Do not hoist a parenthetical assertion out of a modal, disjunction or
         # negated matrix. Retain the surface as a gap instead.
@@ -3066,6 +3173,33 @@ def recover_event_predicate(g, owner, words, text, failure):
                 arguments=event_marked_arguments(bg,tail[j:],text)
                 if set(arguments)!={'attachment'}:continue
                 node=open_attachment(owner,words,'native_event_attachment_open',content=base,attachment=arguments['attachment'])
+                # A bare infinitive with its own explicit nominal argument
+                # supplies a purpose boundary even when its verb is unknown.
+                # Keep the matrix frame factive and the goal intended. Only
+                # use an independently decoded descriptive core with no TO
+                # role; otherwise retain the original ambiguous attachment.
+                spec=branch.seed['frames'][frame]
+                suffix=[v.lower() for v in tail[j:]]
+                if (isinstance(owner,Ref) and owner.sort=='kind' and isinstance(base,Atom)
+                        and base.predicate==frame and not spec.get('effects')
+                        and len(suffix)>=4 and suffix[0]=='to' and suffix[2] in ARTICLE
+                        and suffix[1].isalpha() and suffix[1] not in branch.forms
+                        and suffix[1] not in BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|set(branch.seed['kinds'])|set(branch.seed['properties'])
+                        and 'to' not in spec.get('marked_roles',{})
+                        and not any('to' in v.get('markers',()) for v in spec.get('adjuncts',{}).values())
+                        and not any(isinstance(v,list) and 'to' in v for v in spec['pattern'])):
+                    goal_branch=branch.fork();goal_decoder=type(g)(goal_branch)
+                    try:
+                        goal=atom('unresolved_action',surface=suffix[1],subject=owner,
+                                  **event_marked_arguments(goal_decoder,tail[j+2:],text))
+                        from .composition import purpose_content
+                        purpose=purpose_content(base,goal)
+                        if (constraints(goal_branch,purpose) and goal_branch.entities==w.entities
+                                and goal_branch.claims==w.claims and goal_branch.events==w.events
+                                and goal_branch.history==w.history):
+                            node,branch=purpose,goal_branch
+                    except Gap as exc:
+                        if blocking_gap(exc):raise
                 candidates.append((node,branch))
             except Gap as exc:
                 if blocking_gap(exc):raise

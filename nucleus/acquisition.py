@@ -103,24 +103,116 @@ def reviewed_property_view(base_seed,records):
     return lessons
 
 
-def definition_entries(seed, lessons, declaration):
+def _parameterized_result_entries(seed,lessons,declaration,property_lessons):
+    """Compile a source-owned result expression using native parameters.
+
+    The bounded result profile permits a single state acquisition or
+    maintenance on the controller or an explicitly introduced patient.
+    Free parameters are not witnesses. No new effect schema is guessed.
+    """
+    argument=declaration.get('definition_object')
+    if not declaration.get('source_owned_expression') or argument not in {None,'something'}:return None
+    from .model import Var
+    from .world import World,Gap
+    from .language import Grounder
+    from .reasoning import free_vars
+    from .transitions import state_rows
+    from .grounding import constraints
+    surface,known=declaration['surface'],declaration['known']
+    phrases=seed.get('predicate_phrases',{});bindings=seed.get('predicate_expressions',{})
+    target=phrases.get(known,known);prior=bindings.get(target)
+    controller=Var('@expression_subject','entity');patient=Var('@expression_object','entity');dependencies=[]
+    if prior is not None and argument is None:
+        template=decode(prior['template']);dependencies.extend(prior.get('dependencies',()))
+    else:
+        words=known.split()
+        world=World(seed=seed);world.property_lessons=property_lessons or {}
+        if argument=='something':
+            if words.count('it')!=1 or not (world.forms.get(words[0]) or any(known.startswith(p+' ') for p in phrases)):return None
+            world.meaning_focus=patient
+        else:
+            if len(words) not in {2,3} or len(words)==3 and words[1]!='not':return None
+            if world.forms.get(words[0]) not in {'become','acquire_state'} or words[-1] not in seed['properties']:return None
+        # Never close against a concurrently replaced property meaning.
+        if set(words)&set(declaration.get('expression_pending_properties',())):return None
+        try:template=Grounder(world).pred(controller,words,known,scoped=True)
+        except Gap:return None
+        if not isinstance(template,Atom):return None
+        roles=dict(template.roles);state=template
+        # A cause owns its result; it is not itself an assignment to either
+        # controller or patient. Keep the entire embedded acquisition.
+        if template.predicate=='cause' and set(roles)=={'subject','effect'} and roles['subject']==controller:
+            state=roles['effect']
+            if not isinstance(state,Atom) or state.predicate!='acquire_state':return None
+        r=dict(state.roles);contract=seed['frames'].get(state.predicate,{})
+        complement=contract.get('state_complement')
+        if not complement or set(r)!=set(contract['roles']):return None
+        bearer,condition=(r[key] for key in complement)
+        expected=patient if argument=='something' else controller
+        rows=state_rows(condition)
+        if bearer!=expected or not rows or len(rows)!=1 or rows[0][0]!=expected:return None
+        if template.predicate=='cause':
+            if argument!='something' or r.get('subject')!=patient:return None
+        elif state.predicate not in {'acquire_state','maintain'} or r.get('subject')!=controller:return None
+        if free_vars(template)!=({controller,patient} if argument=='something' else {controller}) or not constraints(world,template):return None
+        template=world.normalize(template)
+        # The formal pronoun is a bound parameter, not a contextual
+        # reference to an earlier observed entity.
+        dependencies.extend(ref for ref in world.interpretation_refs if ref!='discourse:it')
+        for key in (*words,*(p for p in phrases if known.startswith(p+' '))):
+            if key in lessons:dependencies.append(lessons[key]['id'])
+            if key in (property_lessons or {}):dependencies.append(property_lessons[key]['id'])
+    if free_vars(template) not in ({controller},{controller,patient}):return None
+    spec={'template':encode(template),'dependencies':list(dict.fromkeys(dependencies))}
+    actual=bindings.get(phrases.get(surface,surface))
+    if actual is not None:
+        if actual['template']==spec['template']:return []
+        raise Gap('conflicting_expression_meaning')
+    entries=[];frame=template.predicate;dependency=lessons.get(known,{}).get('id')
+    if ' ' in surface:
+        if any(p==surface or p.startswith(surface+' ') or surface.startswith(p+' ') for p in phrases):raise Gap('conflicting_predicate_phrase')
+        internal='@result:'+digest([surface,template])[:24]
+        return [{'surface':surface,'frame':frame,'completed':False,'phrase_target':internal,
+                 'expression':spec,'base':True,'id':declaration['id'],'depends_on':dependency,'evidence':declaration['text']}]
+    existing={f:n for n,v in seed['frames'].items() for f in v['forms']}
+    forms=[(surface,False)] if declaration.get('exact') else regular_forms(surface)
+    for form,completed in forms:
+        if form in existing:raise Gap('conflicting_lesson')
+        entries.append({'surface':form,'frame':frame,'completed':completed,'expression':spec,
+                        'base':form==surface,'id':declaration['id'],'depends_on':dependency,'evidence':declaration['text']})
+    return entries
+
+
+def definition_entries(seed, lessons, declaration, *, property_lessons=None):
     """Resolve one reviewed lexical definition against the active meaning table.
     None means the target is still ungrounded; conflicts never overwrite forms.
     """
     from .world import Gap
     surface, known, infinitive = (declaration[k] for k in ('surface','known','infinitive'))
+    expression=_parameterized_result_entries(seed,lessons,declaration,property_lessons)
+    if expression is not None:return expression
+    if declaration.get('definition_object')=='something':return None
     bindings={f:n for n,s in seed['frames'].items() for f in s['forms']}
     # A reviewed phrase may refer to an existing predicate phrase. Do not
     # synthesize inflected multiword forms or silently lose lexical parameters.
     target=seed.get('predicate_phrases',{}).get(known,known)
     frame=bindings.get(target)
+    if target in seed.get('predicate_expressions',{}):return None
+    if seed.get('predicate_expressions',{}).get(seed.get('predicate_phrases',{}).get(surface,surface)) is not None:
+        # A parameterized contract cannot compare equal to a bare frame.
+        if frame is not None:raise Gap('conflicting_expression_meaning')
+        return None
     if frame is None:return None
     if ' ' in surface:
-        if not declaration.get('external_source') or not infinitive or target not in {seed['frames'][frame]['forms'][0],*seed.get('imperative_aliases',())}:raise Gap('phrase_definition_requires_base_action')
+        # Exact phrase equivalence is not a redefinition of its head verb.
+        # Private reading can own that distinction; portable/reviewed
+        # acquisition keeps its stricter collision boundary.
+        private=declaration.get('source_owned_phrase',False)
+        if (not declaration.get('external_source') and not private) or not infinitive or target not in {*seed['frames'][frame]['forms'][:1],*seed.get('imperative_aliases',())}:raise Gap('phrase_definition_requires_base_action')
         if any(p==surface or p.startswith(surface+' ') or surface.startswith(p+' ') for p in seed.get('predicate_phrases',{})):
             if seed.get('predicate_phrases',{}).get(surface)==target:return []
             raise Gap('conflicting_predicate_phrase')
-        if surface.split()[0] in bindings:raise Gap('phrase_shadows_existing_action')
+        if surface.split()[0] in bindings and not private:raise Gap('phrase_shadows_existing_action')
         return [{'surface':surface,'frame':frame,'completed':False,'phrase_target':target,'base':True,
                  'id':declaration['id'],'depends_on':lessons.get(known,{}).get('id'),'evidence':declaration['text']}]
     dependency=lessons.get(known,{}).get('id')
@@ -145,7 +237,10 @@ def definition_entries(seed, lessons, declaration):
     # alias; a frame name alone would lose direction and dimension.
     lexical={name:deepcopy(seed[name][known]) for name in seed.get('learnable_lexical_tables',()) if known in seed.get(name,{})}
     if 'subject' not in seed['frames'][frame]['roles'] and not lexical:raise Gap('frame_without_language_contract')
-    if known in seed['completed_forms']:
+    # An explicit infinitive selects the non-past reading of a surface whose
+    # shared tense contract is already declared. It does not infer a new tense
+    # or make an otherwise completed-only form into an infinitive.
+    if known in seed['completed_forms'] and not (infinitive and known in seed.get('same_form_tenses',())):
         if infinitive:raise Gap('completed_form_not_infinitive')
         forms=[(surface,True)]
     elif declaration.get('exact'):forms=[(surface,False)]
@@ -500,10 +595,18 @@ def active_observation_forecast(world,target,episodes,*,sample_limit=64):
         for role,ref in episode['roles'].items():
             k,p=role_type(ref);types[role]=k;proof.extend(p)
         if any(v.sort=='entity' and roles[k]!=v for k,v in types.items()):continue
-        fit=match_action_model(world,surface,roles,{'surface':episode['surface'],'roles':types},subtypes=True,variants=not target['known'],provisional_identity=True)
-        if fit is None:continue
+        # An observation's distinct role owners are parameters, not aliases.
+        # Their inferred kinds constrain each parameter independently: two
+        # containers do not become one participant because they share a kind.
+        # Keep the shared structural matcher (and its co-reference contract)
+        # unchanged; exact individual constraints still apply above and here.
+        fits=[match_action_model(world,surface,{role:roles[role]},
+                                 {'surface':episode['surface'],'roles':{role:constraint}},
+                                 subtypes=True,variants=not target['known'],provisional_identity=True)
+              for role,constraint in types.items()]
+        if any(fit is None for fit in fits):continue
         if len(samples)>=sample_limit:truncated=True;break
-        proof.extend(t for traces in fit[1].values() for t in traces)
+        proof.extend(t for fit in fits for traces in fit[1].values() for t in traces)
         rows={};local_ambiguous=set();sample_deps=[episode['trace'],*proof]
         visible_before=set();visible_after=set()
         def earlier(values):

@@ -19,6 +19,25 @@ from .reasoning import WorkLimit, free_vars
 from .world import Gap
 
 
+def spatial_operand_relation(world,subject,reference,spec):
+    """Native spatial construction shared by clause and owned nominal paths."""
+    mode,value=spec
+    return (relative(world,subject,reference,Ref(value,'direction')) if mode=='order'
+            else topology(world,subject,reference,value))
+
+
+def spatial_surfaces(world):
+    return {**{key:('order',value) for key,value in world.seed.get('spatial_relation_surfaces',{}).items()},
+            **{key:('topology',value) for key,value in world.seed.get('topology_surfaces',{}).items()}}
+
+
+def retain_spatial_binding(world,surface):
+    """Record a consumed source-local relation alias in the native proof trace."""
+    marker=world.learned_forms.get(surface)
+    if marker is not None and marker not in world.interpretation_refs:
+        world.interpretation_refs.append(marker)
+
+
 def spatial_complement(g,subject,words,text,query=False):
     """Compose an explicit relation around an already owned participant.
 
@@ -30,12 +49,11 @@ def spatial_complement(g,subject,words,text,query=False):
     low=[word.lower() for word in words]
     if low[0] in g.w.seed.get('spatial_locative_surfaces',()):
         words=words[1:];low=low[1:]
-    surfaces={**{key:('order',value) for key,value in g.w.seed.get('spatial_relation_surfaces',{}).items()},
-              **{key:('topology',value) for key,value in g.w.seed.get('topology_surfaces',{}).items()}}
-    matches=[(len(surface.split()),spec) for surface,spec in surfaces.items()
+    surfaces=spatial_surfaces(g.w)
+    matches=[(len(surface.split()),spec,surface) for surface,spec in surfaces.items()
              if low[:len(surface.split())]==surface.split() and len(low)>len(surface.split())]
     if not matches:return None
-    width,spec=max(matches,key=lambda row:row[0]);tail=words[width:]
+    width,spec,surface=max(matches,key=lambda row:row[0]);tail=words[width:]
     # Other providers own clause coordination and force. Do not absorb them
     # into a fictitious reference nominal for a locally recognizable relation.
     if any(word.lower() in {'and','or','if','unless','because','while','when',';',':',','} for word in tail):return None
@@ -44,10 +62,9 @@ def spatial_complement(g,subject,words,text,query=False):
     generic=(isinstance(subject,Var) or conceptual_operand(g.w,subject)) and not g.w.candidates(label)
     reference=g.np(tail,text,query=query,concept=True,
         as_kind=generic,allow_new=False,allow_label=True)
-    mode,value=spec
-    node=(relative(g.w,subject,reference,Ref(value,'direction')) if mode=='order'
-          else topology(g.w,subject,reference,value))
+    node=spatial_operand_relation(g.w,subject,reference,spec)
     if node is None:raise Gap('spatial_relation_unresolved')
+    retain_spatial_binding(g.w,surface)
     return node
 
 
@@ -56,13 +73,12 @@ def compose_spatial(world,text,group,references=None,*,limit=8):
     if world.chronological or text.rstrip().endswith(('?','!')):return group,info
     g=Grounder(world);ts=g.tokens(text);words=[str(t).casefold() for t in ts];refs=references or {}
     if not 3<=len(ts)<=64 or set(words)&{'if','unless','because','when','while','until','before','after','but','that','which','who','never','may','might','could','must','should',';',':',',','"','“','”','(',')'}:return group,info
-    surfs={**{k:('order',v) for k,v in world.seed['spatial_relation_surfaces'].items()},**{k:('topology',v) for k,v in world.seed['topology_surfaces'].items()}}
+    surfs=spatial_surfaces(world)
     markers=sorted(((tuple(k.split()),v) for k,v in surfs.items()),key=lambda kv:-len(kv[0]))
     def marker(i):
         return next(((len(k),v) for k,v in markers if tuple(words[i:i+len(k)])==k),None)
     def spatial(s,o,spec):
-        k,v=spec
-        return relative(world,s,o,Ref(v,'direction')) if k=='order' else topology(world,s,o,v)
+        return spatial_operand_relation(world,s,o,spec)
     def result(candidates):
         out=[]
         for n,bindings,open_,sense in candidates:

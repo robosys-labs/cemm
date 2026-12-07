@@ -37,6 +37,36 @@ def shape(seed, label):
     return None
 
 
+def licensed_head_suffixes(seed, label):
+    """Use existing nominal licensing for a retained, open description.
+
+    The ordinary head is still a candidate; a longer licensed compound can
+    own more of the same suffix. Nothing here licenses the remaining modifiers
+    or creates a taxonomy edge. Stop at a blocked whole nominal.
+    """
+    spec=shape(seed,label)
+    if not spec or spec['blocked']:return ()
+    words=label.split()
+    # Comma-delimited modifier lists retain punctuation in the exact label.
+    # A blocked non-head modifier must not escape the existing contract just
+    # because its source span includes a comma.
+    prefix=[word.strip(',') for word in spec['modifiers']]
+    if any(w in seed.get('non_head_modifiers',()) or w.startswith(('non-','pseudo-')) for w in prefix):return ()
+    if len(words)>32:return (spec['head'],)
+    result=[spec['head']]
+    # Only suffixes of the exact owned label, not a newly synthesized label.
+    # The same shape contract is used by the older fragment frontier.
+    for i in range(1,len(words)-1):
+        suffix=' '.join(words[i:])
+        if len(suffix.split())>8:continue
+        child=shape(seed,suffix)
+        if (child and child['licensed'] and child['head']==spec['head']
+                and not child['blocked']):
+            result.append(suffix)
+            break
+    return tuple(dict.fromkeys(result))
+
+
 def specialization(world, label, *, graph=None, at=None):
     """An attested descriptive compound may specialize its head by a known kind.
 

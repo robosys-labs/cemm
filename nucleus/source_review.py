@@ -315,10 +315,33 @@ def activate_nominal_matrix(world,text,group,*,limit=8):
                 try:
                     trial2=trial.fork();gg2=Grounder(trial2)
                     part=gg2.pred(owner,attachment[start:],text,scoped=True)
-                    if (isinstance(part,Atom) and part.predicate=='unresolved_action'
-                            and dict(part.roles).get('subject')==owner
-                            and isinstance(dict(part.roles).get('attachment'),Atom)
-                            and constraints(trial2,part) and trial2.entities==trial.entities and trial2.claims==trial.claims):
+                    # An explicit source-local lesson can make the old open
+                    # marked predicate decodable. Keep that *same* owned
+                    # descriptive relationship in the nominal preference.
+                    # Do not require it to stay unresolved to survive replay.
+                    # A learned finite event/passive is not a stative nominal
+                    # complement; its controller and force remain open.
+                    spec=trial2.seed['frames'].get(part.predicate,{}) if isinstance(part,Atom) else {}
+                    surface=words[end+start] if end+start<len(words) else ''
+                    lesson=trial2.learned_forms.get(surface)
+                    marked=bool(spec.get('pattern') and isinstance(spec['pattern'][0],list)
+                                and end+start+1<len(words) and words[end+start+1] in spec['pattern'][0])
+                    learned_relation=(isinstance(part,Atom) and spec.get('stative') and not spec.get('effects')
+                        and not spec.get('guards') and not spec.get('may_change')
+                        and not spec.get('assign_result') and not spec.get('property_effect')
+                        and lesson is not None and lesson in trial2.interpretation_refs
+                        and marked and not unresolved(part))
+                    safe=(isinstance(part,Atom) and dict(part.roles).get('subject')==owner
+                          and constraints(trial2,part) and not free_vars(part)
+                          and trial2.entities==trial.entities and trial2.claims==trial.claims
+                          and trial2.events==trial.events and trial2.history==trial.history)
+                    if safe and learned_relation:
+                        n=Form('and',(n,part))
+                        # The active-reader caller installs these markers only
+                        # if this exact nominal candidate is selected.
+                        info['lexical_dependencies']=list(dict.fromkeys(trial2.interpretation_refs))
+                    elif (safe and part.predicate=='unresolved_action'
+                            and isinstance(dict(part.roles).get('attachment'),Atom)):
                         n=Form('and',(n,part))
                         # For already hypothetical matrices, add native
                         # candidate relations to the online graph, preserving

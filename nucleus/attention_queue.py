@@ -7,7 +7,7 @@ native graph with exact source requirements (including later sources).
 """
 from collections import deque
 from dataclasses import replace
-from .model import Atom, Ref, atom, encode
+from .model import Atom, Ref, Number, atom, encode
 from .grounding import atoms
 from .language import unresolved
 from .situations import grounded_subtrees
@@ -529,9 +529,11 @@ class ActiveAttention:
             content=fields.get('content')
             if isinstance(content,Form) and content.op=='or':
                 return tuple(((*address,'content',i),node) for i,node in enumerate(content.args))
-        if reason=='native_choice':
-            return tuple(((*address,role),fields[role]) for role in ('content','alternative')
+        if reason in {'native_choice','reduced_relative_controller_open'}:
+            choices=tuple(((*address,role),fields[role]) for role in ('content','alternative')
                          if isinstance(fields.get(role),(Atom,Form)))
+            if reason=='reduced_relative_controller_open' and len({node for _,node in choices})<2:return ()
+            return choices
         return ()
 
     def interpretation_choice(self,source,address=()):
@@ -700,11 +702,12 @@ class ActiveAttention:
             from .concepts import action_operand_evidence
             _,roles=open_action_parts(node,structured=True);score=0;rows=[];evidence=[];eligible=True
             for role,ref in roles.items():
-                status,proof=action_operand_evidence(world,ref,'entity',world.step)
+                expected='quantity' if isinstance(ref,Number) else 'entity'
+                status,proof=action_operand_evidence(world,ref,expected,world.step)
                 evidence.extend(proof)
                 if status is True:score+=2 if role=='subject' else 1
                 if status is False:eligible=False
-                rows.append({'role':role,'operand':encode(ref),'status':status,'evidence':list(proof)})
+                rows.append({'role':role,'operand':encode(ref),'expected':expected,'status':status,'evidence':list(proof)})
             deps.extend(evidence)
             receipts.append({'meaning':encode(node),'score':score,'eligible':eligible,'obligations':rows,'evidence':list(evidence)})
             if eligible:ranked.append((score,node))
@@ -894,7 +897,7 @@ class ActiveAttention:
         """Schedule retained local obligations without demanding two alternatives."""
         from .model import Form
         from .language import Grounder
-        from .reading import owned_relation_candidates
+        from .reading import owned_attachment_candidates
         from .grounding import digest
         from .reasoning import free_vars
         from .situations import portable_occurrence
@@ -965,7 +968,7 @@ class ActiveAttention:
             if node.predicate=='unresolved_fragment':
                 reason=fields.get('reason');candidates=()
                 if reason=='recursive_nominal_attachment_open':
-                    candidates=owned_relation_candidates(world,fields.get('subject'),fields.get('marker'),fields.get('operand'))
+                    candidates=owned_attachment_candidates(world,node)
                 elif reason in {'quantity_interval_property_open','nominal_apposition_open','supplement_controller_open','event_nominal_equivalence_open','passive_method_controller_open'}:
                     candidate=fields.get('candidate')
                     if isinstance(candidate,(Atom,Form)):candidates=(candidate,)
@@ -1721,8 +1724,16 @@ class ActiveAttention:
             if eligible:ranked.append((-missing,n))
         ranked.sort(key=lambda v:(-v[0],repr(v[1])))
         assumption=self.interpretation_assumptions.get(key)
+        # Reduced relatives already have explicit controller alternatives. A
+        # better-known controller is not evidence that the author meant it:
+        # unknown type compatibility must not eliminate another viable owner.
+        # Use existing assumption forks for those alternatives; choose a
+        # controller here only when the other alternatives are incompatible.
+        controller_choice=(target['kind']=='operand' and isinstance(target['fragment'],Atom)
+                           and dict(target['fragment'].roles).get('reason')=='reduced_relative_controller_open')
         selected=(assumption['meaning'] if assumption and any(n==assumption['meaning'] for _,n in ranked) else
-                  ranked[0][1] if ranked and (target['kind']!='operand' or len(ranked)==1 or ranked[0][0]!=ranked[1][0]) else None)
+                  ranked[0][1] if ranked and (len(ranked)==1 or not controller_choice and
+                    (target['kind']!='operand' or ranked[0][0]!=ranked[1][0])) else None)
         return selected,receipts,tuple(dict.fromkeys((target['trace'],*all_evidence)))
 
     def evaluate_owned_relation(self,world,key,target):
@@ -1732,15 +1743,33 @@ class ActiveAttention:
         remains an explicit obligation, never an asserted role classification.
         Competing contracts retain separate hypothesis guards in projections.
         """
-        from .reading import owned_relation_candidates
+        from .reading import owned_attachment_candidates
         if not self._source_current(world,*key):return None,[],(target['trace'],),()
         view=self.evidence_world(world,target.get('scope'))
         fields=dict(target['fragment'].roles)
         if fields.get('reason')=='recursive_nominal_attachment_open':
-            target['candidates']=tuple(owned_relation_candidates(view,fields.get('subject'),fields.get('marker'),fields.get('operand')))
+            # Relation aliases are owned by a source lexicon, not by the
+            # broader taxonomy scope used during scoring. Reuse the exact
+            # lexical view that decoded the source, including local conflicts.
+            from copy import copy
+            unit_scope=getattr(world,'reading_unit_scopes',{}).get(key[0])
+            overlay=getattr(world,'reading_context_lexicons',{}).get(unit_scope)
+            constructor=copy(view)
+            if overlay is not None:
+                constructor.seed=overlay['seed'];constructor.learned_forms=overlay['learned_forms']
+            constructor.interpretation_refs=list(view.interpretation_refs)
+            # Refine exact operands before reconstructing the contract. The
+            # raw source guard remains unchanged and still owns every branch.
+            refined,refinement_deps=self.refined(key[0],key[1],target['fragment'])
+            target['candidates']=owned_attachment_candidates(constructor,refined)
+            for node in target['candidates']:
+                for ref in self.dependencies(view,node):self.index.setdefault(ref,set()).add(key)
+        else:refinement_deps=()
         selected,rows,deps=self.evaluate(view,target)
-        deps=tuple(dict.fromkeys((*self._source_dependencies(key[0],target['trace'],key[1]),*deps)))
-        candidates=tuple({'meaning':node,'dependencies':tuple(dict.fromkeys((*self._source_dependencies(key[0],target['trace'],key[1]),*row['evidence'])))}
+        basis=tuple(dict.fromkeys((*self._source_dependencies(key[0],target['trace'],key[1]),*refinement_deps)))
+        deps=tuple(dict.fromkeys((*basis,*deps)))
+        candidates=tuple({'meaning':node,'dependencies':tuple(dict.fromkeys((*basis,*row['evidence']))),
+                          'grounding_complete':not row['obligations']}
                          for node,row in zip(target['candidates'],rows) if row['eligible'])
         return selected,rows,deps,candidates
 
@@ -1904,7 +1933,14 @@ class ActiveAttention:
                       'scores':sorted((r['score'] for r in rows if r['eligible']),reverse=True),
                       'role_evidence':rows,'dependencies':list(deps),'checked_at':world.step,
                       'status':'preferred_hypothesis' if selected else 'unresolved'}
-            if target['kind']=='native_nominal':decision['addresses']=target['addresses']
+            if target['kind']=='native_nominal':
+                decision['addresses']=target['addresses']
+                if prior is None or prior['selected']!=selected or prior['dependencies']!=deps:
+                    for path in target['addresses']:
+                        path=tuple('domain' if step=='@domain' else step for step in path)
+                        for depth in range(len(path)):
+                            parent=(source,path[:depth])
+                            if self.targets.get(parent,{}).get('kind')=='native_relation':self.pending[parent]=None
             elif decision['scores']:decision['tied_preference']=decision['scores'].count(decision['scores'][0])>1
             if target['kind'] in {'native_relation','native_inflection'}:
                 decision.update(branches=encode(branches),context_guard=encode(target['context_guard']),
@@ -2050,6 +2086,13 @@ class ActiveAttention:
                     elif len(branches)>1:
                         guard=atom('unresolved_fragment',reason='native_relation_alternative',content=target['fragment'],alternative=node)
                     components=[node]
+                    # A native material-form hypothesis also describes the
+                    # same bearer's composition. Keep the exact same owner,
+                    # branch and guard; never admit the projected relation.
+                    if target['kind']=='native_relation':
+                        from .relational import material_description_projection
+                        composition=material_description_projection(node)
+                        if composition is not None:components.append(composition)
                     if composite(node):
                         leaves,_,_,_,_=plan(node,False)
                         components.extend(child for child,occ,_ in leaves if child!=node and not occ and description_report(world,child,at)[0] is not False)

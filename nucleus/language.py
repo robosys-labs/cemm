@@ -53,6 +53,31 @@ def unresolved(node):
 NOMINAL_ES_ENDINGS=('ses','xes','zes','ches','shes')
 
 
+def source_query_context(g,text,error):
+    """Recognize an explicit deictic source envelope after a failed query.
+
+    This is English surface adaptation, not a new query/proof operator. It
+    can never select a different collection, repair an ambiguous reference,
+    or erase a concrete location/condition. The caller retries the ordinary
+    constructor with the original body tokens and preserves the exact span.
+    """
+    from .decoding_trace import unowned_quotation
+    if error.detail.get('resolution_status')=='ambiguous' or 'ambiguous' in str(error):return None
+    words=g.tokens(text);low=[w.lower() for w in words]
+    if not low or low[0] not in {'what','who','where','when','why','how'}|BE|AUX|set(g.w.seed['modal_forms']):return None
+    if len(words)>80 or unowned_quotation(words):return None
+    if low[-2:-1]!=['this'] or low[-1] not in {'passage','excerpt','text','description','document','example','source'}:return None
+    if low[-4:-2]==['according','to']:cut=len(words)-4
+    elif low[-3:-2]==['in'] and low[-1] in {'passage','excerpt','description','example'}:cut=len(words)-3
+    else:return None
+    if cut<3:return None
+    if words[cut-1]==',':cut-=1
+    if cut<3:return None
+    return {'kind':'selected_reading_source','surface':text[words[cut].start:words[-1].end],
+            'span':[words[cut].start,words[-1].end],'body_tokens':cut,
+            'scope_basis':'explicit_deictic_source_in_selected_collection'}
+
+
 class Grounder:
     def __init__(self, world, *, accommodate_named=False):self.w=world;self.accommodate_named=accommodate_named
     def tokens(self,text):
@@ -133,14 +158,14 @@ class Grounder:
             if row['positive']:continue
             from .acquisition import definition_entries
             declaration={'surface':base,'known':row['known'],'infinitive':True,'exact':True,
-                         'id':row['source'],'text':row['text'],'definition_object':row['definition_object']}
-            try:definition_entries(self.w.seed,{},declaration)
+                         'id':row['source'],'text':row['text'],'definition_object':row['definition_object'],'source_owned_expression':True}
+            try:definition_entries(self.w.seed,{},declaration,property_lessons=getattr(self.w,'property_lessons',{}))
             except Gap as exc:
                 # Reuse the compiler's full lexical contract comparison. A
                 # denial of a different sense does not veto this base; an
                 # unresolved RHS does not establish that distinction.
                 if str(exc) in {'conflicting_lesson','conflicting_lexical_meaning','conflicting_action_domain',
-                                'conflicting_operator_meaning','conflicting_valency_meaning'}:
+                                'conflicting_operator_meaning','conflicting_valency_meaning','conflicting_expression_meaning'}:
                     known=self.w.seed.get('predicate_phrases',{}).get(row['known'],row['known'])
                     for surface in (row['known'],known):
                         marker=self.w.learned_forms.get(surface)
@@ -289,8 +314,9 @@ class Grounder:
             self.w.interpretation_refs.append('conditional_participant:'+ (ref.name if isinstance(ref,(Ref,Var)) else dict(ref.roles)['subject'].name))
             return ref
         reply_context=getattr(self.w,'reading_reply_context',None)
-        if (not query and phrase in {'it','they','them','he','she','him','her'}
-                and isinstance(reply_context,dict) and reply_context.get('topic',{}).get('source_owner')):
+        from .clarification import reading_reply_reference_length
+        if (not query and isinstance(reply_context,dict)
+                and reading_reply_reference_length(self.w,words)==len(words)):
             from .clarification import reading_reply_operand,reading_reply_requires_scope
             owner=reading_reply_operand(self.w)
             # The dedicated reply candidate restores the bound scope. A
@@ -617,7 +643,17 @@ class Grounder:
             if k.lower()=='and':
                 chunk=words[start:i];start=i+1
                 if not chunk or self.number(chunk[0].lower()) is None:raise Gap('counted_nominal_required')
-                n=self.number(chunk[0].lower());kind=self.kind(chunk[1:])
+                n=self.number(chunk[0].lower())
+                # A cardinal already owns its complete nominal argument.
+                # Retain an unfamiliar whole label in source reading, so the
+                # known count and its exact operand remain available to the
+                # existing nominal attention/inflection machinery. This does
+                # not project a head, license modifiers, or create witnesses.
+                try:kind=self.kind(chunk[1:])
+                except Gap as exc:
+                    if not (getattr(self.w,'active_reading',False) and not self.w.chronological
+                            and str(exc).startswith('unresolved_nominal:')):raise
+                    kind=self.kind(chunk[1:],allow_label=True)
                 if n<0 or getattr(n,'denominator',1)!=1:raise Gap('count_requires_nonnegative_integer')
                 parts.append(atom('count',subject=s,object=Ref(kind,'kind'),count=Number(n)))
         return parts[0] if len(parts)==1 else Form('and',tuple(parts))
@@ -824,6 +860,41 @@ class Grounder:
                     value=atom(n.predicate,**{**dict(n.roles),modifier['role']:decode(modifier['value'])})
                     self.w.check_frame(value);return value
                 return modified(node)
+        expression=self.w.seed.get('predicate_expressions',{}).get(head)
+        if expression is not None:
+            # Bind the declared native parameters through the existing
+            # nominal/role constructor, not textual substitution. The
+            # template's complete nested result, polarity and scope survive.
+            from .model import decode
+            from .reasoning import free_vars
+            from .grounding import compose_result,conceptual_operand
+            from .transitions import state_rows
+            template=decode(expression['template']);controller=Var('@expression_subject','entity');patient=Var('@expression_object','entity')
+            parameters=free_vars(template)
+            if not isinstance(s,(Ref,Var)) or parameters not in ({controller},{controller,patient}):raise Gap('invalid_expression_controller')
+            affected=s;binders=[]
+            if patient in parameters:
+                if not tail:raise Gap('expression_operand_missing')
+                generic=conceptual_operand(self.w,s) and not self.w.chronological
+                affected=self.operand(tail,text,key='affected',binders=binders,owner=s,query=query,scoped=scoped,
+                    concept=True,as_kind=generic and tail[0].lower() in ARTICLE,allow_label=self.nominal_boundary(tail,open_label=True))
+            elif tail:raise Gap('expression_unconsumed_operands')
+            # Result frames license conceptual kinds as well as situated
+            # individuals and open binders. Do not widen the reasoner's
+            # grounded-only substitution contract to instantiate them.
+            result=dict(template.roles).get('effect') if template.predicate=='cause' else template
+            if not isinstance(result,Atom):raise Gap('invalid_expression_result')
+            contract=self.w.seed['frames'].get(result.predicate,{})
+            complement=contract.get('state_complement')
+            if not complement:raise Gap('invalid_expression_result')
+            fields=dict(result.roles);rows=state_rows(fields.get(complement[1]))
+            expected=patient if patient in parameters else controller
+            if not rows or len(rows)!=1 or rows[0][0]!=expected or fields.get(complement[0])!=expected:raise Gap('invalid_expression_result')
+            _,dimension,value=rows[0]
+            node=compose_result(self.w,template.predicate,s,affected,atom('state',subject=affected,dimension=dimension,value=value),causal=template.predicate=='cause')
+            if head in self.w.learned_forms:self.w.interpretation_refs.append(self.w.learned_forms[head])
+            self.w.interpretation_refs.extend(expression.get('dependencies',()))
+            return self.bind_arguments(node,binders)
         if head=='not' or head in AUX and tail and tail[0].lower()=='not':
             body=tail if head=='not' else tail[1:]
             if not query and not self.w.chronological and getattr(self.w,'active_reading',False):
@@ -2232,24 +2303,31 @@ class Grounder:
         completed here, without rewriting the raw source.
         """
         context=getattr(self.w,'reading_reply_context',None)
-        if (not isinstance(context,dict) or context.get('kind') not in {'reading_property','reading_relationship'}
+        if (not isinstance(context,dict) or context.get('kind') not in {'reading_property','reading_relationship','reading_structure'}
                 or not getattr(self.w,'active_reading',False) or self.w.chronological
-                or not getattr(self.w,'conversational_reading',False)
                 or list(words)!=self.tokens(text) or text.rstrip().endswith('?')
                 or any(getattr(self.w,k,False) for k in ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))):
             return None
-        from .clarification import reading_reply_operand,reading_reply_scoped
+        from .clarification import (reading_reply_operand,reading_reply_scoped,
+                                    reading_reply_reference_length,reading_reply_requires_scope)
+        from .model import decode
         low=[word.lower() for word in words]
         owned=bool(context.get('topic',{}).get('source_owner'))
-        pronoun=(owned and len(words)>1 and low[0] in {'it','they','he','she'})
+        prefix=reading_reply_reference_length(self.w,words) if owned else None
+        clause=prefix is not None and len(words)>prefix
         negative=low[:1]==['not'];values=low[1:] if negative else low
-        if not pronoun and (context['kind']!='reading_property' or len(values)!=1 or values[0] not in self.w.seed['properties']):return None
+        if not clause and (context['kind']!='reading_property' or len(values)!=1 or values[0] not in self.w.seed['properties']):return None
+        # The ordinary clause decoder already uses the selected unscoped
+        # reference through np(). A duplicate candidate would differ only in
+        # discourse bookkeeping. This completion path is for a supplied
+        # value or a controller that must retain its surrounding native scope.
+        if clause and not isinstance(decode(context['topic']['value']),Var) and not reading_reply_requires_scope(self.w):return None
         target=reading_reply_operand(self.w)
         if target is None:return None
-        if pronoun:
+        if clause:
             if low[0] in {'he','she'} and self.w.compatibility(target,'person') is not True:
                 raise Gap('meaning_topic_role_mismatch')
-            node=self.pred(target,words[1:],text)
+            node=self.pred(target,words[prefix:],text)
         else:
             node=self.property_state(target,values[0])
             if negative:node=Form('not',(node,))
@@ -2269,7 +2347,6 @@ class Grounder:
         context=getattr(self.w,'reading_reply_context',None)
         if (not isinstance(context,dict) or context.get('kind')!='reading_category'
                 or not getattr(self.w,'active_reading',False) or self.w.chronological
-                or not getattr(self.w,'conversational_reading',False)
                 or list(words)!=self.tokens(text) or text.rstrip().endswith('?')
                 or any(getattr(self.w,k,False) for k in ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))):
             return None
@@ -2393,6 +2470,7 @@ class Grounder:
                 if len(group)>1:
                     alternatives=tuple(dict.fromkeys(c.node for c in group[1:]))
                     roles['alternative']=alternatives[0] if len(alternatives)==1 else Form('or',alternatives)
+                self.w.interpretation_refs.extend(receipt.get('lexical_dependencies',()))
                 return atom('unresolved_fragment',**roles),False
         return select_interpretation(self.w,candidates,errors,
             missing='source_meaning_unresolved',ambiguous='source_force_ambiguous',collect_failures=True,source_text=text)
@@ -2480,6 +2558,9 @@ class Grounder:
         if not words or len(words)>80:raise Gap('token_budget')
         low=[x.lower() for x in words]
         from .composition import compose, wh
+        from .conversation_language import designation, value_query, intention_query
+        named = designation(self, words, text, query)
+        if named is not None:return named
         marker=self.w.seed.get('relative_temporal_adverbs',{}).get(low[0],{})
         if (not query and not self.w.chronological and getattr(self.w,'active_reading',False)
                 and marker.get('scope')=='current_state'):
@@ -2540,6 +2621,12 @@ class Grounder:
             quantified=self.quantified_state(words,text)
             if quantified is not None:return quantified
         if query:
+            value_goal=self.computation_goal(words,text)
+            if value_goal is not None:return value_goal,False
+            categorical_value = value_query(self, words, text)
+            if categorical_value is not None:return categorical_value
+            intention = intention_query(self, words, text)
+            if intention is not None:return intention
             from .concepts import active_passive_question
             passive_question=active_passive_question(self,words,text)
             if passive_question is not None:return passive_question
@@ -2596,11 +2683,11 @@ class Grounder:
                 for i in range(1,len(rest)):
                     if rest[i].lower() in self.w.forms or rest[i].lower() in HAVE|BE|{'not'} or rest[i].lower() in self.w.seed['intent_forms'] or any([x.lower() for x in rest[i:i+len(p.split())]]==p.split() for p in self.w.seed.get('predicate_phrases',{})):
                         options.append(rest[:i]+([] if key in AUX else [aux])+rest[i:])
-            successes=[];pending=[]
+            successes=[];pending=[];successful_options=[]
             for option in options:
                 trial=self.w.fork();trial.past_query=key=='did'
                 try:
-                    n,o=Grounder(trial).clause(option,text,True);successes.append((n,o,trial))
+                    n,o=Grounder(trial).clause(option,text,True);successes.append((n,o,trial));successful_options.append(option)
                 except Gap as e:
                     if str(e) in {'ambiguous_reference','binding_budget'}:pending.append(e)
             if pending:raise pending[0]
@@ -2610,6 +2697,40 @@ class Grounder:
                 if symbolic is not None:return symbolic
                 raise Gap('question_inversion_unresolved')
             from .reasoning import semantic_key
+            if (key in BE and not self.w.chronological and getattr(self.w,'active_reading',False)
+                    and len({semantic_key(n) for n,_,_ in successes})>1):
+                # A known relation at an explicit participant boundary is not
+                # an unattested noun suffix. Suppress only the competing
+                # inversion which invents that longer nominal as a category
+                # subject; an independently attested label stays ambiguous.
+                from .spatial_frontier import spatial_surfaces
+                from .concepts import attestation
+                surfaces=spatial_surfaces(self.w)
+                spatial=[]
+                for i,((node,_,_),option) in enumerate(zip(successes,successful_options)):
+                    if not isinstance(node,Atom) or node.predicate not in {'spatial_order','spatial_topology'}:continue
+                    cut=next((j for j,w in enumerate(option) if w is aux),None)
+                    if cut is None:continue
+                    tail=[w.lower() for w in option[cut+1:]]
+                    subj=dict(node.roles).get('subject')
+                    if (not isinstance(subj,Ref) or subj.sort!='kind' or
+                            not (subj.name in self.w.seed['kinds'] or attestation(self.w,subj))):continue
+                    for surface in surfaces:
+                        span=surface.split()
+                        if tail[:len(span)]==span and tail[len(span):len(span)+1] and tail[len(span)] in ARTICLE:
+                            spatial.append((i,cut,span,subj));break
+                if len(spatial)==1:
+                    i,cut,span,subj=spatial[0];others=[]
+                    for j,((node,_,_),option) in enumerate(zip(successes,successful_options)):
+                        if j==i:continue
+                        boundary=next((k for k,w in enumerate(option) if w is aux),None)
+                        fabricated=dict(node.roles).get('subject') if isinstance(node,Atom) and node.predicate=='isa' else None
+                        if (boundary==cut+len(span) and isinstance(fabricated,Ref) and fabricated.sort=='kind'
+                                and fabricated.name==' '.join((subj.name,*span))
+                                and fabricated.name not in self.w.seed['kinds']
+                                and not self.w.candidates(fabricated.name) and not attestation(self.w,fabricated)):
+                            others.append(j)
+                    if len(others)==len(successes)-1:successes=[successes[i]]
             if len({semantic_key(n) for n,_,_ in successes})!=1:raise Gap('question_meaning_ambiguous')
             n,occ,trial=successes[0];self.w.interpretation_refs.extend(trial.interpretation_refs)
             if getattr(self.w,'_decode_open_mode',False):
@@ -2626,6 +2747,115 @@ class Grounder:
                 n=completed(n)
             return n,False
         return self.clause(words,text,query)
+
+    @traced('value_goal','words')
+    def computation_goal(self,words,text):
+        """Questions and cognitive requests select a native expression value.
+
+        Symbols denote existing primitive operations. Other operation surfaces
+        require current reviewed bindings; no English arithmetic synonym list
+        or source-derived result table supplies computation semantics.
+        """
+        low=[w.lower() for w in words]
+        if low[:2]==['what','is']:body=list(words[2:])
+        elif low[:1]==['calculate']:body=list(words[1:])
+        else:return None
+        operations={'+':('add',None),'-':('sub',None),'−':('sub',None),
+                    '*':('mul',None),'×':('mul',None),'/':('div',None),'÷':('div',None),'^':('pow',None)}
+        for surface,row in getattr(self.w,'native_words',{}).items():
+            piece=row.get('piece',{})
+            if piece.get('type')=='computation':operations[surface]=(piece['operation'],row['id'])
+        if not body:return None
+        # Do not reinterpret an ordinary nominal question as arithmetic merely
+        # because a category has an unfamiliar label.
+        def owned_operand(chunk):
+            # An explicit quantitative property head licenses a candidate.
+            # Use the existing owned nominal constructor, not a second parser.
+            low=[str(t).lower() for t in chunk]
+            if low and low[0] in ARTICLE:low=low[1:]
+            if 'of' not in low:return None
+            head=' '.join(low[:low.index('of')])
+            if head not in self.w.seed.get('property_units',{}):return None
+            value=self.np(chunk,text,query=True,concept=True,allow_new=False)
+            if isinstance(value,Atom) and value.predicate=='property_of':return value
+            return None
+        numeric=any(self.number(str(t).lower()) is not None or str(t).lower() in {'true','false'} for t in body)
+        # Without a numeric token or operator, only a licensed property
+        # selector can enter arithmetic. Other nominal questions are unchanged.
+        if not numeric and not any(str(t).lower() in operations for t in body):
+            owned=owned_operand(body)
+            return atom('computation_value',expression=owned,value=Var('answer','value')) if owned is not None else None
+        from .decoding_trace import SourceToken
+        from .quantities import exact_number
+        if not numeric and not any(str(t).lower()=='of' for t in body):return None
+        tokens=[]
+        for token in body:
+            surface=str(token)
+            # The shared tokenizer preserves signed scalar literals. After a
+            # completed operand, that sign is an infix operation with its own
+            # original character span, as in "2 +3".
+            if (tokens and str(tokens[-1]).lower() not in operations and str(tokens[-1])!='('
+                    and len(surface)>1 and surface[0] in '+-−' and exact_number(surface) is not None):
+                if isinstance(token,SourceToken):
+                    tokens.extend((SourceToken(surface[0],token.start,token.start+1,token.source),
+                                   SourceToken(surface[1:],token.start+1,token.end,token.source)))
+                else:tokens.extend((surface[0],surface[1:]))
+            else:tokens.append(token)
+        if not any(str(t).lower() in operations for t in tokens):
+            scalar=self.number(str(tokens[0]).lower()) if len(tokens)==1 else None
+            if scalar is None:
+                try:quantity=self.quantity(tokens)
+                except Gap:
+                    owned=owned_operand(tokens)
+                    return atom('computation_value',expression=owned,value=Var('answer','value')) if owned is not None else None
+                if not isinstance(quantity,Number):return None
+        precedence={'or':0,'and':1,'lt':2,'le':2,'eq':2,'ge':2,'gt':2,
+                    'add':3,'sub':3,'mul':4,'div':4,'pow':5}
+        budget=[80]
+        def parse(start,end,depth=0):
+            budget[0]-=1
+            if budget[0]<0 or depth>12:raise Gap('numeric_expression_budget')
+            if start>=end:raise Gap('numeric_operand_missing')
+            nesting=0;cuts=[];outer_end=None
+            for index in range(start,end):
+                word=str(tokens[index]).lower()
+                if word=='(':nesting+=1
+                elif word==')':
+                    nesting-=1
+                    if nesting<0:raise Gap('numeric_expression_boundary')
+                    if nesting==0 and outer_end is None:outer_end=index
+                elif nesting==0 and word in operations:
+                    previous=str(tokens[index-1]).lower() if index>start else None
+                    unary=(word in {'+','-','−'} and (index==start or previous in operations or previous=='('))
+                    if not unary:cuts.append((precedence[operations[word][0]],index,word))
+            if nesting:raise Gap('numeric_expression_boundary')
+            if str(tokens[start])=='(' and outer_end==end-1:return parse(start+1,end-1,depth+1)
+            if cuts:
+                rank=min(row[0] for row in cuts);choices=[row for row in cuts if row[0]==rank]
+                _,index,surface=choices[0] if operations[choices[0][2]][0]=='pow' else choices[-1]
+                operation,dependency=operations[surface]
+                left=parse(start,index,depth+1);right=parse(index+1,end,depth+1)
+                if dependency:self.w.interpretation_refs.append(dependency)
+                return atom('compute:'+operation,left=left,right=right)
+            if str(tokens[start]) in {'+','-','−'}:
+                value=parse(start+1,end,depth+1)
+                return value if str(tokens[start])=='+' else atom('compute:sub',left=Number(0),right=value)
+            chunk=tokens[start:end]
+            try:value=exact_number(chunk)
+            except ValueError as exc:raise Gap(str(exc)) from exc
+            if value is not None:return Number(value)
+            if len(chunk)==1:
+                value=self.number(str(chunk[0]).lower())
+                if value is not None:return Number(value)
+                if str(chunk[0]).lower() in {'true','false'}:return str(chunk[0]).lower()=='true'
+            owned=owned_operand(chunk)
+            if owned is not None:return owned
+            try:value=self.quantity(chunk)
+            except Gap as exc:raise Gap('computation_operand_unresolved',{'surface':' '.join(chunk),'reason':str(exc)}) from exc
+            if not isinstance(value,Number):raise Gap('computation_scalar_unresolved')
+            return value
+        expression=parse(0,len(tokens))
+        return atom('computation_value',expression=expression,value=Var('answer','value'))
 
     @traced('numeric_composition','words')
     def numeric_relation(self,words,text):
@@ -3002,13 +3232,29 @@ class Grounder:
                 # subjects and explicit concept operands. Evidence from its
                 # contract licenses scope; capitalization alone does not.
                 descriptor=None
+                # An addressed category reply names the exact selected kind.
+                # Do not reinterpret its surface as a new individual or
+                # a differently structured compound. Keep the original
+                # category independent of the relation that prompted inquiry.
+                reply=getattr(trial,'reading_reply_context',None)
+                if (not query and not trial.chronological and getattr(trial,'active_reading',False)
+                        and reply and reply.get('kind')=='reading_category'
+                        and list(words)==g.tokens(text) and low[cut] in {'is','are'}
+                        and low[cut+1:cut+2] in (['a'],['an'])
+                        and g.nominal_boundary(words[cut+1:],open_label=True)
+                        and not any(getattr(trial,k,False) for k in ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))):
+                    from .model import decode
+                    target=decode(reply['value'])
+                    label=' '.join(low[1:cut] if low[0] in {'a','an'} else low[:cut])
+                    if isinstance(target,Ref) and target.sort=='kind' and label==target.name and not trial.candidates(label):
+                        descriptor=target;is_kind=True
                 postmodified=(cut==3 and low[0]=='the' and len(low[2])>3 and low[2].endswith('ed')
                               and low[2] not in trial.forms and g.nominal_head(low[1]) in trial.seed['kinds'])
                 structured_subject=low[0]=='the' and (postmodified or any(w in {'in','on','at','by','of'}|set(trial.seed.get('nominal_participant_markers',{})) for w in low[1:cut]))
                 bare=words[1:cut] if low[0] in ARTICLE else words[:cut]
                 property_head=(bare[0].lower() if len(bare)>2 and bare[1].lower()=='of' else
                                bare[-1].lower() if "'" in bare else None)
-                if (getattr(trial,'active_reading',False) and not trial.chronological and property_head is not None and
+                if (descriptor is None and getattr(trial,'active_reading',False) and not trial.chronological and property_head is not None and
                         'property dimension' in trial.ancestors(property_head)):
                     # The native property contract owns its bearer even when
                     # that bearer is provisional or the predicate is past.

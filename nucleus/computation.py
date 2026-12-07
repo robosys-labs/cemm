@@ -5,12 +5,99 @@ No expression runs Python or admits its results as observations. The host owns
 authorization and must provide independent evidence of any external outcome.
 """
 from types import MappingProxyType
-from .model import Atom, Number, Ref, Var
+from .model import Atom, Form, Number, Ref, Var, atom, encode
 from .quantities import calculate, canonical
 
 
 class UnresolvedComputation(ValueError):
     pass
+
+
+BINARY_OPERATIONS = frozenset({'add', 'sub', 'mul', 'div', 'pow',
+                               'lt', 'le', 'eq', 'ge', 'gt', 'and', 'or'})
+
+
+def query_value(node, *, resolve_owned=None, max_work=512):
+    """Pure value selection through the same typed computation contract.
+
+    Only a directly requested value (or its explicit negation/question) is
+    computed. Source assertions cannot supply or redefine an arithmetic result.
+    Owned property inputs may be resolved from the current native projection.
+    Open state/variable inputs remain local needs; they are never guessed.
+    """
+    body=node
+    if isinstance(body,Form) and body.op=='question':body=body.args[0]
+    if isinstance(body,Form) and body.op=='not':body=body.args[0]
+    if not isinstance(body,Atom) or body.predicate!='computation_value':return None
+    fields=dict(body.roles);budget=_budget(max_work)
+    receipt={'mode':'pure_value_goal','committed':False,'authorizes_action':False}
+    state={};inputs=[];missing=[]
+    def known_number(value):
+        from .quantities import quantity_unit
+        if max(value.value.numerator.bit_length(),value.value.denominator.bit_length())>4096:
+            raise UnresolvedComputation('computation_value_budget')
+        if quantity_unit(value) is None:
+            # Native powers produce bounded canonical dimensions such as m^2.
+            # Reuse that dimensional contract rather than registering labels.
+            if '^' not in value.unit:raise UnresolvedComputation('computation_unit_unresolved:'+value.unit)
+            try:calculate('pow',Number(1,value.unit),Number(1))
+            except ValueError as exc:raise UnresolvedComputation('computation_unit_unresolved:'+value.unit) from exc
+    def check(value,depth=0):
+        budget[0]-=1
+        if budget[0]<0 or depth>32:raise UnresolvedComputation('computation_budget')
+        if isinstance(value,Number):known_number(value);return
+        if type(value) is bool or isinstance(value,Var):return
+        if isinstance(value,Atom) and value.predicate=='property_of':
+            if value not in state and value not in missing:
+                receipt['mode']='owned_value_goal'
+                row=resolve_owned(value) if resolve_owned is not None else None
+                if row is None:
+                    missing.append(value)
+                    return
+                scalar, premise, deps=row
+                known_number(scalar)
+                state[value]=scalar
+                inputs.append({'operand':encode(value),'value':encode(scalar),
+                               'premise':encode(premise),'dependencies':list(deps)})
+            return
+        if isinstance(value,Atom) and value.predicate=='compute:read':
+            # An arbitrary state slot has no implicit source binding.
+            return
+        if (not isinstance(value,Atom) or value.predicate[8:] not in BINARY_OPERATIONS
+                or not value.predicate.startswith('compute:')
+                or set(dict(value.roles))!={'left','right'}):
+            raise UnresolvedComputation('computation_expression_unresolved')
+        for _,child in value.roles:check(child,depth+1)
+    try:
+        if set(fields)!={'expression','value'}:raise UnresolvedComputation('computation_goal_shape')
+        expected=fields['value'];expression=fields['expression']
+        if isinstance(expected,Var):
+            if expected.sort not in {'value','number','quantity','boolean','any'}:
+                raise UnresolvedComputation('computation_result_sort')
+        elif isinstance(expected,Number):known_number(expected)
+        elif type(expected) is not bool:raise UnresolvedComputation('computation_result_sort')
+        check(expression)
+        if missing:raise UnresolvedComputation('unobserved_or_disputed_owned_property')
+        value=_evaluate(expression,state, {},budget)
+        if isinstance(value,Number):known_number(value)
+        if isinstance(expected,Var):
+            from .reasoning import _compatible_sort
+            if not _compatible_sort(expected.sort,value):raise UnresolvedComputation('computation_result_sort')
+        result=atom('computation_value',expression=expression,value=value)
+        rows=[result]
+        if not isinstance(expected,Var):
+            same=(canonical(expected)==canonical(value) if isinstance(expected,Number) and isinstance(value,Number)
+                  else type(expected) is type(value) and expected==value)
+            result=body if same else Form('not',(body,))
+            if result not in rows:rows.append(result)
+        receipt.update(status='computed',result=encode(value),work=max_work-budget[0])
+        if inputs:receipt['inputs']=inputs
+        return rows,receipt
+    except (ValueError,TypeError,ArithmeticError) as exc:
+        receipt.update(status='unresolved',reason=str(exc),work=max_work-budget[0])
+        if missing:receipt.update(missing_input=encode(missing[0]),missing_inputs=[encode(x) for x in missing])
+        if inputs:receipt['inputs']=inputs
+        return [],receipt
 
 
 def _evaluate(expression, state, bindings, budget):

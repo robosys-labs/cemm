@@ -1016,7 +1016,14 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                             local=()
                             if (op=='if' or open_temporal) and not co and not g.w.chronological and isinstance(condition,Atom) and (condition.predicate=='unresolved_action' or condition.predicate in seed['frames'] or getattr(g.w,'_decode_scoped_operations',False) and condition.predicate=='unresolved_property'):
                                 # Known and open actions share the same local participant scope.
-                                values=tuple(v for k,v in condition.roles if k!='surface' and k not in seed['frames'].get(condition.predicate,{}).get('constant_roles',{}))
+                                # Scalar arguments stay in the exact condition,
+                                # but are not discourse participants. Requiring
+                                # them to be entities erased every other local
+                                # owner and prevented ordinary value-bearing
+                                # descriptions from teaching a conditional.
+                                values=tuple(v for k,v in condition.roles if k!='surface'
+                                             and k not in seed['frames'].get(condition.predicate,{}).get('constant_roles',{})
+                                             and not isinstance(v,Number))
                                 bound_members={v for v,_ in conditional_binders}|({conditional_member} if conditional_member is not None else set())
                                 if (all(isinstance(v,Ref) and v.sort=='kind' or v in bound_members for v in values)
                                         and len(set(values))==len(values)):local=values
@@ -1673,7 +1680,11 @@ def wh(g,words,text):
     if q=='what' and low[1] in {'causes','cause'} and not g.w.chronological:
         k=g.np(words[2:],text,query=True,as_kind=True)
         return selection(atom('happen',subject=k),'why',mode='generic',relation='causal_type'),False
-    if q=='how' and low[1] in {'many','much','long','old'}:return None
+    if q=='how' and low[1] in {'many','much','long','old'}:
+        if low[1]=='much':
+            from .concepts import active_symbolic_question
+            return active_symbolic_question(g,words,text)
+        return None
     if q=='what' and low[1] in g.w.seed['modal_forms'] and low[-3:]==['be','used','for']:
         s=g.np(words[2:-3],text,query=True)
         content=atom('function',subject=s,content=Var('answer','meaning'))

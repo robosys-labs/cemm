@@ -103,7 +103,10 @@ class ContinuousMeaning:
                 raise ValueError('source_envelope')
             source_envelope={field:source_envelope.get(field) for field in ('speaker','addressee')}
         if reply_context is not None:
-            if not active_understanding or not continue_discourse or source_envelope is None:raise ValueError('reply_context')
+            # A validated question owns its reply independently of whether
+            # the source arrived as prose or an attributed chat turn. This
+            # does not enable document-wide discourse continuation.
+            if not active_understanding:raise ValueError('reply_context')
             from .clarification import validate_reading_reply_context
             validate_reading_reply_context(reply_context)
         self.continue_discourse=continue_discourse
@@ -373,7 +376,7 @@ class ContinuousMeaning:
                 trial=native.fork()
                 try:
                     for field,name in envelope.items():
-                        setattr(trial,field,trial.introduce(name,'person',named=True,attributed=True,text=text) if name else None)
+                        setattr(trial,field,trial.introduce(name,trial.attribution_kind(name),named=True,attributed=True,text=text) if name else None)
                 except Gap as exc:
                     native.speaker=native.addressee=None
                     native.gaps.append({'step':native.step,'input':uid,'text':text,'reason':str(exc),'detail':exc.detail})
@@ -513,6 +516,16 @@ class ContinuousMeaning:
                 'decisions':encode({source:native.active_attention.decision_view(source,ds,native) for source,ds in getattr(native,'active_decisions',{}).items()}) if hasattr(native,'active_attention') else {},
                 'source_units':len(checkpoints),
                 'reading_evidence':{key:native.prose_sources[key] for key in dict.fromkeys(t['input'] for t in answer.get('trace',{}).values()) if key in getattr(native,'prose_sources',{})}}
+        if 'computation' in answer:
+            result['computation']=answer['computation']
+            for item in result['computation'].get('inputs',()):
+                item['reading_evidence']={key:native.prose_sources[key] for key in dict.fromkeys(t['input'] for t in item['trace'].values()) if key in getattr(native,'prose_sources',{})}
+        if 'partial_search_complete' in answer:result['partial_search_complete']=answer['partial_search_complete']
+        if 'partial_consequences' in answer:
+            result['partial_consequences']=[{**p,'reading_evidence':{
+                key:native.prose_sources[key] for key in dict.fromkeys(t['input'] for t in p.get('trace',{}).values())
+                if key in getattr(native,'prose_sources',{})},
+                'lexical_dependencies':self._reading_lexical_dependencies(native,p)} for p in answer['partial_consequences']]
         lexical=self._reading_lexical_dependencies(native,answer)
         if lexical:
             result['lexical_dependencies']=lexical
@@ -525,6 +538,8 @@ class ContinuousMeaning:
             if interpretations is not None:result['learned_interpretations']=interpretations
             alternatives=self._interpretation_answers(node,native)
             if alternatives is not None:result['reading_interpretations']=alternatives
+        from .goal_dependencies import goal_dependencies
+        result['goal_dependencies']=goal_dependencies(native,node,result)
         return result
 
     @staticmethod
@@ -533,6 +548,11 @@ class ContinuousMeaning:
         used={item for trace in answer.get('trace',{}).values() for item in trace.get('interpretation',())
               if isinstance(item,str) and item in definitions}
         used.update(item for item in answer.get('query_learning',()) if item in definitions)
+        # A licensed suffix may be activated after its source was retained.
+        # Its current projection owns lexical evidence just as a decoded
+        # source trace does; expose the same reviewed lesson chain.
+        used.update(item for row in answer.get('projection',{}).values()
+                    for item in row.get('ownership',{}).get('lexical_refs',()) if item in definitions)
         pending=list(used)
         while pending:
             dependency=definitions[pending.pop()].get('depends_on')
@@ -655,6 +675,13 @@ class ContinuousMeaning:
                     cache_reused+=1
                 branch['learning_restored']=True
             answer=world.ask(node)
+            # A conditional source view can support the same declared facet
+            # as an ordinary question in the main view. Keep the literal goal
+            # and original assumptions outside the selected role receipt.
+            if answer['status']=='unknown':
+                from .situations import facet_role_answer
+                selected=facet_role_answer(world,node,active=True)
+                if selected is not None:answer=selected
             native_complete&=answer.get('native_complete',answer.get('complete',False))
             native_supported=answer['status']=='supported' and not answer.get('dependency_conflicts')
             all_supported&=native_supported
@@ -765,6 +792,61 @@ class ContinuousMeaning:
         if node in queries:queries[node]['parked_learning_caches']=len(parked)
         return deepcopy(result) if node in progress else result
 
+    def query_forecast_text(self,text,*,world=None):
+        """Route a bounded event-relative value request to the existing forecast.
+
+        A plain 'after' question can also ask about a reported outcome. This
+        adapter supplies only the explicitly hypothetical branch receipt; it
+        never treats a prediction as an observed answer. Ambiguous occurrences
+        are not resolved by recency. Both clauses use the native constructors.
+        """
+        from .acquisition import descriptive_observation_parts
+        from .decoding_trace import unowned_quotation
+        from .grounding import atoms
+        if not self.active_understanding or not self._active_cache:return None
+        if getattr(self,'_reading_pending_sources',()):return None
+        native=self._active_cache['world'] if world is None else world
+        if getattr(native,'language_adapter','en')!='en':return None
+        trial=native.fork();g=Grounder(trial);words=g.tokens(text)
+        low=[str(w).lower() for w in words]
+        if (len(words)>80 or low.count('after')!=1 or unowned_quotation(words)
+                or not (low[:2]==['what','is'] or low[:1]==['calculate'])):return None
+        cut=low.index('after')
+        if cut<3 or len(words)-cut<3 or any(w in {'if','unless','while','before','then','because',',',';'} for w in low):return None
+        try:
+            goal=g.computation_goal(words[:cut],text)
+            if not isinstance(goal,Atom) or goal.predicate!='computation_value':return None
+            expression=dict(goal.roles)['expression']
+            if not isinstance(expression,Atom) or free_vars(expression):return None
+            inputs=[dict(p.roles)['subject'] for p in atoms(expression) if p.predicate=='property_of']
+            if not inputs or any(not isinstance(r,Ref) or r not in native.entities for r in inputs):return None
+            action,occurrence=g.decode_words(words[cut+1:],text,False)
+        except Gap:return None
+        if occurrence or not isinstance(action,Atom) or trial.entities.keys()!=native.entities.keys():return None
+        states,actions,denials,others,opaque,contrasts=descriptive_observation_parts(native,action)
+        if len(actions)!=1 or states or denials or others or opaque or contrasts:return None
+        _,body,surface,roles=actions[0]
+        if any(r not in roles.values() for r in inputs):return None
+        # The question may not silently select between two same-name people
+        # or objects even if the decoder has a preferred discourse referent.
+        if any(sum(e.label==native.entities[r].label for e in native.entities.values())!=1
+               for r in roles.values()):return None
+        known=body.predicate!='unresolved_action';attention=native.active_attention
+        events=[]
+        for key in attention.observation_by_surface.get((known,surface),()):
+            ep=attention.observation_episodes.get(key);record=native.active_roots.get(key[0])
+            if (ep and record and ep['roles']==roles and ep['trace']==record.get('trace')
+                    and ep['trace'] in native.traces and attention._source_current(native,*key)):
+                events.append(key)
+        request={'kind':'event_relative_value','question':text,'expression':encode(expression),
+                 'event_description':encode(action),'event_span':[words[cut+1].start,words[-1].end],
+                 'actual_occurrence':False,'support_verified':False,'committed':False,'complete':False}
+        if len(events)!=1:
+            return {**request,'status':'ambiguous_event' if events else 'event_not_retained',
+                    'candidate_events':encode(events[:16]),'branches':[],'search_complete':len(events)<=16}
+        result=self.query_forecast(*events[0],expression)
+        return {**result,**request,'status':'conditional_forecast' if result['branches'] else 'forecast_unavailable'}
+
     def query_forecast(self,source,address,query=None,*,limit=16,max_work=512):
         """Compute against each current, event-addressed predicted branch.
 
@@ -773,14 +855,20 @@ class ContinuousMeaning:
         branch. A proof is valid only relative to its explicit assumptions.
         `query` may be a native logical meaning or pure owned-property expression.
         """
-        if not self.active_understanding or not self._active_cache or not self._active_cache['checkpoints']:
+        if not self.active_understanding or not self._active_cache:
             raise Gap('active_understanding_required')
         if type(source) is int:source=f'{self._active_source_prefix}{source}'
         if (not isinstance(source,str) or not isinstance(address,(tuple,list))
                 or any(type(part) not in (str,int) for part in address)
                 or query is not None and not isinstance(query,(Atom,Form))):
             raise Gap('forecast_event_address')
-        native=self._active_cache['checkpoints'][-1]
+        # Standalone readers retain their last event-addressed checkpoint.
+        # A collection reader has an already reconstructed native world but
+        # no local text checkpoints; use that same current reading view.
+        if getattr(self,'_reading_pending_sources',()):
+            raise Gap('forecast_pending_source_reconstruction')
+        checkpoints=self._active_cache['checkpoints']
+        native=checkpoints[-1] if checkpoints else self._active_cache['world']
         from .acquisition import observation_branches
         from .model import Root,atom
         from .reasoning import Reasoner
@@ -888,7 +976,7 @@ class ContinuousMeaning:
             # An anonymous riddle voice is not evidence of personhood.
             # The production text envelope attributes people by name; leave
             # other speaker types open in this provider rather than coerce.
-            if any(r is not None and native.compatibility(r,'person') is not True for r in (native.speaker,native.addressee)):
+            if any(r is not None and native.compatibility(r,native.attribution_kind(native.entities[r].label)) is not True for r in (native.speaker,native.addressee)):
                 native.step+=1;native.input_id=record['id']
                 native.gaps.append({'step':native.step,'input':record['id'],'text':text,'reason':'speaker_type_open','detail':{}})
             else:Engine._process(native,record)

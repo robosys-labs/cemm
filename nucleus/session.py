@@ -178,6 +178,12 @@ class Engine:
         pending=list(self.direct_lessons.values());definitions=list(self.definitions.values());blocked={}
         def add(lesson):
             frame=lesson['frame'];surface=lesson['surface']
+            if 'expression' in lesson:
+                target=lesson.get('phrase_target',surface)
+                self.seed.setdefault('predicate_expressions',{})[target]=deepcopy(lesson['expression'])
+                if 'phrase_target' in lesson:
+                    self.seed['frames'][frame]['forms'].append(target)
+                    self.seed.setdefault('imperative_aliases',[]).append(target)
             if 'phrase_target' in lesson:
                 self.seed.setdefault('predicate_phrases',{})[surface]=lesson['phrase_target']
                 self.lessons[surface]=lesson;return
@@ -209,7 +215,7 @@ class Engine:
                 if existing is not None:continue
                 add(lesson);pending.remove(lesson);progress=True
             for declaration in definitions[:]:
-                try:entries=definition_entries(self.seed,self.lessons,declaration)
+                try:entries=definition_entries(self.seed,self.lessons,declaration,property_lessons=self.property_lessons)
                 except Gap as exc:blocked[declaration['surface']]=str(exc);continue
                 if entries is None:continue
                 for lesson in entries:add(lesson)
@@ -297,7 +303,7 @@ class Engine:
                 admit_source_meaning(trial,node,unit,set(trial.entities),record['occurrence']);world.__dict__.update(trial.__dict__);return
             for field in ('speaker','addressee'):
                 name=record[field]
-                setattr(trial,field,trial.introduce(name,'person',named=True,attributed=True,text=unit) if name else None)
+                setattr(trial,field,trial.introduce(name,trial.attribution_kind(name),named=True,attributed=True,text=unit) if name else None)
             participants_established=True
             if record.get('reply_context') is not None:
                 from .clarification import apply_reading_reply_context
@@ -368,7 +374,7 @@ class Engine:
                 world.holes.clear();world.interpretation_refs.clear()
                 for field in ('speaker','addressee'):
                     name=record[field]
-                    setattr(world,field,world.introduce(name,'person',named=True,attributed=True,text=unit) if name else None)
+                    setattr(world,field,world.introduce(name,world.attribution_kind(name),named=True,attributed=True,text=unit) if name else None)
             elif record.get('kind') in (None,'text'):
                 world.speaker=world.addressee=None
             detail=e.detail
@@ -534,6 +540,12 @@ class Engine:
 
     def _answer(self,world,text,at,*,active=False):
         trial=world.fork();trial.input_id='query:'+digest([text,at]);trial.holes.clear();trial.interpretation_refs.clear();trial.confirmations={}
+        # A current reviewed value-operator binding may decode a pure query in
+        # any reading collection; it supplies no source assertions or entities.
+        trial.native_words={**{s:v for s,v in getattr(trial,'native_words',{}).items()
+                              if v['piece']['type']!='computation'},
+            **{s:v for s,v in self.native_words.items() if v['piece']['type']=='computation'}}
+        query_native_words=dict(trial.native_words)
         def selectable(candidate):
             # Reading queries compute from the same revisable native premises
             # as ask_meaning. Source authentication is an admission boundary,
@@ -544,7 +556,26 @@ class Engine:
             return candidate['status'] in statuses and bool(candidate.get(
                 'premise_derivation_valid' if active else 'proof_verified'))
         try:
-            n,_=Grounder(trial).decode(text,True)
+            # Source-relative discourse scope is a query envelope, not a
+            # participant or locative in the described world. Only the
+            # explicit active collection licenses that reading. A successful
+            # literal decode remains authoritative, including a literal gap
+            # in its answer; do not broaden valid queries after proof fails.
+            context=None
+            try:n,_=Grounder(trial).decode(text,True)
+            except Gap as original:
+                if not active or getattr(trial,'language_adapter','en')!='en':raise
+                from .language import source_query_context
+                context=source_query_context(Grounder(trial),text,original)
+                if context is None:raise
+                # No speculative mutation from the failed literal parse may
+                # supply identities or grounding to the context interpretation.
+                previous=trial
+                trial=world.fork();trial.input_id=previous.input_id
+                trial.holes.clear();trial.interpretation_refs.clear();trial.confirmations={}
+                trial.native_words=query_native_words
+                words=Grounder(trial).tokens(text)
+                n,_=Grounder(trial).decode_words(words[:context['body_tokens']],text,True)
             # The active reader can already select an owned symbolic action
             # question. Its revisable native query need not become a lexical
             # definition before computation; the caller keeps answer status
@@ -552,8 +583,16 @@ class Engine:
             if unresolved(n) and not active:raise Gap('query_action_unresolved',{'meaning':encode(n)})
             answer=world.ask(n)
             if active and answer['status']=='unknown':
+                from .situations import owned_nominal_answer
+                selected=owned_nominal_answer(world,n)
+                if selected is not None:answer=selected
+            if active and answer['status']=='unknown':
                 from .situations import owned_inflection_answer
                 selected=owned_inflection_answer(world,n)
+                if selected is not None:answer=selected
+            if active and answer['status']=='unknown':
+                from .situations import owned_count_answer
+                selected=owned_count_answer(world,n,answer)
                 if selected is not None:answer=selected
             if active and answer['status']=='unknown':
                 from .situations import owned_native_role_answer
@@ -568,17 +607,9 @@ class Engine:
                     answer['query_interpretation']={'kind':'scoped_fixed_role_selection','literal_query':encode(n),'selected_query':answer['query'],
                         'selection':'source_backed_fixed_roles_without_witnesses'}
             if answer['status']=='unknown':
-                from .situations import facet_role_queries
-                candidates=[]
-                for role,query in facet_role_queries(world,n):
-                    candidate=world.ask(query)
-                    if selectable(candidate):
-                        candidates.append((role,candidate))
-                if len(candidates)==1:
-                    role,answer=candidates[0]
-                    answer['query_interpretation']={'kind':'native_facet_role','role':role,
-                        'literal_query':encode(n),'selected_query':answer['query'],
-                        'selection':'unique_supported_declared_role'}
+                from .situations import facet_role_answer
+                selected=facet_role_answer(world,n,active=active)
+                if selected is not None:answer=selected
             # A present question about a kind can ask its stated function.
             # Select this sense only from support for the exact action and
             # operands. Keep the function scope in the answered
@@ -632,6 +663,7 @@ class Engine:
             if aliases:
                 answer['query_designations']=sorted(set(aliases));answer.setdefault('trace',{}).update(world.explain_trace(aliases))
                 if world.gaps:answer['complete']=False
+            if context is not None:answer['query_context']=context
             # A query pronoun may depend on unresolved discourse, even when
             # its currently selected native state has sufficient evidence.
             if answer.get('coverage',{}).get('irrelevant') and any(w.lower() in {'he','she','it','they','him','her','them'} for w in Grounder(trial).tokens(text)):
@@ -660,13 +692,19 @@ class Engine:
                              if entity.label==name.casefold() and entity.display is not None and not entity.provisional
                              and world.reference_visible(entity.ref)] if name is not None else []
                     if name is not None and len(matches)!=1:raise Gap('chat_query_participant_not_retained')
-                    if matches and world.compatibility(matches[0],'person') is False:raise Gap('attribution_kind_mismatch:'+name)
+                    if matches and world.compatibility(matches[0],world.attribution_kind(name)) is False:raise Gap('attribution_kind_mismatch:'+name)
                     setattr(world,field,matches[0] if matches else None)
             raw=self._answer(world,query,None,active=True)
             answer=reader._preferred_answer(decode(raw.get('query')),raw)
             for key in ('question','query_interpretation','query_learning','query_designations',
-                        'query_gap','detail','gaps','learning_evidence','tentative','assumptions'):
+                        'query_gap','detail','gaps','learning_evidence','tentative','assumptions','computation','query_context'):
                 if key in raw:answer[key]=raw[key]
+            if 'query_context' in answer:answer['query_context']={**answer['query_context'],'source_scope':source_scope}
+            if (raw['status']=='unknown' and raw.get('query_gap')
+                    and not work.get('pending_units') and not work.get('lexical_replay_pending')
+                    and work.get('source_reconstruction_complete',True)):
+                forecast=reader.query_forecast_text(query,world=world)
+                if forecast is not None:answer['event_forecast']=forecast
         else:answer={**reader.query_active(query),'native_query':encode(query)}
         if work.get('pending_units'):
             # A derivation from the reconstructed prefix remains useful, but
@@ -1231,13 +1269,15 @@ class Engine:
 
     def bind_word(self,surface,piece,*,max_units=None):
         """Reviewed native lexical evidence; no English gloss required.
-        Native mode is deliberately opt-in. Rebinding is a reviewed correction
-        and replays unchanged sources. Bind only stable base semantic contracts.
+        Native mode is opt-in; pure computation bindings also serve English
+        value goals. Rebinding replays sources as a reviewed correction.
+        Bind only stable base semantic contracts.
         """
         from .native_pieces import WORD,validate_piece
-        if self.language_adapter!='native':raise Gap('native_adapter_required')
+        piece=validate_piece(self.base_seed,piece)
+        if self.language_adapter!='native' and piece['type']!='computation':raise Gap('native_adapter_required')
         if not isinstance(surface,str) or not WORD.fullmatch(surface) or len(surface)>80:raise Gap('native_surface_invalid')
-        surface=surface.casefold();piece=validate_piece(self.base_seed,piece)
+        surface=surface.casefold()
         if any(e.label==surface for e in self.w.entities.values()):raise Gap('native_lexical_identity_collision')
         if len(self.native_words)>=256 and surface not in self.native_words:raise Gap('native_lexicon_budget')
         if self.native_words.get(surface,{}).get('piece')==piece:return self.resume(max_units)
@@ -1318,7 +1358,7 @@ class Engine:
             if cursor not in self.definitions:break
             cursor=self.definitions[cursor]['known']
         declaration={'surface':surface,'known':known,'infinitive':bool(infinitive),'text':text,'id':f'lesson:{self.seq+1}:{surface}',**({'exact':True} if exact else {})}
-        entries=definition_entries(self.seed,self.lessons,declaration)
+        entries=definition_entries(self.seed,self.lessons,declaration,property_lessons=self.property_lessons)
         if entries is None and surface in self.w.forms:raise Gap('conflicting_lesson')
         if entries==[]:return self.resume(max_units)
         self._append('definition',declaration);self.w=self._blank()
@@ -1643,6 +1683,76 @@ class Engine:
 
     def render(self,answer):
         status=answer['status']
+        forecast=answer.get('event_forecast')
+        if forecast and forecast.get('status')=='conditional_forecast':
+            values=[]
+            for branch in forecast['branches']:
+                result=branch.get('answer',{})
+                if result.get('status')!='computed':continue
+                value=decode(result['value'])
+                text=(str(value.value)+(' '+value.unit if value.unit else '')
+                      if isinstance(value,Number) else str(value))
+                if text not in values:values.append(text)
+            if values:return 'Observed result unresolved. Predicted possibilities (not observations): '+'; '.join(values)+'.'
+        if forecast and forecast.get('status')=='ambiguous_event':return 'Which occurrence of this action do you mean?'
+        if answer.get('native_status',status)=='unknown':
+            # Only goal-matching proof receipts of current source-owned
+            # controller choices are rendered, never an arbitrary winning
+            # interpretation or a learned hypothesis without native proof.
+            for need in answer.get('goal_dependencies',{}).get('pending',()):
+                if need['reason']!='attachment_controller_confirmation':continue
+                fragment=decode(need['value']);candidate=decode(need['candidate'])
+                fields=dict(fragment.roles);subject=dict(candidate.roles).get('subject') if isinstance(candidate,Atom) else None
+                values=list(dict.fromkeys(v.name for binding in need.get('bindings',())
+                            if isinstance(v:=decode(binding.get('answer')),Ref)))
+                if isinstance(subject,Ref):
+                    qualification='The description "'+fields.get('surface','')+'" may refer to '+subject.name+'; its intended participant is unresolved.'
+                    if values:
+                        return 'Possible answer (not confirmed): '+ '; '.join(values)+'. '+qualification
+                    # A closed question has no answer variable. An empty
+                    # binding list must not erase its verified conditional proof.
+                    from .reasoning import free_vars
+                    query=decode(answer.get('query'))
+                    if query is not None and not free_vars(query) and not need.get('bindings'):
+                        return 'Possibly yes (not confirmed). '+qualification
+            for partial in answer.get('partial_consequences',()):
+                relation=partial.get('relation_to_goal')
+                if (relation in {'owned_relation_hypothesis_not_asserted','context_qualified_exact_nominal_not_unconditional',
+                                  'context_qualified_not_unconditional','context_qualified_role_not_occurrence'}
+                        and partial.get('native_status')=='supported' and partial.get('premise_derivation_valid')
+                        and partial.get('dependency_check_complete') and not partial.get('dependency_conflicts')):
+                    node=decode(partial.get('query'))
+                    if not isinstance(node,Atom) or node.predicate!='described_part':continue
+                    fields=dict(node.roles);body=fields['content'];context=fields['context']
+                    surface=dict(context.roles).get('surface') if isinstance(context,Atom) else None
+                    if partial.get('bindings'):
+                        meaning=self.render({**partial,'status':'supported','native_status':'supported','complete':True})
+                    elif isinstance(body,Atom) and body.predicate=='property_interval':
+                        roles=dict(body.roles);lo,hi=roles['lower'],roles['upper']
+                        meaning=f'a range of {lo.value} {lo.unit} to {hi.value} {hi.unit}'.strip()
+                    elif isinstance(body,Atom) and body.predicate=='isa':
+                        roles=dict(body.roles);subject=roles['subject'];kind=roles['kind']
+                        meaning=(f'{subject.name} is a kind of {kind.name}' if isinstance(subject,Ref) and isinstance(kind,Ref)
+                                 else 'the requested classification')
+                    elif isinstance(body,Atom) and body.predicate=='composed_of':
+                        roles=dict(body.roles)
+                        selected=self.render({'status':'supported','complete':True,'bindings':[{'answer':encode(roles['content'])}]})
+                        meaning='the described composition is '+selected
+                    else:meaning='the requested relationship is supported within this description'
+                    if relation=='owned_relation_hypothesis_not_asserted':
+                        return 'Possible interpretation (not confirmed): '+meaning+'.'
+                    if isinstance(surface,str) and surface.strip():
+                        suffix=(' The complete nominal meaning remains unresolved.' if relation=='context_qualified_exact_nominal_not_unconditional'
+                                else ' I have not established it outside that context.')
+                        return f'Under the retained context "{surface}", '+meaning+'.'+suffix
+                if relation not in {'reported_interval_not_exact_value','guarded_interval_not_exact_value'}:continue
+                if not (partial.get('premise_derivation_valid') and partial.get('dependency_check_complete') and not partial.get('dependency_conflicts')):continue
+                node=decode(partial['query']);guarded=relation=='guarded_interval_not_exact_value'
+                if guarded:node=dict(node.roles)['content']
+                fields=dict(node.roles);lo,hi=fields['lower'],fields['upper']
+                def amount(value):return str(value.value)+(' '+value.unit if value.unit else '')
+                label='Possible reported range (not confirmed): ' if guarded else 'Reported range: '
+                return 'Exact value unresolved. '+label+amount(lo)+' to '+amount(hi)+'.'
         if answer.get('bindings') and status!='unknown':
             labels={r.name:e.display or e.label for r,e in self.w.entities.items()}
             def render(v):
@@ -1657,6 +1767,11 @@ class Engine:
                     if p=='property_of':
                         if all(x.get('type')=='Ref' and x.get('sort')=='kind' for x in r.values()):return render(r['subject'])+' '+render(r['property'])
                         return render(r['property'])+' of '+render(r['subject'])
+                    if p=='member':return render(r['subject'])
+                    if p=='collection' and r['content'].get('type')=='Form' and r['content']['op']=='and':
+                        members=[render(x) for x in r['content']['args']]
+                        return ', '.join(members[:-1])+' and '+members[-1] if len(members)>1 else members[0]
+                    if p=='material_form':return render(r['subject'])+' made of '+render(r['material'])
                     if p=='part_role':return render(r['part'])+' of '+render(r['subject'])
                     if p=='other_kind':return 'other '+render(r['kind'])+' (excluding '+render(r['excluded'])+')'
                     if p=='relative_quality':

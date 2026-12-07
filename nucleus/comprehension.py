@@ -48,7 +48,7 @@ def _role_queries(node):
     Other scoped forms remain outside this bounded discovery path.
     """
     if not isinstance(node,Atom):return ()
-    from .concepts import guarded_action_view,open_description_parts
+    from .concepts import guarded_action_view,open_description_parts,open_operand_sort
     fields=dict(node.roles)
     if node.predicate=='described_part':
         content=fields.get('content');view=guarded_action_view(content,instances=True);queries=[]
@@ -71,9 +71,8 @@ def _role_queries(node):
         view={'core':node,'action':info,'context_guard':None}
     core=view['core'];roles=dict(core.roles);queries=[]
     for role,value in view['action'][1].items():
-        if isinstance(value,Ref):sort=value.sort
-        elif isinstance(value,(Atom,Form)):sort='meaning'
-        else:continue
+        sort=open_operand_sort(value,role)
+        if sort is None:continue
         query=atom(core.predicate,**{**roles,role:Var('bound_'+role,sort)})
         if view['context_guard'] is not None:
             query=atom('described_part',content=query,context=view['context_guard'])

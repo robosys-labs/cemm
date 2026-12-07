@@ -136,6 +136,74 @@ def result_evidence(world,spec,roles,expected,at):
     return expected==spec['returns'] or target in paths,paths.get(target,())
 
 
+def typed_operand_needs(world, node, at=None):
+    """Exact leaf prerequisites of a positive native description.
+
+    Propagate the parent's required type through the same return contracts
+    used by result_evidence. In particular a material collection needs
+    substance evidence for *each* member, not just generic entity evidence.
+    No assumptions, nominal substitutions, or traversal of arbitrary meaning
+    roles. Paths are relative to this native description.
+    """
+    from .transitions import role_types
+    at=world.step if at is None else at
+    if not isinstance(node,Atom) or description_report(world,node,at)[0] is False:
+        return ()
+    needs={};visited=set()
+    def typed(value,expected,path,depth):
+        if (path,expected) in visited:return
+        visited.add((path,expected))
+        if depth>16 or expected in {'meaning','reference','quantity'} or expected.startswith('sort:'):return
+        spec=contract(world,value)
+        if spec:
+            if result_evidence(world,spec,dict(value.roles),expected,at)[0] is False:return
+            visit(value,path,depth,expected)
+        elif (isinstance(value,Ref) and value.sort=='kind' and expected in world.seed['kinds']
+                and kind_evidence(world,value,expected,at)[0] is None):
+            needs.setdefault((path,value),set()).add(expected)
+    def visit(term,path,depth,expected=None):
+        if depth>16 or not isinstance(term,Atom):return
+        spec=contract(world,term);roles=dict(term.roles)
+        if spec and spec.get('member_domain'):
+            role=spec['member_domain'];members=roles.get(role)
+            if not isinstance(members,Form) or members.op!=spec['member_operator']:return
+            for index,member in enumerate(members.args):
+                if not isinstance(member,Atom) or member.predicate!='member':return
+                visit(member,(*path,role,index),depth+1,expected)
+            return
+        types=spec['roles'] if spec else role_types(world.seed['frames'].get(term.predicate,{})) if term.predicate in world.seed['frames'] else {}
+        for role,value in roles.items():
+            kind=types.get(role)
+            if kind:typed(value,kind,(*path,role),depth+1)
+        if spec and expected and 'returns_from' in spec:
+            role=spec['returns_from']
+            typed(roles[role],expected,(*path,role),depth+1)
+    visit(node,(),0)
+    # Prefer the most specific independently required kinds; avoid asking
+    # for entity as well as substance when the latter already implies it.
+    graph=world.kind_edges(at)
+    result=[]
+    for (path,value),kinds in needs.items():
+        for kind in sorted(kinds):
+            if any(other!=kind and (kind=='entity' or Ref(kind,'kind') in world.type_paths(Ref(other,'kind'),at,graph)) for other in kinds):continue
+            result.append((path,value,kind))
+    return tuple(result)
+
+
+def material_description_projection(node):
+    """The material of an explicitly described physical form is its composition.
+
+    Only a top-level native material-form description is converted. Callers
+    must preserve the original guard; a nested nominal is not an independent
+    assertion and a hypothesis is not promoted to a fact.
+    """
+    if isinstance(node,Atom) and node.predicate=='material_form':
+        roles=dict(node.roles)
+        if set(roles)=={'subject','material'}:
+            return atom('composed_of',subject=roles['subject'],content=roles['material'])
+    return None
+
+
 def result_type(world,spec,roles,expected):
     return result_evidence(world,spec,roles,expected,world.step)[0]
 
@@ -769,46 +837,295 @@ def count_evidence(addresses, roots, provenance, *, queried_bound=None):
     return values,deps
 
 
-def subtype_count_bound(world,node,roots,provenance,at):
-    """A counted subtype witnesses a lower bound of its proven supertype.
 
-    Query-local and proof-bearing: no exact total, no summing possibly
-    overlapping subtypes, no conversion of an unreviewed head hypothesis.
+def owned_numeric_index(roots, limit):
+    """Index exact current addresses once for a bounded value request."""
+    if len(roots)>limit:return None
+    from collections import defaultdict
+    index=defaultdict(list)
+    for root in roots:
+        node=root.node
+        node=node.args[0] if isinstance(node,Form) and node.op=='not' else node
+        if not isinstance(node,Atom):continue
+        fields=dict(node.roles);subject=fields.get('subject')
+        if node.predicate in {'count','count_bound'}:
+            address=atom('property_of',property=Ref('amount','kind'),subject=atom('possessed',owner=subject,subject=fields.get('object')))
+        elif node.predicate=='state' and isinstance(fields.get('dimension'),str):
+            address=atom('property_of',property=Ref(fields['dimension'],'kind'),subject=subject)
+        elif node.predicate=='property_interval':address=fields.get('property')
+        else:continue
+        if isinstance(address,Atom):index[address].append(root)
+    return index
+
+
+def owned_numeric_input(world, operand, roots, provenance, at):
+    """Resolve a native property address without guessing its value or owner.
+
+    Use the same projected evidence that answers state/count queries. Only
+    positive unscoped exact operands qualify; conflicts, bounds without an
+    exact value, and nonidentical descriptions stay open. This is a read,
+    not a state write or a new rule of ownership.
     """
+    if not isinstance(operand,Atom) or operand.predicate!='property_of':return None
+    fields=dict(operand.roles);head=fields.get('property');owner=fields.get('subject')
+    if set(fields)!={'property','subject'} or not isinstance(head,Ref) or head.sort!='kind':return None
+    if head==Ref('amount','kind') and isinstance(owner,Atom) and owner.predicate=='possessed':
+        r=dict(owner.roles);bearer=r.get('owner');kind=r.get('subject')
+        if (set(r)!={'owner','subject'} or not isinstance(bearer,Ref) or bearer.sort not in {'entity','kind'}
+                or not isinstance(kind,Ref) or kind.sort!='kind'):return None
+        evidence=count_evidence([(bearer,kind)],roots,provenance)
+        if evidence is None:return None
+        (value,),deps=evidence
+        return value,atom('count',subject=bearer,object=kind,count=value),tuple(deps)
+    if not isinstance(owner,Ref) or owner.sort not in {'entity','kind'}:return None
+    # A quantitative property can be described by the existing state slot.
+    # Do not substitute another dimension just because its unit is equal.
+    unit=world.seed.get('property_units',{}).get(head.name)
+    if unit is None:return None
+    from .quantities import canonical,quantity_unit
+    positive={};negative=set();intervals=[]
+    for root in roots:
+        node=root.node;denied=isinstance(node,Form) and node.op=='not'
+        node=node.args[0] if denied else node
+        if not isinstance(node,Atom):continue
+        r=dict(node.roles)
+        if node.predicate=='state' and set(r)=={'subject','dimension','value'} and r['subject']==owner and r['dimension']==head.name:
+            value=r['value']
+            if not isinstance(value,Number) or quantity_unit(value)!=unit:return None
+            value=canonical(value)
+            if denied:negative.add(value)
+            else:positive.setdefault(value,[]).extend(provenance[root.id]['dependencies'])
+        elif node.predicate=='property_interval' and r.get('property')==operand:
+            lower,upper=r.get('lower'),r.get('upper')
+            if not all(isinstance(v,Number) and quantity_unit(v)==unit for v in (lower,upper)):return None
+            intervals.append((canonical(lower),canonical(upper),denied))
+    if len(positive)!=1:return None
+    value,deps=next(iter(positive.items()))
+    if value in negative or any((lo.value<=value.value<=hi.value)==denied for lo,hi,denied in intervals):return None
+    return value,atom('state',subject=owner,dimension=head.name,value=value),tuple(dict.fromkeys(deps))
+
+
+def owned_interval_target(world, goal, index):
+    """Return a reported interval for an unanswered *single* property goal.
+
+    This is selection of an existing owned native relation, not interval
+    arithmetic, a new exact measurement, or promotion of guarded candidates.
+    Ambiguous or incompatible observations remain unresolved.
+    """
+    if not isinstance(goal,Atom) or goal.predicate!='computation_value' or index is None:return None
+    fields=dict(goal.roles);operand=fields.get('expression')
+    if not isinstance(fields.get('value'),Var) or not isinstance(operand,Atom) or operand.predicate!='property_of':return None
+    r=dict(operand.roles);head=r.get('property');owner=r.get('subject')
+    if not isinstance(head,Ref) or head.sort!='kind' or not isinstance(owner,Ref) or owner.sort not in {'entity','kind'}:return None
+    unit=world.seed.get('property_units',{}).get(head.name)
+    if unit is None:return None
+    from .quantities import canonical,quantity_unit
+    intervals={};denied_intervals=[];values=set();denied_values=set()
+    for root in index.get(operand,()):
+        node=root.node;denied=isinstance(node,Form) and node.op=='not'
+        node=node.args[0] if denied else node
+        if not isinstance(node,Atom):continue
+        roles=dict(node.roles)
+        if node.predicate=='property_interval' and roles.get('property')==operand:
+            lo,hi=roles.get('lower'),roles.get('upper')
+            if not all(isinstance(v,Number) and quantity_unit(v)==unit for v in (lo,hi)):return None
+            lo,hi=canonical(lo),canonical(hi)
+            if lo.value>hi.value:return None
+            if denied:denied_intervals.append((lo,hi))
+            else:intervals.setdefault((lo,hi),node)
+        elif node.predicate=='state' and roles.get('subject')==owner and roles.get('dimension')==head.name:
+            value=roles.get('value')
+            if not isinstance(value,Number) or quantity_unit(value)!=unit:return None
+            (denied_values if denied else values).add(canonical(value))
+    if len(intervals)!=1 or len(values)>1:return None
+    (lo,hi),target=next(iter(intervals.items()))
+    if any(l.value<=lo.value and h.value>=hi.value for l,h in denied_intervals):return None
+    if any(v in denied_values or not lo.value<=v.value<=hi.value or
+           any(l.value<=v.value<=h.value for l,h in denied_intervals) for v in values):return None
+    if lo==hi and lo in denied_values:return None
+    return target
+
+
+def _count_interval(claims, denials):
+    """One owned count domain, with signed exact and interval evidence.
+
+    Never choose an exact count by recency. Negative bounds are strict and
+    cardinalities are discrete. A contradiction leaves the domain open.
+    """
+    exact={value for order,value in claims if order is None}
+    if len(exact)>1:return None
+    lo=max((v.value for order,v in claims if order is None or order.name=='minimum'),default=0)
+    hi=min((v.value for order,v in claims if order is None or order.name=='maximum'),default=None)
+    for order,value in denials:
+        if order is None:
+            if value in exact:return None
+        elif order.name=='minimum':
+            if lo>=value.value:return None
+            upper=value.value-1;hi=upper if hi is None else min(hi,upper)
+        elif order.name=='maximum':
+            if hi is not None and hi<=value.value:return None
+            # A denial can constrain consistency, but is not a positive
+            # cardinality witness for this deduction.
+    if hi is not None and lo>hi:return None
+    if any(order is not None and order.name=='maximum' and hi is not None and hi<=value.value
+           for order,value in denials):return None
+    if hi is not None and lo==hi and (None,Number(lo)) in denials:return None
+    return lo,hi
+
+
+def _count_term(node,owner):
+    negative=isinstance(node,Form) and node.op=='not'
+    node=node.args[0] if negative else node
+    if not isinstance(node,Atom) or node.predicate not in {'count','count_bound'}:return None
+    r=dict(node.roles);sub=r.get('object');value=r.get('count')
+    order=r.get('order') if node.predicate=='count_bound' else None
+    if (set(r)!=({'subject','object','count','order'} if node.predicate=='count_bound' else {'subject','object','count'})
+            or r['subject']!=owner or not isinstance(sub,Ref) or sub.sort!='kind'
+            or not isinstance(value,Number) or value.unit or value.value.denominator!=1 or value.value<0
+            or node.predicate=='count_bound' and order not in {Ref('minimum','order'),Ref('maximum','order')}):return None
+    return sub,(order,value),negative
+
+
+def _count_domain_rows(roots,provenance,owner,*,guarded=False):
+    """Exact positive and negative count premises, partitioned by guards.
+
+    Only the existing validated whole-label inflection projection can expose
+    a guarded count here. Other descriptive, modal, attributed, historical,
+    and alternative contexts stay opaque. A guard is never a bare identity.
+    """
+    groups={}
+    for root in roots:
+        node=root.node;p=provenance[root.id];contexts=[];original=None
+        if guarded and p['rule']=='active_attested_inflection':
+            while isinstance(node,Atom) and node.predicate=='described_part':
+                fields=dict(node.roles)
+                if set(fields)!={'content','context'}:break
+                contexts.append(fields['context']);node=fields['content']
+            if len(contexts)!=2:continue
+            source,hypothesis=contexts
+            if not isinstance(hypothesis,Atom) or hypothesis.predicate!='unresolved_fragment':continue
+            h=dict(hypothesis.roles);raw=_count_term(source,owner);refined=_count_term(node,owner)
+            if (h.get('reason')!='nominal_inflection_hypothesis' or h.get('content')!=source
+                    or not raw or not refined or raw[1:]!=refined[1:]
+                    or h.get('original')!=raw[0] or h.get('alternative')!=refined[0]):continue
+            original=raw[0]
+        parsed=_count_term(node,owner)
+        if parsed is None:continue
+        sub,claim,negative=parsed;key=(tuple(contexts),sub,original)
+        group=groups.setdefault(key,({},{}))
+        group[negative].setdefault(claim,p)
+    return groups
+
+
+def _count_type_graph(world,roots,provenance,at,*,preferred=False):
+    graph=world.kind_edges(at);denied=set();owners={}
+    if not preferred:return graph,denied,owners
+    # Read the same category projections that answer native classification
+    # queries, rather than installing them as independent lexical evidence.
+    for root in roots:
+        node=root.node;negative=isinstance(node,Form) and node.op=='not'
+        node=node.args[0] if negative else node
+        if not isinstance(node,Atom) or node.predicate!='isa':continue
+        r=dict(node.roles);sub=r.get('subject');parent=r.get('kind')
+        if not all(isinstance(v,Ref) and v.sort=='kind' for v in (sub,parent)):continue
+        if negative:denied.add((sub,parent));continue
+        p=provenance[root.id];owner=p.get('ownership')
+        if not owner or owner.get('context_guard') is not None:continue
+        deps=tuple(p['dependencies'])
+        edge=(parent,deps)
+        if edge not in graph.get(sub,[]):graph.setdefault(sub,[]).append(edge)
+        owners[deps]=owner
+    return graph,denied,owners
+
+
+def count_lower_bounds(world,owner,kind,roots,provenance,at,*,guarded=False):
+    """Proof-bearing cardinal lower bounds from one compatible count domain.
+
+    This is shared native quantity computation, not a lexical head rule. A
+    subtype contributes at most its own witnessed lower bound. Neither two
+    overlapping categories nor mutually exclusive interpretations are added.
+    Every guarded premise produces a conclusion under the identical guards.
+    """
+    groups=_count_domain_rows(roots,provenance,owner,guarded=guarded)
+    if not groups:return
+    graph,denied,type_owners=_count_type_graph(world,roots,provenance,at,preferred=guarded)
+    for (contexts,sub,original),(claims,denials) in groups.items():
+        if not claims:continue
+        # Recheck a refined domain against both its immutable source label
+        # and any independently available exact canonical domain. The guards
+        # are not a reason to ignore contradictory direct evidence.
+        merged=dict(claims);opposed=dict(denials)
+        for label in dict.fromkeys((sub,original)) if contexts else ():
+            positive,negative=groups.get(((),label,None),({},{}))
+            merged.update(positive);opposed.update(negative)
+        interval=_count_interval(merged,opposed)
+        if interval is None:continue
+        if sub==kind:
+            proof=()
+        else:
+            if owner.sort!='entity':continue
+            compatible,proof=kind_evidence(world,sub,kind.name,at,graph=graph)
+            if compatible is not True or not proof:continue
+            if denied:
+                paths=world.type_paths(sub,at,graph);reachable={sub,*paths}
+                if any(a in reachable and b in reachable for a,b in denied):continue
+        candidates=[(v,p) for (order,v),p in claims.items()
+                    if (order is None or order.name=='minimum') and v.value>0]
+        if not candidates:continue
+        value,p=max(candidates,key=lambda row:row[0].value)
+        # A direct broader count or upper bound can dispute this lower
+        # bound. Do not manufacture a seemingly usable partial from it.
+        if guarded and sub!=kind:
+            positive,negative=groups.get(((),kind,None),({},{}))
+            if _count_interval({**positive,(Ref('minimum','order'),value):p},negative) is None:continue
+        deps=tuple(dict.fromkeys((*p['dependencies'],*proof)))
+        premise_owners=tuple(o for keys,o in type_owners.items() if set(keys)<=set(proof))
+        ownership={**p.get('ownership',{}),'counted_kind':encode(sub),
+                   'premise_owners':premise_owners,'contexts':[encode(c) for c in contexts]}
+        yield value,contexts,deps,ownership,sub
+
+
+def subtype_count_bound(world,node,roots,provenance,at):
+    """A counted subtype witnesses a lower bound of its proven supertype."""
     if not isinstance(node,Atom) or node.predicate!='count_bound':return None
     r=dict(node.roles)
     if set(r)!={'subject','object','count','order'} or r['order']!=Ref('minimum','order'):return None
     owner,kind,limit=r['subject'],r['object'],r['count']
     if not isinstance(owner,Ref) or owner.sort!='entity' or not isinstance(kind,Ref) or kind.sort!='kind' or not isinstance(limit,Number) or limit.unit or limit.value.denominator!=1 or limit.value<=0:return None
-    candidates={};denials={}
-    for root in roots:
-        n=root.node;negative=isinstance(n,Form) and n.op=='not';n=n.args[0] if negative else n
-        if not isinstance(n,Atom) or n.predicate not in {'count','count_bound'}:continue
-        roles=dict(n.roles);sub=roles.get('object');value=roles.get('count')
-        if roles.get('subject')!=owner or not isinstance(sub,Ref) or sub.sort!='kind' or not isinstance(value,Number) or value.unit or value.value.denominator!=1 or value.value<0:continue
-        order=roles.get('order') if n.predicate=='count_bound' else None
-        if n.predicate=='count_bound' and order not in {Ref('minimum','order'),Ref('maximum','order')}:continue
-        target=denials if negative else candidates
-        target.setdefault(sub,{}).setdefault((order,value),provenance[root.id]['dependencies'])
-    graph=world.kind_edges(at)
-    for sub,claims in candidates.items():
-        if sub==kind:continue
-        compatible,proof=kind_evidence(world,sub,kind.name,at,graph=graph)
-        if compatible is not True or not proof:continue
-        exact={v for order,v in claims if order is None}
-        if len(exact)>1:continue
-        lo=max((v.value for order,v in claims if order is None or order.name=='minimum'),default=0)
-        hi=min((v.value for order,v in claims if order is None or order.name=='maximum'),default=None)
-        # Keep contradictory subtype counts open. Negative minimum means an
-        # exclusive upper bound; negative maximum an exclusive lower bound.
-        denied=denials.get(sub,{})
-        if any((order is None and value in exact) or (order is not None and (order.name=='minimum' and lo>=value.value or order.name=='maximum' and hi is not None and hi<=value.value)) for order,value in denied):continue
-        if hi is not None and lo>hi:continue
-        for (order,value),deps in claims.items():
-            if (order is None or order.name=='minimum') and value.value>=limit.value:
-                return node,tuple(dict.fromkeys((*deps,*proof)))
+    for value,_,deps,_,sub in count_lower_bounds(world,owner,kind,roots,provenance,at):
+        if sub!=kind and value.value>=limit.value:return node,deps
     return None
 
+
+def owned_count_consequences(world,query,roots,provenance,at):
+    """Select relevant weaker count consequences without replacing the goal.
+
+    Native exact queries remain exact. For an open total, return a witnessed
+    lower bound separately, not an exact binding. For a guarded threshold,
+    return the same threshold with its complete interpretation envelope.
+    """
+    if not getattr(world,'active_reading',False) or world.chronological:return []
+    contexts=[];body=query
+    while isinstance(body,Atom) and body.predicate=='described_part':
+        r=dict(body.roles)
+        if set(r)!={'content','context'}:return []
+        contexts.append(r['context']);body=r['content']
+    if not isinstance(body,Atom) or body.predicate not in {'count','count_bound'}:return []
+    r=dict(body.roles);owner=r.get('subject');kind=r.get('object');limit=r.get('count')
+    if not isinstance(owner,Ref) or owner.sort not in {'entity','kind'} or not isinstance(kind,Ref) or kind.sort!='kind':return []
+    selecting=body.predicate=='count' and set(r)=={'subject','object','count'} and isinstance(limit,Var) and limit.sort=='number'
+    threshold=(body.predicate=='count_bound' and set(r)=={'subject','object','count','order'} and r['order']==Ref('minimum','order')
+               and isinstance(limit,Number) and not limit.unit and limit.value.denominator==1 and limit.value>0)
+    if not (selecting or threshold):return []
+    results={}
+    for value,guards,deps,ownership,sub in count_lower_bounds(world,owner,kind,roots,provenance,at,guarded=True):
+        if contexts and tuple(contexts)!=guards:continue
+        if threshold and value.value<limit.value:continue
+        result=atom('count_bound',subject=owner,object=kind,count=value if selecting else limit,order=Ref('minimum','order'))
+        for guard in reversed(guards):result=atom('described_part',content=result,context=guard)
+        results.setdefault(result,(result,deps,'owned_count_lower_bound',ownership))
+        if len(results)>8:break # caller reports incomplete discovery
+    return list(results.values())
 
 def counted_comparison(node, roots, provenance):
     """Query-local computation on explicitly attested counts and thresholds."""

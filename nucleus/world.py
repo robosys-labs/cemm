@@ -312,6 +312,14 @@ class World:
         introduction=self.traces.get(entity.introduction)
         return introduction is not None and introduction.input_id.startswith(prefix)
 
+    def attribution_kind(self, label):
+        """Explicit chat profile participant roles; ordinary transcripts keep the legacy default."""
+        if getattr(self, 'conversational_reading', False) and label:
+            kind = self.seed.get('chat_participant_kinds', {}).get(label.casefold(), 'person')
+            if kind not in self.seed['kinds']:raise Gap('unknown_attribution_kind')
+            return kind
+        return 'person'
+
     def introduce(self, label, kind='entity', *, text='native introduction', named=False, attributed=False):
         display=label if named else None
         label = label.casefold()
@@ -833,7 +841,31 @@ class World:
         checked=verify_transitions(self,at)
         if not checked['valid']:
             return {'status':'unknown','complete':False,'proof_verified':False,'transition_audit':checked,'query':encode(node),'gaps':list(self.gaps),'at':self.step if at is None else at}
-        roots,prov=self.projected(at)
+        from .computation import query_value
+        # Only an expression with an owned operand requests the source view.
+        # Pure literal calculations remain independent of source assertions.
+        owned_projection=None;owned_index=None
+        def resolve_owned(operand):
+            nonlocal owned_projection,owned_index
+            from .relational import owned_numeric_input,owned_numeric_index
+            if owned_projection is None:
+                owned_projection=self.projected(at)
+                owned_index=owned_numeric_index(owned_projection[0],SOURCE_REASONING_FACTS)
+            if owned_index is None:return None
+            return owned_numeric_input(self,operand,owned_index.get(operand,()),owned_projection[1],self.step if at is None else at)
+        computation=query_value(node,resolve_owned=resolve_owned)
+        if computation is None:
+            roots,prov=self.projected(at)
+        else:
+            # Intrinsic value goals use only the exact supplied expression.
+            # An asserted answer, unrelated source gap or scene state cannot
+            # redefine arithmetic. The rows are query-local and never admitted.
+            results,receipt=computation;roots=[];prov={}
+            for index,result in enumerate(results):
+                key=f'computed_value:{index}'
+                roots.append(Root(key,self.source,'Pure typed computation',result))
+                deps=tuple(dict.fromkeys(t for row in receipt.get('inputs',()) for t in row['dependencies']))
+                prov[key]={'rule':'owned_value_computation' if deps else 'native_value_computation','dependencies':deps}
         from .relational import counted_comparison
         compared=counted_comparison(node,roots,prov)
         if compared:
@@ -867,6 +899,15 @@ class World:
                 result,deps=spatial;key=f'computed_topology:{len(roots)}'
                 roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
                 prov[key]={'rule':'native_qualitative_topology','dependencies':deps}
+        # Count computations consume the current owned projections, not a
+        # flattened nominal alias or a newly admitted taxonomy fact.
+        from .relational import owned_count_consequences
+        partial_nodes=[]
+        for result,deps,rule,ownership in owned_count_consequences(self,node,roots,prov,self.step if at is None else at):
+            key=f'computed_owned_count:{len(roots)}'
+            roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
+            prov[key]={'rule':rule,'dependencies':deps,'ownership':ownership}
+            if result!=node:partial_nodes.append((result,'lower_bound_not_exact_total'))
         r=Reasoner(roots,max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS); a=r.query(node)
         ids=[x['id'] for x in a.evidence]
         def underspecified(n):
@@ -875,7 +916,8 @@ class World:
             return False
         from .grounding import answer_coverage
         projection={i:prov[i] for i in ids};trace=self.explain_trace(k for i in ids for k in prov[i]['dependencies'])
-        coverage=answer_coverage(self,node,self.step if at is None else at,projection,trace)
+        coverage=(answer_coverage(self,node,self.step if at is None else at,projection,trace)
+                  if computation is None or owned_projection is not None else {'blocking':[], 'irrelevant':[]})
         binding_results=[]
         for result in a.binding_results:
             owners=tuple(dict.fromkeys((*result['positive_roots'],*result['negative_roots'])))
@@ -889,6 +931,10 @@ class World:
                 'projection':projection,
                 'trace':trace,
                 'gaps':list(self.gaps),'scope':'source-relative','at':self.step if at is None else at}
+        if computation is not None:
+            answer['computation']=receipt
+            # Known inputs survive even when another input is unresolved.
+            for item in receipt.get('inputs',()):item['trace']=self.explain_trace(item['dependencies'])
         if getattr(self,'active_reading',False):
             answer.update(native_complete=answer['complete'],premise_derivation_valid=answer['proof_verified'],
                           complete=False,proof_verified=False,scope='preferred_hypothesis')
@@ -902,6 +948,51 @@ class World:
                 answer.update(dependency_conflicts=conflicts,dependency_check_complete=complete,
                               operational_expectation_used=any(p.get('rule')=='active_operational_expectation_rule'
                                                               for p in projection.values()))
+        contextual_complete=True
+        if a.status=='unknown' and computation is None:
+            from .situations import owned_context_query_targets
+            contextual,contextual_complete=owned_context_query_targets(self,node,roots,prov,self.step if at is None else at,limit=SOURCE_REASONING_FACTS)
+            partial_nodes.extend(contextual)
+        partial_reasoner,partial_provenance=r,prov
+        if a.status=='unknown' and computation is not None and owned_projection is not None:
+            from .relational import owned_interval_target
+            target=owned_interval_target(self,node,owned_index)
+            relation='reported_interval_not_exact_value'
+            if target is None:
+                from .situations import owned_guarded_interval_target
+                target=owned_guarded_interval_target(self,node,*owned_projection,owned_index,
+                    self.step if at is None else at,limit=SOURCE_REASONING_FACTS)
+                relation='guarded_interval_not_exact_value'
+            if target is not None:
+                partial_reasoner=Reasoner(owned_projection[0],max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS)
+                partial_provenance=owned_projection[1]
+                partial_nodes.append((target,relation))
+        if a.status=='unknown' and partial_nodes:
+            from .reasoning import proof_dependency_status
+            # Partial results are separate goals. Never report their numbers
+            # as bindings of the unanswered exact selector. A finite cap is
+            # explicit, and the original count answer remains unchanged.
+            results=[]
+            for target,relation in partial_nodes[:8]:
+                partial=partial_reasoner.query(target)
+                if partial.status!='supported' or not partial.proof or not all(partial_reasoner.verify(p) for p in partial.proof):continue
+                conflicts,finished=proof_dependency_status(partial_reasoner,partial.proof)
+                if conflicts:continue
+                owners=[x['id'] for x in partial.evidence]
+                projections={i:partial_provenance[i] for i in owners}
+                receipts=self.explain_trace(t for i in owners for t in partial_provenance[i]['dependencies'])
+                results.append({'query':encode(target),'status':'preferred_supported',
+                    'native_status':'supported','premise_derivation_valid':True,
+                    'support_verified':False,'proof_verified':False,'complete':False,
+                    'native_complete':partial.complete,'dependency_check_complete':finished,
+                    'dependency_conflicts':conflicts,'projection':projections,'trace':receipts,
+                    'coverage':answer_coverage(self,target,self.step if at is None else at,projections,receipts),
+                    'bindings':partial.bindings,'binding_results':[
+                        {**binding,'projection':{i:partial_provenance[i] for i in dict.fromkeys((*binding['positive_roots'],*binding['negative_roots']))},
+                         'trace':self.explain_trace(t for i in dict.fromkeys((*binding['positive_roots'],*binding['negative_roots'])) for t in partial_provenance[i]['dependencies'])}
+                        for binding in partial.binding_results], 'relation_to_goal':relation})
+            if results:answer['partial_consequences']=results
+            answer['partial_search_complete']=contextual_complete and len(partial_nodes)<=8 and len(results)==len(partial_nodes) and all(x['dependency_check_complete'] for x in results)
         return answer
 
     def goal(self, owner, content):
