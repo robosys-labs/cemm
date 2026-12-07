@@ -395,7 +395,7 @@ def constraints(world, node, *, occurrence=False):
     return True
 
 
-def resolve(world, node, *, limit=512, occurrence=False, final=False):
+def resolve(world, node, *, limit=512, occurrence=False, final=False, query=False):
     """Enumerate compatible complete bindings or retain the typed fragment.
     A budget cutoff is not uniqueness. Query result variables are not holes.
     """
@@ -440,7 +440,7 @@ def resolve(world, node, *, limit=512, occurrence=False, final=False):
               'resolution_status':'exhausted' if exhausted else 'ambiguous' if len(solutions)>1 else 'resolved' if solutions else 'incompatible',
               'occurrence':occurrence}
     active=getattr(world,'active_reading',False) and not world.chronological and not occurrence
-    if exhausted and not (active and final and solutions):
+    if exhausted:
         if final:detail['native_root']=True
         raise Gap('binding_budget', detail)
     selected = world.confirmations.get(signature)
@@ -449,7 +449,7 @@ def resolve(world, node, *, limit=512, occurrence=False, final=False):
         if len(matches) == 1:
             world.interpretation_refs.append('clarification:'+signature)
             return matches[0]
-    if active and final and solutions and (len(solutions)>1 or exhausted):
+    if active and final and len(solutions)>1 and not query and not getattr(world,'inquiry_scope',False):
         # Reading may proceed under the highest retrieval-weight binding.
         # The full domain and every explored alternative stay source-owned.
         # Preference never becomes an independent type or identity proof.
@@ -494,11 +494,9 @@ def resolve(world, node, *, limit=512, occurrence=False, final=False):
                             retrieval_preference=encode(prior),
                             status='preferred_reference_at_read',
                             preference_changed=node!=prior,independent_identity=False)
-            # Never admit the preferred state as a standalone source report.
-            # The disjunction is the actual native meaning still available for
-            # reasoning. All alternatives remain, including unmodeled ones.
-            return Form('or',tuple(n for n,_ in ranked))
-        return node
+        # Even without a forecast, retrieval preference is not a reference
+        # proof. Preserve *all* interpretations for the source admission gate.
+        return Form('or',tuple(n for n,_ in ranked))
     if len(solutions) != 1:
         if solutions and getattr(world,'_decode_open_mode',False) and not final:
             # Keep the live domains when the grammar clears local scratch holes.

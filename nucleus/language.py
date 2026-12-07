@@ -263,12 +263,13 @@ class Grounder:
         label_words=low[1:] if low[0] in ARTICLE else low
         instructional=getattr(self.w,'instructional_scope',False) and not self.w.chronological
         conversation=getattr(self.w,'conversational_reading',False)
-        if conversation and len(words)>1 and low[0] in {'my','your'}:
+        if conversation and len(words)>1 and low[0] in {'my','your','his','her','our','their'}:
             # Explicit turn participants already ground this owner. Resolve
             # through the existing native possession contract before the
             # conceptual operand chart treats the determiner as a modifier.
-            owner=self.w.speaker if low[0]=='my' else self.w.addressee
-            if owner not in self.w.entities or not self.w.reference_visible(owner):raise Gap('speaker_unbound')
+            if low[0] in {'my','your'}:
+                owner=self.w.speaker if low[0]=='my' else self.w.addressee
+                if owner not in self.w.entities or not self.w.reference_visible(owner):raise Gap('speaker_unbound')
             scoped=any(getattr(self.w,key,False) for key in
                        ('descriptive_scope','conditional_participants','generic_condition_scope',
                         'modal_operand_scope','instructional_scope','functional_scope','inquiry_scope'))
@@ -411,6 +412,7 @@ class Grounder:
                 # constrain it to a person; they neither infer gender nor
                 # select the reply's speaker when the constraint fails.
                 if (self.w.compatibility(value,expected) is False
+                        or phrase=='it' and self.w.compatibility(value,'person') is True
                         or personal_topic and self.w.compatibility(value,'person') is not True):
                     raise Gap('meaning_topic_role_mismatch')
                 prior=[(self.w.traces[tr].step,tr) for tr,(n,_) in self.w.claims.items() if isinstance(n,Atom) and dict(n.roles).get('subject')==value]
@@ -436,31 +438,37 @@ class Grounder:
                 return self.w.mention(r)
             if phrase in ('they','them'):raise Gap('plural_or_singular_reference_unresolved')
             if phrase=='it' and self.w.focus is not None and self.w.focus.sort=='kind':
+                if self.w.compatibility(self.w.focus,expected) is False or self.w.compatibility(self.w.focus,'person') is True:
+                    raise Gap('meaning_topic_role_mismatch')
                 if getattr(self.w,'active_reading',False):
-                    # Generic discourse refers to concepts, not new individuals.
-                    # Retain recent positive matrix participants as alternatives.
-                    from .situations import descriptive_addresses
-                    choices={self.w.focus: []}
+                    # A generic topic is also an identity hypothesis. Inspect
+                    # the immediately preceding source-owned participants,
+                    # not the union of nested or nonasserting content.
+                    from .concepts import concept_source_occurrences,concept_reference_current
+                    from .situations import occurrence_guards_at,source_only_steps
                     boundary=getattr(self.w,'active_episode_start',-1)
+                    horizon=getattr(self.w,'active_reference_horizon',self.w.step)
                     recent=[(uid,rec) for uid,rec in self.w.active_roots.items()
-                            if rec.get('trace') in self.w.traces and self.w.traces[rec['trace']].step>boundary]
-                    for uid,rec in recent[-3:]:
-                        for _,part in descriptive_addresses(rec['root']):
-                            if not isinstance(part,Atom):continue
-                            roles=dict(part.roles)
-                            for role in ('subject','object','owner'):
-                                ref=roles.get(role)
-                                if isinstance(ref,Ref) and ref.sort=='kind' and self.w.compatibility(ref,expected) is not False and self.w.compatibility(ref,'person') is not True:
-                                    choices.setdefault(ref,[]).append(uid)
-                    if len(choices)>1:
-                        self.w.active_decisions.setdefault(self.w.input_id,[]).append({
-                            'kind':'concept_reference','source':self.w.input_id,'selected':encode(self.w.focus),
-                            'alternatives':[{'ref':encode(r),'sources':ids} for r,ids in choices.items()],
-                            'status':'preferred_hypothesis'})
+                            if rec.get('trace') in self.w.traces and boundary<self.w.traces[rec['trace']].step<horizon]
+                    if recent:
+                        uid,rec=recent[-1];step=self.w.traces[rec['trace']].step
+                        if step==horizon-1 or set(range(step+1,horizon))<=source_only_steps(self.w):
+                            choices={self.w.focus}
+                            for ref,path,nested,matrix in concept_source_occurrences(self.w,rec):
+                                if nested or not path or path[-1] not in {'subject','object','owner','source'}:continue
+                                if (self.w.compatibility(ref,expected) is not False and self.w.compatibility(ref,'person') is not True
+                                        and all(concept_reference_current(self.w,d) for d in occurrence_guards_at(self.w,uid,rec,path))):
+                                    choices.add(ref)
+                            if len(choices)>1:
+                                raise Gap('concept_reference_ambiguous',{'resolution_status':'ambiguous',
+                                    'candidates':[encode(r) for r in sorted(choices,key=lambda r:r.name)],'source':uid})
                 return self.w.focus
             if phrase in ('he','she','him','her'):expected='person'
             antecedent=self.w.discourse_reference(phrase,expected=expected,nonperson=phrase=='it')
             if antecedent is not None:return self.w.mention(antecedent)
+            if phrase in {'he','she','him','her'}:
+                rows=[row for row in self.w.candidates(expected=expected) if row[0] not in {self.w.speaker,self.w.addressee}]
+                return self.w.mention(self.w.defer(rows,phrase,expected))
             return self.w.mention(self.w.resolve(expected=expected,nonperson=phrase=='it',defer=True))
         article=low[0] if low[0] in ARTICLE else None
         label=' '.join(low[1:] if article else low).replace(' ,',',')
@@ -525,6 +533,29 @@ class Grounder:
         if candidates:
             return self.w.mention(self.w.defer(candidates,kind,expected))
         if self.w.candidates(kind):raise Gap('literal_kind_mismatch:'+kind+':'+expected)
+        if article=='the' and not named and len(name_words)>1:
+            head=self.nominal_head(name_words[-1].lower())
+            retained=self.w.candidates(head)
+            if retained:
+                raise Gap('descriptive_reference_unresolved',{'resolution_status':'ambiguous','label':kind,
+                    'candidates':[encode(r) for r,_,_ in retained]})
+            if getattr(self.w,'active_reading',False) and not self.w.chronological and not query:
+                # A definite descriptive expansion of an earlier concept is
+                # not evidence for another individual. Even a guarded prior
+                # mention is enough to block accommodation, but not to prove
+                # equivalence or the new head classification.
+                from .reasoning import _references
+                prior=Ref(self.nominal_label([x.lower() for x in name_words[:-1]]),'kind')
+                boundary=getattr(self.w,'active_episode_start',-1)
+                sources=[uid for uid,record in list(self.w.active_roots.items())[-8:]
+                         if record.get('trace') in self.w.traces and self.w.traces[record['trace']].step>boundary
+                         and prior in _references(record['root'])]
+                if sources:
+                    self.w.active_decisions.setdefault(self.w.input_id,[]).append({
+                        'kind':'descriptive_reference','source':self.w.input_id,'label':kind,
+                        'candidates':[encode(prior)],'sources':sources,'status':'unresolved_identity'})
+                    return atom('unresolved_nominal',identity=Ref(kind,'kind'),head=Ref(head,'kind'),
+                                surface=' '.join(words),expected=Ref(expected,'kind'),conceptual=True)
         if (article=='the' or query and article is None) and not self.w.chronological:
             # A definite can resume a concept already mentioned inside a
             # description, including a property with its original bearer.
@@ -616,23 +647,50 @@ class Grounder:
             value=bind(self.w,Ref(kind,'kind'),owner)
             if self.w.compatibility(value,expected) is False:raise Gap('possessive_role_mismatch')
             return value
-        if not isinstance(owner,Ref) or owner.sort!='entity':raise Gap('possessor_unresolved')
-        members=[]
-        for _,node,tr in self.w.assertions:
-            if not isinstance(node,Atom):continue
-            r=dict(node.roles)
-            ref=r.get('object') if node.predicate=='has' and r.get('subject')==owner else None
-            if ref in self.w.entities and self.w.reference_visible(ref) and self.w.compatibility(ref,kind) is True:members.append((ref,tr))
-        for ref in self.w.entities:
-            if self.w.reference_visible(ref) and self.w.compatibility(ref,kind) is True:
-                members.extend((ref,tr) for value,tr in self.w.values(ref,'owner') if value==owner)
+        if not isinstance(owner,Ref) or owner.sort!='entity':
+            domain=self.w.holes.get(owner) or getattr(self.w,'_decode_open_domains',{}).get(owner)
+            raise Gap('possessor_unresolved',{'resolution_status':'ambiguous' if domain else 'open',
+                'candidates':[encode(r) for r,_,_ in domain.candidates] if domain else []})
+        # Resolve signed, source-visible possession before accommodation.
+        # A category hint or role expectation is not an ownership observation.
+        from .relational import kind_evidence
+        from .reasoning import negate
+        candidates={r for r,_,_ in self.w.candidates(kind)}
+        members=[];disputed=[];blocked=[]
+        graph=self.w.kind_edges()
+        # A negative existential concerns the owner/category, even if there
+        # is no individual to retrieve. It must block accommodation too.
+        denial=[]
+        for _,claim,tr in self.w.assertions:
+            if isinstance(claim,Form) and claim.op=='not' and len(claim.args)==1:
+                part=claim.args[0]
+                if isinstance(part,Form) and part.op=='exists' and part.domain==Ref(kind,'kind') and part.args==(atom('has',subject=owner,object=part.var),):
+                    denial.append(tr)
+        for ref in sorted(candidates,key=lambda r:r.name):
+            known,_=kind_evidence(self.w,ref,kind,self.w.step,graph=graph)
+            association=atom('has',subject=owner,object=ref)
+            ownership=atom('owner',subject=ref,object=owner)
+            positive=[tr for _,n,tr in self.w.assertions if n in (association,ownership)]
+            positive.extend(tr for value,tr in self.w.values(ref,'owner') if value==owner)
+            negative=[tr for _,n,tr in self.w.assertions if n in (negate(association),negate(ownership))]
+            if positive and (negative or known is not True):disputed.append(ref)
+            elif positive:members.extend((ref,tr) for tr in positive)
+            elif negative:blocked.append(ref)
         refs={r for r,_ in members}
         owner_label=self.w.entities[owner].display or self.w.entities[owner].label
-        if len(refs)>1:raise Gap('ambiguous_possession',{'owner':encode(owner),'owner_label':owner_label,'kind':kind,'candidates':[encode(r) for r in sorted(refs,key=lambda r:r.name)]})
+        detail={'owner':encode(owner),'owner_label':owner_label,'kind':kind,
+                'candidates':[encode(r) for r in sorted(candidates,key=lambda r:r.name)]}
+        if denial or len(refs)>1 or disputed or not refs and candidates:
+            # Existing same-kind participants must be reconciled. Do not
+            # silently alias them, infer shared ownership, or invent a second
+            # individual. A later explicit source can distinguish them.
+            detail.update(resolution_status='ambiguous',
+                          disputed=[encode(r) for r in disputed],denied=[encode(r) for r in blocked],category_denials=denial)
+            raise Gap('ambiguous_possession',detail)
         if refs:
             ref=next(iter(refs));self.w.interpretation_refs.extend('possession:'+tr for r,tr in members if r==ref)
         else:
-            if query or not allow_new:raise Gap('missing_possession',{'owner':encode(owner),'owner_label':owner_label,'kind':kind})
+            if query or not allow_new:raise Gap('missing_possession',detail)
             ref=self.w.introduce(kind,kind,text=text)
             self.w.admit(atom('has',subject=owner,object=ref),text)
         if self.w.compatibility(ref,expected) is False:raise Gap('possessive_role_mismatch')
@@ -1253,7 +1311,7 @@ class Grounder:
             if tail[0].lower() not in ARTICLE and not (query and tail[0].startswith('\0')):raise Gap('possession_or_perfect_unresolved')
             if len(tail)<2 and not query:raise Gap('missing_object')
             generic=isinstance(s,Ref) and s.sort=='kind'
-            if query and not generic and tail[0].lower() in {'a','an'}:
+            if (query or scoped) and not generic and tail[0].lower() in {'a','an'}:
                 v=Var('@possessed','entity')
                 return Form('exists',(atom('has',subject=s,object=v),),v,Ref(self.kind(tail),'kind'))
             markers=[i for i,w in enumerate(tail) if w.lower()=='with']
@@ -1472,8 +1530,7 @@ class Grounder:
                 except Gap:pass
             # A scoped possessive can be a description without an instantiated
             # referent. The modal never asserts possession or creates an event.
-            if not ((query and getattr(self.w,'inquiry_scope',False)) or
-                    (not query and scoped and getattr(self.w,'modal_operand_scope',False))):raise
+            if not ((query and getattr(self.w,'inquiry_scope',False)) or (not query and scoped)):raise
             return self.possession_description(words,exc,expected)
         finally:
             if had_owner:self.w.native_operand_owner=prior_owner
@@ -1482,9 +1539,10 @@ class Grounder:
     def possession_description(self,words,error,expected):
         """Retain an explicit owner and kind without inventing an instance."""
         if (not (self.w.chronological or getattr(self.w,'conversational_reading',False)) or str(error)!='missing_possession'
-            or not words or words[0].lower() not in {'my','your'}):raise error
+            or not words):raise error
         from .model import decode
         owner=decode(error.detail['owner']);kind=Ref(error.detail['kind'],'kind')
+        if not isinstance(owner,Ref) or owner not in self.w.entities or not self.w.reference_visible(owner):raise error
         if kind.name not in self.w.seed['kinds'] and kind not in self.w.kind_edges():raise error
         value=atom('possessed',subject=kind,owner=owner)
         if self.w.compatibility(value,expected) is False:raise error

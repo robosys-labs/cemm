@@ -332,7 +332,7 @@ class Engine:
                 from .reasoning import free_vars
                 live=set(trial._decode_open_domains)|set(trial.holes)
                 if live.intersection(free_vars(node)):
-                    try:node=resolve(trial,node,occurrence=occ,final=True)
+                    try:node=resolve(trial,node,occurrence=occ,final=True,query=query)
                     except Gap as exc:
                         if exc.detail.get('native_root'):exc.detail['query_root']=query
                         raise

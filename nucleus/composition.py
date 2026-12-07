@@ -1473,14 +1473,32 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 if shared and (owner is None or scope_root(a)):continue
                 explicit=(anchor is None and trial.chronological and len(right)>1
                           and right[0].lower() in {'i','you'} and right[1].lower() in finite)
-                if low[i]=='and' and not shared and (independent or explicit or delimited and not scope_root(a)):
-                    from .language import unresolved
-                    from .reading import partial
-                    if unresolved(a) and not independent and not explicit:
-                        b,bo=partial(None,right,'dependent_coordinated_clause')
-                    else:
-                        b,bo=scoped_child(gg,decode_trial,right,owner,'coordinated_clause')
-                else:b,bo=decode_trial(right,owner)
+                # The previous conjunct owns its own conceptual participants.
+                # A shared controller ranks an "its" possessor, but does not
+                # eliminate the other explicitly mentioned participants.
+                had_candidates='native_operand_candidates' in trial.__dict__
+                old_candidates=getattr(trial,'native_operand_candidates',())
+                if low[i]=='and' and getattr(trial,'active_reading',False):
+                    trial.native_operand_candidates=tuple(dict.fromkeys((*old_candidates,*sorted(participant_kinds(trial,a),key=repr))))
+                try:
+                    if low[i]=='and' and not shared and (independent or explicit or delimited and not scope_root(a)):
+                        from .language import unresolved
+                        from .reading import partial
+                        if unresolved(a) and not independent and not explicit:
+                            b,bo=partial(None,right,'dependent_coordinated_clause')
+                        else:
+                            b,bo=scoped_child(gg,decode_trial,right,owner,'coordinated_clause')
+                    else:b,bo=decode_trial(right,owner)
+                finally:
+                    if had_candidates:trial.native_operand_candidates=old_candidates
+                    else:trial.__dict__.pop('native_operand_candidates',None)
+                if low[i]=='and' and getattr(trial,'active_reading',False) and any(
+                        d.get('kind')=='possessive_reference' and len(d.get('alternatives',()))>1
+                        for d in trial.active_decisions.get(trial.input_id,())[reference_middle:]):
+                    # Preserve the independent first conjunct; the second
+                    # remains a candidate description with unresolved ownership.
+                    b=atom('unresolved_fragment',surface=' '.join(right),reason='reference_alternatives_open',content=b)
+                    bo=False
                 if low[i]=='or':
                     # Disjunction preserves propositions, never asserts either.
                     # Newly introduced witnesses would otherwise escape scope.

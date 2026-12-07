@@ -390,10 +390,41 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             add(source, (), 'reading_structure',
                 'Which participants and relationships belong together in this unresolved description? An additional sentence can clarify them.',
                 root, metric, central=False)
+    # Reference failure is an identity question, not a vocabulary lesson.
+    # These gaps have no selected native owner. Keep the inquiry source-local
+    # and require a complete description, never bind an elliptical reply to
+    # whichever candidate currently happens to be focused.
+    reference_reasons={'ambiguous_possession','missing_possession','possessor_unresolved',
+        'plural_possessor_unresolved','concept_reference_ambiguous','descriptive_reference_unresolved',
+        'ambiguous_reference','unresolved_fragment:reference_alternatives_open'}
+    reference_sources=set()
+    for gap in world.gaps:
+        source=gap['input'];reason=gap['reason'];detail=gap['detail']
+        if reason not in reference_reasons or source not in catalog or source in unread:continue
+        if qualified and source not in goal_sources:continue
+        if source in reference_sources:continue
+        if reason in {'ambiguous_possession','missing_possession'}:
+            noun=detail.get('kind','item');owner=detail.get('owner_label','the stated owner')
+            question=f'Which {noun} does {owner} mean? Please specify the owner and the intended item in a complete sentence.'
+            if detail.get('category_denials') or detail.get('denied') or detail.get('disputed'):
+                question=f'I have conflicting or negative ownership information. Which {noun} does {owner} mean? Please correct or clarify the ownership.'
+        else:
+            question='Which participant does this reference mean? Please state the intended participant and relationship in a complete sentence.'
+        candidates=detail.get('candidates',())
+        refs=[decode(v) for v in candidates if isinstance(v,dict) and v.get('type')=='Ref']
+        labels=[]
+        for ref in refs:
+            entity=world.entities.get(ref)
+            labels.append((entity.display or entity.label) if entity is not None else ref.name)
+        labels=list(dict.fromkeys(labels))
+        if len(labels)>1:question+=' Candidates: '+', '.join(labels)+'.'
+        add(source,(),'reading_structure',question,gap['text'],{},central=True,
+            reference_need=True,reference_reason=reason,reference_candidates=labels)
+        reference_sources.add(source)
     accepted_declarations={source for row in getattr(world,'reading_definitions',{}).values()
                            for source in (row['source'],*row.get('equivalent_sources',()))}
     for source, record in catalog.items():
-        if source in world.active_roots or source in unread or source in accepted_declarations: continue
+        if source in world.active_roots or source in unread or source in accepted_declarations or source in reference_sources: continue
         if qualified and source not in goal_sources:continue
         # A missing tree cannot supply semantic relevance to a goal. Preserve
         # an explicit definition's known RHS as an inquiry link, not an
@@ -415,7 +446,7 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
             **({'definition_surface':definition[0],'search_topics':[definition[0]]} if definition else {}),
             **({'goal_relevance':'unresolved'} if goal_refs and not relevant else {}))
     priority = {'reading_category': 0, 'reading_relationship': 1, 'reading_property': 1, 'reading_structure': 2}
-    items.sort(key=lambda row: (row.get('goal_relevance')=='unresolved',not row.get('goal_prerequisite',False),not row.get('goal_relation_need',False),not row.get('goal_dependency',False),not row.get('central',False), priority[row['kind']], row['document'] or '', row['unit'] or 0, repr(row['address'])))
+    items.sort(key=lambda row: (row.get('goal_relevance')=='unresolved',not row.get('goal_prerequisite',False),not row.get('goal_relation_need',False),not row.get('reference_need',False),not row.get('goal_dependency',False),not row.get('central',False), priority[row['kind']], row['document'] or '', row['unit'] or 0, repr(row['address'])))
     # Distinguish a failed goal constructor from unknown source meaning.
     # A rephrased request must never enter the source/evidence journal. Keep
     # source-owned needs independently available; the query has no source

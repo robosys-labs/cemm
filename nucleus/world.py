@@ -446,10 +446,14 @@ class World:
             return (ref in self.entities and self.reference_visible(ref)
                     and (not self.entities[ref].provisional or getattr(self,'active_reading',False))
                     and self.compatibility(ref,expected) is not False
-                    and not (nonperson and self.compatibility(ref,'person') is True))
+                    and not (nonperson and self.compatibility(ref,'person') is True)
+                    and (pronoun not in {'he','she','him','her'} or ref not in {self.speaker,self.addressee}))
         refs=[r for r in self.discourse_participants if eligible(r)]
-        chosen=self.discourse_focus if self.discourse_focus in refs else refs[0] if len(refs)==1 else None
-        if chosen is None:return None
+        # A matrix topic ranks candidates; it does not eliminate another
+        # compatible participant of the same clause. Let native binding keep
+        # both meanings rather than admit an arbitrary observation.
+        if len(refs)!=1:return None
+        chosen=refs[0]
         others=[r for r in self.entities if r!=chosen and eligible(r)]
         # Personal pronouns supply no category distinction between two people.
         # A person's unknown gender is not inferred from their name or recency.

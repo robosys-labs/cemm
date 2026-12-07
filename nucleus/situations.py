@@ -247,7 +247,7 @@ def admit_source_meaning(world,node,text,prior_entities,occurrence=False):
         # explicit author assertion of a logical disjunction. Retain that
         # distinction and leave the original source available for refinement.
         if isinstance(node,Form) and node.op=='or' and any(
-                d.get('kind')=='reference' and d.get('anticipatory_context')
+                d.get('kind')=='reference'
                 for d in world.active_decisions.get(world.input_id,())):
             node=atom('unresolved_fragment',surface=text,reason='reference_alternatives_open',content=node)
         reference_decisions=[d for d in world.active_decisions.get(world.input_id,())
