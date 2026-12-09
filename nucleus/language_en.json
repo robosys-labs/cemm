@@ -259,6 +259,46 @@
         "name": "warm",
         "sort": "thermal_level"
       }
+    ],
+    "solid": [
+      "phase",
+      {
+        "type": "Ref",
+        "name": "solid",
+        "sort": "phase"
+      }
+    ],
+    "liquid": [
+      "phase",
+      {
+        "type": "Ref",
+        "name": "liquid",
+        "sort": "phase"
+      }
+    ],
+    "gaseous": [
+      "phase",
+      {
+        "type": "Ref",
+        "name": "gas",
+        "sort": "phase"
+      }
+    ],
+    "gas": [
+      "phase",
+      {
+        "type": "Ref",
+        "name": "gas",
+        "sort": "phase"
+      }
+    ],
+    "plasma": [
+      "phase",
+      {
+        "type": "Ref",
+        "name": "plasma",
+        "sort": "phase"
+      }
     ]
   },
   "numbers": {
@@ -563,7 +603,9 @@
     "managed",
     "formed",
     "learned",
-    "learnt"
+    "learnt",
+    "took",
+    "bought"
   ],
   "word_parts": {
     "safe": "compound",
@@ -992,7 +1034,8 @@
     "likely",
     "possibly",
     "perhaps",
-    "maybe"
+    "maybe",
+    "hypothetical"
   ],
   "comparatives": {
     "bigger": [
@@ -1359,6 +1402,16 @@
       }
     }
   },
+  "predicate_particles": [
+    "back",
+    "up",
+    "down",
+    "out",
+    "off",
+    "away",
+    "over",
+    "around"
+  ],
   "agentless_passives": {
     "cooled": "cool",
     "heated": "heat"
@@ -1433,6 +1486,93 @@
           "sort": "change"
         }
       }
+    },
+    "output": {
+      "predicate": "output_role",
+      "pattern": [
+        [
+          "of"
+        ],
+        "owner"
+      ],
+      "defaults": {
+        "stage": {
+          "name": "unspecified",
+          "sort": "output_stage"
+        }
+      },
+      "qualifiers": {
+        "end": {
+          "stage": {
+            "name": "final",
+            "sort": "output_stage"
+          }
+        },
+        "final": {
+          "stage": {
+            "name": "final",
+            "sort": "output_stage"
+          }
+        }
+      }
+    },
+    "product": {
+      "predicate": "output_role",
+      "pattern": [
+        [
+          "of"
+        ],
+        "owner"
+      ],
+      "defaults": {
+        "stage": {
+          "name": "unspecified",
+          "sort": "output_stage"
+        }
+      },
+      "qualifiers": {
+        "end": {
+          "stage": {
+            "name": "final",
+            "sort": "output_stage"
+          }
+        },
+        "final": {
+          "stage": {
+            "name": "final",
+            "sort": "output_stage"
+          }
+        }
+      }
+    },
+    "result": {
+      "predicate": "output_role",
+      "pattern": [
+        [
+          "of"
+        ],
+        "owner"
+      ],
+      "defaults": {
+        "stage": {
+          "name": "unspecified",
+          "sort": "output_stage"
+        }
+      },
+      "qualifiers": {
+        "end": {
+          "stage": {
+            "name": "final",
+            "sort": "output_stage"
+          }
+        },
+        "final": {
+          "stage": {
+            "name": "final",
+            "sort": "output_stage"
+          }
+        }
+      }
     }
   },
   "nominal_context_relations": {
@@ -1485,6 +1625,16 @@
     "more specifically": "refinement"
   },
   "relative_temporal_adverbs": {
+    "once": {
+      "scope": "past_action",
+      "position": "before_predicate",
+      "label": "unspecified_past"
+    },
+    "formerly": {
+      "scope": "past_action",
+      "position": "before_predicate",
+      "label": "former_period"
+    },
     "now": {
       "scope": "current_state",
       "position": "suffix",
@@ -1514,6 +1664,12 @@
       "scope": "repeated_action",
       "position": "suffix",
       "label": "again"
+    }
+  },
+  "deictic_place_adverbials": {
+    "home": {
+      "relation": "residence",
+      "anchor": "subject"
     }
   },
   "discourse_adverbs": {
@@ -1580,6 +1736,22 @@
     "spring": {
       "name": "spring",
       "sort": "season"
+    },
+    "morning": {
+      "name": "morning",
+      "sort": "day_period"
+    },
+    "afternoon": {
+      "name": "afternoon",
+      "sort": "day_period"
+    },
+    "evening": {
+      "name": "evening",
+      "sort": "day_period"
+    },
+    "night": {
+      "name": "night",
+      "sort": "day_period"
     }
   },
   "qualitative_verbs": {
@@ -1926,14 +2098,17 @@
     "k": "K",
     "kelvin": "K",
     "kelvins": "K",
-    "°c": "°C",
-    "celsius": "°C",
-    "degree celsius": "°C",
-    "degrees celsius": "°C",
-    "°f": "°F",
-    "fahrenheit": "°F",
-    "degree fahrenheit": "°F",
-    "degrees fahrenheit": "°F"
+    "\u00b0c": "\u00b0C",
+    "celsius": "\u00b0C",
+    "degree celsius": "\u00b0C",
+    "degrees celsius": "\u00b0C",
+    "\u00b0f": "\u00b0F",
+    "fahrenheit": "\u00b0F",
+    "degree fahrenheit": "\u00b0F",
+    "degrees fahrenheit": "\u00b0F",
+    "mi": "mi",
+    "mile": "mi",
+    "miles": "mi"
   },
   "quantity_scales": {
     "few": "few",
@@ -1973,14 +2148,21 @@
         "destination"
       ]
     },
+    "carry": {
+      "forms": [
+        "carry",
+        "carries",
+        "carried"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
     "move": {
       "forms": [
         "move",
         "moves",
-        "moved",
-        "carry",
-        "carried",
-        "carries"
+        "moved"
       ],
       "pattern": [
         "object",
@@ -2011,6 +2193,32 @@
         "from": "origin",
         "via": "medium",
         "through": "route"
+      },
+      "adjuncts": {
+        "manner": {
+          "adverbials": {
+            "sadly": {
+              "type": "Ref",
+              "name": "sad",
+              "sort": "manner"
+            },
+            "happily": {
+              "type": "Ref",
+              "name": "happy",
+              "sort": "manner"
+            },
+            "quickly": {
+              "type": "Ref",
+              "name": "quick",
+              "sort": "manner"
+            },
+            "slowly": {
+              "type": "Ref",
+              "name": "slow",
+              "sort": "manner"
+            }
+          }
+        }
       }
     },
     "contain": {
@@ -3069,6 +3277,28 @@
       "pattern": [
         "object"
       ]
+    },
+    "take": {
+      "forms": [
+        "take",
+        "takes",
+        "took",
+        "taking"
+      ],
+      "pattern": [
+        "object"
+      ]
+    },
+    "buy": {
+      "forms": [
+        "buy",
+        "buys",
+        "bought",
+        "buying"
+      ],
+      "pattern": [
+        "object"
+      ]
     }
   },
   "complement_operators": {
@@ -3192,6 +3422,7 @@
     }
   },
   "abstract_nominal_suffixes": [
+    "ment",
     "ation",
     "tion",
     "sion",
@@ -3349,5 +3580,63 @@
       "cause_operand": "clause",
       "comma_before": true
     }
+  ],
+  "measured_adjectives": {
+    "long": "length",
+    "tall": "height",
+    "high": "height",
+    "wide": "width",
+    "deep": "depth",
+    "thick": "thickness"
+  },
+  "portion_units": {
+    "piece": "piece",
+    "portion": "portion",
+    "slice": "slice",
+    "chunk": "chunk",
+    "loaf": "loaf"
+  },
+  "example_frequency_forms": {
+    "typically": "common",
+    "commonly": "common",
+    "usually": "common"
+  },
+  "classification_possibility_forms": [
+    "can",
+    "could",
+    "may",
+    "might"
+  ],
+  "title_pronoun_cues": {
+    "mrs": [
+      "she",
+      "her"
+    ],
+    "ms": [
+      "she",
+      "her"
+    ],
+    "mr": [
+      "he",
+      "him"
+    ]
+  },
+  "epistemic_degree_forms": {
+    "most": [
+      "likely",
+      "probably"
+    ]
+  },
+  "example_inclusion_forms": {
+    "include": "present",
+    "includes": "present",
+    "included": "past"
+  },
+  "example_category_heads": [
+    "examples",
+    "types",
+    "kinds",
+    "classes",
+    "categories"
   ]
 }

@@ -14,6 +14,12 @@ import re
 from .model import Atom, Form, Ref, Number, Var, encode
 
 
+# Orthographic title markers remain part of a name, not sentence boundaries.
+# The period is included in the original token span, preserving source audits.
+TITLE_ABBREVIATIONS=frozenset({'mr','mrs','ms','dr','prof','rev','sr','jr','st',
+                               'gen','col','capt','lt','sgt'})
+
+
 def _exception_origin(exc):
     """Read the actual leaf frame without formatting or loading source lines."""
     origin = exc.__traceback__
@@ -54,9 +60,17 @@ def source_tokens(text, contractions):
             owner = (positions[a][0], positions[b-1][1])
             value = value[:a]+replacement+value[b:]
             positions[a:b] = [owner]*len(replacement)
-    return [SourceToken(m.group(), positions[m.start()][0],
+    tokens=[SourceToken(m.group(), positions[m.start()][0],
                         positions[m.end()-1][1], text)
             for m in re.finditer(r"(?<!\w)[+\-−]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)(?:[eE][+\-−]?[0-9]+)?|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[^\W\d_]+(?:-[^\W\d_]+)*|[0-9]+|[^\s]", value)]
+    result=[];index=0
+    while index<len(tokens):
+        token=tokens[index]
+        if (token.casefold() in TITLE_ABBREVIATIONS and index+1<len(tokens)
+                and tokens[index+1]=='.' and token.end==tokens[index+1].start):
+            result.append(SourceToken(str(token),token.start,tokens[index+1].end,text));index+=2
+        else:result.append(token);index+=1
+    return result
 
 
 QUOTATION_PAIRS={'"':'"',"'":"'",'“':'”','‘':'’'}
@@ -70,10 +84,15 @@ def quotation_mark(token):
 
 def _possessive_mark(tokens,index,owned):
     token=tokens[index]
-    return (str(token)=="'" and index-1 in owned and index+1 in owned
-            and all(isinstance(tokens[j],SourceToken) for j in (index-1,index,index+1))
-            and str(tokens[index-1])[-1:].isalpha() and str(tokens[index+1]).casefold()=='s'
-            and tokens[index-1].end==token.start and token.end==tokens[index+1].start)
+    if (str(token)!="'" or index-1 not in owned or index+1 not in owned
+            or not all(isinstance(tokens[j],SourceToken) for j in (index-1,index,index+1))
+            or not str(tokens[index-1])[-1:].isalpha() or tokens[index-1].end!=token.start):return False
+    if str(tokens[index+1]).casefold()=='s' and token.end==tokens[index+1].start:return True
+    # A plural genitive has a complete owned suffix: bodies' cores. Keep its
+    # apostrophe separate from an opening quote, with the original positions.
+    return (str(tokens[index-1]).casefold().endswith('s')
+            and token.end<tokens[index+1].start and str(tokens[index+1])[:1].isalpha()
+            and str(tokens[index+1]).casefold() not in {'is','are','was','were','has','have','had','and','or','but','said'})
 
 
 def quotation_regions(tokens):
@@ -85,10 +104,14 @@ def quotation_regions(tokens):
     stack=[];regions=[];owned=set(range(len(tokens)))
     for index,token in enumerate(tokens):
         mark=quotation_mark(token)
-        if mark is None or _possessive_mark(tokens,index,owned):continue
+        if mark is None:continue
+        possessive=_possessive_mark(tokens,index,owned)
+        if (possessive and index+1<len(tokens) and str(tokens[index+1]).casefold()=='s'
+                and token.end==tokens[index+1].start):continue
         if stack and mark==stack[-1][1]:
             start,_=stack.pop()
             if not stack:regions.append((start,index))
+        elif possessive:continue
         elif mark in QUOTATION_PAIRS:
             if len(stack)>=12:return None
             stack.append((index,QUOTATION_PAIRS[mark]))

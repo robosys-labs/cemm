@@ -43,10 +43,12 @@ def item_ref(g, owner, words):
         # A transfer uses the same item kind at both ends, including "1 apple"
         # at one end and "2 apples" at the other.
         known.update(label for _, label in named)
-    if name not in known:
-        matches = {k for k in known if k == name + 's' or name == k + 's'}
-        if len(matches) == 1:
-            name = matches.pop()
+    from .lexical_reconciliation import rank_labels, record_selection, MIN_MARGIN
+    candidates=rank_labels(name,known,plurals=g.w.seed.get('plurals'))
+    if candidates and (len(candidates)==1 or candidates[0]['score']-candidates[1]['score']>=MIN_MARGIN):
+        selected={**candidates[0],'category':'counted_item','candidates':candidates}
+        record_selection(g.w,selected)
+        name=selected['target']
     return Ref(name, 'kind')
 
 

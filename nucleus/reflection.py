@@ -101,7 +101,7 @@ def describe_operation(world, name):
         spec = frame or {'roles': roles, 'effects': []}
     elif frame is not None:
         family = 'frame'
-        modeled_effects = any(frame.get(key) for key in ('effects', 'may_change', 'state_complement', 'property_effect'))
+        modeled_effects = any(frame.get(key) for key in ('effects', 'may_change', 'state_complement', 'property_effect', 'state_delta'))
         mode = ('describe_state' if frame.get('stative') and not modeled_effects
                 else 'model_state' if frame.get('stative') else 'model_event')
         roles, spec = frame['roles'], frame
@@ -116,7 +116,7 @@ def describe_operation(world, name):
         return None
     target = Ref(name, 'operation')
     open_roles = set(spec.get('concept_roles', ()))
-    has_effects = any(spec.get(key) for key in ('effects', 'may_change', 'state_complement', 'property_effect'))
+    has_effects = any(spec.get(key) for key in ('effects', 'may_change', 'state_complement', 'property_effect', 'state_delta'))
     from .transitions import occurrence_bearers
     instance_roles = [role for role, _ in occurrence_bearers(
         {role: Var(role, domain) for role, domain in roles.items()}, spec)] if family == 'frame' else []
@@ -152,6 +152,8 @@ def describe_operation(world, name):
             'construction': {'requires_role_shape': True,
                              'unknown_concept_does_not_assert_type': True},
             'execution': {'runtime_dispatch': cognitive is not None,
+                          'host_execution_only': bool(spec.get('host_execution_only')),
+                          'effect_mechanism': 'typed_state_delta' if spec.get('state_delta') else None,
                           'physical_effects_require_instances': bool(has_effects),
                           'required_instance_roles': instance_roles,
                           'external_action_authorized': False},

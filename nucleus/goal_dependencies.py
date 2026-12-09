@@ -304,19 +304,29 @@ def goal_dependencies(world, query, answer):
                 source=assumption['source'];address=tuple(assumption['address']);branch=tuple(assumption['branch_address'])
                 if (source,address) in seen_hypotheses:continue
                 target=attention.targets.get((source,address),{}) if attention is not None else {}
-                fragment=target.get('fragment')
-                if (target.get('kind')!='operand' or not isinstance(fragment,Atom)
-                        or dict(fragment.roles).get('reason')!='reduced_relative_controller_open'
-                        or (source,address) in attention.pending):continue
                 try:
                     root=world.active_roots[source]['root'];candidate=decode(assumption['meaning'])
-                    if native_at(root,address)!=fragment or native_at(root,branch)!=candidate:continue
+                    fragment=native_at(root,address)
+                    if (not isinstance(fragment,Atom) or fragment.predicate!='unresolved_fragment'
+                            or native_at(root,branch)!=candidate):continue
                 except (KeyError,IndexError,TypeError):continue
+                reason=dict(fragment.roles).get('reason')
+                if reason=='reduced_relative_controller_open':
+                    if (target.get('kind')!='operand' or target.get('fragment')!=fragment
+                            or (source,address) in attention.pending):continue
+                    need='attachment_controller_confirmation'
+                elif reason=='reference_alternatives_open':
+                    if attention is None or not any(path==branch and meaning==candidate
+                            for path,meaning in attention._interpretation_candidates(fragment,address)):continue
+                    need='reference_binding_confirmation'
+                else:continue
                 if not any(p.get('ownership',{}).get('source')==source and tuple(p['ownership'].get('address',()))[:len(branch)]==branch
                            for p in proof.get('projection',{}).values()):continue
                 seen_hypotheses.add((source,address))
-                result['pending'].append({'source':source,'address':list(address),'reason':'attachment_controller_confirmation',
-                    'value':encode(fragment),'candidate':encode(candidate),'bindings':proof.get('bindings',[])})
+                result['pending'].append({'source':source,'address':list(address),'branch_address':list(branch),'reason':need,
+                    'value':encode(fragment),'candidate':encode(candidate),'bindings':proof.get('bindings',[]),
+                    **({'reference_assumption':assumption['reference_assumption']}
+                       if 'reference_assumption' in assumption else {})})
     relation_needs,checks=_relational_goal_needs(world,query,answer)
     result['pending'].extend(relation_needs);result['checks']+=checks
     # A licensed head retained under an unresolved argument is relevant to the

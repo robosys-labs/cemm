@@ -200,6 +200,19 @@ def _nominal(data,names):
     salience. Exact older names remain guarded with their full owned roots.
     """
     names=set(names);traces=data.get('traces',{});roots=data.get('active_roots',{})
+    # Retrieval now reads nearby lexical forms, including a previously absent
+    # spelling competitor. Recompute that bounded neighborhood while checking
+    # a replay guard; an exact-name footprint would incorrectly reuse a guess
+    # after later vocabulary or source evidence changed its candidate set.
+    from .lexical_reconciliation import rank_labels
+    vocabulary={term.name.casefold() for record in roots.values()
+                for term in _terms(record.get('root'))
+                if isinstance(term,Ref) and term.sort=='kind'}
+    vocabulary.update(term.name.casefold() for _,node,_ in data.get('assertions',())
+                      for term in _terms(node) if isinstance(term,Ref) and term.sort=='kind')
+    for name in tuple(names):
+        names.update(row['target'] for row in rank_labels(name,vocabulary,
+                     plurals=data.get('seed',{}).get('plurals'),limit=32))
     boundary=data.get('active_episode_start',-1);selected=set();claims=[]
     def matches(node):
         return any(isinstance(t,Ref) and t.sort=='kind' and t.name.casefold() in names for t in _terms(node))

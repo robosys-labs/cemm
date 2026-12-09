@@ -6,7 +6,7 @@ nucleus; scope operators have explicit operand boundaries. No English fallback.
 import re
 from dataclasses import dataclass
 from copy import deepcopy
-from .model import Ref, Var, Atom, Form, atom, encode, decode
+from .model import Ref, Var, Number, Atom, Form, atom, encode, decode
 from .world import Gap
 from .grounding import constraints, role_assignments, construct_operand
 from .decoding_trace import SourceToken
@@ -65,7 +65,7 @@ def validate_piece(seed, piece):
     from .transitions import state_value
     if not isinstance(piece,dict):raise Gap('native_piece_required')
     typ=piece.get('type')
-    fields={'kind':{'type','name'},'topic':{'type','name'},'property':{'type','dimension','value'},'action':{'type','frame','completed','role_order'},'expression':{'type','surface','contract','completed','role_order','implicit_self'},'operator':{'type','op'},'computation':{'type','operation'},'cognitive':{'type','operation'}}
+    fields={'kind':{'type','name'},'topic':{'type','name'},'value':{'type','value'},'property':{'type','dimension','value'},'action':{'type','frame','completed','role_order'},'expression':{'type','surface','contract','completed','role_order','implicit_self'},'operator':{'type','op'},'computation':{'type','operation'},'cognitive':{'type','operation'}}
     if typ not in fields or not set(piece)<=fields[typ]:raise Gap('native_piece_fields')
     if typ=='action':
         from .grounding_contracts import expression_contract
@@ -80,6 +80,11 @@ def validate_piece(seed, piece):
         name=piece.get('name')
         if not isinstance(name,str) or not name.strip() or name!=name.strip() or len(name)>256:
             raise Gap('native_topic_address_required')
+    elif typ=='value':
+        value=decode(piece.get('value')) if isinstance(piece.get('value'),dict) else piece.get('value')
+        if not isinstance(value,(Number,bool,str)) or isinstance(value,str) and (not value or len(value)>256):
+            raise Gap('native_value_required')
+        piece={**piece,'value':encode(value)}
     elif typ=='property':
         dim=piece.get('dimension')
         if dim not in seed['dimensions'] and dim not in {v[0] for v in seed['properties'].values()}:raise Gap('native_dimension_unknown')
@@ -120,7 +125,8 @@ def validate_piece(seed, piece):
     return piece
 
 def scan(world,text):
-    # Exact lexemes, including Unicode. Punctuation is not silently consumed.
+    # Reviewed native meanings also admit graded surface reconciliation. A
+    # guessed spelling is a query-local candidate, never a durable new binding.
     offset=len(text)-len(text.lstrip());body=text.strip()
     if body[-1:] in {'.','?','!'}:body=body[:-1]
     matches=list(TOKEN.finditer(body));last=0;rows=[];unknown=[]
@@ -128,17 +134,34 @@ def scan(world,text):
     for m in matches:
         if body[last:m.start()].strip():raise Gap('native_punctuation_unowned')
         last=m.end();surface=m.group().casefold();entry=world.native_words.get(surface)
+        reconciliation=None
         if surface in getattr(world,'native_binding_gaps',{}):
             raise Gap('native_binding_unavailable',{'surface':surface,**world.native_binding_gaps[surface]})
         # Introduced entity labels are not lexical category names.
         identities=[r for r,e in world.entities.items() if e.label.casefold()==surface
                     and not e.provisional and world.reference_visible(r)]
+        if entry is None and not identities and surface not in {'(',')'}:
+            from .lexical_reconciliation import rank_labels,MIN_MARGIN
+            labels={}
+            for ref,entity in world.entities.items():
+                if not entity.provisional and world.reference_visible(ref):
+                    labels.setdefault(entity.label.casefold(),[]).append(ref)
+            candidates=rank_labels(surface,set(world.native_words)|set(labels))
+            if candidates and (len(candidates)==1 or candidates[0]['score']-candidates[1]['score']>=MIN_MARGIN):
+                selected=candidates[0];entry=world.native_words.get(selected['target'])
+                identities=labels.get(selected['target'],[])
+                reconciliation={**selected,'candidates':candidates,'revisable':True}
+                if identities:reconciliation['candidate_references']=[encode(ref) for ref in identities]
         if entry and identities:raise Gap('native_lexical_identity_collision',{'surface':surface})
         if surface in {'(',')'}:pieces=[{'type':'delimiter','value':surface}];dep=None
         elif entry:pieces=[entry['piece']];dep=entry['id']
         elif identities:pieces=[{'type':'entity','ref':encode(r)} for r in identities];dep=None
         else:pieces=[];dep=None
         row={'surface':surface,'span':[offset+m.start(),offset+m.end()],'pieces':pieces,'dependency':dep}
+        if reconciliation is not None:
+            row['lexical_resolution']=reconciliation
+            from .lexical_reconciliation import record_selection
+            record_selection(world,{**reconciliation,'category':'native_reference' if identities else 'native_binding'})
         rows.append(row)
         if not pieces:unknown.append(row)
     if body[last:].strip():raise Gap('native_punctuation_unowned')
@@ -214,10 +237,10 @@ def decode_text(world,text,query=False):
                 children.append(Form('past',(node,)) if occ else node)
             return Form(op(parts[0]),tuple(children)),False
         cognitive=piece(parts[0]) if piece(parts[0]).get('type')=='cognitive' else None
-        if cognitive and cognitive['operation']=='know_that':
+        if cognitive and cognitive['operation'] in {'know_that','can_answer','sense_state'}:
             node,occ=operand(parts[1:],'native_cognitive_content')
             content=Form('past',(node,)) if occ else node
-            return atom('know_that',subject=world.self_ref,content=content),False
+            return atom(cognitive['operation'],subject=world.self_ref,content=content),False
         joins=[i for i,p in enumerate(parts) if op(p) in JOINS]
         if joins:
             if len({op(parts[i]) for i in joins})!=1:raise Gap('native_join_ambiguous')
@@ -247,7 +270,7 @@ def decode_text(world,text,query=False):
             return atom(operation,**fields),False
         expressions=[(i,piece(t)) for i,t in enumerate(parts) if piece(t).get('type')=='expression']
         if len(expressions)==1 and all(piece(t).get('type') in
-                {None,'expression','kind','topic','entity','group'} for t in parts):
+                {None,'expression','kind','topic','entity','group','value'} for t in parts):
             from .grounding_contracts import expression_contract,instantiate_contract
             index,p=expressions[0];spec=expression_contract(world.seed,p['surface'])
             if spec is None or spec['id']!=p['contract']:raise Gap('native_expression_contract_unavailable')
@@ -267,6 +290,9 @@ def decode_text(world,text,query=False):
                     meaning,occurrence=operand(t.tokens,'native_expression_content')
                     bindings[role]=Form('past',(meaning,)) if occurrence else meaning
                 elif parameter['type']=='meaning':raise Gap('native_expression_content_boundary')
+                elif parameter['type']=='value':
+                    if value.get('type')!='value':raise Gap('native_expression_value_required')
+                    bindings[role]=decode(value['value'])
                 elif not value:
                     if role=='subject' or not parameter.get('accepts_open') or parameter.get('requires_instance'):
                         raise Gap('native_roles_ungrounded',{'role':role,'surface':str(t)})

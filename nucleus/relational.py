@@ -28,16 +28,28 @@ def descriptor(g,words,text,query=False):
         group=atom('described_group',kind=kind,quantity=Ref(spec['quantity'],'quantity'),distinction=Ref(spec['distinction'],'distinction'))
         return atom('measured_group',group=group,count=Number(amount)) if amount is not None else group
     specs=g.w.seed.get('relational_descriptors',{})
-    chosen=None;prefix=[]
+    chosen=None;prefix=[];lexical=[]
+    from .lexical_reconciliation import rank_labels,MIN_MARGIN,record_selection
     for i in range(min(3,len(low))):
-        spec=specs.get(low[i])
-        if spec and all(x in spec.get('qualifiers',{}) for x in low[:i]):chosen=(i,spec);prefix=low[:i];break
+        candidates=rank_labels(low[i],specs,plurals=g.w.seed.get('plurals'))
+        if not candidates or len(candidates)>1 and candidates[0]['score']-candidates[1]['score']<MIN_MARGIN:continue
+        head=candidates[0];spec=specs[head['target']];qualifiers=[];decisions=[]
+        for word in low[:i]:
+            choices=rank_labels(word,spec.get('qualifiers',{}),plurals=g.w.seed.get('plurals'))
+            if not choices or len(choices)>1 and choices[0]['score']-choices[1]['score']<MIN_MARGIN:break
+            qualifiers.append(choices[0]['target'])
+            decisions.append({**choices[0],'category':'nominal_qualifier','candidates':choices})
+        else:
+            chosen=(i,spec);prefix=qualifiers
+            lexical=[{**head,'category':'relational_noun','candidates':candidates},*decisions]
+            break
     if chosen is None:return None
     i,spec=chosen;tail=words[i+1:];lows=low[i+1:];roles={k:Ref(v['name'],v['sort']) for k,v in spec.get('defaults',{}).items()}
     # A noun can have several valencies (change in X / change of state).
     # The declared separator selects this sense; its head alone does not.
     first=spec['pattern'][0] if spec.get('pattern') else None
     if isinstance(first,list) and (not lows or lows[0] not in first):return None
+    for decision in lexical:record_selection(g.w,decision)
     for qualifier in prefix:
         for k,v in spec['qualifiers'][qualifier].items():roles[k]=Ref(v['name'],v['sort'])
     pattern=spec['pattern'];pos=0
@@ -527,6 +539,17 @@ def classify(world, subject, operand, *, example_frequency=None):
     if isinstance(operand,Ref) and operand.sort=='kind':
         return atom('isa',subject=subject,kind=operand)
     spec=contract(world,operand) or {};rule=spec.get('state_condition')
+    attribute=spec.get('state_attribute')
+    if attribute:
+        roles=dict(operand.roles);bearer=roles.get(attribute['bearer'])
+        from .transitions import state_value
+        from .nominals import owned_head_shape
+        shape=owned_head_shape(world.seed,bearer) if is_pending(bearer) else None
+        if (set(roles)==set(spec['roles']) and report(world,operand)[0] is not False
+                and (isinstance(bearer,Ref) and bearer.sort=='kind' or shape and not shape['blocked'])):
+            value=state_value(world.seed,attribute['dimension'],roles[attribute['value']])
+            return Form('and',(classify(world,subject,bearer),
+                atom('state',subject=subject,dimension=attribute['dimension'],value=value)))
     if isinstance(operand,Atom) and operand.predicate=='restricted':
         roles=dict(operand.roles);bearer=roles.get('subject');body=roles.get('content')
         # Only an explicitly declared intersective relation may be applied.
@@ -543,11 +566,20 @@ def classify(world, subject, operand, *, example_frequency=None):
             return Form('and',(classify(world,subject,bearer),content))
     if rule:
         roles=dict(operand.roles);bearer=roles.get(rule['bearer']);condition=roles.get(rule['role'])
-        # Do not discard an open bearer dependency while rebinding its state.
-        # Independent projection through a partially grounded restriction is
-        # deliberately uncertified, even for an intersective property.
+        # Retain an unknown noun alongside its explicitly intersective
+        # property. Understanding the adjective does not certify the noun's
+        # head, but that missing taxonomy must not discard the known state.
+        # This is only the declared state_condition constructor; arbitrary
+        # restrictive propositions keep their existing stricter boundary.
+        from .nominals import pending_compatibility,owned_head_shape
+        pending_shape=owned_head_shape(world.seed,bearer) if is_pending(bearer) else None
+        partial_bearer=(pending_shape is not None and not pending_shape['blocked']
+            and pending_compatibility(bearer,'entity') is None
+            and isinstance(condition,Atom) and condition.predicate=='state')
+        status=report(world,operand)[0]
         if (set(roles)==set(spec['roles']) and bearer is not None
-                and condition_bearer(condition)==bearer and report(world,operand)[0] is True):
+                and condition_bearer(condition)==bearer
+                and (status is True or partial_bearer and status is not False)):
             def rebind(node):
                 if isinstance(node,Form) and node.op in {'not','and','or'}:
                     return Form(node.op,tuple(rebind(child) for child in node.args))
@@ -716,6 +748,8 @@ def active_gaps(world, at=None):
     from .grounding import digest
     at=world.step if at is None else at
     existing=[g for g in world.gaps if g['step']<=at]
+    from .lexical_reconciliation import source_gaps
+    existing.extend(source_gaps(world,at))
     from .concepts import role_conflicts
     existing.extend(gap for _,gap in role_conflicts(world,at))
     targets={g['detail'].get('target') for g in existing}

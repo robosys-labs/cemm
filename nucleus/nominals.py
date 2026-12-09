@@ -1,7 +1,7 @@
 """Bounded nominal composition: lexical head constraints are not synonymy.
 Unknown modifiers retain a distinct kind and a reviewable head hypothesis.
 """
-from .model import Atom, Number, Ref, atom, encode
+from .model import Atom, Form, Number, Ref, atom, decode, encode
 from .grounding import atoms, digest
 
 
@@ -12,6 +12,142 @@ def kind_domain(seed, kind):
         if k not in found:
             found.add(k);todo.extend(seed['kinds'].get(k,()))
     return found
+
+
+def owned_modifier_rows(world, at=None):
+    """Expose a noun's understood adjectives at its exact source occurrence.
+
+    The whole open nominal remains its identity. Understanding one adjective
+    does not settle the other modifiers, head category or physical referent.
+    Only positive typed roles are visited; a quotation, goal, negation or
+    hypothetical body cannot leak a property into the current world.
+    """
+    from .situations import (active_constituents,descriptive_addresses,
+        active_occurrence_dependencies,scoped_owned_projection)
+    from .transitions import role_types
+    from .lexical_reconciliation import rank_labels,MIN_MARGIN
+    at=world.step if at is None else at
+    if not getattr(world,'active_reading',False):return
+    for source,record in getattr(world,'active_roots',{}).items():
+        seen=set()
+        for address,part,deps,preferred,scope in active_constituents(world,source,record,at=at):
+            for path,node in descriptive_addresses(part,address,links=True,event_scope=True):
+                if not isinstance(node,Atom):continue
+                spec=world.seed['frames'].get(node.predicate) or world.seed.get('relations',{}).get(node.predicate,{})
+                types=role_types(spec) if spec else {}
+                if node.predicate in {'state','isa'}:types={**types,'subject':'entity'}
+                for role,value in node.roles:
+                    if (types.get(role) in {None,'meaning','reference'} or
+                            types[role].startswith('sort:')):
+                        continue
+                    introduction=()
+                    if is_pending(value):
+                        fields=dict(value.roles);identity=fields.get('identity')
+                        if not isinstance(identity,Ref) or pending_compatibility(value,'entity') is not None:continue
+                        label=identity.name
+                    elif isinstance(value,Ref) and value in world.entities:
+                        entity=world.entities[value];trace=world.traces.get(entity.introduction)
+                        if (not entity.provisional or entity.declared_kind is None or trace is None
+                                or trace.input_id!=source or trace.step>at):continue
+                        identity=value;label=entity.declared_kind;introduction=(entity.introduction,)
+                    else:continue
+                    words=label.split()
+                    if (len(words)<2 or any(w in world.seed.get('non_head_modifiers',())
+                            or w.startswith(('non-','pseudo-')) for w in words)):
+                        continue
+                    occurrence=(*path,role)
+                    checked=active_occurrence_dependencies(world,source,record,occurrence,deps,at)
+                    if checked is None:continue
+                    dependencies,_=checked;dependencies=tuple(dict.fromkeys((*dependencies,*introduction)))
+                    # An initial adjective binds its own whole-noun bearer.
+                    # Stop at the first unknown modifier instead of searching
+                    # arbitrary compound interiors for property-like words.
+                    for word in words[:-1]:
+                        choices=rank_labels(word,world.seed['properties'],plurals=world.seed.get('plurals'))
+                        if not choices or len(choices)>1 and choices[0]['score']-choices[1]['score']<MIN_MARGIN:break
+                        selected=choices[0]
+                        dimension,raw=world.seed['properties'][selected['target']]
+                        value=decode(raw) if isinstance(raw,dict) else True
+                        candidate=atom('state',subject=identity,dimension=dimension,value=value)
+                        if raw is False:candidate=Form('not',(candidate,))
+                        lesson=getattr(world,'property_lessons',{}).get(selected['target'])
+                        key=(candidate,occurrence)
+                        if key in seen:continue
+                        seen.add(key)
+                        owner={'source':source,'address':list(occurrence),'trace':record['trace'],
+                            'reference_preferred':True,'nominal_modifier':{
+                                'whole':encode(identity),'declared_label':label,'surface':word,'property':selected['target'],
+                                'lexical':selected,'head_grounded':False},
+                            'lexical_reconciliation':[{**selected,'category':'property',
+                                'role_conditioned':True}] if selected['approximate'] else [],
+                            'lexical_refs':(lesson['id'],) if lesson else ()}
+                        if scope is not None:candidate=atom('described_part',content=candidate,context=scope[1])
+                        candidate=scoped_owned_projection(world,candidate,owner)
+                        yield candidate,dependencies,'active_owned_nominal_modifier',owner
+
+
+def owned_individual_rows(world, at=None):
+    """Retain an introduced participant's explicit whole-noun description.
+
+    An unfamiliar noun can introduce a discourse participant without proving
+    its physical type. Its exact declared category nevertheless belongs to
+    that positive source occurrence. Project it with the source's existing
+    guards and scope; do not put it into the independent type graph or infer
+    a compound's head. Frame role expectations are never used as categories.
+    """
+    from .situations import (active_constituents, descriptive_addresses,
+                             scoped_owned_projection, active_occurrence_dependencies)
+    from .transitions import role_types
+    at=world.step if at is None else at
+    if not getattr(world,'active_reading',False):return
+
+    def participants(node,address,depth=0):
+        if depth>16 or not isinstance(node,Atom):return
+        # These envelopes own content rather than assert its participants.
+        if node.predicate in {'unresolved_fragment','quotation','definition','intended',
+                              'described','described_part','inquiry'}:return
+        spec=world.seed['frames'].get(node.predicate) or world.seed.get('relations',{}).get(node.predicate,{})
+        types=role_types(spec) if spec else {}
+        for role,value in node.roles:
+            path=(*address,role)
+            if isinstance(value,Ref) and value.sort=='entity':
+                yield path,value
+            elif (isinstance(value,Atom) and types.get(role) not in {None,'meaning','reference'}
+                    and not types[role].startswith('sort:')):
+                yield from participants(value,path,depth+1)
+
+    introduced_by_source={}
+    for ref,entity in world.entities.items():
+        trace=world.traces.get(entity.introduction)
+        if (entity.provisional and entity.declared_kind is not None
+                and trace is not None and trace.step<=at):
+            introduced_by_source.setdefault(trace.input_id,{})[ref]=entity
+    for source,record in getattr(world,'active_roots',{}).items():
+        introduced=introduced_by_source.get(source,{})
+        if not introduced:continue
+        emitted=set()
+        for address,part,deps,preferred,scope in active_constituents(world,source,record,at=at):
+            for path,component in descriptive_addresses(part,address,links=True,event_scope=True):
+                for occurrence,ref in participants(component,path):
+                    entity=introduced.get(ref)
+                    if entity is None or (ref,occurrence) in emitted:continue
+                    checked=active_occurrence_dependencies(world,source,record,occurrence,deps,at)
+                    if checked is None:continue
+                    dependencies,_=checked;emitted.add((ref,occurrence))
+                    category=Ref(entity.declared_kind,'kind')
+                    node=atom('isa',subject=ref,kind=category)
+                    ownership={'source':source,'address':list(occurrence),'trace':record['trace'],
+                        'reference_preferred':True,
+                        'declared_nominal':{'entity':encode(ref),'kind':encode(category),
+                            'introduction':entity.introduction,'surface':entity.label,
+                            'grounded_instance':False}}
+                    if scope is not None:
+                        node=atom('described_part',content=node,context=scope[1])
+                    # Apply temporal ownership before category closure too:
+                    # a past noun description cannot supply a current edge.
+                    node=scoped_owned_projection(world,node,ownership)
+                    yield node,tuple(dict.fromkeys((*dependencies,entity.introduction))),\
+                        'active_owned_individual_nominal',ownership
 
 
 def shape(seed, label):
@@ -35,6 +171,45 @@ def shape(seed, label):
                 'licensed':not blocked and all(w in rules for w in modifiers),
                 'domain_mismatches':mismatches,'blocked':blocked}
     return None
+
+
+def owned_head_shape(seed, nominal):
+    """The syntactic head candidate of one retained nominal occurrence.
+
+    Unfamiliar heads are allowed only for an already constructed pending
+    operand. This supplies a conditional interpretation, never a seed kind
+    or an independently asserted taxonomy edge.
+    """
+    if not is_pending(nominal) or pending_compatibility(nominal,'entity') is not None:return None
+    fields=dict(nominal.roles);label=fields['identity'].name
+    spec=shape(seed,label)
+    if spec is not None:return spec
+    words=label.split();head=fields['head'].name
+    if (not 2<=len(words)<=8 or words[-1]!=head or
+            any(not all(p.isalpha() for p in w.split('-')) for w in words)):
+        return None
+    from .language import FUNCTION_WORDS,BE,HAVE,AUX,PRONOUN,ARTICLE
+    if any(w in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN|ARTICLE for w in words):return None
+    modifiers=words[:-1]
+    blocked=any(w in seed.get('non_head_modifiers',()) or w.startswith(('non-','pseudo-')) for w in modifiers)
+    return {'compound':label,'head':head,'modifiers':modifiers,
+            'modifier_roles':[None]*len(modifiers),'licensed':False,
+            'blocked':blocked,'head_unimplemented':True}
+
+
+def retained_category_head(world, surface):
+    """Use retained grammatical category slots to recognize a query noun."""
+    from .lexical_reconciliation import rank_labels,MIN_MARGIN,record_selection
+    labels=set()
+    for record in getattr(world,'active_roots',{}).values():
+        for node in atoms(record.get('root')):
+            if node.predicate!='isa':continue
+            spec=owned_head_shape(world.seed,dict(node.roles).get('kind'))
+            if spec and not spec['blocked']:labels.add(spec['head'])
+    candidates=rank_labels(surface,labels,plurals=world.seed.get('plurals'))
+    if not candidates or len(candidates)>1 and candidates[0]['score']-candidates[1]['score']<MIN_MARGIN:return False
+    record_selection(world,{**candidates[0],'category':'category_head','candidates':candidates})
+    return True
 
 
 def licensed_head_suffixes(seed, label):
@@ -142,7 +317,24 @@ def pending(world, label, words, expected='entity'):
     the candidate head nor the role's expected category is asserted here.
     Reviewed lexical or explicit source classification can settle the head.
     """
+    from .language import ARTICLE,BE,HAVE,AUX,PRONOUN,FUNCTION_WORDS
+    parts=label.split()
+    reserved=ARTICLE|BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|set(world.seed['modal_forms'])
+    forbidden=(set(world.forms)-set(world.seed['kinds'])-set(world.seed['properties'])
+               -set(world.seed.get('nominal_modifiers',{})))|set(world.seed['numbers'])
+    # This lexical scope guard applies even with a familiar final noun. A
+    # clause cannot become a nominal merely because it ends in "water".
+    if (not 2<=len(parts)<=8 or any(word in reserved|forbidden
+            or not all(part.isalpha() for part in word.split('-')) for word in parts)):
+        return None
     spec=shape(world.seed,label)
+    if spec is None and getattr(world,'active_reading',False):
+        # The surrounding native role supplies a noun-phrase boundary. An
+        # unfamiliar head is still an operand; its modifiers, taxonomy and
+        # expected type remain obligations instead of prerequisites to use.
+        if label in world.seed['kinds']:return None
+        spec={'compound':label,'head':parts[-1],'modifiers':parts[:-1],
+              'modifier_roles':[None]*(len(parts)-1),'licensed':False,'blocked':False}
     if not spec or spec['licensed'] or specialization(world,label) or grounded_head(world,{'reason':'unresolved_nominal_modifier','detail':spec}):return None
     words=tuple(words)
     surface=' '.join(str(word) for word in words) or label

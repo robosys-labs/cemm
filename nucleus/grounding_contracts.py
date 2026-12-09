@@ -65,7 +65,7 @@ def _mode(world, node):
             return cognitive.mode
         frame = world.seed.get('frames', {}).get(node.predicate)
         if frame and any(frame.get(key) for key in
-                         ('effects', 'may_change', 'state_complement', 'property_effect')):
+                         ('effects', 'may_change', 'state_complement', 'property_effect', 'state_delta')):
             return 'model_state' if frame.get('stative') else 'model_event'
         return 'describe'
     if isinstance(node, Form):
@@ -139,9 +139,16 @@ def compile_contract(world, template, parameters=None, dependencies=()):
         if frame and frame.get('derived_expression'):
             raise Gap('grounding_expression_unexpanded_carrier')
         contract = frame or relation or {}
+        if frame and frame.get('state_delta'):
+            from .transitions import validate_delta
+            bearer,condition=frame['state_delta']
+            # A meaning parameter is checked when the call supplies it; a
+            # concrete payload is validated while compiling the composition.
+            if not isinstance(roles[condition],Var):
+                validate_delta(world.seed,roles[condition],roles[bearer],allow_variables=True)
         domains = role_types(frame) if frame else contract.get('roles', {})
         effects = frame and any(frame.get(key) for key in
-                                ('effects', 'may_change', 'state_complement', 'property_effect'))
+                                ('effects', 'may_change', 'state_complement', 'property_effect', 'state_delta'))
         instances = {value for _, value in occurrence_bearers(roles, frame)} if effects else set()
         modes.add(_mode(world, node))
         for role, value in node.roles:

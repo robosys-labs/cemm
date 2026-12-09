@@ -9,6 +9,7 @@ from .world import Gap
 
 
 TOPIC_OPERATIONS = frozenset(('know', 'learn'))
+CONTENT_OPERATIONS = frozenset(('can_answer', 'sense_state'))
 
 
 def topic(g, words, text, *, query=True):
@@ -119,7 +120,7 @@ def proposition(g, words, text):
 def predicate(g, subject, head, tail, text, *, query=False):
     """The verb's native binding selects a topic or proposition operation."""
     operation = g.w.forms.get(head)
-    if operation not in TOPIC_OPERATIONS:
+    if operation not in TOPIC_OPERATIONS | CONTENT_OPERATIONS:
         return None
     if not tail:
         raise Gap('cognitive_target_missing')
@@ -129,7 +130,10 @@ def predicate(g, subject, head, tail, text, *, query=False):
     if query and low[-1:] == ['now']:
         tail = tail[:-1]
         low = low[:-1]
-    if low[:1] == ['that']:
+    if operation in CONTENT_OPERATIONS:
+        body=tail[1:] if low[:1] in (['that'],['whether']) else tail
+        node=atom(operation,subject=subject,content=proposition(g,body,text))
+    elif low[:1] == ['that']:
         if operation != 'know':
             raise Gap('cognitive_proposition_operation_unavailable')
         node = atom('know_that', subject=subject,
@@ -140,7 +144,7 @@ def predicate(g, subject, head, tail, text, *, query=False):
     g.w.check_frame(node)
     if head in g.w.learned_forms:
         g.w.interpretation_refs.append(g.w.learned_forms[head])
-    if operation == 'know' and (head in g.w.seed['completed_forms']
+    if operation in ({'know'} | CONTENT_OPERATIONS) and (head in g.w.seed['completed_forms']
                                 or query and getattr(g.w, 'past_query', False)):
         return Form('past', (node,))
     return node
@@ -149,14 +153,48 @@ def predicate(g, subject, head, tail, text, *, query=False):
 def question(g, words, text):
     """Select contents of knowledge, preserving the ordinary agent resolver."""
     low = [word.lower() for word in words]
+    if low[:1]==['can']:
+        # This construction supplies an explicit task, unlike broad modal
+        # capability over a topic. The ordinary question compiler still owns
+        # the inner sentence, including its WH variables and reference domain.
+        positions=[index for index in range(2,len(words)) if low[index]=='answer']
+        choices=[]
+        for index in positions:
+            body=words[index+1:]
+            if body and body[0].lower() in {'whether','if'}:body=body[1:]
+            if not body:continue
+            trial=g.w.fork();trial.descriptive_scope=True;trial.inquiry_scope=True
+            gg=type(g)(trial)
+            try:
+                subject=gg.np(words[1:index],text,query=True,allow_new=False)
+                content,completed=gg._decode_words(body,text,True)
+                if set(trial.entities)!=set(g.w.entities):raise Gap('cognitive_proposition_witness')
+                if completed:content=Form('past',(content,))
+                node=atom('can_answer',subject=subject,content=content)
+                trial.check_frame(node);choices.append((node,trial))
+            except Gap:
+                continue
+        if choices:
+            if len({node for node,_ in choices})!=1:raise Gap('cognitive_question_ambiguous')
+            node,trial=choices[0]
+            g.w.interpretation_refs.extend(ref for ref in trial.interpretation_refs
+                                          if ref not in g.w.interpretation_refs)
+            return node,False
     if len(low) < 4 or low[0] != 'what' or low[1] not in {'do', 'does', 'did'}:
         return None
     choices = []
     for index in range(3, len(words)):
-        if g.w.forms.get(low[index]) != 'know':
+        surface = low[index]
+        lexical = None
+        if surface not in g.w.forms:
+            from .lexical_reconciliation import select_form
+            lexical = select_form(g.w, surface, category='action', record=False)
+            if lexical is not None:
+                surface = lexical['target']
+        if g.w.forms.get(surface) != 'know':
             continue
         from .grounding_contracts import expression_contract
-        if expression_contract(g.w.seed, low[index]) is not None:
+        if expression_contract(g.w.seed, surface) is not None:
             # A composition is not an alias for the carrier frame. Turning
             # it directly into a primitive selector would lose its operands
             # or conditions; unsupported selector lifting stays unresolved.
@@ -177,8 +215,11 @@ def question(g, words, text):
             else:
                 node = atom('know', subject=subject, object=Var('answer', 'any'))
             gg.w.check_frame(node)
-            if low[index] in trial.learned_forms:
-                trial.interpretation_refs.append(trial.learned_forms[low[index]])
+            if surface in trial.learned_forms:
+                trial.interpretation_refs.append(trial.learned_forms[surface])
+            if lexical is not None:
+                from .lexical_reconciliation import record_selection
+                record_selection(trial, lexical)
             if low[1] == 'did':
                 node = Form('past', (node,))
             choices.append((node, trial))

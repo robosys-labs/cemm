@@ -158,7 +158,7 @@ def attested_nominal_inflections(world, ref, *, exclude_source=None, at=None):
 
 @concept_reader
 def constituent_attestation(world, label, at=None):
-    """A previously seen constituent can be an independently defined label.
+    """An owned whole label or constituent can be independently classified.
 
     This is source-local identity evidence only, not a category assertion or
     a general license to interpret the modifier as a noun. Use it only when
@@ -175,12 +175,11 @@ def constituent_attestation(world, label, at=None):
             if not record or record.get('occurrence'):continue
             trace=record.get('trace');root=record.get('root')
             if trace not in world.traces or world.traces[trace].step>at:continue
-            if not (isinstance(root,Atom) and root.predicate=='unresolved_fragment'
-                    and dict(root.roles).get('reason')=='native_clause_alternatives'):continue
             # An independently explicit classification may name a complete
-            # constituent from any source-owned parse alternative. It is new
-            # evidence that can revise that choice, not a reference licensed
-            # by the current winner or a union of its propositions.
+            # typed operand even when its earlier relationship remains open.
+            # It can also define a constituent from a source-owned parse
+            # alternative. This names the retained handle, not its guessed
+            # head, and asserts none of that source's propositions.
             if any(ref.name==label for ref,*_ in concept_source_occurrences(world,record)):
                 return trace
     for tr,root in reversed(list(retained_sources(world,at))):
@@ -1681,20 +1680,26 @@ def action_model_profile(world, surface):
 
 
 def related_action_forms(left,right,*,extended=False):
-    """Conservative regular morphology hypothesis, never a lexical lesson."""
+    """Graded lexical relatedness proposes a sense; it installs no lesson."""
     from .acquisition import regular_forms
     if left==right:return 'exact_surface'
     def bases(word):
         possible={word,word[:-1],word[:-2],word[:-3]+'y'}
         return {b for b in possible if b and b.isalpha() and word in {f for f,_ in regular_forms(b)}}
     regular=bases(left)&bases(right)
-    if not extended:return 'regular_form_candidate' if len(regular)==1 else None
+    if len(regular)==1:return 'regular_form_candidate'
     # More permissive inflection *hypotheses*, never lexical aliases. Do
     # not extend the reviewed regular_forms() acquisition contract, and do
     # not select one shared base when several are possible.
-    from .operation_roles import surface_bases
-    matches=surface_bases(left)&surface_bases(right)
-    return ('regular_form_candidate' if matches==regular else 'inflection_candidate') if len(matches)==1 else None
+    if extended:
+        from .operation_roles import surface_bases
+        matches=surface_bases(left)&surface_bases(right)
+        if len(matches)==1:return 'inflection_candidate'
+    from .lexical_reconciliation import rank_labels
+    candidates=rank_labels(left,[right],limit=1,verbs=True)
+    if not candidates:return None
+    return ('spelling_form_candidate' if candidates[0]['approximate']
+            else 'regular_form_candidate')
 
 
 def behavior_comparisons(world,surface,*,rules=None):
@@ -2342,9 +2347,23 @@ def owned_concept_occurrences(world, node, address=(), *, limit=256):
             if value.sort=='kind':yield value,path
             return
         if isinstance(value,Form):
+            # Historical descriptions still name their participants. This
+            # index exports identity addresses, never the property's truth
+            # or current state; projections keep the original past wrapper.
+            if proposition and value.op=='past' and value.var is None:
+                for i,child in enumerate(value.args):
+                    yield from walk(child,(*path,i),depth+1,proposition=True)
+                return
             # An explicit universal names its domain, not a witness.
             if proposition and value.op=='forall' and isinstance(value.domain,Ref) and value.domain.sort=='kind':
                 yield value.domain,(*path,'domain')
+                return
+            if proposition and value.op=='exists':
+                # Fixed conceptual participants remain referable when a
+                # different role is existentially bound. The recursive
+                # walker exports only Ref/pending identities, never the
+                # bound Var or its domain as an individual witness.
+                yield from walk(value.args[0],(*path,0),depth+1,proposition=True)
                 return
             # No reference export from nonfactive scope or bound witnesses.
             if proposition and value.op=='and' and value.var is None:
@@ -2372,6 +2391,11 @@ def owned_concept_occurrences(world, node, address=(), *, limit=256):
             # Relative descriptions can introduce a named concept, not a
             # free-standing assertion about it. Block arbitrary logical scope.
             yield from walk(fields.get('content'),(*path,'content'),depth+1,proposition=True)
+            return
+        if pred=='marked_argument':
+            # Its marker already delimits a participant operand. Naming the
+            # operand does not settle the open action or assert its relation.
+            yield from walk(fields.get('value'),(*path,'value'),depth+1)
             return
         if pred=='collection':
             content=fields.get('content')
@@ -2401,7 +2425,7 @@ def owned_concept_occurrences(world, node, address=(), *, limit=256):
             # An explicit classification names its category as well as its
             # subject. Keep that exact kind identity; the enclosing positive
             # ownership walk still blocks modal, negative and bound content.
-            roles=('subject','kind') if pred=='isa' else ('subject','object')
+            roles=('subject','kind') if pred=='isa' else ('subject','object','patient','attachment') if pred=='unresolved_action' else ('subject','object')
             for role in roles:
                 if role in fields:yield from walk(fields[role],(*path,role),depth+1)
     if not free_vars(node):yield from walk(node,address,0,proposition=True)
@@ -2434,13 +2458,20 @@ def concept_source_occurrences(world, record):
     def identity(value):
         if is_pending(value):value=dict(value.roles).get('identity')
         return value if isinstance(value,Ref) and value.sort=='kind' else None
-    for reason in ('descriptive_context_open','concept_reference_open','native_nominal_preference','native_search_pending'):
+    for reason in ('descriptive_context_open','concept_reference_open','native_nominal_preference','native_search_pending','event_voice_open'):
         if isinstance(root,Atom) and root.predicate=='unresolved_fragment' and dict(root.roles).get('reason')==reason:
             root=dict(root.roles)['content'];prefix=(*prefix,'content')
     matrix=identity(controlled_subject(root));rows={}
-    for address,part in descriptive_addresses(root,prefix):
+    # Factive link components retain actual conceptual operands as well as
+    # standalone clauses. The shared walker follows purpose/before only into
+    # their main clause, and never exports quoted, modal or conditional bodies.
+    for address,part in descriptive_addresses(root,prefix,links=True,event_scope=True):
         if isinstance(part,Form) and part.op=='forall' and isinstance(part.domain,Ref) and part.domain.sort=='kind':
             rows.setdefault(part.domain,(part.domain,(*address,'domain'),True,False))
+        if isinstance(part,Form) and part.op=='exists':
+            for ref,path in owned_concept_occurrences(world,part,address):
+                rows.setdefault(ref,(ref,path,True,ref==matrix))
+            continue
         if not isinstance(part,Atom) or free_vars(part):continue
         occurrences=[]
         for role,value in part.roles:
@@ -2457,7 +2488,7 @@ def concept_source_occurrences(world, record):
 
 
 @nominal_reader
-def active_concept_reference(grounder, words, expected, *, subject=False, generic=False):
+def active_concept_reference(grounder, words, expected, *, subject=False, generic=False, query=False):
     """Source-owned conceptual anaphora, independent of taxonomy closure.
 
     Read the existing active native roots, not the union of their nested
@@ -2477,7 +2508,7 @@ def active_concept_reference(grounder, words, expected, *, subject=False, generi
     if not low or len(low)>8 or low[0] in {'a','an'}:return None
     if (getattr(w,'conditional_participants',()) or getattr(w,'descriptive_scope',False)
             or getattr(w,'functional_scope',False) or getattr(w,'instructional_scope',False)
-            or getattr(w,'inquiry_scope',False) or w.bound_refs):return None
+            or getattr(w,'inquiry_scope',False) and not query or w.bound_refs):return None
     plural_pronoun=low in (['they'],['them'])
     # A document boundary ends discourse, not the identity of a previously
     # named concept. Pronouns and descriptive heads use the local episode;
@@ -2488,7 +2519,10 @@ def active_concept_reference(grounder, words, expected, *, subject=False, generi
     # Reconsideration uses current type/branch evidence, but references remain
     # bounded by the source's original discourse horizon. A later identity is
     # never a newly invented antecedent for an earlier pronoun.
-    horizon=getattr(w,'active_reference_horizon',w.step)
+    # A source under construction can only refer backwards. A query reads
+    # the complete current snapshot, including a source at the current step.
+    # Explicit historical/reconsideration horizons retain their own bound.
+    horizon=getattr(w,'active_reference_horizon',w.step+(1 if query else 0))
     records=[(uid,rec) for uid,rec in getattr(w,'active_roots',{}).items()
              if rec.get('trace') in w.traces and episode_start<w.traces[rec['trace']].step<horizon][-8:]
     # The established singular topic path remains unchanged except when it
@@ -2523,8 +2557,18 @@ def active_concept_reference(grounder, words, expected, *, subject=False, generi
     # recency window. Only matching identities are read from older sources;
     # this is not an exhaustive category or pronoun search.
     older=set()
+    retrieval_labels=set(labels)
     if not pronoun_reference and attention is not None:
-        for name in sorted(labels):
+        if query and determiner=='the':
+            # A source document boundary ends pronoun continuity, but an
+            # explicit descriptor can still retrieve its owned compound.
+            # Keep the finite actual candidates; suffix evidence selects no
+            # identity here and the ordinary resolver checks every guard.
+            suffixes=[name for name in attention.concept_index
+                      if any(name.endswith(' '+target) for target in labels)]
+            if len(suffixes)>128:raise Gap('concept_reference_budget',{'resolution_status':'exhausted','limit':128})
+            retrieval_labels.update(suffixes)
+        for name in sorted(retrieval_labels):
             eligible=[uid for uid in attention.concept_index.get(name,())
                       if uid in w.active_roots and w.active_roots[uid].get('trace') in w.traces
                       and w.traces[w.active_roots[uid]['trace']].step<horizon]
@@ -2597,7 +2641,7 @@ def active_concept_reference(grounder, words, expected, *, subject=False, generi
             # A new explicitly named subject is independent source evidence;
             # do not require the earlier guessed clause to validate it.
             if (clause_choice or nominal_preference) and not pronoun_reference and not determiner:continue
-            if uid in older and ref.name not in labels and ref not in classified_refs:continue
+            if uid in older and ref.name not in retrieval_labels and ref not in classified_refs:continue
             if w.compatibility(ref,expected) is False:continue
             if (ref not in rows or classified and not rows[ref].get('classified_subject')
                     or (not pronoun_reference and not determiner and ref.name in labels
@@ -2663,10 +2707,16 @@ def active_concept_reference(grounder, words, expected, *, subject=False, generi
             for ref,row in rows.items():
                 status,_=kind_evidence(w,ref,target,w.step)
                 spec=shape(w.seed,ref.name)
+                ref_words=ref.name.split()
+                normalized=' '.join((*ref_words[:-1],grounder.singular(ref_words[-1])))
+                suffix=(query and determiner=='the' and normalized.endswith(' '+target)
+                        and not any(token in w.seed.get('non_head_modifiers',()) or token.startswith(('non-','pseudo-'))
+                                    for token in ref_words[:-len(target.split())]))
                 head_match=((determiner in {'these','those','this','that'} or determiner=='the' and row['nested']) and len(ref.name.split())>1 and grounder.singular(ref.name.split()[-1])==target
                             and (spec is None or not spec['blocked']))
-                if (status is True or head_match and status is not False) and not _concept_reference_denied(w,ref,target):
-                    candidates.append((ref,row,'independent_type' if status is True else 'descriptive_head_hypothesis'))
+                if (status is True or (head_match or suffix) and status is not False) and not _concept_reference_denied(w,ref,target):
+                    candidates.append((ref,row,'independent_type' if status is True else
+                                       'owned_description_reference' if suffix else 'descriptive_head_hypothesis'))
         if not generic:
             # A definite NP denotes an individual. A category reached by
             # classification or type inference is a referent only under an
@@ -2677,6 +2727,17 @@ def active_concept_reference(grounder, words, expected, *, subject=False, generi
             candidates=[c for c in candidates
                         if c[0].sort!='kind' or c[2] not in inferred]
         if not candidates:return None
+        if query and any(basis=='owned_description_reference' for _,_,basis in candidates):
+            if len(candidates)>1:
+                raise Gap('concept_reference_ambiguous',{'resolution_status':'ambiguous',
+                    'candidates':[encode(ref) for ref,_,_ in candidates],
+                    'candidate_sources':[{'candidate':encode(ref),'source':row['source'],
+                                          'address':row['address'],'trace':row['trace']}
+                                         for ref,row,_ in candidates]})
+            from .lexical_reconciliation import record_selection
+            record_selection(w,{'source':label,'target':candidates[0][0].name,'category':'kind',
+                                'basis':'owned_description_reference','approximate':True,
+                                'source_trace':candidates[0][1]['trace']})
         # Without an explicit local focus, several plausible plural
         # antecedents do not establish a unique referent or a collective.
         # A plural definite NP over several classified subjects is the same
@@ -2862,12 +2923,28 @@ def active_symbolic_question(g,words,text):
                 subject=nominal(words[offset:i],roles['subject'])
                 # Surface-form similarity alone is not enough to choose a
                 # different participant's homonymous native action.
-                if subject!=roles['subject']:continue
+                retained_subject=roles['subject']
+                from .nominals import is_pending
+                if is_pending(retained_subject):
+                    identity=dict(retained_subject.roles)['identity']
+                    parsed_identity=dict(subject.roles).get('identity') if is_pending(subject) else subject
+                    if parsed_identity!=identity:continue
+                    # Select the original nominal occurrence, including its
+                    # open modifier/type obligations and source positions.
+                    # Merely naming it cannot certify its unknown head.
+                    subject=retained_subject
+                elif _owned_operand_key(subject)!=_owned_operand_key(retained_subject):continue
                 tail=words[i+1:];parsed_object=None
                 if tail:
                     guard=target.get('context_guard')
                     address=target.get('role_addresses',{}).get('subject',())
-                    owner=native_at(guard,tuple(address[:-1])) if guard is not None and address else None
+                    try:
+                        owner=native_at(guard,tuple(address[:-1])) if guard is not None and address else None
+                    except (KeyError,IndexError,TypeError,AttributeError):
+                        # A role path is meaningful only relative to its
+                        # recorded owner. Do not substitute another context
+                        # when a retained nested guard has a different root.
+                        continue
                     attachment=dict(owner.roles).get('attachment') if isinstance(owner,Atom) else None
                     if wh or attachment is not None:
                         # Fixed marked operands select an existing owned
@@ -2918,6 +2995,7 @@ def active_passive_question(g,words,text):
     from .reasoning import semantic_key,free_vars
     from .reading import event_marked_arguments,event_marker_inventory,split_event_frequency
     from .nominals import pending_semantic_roles
+    from .lexical_reconciliation import rank_labels,record_selection
     from .world import Gap
     w=g.w;attention=getattr(w,'active_attention',None)
     low=[word.lower() for word in words]
@@ -2925,7 +3003,14 @@ def active_passive_question(g,words,text):
     if (not getattr(w,'active_reading',False) or w.chronological or attention is None
             or len(low)<3):return None
     wh=low[0] in {'who','what'}
-    if wh and low[1] not in be or not wh and low[0] not in be:return None
+    # An active subject question and an explicit passive BY question select
+    # the same grammatical participant. Preserve the owned passive carrier:
+    # this does not implement the unfamiliar verb, assert an active event or
+    # equate BY with another marker. Method operands are excluded below.
+    active_subject=wh and low[1] not in be|{'do','does','did','can','may','will','would','should','must'}
+    active_polar=not wh and low[0] in {'do','does','did'}
+    active_voice=active_subject or active_polar
+    if not active_voice and (wh and low[1] not in be or not wh and low[0] not in be):return None
     markers=event_marker_inventory(g)
     def query_operand(value,path=()):
         if isinstance(value,Atom):
@@ -2967,8 +3052,18 @@ def active_passive_question(g,words,text):
             return ('form',value.op,tuple(question_key(child) for child in value.args),
                     value.var,question_key(value.domain))
         return value
+    def lexical_link(word,surface):
+        link=related_action_forms(word,surface,extended=True)
+        if link is None:return None
+        rows=rank_labels(word,[surface],verbs=True)
+        return {**(rows[0] if rows else {'source':word,'target':surface,
+                'basis':link,'approximate':link not in {'exact_surface','regular_form_candidate'}}),
+                'category':'action','role_conditioned':True}
     current=getattr(w,'active_open_context',None);matches={};visited=0
-    question_past=(low[1] if wh else low[0]) in {'was','were'}
+    question_past=((low[1] in w.seed.get('completed_forms',()) or
+                    len(low[1])>4 and low[1].endswith('ed')) if active_subject else
+                   low[0]=='did' if active_polar else
+                   (low[1] if wh else low[0]) in {'was','were'})
     for key in attention.action_keys:
         target=attention.targets[key]
         scope=target.get('scope')
@@ -2980,22 +3075,32 @@ def active_passive_question(g,words,text):
         # Tense is part of the question's meaning. A present question does not
         # select a past occurrence, and a past question does not invent one.
         if source_is_past(key[0],key[1])!=question_past:continue
-        role='patient';chunk=[];subject_words=None;requested_marker=None
-        if wh:
-            if len(low)>=4 and low[2]==surface and low[3] in markers:
-                role='patient';chunk=words[3:];requested_marker=low[3]
-            elif len(low)>=4 and low[-2]==surface and low[-1] in markers:
-                role='attachment';chunk=words[2:-2];requested_marker=low[-1]
-            elif low[2]==surface:
-                role='patient';chunk=words[3:]
-            else:continue
+        shapes=[]
+        if active_subject:
+            lexical=lexical_link(low[1],surface)
+            if lexical is not None:
+                shapes.append(('attachment',words[2:],None,'by',lexical))
+        elif active_polar:
+            for index in range(2,len(low)-1):
+                lexical=lexical_link(low[index],surface)
+                if lexical is not None:
+                    shapes.append(('attachment',words[index+1:],words[1:index],'by',lexical))
+        elif wh:
+            lexical=lexical_link(low[2],surface)
+            if lexical is not None:
+                shapes.append(('patient',words[3:],None,
+                               low[3] if len(low)>=4 and low[3] in markers else None,lexical))
+            if len(low)>=4 and low[-1] in markers:
+                lexical=lexical_link(low[-2],surface)
+                if lexical is not None:shapes.append(('attachment',words[2:-2],None,low[-1],lexical))
         else:
-            index=next((i for i in range(2,len(low)) if low[i]==surface),None)
-            if index is None:continue
-            subject_words=words[1:index]
-            if not subject_words:continue
-            chunk=words[index+1:]
-        if role=='attachment' and not chunk:continue
+            # A similar word inside the patient noun is only a boundary
+            # proposal. Try every related position through the owned roles;
+            # never let the first spelling candidate hide the actual verb.
+            for index in range(2,len(low)):
+                lexical=lexical_link(low[index],surface)
+                if lexical is not None:shapes.append(('patient',words[index+1:],words[1:index],None,lexical))
+        if not shapes:continue
         if not attention._source_current(w,*key):continue
         visited+=1
         if visited>128:raise Gap('symbolic_question_budget',{'resolution_status':'exhausted'})
@@ -3011,58 +3116,97 @@ def active_passive_question(g,words,text):
         if retained_attachment is not None and (
                 not isinstance(retained_attachment,Atom)
                 or retained_attachment.predicate!='marked_argument'):continue
-        if requested_marker is not None:
-            # The requested marker is a constraint, not a hint. A retained
-            # TO operand never answers a BY question.
-            marker=(dict(retained_attachment.roles).get('marker')
-                    if isinstance(retained_attachment,Atom) else None)
-            if marker!=requested_marker:continue
-        trial=w.fork();gg=type(g)(trial)
-        try:
-            if not wh:
-                subject=gg.np(subject_words,text,query=True,allow_new=False)
-                if _owned_operand_key(subject)!=_owned_operand_key(retained_patient):continue
-            if chunk:
-                if role=='attachment':
-                    conceptual=not isinstance(retained_patient,Ref) or retained_patient.sort=='kind'
-                    parsed=gg.np(chunk,text,query=True,concept=conceptual,as_kind=conceptual,allow_new=False,allow_label=True)
-                    if free_vars(parsed) or question_key(parsed)!=question_key(retained_patient):continue
-                else:
-                    split=split_event_frequency(gg,chunk)
-                    rest=chunk
-                    if split is not None and split[0]==0:
-                        retained=retained_modifier(target)
-                        if retained is None or question_key(split[1])!=question_key(retained):continue
-                        rest=chunk[1:]
-                    if rest:
-                        marked=event_marked_arguments(gg,rest,text)
-                        if set(marked)!={'attachment'}:continue
-                        if retained_attachment is None or question_key(marked['attachment'])!=question_key(retained_attachment):continue
-        except Gap:continue
-        fields=dict(roles)
-        if role=='patient':
-            fields['patient']=Var('answer','any') if wh else retained_patient
-        else:
-            # Keep the requested marker in the query. The value is the only
-            # selected part; the retained marker is not silently reused.
-            fields['attachment']=atom('marked_argument',marker=requested_marker,
-                                      value=Var('answer','any'))
-        content=atom('unresolved_action',surface=surface,**fields)
-        content=query_operand(content)
-        # Each binding carries the actual full owner. This also permits all
-        # matching patients across independent sources, without choosing one.
-        if target.get('context_guard') is not None:
-            content=atom('described_part',content=content,context=Var('@context','meaning'))
-        if scope is not None:content=atom('described_part',content=content,context=scope[1])
-        # A wh question asks for a participant, not for the completion of the
-        # event. Re-wrapping it in past made every retained patient
-        # unselectable; the yes/no question keeps its explicit past scope.
-        if not wh and source_is_past(key[0],key[1]):content=Form('past',(content,))
-        matches.setdefault((semantic_key(content),semantic_key(target.get('context_guard'))),
-                           (content,role,tuple(trial.interpretation_refs)))
+        if active_voice:
+            # BY + a controlled action is a means, not an actor. Only a
+            # nominal participant can supply the active subject slot.
+            attached=dict(retained_attachment.roles) if isinstance(retained_attachment,Atom) else {}
+            value=attached.get('value')
+            from .relational import contract
+            native=contract(w,value) or {}
+            nominal=(isinstance(value,Ref) and value.sort in {'entity','kind'} or
+                     isinstance(value,Atom) and (value.predicate=='unresolved_nominal'
+                        or native.get('returns_from') is not None
+                        or native.get('referential_slot')))
+            if attached.get('marker')!='by' or not nominal:continue
+        for role,chunk,subject_words,requested_marker,lexical in shapes:
+            if role=='attachment' and not chunk:continue
+            if requested_marker is not None:
+                # The requested marker is a constraint, not a hint. A retained
+                # TO operand never answers a BY question.
+                marker=(dict(retained_attachment.roles).get('marker')
+                        if isinstance(retained_attachment,Atom) else None)
+                if marker!=requested_marker:continue
+            trial=w.fork();gg=type(g)(trial)
+            try:
+                if not wh and not active_voice:
+                    subject=gg.np(subject_words,text,query=True,allow_new=False)
+                    if _owned_operand_key(subject)!=_owned_operand_key(retained_patient):continue
+                if chunk:
+                    if role=='attachment':
+                        conceptual=not isinstance(retained_patient,Ref) or retained_patient.sort=='kind'
+                        # This is a reference to an already owned patient,
+                        # not a request to reconstruct a generic category.
+                        # Forcing AS_KIND would reparse an abbreviated name
+                        # ("the inner core") as a fresh label, or turn the
+                        # retained whole noun's modifier into a new structure.
+                        parsed=gg.np(chunk,text,query=True,concept=conceptual,as_kind=False,allow_new=False,allow_label=True)
+                        if free_vars(parsed) or question_key(parsed)!=question_key(retained_patient):continue
+                    else:
+                        split=split_event_frequency(gg,chunk)
+                        rest=chunk
+                        if split is not None and split[0]==0:
+                            retained=retained_modifier(target)
+                            if retained is None or question_key(split[1])!=question_key(retained):continue
+                            rest=chunk[1:]
+                        if rest:
+                            marked=event_marked_arguments(gg,rest,text)
+                            if set(marked)!={'attachment'}:continue
+                            if retained_attachment is None or question_key(marked['attachment'])!=question_key(retained_attachment):continue
+                selected_actor=None
+                if active_polar:
+                    actor=dict(retained_attachment.roles)['value']
+                    conceptual=not isinstance(actor,Ref) or actor.sort=='kind'
+                    selected_actor=gg.np(subject_words,text,query=True,concept=conceptual,
+                                         as_kind=conceptual,allow_new=False,allow_label=True)
+                    if free_vars(selected_actor) or question_key(selected_actor)!=question_key(actor):continue
+            except Gap:continue
+            fields=dict(roles)
+            if role=='patient':
+                fields['patient']=Var('answer','any') if wh else retained_patient
+            else:
+                # Keep the requested marker in the query. The value is the only
+                # selected part; the retained marker is not silently reused.
+                fields['attachment']=atom('marked_argument',marker=requested_marker,
+                                          value=selected_actor if active_polar else Var('answer','any'))
+            content=atom('unresolved_action',surface=surface,**fields)
+            content=query_operand(content)
+            # Each binding carries the actual full owner. This also permits all
+            # matching patients across independent sources, without choosing one.
+            if target.get('context_guard') is not None:
+                content=atom('described_part',content=content,context=Var('@context','meaning'))
+            if scope is not None:content=atom('described_part',content=content,context=scope[1])
+            # Role selection stays inside the retained temporal envelope.
+            # Scoped source projections preserve past even for a participant
+            # variable; dropping it would ask for a present relationship.
+            if source_is_past(key[0],key[1]):content=Form('past',(content,))
+            record_selection(trial,lexical)
+            if active_voice:
+                trial.interpretation_refs.append('query_owned_voice:passive_by_to_active_subject')
+            matches.setdefault((semantic_key(content),semantic_key(target.get('context_guard'))),
+                               (content,role,tuple(trial.interpretation_refs),lexical))
     if not matches:return None
-    if len(matches)!=1:raise Gap('symbolic_question_ambiguous')
-    node,role,interpretation=next(iter(matches.values()))
+    exact={key:value for key,value in matches.items() if value[3]['source']==value[3]['target']}
+    matches=exact or matches
+    if len(matches)!=1:
+        for source in {value[3]['source'] for value in matches.values()}:
+            alternatives=[value[3] for value in matches.values() if value[3]['source']==source]
+            if any(row['source']!=row['target'] for row in alternatives):
+                record_selection(w,{'source':source,'target':None,'category':'action',
+                    'basis':'competing_forms','approximate':True,'selection':'unresolved',
+                    'role_conditioned':True,'candidates':alternatives})
+        raise Gap('symbolic_question_ambiguous',{'resolution_status':'ambiguous',
+            'candidates':[encode(value[0]) for value in matches.values()]})
+    node,role,interpretation,_=next(iter(matches.values()))
     w.interpretation_refs.extend(interpretation)
     w.interpretation_refs.append('query_owned_role:'+role)
     return node,False

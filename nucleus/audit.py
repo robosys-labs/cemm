@@ -132,6 +132,12 @@ def _check(world, at=None):
                 try:state_value(world.seed,dimension,state.get('value'))
                 except Gap:errors.append('invalid_categorical_state')
         for ref in t.interpretation:
+            if ref.startswith('native_execution_input:'):
+                key=ref[len('native_execution_input:'):]
+                if (key not in world.traces or world.traces[key].step>=t.step or
+                        'native_execution:'+t.input_id not in t.interpretation):
+                    errors.append('invalid_execution_input_dependency')
+                continue
             if not ref.startswith('designation:'):continue
             key=ref[len('designation:'):];prior=world.claims.get(key)
             if not prior or key not in world.traces or world.traces[key].step>=t.step or not isinstance(prior[0],Atom) or prior[0].predicate!='designation':
@@ -182,7 +188,8 @@ def _check(world, at=None):
                     event_id=Ref(f'{world.source}:{t.input_id}:s{t.step}:event{1+sum(e[2]==t.step for e in expected_events)}','event')
                     expected_events.append((event_id,body,t.step,root));is_event=True
                     expected_assertions.append((t.step,atom('occurred',event=event_id,content=body),root))
-                if schema.get('stative') or (occurrence and world.chronological):
+                if (schema.get('stative') or (occurrence and world.chronological)) and (
+                        not schema.get('host_execution_only') or 'native_execution:'+t.input_id in t.interpretation):
                     # Aspect alone never consumes a descriptive assertion.
                     # Only stative frames with a declared slot representation
                     # are reconstructed exclusively from their state writes.

@@ -199,16 +199,24 @@ def select_interpretation(world, candidates, errors, *, missing, ambiguous, coll
         # can use this transaction-free representation. None of the speculative
         # trial commitments (including role expectations) are exported.
         if retain_clause and source_text is not None and getattr(world,'active_reading',False) and not world.chronological:
-            from .concepts import open_action_parts
+            from .concepts import open_action_parts,guarded_action_view
             from .model import atom
             nodes=tuple(dict.fromkeys(n for n,o,_ in candidates))
-            if 1<len(nodes)<=16 and all(not o and open_action_parts(n) is not None
+            if 1<len(nodes)<=16 and all(not o and (open_action_parts(n) is not None
+                    or guarded_action_view(n,instances=False) is not None)
                     and t.entities==world.entities and t.claims==world.claims
                     and t.history==world.history and t.events==world.events
                     and t.active_decisions==world.active_decisions and t.seed==world.seed
                     for n,o,t in candidates):
+                preferences=[(getattr(t,'_decode_clause_preference',{}).get('score',0),n,
+                              getattr(t,'_decode_clause_preference',{})) for n,o,t in candidates]
+                best=max(score for score,_,_ in preferences)
+                winners=[(n,receipt) for score,n,receipt in preferences if score==best]
+                ranked=({'preference':winners[0][0],
+                         'preference_basis':winners[0][1].get('basis','native_boundary')}
+                        if len(winners)==1 and len({score for score,_,_ in preferences})>1 else {})
                 return atom('unresolved_fragment',surface=source_text,
-                            reason='native_clause_alternatives',content=Form('or',nodes)),False
+                            reason='native_clause_alternatives',content=Form('or',nodes),**ranked),False
         raise Gap(ambiguous,{'alternatives':[{'meaning':encode(n),'occurrence':o}
                                            for n,o,_ in candidates],
                              'commitments_equivalent':equivalent,

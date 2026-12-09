@@ -105,7 +105,7 @@ def _content_dependencies(node,runtime_self):
         if isinstance(condition[0],Form) and condition[0].op in OBSERVATION_FORMS:
             return [] # Capability inspects the registered contract, not assertions.
         operation=observer_atom(node);roles=dict(operation.roles)
-        if operation.predicate=='know_that':
+        if operation.predicate in {'know_that','can_answer','sense_state'}:
             return _content_dependencies(roles['content'],runtime_self)
         return [('topic',roles.get('object'))]
     if isinstance(node,Form) and node.op in {'and','or','not','question'}:

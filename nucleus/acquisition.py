@@ -293,6 +293,9 @@ def definition_entries(seed, lessons, declaration, *, property_lessons=None):
     None means the target is still ungrounded; conflicts never overwrite forms.
     """
     from .world import Gap
+    if 'native_composition' in declaration:
+        from .native_extensions import composition_entries
+        return composition_entries(seed, lessons, declaration)
     surface, known, infinitive = (declaration[k] for k in ('surface','known','infinitive'))
     expression=_parameterized_result_entries(seed,lessons,declaration,property_lessons)
     if expression is not None:return expression

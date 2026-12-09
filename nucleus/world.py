@@ -69,6 +69,9 @@ class Entity:
     provisional: bool = False
     display: str | None = None
     role_types: dict = field(default_factory=dict)
+    # The noun explicitly used to introduce this participant is independent
+    # of its grounded runtime type and of a frame's expected argument type.
+    declared_kind: str | None = None
 
 @dataclass
 class World:
@@ -368,6 +371,7 @@ class World:
     def introduce(self, label, kind='entity', *, text='native introduction', named=False, attributed=False):
         display=label if named else None
         label = label.casefold()
+        declared_kind=kind if not named and kind!='entity' else None
         open_kind=(getattr(self,'active_reading',False) and not attributed and kind!='entity'
                    and kind not in self.seed['kinds'] and Ref(kind,'kind') not in self.kind_edges())
         if open_kind:kind='entity'
@@ -387,7 +391,8 @@ class World:
         from .nominals import lesson_refs
         self.interpretation_refs.extend(lesson_refs(self,atom('isa',subject=ref,kind=Ref(kind,'kind'))))
         tr = self.trace(text,'introduce_entity')
-        self.entities[ref] = Entity(ref,kind,label,self.step,tr,provisional=open_kind,display=display)
+        self.entities[ref] = Entity(ref,kind,label,self.step,tr,provisional=open_kind,display=display,
+                                    declared_kind=declared_kind)
         if kind != 'entity':
             n=atom('isa',subject=ref,kind=Ref(kind,'kind')); self.assertions.append((self.step,n,tr)); self.claims[tr]=(n,False)
             from .nominals import retain
@@ -404,22 +409,32 @@ class World:
                 and self.reference_visible(dict(n.roles)['subject'])]
 
     def candidates(self, label=None, expected='entity', *, nonperson=False):
-        rows=[]
+        rows=[];labels={}
         for e in self.entities.values():
             if not self.reference_visible(e.ref):continue
-            kinds={e.kind}|{r.name for r in self.type_paths(e.ref)}
-            if label is not None and label != e.label and label not in kinds: continue
             compatibility = self.compatibility(e.ref, expected)
             if compatibility is False or (nonperson and self.compatibility(e.ref,'person') is True): continue
+            labels[e.ref]={e.label,e.kind}|{r.name for r in self.type_paths(e.ref)}
             # Uncalibrated retrieval weights, not factual probabilities.
             weight = (2 if compatibility is True else 1)/(1+max(0,self.step-e.last))
             rows.append((e.ref,weight,compatibility))
+        if label is not None:
+            from .lexical_reconciliation import rank_labels,MIN_MARGIN
+            ranked=rank_labels(label,{name for names in labels.values() for name in names},
+                               plurals=self.seed.get('plurals'))
+            if not ranked:return []
+            selected={row['target']:row['score'] for row in ranked
+                      if ranked[0]['score']-row['score']<=MIN_MARGIN}
+            rows=[(ref,weight*max(selected[name] for name in labels[ref] if name in selected),compatible)
+                  for ref,weight,compatible in rows if labels[ref].intersection(selected)]
         total=sum(x[1] for x in rows)
         return sorted([(r,w/total,c) for r,w,c in rows],key=lambda x:(-x[1],x[0].name)) if total else []
 
     def defer(self, rows, label, expected):
         from .grounding import Domain
         if not rows: raise Gap('missing_reference:'+str(label), {'label': label, 'expected': expected, 'domain': []})
+        from .lexical_reconciliation import reference_selections
+        reference_selections(self,label,rows)
         if len(rows)==1: return rows[0][0]
         v=Var(f'@hole{len(self.holes)}','entity')
         live=set(self.holes)|set(getattr(self,'_decode_open_domains',{}))
@@ -432,7 +447,10 @@ class World:
     def resolve(self, label=None, expected='entity', *, nonperson=False, defer=False):
         rows=self.candidates(label,expected,nonperson=nonperson)
         if defer:return self.defer(rows,label or expected,expected)
-        if len(rows)==1:return rows[0][0]
+        if len(rows)==1:
+            from .lexical_reconciliation import reference_selections
+            reference_selections(self,label,rows)
+            return rows[0][0]
         raise Gap('ambiguous_reference' if rows else 'missing_reference', {'label':label or expected,'candidates':[encode(r) for r,_,_ in rows]})
 
     def mention(self, ref):
@@ -712,7 +730,8 @@ class World:
                     event=Occurrence(Ref(f'{self.source}:{self.input_id}:s{self.step}:event{1+sum(e.step==self.step for e in self.events)}','event'),body,self.step,self.elapsed_seconds,tr,self.delay_seconds)
                     self.events.append(event)
                     self.assertions.append((self.step,atom('occurred',event=event.id,content=body),tr))
-                if spec.get('stative') or (occurrence and self.chronological):
+                if (spec.get('stative') or (occurrence and self.chronological)) and (
+                        not spec.get('host_execution_only') or getattr(self,'native_execution',False)):
                     writes=[]
                     try:
                         writes=effects(self.seed,spec,roles,lambda r,d:self.values(r,d,phase=self.phase,before=True))
@@ -814,6 +833,8 @@ class World:
             out.extend((part,deps,'recovered_source_meaning') for part in rows)
         from .concepts import common_binding_rows
         out.extend(common_binding_rows(self,at))
+        from .classification_roles import historical_assertion_rows
+        out=list(historical_assertion_rows(self,out))
         # Class inheritance uses explicit seed/source edges only, not arbitrary
         # generic properties as universal rules.
         graph=self.kind_edges(at)
@@ -851,19 +872,39 @@ class World:
                        for row in owned_description_rows(self,raw,(tr,),at)))
         if getattr(self,'active_reading',False):
             from .situations import active_role_rows,preferred_taxonomy_rows
+            from .lexical_reconciliation import owned_nominal_rows
+            from .nominals import owned_individual_rows,owned_modifier_rows
+            from .nominal_slots import owned_slot_rows
+            from .reference_identity import guard_projection
             active_rows=list(active_role_rows(self,at,ownership=True))
-            out=chain(out,active_rows,preferred_taxonomy_rows(self,active_rows,graph,at))
+            from .partitives import owned_rows as owned_portion_rows
+            active_rows.extend(owned_portion_rows(self,at))
+            from .episodic_roles import owned_rows as owned_episodic_rows
+            active_rows.extend(owned_episodic_rows(self,at))
+            from .classification_roles import owned_rows as owned_classification_rows
+            active_rows.extend(guard_projection(self,owned_classification_rows(self,at),at,graph=graph))
+            # A disputed noun identity must remain scoped before ancestry
+            # removes the intermediate handle from a derived category row.
+            active_rows.extend(guard_projection(self,owned_individual_rows(self,at),at,graph=graph))
+            active_rows.extend(guard_projection(self,owned_modifier_rows(self,at),at,graph=graph))
+            active_rows.extend(guard_projection(self,owned_slot_rows(self,at),at,graph=graph))
+            out=chain(out,active_rows,preferred_taxonomy_rows(self,active_rows,graph,at),owned_nominal_rows(self,at))
             attention=getattr(self,'active_attention',None)
             if attention is not None:out=chain(out,attention.projections(self,at,ownership=True))
         # Root identifiers are projections; trace dependencies are kept separately.
         roots=[]; provenance={}
         from .cognition import reconcile_reports
         out=reconcile_reports(self,out,at)
-        from .situations import conditional_guard_rows
+        from .situations import conditional_guard_rows,owned_frame_role_rows
         from .reference_identity import guard_projection
-        for row in guard_projection(self,conditional_guard_rows(out),at,graph=graph):
+        from .lexical_reconciliation import interpreted_rows
+        owned=owned_frame_role_rows(self.seed,interpreted_rows(self,out,at))
+        for row in guard_projection(self,conditional_guard_rows(owned),at,graph=graph):
             node,tr,rule=row[:3]
             ownership=row[3] if len(row)==4 else None
+            if ownership is not None:
+                from .situations import scoped_owned_projection
+                node=scoped_owned_projection(self,node,ownership)
             # All views (including situation identity and derived relation
             # projections) inherit the source's unresolved meaning dependency.
             # A recorded designation cannot certify its referent before recovery.
@@ -890,11 +931,19 @@ class World:
             if key in seen: continue
             t=self.traces[key];seen[key]={'source':t.source,'text':t.text,'step':t.step,'phase':t.phase,'rule':t.rule,'dependencies':t.dependencies,'input':t.input_id,'interpretation':t.interpretation}
             queue.extend(t.dependencies)
-            for prefix in ('designation:','concept_reference:','meaning_reference:','concept_constituent:'):
+            for prefix in ('designation:','concept_reference:','meaning_reference:','concept_constituent:','native_execution_input:'):
                 queue.extend(x[len(prefix):] for x in t.interpretation if x.startswith(prefix) and x[len(prefix):] in self.traces)
         return seen
 
     def ask(self,node,*,at=None):
+        from .reference_queries import constrain,attach,unavailable
+        try:restricted,reference=constrain(self,node)
+        except Gap as exc:return unavailable(self,node,exc)
+        if reference is not None:
+            return attach(self.ask(restricted,at=at),reference)
+        from .lexical_reconciliation import rewrite_meaning,annotate_answer
+        lexical_literal=node
+        node,lexical_choices=rewrite_meaning(self,node,at=at)
         node=self.normalize(node)
         from .audit import verify_transitions
         checked=verify_transitions(self,at)
@@ -903,7 +952,7 @@ class World:
         from .cognition import query_knowledge
         cognitive=query_knowledge(self,node,at=at)
         if cognitive is not None:
-            return {**cognitive,'transition_audit':checked}
+            return annotate_answer({**cognitive,'transition_audit':checked},lexical_literal,node,lexical_choices)
         from .computation import query_value
         # Only an expression with an owned operand requests the source view.
         # Pure literal calculations remain independent of source assertions.
@@ -1073,7 +1122,7 @@ class World:
                         for binding in partial.binding_results], 'relation_to_goal':relation})
             if results:answer['partial_consequences']=results
             answer['partial_search_complete']=contextual_complete and len(partial_nodes)<=8 and len(results)==len(partial_nodes) and all(x['dependency_check_complete'] for x in results)
-        return answer
+        return annotate_answer(answer,lexical_literal,node,lexical_choices)
 
     def goal(self, owner, content):
         if not isinstance(owner,Ref) or not isinstance(content,(Atom,Form)):raise Gap('invalid_goal')

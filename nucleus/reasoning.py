@@ -47,12 +47,75 @@ def semantic_key(node):
     """Alpha-normalize lexical binders; preserve free variables and source AST.
 
     AND/OR normalize order, association and repetition. An existential nominal
-    binder commutes with past existential scope over a fixed kind domain. This
-    does not move negation, universals, modality or time-dependent restrictors.
+    binder commutes with past existential scope over a fixed kind domain.
+    Adjacent independent existential binders commute too. Neither operation
+    moves negation, universals, modality or time-dependent restrictors.
     This is semantic equality, not an entity alias or evidence identity. Bounds
     count expanded occurrences.
     """
     visited = 0
+
+    def existential_order(value):
+        """Canonicalize a bounded block of independent fixed-kind binders.
+
+        Reindex de Bruijn references rather than renaming AST variables. This
+        keeps shadowing, free variables and nested noncommuting scopes intact.
+        A tied domain needs bounded permutations; distinct domains sort once.
+        """
+        from itertools import permutations,product
+        from math import factorial
+        slots=[];body=value
+        while (isinstance(body,tuple) and len(body)==5 and body[:2]==('form','exists')
+               and body[3][:2]==('ref','kind') and len(body[4])==1):
+            slots.append((body[2],body[3]));body=body[4][0]
+        count=len(slots)
+        if count<2 or count>8:return value
+        groups={}
+        for index,slot in enumerate(slots):groups.setdefault(slot,[]).append(index)
+        possibilities=1
+        for indices in groups.values():possibilities*=factorial(len(indices))
+        if possibilities>24:return value
+
+        def reordered(order):
+            if order==tuple(range(count)):return value
+            positions={old:new for new,old in enumerate(order)}
+            def reindex(term,inner=0):
+                nonlocal visited
+                # Charge every expanded meaning, including atoms and leaf
+                # references. Nested tied blocks must not hide factorial
+                # work behind the outer block's small permutation bound.
+                visited+=1
+                if visited>2048:raise WorkLimit('meaning_size')
+                if len(term)==3 and term[0]=='bound':
+                    distance=term[2]
+                    if inner<=distance<inner+count:
+                        old=count-1-(distance-inner)
+                        return ('bound',term[1],inner+count-1-positions[old])
+                    return term
+                if len(term)==3 and term[0]=='atom':
+                    return ('atom',term[1],tuple((role,reindex(child,inner))
+                                                for role,child in term[2]))
+                if len(term)==5 and term[0]=='form':
+                    nested=(*term[:3],reindex(term[3],inner+1),
+                            tuple(reindex(child,inner+1) for child in term[4]))
+                    # An inner tied block may have chosen its ordering using
+                    # these outer coordinates. Re-canonicalize that choice.
+                    return existential_order(nested) if term[1]=='exists' else nested
+                if len(term)==3 and term[0]=='form':
+                    children=tuple(reindex(child,inner) for child in term[2])
+                    if term[1] in {'and','or'}:
+                        children=tuple(sorted(set(part for child in children
+                            for part in (child[2] if child[:2]==term[:2] else (child,)))))
+                    return ('form',term[1],children)
+                return term
+            rebuilt=reindex(body)
+            for old in reversed(order):
+                sort,domain=slots[old]
+                rebuilt=('form','exists',sort,domain,(rebuilt,))
+            return rebuilt
+        orders=(tuple(i for group in selection for i in group) for selection in
+                product(*(permutations(groups[slot]) for slot in sorted(groups))))
+        return min(reordered(order) for order in orders)
 
     def key(value, binders=(), depth=0):
         nonlocal visited
@@ -84,9 +147,10 @@ def semantic_key(node):
                     # Both orders say that a member of this fixed kind took
                     # part at some past time. Binder order and every inner
                     # scope remain unchanged; no witness is materialized.
-                    quantified = ("form", value.op, value.var.sort, domain, children[0][2])
+                    quantified = existential_order(("form", value.op, value.var.sort, domain, children[0][2]))
                     return ("form", "past", (quantified,))
-                return ("form", value.op, value.var.sort, domain, children)
+                result=("form", value.op, value.var.sort, domain, children)
+                return existential_order(result) if value.op=='exists' else result
             children = tuple(key(child, binders, depth+1) for child in value.args)
             if value.op in {"and", "or"}:
                 children = tuple(sorted(set(part for child in children

@@ -24,6 +24,8 @@ OPERATIONS = MappingProxyType({
     'know_that': CognitiveOperation(('subject', 'content'), 'inspect'),
     'knowledge': CognitiveOperation(('subject', 'object', 'content'), 'inspect'),
     'learn': CognitiveOperation(('subject', 'object'), 'acquire'),
+    'can_answer': CognitiveOperation(('subject', 'content'), 'inspect'),
+    'sense_state': CognitiveOperation(('subject', 'content'), 'inspect', False),
 })
 OBSERVATION_FORMS = frozenset({'capable', 'capability'})
 
@@ -161,7 +163,7 @@ def _plain_content(node):
     return node
 
 
-def _operation_topic_candidates(world, label, at):
+def _operation_topic_candidates(world, label, at, *, resolutions=None):
     """Resolve a lexical address to an implemented current contract.
 
     A goal may predate its lexical definition. Reconcile it in the native
@@ -171,7 +173,7 @@ def _operation_topic_candidates(world, label, at):
     from .grounding_contracts import expression_contract
     from .native_contracts import BUILTIN_ROLES
     from .external_learning import reading_definition_evidence
-    proposals=[]
+    proposals=[];resolution=None
     def propose(name, dependencies=()):
         expression=expression_contract(world.seed,name)
         if expression is not None:
@@ -184,8 +186,45 @@ def _operation_topic_candidates(world, label, at):
         if frame.get('derived_expression') and expression is None:return
         learned=getattr(world,'learned_frames',{}).get(name)
         if learned:dependencies=(*dependencies,learned)
-        proposals.append((Ref(name,'operation'),set(dependencies)))
+        reference=Ref(name,'operation')
+        proposals.append((reference,set(dependencies)))
+        if resolution is not None and resolutions is not None:resolutions[reference]=resolution
     surface=world.seed.get('predicate_phrases',{}).get(label,label)
+    if (surface not in world.forms and surface not in world.seed.get('frames',{})
+            and surface not in world.seed.get('relations',{}) and surface not in BUILTIN_ROLES
+            and expression_contract(world.seed,label) is None
+            and label not in getattr(world,'native_words',{})):
+        from .lexical_reconciliation import rank_labels,MIN_MARGIN
+        native={key for key,row in getattr(world,'native_words',{}).items()
+                if row['piece']['type'] in {'action','expression','cognitive','computation'}}
+        candidates=rank_labels(label,set(world.forms)|native)
+        def identity(value):
+            expression=expression_contract(world.seed,value)
+            if expression is not None:return expression['id']
+            if value in world.forms:return world.forms[value]
+            piece=world.native_words.get(value,{}).get('piece',{})
+            return piece.get('contract',piece.get('frame',piece.get('operation')))
+        if candidates and all(identity(row['target'])==identity(candidates[0]['target'])
+                              for row in candidates if candidates[0]['score']-row['score']<MIN_MARGIN):
+            resolution={**candidates[0],'candidates':candidates,'revisable':True,
+                        'category':'native_binding' if candidates[0]['target'] in native else 'action'}
+            label=resolution['target'];surface=world.seed.get('predicate_phrases',{}).get(label,label)
+        elif candidates:
+            # A lexical tie is a finite set of possible implemented meanings,
+            # not evidence that the unrecognized spelling names no operation.
+            # Each selected surface is already in the operation inventory, so
+            # this recursion cannot start another approximate search.
+            alternatives={}
+            for candidate in candidates:
+                if candidates[0]['score']-candidate['score']>=MIN_MARGIN:continue
+                for reference,traces,learning in _operation_topic_candidates(world,candidate['target'],at):
+                    owned=alternatives.setdefault(reference,(set(),set()))
+                    owned[0].update(traces);owned[1].update(learning)
+                    if resolutions is not None:
+                        resolutions[reference]={**candidate,'candidates':candidates,'revisable':True,
+                            'selection':'candidate','category':'native_binding' if candidate['target'] in native else 'action'}
+            return tuple((reference,tuple(sorted(traces)),tuple(sorted(learning)))
+                         for reference,(traces,learning) in alternatives.items())
     expression=expression_contract(world.seed,label)
     dependency=world.learned_forms.get(label) or world.learned_forms.get(surface)
     if expression is not None:
@@ -231,7 +270,7 @@ def _operation_topic_candidates(world, label, at):
                  for reference,(traces,learning) in resolved.items())
 
 
-def topic_candidates(world, target, *, at=None, kind_refs=None, with_learning=False):
+def topic_candidates(world, target, *, at=None, kind_refs=None, with_learning=False, resolutions=None):
     """Reconcile an address against existing identities, without introducing one.
 
     A deferred topic is a source-owned label, not a class assertion.  Returning
@@ -254,13 +293,30 @@ def topic_candidates(world, target, *, at=None, kind_refs=None, with_learning=Fa
     for ref, trace in world.designations(label):
         if world.traces[trace].step <= at:
             add(ref, (trace,))
-    kind = Ref(label, 'kind')
-    if label in world.seed['kinds']:
-        add(kind)
-    if kind_refs is not None:
-        if kind in kind_refs:
+    # Reconcile a topic against the same graded kind inventory used by nouns.
+    # Exact existing participants retain priority over a similar concept.
+    kind_labels={label:None}
+    if not matches:
+        from .lexical_reconciliation import select_form,rank_forms,MIN_SCORE,MIN_MARGIN
+        selected=select_form(world,label,category='kind',record=False,at=at)
+        if selected is not None:
+            kind_labels={selected['target']:selected}
+        else:
+            candidates=rank_forms(world,label,category='kind',at=at)
+            if candidates and candidates[0]['score']>=MIN_SCORE:
+                kind_labels={row['target']:{**row,'candidates':candidates,'selection':'candidate'}
+                             for row in candidates
+                             if candidates[0]['score']-row['score']<MIN_MARGIN}
+    for kind_label,selected in kind_labels.items():
+        kind=Ref(kind_label,'kind')
+        if selected is not None and resolutions is not None:
+            resolutions[kind]={**selected,'revisable':True}
+        if kind_label in world.seed['kinds']:
             add(kind)
-    else:
+        if kind_refs is not None and kind in kind_refs:
+            add(kind)
+        # Retain the actual source dependencies even when a precomputed
+        # mention inventory supplies the membership lookup.
         for trace, (meaning, _) in world.claims.items():
             if world.traces[trace].step <= at and kind in _refs(meaning):
                 add(kind, (trace,))
@@ -274,7 +330,7 @@ def topic_candidates(world, target, *, at=None, kind_refs=None, with_learning=Fa
     # identities remains visible; only an otherwise open address reaches the
     # implemented operation vocabulary.
     if not matches:
-        operations=_operation_topic_candidates(world,label,at)
+        operations=_operation_topic_candidates(world,label,at,resolutions=resolutions)
         return operations if with_learning else tuple((ref,traces) for ref,traces,_ in operations)
     rows=tuple((ref,tuple(sorted(deps)),()) for ref,deps in matches.items())
     return rows if with_learning else tuple((ref,traces) for ref,traces,_ in rows)
@@ -426,7 +482,15 @@ class _Inspection:
                'premise_derivation_valid': verified,
                'dependency_check_complete': complete,
                'dependency_conflicts': conflicts,
-               'projection': projection, 'trace': trace}
+               'projection': projection, 'trace': trace,
+               'bindings': answer.bindings, 'binding_results': answer.binding_results,
+               'reasons': answer.reasons}
+        from .grounding import answer_coverage
+        from .lexical_reconciliation import annotate_answer
+        row['coverage']=answer_coverage(self.world,node,self.at,projection,trace)
+        row['native_complete'] &= not row['coverage']['blocking']
+        annotate_answer(row,node,node,[])
+        if row.get('interpretation_dependent'):row['native_complete']=False
         observations=getattr(self.reasoner,'native_observations',{})
         learning={dep for identifier in ids if identifier in observations
                   for dep in observations[identifier].learning}
@@ -469,19 +533,38 @@ class _Inspection:
         learning.update(dep for row in receipt.get('lexical_bindings',())
                         for dep in row.get('dependencies',()))
         if learning:answer['query_learning']=sorted(learning)
+        from .lexical_reconciliation import annotate_answer
+        annotate_answer(answer,node,node,[])
+        if answer.get('interpretation_dependent'):
+            receipt['interpretation_dependent']=True
+            receipt['lexical_interpretation']=answer['lexical_interpretation']
+            receipt['search_complete']=False
+            if receipt.get('state') in {'known','competent','sensed'}:receipt['state']='partial'
+            if 'decisive' in receipt:receipt['decisive']=False
+            if 'can_supply_partial_answer' in receipt:receipt['can_supply_partial_answer']=True
+            answer['native_complete']=False
         return answer
 
     def topic(self, node, target, selector=None):
         if target.sort == 'topic':
             self.snapshot()
-            matches = topic_candidates(self.world, target, at=self.at, kind_refs=self.mentions,with_learning=True)
+            resolutions={}
+            matches = topic_candidates(self.world, target, at=self.at, kind_refs=self.mentions,
+                                       with_learning=True,resolutions=resolutions)
             if len(matches) > 1:
                 return self.answer(node, 'unknown', {
                     'operation': node.predicate, 'target': encode(target),
                     'state': 'unresolved', 'reason': 'cognitive_target_ambiguous',
                     'candidates': encode([ref for ref, _, _ in matches[:self.max_facts]]),
                     'candidates_truncated': len(matches) > self.max_facts, 'facts': [],
-                    'search_complete': self.snap_complete and not self.exhausted,
+                    'candidate_resolutions': [
+                        {'target':encode(ref),'lexical_resolution':resolutions.get(ref),
+                         'resolution_trace':self.world.explain_trace(basis),
+                         'resolution_dependencies':list(learning)}
+                        for ref,basis,learning in matches[:self.max_facts]],
+                    'candidate_search_complete': self.snap_complete and not self.exhausted
+                                                 and len(matches)<=self.max_facts,
+                    'search_complete': False,
                     'absence_based': False})
             if matches:
                 resolved, basis, learning = matches[0]
@@ -489,6 +572,12 @@ class _Inspection:
                 result['cognition'].update(target=encode(target), resolved_target=encode(resolved),
                     resolution_trace=self.world.explain_trace(basis),
                     resolution_dependencies=list(learning))
+                if resolved in resolutions:
+                    from .lexical_reconciliation import annotate_answer
+                    selected=resolutions[resolved]
+                    result['cognition']['lexical_resolution']=selected
+                    interpreted=atom(node.predicate,**{**dict(node.roles),'object':resolved})
+                    annotate_answer(result,node,interpreted,[selected])
                 if learning:result['query_learning']=sorted(set(result.get('query_learning',()))|set(learning))
                 return result
         if target.sort == 'operation':
@@ -612,6 +701,78 @@ class _Inspection:
         return self.answer(node, status, receipt, rows=[row],
                            inspection=not self.exhausted and inner.get('inspection_verified', True))
 
+    def competence(self, node, target, depth):
+        """Assess one implemented question-answering task, retaining its result.
+
+        A justified No is as answerable as a justified Yes. A clean WH witness
+        is useful even when enumeration remains partial. This observer makes
+        no claim about general understanding or arbitrary program competence.
+        """
+        from .grounding import atoms
+        from .reasoning import free_vars
+        if isinstance(target,Var) or any(part.predicate.startswith('unresolved_')
+                                         for part in atoms(target)):
+            return self.answer(node,'unknown',{'operation':node.predicate,
+                'target':encode(target),'state':'unresolved','task':'answer_question',
+                'task_competence_assessed':True,'reason':'task_construction_unresolved',
+                'search_complete':False,'absence_based':False})
+        content=_plain_content(target)
+        inner=self.run(content,depth+1) if _direct(self.world,content) else self.ordinary(content)
+        verified=bool(inner.get('premise_derivation_valid',inner.get('proof_verified',False))
+                      or inner.get('inspection_verified',False))
+        complete=bool(inner.get('native_complete',inner.get('complete',False))
+                      and inner.get('dependency_check_complete',True)
+                      and self.snap_complete and not self.exhausted)
+        conflict=bool(inner.get('dependency_conflicts') or inner['status']=='conflict')
+        bindings=inner.get('bindings',[])
+        usable=inner['status'] in {'supported','denied'} and verified and not conflict
+        blockers=inner.get('coverage',{}).get('blocking',[]) or inner.get('gaps',[])
+        # Retain the evaluator's search coordinate separately from success;
+        # unresolved construction or unfinished reading never becomes failure.
+        searched=bool(inner.get('native_complete',inner.get('complete',False))
+                      and inner.get('dependency_check_complete',True)
+                      and self.snap_complete and not self.exhausted and not blockers)
+        partial=[row for row in inner.get('partial_consequences',())
+                 if row.get('premise_derivation_valid') and not row.get('dependency_conflicts')]
+        body=content.args[0] if isinstance(content,Form) and content.op=='question' else content
+        if not usable and not conflict and isinstance(body,Form) and body.op=='and':
+            # Each requested conjunct is an explicit subtask. Preserve a
+            # justified answer to that subtask without claiming the whole
+            # conjunction, inventing its missing operand, or flattening scope.
+            for child in body.args[:min(self.max_facts,8)]:
+                if not self.spend():break
+                part=self.run(child,depth+1) if _direct(self.world,child) else self.ordinary(child)
+                if (part['status'] in {'supported','denied'}
+                        and (part.get('premise_derivation_valid',part.get('proof_verified',False))
+                             or part.get('inspection_verified',False))
+                        and not part.get('dependency_conflicts')):
+                    partial.append({**part,'relation_to_goal':'requested_conjunct'})
+        # An unanswered task remains open. A successful bounded search does
+        # not establish that no answer could be learned or constructed later.
+        status='supported' if usable else 'conflict' if conflict else 'unknown'
+        state=('competent' if usable and complete else 'partial' if usable else
+               'conflicted' if conflict else 'partial' if partial else 'unresolved')
+        answer_kind=('bindings' if free_vars(content) and bindings else
+                     'positive' if inner['status']=='supported' else
+                     'negative' if inner['status']=='denied' else None)
+        receipt={'operation':node.predicate,'target':encode(target),'state':state,
+                 'task':'answer_question','task_competence_assessed':True,
+                 'task_is_general_mastery':False,'content_status':inner['status'],
+                 'content_answer':inner,'answer_kind':answer_kind,
+                 'task_result':'answered' if usable else 'conflicted' if conflict else
+                               'partially_answered' if partial else 'unanswered',
+                 'partial_answers':partial,'can_supply_supported_answer':usable,
+                 'can_supply_partial_answer':bool(partial or usable and not complete),
+                 'decisive':bool(usable and complete),'answer_is_exhaustive':False,
+                 'facts':[],'open_dependencies':blockers,
+                 'search_complete':complete if usable else searched,
+                 'absence_based':False}
+        if not usable and not conflict:receipt['reason']='no_supported_answer_in_current_snapshot'
+        result=self.answer(node,status,receipt,bindings=bindings if usable else (),rows=[inner,*partial],
+                           inspection=not self.exhausted and inner.get('inspection_verified',True))
+        result['binding_results']=inner.get('binding_results',[]) if usable else []
+        return result
+
     def run(self, node, depth=0):
         if depth > self.max_depth or node in self.stack or not self.spend():
             return self.answer(node, 'unknown', {'operation': 'inspect',
@@ -676,6 +837,11 @@ class _Inspection:
             roles = dict(node.roles)
             if node.predicate == 'know_that':
                 return self.proposition(node, roles['content'], depth)
+            if node.predicate == 'can_answer':
+                return self.competence(node,roles['content'],depth)
+            if node.predicate == 'sense_state':
+                from .native_extensions import inspect_state
+                return inspect_state(self,node,roles['content'])
             if node.predicate == 'learn':
                 return self.answer(node, 'unknown', {'operation': 'learn',
                     'target': encode(roles['object']), 'state': 'unresolved',
@@ -711,6 +877,7 @@ class _Inspection:
             deps=tuple(dict.fromkeys(t for item in receipt.get('inputs',())
                                      for t in item['dependencies']))
             return {'status':result.status,'query':encode(node),
+                'bindings':result.bindings,'binding_results':result.binding_results,
                 'native_complete':result.complete and result.status!='unknown',
                 'complete':result.complete and result.status!='unknown',
                 'proof_verified':bool(result.proof) and all(reasoner.verify(p) for p in result.proof),
@@ -720,8 +887,7 @@ class _Inspection:
         row=self.fact(node)
         if row is None:return {'status':'unknown','complete':False}
         return {**row,'query':encode(node),'complete':row['native_complete'],
-                'proof_verified':row['premise_derivation_valid'],
-                'coverage':{'blocking':[],'irrelevant':[]}}
+                'proof_verified':row['premise_derivation_valid'] and not row.get('interpretation_dependent',False)}
 
 
 def query_knowledge(world, node, *, at=None, max_work=4096, max_facts=24, max_depth=8):

@@ -9,6 +9,7 @@ from .decoding_trace import traced, source_tokens
 from .reading_replay_dependencies import nominal_reader
 
 ARTICLE={'a','an','the'}
+QUESTION_WORDS={'who','whom','whose','what','which','where','when','why','how'}
 DETERMINERS=ARTICLE|{'my','your','his','her','its','our','their','this','that','these','those'}
 # Prepositions that can introduce a location/place adjunct. The operand's
 # independently supported type still decides; this is not a role assertion.
@@ -113,20 +114,33 @@ class Grounder:
                 return w[:-2]
         return w[:-1] if w.endswith('s') and len(w)>3 and not w.endswith(('ss','us','is')) else w
     def nominal_head(self,w,*,singular_marked=False):
-        # Morphology proposes a known category; it cannot rename an unknown
-        # entity or concept. An explicitly singular label owns its exact form.
-        if singular_marked or w in self.w.seed['kinds'] or w in self.w.learned_kinds:return w
-        if w in self.w.seed['plurals']:return self.w.seed['plurals'][w]
-        candidate=self.singular(w)
-        if candidate==w:return w
-        edges=self.w.kind_edges()
-        if Ref(w,'kind') in edges or self.w.candidates(w):return w
-        return candidate if candidate in self.w.seed['kinds'] or Ref(candidate,'kind') in edges else w
+        # A definitional introduction can deliberately establish a new label.
+        # Ordinary operands use graded lexical access, including unfamiliar
+        # inflections and spelling variants; no permanent alias is installed.
+        if singular_marked and not getattr(self.w,'inquiry_scope',False):return w
+        from .lexical_reconciliation import select_form
+        candidate=select_form(self.w,w,category='kind')
+        return candidate['target'] if candidate is not None else w
+    def graded_action_boundary(self,word):
+        """Expose lexical candidates before committing a predicate boundary.
+
+        This is only a construction proposal. The ordinary transactional
+        predicate constructor still checks roles, retains competing meanings
+        and records whichever approximate interpretation is actually used.
+        """
+        word=str(word).lower()
+        if word in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN:return False
+        from .lexical_reconciliation import rank_forms,MIN_SCORE
+        return any(row['score'] >= (MIN_SCORE-.05 if row['basis'].startswith('owned_encounter:') else MIN_SCORE)
+                   for row in rank_forms(self.w,word,category='action'))
     def nominal_label(self,words,*,singular_marked=False):
         """Morphology acts on the attested whole concept, not just its head."""
         exact=' '.join(words)
         if len(words)==1:return self.nominal_head(words[0],singular_marked=singular_marked)
-        if singular_marked:return exact
+        if singular_marked and not getattr(self.w,'inquiry_scope',False):return exact
+        from .lexical_reconciliation import select_form
+        selected=select_form(self.w,exact,category='kind')
+        if selected is not None:return selected['target']
         head=self.singular(words[-1])
         if head!=words[-1]:
             from .concepts import attestation
@@ -214,6 +228,19 @@ class Grounder:
         options=[]
         for i in range(1,len(rest)):
             previous=rest[i-1]
+            from .lexical_reconciliation import rank_labels
+            epistemic=rank_labels(str(previous),self.w.seed.get('epistemic_adverbs',{}))
+            if epistemic and i>1:
+                # An epistemic modifier belongs with its following predicate.
+                # A speculative inversion must not invent a longer noun by
+                # absorbing it ("the panel likely"). An independently owned
+                # whole nominal/name can still license that competing sense.
+                from .concepts import attestation
+                nominal=[str(word).lower() for word in rest[:i]]
+                if nominal[:1] and nominal[0] in ARTICLE:nominal=nominal[1:]
+                label=' '.join(nominal)
+                if (label not in self.w.seed['kinds'] and not self.w.candidates(label)
+                        and not attestation(self.w,Ref(label,'kind'))):continue
             if self.participle_owns_predicate(previous):
                 gerund_noun=(str(previous).lower().endswith('ing') and i>=2
                              and rest[i-2].lower() in DETERMINERS)
@@ -278,6 +305,19 @@ class Grounder:
         if len(words)==1 and words[0] in self.w.bound_refs:return self.w.bound_refs[words[0]]
         if query and len(words)==1 and words[0].startswith("\0"):
             return Var(words[0][1:],"any" if concept or subject else "entity")
+        from .narrative import group_operand,titled_operand,titled_pronoun,counted_operand
+        counted=counted_operand(self,words,expected=expected)
+        if counted is not None:return counted
+        from .counted_reference import singleton_operand
+        singleton=singleton_operand(self,words,expected=expected,query=query,as_kind=as_kind,subject=subject)
+        if singleton is not None:return singleton
+        pronoun=titled_pronoun(self,words,query=query,expected=expected)
+        if pronoun is not None:return pronoun
+        group=group_operand(self,words,expected=expected,query=query,as_kind=as_kind)
+        if group is not None:return group
+        titled=titled_operand(self,words,text,expected=expected,query=query,as_kind=as_kind,
+            subject=subject,allow_new=allow_new,concept=concept,relation=relation,allow_label=allow_label)
+        if titled is not None:return titled
         low=[x.lower() for x in words]; phrase=' '.join(low).replace(' ,',',')
         if low[0] in {'nothing','nobody','no-one'} or low[:2]==['no','one']:
             raise Gap('negative_quantifier_domain_unresolved',{'surface':phrase})
@@ -411,9 +451,16 @@ class Grounder:
                 return identified
         if (getattr(self.w,'active_reading',False) and not self.w.chronological
                 and (subject or not as_kind and low[0] in {'the','these','those','this','that'})):
+            if low[0] not in {'a','an'} and (subject or low[0]=='the'):
+                from .lexical_reconciliation import owned_descriptor
+                owned=owned_descriptor(self.w,' '.join(label_words),expected)
+                if owned is not None:return owned
             from .concepts import active_concept_reference
-            active_ref=active_concept_reference(self,words,expected,subject=subject,generic=as_kind)
+            active_ref=active_concept_reference(self,words,expected,subject=subject,generic=as_kind,query=query)
             if active_ref is not None:return active_ref
+        from .partitives import operand as portion_operand
+        portion=portion_operand(self,words,text,query=query)
+        if portion is not None:return portion
         from .relational import descriptor
         relation_value=descriptor(self,words,text,query)
         if relation_value is not None:return relation_value
@@ -423,9 +470,11 @@ class Grounder:
                 from .relational import descriptive_operand
                 description=descriptive_operand(self,words,text,query=query,as_kind=as_kind,allow_new=allow_new,relation=relation)
                 if description is not None:return description
-        if concept or as_kind:
+        genitive=(getattr(self.w,'active_reading',False) and not self.w.chronological
+                  and "'" in words and (subject or not allow_new))
+        if concept or as_kind or genitive:
             from .reading import semantic_operand
-            semantic=semantic_operand(self,words,text,query=query,as_kind=as_kind,allow_new=allow_new,relation=relation)
+            semantic=semantic_operand(self,words,text,query=query,as_kind=as_kind or genitive,allow_new=allow_new,relation=relation)
             if semantic is not None:return semantic
         if not as_kind and (low[0] in {'my','your','his','her','its','our','their'} and len(words)>1 or len(words)>3 and "'" in words):
             return self.possessive(words,text,expected=expected,query=query,allow_new=allow_new)
@@ -443,7 +492,17 @@ class Grounder:
                 i=low0.index('of')
                 if i==1 and len(low0)>2:pair=(low0[0],words0[i+1:])
             elif len(low0)==2 and all(re.fullmatch('[a-z]+',x) for x in low0) and low0[0] not in self.w.seed.get('non_head_modifiers',()) and (low0[0] not in self.w.seed['modifiers'] or low0[0] in self.w.seed['kinds']):
-                pair=(low0[-1],words0[:-1])
+                # An unmarked noun/property compound can name a bearer, as
+                # in "blood pressure". An unfamiliar modifier cannot supply
+                # that noun merely because its following head is relational.
+                # Preserve such whole nominals through the ordinary pending
+                # constructor; explicit "humidity of X" remains a relation.
+                from .lexical_reconciliation import kind_inventory,select_form
+                strong,_=kind_inventory(self.w)
+                candidate=select_form(self.w,low0[0],category='kind',record=False)
+                if (self.w.candidates(low0[0]) or
+                        candidate is not None and candidate['target'] in strong):
+                    pair=(low0[-1],words0[:-1])
             if pair:
                 head,operand=pair
                 known=head_relations(self.w,Ref(head,'kind'))
@@ -490,7 +549,7 @@ class Grounder:
                 if r is None:raise Gap('speaker_unbound')
                 return self.w.mention(r)
             if phrase in ('they','them'):raise Gap('plural_or_singular_reference_unresolved')
-            if phrase=='it' and self.w.focus is not None and self.w.focus.sort=='kind':
+            if phrase=='it' and isinstance(self.w.focus,Ref) and self.w.focus.sort=='kind':
                 if self.w.compatibility(self.w.focus,expected) is False or self.w.compatibility(self.w.focus,'person') is True:
                     raise Gap('meaning_topic_role_mismatch')
                 if getattr(self.w,'active_reading',False):
@@ -508,7 +567,14 @@ class Grounder:
                         if step==horizon-1 or set(range(step+1,horizon))<=source_only_steps(self.w):
                             choices={self.w.focus}
                             for ref,path,nested,matrix in concept_source_occurrences(self.w,rec):
-                                if nested or not path or path[-1] not in {'subject','object','owner','source'}:continue
+                                participant_path=path
+                                if path and path[-1]=='identity':
+                                    from .situations import native_at
+                                    from .nominals import is_pending
+                                    try:description=native_at(rec['root'],path[:-1])
+                                    except (KeyError,IndexError,TypeError,AttributeError):description=None
+                                    if is_pending(description):participant_path=path[:-1]
+                                if nested or not participant_path or participant_path[-1] not in {'subject','object','owner','source'}:continue
                                 if (self.w.compatibility(ref,expected) is not False and self.w.compatibility(ref,'person') is not True
                                         and all(concept_reference_current(self.w,d) for d in occurrence_guards_at(self.w,uid,rec,path))):
                                     choices.add(ref)
@@ -561,9 +627,16 @@ class Grounder:
         known_label=bool(self.w.candidates(phrase)) if article is None else False
         try:kind=label if (named or known_label) and not as_kind else self.kind(words,allow_label=allow_label)
         except Gap as exc:
-            if not (getattr(self.w,'active_reading',False) and (concept or as_kind) and str(exc).startswith('unresolved_nominal:')):raise
+            if not (getattr(self.w,'active_reading',False) and (concept or as_kind or subject or query)
+                    and str(exc).startswith(('unresolved_nominal:','nominal_budget','invalid_kind'))):raise
             from .nominals import pending
             bare=low[1:] if article else low
+            # Commas between nominal modifiers preserve their source span,
+            # but are not part of the noun's lexical address. Coordinators
+            # and clause markers are still rejected by the typed boundary.
+            if ',' in bare:
+                if bare[0]==',' or bare[-1]==',' or any(a==b==',' for a,b in zip(bare,bare[1:])):raise
+                bare=[word for word in bare if word!=',']
             candidate=self.nominal_label(bare,singular_marked=article in {'a','an'})
             value=pending(self.w,candidate,words,expected)
             if value is None:raise
@@ -577,8 +650,8 @@ class Grounder:
             from .nominals import pending
             return (None if allow_label else pending(self.w,kind,words,expected)) or Ref(kind,'kind')
         if query and article in ('a','an'):raise Gap('query_existential_unresolved')
-        if article is None and self.w.focus is not None and self.w.focus.sort=='kind' and self.w.focus.name==kind:return self.w.focus
-        if article=='the' and self.w.focus is not None and self.w.focus.sort=='kind' and self.w.focus.name==kind:return self.w.focus
+        if article is None and isinstance(self.w.focus,Ref) and self.w.focus.sort=='kind' and self.w.focus.name==kind:return self.w.focus
+        if article=='the' and isinstance(self.w.focus,Ref) and self.w.focus.sort=='kind' and self.w.focus.name==kind:return self.w.focus
         candidates=self.w.candidates(kind,expected)
         if article in ('a','an') and not query:
             if not allow_new: raise Gap('scoped_witness_unresolved')
@@ -664,6 +737,12 @@ class Grounder:
             self.w.interpretation_refs.append('active_open_concept:'+kind)
             return ref
         if query or not allow_new and not (named and self.accommodate_named):raise Gap('missing_reference:'+kind)
+        if (getattr(self.w,'active_reading',False) and article is None
+                and low[0] in QUESTION_WORDS):
+            # Interrogative grammar is not evidence for a new namesake
+            # individual. Existing participants/designations have already
+            # been resolved above; preserve an unhandled question as open.
+            raise Gap('question_word_reference_open',{'surface':' '.join(words)})
         # Accommodation: an explicitly used definite description introduces a
         # local referent, not a claim of global uniqueness. Bare known nouns
         # can denote a substance or kind only when explicitly used as a kind.
@@ -1003,7 +1082,12 @@ class Grounder:
     def property_state(self,subject,surface):
         """Use the same signed or typed property value in clauses and replies."""
         property_value=self.w.seed['properties'].get(surface)
-        if property_value is None:return None
+        if property_value is None:
+            from .lexical_reconciliation import kind_inventory,select_form
+            if surface in kind_inventory(self.w)[0]:return None
+            selected=select_form(self.w,surface,category='property')
+            if selected is None:return None
+            surface=selected['target'];property_value=self.w.seed['properties'][surface]
         lesson=getattr(self.w,'property_lessons',{}).get(surface)
         if lesson:self.w.interpretation_refs.append(lesson['id'])
         dimension,value=property_value
@@ -1104,6 +1188,17 @@ class Grounder:
             if head in self.w.learned_forms:self.w.interpretation_refs.append(self.w.learned_forms[head])
             self.w.interpretation_refs.extend(expression.get('dependencies',()))
             return self.bind_arguments(node,binders)
+        if (not query and not self.w.chronological and getattr(self.w,'active_reading',False)
+                and len(low)>3 and low[1] in self.w.seed.get('predicate_particles',())
+                and low[2] in self.open_markers() and head not in BE|HAVE|AUX|PRONOUN):
+            # A post-verbal particle belongs to an open compound predicate.
+            # Keep its marked argument and lexical role without inventing a
+            # nominal object called BACK/OFF/etc. A learned phrase above can
+            # later replace this carrier with its implemented composition.
+            from .reading import event_marked_arguments
+            roles=event_marked_arguments(self,tail[1:],text)
+            return atom('unresolved_action',surface=' '.join(low[:2]),subject=s,
+                        particle=Ref(low[1],'particle'),**roles)
         if head=='not' or head in AUX and tail and tail[0].lower()=='not':
             body=tail if head=='not' else tail[1:]
             if not query and not self.w.chronological and getattr(self.w,'active_reading',False):
@@ -1190,8 +1285,18 @@ class Grounder:
         if head in BE:
             if not tail:raise Gap('missing_complement')
             rest=[x.lower() for x in tail]
-            epistemic=self.w.seed.get('epistemic_adverbs',{}).get(rest[0])
-            if (epistemic and not query and not self.w.chronological
+            epistemic_forms=self.w.seed.get('epistemic_adverbs',{})
+            epistemic_index=1 if rest[0] in self.w.seed.get('epistemic_degree_forms',{}) else 0
+            epistemic=None;epistemic_choice=None
+            if len(rest)>epistemic_index+1:
+                from .lexical_reconciliation import rank_labels,record_selection,MIN_MARGIN
+                candidates=rank_labels(rest[epistemic_index],epistemic_forms)
+                if candidates and (len(candidates)==1 or candidates[0]['score']-candidates[1]['score']>=MIN_MARGIN):
+                    epistemic_choice=candidates[0]
+                    if (not epistemic_index or epistemic_choice['target'] in
+                            self.w.seed['epistemic_degree_forms'][rest[0]]):
+                        epistemic=epistemic_forms[epistemic_choice['target']]
+            if (epistemic and not self.w.chronological
                     and getattr(self.w,'active_reading',False)):
                 # The epistemic operator owns the complete tensed complement:
                 # 'was probably locked' is possible(past(state)), never
@@ -1200,9 +1305,10 @@ class Grounder:
                 # surface stays in the source and the seed provenance; there
                 # is no probability operator or score.
                 operator=epistemic['operator']
-                content=self.pred(s,[head]+tail[1:],text,query,True)
+                content=self.pred(s,[head]+tail[epistemic_index+1:],text,query,True)
+                record_selection(self.w,{**epistemic_choice,'category':'epistemic_operator','role_conditioned':True})
                 self.w.interpretation_refs.append(
-                    'seed:epistemic_context:'+rest[0]+':'+operator)
+                    'seed:epistemic_context:'+' '.join(rest[:epistemic_index+1])+':'+operator)
                 return Form(operator,(content,))
             if (head in {'was','were'} and not self.w.chronological
                     and getattr(self.w,'active_reading',False)):
@@ -1213,6 +1319,12 @@ class Grounder:
                 present='are' if head=='were' else 'is'
                 return Form('past',(self.pred(s,[present]+tail,text,query,scoped),))
             if rest[0]=='not':return Form('not',(self.scoped_predicate(s,[head]+tail[1:],text,query),))
+            from .comparative_language import measured_predicate
+            measurement=measured_predicate(self,s,tail,text,query=query)
+            if measurement is not None:return measurement
+            from .nominal_slots import copular_apposition
+            apposition=copular_apposition(self,s,tail,text,query=query)
+            if apposition is not None:return apposition
             if not query and not self.w.chronological and getattr(self.w,'active_reading',False):
                 from .reading import naming_predicate,passive_method_predicate,passive_marked_head
                 named=naming_predicate(s,tail)
@@ -1254,7 +1366,7 @@ class Grounder:
                     return key[-1] if len(key)==1 or len(key)==2 and key[0]=='not' else None
                 surfaces=[state_surface(c) for c in chunks]
                 reserved=ARTICLE|BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|set(self.w.seed['modal_forms'])|{'not'}
-                if all(x and x not in reserved and (x in self.w.seed['properties'] or x not in self.w.forms and x not in self.w.seed['kinds'] and x.isalpha()) for x in surfaces) and any(x in self.w.seed['properties'] for x in surfaces):
+                if all(x and x not in reserved and (x in self.w.seed['properties'] or x not in self.w.forms and x not in self.w.seed['kinds'] and x.isalpha()) for x in surfaces):
                     terms=tuple(self.pred(s,[head]+c,text,query,True) for c in chunks)
                     return Form(rest[joins[0]],terms)
             from .relational import contract
@@ -1299,6 +1411,11 @@ class Grounder:
                 return self.comparison(s,tail,text,query)
             if rest[:2] in (['used','to'],['used','for']):
                 return atom('function',subject=s,content=self.function_content(s,tail[2:],text,query))
+            # A bare lexical state adjective uses its typed state contract;
+            # an article still explicitly selects the category sense.
+            # Some phase words name both a state and a substance class.
+            if len(rest)==1 and rest[0] in self.w.seed['properties']:
+                return self.property_state(s,rest[0])
             if ' '.join(rest) in self.w.seed['kinds']:
                 return self.nominal_classification(s,tail,text,query)
             operational=(len(rest)==1 and rest[0] in self.w.seed['properties'] and any(self.w.compatibility(s,k) is True
@@ -1341,21 +1458,23 @@ class Grounder:
                 self.w.check_frame(node)
                 meaning=Form('exists',(node,),agent,Ref(spec['roles']['subject'],'kind'))
                 return Form('past',(meaning,)) if head in {'was','were'} else meaning
-            if len(rest)==1 and rest[0] in self.w.seed['properties']:
-                return self.property_state(s,rest[0])
+            if len(rest)==1:
+                property_value=self.property_state(s,rest[0])
+                if property_value is not None:return property_value
             # An already attested conceptual label can be reused as a
             # copular category before its own definition is complete. An
             # unknown free adjective still requires its own meaning.
             if len(rest)==1 and not self.w.chronological and not self.w.candidates(rest[0]):
                 from .concepts import attestation
+                from .nominals import retained_category_head
                 category=self.nominal_head(rest[0])
                 # A grounded plural complement under plural copula supplies
                 # a category, not an unknown state adjective.
-                if (attestation(self.w,Ref(rest[0],'kind')) or head=='are' and category!=rest[0]
+                if (attestation(self.w,Ref(rest[0],'kind')) or retained_category_head(self.w,rest[0]) or head=='are' and category!=rest[0]
                         and (category in self.w.seed['kinds'] or Ref(category,'kind') in self.w.kind_edges())):
                     return self.nominal_classification(s,tail,text,query)
             if rest[0]=='in':return atom('in',subject=s,object=self.np(tail[1:],text,expected='place',query=query,allow_new=not scoped))
-            if rest[0] in ARTICLE:
+            if rest[0] in ARTICLE or (head=='are' and 'with' in rest and rest.index('with')>1):
                 # A typed description and optional count compression.
                 cut=rest.index('with') if 'with' in rest else len(rest)
                 from .reading import coordinated_classifier_operand
@@ -1399,6 +1518,11 @@ class Grounder:
             raise Gap('copular_complement_unresolved')
         if head in HAVE:
             if not tail:raise Gap('missing_object')
+            if head=='had':
+                # Native possession/count/state relations have tense just as
+                # action frames do. An earlier possession is descriptive;
+                # it does not become an unqualified current association.
+                return Form('past',(self.pred(s,['has']+tail,text,query,scoped),))
             if tail[0].lower()=='not':return Form('not',(self.pred(s,[head]+tail[1:],text,query,True),))
             if tail[0].lower() in self.w.seed.get('passive_forms',()) or tail[0].lower() in self.w.seed['completed_forms']:
                 return Form('perfect',(self.pred(s,tail,text,query,True),))
@@ -1443,6 +1567,10 @@ class Grounder:
                 if len(tail)==2 and tail[1].lower() in self.w.seed.get('quantity_surfaces',{}):
                     raise Gap('quantity_bearer_dimension_unresolved')
                 return self.counts(s,tail)
+            if not query and not self.w.chronological and getattr(self.w,'active_reading',False):
+                from .reading import coordinated_possession
+                coordinated=coordinated_possession(self,s,tail,text)
+                if coordinated is not None:return coordinated
             if not query and not scoped and head in {'have','has'}:
                 from .reading import association_members
                 members=association_members(self,s,tail,text)
@@ -1479,10 +1607,18 @@ class Grounder:
                     missing=partial(obj,['another'],'relative_identity_baseline_unresolved')
                     return conjunction((root,False),missing)[0]
                 return root
-            if tail[0].lower() not in ARTICLE and not (query and tail[0].startswith('\0')):raise Gap('possession_or_perfect_unresolved')
-            if len(tail)<2 and not query:raise Gap('missing_object')
+            bare=tail[0].lower() not in ARTICLE and not tail[0].startswith('\0')
+            if len(tail)<2 and tail[0].lower() in ARTICLE:raise Gap('missing_object')
             generic=isinstance(s,Ref) and s.sort=='kind'
+            # A mass/bare nominal is the object of the same native relation.
+            # It denotes its concept unless discourse already owns an actual
+            # named individual; no article or fabricated portion is required.
+            bare_kind=(bare and not self.w.candidates(' '.join(x.lower() for x in tail))
+                       and not any(x[:1].isupper() for x in tail))
             if (query or scoped) and not generic and tail[0].lower() in {'a','an'}:
+                from .partitives import operand as portion_operand
+                portion=portion_operand(self,tail,text,query=query)
+                if portion is not None:return possession_root(portion)
                 v=Var('@possessed','entity')
                 return Form('exists',(atom('has',subject=s,object=v),),v,Ref(self.kind(tail),'kind'))
             markers=[i for i,w in enumerate(tail) if w.lower()=='with']
@@ -1491,8 +1627,22 @@ class Grounder:
             eligible=(not query and not scoped and not generic and self.w.chronological and head in {'have','has'}
                 and tail[0].lower() in {'a','an'} and len(markers)==1 and 2<=markers[0]<len(tail)-1)
             before=self.w.fork() if eligible else None
-            try:obj=self.np(tail,text,query=query,as_kind=generic,allow_new=not scoped,concept=generic)
+            descriptive_before=(self.w.fork() if not query and not self.w.chronological
+                                and getattr(self.w,'active_reading',False) else None)
+            try:obj=self.np(tail,text,query=query,as_kind=generic or bare_kind,allow_new=not scoped,concept=generic or bare)
             except Gap as exc:
+                if descriptive_before is not None:
+                    from .grounding import blocking_gap
+                    if blocking_gap(exc):raise
+                    from .reading import recursive_owned_operand,open_attachment
+                    self.w.__dict__.update(descriptive_before.__dict__)
+                    trial=self.w.fork();g=type(self)(trial)
+                    try:obj=recursive_owned_operand(g,tail,text)
+                    except Gap as child_failure:
+                        if blocking_gap(child_failure):raise
+                        obj=open_attachment(s,tail,'possession_object_open:'+str(exc))
+                    else:self.w.__dict__.update(trial.__dict__)
+                    return possession_root(obj)
                 if before is None or not str(exc).startswith(('nominal_scope_unresolved','unresolved_nominal','nominal_budget')):raise
                 i=markers[0];trial=before;g=type(self)(trial)
                 kind=g.kind(tail[:i])
@@ -1686,6 +1836,9 @@ class Grounder:
             else:
                 pred=content.predicate if isinstance(content,Atom) else None
                 default=self.w.seed.get('declarative_modal_senses',{}).get(pred,{}).get(head)
+                if not default:
+                    from .exemplification import classification_modal
+                    default=classification_modal(self.w,s,content,head)
                 if not default and (pred=='function' or getattr(self.w,'functional_scope',False)):
                     default=self.w.seed.get('functional_modal_senses',{}).get(pred,{}).get(head)
                 if not default:
@@ -1750,7 +1903,7 @@ class Grounder:
             # Generic plural possession is a kind-level description of the
             # matrix owner, not a new participant or an ownership assertion.
             return self.generic_possession_operand(words[1:],text,owner,query=query,marker='generic_possession')
-        if words and words[0].lower() in {'a','an'} and not as_kind and (scoped or query and self.w.chronological):
+        if words and words[0].lower() in {'a','an'} and not as_kind and not kind_literal and (scoped or query):
             value=Var('@argument:'+key,'entity')
             if conditional:
                 from .grounding import digest
@@ -2469,6 +2622,11 @@ class Grounder:
             parts=phrase.split()
             for j in range(len(low)-len(parts)+1):
                 if low[j:j+len(parts)]==parts:owned.update(range(j,j+len(parts)))
+        for i in range(2,len(low)-1):
+            if (low[i] in self.w.seed.get('predicate_particles',()) and low[i+1] in self.open_markers()
+                    and low[i-1] not in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN
+                    and self.nominal_boundary(words[:i-1],open_label=True)):
+                owned.add(i)
         for i in range(1,min(len(words),12)):
             if i in owned:continue
             head=low[i];tail=words[i+1:]
@@ -2476,7 +2634,7 @@ class Grounder:
                     or head in self.w.seed['modal_forms'] or head in self.w.seed['properties']):continue
             # Known noun senses do not authorize an invented verb sense.
             # A reviewed action binding can still supply that alternative.
-            if head in self.w.seed['kinds'] and head not in self.w.forms:continue
+            if (head in self.w.seed['kinds'] or self.singular(head) in self.w.seed['kinds']) and head not in self.w.forms:continue
             if (getattr(self.w,'active_reading',False) and not self.w.chronological and
                     head.endswith(('s','ed')) and self.quantity_argument_start(tail) and
                     (self.owned_nominal_boundary(words[:i]) or self.nominal_boundary(words[:i],open_label=True))):
@@ -2505,9 +2663,44 @@ class Grounder:
             out.append(i)
         return out
 
-    def unknown_predicate(self,s,head,tail,text,query,scoped):
+    def unknown_predicate(self,s,head,tail,text,query,scoped,*,_reconcile=True):
         if head in FUNCTION_WORDS:raise Gap('function_word_in_predicate:'+head)
         if not head.isalpha():raise Gap('unknown_action:'+head)
+        if _reconcile:
+            from .lexical_reconciliation import rank_forms,record_selection,MIN_SCORE,MIN_MARGIN
+            from .reasoning import semantic_key
+            from .grounding import blocking_gap
+            ranked=rank_forms(self.w,head,category='action');viable=[]
+            # Native valency is evidence for lexical access. A nearby CREATE
+            # form cannot win an intransitive slot merely through spelling;
+            # an owned, still-open intransitive predicate remains a candidate.
+            for proposal in ranked:
+                if proposal['target']==head:break
+                minimum=MIN_SCORE-.05 if proposal['basis'].startswith('owned_encounter:') else MIN_SCORE
+                if proposal['score']<minimum:continue
+                trial=self.w.fork();g=type(self)(trial);target=proposal['target']
+                try:
+                    node=(g.pred(s,[target]+tail,text,query,scoped) if target in trial.forms
+                          else g.unknown_predicate(s,target,tail,text,query,scoped,_reconcile=False))
+                except Gap as exc:
+                    if blocking_gap(exc):raise
+                    continue
+                viable.append((proposal,node,trial))
+            if viable:
+                first,node,trial=viable[0]
+                close=[row for row in viable if first['score']-row[0]['score']<MIN_MARGIN]
+                if len({semantic_key(row[1]) for row in close})==1:
+                    record_selection(trial,{**first,'role_conditioned':True,'candidates':ranked})
+                    self.w.__dict__.update(trial.__dict__)
+                    return node
+                # A role-valid tie remains a finite lexical interpretation,
+                # even though its native predicate is still left open. The
+                # fallback carrier must not erase these useful alternatives.
+                record_selection(self.w,{'source':head,'target':None,
+                    'category':'action','basis':'competing_forms',
+                    'approximate':True,'selection':'unresolved','role_conditioned':True,
+                    'candidates':[{**proposal,'meaning':encode(value)}
+                                  for proposal,value,_ in close]})
         # Only a bounded argument shape is retained. Complex unknown syntax
         # stays unresolved rather than being converted to invented referents.
         # A duration qualifies the reported interaction, not a noun or an
@@ -2601,6 +2794,10 @@ class Grounder:
             for i,end in zip(cuts,cuts[1:]+[len(tail)]):
                 role=marked[tail[i].lower()]
                 if role in roles or i+1==end:raise Gap('marked_role_boundary:'+role)
+                if (query and tail[i+1:end]==['\0answer']
+                        and role in set(spec.get('kind_roles',()))|set(spec.get('concept_roles',()))):
+                    roles[role]=Var('answer','any')
+                    continue
                 roles[role]=self.operand(tail[i+1:end],text,key=role,binders=binders,owner=s,
                     expected=types[role],query=query,scoped=scoped,concept=generic or role in spec.get('concept_roles',()),
                     as_kind=generic,kind_literal=role in spec.get('category_roles',()))
@@ -2630,7 +2827,10 @@ class Grounder:
         # Unmarked typed adjuncts may occur at a predicate boundary, not just
         # at sentence end. Do not strip words inside a nominal operand.
         while tail:
-            index=-1 if tail[-1].lower() in adverbials else 0 if not spec['pattern'] and tail[0].lower() in adverbials else None
+            marked_start=(not spec['pattern'] or len(tail)>1 and
+                (tail[1].lower() in self.w.seed.get('deictic_place_adverbials',{})
+                 or isinstance(spec['pattern'][0],list) and tail[1].lower() in spec['pattern'][0]))
+            index=-1 if tail[-1].lower() in adverbials else 0 if marked_start and tail[0].lower() in adverbials else None
             if index is None:break
             from .model import decode
             role,value=adverbials[tail[index].lower()];value=decode(value)
@@ -2653,15 +2853,48 @@ class Grounder:
         cuts=[(i,marks[w.lower()]) for i,w in enumerate(tail) if w.lower() in marks]
         if cuts:
             if len({r for _,r in cuts})!=len(cuts) or any(r in roles for _,r in cuts):raise Gap('duplicate_action_adjunct')
+            # A leading optional adjunct must stop at the explicitly marked
+            # required role. Otherwise WITH X IN Y consumes the place inside
+            # the companion, then leaves the native frame without its IN Y.
+            # Only an actual contract delimiter licenses this boundary; do
+            # not guess where an unmarked nominal object might begin.
+            required_start=None
+            if cuts[0][0]==0 and spec['pattern'] and isinstance(spec['pattern'][0],list):
+                required_markers=set(spec['pattern'][0])
+                boundaries=[j for j,w in enumerate(tail) if j>0 and w.lower() in required_markers]
+                if len(boundaries)==1:required_start=boundaries[0]
+                elif boundaries:raise Gap('ambiguous_role_boundary:'+frame)
             for j,(i,role) in enumerate(cuts):
                 end=cuts[j+1][0] if j+1<len(cuts) else len(tail)
-                roles[role]=self.operand(tail[i+1:end],text,key=role,binders=binders,owner=s,expected=spec['adjuncts'][role]['kind'],query=query,scoped=scoped,concept=True,as_kind=generic and role in spec.get('kind_roles',()),kind_literal=role in spec.get('category_roles',()))
-            tail=tail[:cuts[0][0]]
+                if required_start is not None and i<required_start<end:end=required_start
+                span=tail[i+1:end]
+                if query and span==['\0answer']:
+                    roles[role]=Var('answer','any')
+                    continue
+                before=self.w.fork()
+                try:roles[role]=self.operand(span,text,key=role,binders=binders,owner=s,expected=spec['adjuncts'][role]['kind'],query=query,scoped=scoped,concept=True,as_kind=generic and role in spec.get('kind_roles',()),kind_literal=role in spec.get('category_roles',()))
+                except Gap as exc:
+                    from .grounding import blocking_gap
+                    if query or self.w.chronological or not getattr(self.w,'active_reading',False) or blocking_gap(exc):raise
+                    self.w.__dict__.update(before.__dict__)
+                    from .reading import owned_event_operand,owned_nominal_hole
+                    try:roles[role]=owned_event_operand(self,span,text,expected=spec['adjuncts'][role]['kind'])
+                    except Gap as child_failure:
+                        if blocking_gap(child_failure):raise
+                        roles[role]=owned_nominal_hole(self,span,spec['adjuncts'][role]['kind'])
+            if required_start is None:tail=tail[:cuts[0][0]]
+            else:
+                trailing=next((i for i,_ in cuts if i>required_start),len(tail))
+                tail=tail[required_start:trailing]
         pattern=spec['pattern']
         frontier_base=None
         for i,part in enumerate(pattern):
             if isinstance(part,list):
-                if pos>=len(tail) or tail[pos].lower() not in part:raise Gap('frame_separator:'+frame)
+                if pos>=len(tail) or tail[pos].lower() not in part:
+                    following=pattern[i+1] if i+1<len(pattern) else None
+                    deictic=(len(tail[pos:])==1 and tail[pos].lower() in self.w.seed.get('deictic_place_adverbials',{}))
+                    if deictic and isinstance(following,str) and spec['roles'].get(following)=='place':continue
+                    raise Gap('frame_separator:'+frame)
                 pos+=1;continue
             nextpart=pattern[i+1] if i+1<len(pattern) else None
             stop=len(tail)
@@ -2691,6 +2924,23 @@ class Grounder:
                     roles[part]=Form('past',(meaning,)) if done else meaning
             else:
                 chunk=tail[pos:stop];low_chunk=[w.lower() for w in chunk]
+                if (query and chunk==['\0answer']
+                        and part in set(spec.get('kind_roles',()))|set(spec.get('concept_roles',()))):
+                    # The role contract admits native descriptions as well as
+                    # individual identities. Keep its answer variable broad
+                    # enough to return that typed description; the enclosing
+                    # native role still supplies the compatibility constraint.
+                    roles[part]=Var('answer','any');pos=stop
+                    continue
+                place=(self.w.seed.get('deictic_place_adverbials',{}).get(low_chunk[0])
+                       if len(low_chunk)==1 and spec['roles'][part]=='place' else None)
+                if place and place.get('anchor')=='subject':
+                    # A deictic destination is a typed description relative to
+                    # its actual controller, not a new shared place identity.
+                    roles[part]=atom('contextual_place',anchor=s,
+                        relation=Ref(place['relation'],'place_context'))
+                    pos=stop
+                    continue
                 # Explicit indefinite role pairs are local binders, not two
                 # kinds named 'one place' and 'another'. The native frame
                 # must require the operands to be distinct. No witness is made.
@@ -2709,7 +2959,7 @@ class Grounder:
                     if self.w.compatibility(domain,spec['roles'][part]) is not True:raise Gap('role_domain_unresolved:'+part)
                     value=Var('@role:'+part,'entity');binders.append((value,domain));roles[part]=value
                 else:
-                    options=dict(key=part,binders=binders,owner=s,expected=spec['roles'][part],query=query,scoped=scoped,concept=part in spec.get('concept_roles',()) or getattr(self.w,'active_reading',False) and generic,relation=spec.get('relational_arguments',{}).get(part),kind_literal=part in spec.get('category_roles',()),as_kind=generic and (part in spec.get('kind_roles',()) or scoped and part in spec.get('concept_roles',()) and bool(chunk) and chunk[0].lower() in {'a','an'}))
+                    options=dict(key=part,binders=binders,owner=s,expected=spec['roles'][part],query=query,scoped=scoped,concept=part in spec.get('concept_roles',()) or getattr(self.w,'active_reading',False) and generic,relation=spec.get('relational_arguments',{}).get(part),kind_literal=part in spec.get('category_roles',()),as_kind=generic and (part in spec.get('kind_roles',()) or part in spec.get('concept_roles',()) and bool(chunk) and (chunk[0].lower() in ARTICLE or chunk[0]==chunk[0].lower())))
                     if getattr(self.w,'active_reading',False) and generic and not query and any(w in {'and','or'} for w in low_chunk):
                         # A coordinated nominal belongs to the existing native
                         # collection algebra, not an opaque compound label.
@@ -3108,6 +3358,10 @@ class Grounder:
         # A ranked type selector explicitly names the category before its
         # member. Do not classify the selector phrase itself as an entity.
         low=[w.lower() for w in words]
+        if getattr(self.w,'active_reading',False):
+            from .reading import source_question_boundary
+            question=source_question_boundary(self,words,text)
+            if question is not None:return question,False
         from .contextual_composition import comparative_selector
         ranked=(len(low)>4 and low[0]=='the' and comparative_selector(self.w.seed,low[1]) is not None)
         if (getattr(self.w,'active_reading',False) and not self.w.chronological
@@ -3374,6 +3628,9 @@ class Grounder:
     def _decode_words(self,words,text,query=False):
         if not words or len(words)>80:raise Gap('token_budget')
         low=[x.lower() for x in words]
+        from .narrative import decode as narrative_decode
+        narrative=narrative_decode(self,words,text,query)
+        if narrative is not None:return narrative
         from .composition import compose, wh, completed_query
         from .conversation_language import designation, value_query, intention_query
         named = designation(self, words, text, query)
@@ -3458,6 +3715,9 @@ class Grounder:
             from .cognitive_language import question as cognitive_question
             cognitive=cognitive_question(self,words,text)
             if cognitive is not None:return cognitive
+            from .comparative_language import property_question
+            measurement=property_question(self,words,text)
+            if measurement is not None:return measurement,False
             value_goal=self.computation_goal(words,text)
             if value_goal is not None:return value_goal,False
             categorical_value = value_query(self, words, text)
@@ -3502,6 +3762,9 @@ class Grounder:
             answer=wh(self,words,text)
             if answer is not None:return answer
         else:
+            from .exemplification import source as example_source
+            examples=example_source(self,words,text)
+            if examples is not None:return examples
             composed=compose(self,words,text)
             if composed is not None:return composed
         # Native clock offset; only in an explicitly ordered episode.
@@ -3588,15 +3851,18 @@ class Grounder:
             else:
                 for i in range(1,len(rest)):
                     if key not in AUX and self.participle_owns_predicate(rest[i-1]):continue
-                    if rest[i].lower() in self.w.forms or rest[i].lower() in HAVE|BE|{'not'} or rest[i].lower() in self.w.seed['intent_forms'] or any([x.lower() for x in rest[i:i+len(p.split())]]==p.split() for p in self.w.seed.get('predicate_phrases',{})):
+                    if rest[i].lower() in self.w.forms or self.graded_action_boundary(rest[i]) or rest[i].lower() in HAVE|BE|{'not'} or rest[i].lower() in self.w.seed['intent_forms'] or any([x.lower() for x in rest[i:i+len(p.split())]]==p.split() for p in self.w.seed.get('predicate_phrases',{})):
                         options.append(rest[:i]+([] if key in AUX else [aux])+rest[i:])
             successes=[];pending=[];successful_options=[]
             for option in options:
-                trial=self.w.fork();trial.past_query=key=='did'
+                trial=self.w.fork();trial.past_query=key in {'did','was','were'}
                 try:
-                    n,o=Grounder(trial).clause(option,text,True);successes.append((n,o,trial));successful_options.append(option)
+                    parser=Grounder(trial)
+                    n,o=compose(parser,option,text,True) or parser.clause(option,text,True)
+                    successes.append((n,o,trial));successful_options.append(option)
                 except Gap as e:
-                    if str(e) in {'ambiguous_reference','binding_budget'}:pending.append(e)
+                    from .grounding import blocking_gap
+                    if blocking_gap(e):pending.append(e)
             if pending:raise pending[0]
             if not successes:
                 from .concepts import active_symbolic_question
@@ -3910,7 +4176,8 @@ class Grounder:
         if (self.w.chronological or getattr(self.w,'active_reading',False)) and not query and len(low)>2:
             present=low[0] in {'is','are','am'};markers=self.w.seed.get('relative_temporal_adverbs',{})
             prefix=markers.get(low[1],{});suffix=markers.get(low[-1],{})
-            ongoing=present and prefix.get('scope') in {'continuing_state','prior_to_expectation'} and prefix.get('position')=='after_copula'
+            ongoing=(present and prefix.get('scope') in {'continuing_state','prior_to_expectation'}
+                     and prefix.get('position')=='after_copula' and low[2] not in {'and','or'})
             current=present and suffix.get('scope') in {'current_state','pending_transition'} and suffix.get('position')=='suffix' and (suffix.get('scope')!='pending_transition' or 'not' in low[1:-1])
             historical=suffix.get('scope')=='past_action' and suffix.get('position')=='suffix' and (low[0] in self.w.seed.get('same_form_tenses',()) or low[0] in self.w.seed['completed_forms'])
             repeated=suffix.get('scope')=='repeated_action' and suffix.get('position')=='suffix' and low[0] in self.w.seed['completed_forms']
@@ -4073,6 +4340,19 @@ class Grounder:
                         self.w.interpretation_refs.append('provisional:'+self.w.entities[v].introduction)
         if not getattr(self.w,'joint_binding',False):self.w.holes.clear()
         if isinstance(s,Ref):self.w.focus=s
+        elif (not query and not self.w.chronological
+                and getattr(self.w,'active_reading',False)):
+            from .nominals import is_pending
+            if is_pending(s):
+                # An owned whole noun remains a discourse participant while
+                # its modifiers/type are open. Keep its exact identity as
+                # the conceptual focus; never substitute the guessed head or
+                # introduce an instance. The ordinary IT resolver retains
+                # competing source participants and reference dependencies.
+                identity=dict(s.roles).get('identity')
+                if isinstance(identity,Ref) and identity.sort=='kind':
+                    self.w.focus=identity
+                    self.w.interpretation_refs.append('owned_nominal_focus:'+self.w.input_id)
         from .relational import contract
         self.w.meaning_focus=s if (contract(self.w,s) or {}).get('referential_slot') else None
         self.w.remember_discourse(node,focus=s)
@@ -4090,7 +4370,27 @@ class Grounder:
             quantified=self.quantified_state(words,text,report=False,query=query)
             if quantified is not None:return quantified
         low=[x.lower() for x in words]; finite=BE|HAVE|set(self.w.forms)|set(self.w.seed['modal_forms'])|set(self.w.seed['intent_forms'])|{'not'}
+        # Source clauses already enumerate owned open predicate boundaries.
+        # Questions must reach the same constructor for an inflected or
+        # misspelled known/retained action, before any exact finite-form gate.
+        if query:finite|={word for word in low[1:] if self.graded_action_boundary(word)}
         finite|={low[i] for i in range(1,len(low)-1) if low[i] in AUX and low[i+1]=='not' or low[i]=='did' and low[i+1] in self.w.forms}
+        # A declared pre-finite temporal modifier qualifies the proposition,
+        # not the subject's nominal head. Reuse the ordinary clause after
+        # removing only the owned modifier; its participant introductions and
+        # past scope remain native and source-owned.
+        markers=self.w.seed.get('relative_temporal_adverbs',{})
+        for i in range(1,len(words)-1):
+            modifier=markers.get(low[i],{})
+            if modifier.get('position')!='before_predicate' or low[i+1] not in finite:continue
+            from .situations import qualified
+            trial=self.w.fork()
+            node,occ=type(self)(trial).clause(words[:i]+words[i+1:],text,query,_open=_open)
+            if modifier.get('scope')=='past_action' and not occ:
+                from .composition import completed_query
+                node=completed_query(trial,node)
+            self.w.__dict__.update(trial.__dict__)
+            return qualified(node,occurrence=occ,time=Ref(f'{self.w.source}:{self.w.input_id}:{modifier["label"]}','relative_time')),False
         cuts=[i for i in range(1,len(words)) if low[i] in finite or any(low[i:i+len(p.split())]==p.split() for p in self.w.seed.get('predicate_phrases',{}))]
         if not query and self.w.chronological:
             cuts=[i-1 if i>1 and low[i-1]=='now' and low[i] in {'have','has'} else i for i in cuts]
@@ -4131,7 +4431,16 @@ class Grounder:
                     label=Ref(' '.join(low[:cut]),'kind')
                     if low[cut+1:cut+4] in (['a','kind','of'],['a','type','of']) or (low[0] not in ARTICLE and (label.name in trial.seed['kinds'] or claim_concept_attested(trial,label))):is_kind=True
                 if (not query and not trial.chronological and low[cut] not in finite and
-                        low[0] in {'a','an'} and not low[cut].endswith('ed')):is_kind=True
+                        low[0] in {'a','an'} and not (len(low[cut])>4 and low[cut].endswith('ed'))):is_kind=True
+                if (not query and not trial.chronological and low[cut] not in finite
+                        and low[0] not in ARTICLE|PRONOUN and not (len(low[cut])>4 and low[cut].endswith('ed'))
+                        and self.singular(low[cut-1])!=low[cut-1]
+                        and not trial.candidates(' '.join(low[:cut]))):is_kind=True
+                if (not query and not trial.chronological and low[cut] not in finite
+                        and low[0] not in ARTICLE|PRONOUN
+                        and any(low[cut-1].endswith(suffix) and len(low[cut-1])>len(suffix)+2
+                                for suffix in trial.seed.get('abstract_nominal_suffixes',()))
+                        and not trial.candidates(' '.join(low[:cut]))):is_kind=True
                 if not query and not trial.chronological and low[0] not in ARTICLE|PRONOUN and low[cut] not in trial.seed['completed_forms']:
                     # A previously described kind is reusable in later prose.
                     # Capitalization alone cannot create a new named witness.
@@ -4187,6 +4496,11 @@ class Grounder:
                 if described and getattr(trial,'generic_condition_scope',False):
                     label=' '.join(low[1:cut] if low[0] in ARTICLE else low[:cut])
                     if trial.candidates(label):described=False;is_kind=False
+                episodic_indefinite=(not query and low[0] in {'a','an'}
+                    and low[cut] in {'had','was','were'}|set(trial.seed['completed_forms'])
+                    and not described and not any(getattr(trial,key,False) for key in
+                        ('functional_scope','instructional_scope','inquiry_scope','conditional_participants')))
+                if episodic_indefinite:is_kind=False
                 genitive_kind=False
                 if not query and not trial.chronological and "'" in words[:cut] and low[cut] not in trial.seed['completed_forms']:
                     i=words[:cut].index("'")
@@ -4298,8 +4612,13 @@ class Grounder:
                     and (low[0] in {'a','an'} or low[:cut]==['something']))
                 bound_before=trial.fork() if fresh_subject else None
                 subject_binding=None
+                query_subject=(query and low[0] in {'a','an'} and
+                    (getattr(trial,'past_query',False) or low[cut] in trial.seed['completed_forms']))
                 try:
-                    if fresh_subject:
+                    if query_subject:
+                        domain=g.np(words[:cut],text,query=True,as_kind=True,concept=True,allow_new=False)
+                        s=Var('@question_subject','entity');subject_binding=(s,domain)
+                    elif fresh_subject:
                         # A consequent's new subject is an owned existential,
                         # not the antecedent's equal-named generic kind. Reuse
                         # the native nominal boundary and participant binder.
@@ -4330,12 +4649,14 @@ class Grounder:
                 node,occurrence=g.anchored(s,words[cut:],text,query)
                 if subject_binding is not None:
                     if occurrence:raise Gap('quantifier_witness_unresolved')
-                    from .reading import accept_bound_description
-                    enclosing=tuple(v for v in getattr(bound_before,'conditional_participants',()) if isinstance(v,Var))
                     root=g.bind_arguments(node,[subject_binding])
-                    g=type(self)(bound_before)
-                    node,occurrence=accept_bound_description(g,trial,root,outer_bound=enclosing)
-                    trial=g.w
+                    if query_subject:node=root
+                    else:
+                        from .reading import accept_bound_description
+                        enclosing=tuple(v for v in getattr(bound_before,'conditional_participants',()) if isinstance(v,Var))
+                        g=type(self)(bound_before)
+                        node,occurrence=accept_bound_description(g,trial,root,outer_bound=enclosing)
+                        trial=g.w
                 if generic_preference and not occurrence:
                     from .reading import open_attachment
                     # The alternative is descriptive evidence, not an
@@ -4347,6 +4668,21 @@ class Grounder:
                     raise Gap('tense_scope_ambiguous',{'surface':low[cut],'meaning':encode(node),
                         'alternatives':[{'meaning':encode(node),'occurrence':False},{'meaning':encode(node),'occurrence':True}],
                         'resolution_status':'ambiguous'})
+                if not query and low[cut] not in finite:
+                    # A local grammatical prior ranks still-open clause
+                    # boundaries. It never supplies the verb's meaning or
+                    # erases competing parses. A compact nominal controller
+                    # before a marked predicate is stronger than absorbing
+                    # that same candidate predicate into an opaque subject.
+                    nominal_head=low[cut-1]
+                    noun_cue=(self.singular(nominal_head)!=nominal_head
+                              or nominal_head in trial.seed['kinds']
+                              or any(nominal_head.endswith(suffix) for suffix in trial.seed.get('abstract_nominal_suffixes',())))
+                    score=(2 if noun_cue else 0)-(cut-1)*.1
+                    score-=2*sum(w in FUNCTION_WORDS for w in low[:cut])
+                    if low[cut+1:cut+2] and low[cut+1] in g.open_markers():score+=1
+                    if any(low[cut].endswith(suffix) for suffix in trial.seed.get('abstract_nominal_suffixes',())):score-=2
+                    trial._decode_clause_preference={'score':score,'basis':'nominal_controller_boundary','cut':cut}
                 successes.append((node,occurrence,trial))
             except Gap as e:errors.append(e)
         # An incomplete candidate with live alternatives cannot be silently ignored.

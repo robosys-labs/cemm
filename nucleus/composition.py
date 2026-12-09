@@ -533,10 +533,25 @@ def postposed_attribution(words,seed):
     while speaker and speaker[-1]==',':speaker=speaker[:-1]
     if len(speaker)<2:return None
     forms={f:spec for spec in seed.get('clause_frames',{}).values() for f in spec['forms']}
-    form=speaker[-1].lower();spec=forms.get(form)
+    from .lexical_reconciliation import rank_labels,MIN_MARGIN
+    def speech_form(surface):
+        rows=rank_labels(surface,forms,verbs=True)
+        leading=[row for row in rows if rows[0]['score']-row['score']<=MIN_MARGIN] if rows else []
+        if not leading or len({(forms[row['target']]['frame'],forms[row['target']]['role']) for row in leading})!=1:return None,None,None
+        selected=leading[0]
+        return selected['target'],forms[selected['target']],selected
+    form,spec,lexical=speech_form(speaker[-1].lower())
+    initial=False
+    if spec is None:
+        form,spec,lexical=speech_form(speaker[0].lower());initial=spec is not None
     if spec is None:return None
-    perfect=form in seed['completed_forms'] and len(speaker)>2 and speaker[-2].lower() in {'have','has','had'}
-    actor=speaker[:-2] if perfect else speaker[:-1]
+    perfect=not initial and form in seed['completed_forms'] and len(speaker)>2 and speaker[-2].lower() in {'have','has','had'}
+    actor=speaker[1:] if initial else speaker[:-2] if perfect else speaker[:-1]
+    attribution_time=None
+    if initial and len(actor)>2 and actor[-2].lower()=='one':
+        period=temporal_term(actor[-1:],seed)
+        if period is not None:
+            attribution_time=Ref('unspecified_'+period.name,'relative_time');actor=actor[:-2]
     groups=[]
     for start,end in regions:
         content=bounded[start+1:end]
@@ -544,7 +559,8 @@ def postposed_attribution(words,seed):
         if not content:return None
         groups.append(content)
     return {'actor':actor,'form':form,'spec':spec,'perfect':speaker[-2].lower() if perfect else None,
-            'tail':[t for content in groups for t in content],'quoted':True,'groups':groups}
+            'tail':[t for content in groups for t in content],'quoted':True,'groups':groups,
+            'attribution_time':attribution_time,'attribution_lexical':lexical}
 
 
 def quotation_receipt(world,body,groups):
@@ -632,6 +648,19 @@ def instrumental_method(g,matrix,method,text,depth,anchor=None,*,fronted=False):
 
 
 @traced('composition','words')
+def controlled_predicate_start(g,surface):
+    """An infinitival boundary can own an unfamiliar lexical predicate.
+
+    Syntax supplies the role, not its implementation. The matrix constructor
+    still has to close independently and an unknown goal remains typed open.
+    """
+    from .language import ARTICLE,BE,HAVE,AUX,PRONOUN,FUNCTION_WORDS
+    surface=surface.lower()
+    return (surface in g.w.forms or surface.isalpha() and surface not in
+            ARTICLE|BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|set(g.w.seed['modal_forms'])
+            |set(g.w.seed['kinds'])|set(g.w.seed['properties']))
+
+
 def compose(g,words,text,query=False,depth=0,anchor=None):
     """Return None if no new operator is involved; otherwise a native meaning.
     Explicit modifiers take precedence over an opaque unknown action.
@@ -788,6 +817,9 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
             trial=g.w.fork();gg=type(g)(trial)
             started=False
             try:
+                if plan.get('attribution_lexical'):
+                    from .lexical_reconciliation import record_selection
+                    record_selection(trial,{**plan['attribution_lexical'],'category':'action'})
                 actor=gg.np(plan['actor'],text,expected='person',subject=True)
                 started=True
                 tail=plan['tail'];quoted=plan['quoted'];spec=plan['spec']
@@ -796,7 +828,10 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 parser=lambda tokens,_: compose(gg,tokens,text,depth=depth+1) or gg.clause(tokens,text)
                 if quoted:
                     single=parser
-                    parser=lambda tokens,_: quoted_sequence(gg,tokens,text,single)
+                    if len(plan['groups'])>1:
+                        from .narrative import quoted_groups
+                        parser=lambda tokens,_: quoted_groups(gg,plan['groups'],text,single)
+                    else:parser=lambda tokens,_: quoted_sequence(gg,tokens,text,single)
                 # Attributed or quoted content has its own participants. A
                 # generic antecedent from the enclosing clause must not own a
                 # pronoun inside this content.
@@ -816,6 +851,9 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 if quoted:quotation_receipt(trial,body,plan['groups'])
                 node=atom(spec['frame'],subject=actor,**{spec['role']:body})
                 trial.check_frame(node);trial.focus=actor;g.w.__dict__.update(trial.__dict__)
+                if plan.get('attribution_time') is not None:
+                    if plan['form'] in seed['completed_forms']:node=Form('past',(node,))
+                    return qualified(node,False,time=plan['attribution_time']),False
                 if plan['perfect']:return Form('past' if plan['perfect']=='had' else 'perfect',(node,)),False
                 if getattr(trial,'active_reading',False) and plan['form'] in seed['completed_forms']:
                     return Form('past',(node,)),False
@@ -1095,12 +1133,14 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                     # local participants, independent of a causal/conditional rule.
                     open_temporal=(not g.w.chronological and getattr(g.w,'_decode_scoped_operations',False)
                                    and low[0] in {'when','while'})
-                    generic_temporal=temporal_as or generic_you or open_temporal
+                    from .clause_attachments import explicit_past_clause
+                    episodic_as=temporal_as and explicit_past_clause(g,condition_words)
+                    generic_temporal=(temporal_as and not episodic_as) or generic_you or open_temporal
                     old_generic=g.w.__dict__.get('generic_addressee');had_generic='generic_addressee' in g.w.__dict__
                     generic_rule=(op in {'if','unless'} and not g.w.chronological and not prior_entities
                                   and not getattr(g.w,'instructional_scope',False) and g.w.speaker is None and g.w.addressee is None)
                     prior_rule=g.w.__dict__.get('generic_condition_scope');had_rule='generic_condition_scope' in g.w.__dict__
-                    if generic_temporal or generic_rule:g.w.descriptive_scope=True
+                    if generic_temporal or generic_rule or episodic_as:g.w.descriptive_scope=True
                     if generic_rule:g.w.generic_condition_scope=True
                     if generic_you:g.w.generic_addressee=True
                     try:
@@ -1139,7 +1179,7 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                                     g.w.__dict__.pop('_conditional_participant_scope',None)
                             try:
                                 condition,co=scoped_child(g,decode,condition_words,None,'condition',
-                                                          no_witness=generic_temporal or conditional_scope)
+                                                          no_witness=generic_temporal or conditional_scope or episodic_as)
                             finally:
                                 if prior_member is not None:g.w.bound_refs=prior_member
                                 if prior_child is None:g.w.__dict__.pop('_decode_clause_owner',None)
@@ -1270,7 +1310,7 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                                                if op=='if' and not co else None)
                                     if directive is not None:main,mo=directive
                                     else:main,mo=scoped_child(g,decode,main_words,anchor,'matrix',
-                                                        no_witness=generic_temporal or conditional_scope or bool(local))
+                                                        no_witness=generic_temporal or conditional_scope or episodic_as or bool(local))
                                     if op=='if' and local and not mo:
                                         from .concepts import record_conditional_operands,_ConditionalOperand
                                         record_conditional_operands(g.w,condition,main,g.w._conditional_operand_owners)
@@ -1347,6 +1387,15 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                         if co or mo or set(g.w.entities)!=prior_entities:raise Gap('generic_temporal_scope_unresolved')
                         g.w.interpretation_refs.append('generic_temporal_association:causality_unasserted')
                         return Form('generic',(Form('while',(qualified(main),qualified(condition))),)),False
+                    if episodic_as:
+                        # Explicit past AS prose asserts its two descriptions,
+                        # while the connective may be temporal or explanatory.
+                        # Keep their native tense/negation and leave the exact
+                        # relation open; do not misclassify the history as a
+                        # nonfactive generic rule or invent a causal law.
+                        from .reading import open_attachment
+                        relation=open_attachment(None,words,'episodic_as_relation_open',marker='as')
+                        return Form('and',(qualified(main,mo),qualified(condition,co),relation)),False
                 finally:
                     # Guard binders are local to this conditional source.
                     # Restore the caller's world on every return path.
@@ -1505,6 +1554,117 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                     g.w.__dict__.update(trial.__dict__);return n,o
             except Gap as exc:
                 if str(exc) in {'ambiguous_reference','binding_budget','clause_meaning_ambiguous'}:raise
+    # Ellipsis can share a matrix predicate while each argument retains its
+    # own controlled purpose: [use water to cool X] and [energy to heat X].
+    # Recover the omitted predicate from its native one-operand contract;
+    # never flatten the objects and purposes into independent collections.
+    # Both children still pass through the ordinary scoped constructor.
+    matrix=next((i for i,w in enumerate(low) if w in g.w.forms),None)
+    if matrix is not None and (matrix>0 or anchor is not None):
+        spec=seed['frames'][g.w.forms[low[matrix]]]
+        one_role=(len(spec.get('pattern',()))==1 and isinstance(spec['pattern'][0],str)
+                  and spec['pattern'][0] in spec.get('roles',{}))
+        prefix_owned=any(w in seed['modal_forms'] or w in seed['intent_forms']
+                         or w in {'not','if','unless'} for w in low[:matrix])
+        if one_role and not prefix_owned:
+            for split in range(matrix+2,len(words)-2):
+                if low[split] not in {'and','or',','}:continue
+                left=words[:split-1] if words[split-1]==',' else words[:split]
+                right=words[split+1:]
+                if right[:1] and right[0].lower()=='and':right=right[1:]
+                if not right:continue
+                if right[0].lower() in set(g.w.forms)|{'is','are','was','were','has','have','had'}:continue
+                def purpose_boundary(span):
+                    return next((j for j in range(1,len(span)-1)
+                                 if span[j].lower()=='to' and controlled_predicate_start(g,span[j+1])),None)
+                lb=purpose_boundary(left[matrix+1:]);rb=purpose_boundary(right)
+                if lb is None or rb is None or ',' in right[:rb]:continue
+                if any(w.lower() in g.w.forms or w.lower() in {'is','are','was','were','has','have','had'}
+                       for w in right[:rb]):continue
+                trial=g.w.fork();gg=type(g)(trial)
+                try:
+                    a,ao=compose(gg,left,text,query,depth+1,anchor) or (
+                        gg.anchored(anchor,left,text,query) if anchor is not None else gg.clause(left,text,query))
+                    owner=controlled_subject(a)
+                    if owner is None:continue
+                    shared=[words[matrix]]+right
+                    b,bo=compose(gg,shared,text,query,depth+1,owner) or gg.anchored(owner,shared,text,query)
+                    if low[split]=='or':
+                        if set(trial.entities)!=set(g.w.entities):raise Gap('disjunctive_witness_unresolved')
+                        result=Form('or',(qualified(a,ao),qualified(b,bo))),False
+                    else:
+                        from .reading import conjunction
+                        result=conjunction((a,ao),(b,bo))
+                    g.w.__dict__.update(trial.__dict__)
+                    return result
+                except Gap as exc:
+                    from .grounding import blocking_gap
+                    if blocking_gap(exc):raise
+    # A delimited direct object list belongs to the same open matrix even
+    # before its action has a taught meaning. Do not force a nominal member
+    # through the independent-clause decoder merely because it is unfamiliar.
+    # Actual finite clauses, force markers and separately introduced subjects
+    # keep the ordinary coordination path and its competing source scopes.
+    if (not query and anchor is None and not g.w.chronological
+            and getattr(g.w,'active_reading',False) and ',' in low and 'and' in low
+            and len(words)<=96 and not set(low)&{'not','never','if','unless','when','while','because','but',';', '"'}):
+        from .language import ARTICLE,BE,HAVE,AUX,PRONOUN
+        from .grounding import constraints,atoms
+        first_join=min(i for i,w in enumerate(low) if w in {',','and'})
+        boundaries=[i for i in g.open_clause_cuts(words) if i<first_join
+                    and low[i] not in g.w.forms and low[i+1:i+2] and low[i+1] in ARTICLE]
+        finite=BE|HAVE|AUX|set(seed['modal_forms'])
+        finite_positions=[i for i,w in enumerate(low) if w in finite or
+            w in g.w.forms and w not in seed['kinds'] and
+            not (i>0 and low[i-1] in {',','and'} and (i+1==len(low) or low[i+1] in {',','and'}))]
+        independent=any(low[i+1] in PRONOUN or words[i+1][:1].isupper()
+                        for i in range(first_join,len(low)-1) if low[i] in {',','and'})
+        if boundaries and not finite_positions and not independent:
+            trial=g.w.fork();gg=type(g)(trial)
+            try:
+                try:node,occ=gg.clause(words,text)
+                except Gap as failure:
+                    if str(failure)!='clause_meaning_ambiguous':raise
+                    # The article delimits the unknown matrix's nominal
+                    # argument even when another speculative clause trial
+                    # introduced an unsupported scene individual. Reconstruct
+                    # only these explicit boundaries with conceptual owners;
+                    # preserve every admissible alternative transactionally.
+                    from .reading import owned_event_operand
+                    from .grounding import select_interpretation
+                    candidates=[];failures=[]
+                    for boundary in boundaries:
+                        if set(low[:boundary])&{'no','none','every','each','all','some','any','neither'}:continue
+                        branch=g.w.fork();bg=type(g)(branch)
+                        try:
+                            owner=owned_event_operand(bg,words[:boundary],text)
+                            n,o=bg.anchored(owner,words[boundary:],text)
+                            if (not o and branch.entities==g.w.entities and branch.claims==g.w.claims
+                                    and branch.events==g.w.events and branch.history==g.w.history
+                                    and constraints(branch,n)):
+                                candidates.append((n,o,branch))
+                        except Gap as exc:failures.append(exc)
+                    node,occ=select_interpretation(trial,candidates,failures,
+                        missing='owned_nominal_matrix_unresolved',ambiguous='owned_nominal_matrix_ambiguous',
+                        source_text=text,retain_clause=True)
+                core=node
+                if isinstance(core,Atom) and core.predicate=='unresolved_fragment':
+                    fields=dict(core.roles)
+                    core=fields.get('preference') if fields.get('reason')=='native_clause_alternatives' else None
+                fields=dict(core.roles) if isinstance(core,Atom) else {}
+                operand=fields.get('object')
+                if (not occ and isinstance(core,Atom) and core.predicate=='unresolved_action'
+                        and isinstance(operand,Atom)
+                        and (operand.predicate=='collection' or operand.predicate=='restricted'
+                             and any(a.predicate=='unresolved_fragment' and
+                                     dict(a.roles).get('owner_scope')=='enclosing_nominal'
+                                     for a in atoms(operand)))
+                        and trial.entities==g.w.entities and trial.claims==g.w.claims
+                        and trial.events==g.w.events and trial.history==g.w.history
+                        and constraints(trial,node)):
+                    g.w.__dict__.update(trial.__dict__)
+                    return node,False
+            except Gap:pass
     if not query:
         from .reading import structures
         structured=structures(g,words,text,depth,anchor,decode)
@@ -1665,7 +1825,10 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                     from .grounding import atoms
                     independent=independent or not any(n.predicate=='unresolved_fragment' for n in atoms(a))
                 owner=subject(a) if shared else None
-                if shared and (owner is None or scope_root(a)):continue
+                if shared and (owner is None or scope_root(a)):
+                    from .narrative import positive_controller
+                    owner=positive_controller(a)
+                    if owner is None:continue
                 explicit=(anchor is None and trial.chronological and len(right)>1
                           and right[0].lower() in {'i','you'} and right[1].lower() in finite)
                 # The previous conjunct owns its own conceptual participants.
@@ -1717,15 +1880,17 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
             except Gap as exc:
                 if str(exc) in {'ambiguous_reference','binding_budget','incompatible_bindings','composition_depth','token_budget'} or exc.detail.get('resolution_status') in {'ambiguous','exhausted'}:raise
                 continue
-    # Method and purpose take a native action with the same subject. A
-    # prepositional 'to' with an entity is still handled by the original frame.
-    if not query:
+    # Source clauses and query clauses construct the same controlled native
+    # operand. Query inversion only places the missing typed role; it does not
+    # replace purpose with a surface-string condition.
+    # A prepositional 'to' with an entity remains owned by the original frame.
+    if len(words)>3:
         for i in range(2,len(words)-1):
             op=low[i]; following=low[i+1]
             # A postposed instrumental participle shares the matrix controller.
             # Test the complete left operand first; do not turn a noun's
             # reduced relative into an instrumental action by token matching.
-            if (op=='using' and low[i-1]!='by' or op=='by' and following=='using') and not g.w.chronological and not any(w in {'which','who','that'} for w in low[:i]):
+            if not query and (op=='using' and low[i-1]!='by' or op=='by' and following=='using') and not g.w.chronological and not any(w in {'which','who','that'} for w in low[:i]):
                 try:
                     left=words[:i-1] if words[i-1]==',' else words[:i]
                     method=[seed['gerunds']['using']]+words[i+(2 if op=='by' else 1):]
@@ -1776,7 +1941,7 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                     for j in range(i-1):
                         if low[j] in spec['forms'] and not any(w in spec['marker'] for w in low[j+1:i]):owned=True
                 if owned:continue
-            if not (op=='by' and following in seed.get('gerunds',{}) or op=='to' and following in g.w.forms):continue
+            if not (op=='by' and following in seed.get('gerunds',{}) or op=='to' and controlled_predicate_start(g,following)):continue
             a,ao=child(words[:i]);s=controlled_subject(a) if op=='to' else subject(a)
             if s is None or op=='by' and scope_root(a):raise Gap('embedded_scope_unresolved')
             tail=words[i+1:];tail=[seed.get('gerunds',{}).get(following,following)]+tail[1:]
@@ -1786,7 +1951,7 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
             if binders and any(w.lower() in {'it','them','its','their'} for w in tail):
                 raise Gap('scoped_purpose_reference_unresolved')
             def decode_purpose(tokens,owner):
-                b=g.pred(owner,tokens,text,query=False,scoped=op=='to')
+                b=g.pred(owner,tokens,text,query=query,scoped=op=='to')
                 from .grounding import resolve
                 b=resolve(g.w,b,occurrence=ao and op=='by');g.w.holes.clear()
                 return b,False
@@ -1818,12 +1983,29 @@ def question_completions(g,options,question):
     expanded=[]
     for option in options:
         expanded.append((option,question))
+        if question in {'who','what'} and option[-1:]==[ANSWER]:
+            # A missing argument can precede an owned controlled complement.
+            # Try the declared frame's last operand at that boundary and let
+            # the ordinary native constructor validate both role and scope.
+            for boundary in range(2,len(option)-2):
+                if (option[boundary].lower()=='to'
+                        and controlled_predicate_start(g,option[boundary+1])):
+                    candidate=option[:boundary]+[ANSWER]+option[boundary:-1]
+                    expanded.append((candidate,question))
         for i,word in enumerate(option):
             phrase=next((value for key,value in g.w.seed.get('predicate_phrases',{}).items()
                          if [token.lower() for token in option[i:]]==key.split()),None)
             frame=g.w.forms.get(phrase or word.lower())
             if not frame:continue
             spec=g.w.seed['frames'][frame];pattern=spec['pattern']
+            if question=='where':
+                # A declared facet can address an optional role (recipient,
+                # route, etc.) rather than the last mandatory participant.
+                for role in spec.get('selection_facets',{}).get('place',()):
+                    adjunct=spec.get('adjuncts',{}).get(role,{})
+                    markers=adjunct.get('markers',())
+                    if markers and not any(str(token).lower() in markers for token in option[i+1:]):
+                        expanded.append((option+[markers[0],ANSWER],'what'))
             if not pattern or not isinstance(pattern[-1],str):continue
             role=pattern[-1];expected=spec['roles'][role]
             if question=='where' and expected!='place':continue
@@ -1854,6 +2036,24 @@ def completed_query(world,node):
     each unscoped predicate sibling receives the question's past qualifier.
     """
     if isinstance(node,Form):
+        if node.op in LINKS and len(node.args)==2:
+            def earlier(value):
+                if isinstance(value,Atom) and value.predicate=='qualified':
+                    fields=dict(value.roles);body=fields.get('content')
+                    spec=world.seed['frames'].get(body.predicate,{}) if isinstance(body,Atom) else {}
+                    if spec and not spec.get('stative'):
+                        fields['occurrence']=True
+                    else:fields['content']=completed_query(world,body)
+                    return atom('qualified',**fields)
+                return completed_query(world,value)
+            first,last=node.args
+            if node.op=='purpose' and isinstance(first,Atom) and first.predicate=='qualified':
+                matrix=dict(first.roles).get('content')
+                spec=world.seed['frames'].get(matrix.predicate,{}) if isinstance(matrix,Atom) else {}
+                if not spec or spec.get('stative'):
+                    if isinstance(last,Atom) and last.predicate=='qualified':
+                        return purpose_content(completed_query(world,matrix),dict(last.roles)['content'])
+            return Form(node.op,(earlier(first),earlier(last) if node.op=='means' else last),node.var,node.domain)
         if node.op=='not':
             return Form('not',(completed_query(world,node.args[0]),))
         if node.op in {'and','or'}:
@@ -1866,8 +2066,12 @@ def completed_query(world,node):
         if 'content' in roles:
             roles['content']=completed_query(world,roles['content'])
             return atom('qualified',**roles)
+    # Built-in native relations and declared relation contracts are temporal
+    # meanings too; restricting inversion to frames silently made HAD current.
+    temporal_predicates=(set(world.seed['frames'])|set(world.seed.get('relations',{}))
+                         |{'has','in','isa','state','count','count_bound','unresolved_property'})
     return (Form('past',(node,))
-            if isinstance(node,Atom) and node.predicate in world.seed['frames'] else node)
+            if isinstance(node,Atom) and node.predicate in temporal_predicates else node)
 
 
 def guarded_wh(g,words,text,cut,depth=0):
@@ -2028,7 +2232,8 @@ def wh(g,words,text):
         for option,_ in question_completions(g,options,q):
             trial=g.w.fork()
             try:
-                node,occ=type(g)(trial).clause(option,text,True)
+                gg=type(g)(trial)
+                node,occ=compose(gg,option,text,True) or gg.clause(option,text,True)
                 if not occ and any(v.name=='answer' for v in free_vars(node)):
                     from .reading import modal_content_question
                     selected=modal_content_question(trial,node)
@@ -2140,11 +2345,11 @@ def wh(g,words,text):
                     walk(value.domain,restricted,modal_owner)
         walk(node)
         return len(modals)==1 and not exposed
-    successes=[];exact=[];ambiguous=[]
+    successes=[];exact=[];role_completions=[];ambiguous=[]
     for opt,facet in expanded:
-        trial=g.w.fork();gg=type(g)(trial)
+        trial=g.w.fork();trial.past_query=past;gg=type(g)(trial)
         try:
-            n,occ=gg.clause(opt,text,True)
+            n,occ=compose(gg,opt,text,True) or gg.clause(opt,text,True)
             if past:n=completed_query(trial,n)
             if modal_facet and not modal_survives(n,aux):continue
             from .reasoning import free_vars
@@ -2159,9 +2364,19 @@ def wh(g,words,text):
             # variable, separate from the @situation being asked about. The
             # adapter relies on source method links having distinct endpoints
             # (no self-method); it neither asserts nor proves that inequality.
-            candidate=selection(n,facet,mode=mode,current=current)
+            # Native links already own their endpoint constraints. Wrapping a
+            # purpose-filtered role query as one situation would look for a
+            # fictitious situation whose content is the whole relation.
+            native_role=(facet in {'who','what'} and
+                         (past or q=='where' or isinstance(n,Form) and n.op in LINKS))
+            candidate=n if native_role else selection(n,facet,mode=mode,current=current)
             successes.append((candidate,trial))
             if opt in options:exact.append((candidate,trial))
+            elif q=='where' and facet=='what':
+                # An explicit native place-role declaration owns this gap.
+                # Prefer that participant query over a free situation-place
+                # qualifier that ignores the verb's lexical role structure.
+                role_completions.append((candidate,trial))
         except Gap as exc:
             if modal_facet:
                 # A clause cut may be ambiguous only because one alternative
@@ -2185,13 +2400,13 @@ def wh(g,words,text):
                     candidate=selection(value,q,mode=mode)
                     successes.append((candidate,trial));exact.append((candidate,trial))
                     continue
-                if (str(exc) in {'clause_meaning_ambiguous','question_meaning_ambiguous','binding_budget'}
-                        or exc.detail.get('resolution_status') in {'ambiguous','exhausted'}):
-                    ambiguous.append(exc)
+            from .grounding import blocking_gap
+            if blocking_gap(exc):ambiguous.append(exc)
             continue
-    if exact:successes=exact
+    if role_completions:successes=role_completions
+    elif exact:successes=exact
+    if not successes and ambiguous:raise ambiguous[0]
     if modal_facet and not successes:
-        if ambiguous:raise ambiguous[0]
         if modal_truncated:raise Gap('question_work_budget')
     if not successes:
         from .concepts import active_symbolic_question

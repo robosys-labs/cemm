@@ -491,6 +491,10 @@ class ContinuousMeaning:
             from .situations import owned_open_role_answer
             selected=owned_open_role_answer(native,node)
             if selected is not None:answer=selected
+        if answer.get('status')=='unknown' and 'cognition' not in answer:
+            from .situations import owned_existential_role_answer
+            selected=owned_existential_role_answer(native,node)
+            if selected is not None:answer=selected
         result=self._preferred_answer(decode(answer.get('query',encode(node))),answer)
         if 'query_interpretation' in answer:result['query_interpretation']=answer['query_interpretation']
         return result
@@ -502,8 +506,9 @@ class ContinuousMeaning:
         native=self._active_cache['world']
         # Proof verification in the native engine is relative to its premises.
         # Here those premises are all revisable, not authenticated source facts.
+        interpreted=decode(answer.get('query')) if answer.get('query') is not None else node
         result={'status':'preferred_'+('dependent_dispute' if answer['status']=='supported' and answer.get('dependency_conflicts') else answer['status']),'native_status':answer['status'],
-                'query':encode(node),'query_open':node is None or unresolved(node),
+                'query':encode(interpreted),'query_open':answer.get('query_open',interpreted is None or unresolved(interpreted)),
                 'support_verified':False,'proof_verified':False,
                 'complete':False,'native_complete':answer.get('native_complete',False),
                 'premise_derivation_valid':answer.get('premise_derivation_valid',False),
@@ -518,7 +523,9 @@ class ContinuousMeaning:
                 'reading_evidence':{key:native.prose_sources[key] for key in dict.fromkeys(t['input'] for t in answer.get('trace',{}).values()) if key in getattr(native,'prose_sources',{})}}
         if 'cognition' in answer:
             result['cognition']=deepcopy(answer['cognition'])
-        for key in ('observation_stages','query_learning','inspection_verified','reference_issues','epistemic_report'):
+        for key in ('observation_stages','query_learning','inspection_verified','reference_issues','epistemic_report',
+                    'reference_resolution','reference_ambiguous','lexical_interpretation','interpretation_dependent',
+                    'query_interpretation','query_gap','detail'):
             if key in answer:result[key]=deepcopy(answer[key])
         if 'computation' in answer:
             result['computation']=answer['computation']
@@ -538,12 +545,12 @@ class ContinuousMeaning:
                 if source in getattr(native,'prose_sources',{}):result['reading_evidence'][source]=native.prose_sources[source]
         if answer['status']!='supported' and 'cognition' not in answer:
             from .acquisition import query_active_relational_learning
-            interpretations=query_active_relational_learning(native,node)
+            interpretations=query_active_relational_learning(native,interpreted)
             if interpretations is not None:result['learned_interpretations']=interpretations
-            alternatives=self._interpretation_answers(node,native)
+            alternatives=self._interpretation_answers(interpreted,native)
             if alternatives is not None:result['reading_interpretations']=alternatives
         from .goal_dependencies import goal_dependencies
-        result['goal_dependencies']=goal_dependencies(native,node,result)
+        result['goal_dependencies']=goal_dependencies(native,interpreted,result)
         return result
 
     @staticmethod

@@ -24,6 +24,9 @@ def semantic_operand(g,words,text,*,query=False,as_kind=False,allow_new=True,rel
     low=[w.lower() for w in words]
     def nominal(tokens, *, open_handle=False):
         generic=as_kind
+        if generic:
+            label=' '.join(w.lower() for w in tokens).removeprefix('the ')
+            if g.w.candidates(label):generic=False
         if not generic and not g.w.chronological:
             try:
                 label=g.kind(tokens)
@@ -93,11 +96,50 @@ def semantic_operand(g,words,text,*,query=False,as_kind=False,allow_new=True,rel
         i=markers[0];base=words[:i-1] if words[i-1]==',' else words[:i]
         if not base or i+2==len(words):raise Gap('example_operand_missing')
         return atom('illustrated',subject=nominal(base),examples=examples(words[i+2:]))
+    # A nominal LIKE supplement describes an explicit base with illustrative
+    # operands. It does not classify those operands or assert that they are
+    # actual parts of the matrix. Parse it before its internal coordination
+    # can flatten the base into the first example's lexical name.
+    if getattr(g.w,'active_reading',False) and not g.w.chronological:
+        from .lexical_reconciliation import rank_labels,record_selection
+        like=[];known_non_markers=set(g.w.forms)|set(g.w.seed['kinds'])|set(g.w.seed['properties'])
+        for i in range(1,len(words)-1):
+            if low[i]!='like' and low[i] in known_non_markers:continue
+            choices=rank_labels(low[i],['like'])
+            if choices:like.append((i,choices[0]))
+        if len(like)==1:
+            i,choice=like[0]
+            if ',' not in low[:i] and not set(low[:i])&RELATIVE:
+                before=g.w.fork()
+                try:
+                    result=atom('illustrated',subject=nominal(words[:i],open_handle=True),
+                                examples=examples(words[i+1:]))
+                    record_selection(g.w,{**choice,'category':'nominal_example_marker'})
+                    return result
+                except Gap as failure:
+                    from .grounding import blocking_gap
+                    g.w.__dict__.update(before.__dict__)
+                    if blocking_gap(failure):raise
     if low[0]=='any':
         if len(words)==1:raise Gap('free_choice_domain_missing')
         return atom('unrestricted',subject=nominal(words[1:]))
+    from .clause_attachments import reduced_passive_operand,supplemented_nominal
+    supplemented=supplemented_nominal(g,words,text,query=query)
+    if supplemented is not None:return supplemented
+    passive_operand=reduced_passive_operand(g,words,text,query=query)
+    if passive_operand is not None:return passive_operand
     descriptive=not g.w.chronological and (as_kind or not allow_new or getattr(g.w,'descriptive_scope',False))
     if descriptive:
+        if getattr(g.w,'active_reading',False) and not query:
+            # A possessive determiner without a resolved owner is still an
+            # open reference obligation. It is not part of a new bare kind
+            # label (for example, a member in an INCLUDING list).
+            if (as_kind and len(words)>1 and low[0] in {'my','your','his','her','its','our','their'}
+                    and not set(low)&{'and','or',','}
+                    and g.nominal_boundary(words,open_label=True)):
+                return owned_nominal_hole(g,words)
+            owned=owned_nominal_scope_operand(g,words,text)
+            if owned is not None:return owned
         contexts=[i for i,w in enumerate(low) if i>0 and w=='where']
         if contexts and getattr(g.w,'active_reading',False) and not query:
             if len(contexts)!=1:raise Gap('nominal_context_attachment_ambiguous')
@@ -269,14 +311,15 @@ def semantic_operand(g,words,text,*,query=False,as_kind=False,allow_new=True,rel
             from .reasoning import semantic_key
             if len({semantic_key(n) for n in binary})!=1:raise Gap('nominal_relation_ambiguous')
             return binary[0]
-        genitives=[i for i in range(1,len(bare)-2) if lows[i]=="'" and lows[i+1]=='s']
+        genitives=[(i,i+2 if lows[i+1]=='s' else i+1) for i in range(1,len(bare)-1)
+                   if lows[i]=="'" and (lows[i+1]=='s' and i+2<len(bare) or lows[i-1].endswith('s'))]
         if len(genitives)==1:
-            i=genitives[0];head=Ref(g.kind(bare[i+2:]),'kind')
+            i,after=genitives[0];head=Ref(g.kind(bare[after:]),'kind')
             from .relational import head_relations,bind
             owner=nominal(bare[:i]);relations=head_relations(g.w,head)
             if len(relations)==1:return bind(g.w,head,owner,relation=relations[0])
             if len(relations)>1:raise Gap('ambiguous_genitive_relation')
-            return atom('possessed',subject=nominal(bare[i+2:]),owner=owner)
+            return atom('possessed',subject=nominal(bare[after:]),owner=owner)
         if len(bare)>1:
             resource=g.w.seed.get('nominal_resource_modifiers',{}).get(lows[0])
             if resource:
@@ -317,7 +360,7 @@ def semantic_operand(g,words,text,*,query=False,as_kind=False,allow_new=True,rel
 def split_units(text):
     # Sentence punctuation inside balanced parenthetical material is not a
     # boundary. Unbalanced input remains an auditable gap, never truncated.
-    from .decoding_trace import QUOTATION_PAIRS
+    from .decoding_trace import QUOTATION_PAIRS,TITLE_ABBREVIATIONS
     depth=0;start=0;out=[];quotes=[];terminal=False
     duplicates=[m.start() for m in re.finditer(r'\(\(\s*/',text)]
     repair=duplicates[0] if len(duplicates)==1 and text.count('(')==text.count(')')+1 else -1
@@ -342,7 +385,14 @@ def split_units(text):
             quotes.append(QUOTATION_PAIRS[c]);terminal=False;continue
         if c=='(' and i!=repair:depth+=1
         elif c==')':depth-=1
-        if depth==0 and (c=='\n' or c in '.!?' and following.isspace()):
+        abbreviation=False
+        if c=='.' and following.isspace():
+            word=re.search(r'([^\W\d_]+)$',text[:i])
+            next_word=re.match(r'\s+([^\W\d_]+)',text[i+1:])
+            abbreviation=bool(word and next_word and (
+                word.group().casefold() in TITLE_ABBREVIATIONS or
+                len(word.group())==1 and word.group().isupper() and next_word.group(1)[:1].isupper()))
+        if depth==0 and (c=='\n' or c in '.!?' and following.isspace() and not abbreviation):
             unit=text[start:i+1].strip();start=i+1
             if unit:out.append(unit)
     if text[start:].strip():out.append(text[start:].strip())
@@ -407,6 +457,66 @@ def open_attachment(owner,words,reason,**roles):
     return atom('unresolved_fragment',**fields,**roles)
 
 
+def established_question_name(world,label):
+    """Positive participant/name evidence can override a grammatical marker."""
+    return (label in getattr(world,'chat_participants',{}) or bool(world.designations(label))
+            or any(entity.label==label and not entity.provisional and world.reference_visible(ref)
+                   for ref,entity in world.entities.items()))
+
+
+def source_question_boundary(g,words,text):
+    """Keep source interrogatives nonasserting before declarative recovery.
+
+    A rhetorical or unanswered source question supplies neither a new
+    individual named after its WH marker nor an assertion of its inner
+    predicate. Its exact span remains an owned open speech act. Explicit
+    enrolled participants and positive designations can still use the same
+    spelling as a name.
+    """
+    from .language import QUESTION_WORDS,BE,HAVE,AUX,PRONOUN,FUNCTION_WORDS
+    if len(words)<2:return None
+    low=[str(word).lower() for word in words]
+    if low[0] not in QUESTION_WORDS:return None
+    w=g.w
+    if established_question_name(w,low[0]):return None
+    finite=BE|HAVE|AUX|set(w.seed['modal_forms'])
+    boundary=next((i for i in range(1,min(len(words),7)) if low[i] in finite),None)
+    if boundary is None:return None
+    # WH + a short nominal selector can precede inversion ("which tool
+    # could ..."). A finite or pronominal clause inside that selector is a
+    # different construction and retains its ordinary unresolved handling.
+    prefix=low[1:boundary]
+    if (prefix and (low[0] not in {'what','which','whose','how'}
+                    or any(not word.replace('-','').isalpha() or word in PRONOUN|FUNCTION_WORDS
+                           or word in w.forms and word not in w.seed['kinds'] for word in prefix))):
+        return None
+    content=open_attachment(None,words,'source_question_open',marker=Ref(low[0],'question_word'))
+    # Reuse the native nonasserting operator used for explicitly punctuated
+    # source questions. The rhetorical intent and inner query remain open.
+    return Form('question',(content,))
+
+
+def owned_nominal_hole(g,words,expected='entity'):
+    """Retain an already delimited nominal in an entity-valued slot.
+
+    An open proposition cannot be a collection member merely because both
+    use Atom. The expected type and candidate head remain obligations; the
+    complete original span stays attached, including unknown modifiers.
+    """
+    from .language import ARTICLE,FUNCTION_WORDS,BE,HAVE,AUX,PRONOUN
+    low=[str(word).lower() for word in words]
+    bare=low[1:] if low and low[0] in ARTICLE else low
+    if not bare:raise Gap('owned_nominal_empty')
+    markers=g.open_markers()|{'of','during','in','on','at','for','with','from','to'}
+    boundary=next((i for i,word in enumerate(bare) if i and word in markers),len(bare))
+    candidates=[word for word in bare[:boundary] if word.replace('-','').isalpha()
+                and word not in FUNCTION_WORDS|BE|HAVE|AUX|PRONOUN]
+    if not candidates:raise Gap('owned_nominal_head_open')
+    fields=dict(open_attachment(None,words,'owned_nominal').roles);fields.pop('reason')
+    return atom('unresolved_nominal',**fields,identity=Ref(' '.join(bare),'kind'),
+                head=Ref(g.nominal_head(candidates[-1]),'kind'),expected=Ref(expected,'kind'),conceptual=True)
+
+
 def numeric_identifier_operand(g,words,text):
     """Compose a known nominal head and an owned numeric identifier value.
 
@@ -458,7 +568,7 @@ def owned_relation_candidates(world,subject,marker,operand,*,bearer=None):
                 try:candidates.append(bind(world,subject,operand,relation=relation))
                 except Gap:pass
         for spec in world.seed.get('nominal_binary_relations',()):
-            if (spec.get('surface')=='compound' and fits(subject,spec['head_kind']) is not False
+            if (spec.get('surface')=='compound' and fits(subject,spec['head_kind']) is True
                     and fits(operand,spec['complement_kind']) is not False):
                 candidates.append(atom(spec['relation'],**{
                     spec['head_role']:subject,spec['complement_role']:operand}))
@@ -867,23 +977,31 @@ def coordinated_possession(g, owner, words, text):
     A numeric part binds its own count and operand; never count the guessed
     head of a compound. Failed child operands stay local to their own role.
     """
-    from .grounding import constraints,blocking_gap
+    from .grounding import constraints,blocking_gap,conceptual_operand
     from .reasoning import free_vars
     if not getattr(g.w,'active_reading',False) or g.w.chronological or not (
-            isinstance(owner,Var) or isinstance(owner,Ref) and owner.sort=='kind'):return None
+            isinstance(owner,Var) or conceptual_operand(g.w,owner)):return None
     if any(getattr(g.w,k,False) for k in ('functional_scope','instructional_scope','inquiry_scope','conditional_participants')):return None
     low=[w.lower() for w in words]
     if not words or 'and' not in low or any(w in {'or','not','no','if','unless','without','but',';','"'} for w in low):return None
-    cuts=[i for i,w in enumerate(low) if w=='and']
-    if len(cuts)>5:return None
+    cuts=[i for i,w in enumerate(low) if w in {'and',','}]
+    if len(cuts)>12:return None
+    spans=[];start=0
+    for end in cuts+[len(words)]:
+        if end>start:spans.append(words[start:end])
+        elif end==len(words) or not (low[end]=='and' and end and low[end-1]==','):return None
+        start=end+1
+    if not 2<=len(spans)<=8:return None
+    shared=spans[0][0] if spans[0][0].lower() in {'a','an'} else None
     parts=[]
-    for start,end in zip([0,*[i+1 for i in cuts]],[*cuts,len(words)]):
-        span=words[start:end]
+    for span in spans:
+        if shared is not None and span[0].lower() not in {'a','an','the'} and g.number(span[0].lower()) is None:
+            span=[shared,*span]
         if len(span)<2:return None
         marker=span[0].lower();amount=None if marker in {'a','an'} else g.number(marker)
         if marker not in {'a','an'} and (amount is None or amount<0 or getattr(amount,'denominator',1)!=1):return None
         parts.append((span,amount))
-    nodes=[];retained=0
+    nodes=[];retained=0;open_parts=False
     for i,(span,amount) in enumerate(parts):
         trial=g.w.fork();gg=type(g)(trial)
         try:
@@ -900,13 +1018,16 @@ def coordinated_possession(g, owner, words, text):
             retained+=1
         except Gap as exc:
             if blocking_gap(exc):raise
+            open_parts=True
             node=open_attachment(owner,span,'nominal_relation_open:'+str(exc),**({'value':Number(amount)} if amount is not None else {}))
         nodes.append(node)
     if not retained:return None
     # Opaque child labels are still hypotheses. Preserve the precise role
     # and binder but do not admit a newly guessed domain or witness.
-    nodes.append(open_attachment(owner,words,'nominal_relation_open:part_domain_composition'))
-    return open_attachment(owner,words,'native_nominal_preference',content=Form('and',tuple(nodes)))
+    if open_parts:
+        nodes.append(open_attachment(owner,words,'nominal_relation_open:part_domain_composition'))
+        return open_attachment(owner,words,'native_nominal_preference',content=Form('and',tuple(nodes)))
+    return Form('and',tuple(nodes))
 
 def typed_example_operand(g, words):
     """Compose an explicitly typed illustration list as a native operand.
@@ -2451,6 +2572,7 @@ def structures(g,words,text,depth,anchor,decode):
         if counted is not None:return counted
     for i,word in enumerate(low):
         if word not in RELATIVE:continue
+        if i==0 and established_question_name(g.w,word):continue
         if word=='that' and i and low[i-1]=='so':continue
         # A demonstrative at an independent clause boundary is not a
         # relative-clause delimiter. Let the nominal resolver retain it.
@@ -2465,8 +2587,27 @@ def structures(g,words,text,depth,anchor,decode):
         if start and words[start-1]==',' and ',' in words[i+1:]:
             j=words.index(',',i+1)
             main=words[:start-1]+words[j+1:]
-            n,o=decode(main,anchor);owner=subject(n)
-            if scope_root(n) or not isinstance(owner,Ref) or not (owner.sort=='entity' or owner.sort=='kind' and not g.w.chronological) or attachment_owner(g.w,n,words[:start-1])!=owner:raise Gap('relative_subject_scope_unresolved')
+            before=g.w.fork()
+            try:
+                n,o=decode(main,anchor);owner=subject(n)
+                if scope_root(n) or not isinstance(owner,Ref) or not (owner.sort=='entity' or owner.sort=='kind' and not g.w.chronological) or attachment_owner(g.w,n,words[:start-1])!=owner:raise Gap('relative_subject_scope_unresolved')
+            except Gap as failure:
+                from .grounding import blocking_gap
+                g.w.__dict__.update(before.__dict__)
+                if blocking_gap(failure):raise
+                # A later comma may belong to a list inside a terminal
+                # relative, rather than close a subject relative. Reuse an
+                # independently decoded prefix; never splice the list into
+                # the matrix or guess the relative's controller.
+                from .clause_attachments import retain_detached_relative
+                try:
+                    n,o=decode(words[:start-1],anchor)
+                    retained=retain_detached_relative(g,n,o,words[start:])
+                    if retained is not None:return retained
+                except Gap as missing:
+                    if blocking_gap(missing):raise
+                g.w.__dict__.update(before.__dict__)
+                raise failure
             tail=words[i+1:j]
         else:
             # A generic subject restrictor can become a native scoped rule.
@@ -2534,6 +2675,10 @@ def structures(g,words,text,depth,anchor,decode):
                     if any(dict(a.roles).get('reason')=='classified_nominal_attachment' and dict(a.roles).get('subject')==candidate for a in positive_open_attachments(n)):
                         owner=candidate;break
             if not isinstance(owner,Ref):
+                if start and words[start-1]==',':
+                    from .clause_attachments import retain_detached_relative
+                    retained=retain_detached_relative(g,n,o,words[start:])
+                    if retained is not None:return retained
                 # An unresolved copular complement does not erase its already
                 # established controller. Keep the relative restriction open;
                 # do not choose its attachment or assert its body.
@@ -2811,6 +2956,90 @@ def activate_nominal_properties(g,owner,words,text,*,limit=16,owned=False):
     return ((result,head,unknown,tuple((getattr(t,'start',None),getattr(t,'end',None)) for t in mods),checks),)
 
 
+def owned_nominal_scope_operand(g, words, text, *, expected='entity', depth=0):
+    """Retain shared complements and supplements inside one nominal role.
+
+    An OF complement may own a collection; a trailing interval or INCLUDING
+    list does not become another peer object of the matrix predicate. The
+    adapter can retain these explicit boundaries before it knows their
+    attachment semantics. Each relationship stays an open restriction with
+    its original span. In particular INCLUDING supplies no membership fact,
+    DURING supplies no event time, and an unknown head supplies no material
+    relationship merely because that relationship accepts two operands.
+    """
+    from .language import ARTICLE,BE,HAVE,AUX,PRONOUN
+    from .grounding import blocking_gap,constraints
+    from .decoding_trace import unowned_quotation
+    from .relational import head_relations,bind
+    w=g.w
+    if (not getattr(w,'active_reading',False) or w.chronological
+            or not 3<=len(words)<=64 or depth>5 or unowned_quotation(words)):
+        return None
+    low=[str(word).lower() for word in words]
+    if set(low)&(BE|HAVE|AUX|PRONOUN|RELATIVE|set(w.seed['modal_forms'])|
+                 {'if','unless','when','while','because','before','after','not','never','but',';',':','?','!','(',')'}):
+        return None
+    # A known finite verb with an explicit following argument cannot be
+    # absorbed into a nominal just because the clause also contains OF.
+    for i,word in enumerate(low):
+        if (word in w.forms and word not in w.seed['kinds']
+                and 0<i<len(low)-1 and low[i-1] not in ARTICLE|{',','and','or','of','including'}
+                and low[i+1] not in {',','and','or','of','during','including'}):
+            return None
+    supplements=[i for i in range(1,len(low)-1) if low[i]=='including']
+    intervals=[i for i in range(1,len(low)-1) if low[i]=='during']
+    joins=[i for i,word in enumerate(low) if word in {',','and','or'}]
+    complements=[i for i in range(1,len(low)-1) if low[i]=='of']
+    cut=None;reason=None
+    if len(supplements)==1:
+        cut=supplements[0];reason='nominal_examples_attachment_open'
+    elif len(intervals)==1:
+        cut=intervals[0];reason='nominal_modifier_attachment_open'
+    elif complements and joins and complements[0]<joins[0]:
+        cut=complements[0];reason='nominal_complement_attachment_open'
+    if cut is None:return None
+    before=words[:cut-1] if words[cut-1]==',' else words[:cut]
+    after=words[cut+1:]
+    if not before or not after:return None
+    # These boundaries cannot close a mixed nominal/clausal tail. Keeping
+    # the original parser's ambiguity is preferable to naming that clause.
+    if low[cut]=='of' and any(str(token).lower() in {',','and','or'} for token in before):
+        return None
+    trial=w.fork();gg=type(g)(trial)
+    def operand(span,required):
+        try:return owned_event_operand(gg,span,text,expected=required,depth=depth+1)
+        except Gap as exc:
+            if blocking_gap(exc):raise
+            return owned_nominal_hole(gg,span,required)
+    head=operand(before,expected);child=operand(after,'entity')
+    # A declared relational head keeps its existing contract and shared
+    # complement. All other heads keep an explicitly undecided relation.
+    if low[cut]=='of' and isinstance(head,Ref):
+        choices=head_relations(trial,head)
+        if len(choices)==1:
+            try:
+                value=bind(trial,head,child,relation=choices[0])
+                if constraints(trial,value):
+                    w.__dict__.update(trial.__dict__)
+                    return value
+            except Gap as exc:
+                if blocking_gap(exc):raise
+    surface=dict(open_attachment(None,words,reason).roles)['surface']
+    # The restricted operand already owns HEAD. Refer to that enclosing
+    # address instead of duplicating an ever larger nominal in every child;
+    # neither the semantic attachment nor a new participant is asserted.
+    content=open_attachment(None,words[cut:],reason,marker=low[cut],operand=child,
+                            nominal_surface=surface,attachment_scope='open',
+                            owner_scope='enclosing_nominal')
+    value=atom('restricted',subject=head,content=content)
+    if (not constraints(trial,value) or trial.compatibility(value,expected) is False
+            or trial.entities!=w.entities or trial.claims!=w.claims
+            or trial.history!=w.history or trial.events!=w.events):
+        raise Gap('owned_nominal_scope_incompatible')
+    w.__dict__.update(trial.__dict__)
+    return value
+
+
 def owned_event_operand(g, words, text, *, expected='entity', depth=0):
     """Resolve a delimited event operand using the existing nominal algebra.
 
@@ -2832,6 +3061,8 @@ def owned_event_operand(g, words, text, *, expected='entity', depth=0):
     # The caller delimited a role, not the meaning of a subordinate clause.
     if set(low)&({'if','unless','because','when','while','before','after','not','never','but','although','though',';'}|set(w.seed['modal_forms'])|BE|HAVE|AUX|PRONOUN|RELATIVE):
         raise Gap('event_operand_scope_open')
+    scoped=owned_nominal_scope_operand(g,words,text,expected=expected,depth=depth)
+    if scoped is not None:return scoped
     # An explicit article after a connective starts a new nominal member.
     # Do this before a reduced participle can consume the whole alternative
     # collection as its actor. Mixed clause/nominal scope remains unresolved.
@@ -2894,7 +3125,7 @@ def owned_event_operand(g, words, text, *, expected='entity', depth=0):
                 try:value=owned_event_operand(g,chunk,text,expected=expected,depth=depth+1)
                 except Gap as exc:
                     if blocking_gap(exc):raise
-                    value=open_attachment(None,chunk,'event_member_open:'+str(exc))
+                    value=owned_nominal_hole(g,chunk,expected)
                 values.append(atom('member',subject=value))
             return atom('alternatives' if op=='or' else 'collection',content=Form(op,tuple(values)))
     # A marked nominal may include an unresolved process or source/result
@@ -3322,4 +3553,11 @@ def recover_event_predicate(g, owner, words, text, failure):
         node=atom('unresolved_action',surface=head,subject=owner,**roles)
         if cadence is not None:node=open_attachment(owner,words,'native_event_attachment_open',content=node,attachment=cadence)
     if free_vars(node)-free_vars(owner) or not constraints(trial,node) or trial.entities!=w.entities or trial.claims!=w.claims or trial.events!=w.events or trial.history!=w.history:raise failure
-    w.__dict__.update(trial.__dict__);return node
+    w.__dict__.update(trial.__dict__)
+    # A recovered attachment does not erase the matrix verb's explicit past
+    # tense. An unresolved wrapper is not an executable occurrence, so keep
+    # its known native core inside the same historical envelope instead of
+    # leaving occurrence=True on a fragment that cannot own an event.
+    if frame is not None and head in w.seed.get('completed_forms',()):
+        return Form('past',(node,))
+    return node

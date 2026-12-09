@@ -56,6 +56,38 @@ def state_literals(condition,bearer,depth=0):
     return None if rows is None or any(r!=bearer for r,_,_ in rows) else tuple((s,v) for _,s,v in rows)
 
 
+def delta_literals(condition,bearer,depth=0):
+    """Finite signed changes are typed payloads, not absolute state readings."""
+    if depth>16:return None
+    if isinstance(condition,Form) and condition.op=='and':
+        parts=[delta_literals(part,bearer,depth+1) for part in condition.args]
+        if any(part is None for part in parts):return None
+        rows=tuple(row for part in parts for row in part)
+    elif isinstance(condition,Atom) and condition.predicate=='state_delta':
+        roles=dict(condition.roles)
+        if (set(roles)!={'subject','dimension','value'} or roles['subject']!=bearer
+                or not isinstance(roles['dimension'],str) or not roles['dimension']
+                or not isinstance(roles['value'],(Number,Var))):return None
+        rows=((roles['dimension'],roles['value']),)
+    else:return None
+    return None if len(rows)>32 or len({slot for slot,_ in rows})!=len(rows) else rows
+
+
+def validate_delta(seed,condition,bearer,*,allow_variables=False):
+    from .world import Gap
+    from .quantities import difference_unit
+    rows=delta_literals(condition,bearer)
+    if rows is None:raise Gap('invalid_state_delta_condition')
+    for slot,delta in rows:
+        unit=seed.get('dimensions',{}).get(slot,{}).get('unit') or seed.get('property_units',{}).get(slot)
+        if unit is None:raise Gap('state_delta_dimension_unimplemented')
+        if isinstance(delta,Var):
+            if not allow_variables or delta.sort not in {'quantity','number','value','any'}:
+                raise Gap('state_delta_quantity_type')
+        elif canonical(delta).unit!=difference_unit(unit):raise Gap('state_delta_quantity_type')
+    return rows
+
+
 def result_assignments(spec,roles):
     """Only contracts explicitly licensed to assign their result can write it."""
     if not spec.get('assign_result'):return None
@@ -124,6 +156,11 @@ def possible_changes(spec, roles):
     """
     from .world import Gap
     changes=spec.get('may_change',{})
+    if spec.get('state_delta'):
+        bearer,condition=spec['state_delta']
+        rows=delta_literals(roles.get(condition),roles.get(bearer))
+        if rows is None:raise Gap('invalid_state_delta_condition')
+        return tuple((roles[bearer],slot) for slot,_ in rows)
     explicit=result_assignments(spec,roles)
     if explicit is not None:
         # Replace only the unspecified-result wildcard of this contract.
@@ -147,11 +184,12 @@ def possible_changes(spec, roles):
 
 
 def frame_projections(seed,node):
-    """Existentially forget optional roles of positive event descriptions.
-    Preserve occurrence identity and never enter nonasserting content.
+    """Forget optional roles and explicitly identity-preserving descriptors.
+    Keep past and positive possibility envelopes. Other nonasserting content
+    is opaque; neither a negative nor a permission licenses this weakening.
     """
-    if isinstance(node,Form) and node.op=='past':
-        return [Form('past',(n,)) for n in frame_projections(seed,node.args[0])]
+    if isinstance(node,Form) and node.var is None and node.op in {'past','possible'} and len(node.args)==1:
+        return [Form(node.op,(n,)) for n in frame_projections(seed,node.args[0])]
     if not isinstance(node,Atom):return []
     roles=dict(node.roles);spec=seed['frames'].get(node.predicate)
     if spec and role_shape(spec,roles):
@@ -235,6 +273,8 @@ def occurrence_bearers(roles, spec):
     required.update(spec.get('may_change',{}))
     complement=spec.get('state_complement')
     if complement:required.add(complement[0])
+    delta=spec.get('state_delta')
+    if delta:required.add(delta[0])
     result=[(role,roles.get(role)) for role in sorted(required)]
     prop=spec.get('property_effect')
     if prop:
@@ -287,6 +327,17 @@ def reported_completion(world, node, completed):
         spec = world.seed['frames'].get(node.predicate)
         if spec and not instance_frame(world, dict(node.roles), spec):
             return Form('past', (node,)), False
+    if completed and not world.chronological and isinstance(node, Form):
+        # A quantified argument describes an event without supplying an
+        # executable witness. Preserve the binder and put the past operator
+        # on its native predicate, using the same scope rule as questions.
+        # Do not accept an arbitrary modal/conditional program as one event.
+        body = node
+        while isinstance(body, Form) and body.op in {'exists', 'forall'} and len(body.args) == 1:
+            body = body.args[0]
+        if body is not node and isinstance(body, Atom) and body.predicate in world.seed['frames']:
+            from .composition import completed_query
+            return completed_query(world, node), False
     return node, completed
 
 
@@ -360,6 +411,19 @@ def effects(seed, spec, roles, read):
     for ref,slot,value in result_assignments(spec,roles) or ():
         if (ref,slot) in addresses:raise Gap('duplicate_effect_address')
         addresses.add((ref,slot));writes.append((ref,slot,state_value(seed,slot,value),()))
+    if spec.get('state_delta'):
+        bearer,condition=spec['state_delta'];ref=roles.get(bearer)
+        rows=validate_delta(seed,roles.get(condition),ref)
+        for slot,delta in rows:
+            if (ref,slot) in addresses:raise Gap('duplicate_effect_address')
+            addresses.add((ref,slot))
+            readings=list(read(ref,slot));values={value for value,_ in readings}
+            if len(values)!=1:raise Gap('unresolved_effect_input:'+bearer+':'+slot)
+            current=next(iter(values))
+            try:value=evaluate(atom('compute:add',left=current,right=delta),max_work=128)
+            except (ValueError,TypeError,ArithmeticError,UnresolvedComputation) as exc:
+                raise Gap('effect_computation:'+str(exc)) from exc
+            writes.append((ref,slot,state_value(seed,slot,value),tuple(tr for _,tr in readings)))
     # Atomic admission couples every write to the feasibility of the whole
     # transition. A missing/changed input to any sibling effect can suppress
     # all effects, even when one RHS does not read that input itself.

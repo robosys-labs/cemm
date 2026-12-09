@@ -1,7 +1,7 @@
 """Bind lexical direction, reference, and magnitude to native measurements."""
 from .collection_language import item_ref, participant, named_collections
 from .measurements import measured, constraint, owned_order
-from .model import Number, Ref, Var, atom, encode
+from .model import Atom, Form, Number, Ref, Var, atom, encode
 from .quantities import canonical
 from .world import Gap
 
@@ -99,12 +99,91 @@ def relative_statement(g, words, text, cues, *, query=False):
 
 def property_question(g, words, text):
     low = [w.lower() for w in words]
-    if len(low) < 6 or low[:3] != ['what','is','the'] or low[4] != 'of':
+    if len(low)<5 or low[0]!='what' or low[1] not in {'is','was','are','were'}:
         return None
-    if 'unit' not in g.w.seed['dimensions'].get(low[3], {}):
-        return None
-    return atom('state', subject=participant(g, words[5:], text, query=True),
-                dimension=low[3], value=Var('value','number'))
+    start=3 if low[2]=='the' else 2
+    cuts=[i for i in range(start+1,len(low)-1) if low[i]=='of']
+    if not cuts:return None
+    operations={'+','-','−','*','×','/','÷','^'}|{
+        surface for surface,row in getattr(g.w,'native_words',{}).items()
+        if row.get('piece',{}).get('type')=='computation'}
+    if any(word in operations for word in low[cuts[0]+1:]):return None
+    # The native property inventory supplies the dimension, independently
+    # of the bearer or the source measurement. Spelling remains graded.
+    cut=cuts[0];dimension=measurement_dimension(g,' '.join(low[start:cut]))
+    if dimension is None:return None
+    trial=g.w.fork();gg=type(g)(trial)
+    owner=gg.np(words[cut+1:],text,query=True,concept=True,allow_new=False)
+    result=atom('state',subject=owner,dimension=dimension,value=Var('answer','number'))
+    if low[1] in {'was','were'}:result=Form('past',(result,))
+    g.w.__dict__.update(trial.__dict__)
+    return result
+
+
+def measurement_dimension(g, surface):
+    """A registered dimensional contract, with revisable lexical access."""
+    from .lexical_reconciliation import rank_labels,record_selection,MIN_MARGIN
+    table={**g.w.seed.get('property_units',{}),
+           **{k:v['unit'] for k,v in g.w.seed.get('dimensions',{}).items() if 'unit' in v}}
+    candidates=rank_labels(surface,table,plurals=g.w.seed.get('plurals'))
+    if not candidates:return None
+    if len(candidates)>1 and candidates[0]['score']-candidates[1]['score']<MIN_MARGIN:
+        raise Gap('measurement_dimension_ambiguous',{'candidates':candidates})
+    selected={**candidates[0],'category':'measurement_dimension','candidates':candidates}
+    record_selection(g.w,selected)
+    return selected['target']
+
+
+def measured_predicate(g, subject, words, text, *, query=False):
+    """Bind an explicit measured complement to its own dimensional slot.
+
+    ``2 m in width`` and ``2 m wide`` share the same state contract. A
+    parenthetical number remains a source annotation; rounded alternative
+    unit displays do not establish two conflicting exact measurements.
+    """
+    from .transitions import state_value
+    from .quantities import parse_quantity
+    from .reading import groups,open_attachment
+    if not words:return None
+    base,annotations=groups(words)
+    low=[str(w).lower() for w in base]
+    if not low:return None
+    dimensions=g.w.seed.get('measured_adjectives',{})
+    if len(low)>3 and low[-2]=='in':
+        dimension_surface=low[-1];amount=base[:-2];adjective=False
+    elif len(low)>2:
+        dimension_surface=low[-1];amount=base[:-1];adjective=True
+    else:return None
+    value=parse_quantity(amount,g.w.seed.get('quantity_surfaces',{}),g.w.seed.get('numbers'))
+    if value is None:return None
+    if adjective:
+        from .lexical_reconciliation import rank_labels,MIN_MARGIN,record_selection
+        candidates=rank_labels(dimension_surface,dimensions,plurals=g.w.seed.get('plurals'))
+        if not candidates:return None
+        if len(candidates)>1 and candidates[0]['score']-candidates[1]['score']<MIN_MARGIN:
+            raise Gap('measurement_adjective_ambiguous',{'candidates':candidates})
+        record_selection(g.w,{**candidates[0],'category':'measurement_adjective','candidates':candidates})
+        dimension=dimensions[candidates[0]['target']]
+    else:dimension=measurement_dimension(g,dimension_surface)
+    if dimension is None:return None
+    original=value
+    value=state_value(g.w.seed,dimension,value)
+    if not query:
+        import json
+        # Constructor metadata belongs to the existing source trace, not a
+        # second value store. Preserve source units for faithful answers;
+        # matching and arithmetic retain the canonical exact quantity.
+        receipt={'subject':encode(subject),'dimension':dimension,
+                 'original':encode(original),'canonical':encode(value),
+                 'surface':' '.join(map(str,amount))}
+        marker='measurement_units:'+json.dumps(receipt,sort_keys=True,separators=(',',':'))
+        if marker not in g.w.interpretation_refs:g.w.interpretation_refs.append(marker)
+    node=atom('state',subject=subject,dimension=dimension,value=value)
+    if annotations:
+        if query:raise Gap('measurement_annotation_query_unresolved')
+        node=Form('and',(node,*(open_attachment(subject,chunk,'measurement_annotation',
+            property=Ref(dimension,'kind')) for _,chunk in annotations)))
+    return node
 
 
 def relative_question(g, words, text):

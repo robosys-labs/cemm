@@ -33,6 +33,39 @@ def _receipt_view(receipt):
     return reader,work
 
 
+def _surface_relevance(world, goal, catalog):
+    """Rank source needs when a request has not yet acquired a native tree.
+
+    Lexical activation only schedules an inquiry. It neither asserts the
+    question's content nor resolves a participant. Reuse the same graded
+    lexical retrieval as ordinary decoding, including unfamiliar spellings.
+    """
+    if not isinstance(goal,str):return {}
+    from .language import Grounder
+    from .lexical_reconciliation import rank_labels
+    closed={'a','an','the','this','that','these','those','what','which','who','whom',
+            'whose','where','when','why','how','is','are','was','were','be','been',
+            'being','do','does','did','can','could','may','might','must','shall',
+            'should','will','would','to','of','in','on','at','for','with','from',
+            'by','as','and','or','but','it','its','he','she','they','them','their',
+            'i','you','your','we','our','there','some','any','all','each'}
+    def terms(text):
+        return {token.casefold() for token in Grounder(world).tokens(text)
+                if len(token)>2 and token.casefold() not in closed and any(c.isalpha() for c in token)}
+    wanted=terms(goal)
+    if not wanted:return {}
+    vocab={source:terms(row.get('text','')) for source,row in catalog.items()}
+    labels=set().union(*vocab.values()) if vocab else set()
+    frequency={label:sum(label in words for words in vocab.values()) for label in labels}
+    matches={term:rank_labels(term,labels,plurals=world.seed.get('plurals')) for term in wanted}
+    result={}
+    for source,words in vocab.items():
+        score=sum(max((row['score']/frequency[row['target']] for row in rows
+                       if row['target'] in words),default=0.) for rows in matches.values())
+        if score:result[source]=round(score/len(wanted),6)
+    return result
+
+
 def _need_parts(value,*,root=None,address=()):
     view=guarded_action_view(value,instances=True)
     parts=view['action'] if view is not None else open_description_parts(value)
@@ -115,6 +148,7 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                 try:related_goal_refs.update(world.type_paths(value,graph=graph))
                 except Gap:pass
     catalog = {row['source']: row for row in getattr(reader, '_reading_sources', ())}
+    lexical_relevance=_surface_relevance(world,goal,catalog) if not goal_refs else {}
     collection = engine.support_scopes.get(source_scope,{})
     conversational = collection.get('mode') == 'conversational_reading'
     documents = {row['id']:row for row in collection.get('documents',())} if conversational else {}
@@ -193,9 +227,11 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                       **({'source_mode':'conversational_reading',
                           'speaker':turn.get('speaker'),'addressee':turn.get('addressee')} if conversational else {}),
                       **({'goal_relevance':source_relevance[source]} if source in source_relevance else {}),
+                      **({'goal_relevance':'lexical_candidate','goal_relevance_score':lexical_relevance[source]}
+                         if source in lexical_relevance and source not in source_relevance else {}),
                       **({'goal_dependency':True} if related else {}),
                       **fields}
-        if conversational and kind in {'reading_property','reading_relationship'}:
+        if conversational and kind in {'reading_property','reading_relationship','reading_structure'}:
             from .clarification import reading_reply_context
             context=reading_reply_context(world,item)
             topic=context.get('topic') if context else None
@@ -382,11 +418,16 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                     **({'goal_relation_need':True} if (source,tuple(address)) in candidate_needs else {}))
                 produced = True
             elif isinstance(value,(Atom,Form)) and row['status'] in {'unresolved_structure','unresolved_attachment','unresolved_context','unresolved_operand','unknown_operand'}:
-                # Structural role/attachment questions are not clarification
-                # topics. Only entities, concepts, expected outcomes and state
-                # changes are asked about; the retained tree stays in the
-                # source and its dependency receipt.
-                pass
+                fields=dict(value.roles) if isinstance(value,Atom) else {}
+                surface=fields.get('surface')
+                if not isinstance(surface,str) or not surface.strip():continue
+                owner=fields.get('subject');entity=world.entities.get(owner)
+                label=(entity.display or entity.label) if entity is not None else (owner.name if isinstance(owner,Ref) else None)
+                question=(f'What does "{surface}" describe about {label}? Please explain the relationship or condition in an ordinary sentence.'
+                          if label else f'What relationship or condition does "{surface}" express here? Please describe the participants and how they relate in a complete sentence.')
+                add(source,address,'reading_structure',question,value,metric,
+                    central=True,retained_scope=row['scope'],structure_reason=fields.get('reason'))
+                produced=True
     # Reference failure is an identity question, not a vocabulary lesson.
     # These gaps have no selected native owner. Keep the inquiry source-local
     # and require a complete description, never bind an elliptical reply to
@@ -423,11 +464,16 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
     for source, record in catalog.items():
         if source in world.active_roots or source in unread or source in accepted_declarations or source in reference_sources: continue
         if qualified and source not in goal_sources:continue
-        # A missing tree is retained as a source dependency, not turned into a
-        # structural clarification. Only entity/concept/outcome/state-change
-        # questions are asked.
+        # A failed constructor still owns its source. Ask for a complete
+        # description without inventing a topic for an elliptical answer.
+        gaps=[gap for gap in world.gaps if gap['input']==source]
+        if not gaps:continue
+        add(source,(),'reading_structure',
+            'Please restate the participants and their relationship in this passage in a complete sentence.',
+            record.get('text',''),{},central=False,
+            structure_reason=gaps[0]['reason'])
     priority = {'reading_category': 0, 'reading_relationship': 1, 'reading_property': 1, 'reading_structure': 2}
-    items.sort(key=lambda row: (row.get('goal_relevance')=='unresolved',not row.get('goal_prerequisite',False),not row.get('goal_relation_need',False),not row.get('reference_need',False),not row.get('goal_dependency',False),not row.get('central',False), priority[row['kind']], row['document'] or '', row['unit'] or 0, repr(row['address'])))
+    items.sort(key=lambda row: (row.get('goal_relevance')=='unresolved',-row.get('goal_relevance_score',0),not row.get('goal_prerequisite',False),not row.get('goal_relation_need',False),not row.get('reference_need',False),not row.get('goal_dependency',False),not row.get('central',False), priority[row['kind']], row['document'] or '', row['unit'] or 0, repr(row['address'])))
     # Distinguish a failed goal constructor from unknown source meaning.
     # A rephrased request must never enter the source/evidence journal. Keep
     # source-owned needs independently available; the query has no source
@@ -435,7 +481,8 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
     # clarification contract, using the selected reading view instead.
     if native_goal is None and isinstance(goal,str) and answer and answer.get('query_gap'):
         gap=answer['query_gap']
-        items.insert(0,{'id':digest(['reading_question',source_scope,goal,gap]),
+        related=sum(row.get('goal_relevance_score',0)>0 for row in items)
+        items.insert(min(related,1),{'id':digest(['reading_question',source_scope,goal,gap]),
             'revision':engine.seq,'mode':'reading_collection','source_scope':source_scope,
             'kind':'reading_question','goal':goal,'source':None,'document':None,
             'address':[],'search_topics':[],'query_gap':gap,

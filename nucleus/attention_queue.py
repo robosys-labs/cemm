@@ -498,7 +498,7 @@ class ActiveAttention:
     def register_clause(self,world,source,root,trace):
         """One native choice at its original source address; all action branches
         keep their own addresses, and only the current branch can be used."""
-        from .concepts import open_action_parts
+        from .concepts import open_action_parts,guarded_action_view
         from .situations import portable_occurrence
         if not portable_occurrence(world.active_roots.get(source,{}),()):return False
         if not isinstance(root,Atom) or root.predicate!='unresolved_fragment':return False
@@ -509,10 +509,15 @@ class ActiveAttention:
         self.pending[key]=None
         self.action_reference_sources[source]=(trace,)
         for i,node in enumerate(nodes):
-            info=open_action_parts(node,structured=True)
+            view=guarded_action_view(node)
+            info=view['action'] if view is not None else open_action_parts(node,structured=True)
             if info is None:continue
             branch=(source,('content',i))
             self.targets[branch]={'kind':'native_action','fragment':node,'action':info,'trace':trace}
+            if view is not None and view['context_guard'] is not None:
+                self.targets[branch].update(action_core=view['core'],context_guard=view['context_guard'],
+                    context_guard_key=view['context_guard_key'],
+                    role_addresses={role:('content',i,*path) for role,path in view['role_addresses'].items()})
             self.action_keys[branch]=None
             for ref in info[1].values():
                 self.index.setdefault(ref,set()).update((key,branch))
@@ -525,7 +530,7 @@ class ActiveAttention:
         from .model import Form
         if not isinstance(fragment,Atom) or fragment.predicate!='unresolved_fragment':return ()
         fields=dict(fragment.roles);reason=fields.get('reason')
-        if reason in {'native_clause_alternatives','interpretation_alternatives'}:
+        if reason in {'native_clause_alternatives','interpretation_alternatives','reference_alternatives_open'}:
             content=fields.get('content')
             if isinstance(content,Form) and content.op=='or':
                 return tuple(((*address,'content',i),node) for i,node in enumerate(content.args))
@@ -535,6 +540,45 @@ class ActiveAttention:
             if reason=='reduced_relative_controller_open' and len({node for _,node in choices})<2:return ()
             return choices
         return ()
+
+    @staticmethod
+    def _reference_interpretation(world,source,fragment,meaning):
+        """Attach the actual finite reference binding to its existing branch.
+
+        The decoder's retrieval preference is not a referent proof. This
+        receipt only describes the assumption already selected in a fork;
+        it neither selects by a requested answer nor expands the domain.
+        """
+        from .model import decode
+        if (not isinstance(fragment,Atom) or fragment.predicate!='unresolved_fragment'
+                or dict(fragment.roles).get('reason')!='reference_alternatives_open'):return None,()
+        bindings=[];dependencies=[];complete=True
+        for decision in world.active_decisions.get(source,()):
+            if decision.get('kind')!='reference':continue
+            detail=decision.get('detail',{})
+            matches=[row for row in detail.get('alternatives',()) if decode(row.get('meaning'))==meaning]
+            if not matches:continue
+            complete&=not bool(decision.get('exhausted') or detail.get('exhausted'))
+            for match in matches:
+                for domain in detail.get('domains',()):
+                    variable=decode(domain.get('variable'))
+                    selected=match.get('bindings',{}).get(getattr(variable,'name',None))
+                    for candidate in domain.get('domain',()):
+                        referent=decode(candidate.get('ref'))
+                        if not isinstance(referent,Ref) or referent.name!=selected:continue
+                        intro=candidate.get('introduced_by')
+                        if intro in world.traces:dependencies.append(intro)
+                        entity=world.entities.get(referent)
+                        name=(entity.display or entity.label) if entity is not None else referent.name
+                        row={'variable':domain['variable'],'label':domain.get('label'),
+                             'referent':candidate['ref'],'expected':domain.get('expected'),
+                             'compatible':candidate.get('compatible'),'introduced_by':intro,
+                             'referent_label':name,
+                             'introduced_text':world.traces[intro].text if intro in world.traces else None,
+                             'label_ambiguous':sum((e.display or e.label)==name for e in world.entities.values())>1}
+                        if row not in bindings:bindings.append(row)
+        return {'surface':dict(fragment.roles).get('surface',''),'bindings':bindings,
+                'finite_domain_complete':complete,'referent_confirmed':False},tuple(dict.fromkeys(dependencies))
 
     def interpretation_choice(self,source,address=()):
         key=(source,tuple(address));assumption=self.interpretation_assumptions.get(key)
@@ -570,15 +614,19 @@ class ActiveAttention:
                 _,scores,deps=(self.evaluate_clause(world,target) if target['kind']=='native_clause' else self.evaluate(world,target))
                 entries=[]
                 for (path,meaning),score in zip(candidates,scores):
-                    proof=tuple(dict.fromkeys((record['trace'],*score['evidence'])))
+                    reference,reference_deps=self._reference_interpretation(world,source,node,meaning)
+                    proof=tuple(dict.fromkeys((record['trace'],*score['evidence'],*reference_deps)))
                     owned=active_occurrence_dependencies(world,source,record,path,proof,world.step)
-                    entries.append({'meaning':meaning,'address':path,'eligible':bool(score['eligible'] and owned is not None),
-                                    'dependencies':owned[0] if owned is not None else proof,'score':score['score']})
+                    entry={'meaning':meaning,'address':path,'eligible':bool(score['eligible'] and owned is not None),
+                           'dependencies':owned[0] if owned is not None else proof,'score':score['score']}
+                    if reference is not None:entry['reference_assumption']=reference
+                    entries.append(entry)
                 current=self.interpretation_choice(source,address)
                 fields=dict(node.roles)
                 rows.append({'source':source,'address':address,'fragment':node,'trace':record['trace'],
                              'dependencies':deps,'selected':current[0] if current else None,
-                             'exhaustive':not bool(fields.get('exhausted') or fields.get('incomplete')),
+                             'exhaustive':not bool(fields.get('exhausted') or fields.get('incomplete'))
+                                  and all(e.get('reference_assumption',{}).get('finite_domain_complete',True) for e in entries),
                              'enumeration_complete':False,'candidates':tuple(entries)})
             if isinstance(node,Atom):
                 for role,value in node.roles:
@@ -666,6 +714,7 @@ class ActiveAttention:
                 assumption={'source':source,'address':address,'branch_address':candidate['address'],'meaning':candidate['meaning'],
                             'dependencies':tuple(dict.fromkeys((*point['dependencies'],*candidate['dependencies']))),
                             'exhaustive':point['exhaustive'],'enumeration_complete':False}
+                if 'reference_assumption' in candidate:assumption['reference_assumption']=candidate['reference_assumption']
                 pending.append((index+1,(*chosen,assumption)))
         views=[]
         for assumptions in assignments:
@@ -695,12 +744,15 @@ class ActiveAttention:
     def evaluate_clause(self,world,target):
         """Prefer independently grounded controllers, then other participants.
         Unknown evidence is not a contradiction; a tie remains an open choice."""
-        from .concepts import open_action_parts
+        from .concepts import open_action_parts,guarded_action_view
         from .relational import kind_evidence
         graph=world.kind_edges();ranked=[];receipts=[];deps=[]
         for node in target['candidates']:
             from .concepts import action_operand_evidence
-            _,roles=open_action_parts(node,structured=True);score=0;rows=[];evidence=[];eligible=True
+            view=guarded_action_view(node)
+            info=view['action'] if view is not None else open_action_parts(node,structured=True)
+            if info is None:continue
+            _,roles=info;score=0;rows=[];evidence=[];eligible=True
             for role,ref in roles.items():
                 expected='quantity' if isinstance(ref,Number) else 'entity'
                 status,proof=action_operand_evidence(world,ref,expected,world.step)
@@ -713,6 +765,13 @@ class ActiveAttention:
             if eligible:ranked.append((score,node))
         best=max((s for s,_ in ranked),default=-1)
         winners=[n for s,n in ranked if s==best]
+        fields=dict(target['fragment'].roles)
+        preferred=fields.get('preference')
+        if len(winners)>1 and preferred in winners:
+            winners=[preferred]
+            for row in receipts:
+                if row['meaning']==encode(preferred):
+                    row['grammatical_preference']=fields.get('preference_basis','native_boundary')
         source=world.traces[target['trace']].input_id
         assumption=self.interpretation_assumptions.get((source,()))
         selected=assumption['meaning'] if assumption and any(n==assumption['meaning'] for _,n in ranked) else winners[0] if len(winners)==1 else None
@@ -1724,13 +1783,14 @@ class ActiveAttention:
             if eligible:ranked.append((-missing,n))
         ranked.sort(key=lambda v:(-v[0],repr(v[1])))
         assumption=self.interpretation_assumptions.get(key)
-        # Reduced relatives already have explicit controller alternatives. A
-        # better-known controller is not evidence that the author meant it:
-        # unknown type compatibility must not eliminate another viable owner.
+        # Reduced relatives and reference choices already retain their finite
+        # owners. A better-known controller is not evidence that the author
+        # meant it: unknown compatibility cannot eliminate another owner.
         # Use existing assumption forks for those alternatives; choose a
         # controller here only when the other alternatives are incompatible.
         controller_choice=(target['kind']=='operand' and isinstance(target['fragment'],Atom)
-                           and dict(target['fragment'].roles).get('reason')=='reduced_relative_controller_open')
+                           and dict(target['fragment'].roles).get('reason') in
+                               {'reduced_relative_controller_open','reference_alternatives_open'})
         selected=(assumption['meaning'] if assumption and any(n==assumption['meaning'] for _,n in ranked) else
                   ranked[0][1] if ranked and (len(ranked)==1 or not controller_choice and
                     (target['kind']!='operand' or ranked[0][0]!=ranked[1][0])) else None)

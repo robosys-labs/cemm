@@ -196,6 +196,11 @@ def grounded_subtrees(node, occurrence=False):
         r=dict(node.roles)
         if set(r)=={'content','occurrence'}:return grounded_subtrees(r['content'],r['occurrence'])
     if isinstance(node,Form):
+        if node.op=='past':
+            # Independently understood conjuncts remain historical. A past
+            # source can supply past(P), never a present-state assignment.
+            return [(Form('past',(part,)),False)
+                    for part,_ in grounded_subtrees(node.args[0],False)]
         if node.op=='request' and isinstance(node.args[0],Form) and node.args[0].op in {'purpose','until'}:
             main=node.args[0].args[0]
             return [(Form('request',(main,)),False)] if not unresolved(main) else []
@@ -344,6 +349,107 @@ def native_at(node,address):
     return node
 
 
+def scoped_owned_projection(world,node,ownership):
+    """Restore temporal scope at the final owned-projection boundary.
+
+    Addressed refinement may visit the operands of a historical description.
+    Its exact source path retains that history even when an attention trigger,
+    inferred native role or lexical interpretation is represented locally as
+    an atom. Every such projection passes this common gate before proof roots
+    are created; an open property cannot become current by being inspected.
+    """
+    if not isinstance(ownership,dict):return node
+    record=getattr(world,'active_roots',{}).get(ownership.get('source'))
+    address=ownership.get('address')
+    if record is None or not isinstance(address,(tuple,list)):return node
+    current=record.get('root');envelopes=[]
+    for step in address:
+        if isinstance(current,Form) and current.op=='past' and step==0:
+            envelopes.append(current.op)
+        try:current=native_at(current,(step,))
+        except (KeyError,IndexError,TypeError):break
+    if not envelopes:return node
+    # Consumers that already retained the same outer scope are idempotent.
+    present=[];value=node
+    while isinstance(value,Form) and value.op=='past':
+        present.append(value.op);value=value.args[0]
+    for operator in reversed(envelopes[len(present):]):node=Form(operator,(node,))
+    return node
+
+
+def owned_frame_role_rows(seed,rows):
+    """Give later owned readings the same optional-role entailment as claims.
+
+    The frame contract controls which positive roles may be omitted. Keep
+    the exact original ownership, so temporal, modal and reference guards
+    still govern every shortened description at the final projection gate.
+    """
+    from .transitions import frame_projections
+    for row in rows:
+        yield row
+        if len(row)==4:
+            for part in frame_projections(seed,row[0]):
+                yield part,row[1],'frame_role_projection',row[3]
+            for part in common_attachment_projections(seed,row[0]):
+                owner={**row[3],'common_attachment':{'original':encode(row[0]),
+                    'projection':encode(part),'all_branches':True}}
+                yield part,row[1],'owned_common_attachment',owner
+
+
+def common_attachment_projections(seed,node):
+    """Retain only a positive native core shared by both spatial readings.
+
+    The original ambiguous description remains a premise. This derived view
+    preserves its outer modal/past envelope and every shared required role.
+    It selects neither a location nor one attachment and does not enter
+    negation, quotation, a binder, a conditional or an unknown scope.
+    """
+    from .transitions import role_shape,role_types,frame_projections
+
+    def core(value):
+        if isinstance(value,Atom) and value.predicate=='qualified':
+            fields=dict(value.roles)
+            if (fields.get('occurrence') is False
+                    and set(fields)<={'content','occurrence','place'}):
+                return core(fields['content'])
+            return ()
+        if not isinstance(value,Atom):return ()
+        fields=dict(value.roles);spec=seed['frames'].get(value.predicate)
+        if not spec or not role_shape(spec,fields):return ()
+        types=role_types(spec);plain=dict(fields)
+        for role,operand in fields.items():
+            if (types.get(role) not in {'meaning','reference'}
+                    and isinstance(operand,Atom) and operand.predicate=='located'):
+                location=dict(operand.roles)
+                if (set(location)!={'subject','relation','location'}
+                        or location['relation'] not in {Ref('in','spatial'),Ref('on','spatial'),Ref('at','spatial')}):
+                    return ()
+                plain[role]=location['subject']
+        base=atom(value.predicate,**plain)
+        return tuple(dict.fromkeys((base,*frame_projections(seed,base))))
+
+    def visit(value):
+        if isinstance(value,Form):
+            if value.var is None and value.op in {'past','possible','capable'} and len(value.args)==1:
+                return [Form(value.op,(part,)) for part in visit(value.args[0])]
+            return []
+        if not isinstance(value,Atom):return []
+        fields=dict(value.roles)
+        if value.predicate=='modal_unspecified' and not fields.get('negated'):
+            return [atom(value.predicate,**{**fields,'content':part})
+                    for part in visit(fields.get('content'))]
+        if (value.predicate=='qualified' and fields.get('occurrence') is False):
+            return [atom(value.predicate,**{**fields,'content':part})
+                    for part in visit(fields.get('content'))]
+        if (value.predicate!='unresolved_fragment'
+                or fields.get('reason')!='spatial_attachment_ambiguous'):
+            return []
+        left=core(fields.get('content'));right=set(core(fields.get('alternative')))
+        return [part for part in left if part in right]
+
+    return visit(node)
+
+
 def own_coordinated_references(world,root,start,middle,shared):
     """Record ownership at composition, not by equality of participant values.
 
@@ -454,7 +560,6 @@ def active_constituents(world,source,record,*,at=None,validate=True):
         if reason in {'concept_reference_open','native_nominal_preference','native_search_pending'}:
             if at!=world.step:return
             preferred=True;root=fields['content'];prefix=(*prefix,'content')
-        elif reason=='reference_alternatives_open':return
     def preferred_parts(node,address=(),local=False,dependencies=()):
         for path,part in descriptive_addresses(node,address,event_scope=True):
             if (isinstance(part,Atom) and part.predicate=='unresolved_fragment'
@@ -468,7 +573,7 @@ def active_constituents(world,source,record,*,at=None,validate=True):
                         if _concept_reference_denied(world,slots['identity'],slots['head'].name):continue
                     yield from preferred_parts(fields['content'],(*path,'content'),True,dependencies)
             elif (isinstance(part,Atom) and part.predicate=='unresolved_fragment'
-                    and dict(part.roles).get('reason') in {'native_clause_alternatives','native_choice','interpretation_alternatives','reduced_relative_controller_open'}):
+                    and dict(part.roles).get('reason') in {'native_clause_alternatives','native_choice','interpretation_alternatives','reduced_relative_controller_open','reference_alternatives_open'}):
                 # A branch is usable in its own coherent working world. Its
                 # original source path survives selection; a tie does not
                 # discard independently usable positive siblings.
@@ -515,18 +620,18 @@ def active_description_view(world, source, record, *, at=None, validate=True):
         elif fields.get('reason')=='native_nominal_preference':
             if at!=world.step:return None
             root=fields['content'];prefix=('content',);preferred=True
-        elif fields.get('reason') in {'native_clause_alternatives','native_choice','interpretation_alternatives'}:
+        elif fields.get('reason') in {'native_clause_alternatives','native_choice','interpretation_alternatives','reference_alternatives_open'}:
             attention=getattr(world,'active_attention',None)
             choice=attention.interpretation_choice(source,()) if attention is not None and at==world.step else None
             if choice is None:return None
             root,prefix,proof=choice;deps=tuple(dict.fromkeys((*deps,*proof)));preferred=True
-        elif fields.get('reason') in {'descriptive_context_open','reference_alternatives_open'}:return None
+        elif fields.get('reason')=='descriptive_context_open':return None
     attention=getattr(world,'active_attention',None) if at==world.step else None
     if attention is not None:
         # A transparent reference wrapper may itself own a whole-clause
         # choice. Keep the chosen child's exact original address here too.
         if (isinstance(root,Atom) and root.predicate=='unresolved_fragment'
-                and dict(root.roles).get('reason') in {'native_clause_alternatives','native_choice','interpretation_alternatives'}):
+                and dict(root.roles).get('reason') in {'native_clause_alternatives','native_choice','interpretation_alternatives','reference_alternatives_open'}):
             choice=attention.interpretation_choice(source,prefix)
             if choice is None:return None
             root,prefix,proof=choice;deps=tuple(dict.fromkeys((*deps,*proof)));preferred=True
@@ -1319,20 +1424,20 @@ def active_role_rows(world,at,*,ownership=False):
             # review candidate. Expose it only inside that nominal hypothesis,
             # not as ordinary type evidence for this or any other model.
             if at==world.step and isinstance(part,Atom) and part.predicate=='isa':
-                from .nominals import shape, licensed_head_suffixes, lesson_refs
+                from .nominals import shape, owned_head_shape, licensed_head_suffixes, lesson_refs
                 from .relational import kind_evidence
                 from .concepts import _concept_reference_denied
                 fields=dict(part.roles);nominal=fields.get('kind')
                 if is_pending(nominal):
                     slots=dict(nominal.roles);identity=slots['identity'];head=slots['head'];subject=fields.get('subject')
-                    spec=shape(world.seed,identity.name)
+                    spec=owned_head_shape(world.seed,nominal)
                     if (spec and not spec['blocked'] and spec['head']==head.name
                             and isinstance(subject,Ref) and subject.sort=='kind'
                             and not _concept_reference_denied(world,identity,head.name)
                             and not _concept_reference_denied(world,subject,head.name)
                             and kind_evidence(world,identity,head.name,at)[0] is None
                             and kind_evidence(world,subject,head.name,at)[0] is not False):
-                        for label in licensed_head_suffixes(world.seed,identity.name):
+                        for label in ((spec['head'],) if spec.get('head_unimplemented') else licensed_head_suffixes(world.seed,identity.name)):
                             if (_concept_reference_denied(world,identity,label)
                                     or _concept_reference_denied(world,subject,label)
                                     or kind_evidence(world,subject,label,at)[0] is False):continue
@@ -1361,7 +1466,13 @@ def active_role_rows(world,at,*,ownership=False):
             if free_vars(part) or not constraints(world,part):continue
             if any(a.predicate=='qualified' and dict(a.roles).get('occurrence') for a in atoms(part)):continue
             typed=role_types(spec)
-            if not refined and not any(isinstance(v,Atom) and (contract(world,v) or is_pending(v)) and conceptual_operand(world,v) for v in roles.values()):continue
+            # A native descriptive address can be anchored to a provisional
+            # individual as well as a kind. Its explicit contract licenses
+            # retaining the operand, not grounding that individual or running
+            # the frame. Keep the exact source scope and argument structure.
+            if not refined and not any(isinstance(v,Atom) and (
+                    (contract(world,v) or is_pending(v)) and conceptual_operand(world,v)
+                    or (contract(world,v) or {}).get('concept_operand')) for v in roles.values()):continue
             if any(unresolved(v) and (typed.get(k) in {'meaning','reference'} or not isinstance(v,Atom) or not contract(world,v) and v.predicate!='unresolved_nominal') for k,v in roles.items()):continue
             state,proof,_=description_report(world,part,at)
             deps=tuple(dict.fromkeys((*deps,*proof)))
@@ -1390,10 +1501,11 @@ def active_role_rows(world,at,*,ownership=False):
 def preferred_taxonomy_rows(world,rows,graph,at):
     """Compose usable category links only inside the owned reading view.
 
-    Preferred nominal interpretation is not a new independent type fact.
-    Its ancestry may nevertheless answer a question using the same premises
-    as the direct category answer. Keep every source occurrence and trace on
-    that path; never feed these edges back into lexical or model discovery.
+    Preferred nominal interpretation and an introduced participant's owned
+    whole-noun description are not new independent type facts. Their ancestry
+    may nevertheless answer a question using the same premises as the direct
+    category answer. Keep every source occurrence and trace on that path;
+    never feed these edges back into lexical or model discovery.
     """
     from .world import Gap
     from .concepts import _concept_reference_denied
@@ -1404,9 +1516,11 @@ def preferred_taxonomy_rows(world,rows,graph,at):
         node,deps,rule=item[:3]
         if len(item)!=4 or not isinstance(node,Atom) or node.predicate!='isa':continue
         fields=dict(node.roles);subject=fields.get('subject');parent=fields.get('kind')
-        if (not isinstance(subject,Ref) or subject.sort!='kind'
-                or not isinstance(parent,Ref) or parent.sort!='kind' or subject==parent):continue
         owner=item[3]
+        declared_individual=(isinstance(subject,Ref) and subject.sort=='entity'
+                             and bool(owner.get('declared_nominal')))
+        if (not isinstance(subject,Ref) or subject.sort!='kind' and not declared_individual
+                or not isinstance(parent,Ref) or parent.sort!='kind' or subject==parent):continue
         if owner.get('context_guard') is not None:continue
         if _concept_reference_denied(world,subject,parent.name):continue
         receipt={**owner,'rule':rule}
@@ -2127,6 +2241,162 @@ def owned_open_role_answer(world, query):
 
 def owned_native_role_answer(world, query):
     return _owned_role_answer(world,query,native_frame=True)
+
+
+def owned_existential_role_answer(world,query,*,limit=2048):
+    """Select a source's existential role description without naming a witness.
+
+    A role question can request the description of an unspecified participant.
+    Its answer is the original binder domain, qualified by the complete native
+    source proposition that was actually proved. It is never a substitution of
+    that domain for the participant in the action, nor a new entity or premise.
+    Only positive participant/restrictor paths of existing source projections
+    are accessible. A requested past envelope must match the source's exact
+    temporal coordinate; modal, negative and attributed scopes stay opaque.
+    """
+    from .reasoning import free_vars
+    from .native_contracts import operator_shape
+    from .relational import contract
+    from .grounding import constraints
+    if not getattr(world,'active_reading',False) or world.chronological:return None
+    pattern=query;query_scopes=[]
+    while isinstance(pattern,Form) and pattern.op=='past' and len(pattern.args)==1 and pattern.var is None:
+        query_scopes.append(pattern.op);pattern=pattern.args[0]
+    if isinstance(pattern,Atom) and pattern.predicate=='situation':
+        fields=dict(pattern.roles)
+        if (set(fields)!={'content','id','mode'} or not isinstance(fields['id'],Var)
+                or not isinstance(fields['mode'],Var)):return None
+        pattern=fields['content']
+    while isinstance(pattern,Form) and pattern.op=='past' and len(pattern.args)==1 and pattern.var is None:
+        query_scopes.append(pattern.op);pattern=pattern.args[0]
+    query_scopes=tuple(query_scopes)
+    if (not isinstance(pattern,Atom) or pattern.predicate not in world.seed['frames']
+            or not operator_shape(world,pattern)['valid']):return None
+    requested=dict(pattern.roles)
+    answer_roles=[role for role,value in pattern.roles if isinstance(value,Var) and value.name=='answer']
+    if len(answer_roles)!=1 or free_vars(pattern)!={requested[answer_roles[0]]}:return None
+    selected_role=answer_roles[0]
+    roots,provenance=world.projected()
+    if len(roots)>limit:return None
+    def walk(node,path=(),wrappers=(),scopes=(),depth=0):
+        if depth>24:return
+        if isinstance(node,Form):
+            if node.op=='exists' and isinstance(node.var,Var) and node.domain is not None:
+                yield from walk(node.args[0],(*path,0),(*wrappers,node),scopes,depth+1)
+            elif node.op=='past' and node.var is None and len(node.args)==1:
+                # Traverse only a requested coordinate. Preserve the actual
+                # order of past and existential wrappers in the proof query;
+                # the result is a domain description, never a named witness
+                # whose identity is assumed constant across time.
+                extended=(*scopes,node.op)
+                if query_scopes[:len(extended)]==extended:
+                    yield from walk(node.args[0],(*path,0),(*wrappers,node),extended,depth+1)
+            elif node.op in {'and','contrast','generic'}:
+                for index,child in enumerate(node.args):
+                    yield from walk(child,(*path,index),wrappers,scopes,depth+1)
+            return
+        if not isinstance(node,Atom):return
+        fields=dict(node.roles)
+        if node.predicate==pattern.predicate:
+            bound=fields.get(selected_role)
+            binder=next((item for item in reversed(wrappers) if item.op=='exists' and item.var==bound),None)
+            if (scopes==query_scopes and binder is not None and not free_vars(binder.domain)
+                    and all(role in fields and semantic_key(value)==semantic_key(fields[role])
+                            for role,value in requested.items() if role!=selected_role)):
+                selected=node
+                for item in reversed(wrappers):selected=Form(item.op,(selected,),item.var,item.domain)
+                if not free_vars(selected) and constraints(world,selected):
+                    yield path,binder.domain,selected
+        if node.predicate=='described_part':
+            context=fields.get('context')
+            if (isinstance(context,Form) and context.op not in {'and','contrast','generic','exists'}
+                    and not (context.op=='past' and scopes==query_scopes and bool(scopes))
+                    or isinstance(context,Atom) and context.predicate in
+                       {'modal_unspecified','quotation','intended','described','function','goal',*CONTENT_ATTITUDES}):
+                return
+            if isinstance(context,Atom) and context.predicate=='qualified' and dict(context.roles).get('occurrence') is not False:return
+            yield from walk(fields.get('content'),(*path,'content'),wrappers,scopes,depth+1)
+            return
+        if node.predicate=='qualified':
+            if fields.get('occurrence') is False:
+                yield from walk(fields.get('content'),(*path,'content'),wrappers,scopes,depth+1)
+            return
+        # Native descriptor contracts identify their meaning and bearer
+        # slots. Never treat an arbitrary Atom's content as an assertion.
+        relation=contract(world,node) or {}
+        for role in relation.get('describes_roles',()):
+            yield from walk(fields.get(role),(*path,role),wrappers,scopes,depth+1)
+        participant_roles=[role for role,kind in relation.get('roles',{}).items()
+                           if kind in {'entity','agent','person','physical','place','object','container'}]
+        if node.predicate in world.seed['frames']:
+            from .transitions import role_types
+            participant_roles.extend(role for role,kind in role_types(world.seed['frames'][node.predicate]).items()
+                                     if kind not in {'meaning','reference','quantity'} and not kind.startswith('sort:'))
+        elif node.predicate=='unresolved_action':
+            participant_roles.extend(role for role in fields if role not in {'surface','content'})
+        elif node.predicate=='marked_argument':participant_roles.append('value')
+        if relation.get('member_domain'):
+            members=fields.get(relation['member_domain'])
+            if isinstance(members,Form) and members.op==relation.get('member_operator','and'):
+                for index,member in enumerate(members.args):
+                    if isinstance(member,Atom) and member.predicate=='member':
+                        yield from walk(dict(member.roles).get('subject'),(*path,relation['member_domain'],index,'subject'),wrappers,scopes,depth+1)
+        for role in dict.fromkeys(participant_roles):
+            yield from walk(fields.get(role),(*path,role),wrappers,scopes,depth+1)
+    candidates={}
+    for root in roots:
+        receipt=provenance[root.id];owner=receipt.get('ownership',{})
+        source=owner.get('source');record=world.active_roots.get(source)
+        if record is None or record.get('trace') not in world.traces:continue
+        if record.get('occurrence') or world.traces[record['trace']].step>world.step:continue
+        for path,domain,selected in walk(root.node):
+            # Prefer the source's original pending description to a later
+            # lexical projection of the same occurrence. Both remain usable
+            # evidence, but neither may erase the original domain obligation.
+            identity=dict(domain.roles).get('identity') if isinstance(domain,Atom) and domain.predicate=='unresolved_nominal' else domain
+            key=(source,tuple(owner.get('address',())),path,semantic_key(identity))
+            item={'root':root.node,'domain':domain,'selected':selected,'source':source,
+                  'address':tuple(owner.get('address',())),'role_address':path,
+                  'source_owner':context_owner_root(record),'rule':receipt['rule']}
+            if key not in candidates or candidates[key]['rule']=='source_lexical_interpretation':candidates[key]=item
+            if len(candidates)>8:return None
+    supported=[]
+    for item in candidates.values():
+        answer=world.ask(item['root'])
+        if (answer.get('status')!='supported' or not answer.get('premise_derivation_valid')
+                or answer.get('dependency_conflicts') or answer.get('dependency_check_complete') is False):continue
+        # The proof must consume this current source, not an equal-looking
+        # proposition from a different owner or a detached lexical guess.
+        record=world.active_roots[item['source']]
+        if not any(trace.get('input')==item['source'] for trace in answer.get('trace',{}).values()):continue
+        supported.append((item,answer))
+    if not supported:return None
+    proved=tuple(dict.fromkeys(item['root'] for item,_ in supported))
+    proof_query=proved[0] if len(proved)==1 else Form('and',proved)
+    answer=supported[0][1] if len(proved)==1 else world.ask(proof_query)
+    if (answer.get('status')!='supported' or not answer.get('premise_derivation_valid')
+            or answer.get('dependency_conflicts') or answer.get('dependency_check_complete') is False):return None
+    bindings=[];binding_results=[];owners=[]
+    for item,proof in supported:
+        binding={'answer':encode(item['domain'])}
+        if binding not in bindings:bindings.append(binding)
+        binding_results.append({'binding':binding,'status':'supported',
+            'projection':proof.get('projection',{}),'trace':proof.get('trace',{}),
+            'positive_roots':list(proof.get('projection',{})),'negative_roots':[],
+            'query':proof['query'],'binding_semantics':'existential_domain_not_witness'})
+        owners.append({'source':item['source'],'address':item['address'],
+            'role_address':(*item['role_address'],selected_role),'source_owner':encode(item['source_owner']),
+            'domain':encode(item['domain']),'scoped_role_query':encode(item['selected']),
+            'proof_query':proof['query']})
+    from .language import unresolved
+    domain_open=any(unresolved(item['domain']) for item,_ in supported)
+    return {**answer,'bindings':bindings,'binding_results':binding_results,
+        'query_open':domain_open or unresolved(proof_query),
+        'native_complete':answer.get('native_complete',False) and not domain_open,
+        'query_interpretation':{'kind':'owned_existential_role_description',
+            'literal_query':encode(query),'selected_query':answer['query'],'role':selected_role,
+            'binding_semantics':'existential_domain_not_witness',
+            'selection':'current_source_owned_scoped_existential','owners':owners}}
 
 
 def _owned_role_answer(world, query, *, native_frame=False):

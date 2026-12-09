@@ -23,7 +23,8 @@ def main():
     args=parser.parse_args()
     operations={'read','read_transcript','read_chat','revise_chat','correct','ask','clarifications','grounding_report','decoding_trace','respond','resume','retained_answers','withdraw','replace','learn_definition','withdraw_clarification','hypotheses','assume','review_assumption','bind_word','unbind_word'}
     operations.update({'ask_meaning','cognitive','cognitive_text','learning_goals','cancel_learning_goal','verify_cognition',
-                       'knowledge_change','compare_knowledge','verify_knowledge_change'})
+                       'knowledge_change','compare_knowledge','verify_knowledge_change',
+                       'introduce','observe','learn_composition','execute_native','withdraw_lesson'})
     with Engine(args.db,source=args.source,chronological=args.chronological,language_adapter=args.language_adapter,
                 diagnostics=not args.no_diagnostics,trace_limit=args.trace_limit) as engine:
         for line in sys.stdin:
@@ -34,8 +35,14 @@ def main():
                 if not isinstance(request,dict):raise Gap('request_object_required')
                 op=request.pop('op',None)
                 if op not in operations:raise Gap('unknown_operation',{'operations':sorted(operations)})
-                if op in {'ask_meaning','cognitive'} and 'meaning' in request:
+                if op in {'ask_meaning','cognitive','observe','execute_native'} and 'meaning' in request:
                     request['meaning']=decode(request['meaning'])
+                if op=='learn_composition':
+                    if 'template' in request:request['template']=decode(request['template'])
+                    if isinstance(request.get('parameters'),dict):
+                        request['parameters']={role:decode(value) for role,value in request['parameters'].items()}
+                if op=='execute_native' and isinstance(request.get('bindings'),dict):
+                    request['bindings']={role:decode(value) for role,value in request['bindings'].items()}
                 if op=='knowledge_change' and 'target' in request:
                     request['target']=decode(request['target'])
                 result=getattr(engine,op)(**request)

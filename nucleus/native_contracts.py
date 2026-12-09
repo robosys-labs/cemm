@@ -13,6 +13,7 @@ BUILTIN_ROLES = {
     'has': frozenset(('subject', 'object')),
     'in': frozenset(('subject', 'object')),
     'state': frozenset(('subject', 'dimension', 'value')),
+    'state_delta': frozenset(('subject', 'dimension', 'value')),
     'designation': frozenset(('subject', 'label')),
     # Produced by World.projected and the owned-count parser/computation.
     # Registration does not turn a count of members into a count of types.
@@ -88,6 +89,16 @@ def builtin_literal_problem(node):
     problem = literal_problem(node)
     if problem is not None:
         return problem
+    if isinstance(node,Atom) and node.predicate=='state_delta':
+        fields=dict(node.roles)
+        from .model import Ref
+        if (set(fields)!={'subject','dimension','value'}
+                or not isinstance(fields['subject'],(Ref,Var))
+                or not isinstance(fields['dimension'],str) or not fields['dimension']):
+            return 'state_delta_role_shape'
+        value=fields['value']
+        valid=isinstance(value,Number) or isinstance(value,Var) and value.sort in {'quantity','number','value','any'}
+        return None if valid else 'state_delta_quantity_type'
     if isinstance(node,Atom) and node.predicate=='quotation':
         fields=dict(node.roles);content=fields.get('content')
         valid=(set(fields)=={'content'} and (isinstance(content,(Atom,Form))

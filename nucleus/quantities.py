@@ -13,6 +13,7 @@ UNITS = {
     "day": (Fraction(86400), "s"), "days": (Fraction(86400), "s"),
     "week": (Fraction(604800), "s"), "weeks": (Fraction(604800), "s"),
     "m": (Fraction(1), "m"), "mm": (Fraction(1,1000), "m"), "cm": (Fraction(1, 100), "m"), "km": (Fraction(1000), "m"),
+    "mi": (Fraction(201168,125), "m"),
     "kg": (Fraction(1), "kg"), "g": (Fraction(1, 1000), "kg"),
     "m/s": (Fraction(1), "m/s"), "km/h": (Fraction(5,18), "m/s"),
     "L/s": (Fraction(1), "L/s"), "kg/s": (Fraction(1), "kg/s"),

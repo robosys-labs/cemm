@@ -11,8 +11,10 @@ from .world import Gap
 
 
 VERSION = 1
-OPERATIONS = ('know', 'know_that', 'knowledge', 'learn', 'understand')
-FIELDS = frozenset(('roles', 'effects', 'concept_roles', 'stative', 'forms', 'pattern', 'epistemic_report'))
+OPERATIONS = ('know', 'know_that', 'knowledge', 'learn', 'understand',
+              'can_answer', 'sense_state', 'adjust_state')
+FIELDS = frozenset(('roles', 'effects', 'concept_roles', 'stative', 'forms', 'pattern',
+                    'epistemic_report', 'state_delta', 'host_execution_only'))
 LIST_ADDITIONS = frozenset(('forms', 'concept_roles'))
 
 
@@ -40,7 +42,7 @@ def _compatible(name, existing, expected):
         raise Gap('cognitive_profile_effect_collision', {'operation': name})
     if 'roles' in existing and existing['roles'] != expected['roles']:
         raise Gap('cognitive_profile_role_collision', {'operation': name})
-    for key in ('stative', 'pattern', 'epistemic_report'):
+    for key in ('stative', 'pattern', 'epistemic_report', 'state_delta', 'host_execution_only'):
         if key in existing and key in expected and existing[key] != expected[key]:
             raise Gap('cognitive_profile_field_collision', {'operation': name, 'field': key})
 

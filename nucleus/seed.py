@@ -17,5 +17,7 @@ def merge_seed(native, adapter):
 
 def load_seed():
     root = Path(__file__).parent
-    return merge_seed(json.loads((root/'core_seed.json').read_text()),
-                      json.loads((root/'language_en.json').read_text()))
+    from .native_extensions import install_seed
+    from .narrative import install_seed as install_narrative
+    return install_narrative(install_seed(merge_seed(json.loads((root/'core_seed.json').read_text()),
+                                   json.loads((root/'language_en.json').read_text()))))

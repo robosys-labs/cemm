@@ -35,9 +35,14 @@ class Engine:
     MAX_PROSE_UNITS = 2048
     PROFILE = 'grounded-episode/65'
 
-    def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024,_upgrade_cognition=True,_journal_prefix=None):
+    def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024,_upgrade_cognition=True,_upgrade_foundation=None,_journal_prefix=None):
         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
         if type(_upgrade_cognition) is not bool:raise ValueError('invalid_cognitive_profile_option')
+        # Historical/replay callers already disable cognitive registration.
+        # Unless explicitly overridden, preserve that same pinned horizon for
+        # the additive foundation profile as well.
+        if _upgrade_foundation is None:_upgrade_foundation=_upgrade_cognition
+        if type(_upgrade_foundation) is not bool:raise ValueError('invalid_foundation_profile_option')
         self.diagnostics,self.trace_limit=diagnostics,trace_limit
         self.db = sqlite3.connect(':memory:' if db is None else str(db))
         self.db.execute('PRAGMA busy_timeout=3000')
@@ -54,6 +59,7 @@ class Engine:
         self.support_scopes = {}
         self.cognitive_goals = {}
         self.cognitive_profile = None
+        self.foundation_profile = None
         self._prose_cache = {}
         self.confirmations = {}
         self.modal_senses = {}
@@ -81,9 +87,14 @@ class Engine:
         # Record the small native-operator upgrade separately from the pinned
         # original seed. Raw sources and reviewed lessons remain unchanged.
         from .cognitive_profile import upgrade_patch, extend_patch
-        if _upgrade_cognition:
-            patch=upgrade_patch(self.seed)
-            if patch is not None:self._append('cognitive_profile',extend_patch(self.cognitive_profile,patch))
+        cognitive_patch=upgrade_patch(self.seed) if _upgrade_cognition else None
+        from .foundation_profile import upgrade_patch as foundation_upgrade, extend_patch as foundation_extend
+        protected=set(self.direct_lessons)|set(self.definitions)|set(self.nominal_lessons)|set(self.property_lessons)|set(self.native_words)
+        foundation_patch=foundation_upgrade(self.seed,protected=protected) if _upgrade_foundation else None
+        # Validate both plans before appending either automatic registration.
+        # An incompatible native identity must not leave a partial upgrade.
+        if cognitive_patch is not None:self._append('cognitive_profile',extend_patch(self.cognitive_profile,cognitive_patch))
+        if foundation_patch is not None:self._append('foundation_profile',foundation_extend(self.foundation_profile,foundation_patch))
         self.w = self._blank()
         # Progress is a cursor, not a cached semantic conclusion. Reopen
         # deterministically reconstructs only the completed prefix.
@@ -114,11 +125,14 @@ class Engine:
         return world
 
     def _native_base_seed(self):
-        """The pinned native basis plus its exact recorded operator upgrade."""
+        """The pinned native basis plus its exact recorded native upgrades."""
         base=deepcopy(self.base_seed)
         if self.cognitive_profile is not None:
             from .cognitive_profile import apply_patch
             apply_patch(base,self.cognitive_profile)
+        if self.foundation_profile is not None:
+            from .foundation_profile import apply_patch
+            apply_patch(base,self.foundation_profile)
         return base
 
     def _apply(self, op, data):
@@ -136,6 +150,14 @@ class Engine:
         elif op=='cancel_cognitive_goal':self.cognitive_goals.pop(data['id'],None)
         elif op=='cognitive_profile':
             self.cognitive_profile=deepcopy(data);self._rebuild_seed()
+        elif op=='foundation_profile':
+            from .foundation_profile import apply_patch
+            basis=deepcopy(self.base_seed)
+            if self.cognitive_profile is not None:
+                from .cognitive_profile import apply_patch as cognitive_apply
+                cognitive_apply(basis,self.cognitive_profile)
+            apply_patch(basis,data)
+            self.foundation_profile=deepcopy(data);self._rebuild_seed()
         elif op=='search_progress':
             # Scheduling metadata shares the source journal without copying
             # every retained raw document on each unsuccessful provider call.
@@ -211,10 +233,7 @@ class Engine:
         No partially resolved definition enters the active seed. Journal replay
         uses the same closure, including after withdrawal or a restart.
         """
-        self.seed=deepcopy(self.base_seed);self.lessons={}
-        if self.cognitive_profile is not None:
-            from .cognitive_profile import apply_patch
-            apply_patch(self.seed,self.cognitive_profile)
+        self.seed=self._native_base_seed();self.lessons={}
         for surface,lesson in self.property_lessons.items():self.seed['properties'][surface]=deepcopy(lesson['binding'])
         for k,lesson in self.nominal_lessons.items():
             if 'head' in lesson:self.seed['kinds'][k]=[lesson['head']]
@@ -339,6 +358,10 @@ class Engine:
                 trial.interpretation_refs.append('source_only_learning')
                 trial.admit(node,'\n'.join([*record.get('context',()),unit]));trial.__dict__.update(prior)
                 if trial.entities!=world.entities or trial.history!=world.history or trial.events!=world.events:raise Gap('external_description_has_situated_effect')
+                world.__dict__.update(trial.__dict__);return
+            if record.get('kind')=='native_execution':
+                from .native_extensions import replay_execution
+                replay_execution(trial,record)
                 world.__dict__.update(trial.__dict__);return
             if record.get('kind')=='native':
                 node=decode(record['meaning'])
@@ -503,6 +526,11 @@ class Engine:
         self._native_record('native',text,meaning=encode(meaning),occurrence=bool(occurrence))
         return self.resume(0)
 
+    def execute_native(self,meaning,*,bindings=None,text='Explicit native model transition'):
+        """Apply a validated native transition through the replayable journal."""
+        from .native_extensions import execute_native
+        return execute_native(self,meaning,bindings=bindings,text=text)
+
     def _current(self):
         return self.seq==self.db.execute('SELECT coalesce(max(seq),0) FROM episode_log').fetchone()[0]
 
@@ -538,7 +566,7 @@ class Engine:
         if addressee is not None:row['addressee']=addressee.strip()
         row.update(id=f'u{step}r{row["revision"]}',active=text is not None,text=row['text'] if text is None else text.strip())
         if text is not None:
-            for key in ('label','entity_kind','meaning','occurrence','subject','parent','external_source','projected','learning_question','requirements','context'):row.pop(key,None)
+            for key in ('label','entity_kind','meaning','occurrence','subject','parent','external_source','projected','learning_question','requirements','context','execution'):row.pop(key,None)
             row['kind']='text'
         self._append('replace',{'index':step-1,'record':row});self.w=self._blank()
         return self.resume(max_units)
@@ -625,6 +653,10 @@ class Engine:
                 # The live question path marks an inquiry while its operands
                 # are decoded. A reading query is the same inquiry: a scoped
                 # possession may become an owned description, never a witness.
+                if getattr(owner,'language_adapter','en')=='en':
+                    owner._decode_open_mode=True
+                    owner._decode_open_domains={}
+                    owner.lexical_interpretations=[]
                 if not active: return getattr(grounder,method)(source_text,True)
                 missing=object()
                 prior=owner.__dict__.get('inquiry_scope',missing)
@@ -652,6 +684,8 @@ class Engine:
             # question. Its revisable native query need not become a lexical
             # definition before computation; the caller keeps answer status
             # preferred. The live-world answer boundary remains unchanged.
+            from .reference_queries import constrain,attach
+            n,reference=constrain(world,n,{**getattr(trial,'_decode_open_domains',{}),**trial.holes})
             if unresolved(n) and not active:raise Gap('query_action_unresolved',{'meaning':encode(n)})
             answer=world.ask(n)
             if active and answer['status']=='unknown' and 'cognition' not in answer:
@@ -669,6 +703,10 @@ class Engine:
             if active and answer['status']=='unknown' and 'cognition' not in answer:
                 from .situations import owned_native_role_answer
                 selected=owned_native_role_answer(world,n)
+                if selected is not None:answer=selected
+            if active and answer['status']=='unknown' and 'cognition' not in answer:
+                from .situations import owned_existential_role_answer
+                selected=owned_existential_role_answer(world,n)
                 if selected is not None:answer=selected
             from .situations import fixed_role_query
             role_query=fixed_role_query(world,n)
@@ -726,8 +764,10 @@ class Engine:
                              'source_owner':encode(context_owner_root(record))}
                     if owner.get('context_guard') is not None:receipt['context_guard']=owner['context_guard']
                     if receipt not in owners:owners.append(receipt)
+                voice=[marker[len('query_owned_voice:'):] for marker in trial.interpretation_refs
+                       if isinstance(marker,str) and marker.startswith('query_owned_voice:')]
                 answer['query_interpretation']={'kind':'owned_open_role_selection','role':owned_roles[-1],
-                    'selected_query':answer.get('query'),'selection':'explicit_passive_role_in_retained_context',
+                    'selected_query':answer.get('query'),'selection':voice[-1] if voice else 'explicit_passive_role_in_retained_context',
                     'owners':owners}
             query_lessons=sorted(property_ids.intersection(trial.interpretation_refs))
             if query_lessons:answer['query_learning']=sorted(set(answer.get('query_learning',()))|set(query_lessons))
@@ -736,11 +776,33 @@ class Engine:
                 answer['query_designations']=sorted(set(aliases));answer.setdefault('trace',{}).update(world.explain_trace(aliases))
                 if world.gaps:answer['complete']=False
             if context is not None:answer['query_context']=context
+            answer=attach(answer,reference)
             # A query pronoun may depend on unresolved discourse, even when
             # its currently selected native state has sufficient evidence.
             if answer.get('coverage',{}).get('irrelevant') and any(w.lower() in {'he','she','it','they','him','her','them'} for w in Grounder(trial).tokens(text)):
                 answer['complete']=False;answer['coverage']['query_reference_unresolved']=True
         except Gap as e:answer={'status':'unknown','complete':False,'query_gap':str(e),'detail':e.detail,'gaps':deepcopy(world.gaps)}
+        from .lexical_reconciliation import interpretations
+        lexical=interpretations(trial)
+        if lexical:
+            receipt=answer.setdefault('lexical_interpretation',{
+                'kind':'graded_lexical_reconciliation','query':[],'source':[],
+                'selected_query':answer.get('query')})
+            receipt['query']=list(receipt.get('query',()))
+            receipt['query'].extend(deepcopy(row) for row in lexical if row not in receipt['query'])
+            guessed=any(row.get('approximate',row.get('basis') not in {'surface','registered_inflection','regular_inflection'}) for row in lexical)
+            receipt['conditional_on_interpretation']=bool(receipt.get('conditional_on_interpretation') or guessed)
+            if guessed:
+                answer['complete']=False
+                answer['native_complete']=False
+                answer['proof_verified']=False
+                answer['interpretation_dependent']=True
+                if 'cognition' in answer:
+                    cognition=answer['cognition']
+                    if cognition.get('state') in {'known','competent','sensed'}:
+                        cognition['state']='partial'
+                    cognition['search_complete']=False
+                    cognition['decisive']=False
         return {**self._learning_evidence(answer),'revision':self.seq,'question':text}
 
     def _reading_answer(self,query,source_scope,*,text=False,unit_budget=128,envelope=None):
@@ -807,7 +869,8 @@ class Engine:
                         if labels:answer['render_labels']=labels
             for key in ('question','query_interpretation','query_learning','query_designations',
                         'query_gap','detail','gaps','learning_evidence','tentative','assumptions','computation','query_context',
-                        'cognition','inspection_verified','observation_stages','reference_issues','epistemic_report'):
+                        'cognition','inspection_verified','observation_stages','reference_issues','epistemic_report',
+                        'reference_resolution','reference_ambiguous','lexical_interpretation','interpretation_dependent'):
                 if key in raw:answer[key]=raw[key]
             if 'query_context' in answer:answer['query_context']={**answer['query_context'],'source_scope':source_scope}
             if (raw['status']=='unknown' and raw.get('query_gap')
@@ -1534,6 +1597,12 @@ class Engine:
                                  _depends_on=self.lessons.get(known,{}).get('id'))
         return {'accepted':True,**result}
 
+    def learn_composition(self,surface,template,*,parameters,dependencies=(),max_units=None):
+        """Teach a typed composition of implemented native meanings."""
+        from .native_extensions import learn_composition
+        return learn_composition(self,surface,template,parameters=parameters,
+                                 dependencies=dependencies,max_units=max_units)
+
     def learn_definition(self,text,*,max_units=None,exact=False):
         """Retain reviewed definitions even when their referenced meaning is
         unknown. Resolve the dependency graph with the same lexical contract.
@@ -1921,6 +1990,30 @@ class Engine:
             # controller choices are rendered, never an arbitrary winning
             # interpretation or a learned hypothesis without native proof.
             for need in answer.get('goal_dependencies',{}).get('pending',()):
+                if need['reason']=='reference_binding_confirmation':
+                    assumption=need.get('reference_assumption',{})
+                    fragment=decode(need['value']);fields=dict(fragment.roles)
+                    source=assumption.get('surface') or fields.get('surface') or 'the retained sentence'
+                    labels=dict(answer.get('render_labels',{}))
+                    bindings=[]
+                    for binding in assumption.get('bindings',()):
+                        referent=decode(binding.get('referent'))
+                        if isinstance(referent,Ref):
+                            name=labels.get(referent.name,binding.get('referent_label') or referent.name)
+                            labels[referent.name]=name
+                            origin=binding.get('introduced_text')
+                            specified=name+(' introduced in "'+origin+'"' if binding.get('label_ambiguous') and origin else '')
+                            bindings.append('"'+str(binding.get('label') or 'the reference')+'" refers to '+specified)
+                    condition=(' and '.join(bindings) if bindings else 'the retained reference has this interpretation')
+                    qualification='This assumes '+condition+' in "'+source+'"; the intended referent is unresolved.'
+                    if need.get('bindings'):
+                        value=self.render({'status':'supported','native_status':'supported','complete':True,
+                                           'bindings':need['bindings'],'render_labels':labels})
+                        return 'Possible answer (not confirmed): '+value+'. '+qualification
+                    from .reasoning import free_vars
+                    query=decode(answer.get('query'))
+                    if query is not None and not free_vars(query):
+                        return 'Possibly yes (not confirmed). '+qualification
                 if need['reason']=='retained_head_argument_open':
                     fragment=decode(need['value']);fields=dict(fragment.roles) if isinstance(fragment,Atom) else {}
                     content=fields.get('content');surface=fields.get('surface') or 'the unresolved description'
@@ -1992,44 +2085,96 @@ class Engine:
                 def amount(value):return str(value.value)+(' '+value.unit if value.unit else '')
                 label='Possible reported range (not confirmed): ' if guarded else 'Reported range: '
                 return 'Exact value unresolved. '+label+amount(lo)+' to '+amount(hi)+'.'
-        if answer.get('bindings') and status!='unknown':
+        if (answer.get('bindings') and status!='unknown'
+                and any(any(not key.startswith('@') for key in row) for row in answer['bindings'])):
             labels={**answer.get('render_labels',{}),
                     **{r.name:e.display or e.label for r,e in self.w.entities.items()}}
+            measurement_units=[]
+            for source in answer.get('trace',{}).values():
+                for marker in source.get('interpretation',()):
+                    if not isinstance(marker,str) or not marker.startswith('measurement_units:'):continue
+                    try:receipt=json.loads(marker.split(':',1)[1])
+                    except (ValueError,TypeError):continue
+                    if receipt not in measurement_units:measurement_units.append(receipt)
+            from .grounding import atoms
+            query_dimensions={dict(node.roles).get('dimension') for node in atoms(decode(answer.get('query')))
+                              if node.predicate=='state'}
+            def number_text(value):
+                from fractions import Fraction
+                amount=Fraction(value['value']['fraction']);denominator=amount.denominator
+                for factor in (2,5):
+                    while denominator>1 and denominator%factor==0:denominator//=factor
+                if denominator==1 and amount.denominator!=1:
+                    from decimal import Decimal,localcontext
+                    with localcontext() as context:
+                        context.prec=max(28,len(str(abs(amount.numerator)))+len(str(amount.denominator))+5)
+                        number=format(Decimal(amount.numerator)/Decimal(amount.denominator),'f').rstrip('0').rstrip('.')
+                else:number=str(amount)
+                return number+(' '+value['unit'] if value.get('unit') and value['unit']!='year' else '')
             def render(v):
                 if isinstance(v,str):return v
                 if type(v) is bool:return str(v).lower()
                 if v.get('type')=='Number':
-                    number=str(v['value']['fraction']);return number+(' '+v['unit'] if v.get('unit') and v['unit']!='year' else '')
+                    originals={json.dumps(receipt['original'],sort_keys=True) for receipt in measurement_units
+                               if receipt.get('canonical')==v and receipt.get('dimension') in query_dimensions
+                               and isinstance(receipt.get('original'),dict) and receipt['original'].get('type')=='Number'}
+                    return number_text(json.loads(next(iter(originals))) if len(originals)==1 else v)
                 if v.get('type')=='Ref':return labels.get(v['name'],v['name'])
                 if v.get('type')=='Atom':
                     r=dict(v['roles']);p=v['predicate']
                     if p=='qualified':return render(r['content'])
+                    if p=='unresolved_nominal':return r.get('surface') or render(r['identity'])
+                    if p=='restricted' and isinstance(r.get('content'),dict):
+                        attachment=r['content']
+                        if attachment.get('type')=='Atom' and attachment.get('predicate')=='unresolved_fragment':
+                            fields=dict(attachment['roles'])
+                            if (fields.get('attachment_scope')=='open'
+                                    and fields.get('owner_scope')=='enclosing_nominal'
+                                    and isinstance(fields.get('nominal_surface'),str)):
+                                # This is the source's complete description. A
+                                # candidate attachment is not an asserted
+                                # relationship and must not become answer text.
+                                return fields['nominal_surface']+' (attachment meanings unresolved)'
                     if p=='property_of':
                         if all(x.get('type')=='Ref' and x.get('sort')=='kind' for x in r.values()):return render(r['subject'])+' '+render(r['property'])
                         return render(r['property'])+' of '+render(r['subject'])
                     if p=='member':return render(r['subject'])
+                    if p=='portion_of':return render(r['unit'])+' of '+render(r['content'])
+                    if p=='measured_group':return render(r['count'])+' '+render(r['group'])
+                    if p=='narrative_group':return 'the described group of '+render(r['kind'])
+                    if p=='state_restriction' and isinstance(r.get('condition'),dict):
+                        condition=r['condition']
+                        if condition.get('type')=='Atom' and condition.get('predicate')=='state':
+                            fields=dict(condition['roles'])
+                            if fields.get('subject')==r.get('subject'):
+                                return render(fields['value'])+' '+render(r['subject'])
                     if p=='collection' and r['content'].get('type')=='Form' and r['content']['op']=='and':
                         members=[render(x) for x in r['content']['args']]
                         return ', '.join(members[:-1])+' and '+members[-1] if len(members)>1 else members[0]
                     if p=='material_form':return render(r['subject'])+' made of '+render(r['material'])
                     if p=='part_role':return render(r['part'])+' of '+render(r['subject'])
+                    if p=='contextual_place' and r.get('relation',{}).get('name')=='residence':
+                        return 'home of '+render(r['anchor'])
                     if p=='other_kind':return 'other '+render(r['kind'])+' (excluding '+render(r['excluded'])+')'
                     if p=='relative_quality':
                         words=self.w.seed.get('comparatives',{})
                         return next((w for w,v in words.items() if v==[r['dimension'],r['direction']]),r['dimension']+' '+r['direction'])
-                    if p=='state':return render(r['subject'])+' is '+r['dimension']
+                    if p=='state':return render(r['subject'])+' has '+r['dimension']+' '+render(r['value'])
                     return p+'('+', '.join(k+'='+render(x) for k,x in r.items())+')'
                 if v.get('type')=='Form':return v['op']+'('+', '.join(render(x) for x in v['args'])+')'
                 return str(v)
             values=[]
             for row in answer['bindings']:
                 chosen=[row['answer']] if 'answer' in row else [v for k,v in row.items() if not k.startswith('@')]
+                if not chosen:continue
                 value=', '.join(render(v) for v in chosen)
                 relation=row.get('relation')
                 if isinstance(relation,str) and relation in {'cause','causal_type','purpose','method','effect'}:
                     value={'cause':'Reported cause: ','causal_type':'General cause: ','purpose':'Purpose: ','method':'Method: ','effect':'Computed effect of: '}[relation]+value
                 if value not in values:values.append(value)
             rendered='; '.join(values)
+            if answer.get('query_interpretation',{}).get('kind')=='owned_existential_role_description':
+                return 'An unspecified participant described as: '+rendered+'.'
             return rendered if answer.get('complete') else rendered+' (understood so far; unresolved context)'
         if not answer.get('complete'):return 'Unresolved' if status=='unknown' else f'{status.capitalize()} (incomplete interpretation)' 
         return {'supported':'Yes.','denied':'No.','conflict':'Conflicting source evidence.'}.get(status,'Unresolved')

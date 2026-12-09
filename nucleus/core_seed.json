@@ -849,6 +849,21 @@
     "road": [
       "spatial route",
       "physical"
+    ],
+    "radius": [
+      "length"
+    ],
+    "diameter": [
+      "length"
+    ],
+    "width": [
+      "length"
+    ],
+    "depth": [
+      "length"
+    ],
+    "thickness": [
+      "length"
     ]
   },
   "disjoint": [
@@ -933,6 +948,30 @@
         ]
       ]
     },
+    "carry": {
+      "roles": {
+        "subject": "physical",
+        "object": "physical"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "selection_facets": {
+        "place": [
+          "destination"
+        ]
+      },
+      "adjuncts": {
+        "destination": {
+          "kind": "place",
+          "markers": [
+            "to",
+            "into"
+          ]
+        }
+      }
+    },
     "move": {
       "roles": {
         "subject": "person",
@@ -977,6 +1016,10 @@
         ]
       ],
       "adjuncts": {
+        "manner": {
+          "kind": "reference",
+          "markers": []
+        },
         "origin": {
           "kind": "place",
           "markers": [
@@ -1268,7 +1311,22 @@
         "subject": "physical",
         "place": "place"
       },
-      "effects": []
+      "effects": [],
+      "adjuncts": {
+        "companion": {
+          "kind": "physical",
+          "markers": [
+            "with"
+          ]
+        }
+      },
+      "concept_roles": [
+        "companion",
+        "place"
+      ],
+      "kind_roles": [
+        "place"
+      ]
     },
     "use": {
       "intersective_subject": true,
@@ -1452,6 +1510,11 @@
       ]
     },
     "send": {
+      "selection_facets": {
+        "place": [
+          "recipient"
+        ]
+      },
       "roles": {
         "subject": "agent",
         "object": "entity"
@@ -2325,6 +2388,32 @@
         "object"
       ],
       "epistemic_report": true
+    },
+    "take": {
+      "roles": {
+        "subject": "physical",
+        "object": "physical"
+      },
+      "concept_roles": [
+        "object"
+      ],
+      "effects": [],
+      "distributive_roles": [
+        "object"
+      ]
+    },
+    "buy": {
+      "roles": {
+        "subject": "agent",
+        "object": "physical"
+      },
+      "concept_roles": [
+        "object"
+      ],
+      "effects": [],
+      "distributive_roles": [
+        "object"
+      ]
     }
   },
   "dimensions": {
@@ -2383,6 +2472,26 @@
     "temperature": {
       "unit": "K",
       "nonnegative": true
+    },
+    "radius": {
+      "unit": "m",
+      "nonnegative": true
+    },
+    "diameter": {
+      "unit": "m",
+      "nonnegative": true
+    },
+    "width": {
+      "unit": "m",
+      "nonnegative": true
+    },
+    "depth": {
+      "unit": "m",
+      "nonnegative": true
+    },
+    "thickness": {
+      "unit": "m",
+      "nonnegative": true
     }
   },
   "complement_operators": {
@@ -2408,6 +2517,14 @@
     }
   },
   "relations": {
+    "contextual_place": {
+      "roles": {
+        "anchor": "entity",
+        "relation": "sort:place_context"
+      },
+      "returns": "place",
+      "concept_operand": true
+    },
     "directional_correspondence": {
       "roles": {
         "context": "sort:convention",
@@ -2654,7 +2771,8 @@
         "subject": "entity",
         "examples": "meaning"
       },
-      "returns_from": "subject"
+      "returns_from": "subject",
+      "reference_projection": "subject"
     },
     "in_context": {
       "roles": {
@@ -2773,6 +2891,11 @@
       "grounding_required": true,
       "enum_roles": {
         "form": "phase"
+      },
+      "state_attribute": {
+        "bearer": "subject",
+        "value": "form",
+        "dimension": "phase"
       }
     },
     "property_restriction": {
@@ -3068,8 +3191,8 @@
           "mm",
           "s",
           "K",
-          "°C",
-          "°F"
+          "\u00b0C",
+          "\u00b0F"
         ],
         "scale": [
           "dozens",
@@ -3202,6 +3325,41 @@
         "final": "final",
         "direction": "direction"
       }
+    },
+    "portion_of": {
+      "roles": {
+        "content": "entity",
+        "unit": "sort:portion_unit"
+      },
+      "returns_from": "content",
+      "concept_operand": true,
+      "grounding_required": true
+    },
+    "output_role": {
+      "roles": {
+        "owner": "entity",
+        "stage": "sort:output_stage"
+      },
+      "returns": "entity",
+      "referential_slot": true,
+      "grounding_required": true
+    },
+    "included_example": {
+      "roles": {
+        "owner": "entity",
+        "example": "entity",
+        "frequency": "sort:frequency"
+      },
+      "returns": "entity",
+      "role_values": {
+        "frequency": [
+          "common",
+          "unspecified"
+        ]
+      },
+      "lexical_roles": [
+        "example"
+      ]
     }
   },
   "property_programs": {
@@ -3259,7 +3417,12 @@
     "orbital period": "s",
     "semi-major axis": "m",
     "elevation": "m",
-    "temperature": "K"
+    "temperature": "K",
+    "radius": "m",
+    "diameter": "m",
+    "width": "m",
+    "depth": "m",
+    "thickness": "m"
   },
   "situation_categories": {
     "motion": "motion",
