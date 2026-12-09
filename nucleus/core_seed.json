@@ -2255,6 +2255,19 @@
         "object"
       ]
     },
+    "charge_payment": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "local_patient_roles": [
+        "object"
+      ]
+    },
     "manage": {
       "roles": {
         "subject": "entity",
@@ -2888,6 +2901,17 @@
         "subject": "entity"
       },
       "returns_from": "subject",
+      "grounding_required": true
+    },
+    "request_content": {
+      "roles": {
+        "owner": "agent",
+        "content": "meaning"
+      },
+      "returns": "meaning",
+      "describes_roles": [
+        "content"
+      ],
       "grounding_required": true
     },
     "restricted": {

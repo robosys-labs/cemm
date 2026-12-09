@@ -276,6 +276,11 @@
     "eleven": 11,
     "twelve": 12
   },
+  "multiplicative_frequencies": {
+    "once": 1,
+    "twice": 2,
+    "thrice": 3
+  },
   "plurals": {
     "details": "detail",
     "people": "person",
@@ -310,6 +315,23 @@
     "should": "modal_unspecified",
     "would": "modal_unspecified"
   },
+  "epistemic_adverbs": {
+    "probably": {
+      "operator": "possible"
+    },
+    "likely": {
+      "operator": "possible"
+    },
+    "possibly": {
+      "operator": "possible"
+    },
+    "perhaps": {
+      "operator": "possible"
+    },
+    "maybe": {
+      "operator": "possible"
+    }
+  },
   "resource_need_forms": [
     "need",
     "needs"
@@ -321,6 +343,16 @@
     "need",
     "needs",
     "needed"
+  ],
+  "request_content_forms": [
+    "ask",
+    "asks",
+    "asked",
+    "asking",
+    "request",
+    "requests",
+    "requested",
+    "requesting"
   ],
   "time_units": [
     "second",
@@ -953,7 +985,12 @@
     "pretend",
     "cancelled",
     "canceled",
-    "expired"
+    "expired",
+    "probably",
+    "likely",
+    "possibly",
+    "perhaps",
+    "maybe"
   ],
   "comparatives": {
     "bigger": [
@@ -1824,6 +1861,15 @@
     ],
     "rose": [
       "motion"
+    ],
+    "charge": [
+      "charge_payment"
+    ],
+    "charges": [
+      "charge_payment"
+    ],
+    "charged": [
+      "charge_payment"
     ]
   },
   "quantity_surfaces": {
@@ -2974,6 +3020,12 @@
         "object"
       ]
     },
+    "charge_payment": {
+      "forms": [],
+      "pattern": [
+        "object"
+      ]
+    },
     "manage": {
       "forms": [
         "manage",
@@ -3217,6 +3269,7 @@
     "outside": "outside",
     "outside of": "outside",
     "in contact with": "contact",
+    "on": "contact",
     "overlapping": "overlap",
     "separate from": "separate",
     "at the center of": "center",

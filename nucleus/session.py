@@ -16,6 +16,18 @@ from .grounding import digest, observed_action_candidates
 from .acquisition import repeated_schema, definition_entries, regular_forms, contextual_expectations, expected_action_candidates
 
 
+def _reference_names(value):
+    """Collect reference names from an encoded answer fragment."""
+    names=set()
+    if isinstance(value,dict):
+        if value.get('type')=='Ref' and isinstance(value.get('name'),str):names.add(value['name'])
+        else:
+            for item in value.values():names|=_reference_names(item)
+    elif isinstance(value,(list,tuple)):
+        for item in value:names|=_reference_names(item)
+    return names
+
+
 class Engine:
     MAX_UNITS = 256
     # Ordinary source collections have their own existing document-unit cap.
@@ -562,7 +574,20 @@ class Engine:
             # literal decode remains authoritative, including a literal gap
             # in its answer; do not broaden valid queries after proof fails.
             context=None
-            try:n,_=Grounder(trial).decode(text,True)
+            def decode_query(grounder, owner, source_text, method='decode'):
+                # The live question path marks an inquiry while its operands
+                # are decoded. A reading query is the same inquiry: a scoped
+                # possession may become an owned description, never a witness.
+                if not active: return getattr(grounder,method)(source_text,True)
+                missing=object()
+                prior=owner.__dict__.get('inquiry_scope',missing)
+                owner.inquiry_scope=True
+                try: return getattr(grounder,method)(source_text,True)
+                finally:
+                    # An outer inquiry scope is restored, not discarded.
+                    if prior is missing: owner.__dict__.pop('inquiry_scope',None)
+                    else: owner.inquiry_scope=prior
+            try:n,_=decode_query(Grounder(trial),trial,text)
             except Gap as original:
                 if not active or getattr(trial,'language_adapter','en')!='en':raise
                 from .language import source_query_context
@@ -575,7 +600,7 @@ class Engine:
                 trial.holes.clear();trial.interpretation_refs.clear();trial.confirmations={}
                 trial.native_words=query_native_words
                 words=Grounder(trial).tokens(text)
-                n,_=Grounder(trial).decode_words(words[:context['body_tokens']],text,True)
+                n,_=decode_query(Grounder(trial),trial,words[:context['body_tokens']],'decode_words')
             # The active reader can already select an owned symbolic action
             # question. Its revisable native query need not become a lexical
             # definition before computation; the caller keeps answer status
@@ -696,6 +721,43 @@ class Engine:
                     setattr(world,field,matches[0] if matches else None)
             raw=self._answer(world,query,None,active=True)
             answer=reader._preferred_answer(decode(raw.get('query')),raw)
+            # A supported binding may name a source-owned entity that lives in
+            # this reading world, not in the live world consulted by render().
+            # Carry only the labels actually used, never the whole world.
+            by_name={ref.name:(entity.display or entity.label)
+                     for ref,entity in world.entities.items()}
+            used=_reference_names(answer.get('bindings'))
+            labels={name:by_name[name] for name in used if name in by_name}
+            if labels:answer['render_labels']=labels
+            # A wh-location question can concern containment, topology or
+            # signed spatial order. Try those existing native queries only
+            # when the literal containment answer is unknown, and retain a
+            # unique supported answer. No disjunctive proof is invented.
+            if answer.get('native_status',answer.get('status'))=='unknown':
+                literal=decode(answer.get('query'))
+                roles=dict(literal.roles) if isinstance(literal,Atom) else {}
+                place=roles.get('object')
+                if (isinstance(literal,Atom) and literal.predicate=='in'
+                        and isinstance(place,Var) and place.name=='place'):
+                    alternatives=(
+                        atom('spatial_topology',subject=roles['subject'],reference=place,
+                             relation=Var('@relation','topology')),
+                        atom('spatial_order',subject=roles['subject'],reference=place,
+                             direction=Var('@direction','direction')))
+                    supported=[]
+                    for alternative in alternatives:
+                        candidate=reader._preferred_answer(alternative,world.ask(alternative))
+                        if (candidate.get('native_status',candidate.get('status'))=='supported'
+                                and candidate.get('bindings')):
+                            supported.append((alternative,candidate))
+                    if len(supported)==1:
+                        alternative,answer=supported[0]
+                        answer['question']=raw.get('question',text)
+                        by_name={ref.name:(entity.display or entity.label)
+                                 for ref,entity in world.entities.items()}
+                        used=_reference_names(answer.get('bindings'))
+                        labels={name:by_name[name] for name in used if name in by_name}
+                        if labels:answer['render_labels']=labels
             for key in ('question','query_interpretation','query_learning','query_designations',
                         'query_gap','detail','gaps','learning_evidence','tentative','assumptions','computation','query_context'):
                 if key in raw:answer[key]=raw[key]
@@ -1700,6 +1762,24 @@ class Engine:
             # controller choices are rendered, never an arbitrary winning
             # interpretation or a learned hypothesis without native proof.
             for need in answer.get('goal_dependencies',{}).get('pending',()):
+                if need['reason']=='retained_head_argument_open':
+                    fragment=decode(need['value']);fields=dict(fragment.roles) if isinstance(fragment,Atom) else {}
+                    content=fields.get('content');surface=fields.get('surface') or 'the unresolved description'
+                    matches=[word for word,frame in self.w.forms.items() if frame==getattr(content,'predicate',None)] if isinstance(content,Atom) else []
+                    phrases=self.w.seed.get('predicate_phrases',{})
+                    head=next((phrase for phrase,frame in phrases.items()
+                               if isinstance(content,Atom) and frame==content.predicate),None)
+                    if head is None and matches:head=min(matches,key=len)
+                    head=head or (content.predicate if isinstance(content,Atom) else 'the action')
+                    force=need.get('force') or {};form=force.get('form');negated=bool(force.get('negated'))
+                    if form=='can' and negated:clause='you cannot '+head
+                    elif form:clause='you '+form+(' not ' if negated else ' ')+head
+                    else:clause=head+' is mentioned'+(' under negation' if negated else '')
+                    marked=fields.get('attachment')
+                    if isinstance(marked,Atom) and marked.predicate=='marked_argument':
+                        return (f'I understood that {clause}, and I understood "{surface}" as a marked argument. '
+                                'I have not selected its role in that action.')
+                    return (f'I understood that {clause}, but I have not resolved "{surface}".')
                 if need['reason']!='attachment_controller_confirmation':continue
                 fragment=decode(need['value']);candidate=decode(need['candidate'])
                 fields=dict(fragment.roles);subject=dict(candidate.roles).get('subject') if isinstance(candidate,Atom) else None
@@ -1754,7 +1834,8 @@ class Engine:
                 label='Possible reported range (not confirmed): ' if guarded else 'Reported range: '
                 return 'Exact value unresolved. '+label+amount(lo)+' to '+amount(hi)+'.'
         if answer.get('bindings') and status!='unknown':
-            labels={r.name:e.display or e.label for r,e in self.w.entities.items()}
+            labels={**answer.get('render_labels',{}),
+                    **{r.name:e.display or e.label for r,e in self.w.entities.items()}}
             def render(v):
                 if isinstance(v,str):return v
                 if type(v) is bool:return str(v).lower()
@@ -1785,8 +1866,9 @@ class Engine:
             for row in answer['bindings']:
                 chosen=[row['answer']] if 'answer' in row else [v for k,v in row.items() if not k.startswith('@')]
                 value=', '.join(render(v) for v in chosen)
-                if row.get('relation') in {'cause','causal_type','purpose','method','effect'}:
-                    value={'cause':'Reported cause: ','causal_type':'General cause: ','purpose':'Purpose: ','method':'Method: ','effect':'Computed effect of: '}[row['relation']]+value
+                relation=row.get('relation')
+                if isinstance(relation,str) and relation in {'cause','causal_type','purpose','method','effect'}:
+                    value={'cause':'Reported cause: ','causal_type':'General cause: ','purpose':'Purpose: ','method':'Method: ','effect':'Computed effect of: '}[relation]+value
                 if value not in values:values.append(value)
             rendered='; '.join(values)
             return rendered if answer.get('complete') else rendered+' (understood so far; unresolved context)'

@@ -157,6 +157,36 @@ def _positive_open(node, address=()):
         yield node, address
 
 
+def _retained_head(node, target, *, address=(), force=None):
+    """Find one owned fragment whose content matches target under explicit force.
+
+    Only modal content, negation and non-occurring qualification are traversed.
+    Alternatives, binders, quotation and arbitrary roles remain closed.
+    """
+    from .reasoning import semantic_key
+    force = {} if force is None else force
+    if isinstance(node, Form):
+        if node.var is None and node.op == 'not' and len(node.args) == 1:
+            return _retained_head(node.args[0], target, address=(*address, 0),
+                                  force={**force, 'negated': not force.get('negated', False)})
+        return None
+    if not isinstance(node, Atom):
+        return None
+    roles = dict(node.roles)
+    if node.predicate == 'unresolved_fragment':
+        content = roles.get('content')
+        if content is not None and semantic_key(content) == semantic_key(target):
+            return node, address, force
+        return None
+    if node.predicate == 'modal_unspecified' and 'content' in roles:
+        return _retained_head(roles['content'], target, address=(*address, 'content'),
+                              force={**force, 'form': roles.get('form'),
+                                     'negated': force.get('negated', False) or roles.get('negated') is True})
+    if node.predicate == 'qualified' and roles.get('occurrence') is False and 'content' in roles:
+        return _retained_head(roles['content'], target, address=(*address, 'content'), force=force)
+    return None
+
+
 def goal_dependencies(world, query, answer):
     """Expose known relevant needs without withdrawing a supported partial.
 
@@ -289,6 +319,22 @@ def goal_dependencies(world, query, answer):
                     'value':encode(fragment),'candidate':encode(candidate),'bindings':proof.get('bindings',[])})
     relation_needs,checks=_relational_goal_needs(world,query,answer)
     result['pending'].extend(relation_needs);result['checks']+=checks
+    # A licensed head retained under an unresolved argument is relevant to the
+    # goal when its owned content is the goal's own content. Report the exact
+    # remainder as a guard; never project the fragment as an assertion.
+    if answer.get('native_status', answer.get('status')) == 'unknown' and query is not None:
+        target = dict(query.roles).get('content') if isinstance(query, Atom) and query.predicate == 'modal_unspecified' else query
+        if target is not None:
+            for source, record in reversed(list(getattr(world, 'active_roots', {}).items())):
+                found = _retained_head(record.get('root'), target)
+                if found is None:
+                    continue
+                fragment, address, force = found
+                result['pending'].append({'source': source, 'address': list(address),
+                                          'reason': 'retained_head_argument_open',
+                                          'value': encode(fragment), 'candidate': encode(target),
+                                          'force': force})
+                break
     selected = _selected_state_goals(query)
     if not selected:
         return result

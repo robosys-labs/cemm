@@ -61,7 +61,7 @@ def spatial_complement(g,subject,words,text,query=False):
     label=' '.join(word.lower() for word in (tail[1:] if tail[0].lower() in ARTICLE else tail))
     generic=(isinstance(subject,Var) or conceptual_operand(g.w,subject)) and not g.w.candidates(label)
     reference=g.np(tail,text,query=query,concept=True,
-        as_kind=generic,allow_new=False,allow_label=True)
+        as_kind=generic,allow_new=not query,allow_label=True)
     node=spatial_operand_relation(g.w,subject,reference,spec)
     if node is None:raise Gap('spatial_relation_unresolved')
     retain_spatial_binding(g.w,surface)

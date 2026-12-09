@@ -407,6 +407,35 @@ def open_attachment(owner,words,reason,**roles):
     return atom('unresolved_fragment',**fields,**roles)
 
 
+def numeric_identifier_operand(g,words,text):
+    """Compose a known nominal head and an owned numeric identifier value.
+
+    The number is exact numeric data, not an entity, witness, cardinal or part
+    of the head's kind spelling. The relationship between that head and value
+    remains an explicit open restriction; no naming or identifier fact is
+    admitted by this descriptive constructor.
+    """
+    from .language import ARTICLE
+    from .quantities import exact_number
+    if (not getattr(g.w,'active_reading',False) or g.w.chronological
+            or not words or len(words)>16):return None
+    low=[w.lower() for w in words]
+    body=words[1:] if low[0] in ARTICLE else words
+    if len(body)<2:return None
+    try:value=exact_number(body[-1])
+    except ValueError:return None
+    if value is None:return None
+    try:head=g.kind(body[:-1])
+    except Gap:return None
+    reference=Ref(head,'kind')
+    if not (head in g.w.seed['kinds'] or head in g.w.learned_kinds
+            or reference in g.w.kind_edges()):return None
+    value=int(value) if value.denominator==1 else value
+    content=open_attachment(reference,body,'nominal_identifier_open',
+                            role=Ref('identifier','kind'),value=Number(value))
+    return atom('restricted',subject=reference,content=content)
+
+
 def owned_relation_candidates(world,subject,marker,operand,*,bearer=None):
     """Compatible native structures for one already owned open attachment.
 
@@ -2890,12 +2919,51 @@ def owned_event_operand(g, words, text, *, expected='entity', depth=0):
     raise failure
 
 
+def event_marker_inventory(g):
+    """The marked-operand inventory shared by event recovery and frontiers."""
+    return g.open_markers()|{'by','through','into','from','to','with','for','in','on','at','over'}
+
+
+def event_frequency_modifier(g,words):
+    """Retain an exact multiplicative frequency without asserting occurrences.
+
+    ``repeated_action`` has no exact-count role, so the source-owned open
+    modifier carries the existing frequency dimension and a typed Number.
+    Only a complete one-token expression qualifies: comparative/multiplicative
+    phrases such as ``twice as large`` and ``twice the price`` stay outside.
+    """
+    if len(words)!=1:return None
+    surface=words[0].lower();count=g.w.seed.get('multiplicative_frequencies',{}).get(surface)
+    if count is None:return None
+    return open_attachment(None,words,'event_frequency_open',
+                           property=Ref('frequency','kind'),count=Number(count))
+
+
+def split_event_frequency(g,words):
+    """Separate an event-frequency token before nominal argument decoding.
+
+    A trailing token, or one immediately before an explicit event marker, is
+    an event modifier candidate. Exactly one candidate is removed; ambiguous
+    repetitions and quotation/scope-bearing spans retain the ordinary failure.
+    """
+    from .decoding_trace import unowned_quotation
+    if not words or unowned_quotation(words):return None
+    low=[w.lower() for w in words];markers=event_marker_inventory(g)
+    cuts=[i for i,word in enumerate(low)
+          if word in g.w.seed.get('multiplicative_frequencies',{})
+          and (i+1==len(words) or low[i+1] in markers)]
+    if len(cuts)!=1:return None
+    i=cuts[0];modifier=event_frequency_modifier(g,words[i:i+1])
+    if modifier is None:return None
+    return i,modifier
+
+
 def event_marked_arguments(g, words, text):
     """Retain explicit marked operands without choosing their native roles."""
     from .language import BE,HAVE,AUX,PRONOUN
     low=[w.lower() for w in words]
     if not words:raise Gap('event_argument_missing')
-    markers=g.open_markers()|{'by','through','into','from','to','with','for','in','on','at','over'}
+    markers=event_marker_inventory(g)
     # An 'of' phrase belongs to the preceding nominal. Multiple other
     # markers may belong to the same nominal or to the action: retain the
     # first marked span as a single owned attachment, not a flat role guess.
@@ -3139,6 +3207,40 @@ def recover_event_predicate(g, owner, words, text, failure):
                             if constraints(g.w,candidate):fields['candidate']=candidate
                         except Gap:pass
                 return open_attachment(owner,words,'event_nominal_equivalence_open',**fields)
+        # A bounded BE + known participle frontier keeps one open action when a
+        # modifier span precedes its marked operand. The seed frame of the same
+        # surface is never adopted, and an ordinary adjective has no passive
+        # participle identity.
+        k=1
+        if low[k:k+1]==['also']:k+=1
+        participle=low[k] if k<len(low) else None
+        if (participle is not None and participle in w.seed.get('passive_forms',())
+                and participle not in w.seed['properties']
+                and participle not in w.seed['kinds']
+                and not participle.endswith('ing') and k+2<len(low)):
+            markers=event_marker_inventory(g)
+            boundary=next((j for j in range(k+2,len(low)) if low[j] in markers),None)
+            if boundary is not None:
+                trial=w.fork();gg=type(g)(trial)
+                try:
+                    arguments=event_marked_arguments(gg,words[boundary:],text)
+                    if set(arguments)!={'attachment'}:
+                        raise Gap('event_frontier_attachment_open')
+                    from .reasoning import free_vars
+                    modifier_words=words[k+1:boundary]
+                    modifier=(event_frequency_modifier(gg,modifier_words)
+                              or open_attachment(owner,modifier_words,'event_modifier_open'))
+                    body=atom('unresolved_action',surface=participle,patient=owner,
+                              modifier=modifier,attachment=arguments['attachment'])
+                    node=open_attachment(owner,words,'event_voice_open',content=body)
+                    if (free_vars(node)-free_vars(owner) or not constraints(trial,node)
+                            or trial.entities!=w.entities or trial.claims!=w.claims
+                            or trial.history!=w.history or trial.events!=w.events):
+                        raise Gap('event_frontier_scope_open')
+                    w.__dict__.update(trial.__dict__)
+                    return Form('past',(node,)) if low[0] in {'was','were'} else node
+                except Gap as exc:
+                    if blocking_gap(exc):raise
         raise failure
     head=low[0];tail=words[1:];frame=w.forms.get(head)
     if head in HAVE|AUX|PRONOUN|FUNCTION_WORDS or not head.isalpha() or head in w.seed['properties']:raise failure

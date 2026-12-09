@@ -136,25 +136,36 @@ def common_projections(nodes):
             and not any(a.predicate=='qualified' and dict(a.roles).get('occurrence') for a in atoms(p))]
 
 
-def descriptive_addresses(node, address=(), *, links=False):
+def descriptive_addresses(node, address=(), *, links=False, event_scope=False):
     """Exact native role/argument paths through positive descriptive scope.
 
     An address identifies an occurrence, not merely an equal semantic value.
     A modifier, quantified body, attitude, disjunction, or occurrence cannot
     be projected as an independent positive operand by this traversal.
+    ``event_scope`` opts in to the past/voice envelopes that still describe
+    their content. Callers that key observations or claims by exact form keep
+    the envelope by default.
     """
     if isinstance(node, Atom) and node.predicate == 'qualified':
         r=dict(node.roles)
         if set(r)=={'content','occurrence'} and r['occurrence'] is False:
-            yield from descriptive_addresses(r['content'], (*address,'content'),links=links)
+            yield from descriptive_addresses(r['content'], (*address,'content'),links=links,event_scope=event_scope)
+            return
+    if event_scope and isinstance(node, Atom) and node.predicate == 'unresolved_fragment':
+        r=dict(node.roles)
+        if r.get('reason') == 'event_voice_open' and isinstance(r.get('content'), (Atom, Form)):
+            yield from descriptive_addresses(r['content'], (*address,'content'),links=links,event_scope=event_scope)
             return
     if isinstance(node, Form):
+        if event_scope and node.op == 'past' and len(node.args) == 1 and node.var is None:
+            yield from descriptive_addresses(node.args[0], (*address,0),links=links,event_scope=event_scope)
+            return
         if node.op in {'and','contrast'} or links and node.op in {'because','means','after'}:
             for i,child in enumerate(node.args):
-                yield from descriptive_addresses(child, (*address,i),links=links)
+                yield from descriptive_addresses(child, (*address,i),links=links,event_scope=event_scope)
             return
         if links and node.op in {'purpose','before'}:
-            yield from descriptive_addresses(node.args[0], (*address,0),links=links)
+            yield from descriptive_addresses(node.args[0], (*address,0),links=links,event_scope=event_scope)
             return
     yield address,node
 
@@ -445,7 +456,7 @@ def active_constituents(world,source,record,*,at=None,validate=True):
             preferred=True;root=fields['content'];prefix=(*prefix,'content')
         elif reason=='reference_alternatives_open':return
     def preferred_parts(node,address=(),local=False,dependencies=()):
-        for path,part in descriptive_addresses(node,address):
+        for path,part in descriptive_addresses(node,address,event_scope=True):
             if (isinstance(part,Atom) and part.predicate=='unresolved_fragment'
                     and dict(part.roles).get('reason')=='native_nominal_preference'):
                 if at==world.step:
@@ -1237,6 +1248,14 @@ def active_role_rows(world,at,*,ownership=False):
                 else:
                     for context in dict.fromkeys((scope[1],record['root'])):
                         yield row(atom('described_part',content=component,context=context),dependencies,rule,source,path,trace,preferred)
+            if scope is None and isinstance(part,Form) and part.op=='request':
+                # A retained directive exposes its main requested act with the
+                # source-owning turn speaker. It is not a goal, event or fact.
+                content=request_content_operand(part)
+                if content is not None:
+                    owner=turn_speaker(world,trace)
+                    yield row(atom('request_content',owner=owner,content=content),deps,
+                              'active_request_content',source,address,trace,True)
             if scope is not None:
                 # Project the original source as well as a locally refined
                 # view. Neither escapes its context, and the refinement owns
@@ -1431,6 +1450,30 @@ def scoped_projections(node):
     if isinstance(node,Form) and node.op=='request' and isinstance(node.args[0],Form) and node.args[0].op in {'purpose','until'}:
         return [Form('request',(node.args[0].args[0],))]
     return []
+
+
+def request_content_operand(node):
+    """One main requested act; a purpose/until envelope is not a second act."""
+    if not (isinstance(node,Form) and node.op=='request' and len(node.args)==1):return None
+    body=node.args[0]
+    if isinstance(body,Form) and body.op in {'purpose','until'}:body=body.args[0]
+    return body if isinstance(body,(Atom,Form)) else None
+
+
+def turn_speaker(world,trace):
+    """The turn speaker owning this retained source, else its situation id.
+
+    Speaker identity comes from the source envelope recorded for the exact
+    input, never from the latest turn or from a role expectation.
+    """
+    origin=getattr(world,'prose_sources',{}).get(world.traces[trace].input_id,{}) if trace in world.traces else {}
+    label=origin.get('speaker')
+    if label:
+        matches=[entity.ref for entity in world.entities.values()
+                 if entity.label==label.casefold() and entity.display is not None
+                 and not entity.provisional and world.reference_visible(entity.ref)]
+        if len(matches)==1:return matches[0]
+    return Ref(trace,'situation')
 
 def conditional_guard_rows(rows):
     """Expose an IF guard's exact non-occurrence Boolean content.
@@ -1692,6 +1735,11 @@ def projection(world,at,recovered=None):
 def selection(content, question, *, mode=None,current=False,relation=None):
     """All question forms are native graph joins; answer variables are explicit."""
     id=Var('@situation','any');m=mode or Var('@mode','text')
+    if question=='what' and isinstance(content,Form) and content.op=='request' and len(content.args)==1:
+        # The content of a retained directive is selectable as its own native
+        # relation. A request is not a goal and its content is not asserted.
+        return atom('request_content',owner=Var('@requester','entity'),
+                    content=Var('answer','meaning'))
     root=atom('situation',id=id,content=content,mode=m)
     if question in {'who','what'}:return root
     if question in {'when','where'}:

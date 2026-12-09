@@ -50,9 +50,25 @@ def _data(world):
     return object.__getattribute__(world,'__dict__')
 
 
+_FIELDS = {}
+
+
+def _fields(cls):
+    # Keys are dataclass classes, which are module-level and live as long as
+    # the process, so this cache is bounded by the number of declared types.
+    cached = _FIELDS.get(cls)
+    if cached is None:
+        cached = _FIELDS[cls] = fields(cls)
+    return cached
+
+
 def _stable(value):
+    # Exact built-in scalars are the most common leaf. A str/int subclass may
+    # carry state (for example SourceToken's source span), so it must continue
+    # through the ordinary object walk below.
+    if value is None or type(value) in (str, int, float, bool):return value
     if is_dataclass(value):
-        return [type(value).__name__,[(f.name,_stable(getattr(value,f.name))) for f in fields(value)]]
+        return [type(value).__name__,[(f.name,_stable(getattr(value,f.name))) for f in _fields(type(value))]]
     if isinstance(value,dict):
         return [[_stable(k),_stable(v)] for k,v in dict.items(value)]
     if isinstance(value,(list,tuple)):
@@ -61,7 +77,6 @@ def _stable(value):
         return sorted((_stable(v) for v in value),key=repr)
     if hasattr(value,'__dict__'):
         return [type(value).__name__,_stable({k:v for k,v in vars(value).items() if k!=_ATTR})]
-    if value is None or isinstance(value,(str,int,float,bool)):return value
     return str(value)
 
 
@@ -123,7 +138,7 @@ def _taxonomy(data):
         node=decode(meaning)
         if any(isinstance(t,Atom) and t.predicate in {'isa','unresolved_nominal'} for t in _terms(node)):
             retained.append((gap,traces.get(trace)))
-    lexical={k:seed.get(k) for k in ('kinds','disjoint','nominal_modifiers','non_head_modifiers')}
+    lexical={k:seed.get(k) for k in ('kinds','disjoint','nominal_modifiers','non_head_modifiers','epistemic_adverbs')}
     entities=[(ref,entity.kind,entity.provisional,entity.introduction,entity.role_types,
                traces.get(entity.introduction)) for ref,entity in data.get('entities',{}).items()]
     classifications={name:spec.get('classification') for name,spec in seed.get('relations',{}).items()

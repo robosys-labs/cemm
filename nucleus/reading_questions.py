@@ -382,14 +382,11 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
                     **({'goal_relation_need':True} if (source,tuple(address)) in candidate_needs else {}))
                 produced = True
             elif isinstance(value,(Atom,Form)) and row['status'] in {'unresolved_structure','unresolved_attachment','unresolved_context','unresolved_operand','unknown_operand'}:
-                add(source,address,'reading_structure',
-                    'Which participants and relationships belong together in this unresolved description? An additional sentence can clarify them.',
-                    value,metric,central=False,retained_scope=row['scope'])
-                produced=True
-        if not produced and not metric['coverage_known']:
-            add(source, (), 'reading_structure',
-                'Which participants and relationships belong together in this unresolved description? An additional sentence can clarify them.',
-                root, metric, central=False)
+                # Structural role/attachment questions are not clarification
+                # topics. Only entities, concepts, expected outcomes and state
+                # changes are asked about; the retained tree stays in the
+                # source and its dependency receipt.
+                pass
     # Reference failure is an identity question, not a vocabulary lesson.
     # These gaps have no selected native owner. Keep the inquiry source-local
     # and require a complete description, never bind an elliptical reply to
@@ -426,25 +423,9 @@ def _questions_from_view(engine,source_scope,goal,reader,work,native_goal,answer
     for source, record in catalog.items():
         if source in world.active_roots or source in unread or source in accepted_declarations or source in reference_sources: continue
         if qualified and source not in goal_sources:continue
-        # A missing tree cannot supply semantic relevance to a goal. Preserve
-        # an explicit definition's known RHS as an inquiry link, not an
-        # installed alias or an invented grounding measurement.
-        from .external_learning import _action_definition
-        from .grounding import atoms
-        from .acquisition import regular_forms
-        definition=_action_definition(record.get('text',''))
-        relevant=False
-        if definition and native_goal is not None:
-            surface,known,_=definition
-            predicate=world.forms.get(known,known)
-            forms={form for form,_ in regular_forms(surface)}
-            relevant=any(a.predicate==predicate or dict(a.roles).get('surface') in forms
-                         for a in atoms(native_goal))
-        add(source, (), 'reading_structure',
-            'This source has no retained native relationship. Can you describe its participants and their relationship in an additional sentence?',
-            record.get('text',''), {}, central=False,
-            **({'definition_surface':definition[0],'search_topics':[definition[0]]} if definition else {}),
-            **({'goal_relevance':'unresolved'} if goal_refs and not relevant else {}))
+        # A missing tree is retained as a source dependency, not turned into a
+        # structural clarification. Only entity/concept/outcome/state-change
+        # questions are asked.
     priority = {'reading_category': 0, 'reading_relationship': 1, 'reading_property': 1, 'reading_structure': 2}
     items.sort(key=lambda row: (row.get('goal_relevance')=='unresolved',not row.get('goal_prerequisite',False),not row.get('goal_relation_need',False),not row.get('reference_need',False),not row.get('goal_dependency',False),not row.get('central',False), priority[row['kind']], row['document'] or '', row['unit'] or 0, repr(row['address'])))
     # Distinguish a failed goal constructor from unknown source meaning.

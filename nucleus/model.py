@@ -1,14 +1,42 @@
 """Language-independent values and meanings. No source text is executable."""
 from __future__ import annotations
-from dataclasses import dataclass, field
+from copy import deepcopy
+from dataclasses import dataclass, field, fields
 from fractions import Fraction
 from typing import Any
+
+
+def _rebuilt_deepcopy(self, memo):
+    """Ordinary reconstruction for a term subclass that may add state."""
+    cls = type(self)
+    result = cls.__new__(cls)
+    memo[id(self)] = result
+    for name, value in getattr(self, '__dict__', {}).items():
+        object.__setattr__(result, name, deepcopy(value, memo))
+    for spec in fields(cls):
+        object.__setattr__(result, spec.name, deepcopy(getattr(self, spec.name), memo))
+    return result
+
+
+def _shared_deepcopy(self, memo):
+    """Frozen native terms are immutable, so speculative copies share them.
+
+    Native construction never mutates a completed term. Sharing is therefore
+    invisible to ordinary code while avoiding a full reconstruction of every
+    retained operand in each decoder fork. Subclasses may add mutable state,
+    so only the exact declared term types share.
+    """
+    if type(self) not in _SHARED_TERM_TYPES:
+        return _rebuilt_deepcopy(self, memo)
+    memo[id(self)] = self
+    return self
 
 
 @dataclass(frozen=True, slots=True)
 class Ref:
     name: str
     sort: str = "entity"
+    __deepcopy__ = _shared_deepcopy
 
     def __post_init__(self):
         if not isinstance(self.name, str) or not self.name or not isinstance(self.sort, str) or not self.sort:
@@ -19,6 +47,7 @@ class Ref:
 class Var:
     name: str
     sort: str = "entity"
+    __deepcopy__ = _shared_deepcopy
 
     def __post_init__(self):
         if not isinstance(self.name, str) or not self.name or not isinstance(self.sort, str) or not self.sort:
@@ -29,6 +58,7 @@ class Var:
 class Number:
     value: Fraction
     unit: str = ""
+    __deepcopy__ = _shared_deepcopy
 
     def __post_init__(self):
         if isinstance(self.value, (float, bool)):
@@ -42,6 +72,7 @@ class Number:
 class Atom:
     predicate: str
     roles: tuple[tuple[str, Any], ...]
+    __deepcopy__ = _shared_deepcopy
 
     def __post_init__(self):
         roles = tuple(sorted(self.roles))
@@ -60,6 +91,7 @@ class Form:
     args: tuple[Any, ...]
     var: Var | None = None
     domain: Any = None
+    __deepcopy__ = _shared_deepcopy
 
     def __post_init__(self):
         object.__setattr__(self, "args", tuple(self.args))
@@ -85,6 +117,10 @@ class Form:
 
 
 Node = Atom | Form
+
+# Only these exact frozen types are shared by speculative copies. A subclass
+# may add mutable attributes, so it takes the ordinary reconstruction path.
+_SHARED_TERM_TYPES = frozenset({Ref, Var, Number, Atom, Form})
 
 
 def atom(predicate: str, **roles) -> Atom:

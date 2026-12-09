@@ -254,7 +254,7 @@ class ActiveAttention:
             decision['reference_task']=list(key[1])
             decision.setdefault('original_choice',{k:decision[k] for k in ('selected','alternatives','source_address') if k in decision})
             self.targets[key]={'kind':'native_reference','fragment':original,'addresses':addresses,'trace':trace,
-                'decision_index':i,'recipe':{k:decision.get(k) for k in ('reference_words','reference_expected','reference_horizon','reference_episode_start','reference_context','matrix')}}
+                'decision_index':i,'recipe':{k:decision.get(k) for k in ('reference_words','reference_expected','reference_horizon','reference_episode_start','reference_context','matrix','generic')}}
             self.reference_keys.setdefault(source,[]).append(key)
             self.results[key]={'selected':decode(decision['selected']),'dependencies':tuple(decision['dependencies']),
                                'checked_at':world.step,'revision':0}
@@ -288,7 +288,7 @@ class ActiveAttention:
         if recipe['reference_context'] is None:probe.__dict__.pop('active_open_context',None)
         else:probe.active_open_context=recipe['reference_context']
         try:
-            selected=active_concept_reference(Grounder(probe),recipe['reference_words'],recipe['reference_expected'],subject=recipe['matrix'])
+            selected=active_concept_reference(Grounder(probe),recipe['reference_words'],recipe['reference_expected'],subject=recipe['matrix'],generic=recipe.get('generic',False))
         except Gap as error:return None,None,str(error)
         choices=probe.active_decisions[source]
         if selected is None or len(choices)!=1:return None,None,'reference_reselection_unresolved'

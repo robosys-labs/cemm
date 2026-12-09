@@ -9,6 +9,10 @@ from .decoding_trace import traced, source_tokens
 from .reading_replay_dependencies import nominal_reader
 
 ARTICLE={'a','an','the'}
+DETERMINERS=ARTICLE|{'my','your','his','her','its','our','their','this','that','these','those'}
+# Prepositions that can introduce a location/place adjunct. The operand's
+# independently supported type still decides; this is not a role assertion.
+PLACE_MARKERS={'from','in','on','at','into','to','toward','towards','away-from'}
 BE={'is','are','was','were','be','am'}
 HAVE={'have','has','had'}
 AUX={'do','does','did'}
@@ -45,12 +49,18 @@ def lexical_candidates(world,surface,roles):
     return out
 
 
+OPEN_PREDICATES={'unresolved_action','unresolved_fragment','unresolved_property','unresolved_nominal'}
+
+
 def unresolved(node):
     from .grounding import atoms
-    return any(a.predicate in {'unresolved_action','unresolved_fragment','unresolved_property','unresolved_nominal'} for a in atoms(node))
+    return any(a.predicate in OPEN_PREDICATES for a in atoms(node))
 
 
 NOMINAL_ES_ENDINGS=('ses','xes','zes','ches','shes')
+# A failed what+BE classification may fall through to a bounded open-clause
+# reading. Each cut forks a world, so the frontier is explicit and small.
+COPULAR_FALLBACK_CUTS=6
 
 
 def source_query_context(g,text,error):
@@ -173,6 +183,39 @@ class Grounder:
                     continue
             return None
         return base
+    def participle_owns_predicate(self,word):
+        """Whether an inflected surface already heads its predicate.
+
+        Used only to keep an inversion from inserting a second auxiliary
+        directly after a participle/completed form. This reads existing
+        morphology evidence and records no interpretation: a candidate is
+        not a lexical definition.
+        """
+        low=str(word).lower()
+        if low in self.w.seed.get('gerunds',{}):return True
+        for field in ('passive_forms','completed_forms','activity_participles'):
+            if low in self.w.seed.get(field,()):return True
+        if low.endswith('ing') and len(low)>=5:
+            stem=low[:-3];bases={stem,stem+'e'}
+            if len(stem)>2 and stem[-1]==stem[-2]:bases.add(stem[:-1])
+            if len({base for base in bases if base in self.w.forms})==1:return True
+        return False
+    def inversion_options(self,rest,aux):
+        """Place one auxiliary after a subject boundary, never after a
+        participle that already owns the predicate.
+
+        An ``-ing`` surface immediately after a determiner may be a gerund
+        noun ("the building"), so it is not excluded merely by morphology.
+        """
+        options=[]
+        for i in range(1,len(rest)):
+            previous=rest[i-1]
+            if self.participle_owns_predicate(previous):
+                gerund_noun=(str(previous).lower().endswith('ing') and i>=2
+                             and rest[i-2].lower() in DETERMINERS)
+                if not gerund_noun:continue
+            options.append(rest[:i]+[aux]+rest[i:])
+        return options
     @traced('category','tokens')
     def kind(self,tokens,*,allow_label=False):
         words=[w.lower() for w in tokens]; singular_marked=bool(words and words[0] in {'a','an'}); words=words[1:] if words and words[0] in ARTICLE else words
@@ -281,13 +324,14 @@ class Grounder:
             # Generic reader possession is a scoped native operand, not an
             # actual entity or an assertion of customer ownership.
             item=self.np(words[1:],text,as_kind=True,concept=True,allow_new=False,expected=expected)
-            self.w.interpretation_refs.append('generic_reader_possession')
-            return atom('possessed',subject=item,owner=Ref('person','kind'))
+            return self.possessed_operand(item,Ref('person','kind'),'generic_reader_possession')
         local=getattr(self.w,'conditional_participants',())
         if (local or getattr(self.w,'_conditional_reference_scope',False)) and (low[0]=='the' or phrase in {'it','he','she','him','her'}):
             # Scope-owned reference, not a new scene witness or recency guess.
+            # Only an actual conditional owner may claim this nominal/pronoun;
+            # otherwise ordinary scoped decoding below owns it.
+            domains=getattr(self.w,'_conditional_participant_domains',{})
             if low[0]=='the':
-                domains=getattr(self.w,'_conditional_participant_domains',{})
                 matches=[r for r in local if (getattr(domains.get(r,r),'name',None) if isinstance(r,(Ref,Var)) else getattr(dict(r.roles).get('subject'),'name',None))==' '.join(label_words) and self.w.compatibility(domains.get(r,r),expected) is not False]
                 if not matches and not self.w.chronological and getattr(self.w,'generic_condition_scope',False):
                     # An explicitly named distinct category can be a new
@@ -296,24 +340,23 @@ class Grounder:
                     ref=Ref(label,'kind')
                     if label in self.w.seed['kinds'] and not self.w.candidates(label) and self.w.compatibility(ref,expected) is not False:
                         return ref
-                if not matches:raise Gap('conditional_reference_unresolved')
             else:
-                domains=getattr(self.w,'_conditional_participant_domains',{})
                 matches=[r for r in local if self.w.compatibility(domains.get(r,r),expected) is not False and
                     (self.w.compatibility(domains.get(r,r),'person') is not True if phrase=='it' else self.w.compatibility(domains.get(r,r),'person') is not False)]
-            # A source-local exploratory decoder can enumerate these native
-            # bindings. The normal reader still abstains; no recency choice.
-            if len(matches)>1 and getattr(self.w,'_decode_scoped_operations',False):
-                span=(getattr(words[0],'start',-1),getattr(words[-1],'end',-1))
-                chosen=getattr(self.w,'_decode_local_bindings',{}).get(span)
-                if chosen not in matches:
-                    raise Gap('conditional_reference_ambiguous',{'resolution_status':'ambiguous',
-                        'local_span':list(span),'local_choices':[encode(r) for r in matches]})
-                matches=[chosen]
-            if len(matches)!=1:raise Gap('conditional_reference_ambiguous')
-            ref=matches[0]
-            self.w.interpretation_refs.append('conditional_participant:'+ (ref.name if isinstance(ref,(Ref,Var)) else dict(ref.roles)['subject'].name))
-            return ref
+            if matches:
+                # A source-local exploratory decoder can enumerate these native
+                # bindings. The normal reader still abstains; no recency choice.
+                if len(matches)>1 and getattr(self.w,'_decode_scoped_operations',False):
+                    span=(getattr(words[0],'start',-1),getattr(words[-1],'end',-1))
+                    chosen=getattr(self.w,'_decode_local_bindings',{}).get(span)
+                    if chosen not in matches:
+                        raise Gap('conditional_reference_ambiguous',{'resolution_status':'ambiguous',
+                            'local_span':list(span),'local_choices':[encode(r) for r in matches]})
+                    matches=[chosen]
+                if len(matches)!=1:raise Gap('conditional_reference_ambiguous')
+                ref=matches[0]
+                self.w.interpretation_refs.append('conditional_participant:'+ (ref.name if isinstance(ref,(Ref,Var)) else dict(ref.roles)['subject'].name))
+                return ref
         reply_context=getattr(self.w,'reading_reply_context',None)
         from .clarification import reading_reply_reference_length
         if (not query and isinstance(reply_context,dict)
@@ -356,10 +399,16 @@ class Grounder:
                 'selected':encode(local),'alternatives':[encode(v) for v in candidates],
                 'basis':'owned_native_role','status':'preferred_hypothesis'})
             return value
-        if (getattr(self.w,'active_reading',False) and not query and not self.w.chronological
+        if getattr(self.w,'active_reading',False) and not self.w.chronological:
+            from .reading import numeric_identifier_operand
+            identified=numeric_identifier_operand(self,words,text)
+            if identified is not None:
+                if self.w.compatibility(identified,expected) is False:raise Gap('identifier_role_mismatch')
+                return identified
+        if (getattr(self.w,'active_reading',False) and not self.w.chronological
                 and (subject or not as_kind and low[0] in {'the','these','those','this','that'})):
             from .concepts import active_concept_reference
-            active_ref=active_concept_reference(self,words,expected,subject=subject)
+            active_ref=active_concept_reference(self,words,expected,subject=subject,generic=as_kind)
             if active_ref is not None:return active_ref
         from .relational import descriptor
         relation_value=descriptor(self,words,text,query)
@@ -619,31 +668,97 @@ class Grounder:
         if kind in self.w.seed['kinds'] and article is None:return Ref(kind,'kind')
         raise Gap('unresolved_bare_reference:'+kind)
 
+    def possessed_operand(self, item, owner, marker=None):
+        """Kind-level possession owns no entity and asserts no has fact."""
+        if marker is not None:self.w.interpretation_refs.append(marker)
+        return atom('possessed', subject=item, owner=owner)
+
+    def generic_possessor(self, kind):
+        """The unique current generic antecedent compatible with this head."""
+        from .relational import bind,head_relations
+        relational=bool(head_relations(self.w,Ref(kind,'kind')))
+        candidates=[]
+        for candidate in getattr(self.w,'generic_antecedents',()):
+            if not isinstance(candidate,Ref) or candidate.sort!='kind':continue
+            if relational:
+                try:bind(self.w,Ref(kind,'kind'),candidate)
+                except Gap:continue
+            candidates.append(candidate)
+        candidates=list(dict.fromkeys(candidates))
+        if len(candidates)>1:raise Gap('ambiguous_generic_possessor')
+        return candidates[0] if candidates else None
+
+    def generic_possession_operand(self, words, text, owner, *, query, marker):
+        """Decode one possessed nominal for a kind-level owner.
+
+        A marker that follows a complete nominal prefix belongs to the action
+        suffix; the frontier then owns it. A marker inside the nominal remains
+        part of it.
+        """
+        from .reading import event_marker_inventory
+        markers=event_marker_inventory(self)
+        cut=next((i for i, word in enumerate(words)
+                  if i and word.lower() in markers
+                  and self.nominal_boundary(words[:i])), None)
+        if cut is not None:
+            detail={'owner':encode(owner)}
+            try:detail['kind']=encode(self.kind(words[:cut]))
+            except Gap:detail['kind']=' '.join(str(word).lower() for word in words[:cut])
+            raise Gap('plural_possessor_unresolved', detail)
+        item=self.np(words, text, query=query, allow_new=False, as_kind=True, concept=True)
+        return self.possessed_operand(item, owner, marker + ':' + owner.name)
+
     def possessive(self,words,text,*,expected,query,allow_new):
         """Local association with an explicit possessor; no global ownership.
         Resolve through retained has/owner evidence before accommodating a noun.
         """
         low=[w.lower() for w in words]
         pronouns={'my':'i','your':'you','his':'he','her':'she','its':'it'}
-        if low[0] in {'our','their'}:raise Gap('plural_possessor_unresolved')
-        if low[0] in pronouns:owner_words=[pronouns[low[0]]];tail=words[1:]
+        owner_words=None
+        if low[0]=='our':
+            # First-person plural ownership is a group, never the speaker
+            # alone and never the addressee. The speaker is an explicit
+            # member when the turn establishes them; the other member is a
+            # generic person operand, so membership stays unresolved without
+            # inventing an individual identity. This deliberately returns a
+            # kind-level possessed operand (no has/owner fact) like generic
+            # possession rather than entering the individual-accommodation
+            # branch below.
+            speaker=self.w.speaker
+            if speaker is None:
+                raise Gap('plural_possessor_unresolved',{'kind':self.kind(words[1:])})
+            group=atom('collection',content=Form('and',(
+                atom('member',subject=speaker),
+                atom('member',subject=Ref('person','kind')))))
+            item=self.np(words[1:],text,query=query,allow_new=False,as_kind=True,concept=True)
+            value=atom('possessed',subject=item,owner=group)
+            if self.w.compatibility(value,expected) is False:raise Gap('possessive_role_mismatch')
+            self.w.interpretation_refs.append('group_owner:first_person_plural')
+            return value
+        if low[0]=='their':
+            # A current generic antecedent may own a kind-level possession.
+            # Never select one by recency; zero or several remain unresolved.
+            if not any(isinstance(a,Ref) and a.sort=='kind'
+                       for a in getattr(self.w,'generic_antecedents',())):
+                raise Gap('plural_possessor_unresolved')
+            tail=words[1:]
+        elif low[0] in pronouns:owner_words=[pronouns[low[0]]];tail=words[1:]
         else:
             i=words.index("'")
             if i==0 or low[i+1:i+2]!=['s'] or i+2>=len(words):raise Gap('possessive_scope_unresolved')
             owner_words=words[:i];tail=words[i+2:]
-        owner=self.np(owner_words,text,query=query,allow_new=False)
+        if owner_words is not None:
+            owner=self.np(owner_words,text,query=query,allow_new=False)
         kind=self.kind(tail)
+        if low[0]=='their':
+            owner=self.generic_possessor(kind)
+            if owner is None:raise Gap('plural_possessor_unresolved',{'kind':kind})
         from .relational import bind,head_relations
         relations=head_relations(self.w,Ref(kind,'kind'))
         if relations:
             if owner_words==['it'] and not self.w.chronological:
-                candidates=[]
-                for candidate in getattr(self.w,'generic_antecedents',()):
-                    try:bind(self.w,Ref(kind,'kind'),candidate)
-                    except Gap:continue
-                    candidates.append(candidate)
-                if len(candidates)>1:raise Gap('ambiguous_generic_possessor')
-                if candidates:owner=candidates[0]
+                candidate=self.generic_possessor(kind)
+                if candidate is not None:owner=candidate
             value=bind(self.w,Ref(kind,'kind'),owner)
             if self.w.compatibility(value,expected) is False:raise Gap('possessive_role_mismatch')
             return value
@@ -1038,6 +1153,21 @@ class Grounder:
                 i=joins[0];return Form(low[i],(self.pred(s,words[:i],text,query,True),self.pred(s,words[i+1:],text,query,True)))
         if head in BE:
             if not tail:raise Gap('missing_complement')
+            rest=[x.lower() for x in tail]
+            epistemic=self.w.seed.get('epistemic_adverbs',{}).get(rest[0])
+            if (epistemic and not query and not self.w.chronological
+                    and getattr(self.w,'active_reading',False)):
+                # The epistemic operator owns the complete tensed complement:
+                # 'was probably locked' is possible(past(state)), never
+                # past(possible(state)). This nesting is decided here, not by
+                # the was/were branch happening to run first. The exact
+                # surface stays in the source and the seed provenance; there
+                # is no probability operator or score.
+                operator=epistemic['operator']
+                content=self.pred(s,[head]+tail[1:],text,query,True)
+                self.w.interpretation_refs.append(
+                    'seed:epistemic_context:'+rest[0]+':'+operator)
+                return Form(operator,(content,))
             if (head in {'was','were'} and not self.w.chronological
                     and getattr(self.w,'active_reading',False)):
                 # Tense scopes the complete copular complement, including
@@ -1046,7 +1176,6 @@ class Grounder:
                 # operator; a past observation is never today's state.
                 present='are' if head=='were' else 'is'
                 return Form('past',(self.pred(s,[present]+tail,text,query,scoped),))
-            rest=[x.lower() for x in tail]
             if rest[0]=='not':return Form('not',(self.scoped_predicate(s,[head]+tail[1:],text,query),))
             if not query and not self.w.chronological and getattr(self.w,'active_reading',False):
                 from .reading import naming_predicate,passive_method_predicate,passive_marked_head
@@ -1221,6 +1350,12 @@ class Grounder:
             reserved=ARTICLE|BE|HAVE|AUX|PRONOUN|set(self.w.forms)|set(self.w.seed['modal_forms'])|{'to','of','by','on','at','for','with','from','as','than','and','or','if','unless','which','who','that','not'}
             if len(rest)==1 and rest[0] not in reserved and all(part.isalpha() for part in rest[0].split('-')) and tail[0]==rest[0]:
                 return atom('unresolved_property',subject=s,surface=rest[0])
+            phrase=next((surface for phrase,surface in self.w.seed.get('predicate_phrases',{}).items()
+                         if rest[:len(phrase.split())]==phrase.split() and surface in self.w.forms),None)
+            if phrase is not None:
+                # A declared multiword predicate is a predicate, not a nominal
+                # compound: 'logged in' belongs to its own frame.
+                return self.pred(s,tail,text,query,scoped)
             if len(rest)>1:
                 # The nominal constructor validates boundaries and preserves
                 # unresolved modifiers inside the classification operand.
@@ -1380,8 +1515,19 @@ class Grounder:
                     return self.pred(s,[base]+tail,text,query,scoped)
             return self.unknown_predicate(s,head,tail,text,query,scoped)
         if head in self.w.learned_forms:self.w.interpretation_refs.append(self.w.learned_forms[head])
+        frequency=None
+        if (not query and not self.w.chronological and getattr(self.w,'active_reading',False)
+                and not self.w.seed['frames'][frame].get('stative')):
+            from .reading import split_event_frequency,open_attachment
+            frequency=split_event_frequency(self,tail)
+            if frequency is not None:
+                cut,_=frequency;tail=tail[:cut]+tail[cut+1:]
+        def with_frequency(node):
+            if frequency is None:return node
+            return open_attachment(s,words,'native_event_modifier_open',
+                                   content=node,modifier=frequency[1])
         alternatives=alternate_frames(self.w.seed,head,frame)
-        if not alternatives:return self.frame_arguments(s,frame,tail,text,query,scoped,surface=head)
+        if not alternatives:return with_frequency(self.frame_arguments(s,frame,tail,text,query,scoped,surface=head))
         # A word may denote multiple native valencies. The explicit operands
         # and typed world contracts select the reading, not a preferred string.
         choices=[];errors=[]
@@ -1392,11 +1538,55 @@ class Grounder:
             try:
                 node=Grounder(trial).frame_arguments(s,candidate,tail,text,query,scoped,surface=head)
                 if not constraints(trial,node):raise Gap('incompatible_roles')
-                choices.append((node,trial))
+                choices.append((node,trial,candidate))
             except Gap as exc:errors.append(exc)
+        if choices:
+            # A second sense is selected only by independently supported
+            # participant evidence, never by the surface alone. Score only the
+            # candidate frame's own roles, and ignore expectations that every
+            # entity satisfies. Equal support leaves the senses competing for
+            # the ordinary ambiguity gate.
+            from .relational import kind_evidence
+            vacuous={'entity','meaning','any'}
+            def supported(node,trial,frame):
+                body=node
+                while isinstance(body,Form) and body.op=='exists':body=body.args[0]
+                if not isinstance(body,Atom) or body.predicate!=frame:return 0
+                spec=trial.seed['frames'].get(frame,{})
+                score=0
+                for role,value in body.roles:
+                    expected=spec.get('roles',{}).get(role)
+                    if (not expected or expected in vacuous or expected.startswith('sort:')):continue
+                    if kind_evidence(trial,value,expected,trial.step)[0] is True:score+=1
+                return score
+            ranked=[(node,trial,supported(node,trial,candidate))
+                    for node,trial,candidate in choices]
+            best=max(score for _,_,score in ranked)
+            choices=[(node,trial) for node,trial,score in ranked if score==best]
+            if alternatives and best==0:
+                # No sense has specific participant evidence. A sense that
+                # only survives because its competitor was rejected is not
+                # thereby established; keep every attempted sense open.
+                from .model import decode
+                nodes=[node for node,_ in choices]
+                for exc in errors:
+                    meaning=exc.detail.get('meaning')
+                    if meaning is None:continue
+                    try: value=decode(meaning)
+                    except (ValueError,TypeError,KeyError):continue
+                    if isinstance(value,(Atom,Form)):nodes.append(value)
+                nodes=list(dict.fromkeys(nodes))
+                if len(nodes)>1:
+                    raise Gap('action_valency_ambiguous',{
+                        'alternatives':[{'meaning':encode(n),'occurrence':False}
+                                        for n in nodes],
+                        'commitments_equivalent':False,
+                        'insufficient_role_evidence':True,
+                        'resolution_status':'ambiguous'})
         from .grounding import select_interpretation
-        return select_interpretation(self.w,[(n,False,t) for n,t in choices],errors,
+        selected=select_interpretation(self.w,[(n,False,t) for n,t in choices],errors,
             missing='action_valency_unresolved',ambiguous='action_valency_ambiguous')[0]
+        return with_frequency(selected)
 
     def scoped_predicate(self,s,words,text,query=False):
         """Compose within an already owned predicate scope, retaining its owner.
@@ -1434,7 +1624,14 @@ class Grounder:
             if head not in self.w.seed['modal_forms']:return None
             selected=(self.w.seed['modal_forms'][head],words[1:])
         op,tail=selected
-        neg=bool(tail and tail[0].lower()=='not');tail=tail[1:] if neg else tail
+        negated_word=tail[0] if tail and tail[0].lower()=='not' else None
+        neg=negated_word is not None;tail=tail[1:] if neg else tail
+        # A contraction ('cannot', "can't") owns one source span for both
+        # tokens, so its negation is the outer negation of the modal. A
+        # separated 'can not' keeps the scope unresolved.
+        contracted=(neg and getattr(negated_word,'start',None) is not None
+                    and negated_word.start==getattr(words[0],'start',None)
+                    and negated_word.end==getattr(words[0],'end',None))
         previous=getattr(self.w,'modal_operand_scope',False);self.w.modal_operand_scope=True
         try:content=self.scoped_predicate(s,tail,text,query)
         finally:
@@ -1452,7 +1649,10 @@ class Grounder:
                 default=self.w.seed.get('declarative_modal_senses',{}).get(pred,{}).get(head)
                 if not default and (pred=='function' or getattr(self.w,'functional_scope',False)):
                     default=self.w.seed.get('functional_modal_senses',{}).get(pred,{}).get(head)
-                if not default:return node
+                if not default:
+                    if neg and contracted:
+                        return Form('not',(atom('modal_unspecified',form=head,content=content),))
+                    return node
                 self.w.interpretation_refs.append('seed:modal_context:'+pred+':'+head)
                 op=default;inner=neg
         elif neg:inner=True
@@ -1505,9 +1705,12 @@ class Grounder:
             label=' '.join(w.lower() for w in words);label=label[4:] if label.startswith('the ') else label
             if self.w.candidates(label):as_kind=False
         if len(words)>2 and [w.lower() for w in words[:2]]==['their','own'] and isinstance(owner,Ref) and owner.sort=='kind' and not self.w.chronological:
-            item=self.np(words[2:],text,query=query,allow_new=False,as_kind=True,concept=True)
-            self.w.interpretation_refs.append('reflexive_possession:'+owner.name)
-            return atom('possessed',subject=item,owner=owner)
+            return self.generic_possession_operand(words[2:],text,owner,query=query,marker='reflexive_possession')
+        if (len(words)>1 and words[0].lower()=='their' and isinstance(owner,Ref)
+                and owner.sort=='kind' and not self.w.chronological):
+            # Generic plural possession is a kind-level description of the
+            # matrix owner, not a new participant or an ownership assertion.
+            return self.generic_possession_operand(words[1:],text,owner,query=query,marker='generic_possession')
         if words and words[0].lower() in {'a','an'} and not as_kind and (scoped or query and self.w.chronological):
             value=Var('@argument:'+key,'entity')
             if conditional:
@@ -1544,7 +1747,7 @@ class Grounder:
         owner=decode(error.detail['owner']);kind=Ref(error.detail['kind'],'kind')
         if not isinstance(owner,Ref) or owner not in self.w.entities or not self.w.reference_visible(owner):raise error
         if kind.name not in self.w.seed['kinds'] and kind not in self.w.kind_edges():raise error
-        value=atom('possessed',subject=kind,owner=owner)
+        value=self.possessed_operand(kind,owner)
         if self.w.compatibility(value,expected) is False:raise error
         self.w.interpretation_refs.append('scoped_possession:'+owner.name)
         return value
@@ -2000,6 +2203,152 @@ class Grounder:
             else:result.append(tail[i]);i+=1
         return result
 
+    def constituent_frontier(self, words, *, limit=12, max_cuts=6):
+        """Return ascending (cut, structural evidence) hypotheses, never roles.
+
+        Evidence reuses the marked-operand inventory, known finite/predicate
+        forms and pronoun boundaries. A boundary inside an owned quotation or
+        brackets, after ``of``, a relative marker or a coordinator, and
+        immediately after a determiner is not a constituent boundary.
+        """
+        from .reading import RELATIVE, event_marker_inventory
+        from .decoding_trace import quotation_regions
+        low=[str(word).lower() for word in words]
+        regions=quotation_regions(words)
+        if regions is None:return [] # an unowned quotation is not a split point
+        markers=event_marker_inventory(self)
+        possessives={'my','your','his','her','its','our','their'}
+        cuts=[];depth=0
+        for i in range(1,min(len(low),limit)):
+            word=low[i]
+            if word in {'(',')'}:
+                depth=max(0,depth+(1 if word=='(' else -1));continue
+            if depth or any(start<i<=end for start,end in regions):continue
+            if (word=='of' or word in {'and','or','nor','but',',',';',':'}
+                    or word in RELATIVE):continue
+            previous=low[i-1]
+            if (previous in ARTICLE or previous in possessives
+                    or previous=='of' or previous in RELATIVE
+                    or previous in {'and','or','nor','but',',',';',':'}):continue
+            evidence=None
+            if word in markers:evidence='attachment_marker:'+word
+            elif word in BE or word in HAVE or word in AUX:evidence='finite_form:'+word
+            elif word in self.w.seed.get('modal_forms',{}):evidence='modal_form:'+word
+            elif word in self.w.forms:evidence='predicate_form:'+word
+            elif previous in PRONOUN:evidence='pronoun_boundary:'+previous
+            if evidence is not None:cuts.append((i,evidence))
+            if len(cuts)>=max_cuts:break
+        return cuts
+
+    def frontier_operand(self, words, text, *, validate=None, **options):
+        """Return (value, consumed_count); the full operand wins before a split.
+
+        Only active descriptive reading is eligible. After a non-blocking
+        failure, at most six evidenced cuts are tried; every prefix must decode
+        or become one pending nominal, satisfy native constraints and the
+        caller's validation. Distinct successful meanings are ambiguous.
+        """
+        from .grounding import blocking_gap, constraints
+        from .reasoning import semantic_key
+        query=options.get('query',False)
+        if (not words or query or self.w.chronological
+                or not getattr(self.w,'active_reading',False)):
+            value=self.operand(words,text,**options)
+            return value,len(words)
+        owner=options.get('binders')
+        prior=len(owner) if owner is not None else 0
+        def attempt(tokens,pending=False):
+            trial=self.w.fork();gg=type(self)(trial)
+            local=list(owner) if owner is not None else []
+            opts=dict(options);opts['binders']=local
+            try:
+                try:value=gg.operand(tokens,text,**opts)
+                except Gap:
+                    if not pending:raise
+                    # The failed operand may have mutated its trial; the
+                    # pending constructor starts from the same clean branch.
+                    trial=self.w.fork();gg=type(self)(trial)
+                    local=list(owner) if owner is not None else []
+                    opts=dict(options);opts['binders']=local
+                    value=gg.pending_operand(tokens,opts)
+                    if value is None:raise
+                if not constraints(trial,value):raise Gap('constituent_frontier_constraints')
+                if validate is not None:validate(trial,value)
+            except Gap as exc:return None,exc
+            return (value,local,trial),None
+        result,error=attempt(words)
+        if result is not None:
+            value,local,trial=result
+            self.w.__dict__.update(trial.__dict__)
+            if owner is not None:owner.extend(local[prior:])
+            return value,len(words)
+        if blocking_gap(error):raise error
+        successes=[]
+        def bound_key(value,local):
+            return (semantic_key(value),
+                    tuple((variable.name,semantic_key(domain))
+                          for variable,domain in local[prior:]))
+        for cut,_evidence in self.constituent_frontier(words):
+            result,cut_error=attempt(words[:cut],pending=True)
+            if result is None:
+                if blocking_gap(cut_error):raise cut_error
+                continue
+            value,local,trial=result
+            # The bound meaning, not the bare value, distinguishes the
+            # hypotheses: the same variable under different domains is not
+            # one interpretation.
+            successes.append((bound_key(value,local),value,local,trial,cut))
+        if len({key for key,_,_,_,_ in successes})>1:
+            raise Gap('constituent_frontier_ambiguous',{
+                'resolution_status':'ambiguous',
+                'candidates':[encode(value) for _,value,_,_,_ in successes],
+                'domains':[[encode(domain) for _,domain in local[prior:]]
+                           for _,_,local,_,_ in successes]})
+        if not successes:raise error
+        _key,value,local,trial,cut=successes[0]
+        self.w.__dict__.update(trial.__dict__)
+        if owner is not None:owner.extend(local[prior:])
+        return value,cut
+
+    def pending_nominal_eligible(self, label):
+        """Whether the existing pending constructor may own this label.
+
+        Returns (has_shape, eligible), mirroring pending()'s early exits so a
+        later constructor cannot bypass a licensed, specialized or already
+        grounded head.
+        """
+        from .nominals import shape, specialization, grounded_head
+        spec=shape(self.w.seed,label)
+        if spec is None:return False,False
+        eligible=not (spec['licensed'] or specialization(self.w,label)
+                      or grounded_head(self.w,{'reason':'unresolved_nominal_modifier',
+                                               'detail':spec}))
+        return True,eligible
+
+    def pending_operand(self, words, options):
+        """One bounded pending nominal for an unresolved prefix, or None.
+
+        This reuses the existing nominal constructors: a known head suffix may
+        keep an unknown determiner/modifier open, and a bounded article phrase
+        may survive an unavailable taxonomy. No category, witness or role fit
+        is asserted.
+        """
+        from .nominals import pending
+        expected=options.get('expected','entity')
+        if options.get('as_kind') or options.get('kind_literal') or not words:return None
+        low=[str(word).lower() for word in words]
+        label=' '.join(low[1:] if low[0] in ARTICLE else low)
+        has_shape,eligible=self.pending_nominal_eligible(label)
+        if has_shape:
+            return pending(self.w,label,words,expected) if eligible else None
+        if not self.owned_nominal_boundary(words):return None
+        # A known article nominal keeps its native identity. Never hide a
+        # known type incompatibility behind an unresolved nominal wrapper.
+        identity=Ref(' '.join(low[1:] if low[0] in ARTICLE else low),'kind')
+        if self.w.compatibility(identity,expected) is False:return None
+        try:return self.retain_owned_subject(words)
+        except Gap:return None
+
     def quantity_argument_start(self, words):
         """An independently recognizable scalar supplies a role boundary."""
         if len(words)<2:return False
@@ -2253,7 +2602,14 @@ class Grounder:
         # Multi-token functional markers expose the same native role as
         # single-token markers. Normalize before slicing the owned operands.
         phrases=spec.get('argument_phrases',{})
-        if phrases:tail=self.argument_markers(tail,phrases)
+        rewritten=False
+        if phrases:
+            normalized=self.argument_markers(tail,phrases)
+            # A multi-token alias merge changes token identity; the frontier
+            # may not cut through an operand whose surface was rewritten.
+            rewritten=(len(normalized)!=len(tail)
+                       or any(a!=b for a,b in zip(normalized,tail)))
+            tail=normalized
         marks={m:role for role,item in spec.get('adjuncts',{}).items() for m in item['markers']}
         cuts=[(i,marks[w.lower()]) for i,w in enumerate(tail) if w.lower() in marks]
         if cuts:
@@ -2263,6 +2619,7 @@ class Grounder:
                 roles[role]=self.operand(tail[i+1:end],text,key=role,binders=binders,owner=s,expected=spec['adjuncts'][role]['kind'],query=query,scoped=scoped,concept=True,as_kind=generic and role in spec.get('kind_roles',()),kind_literal=role in spec.get('category_roles',()))
             tail=tail[:cuts[0][0]]
         pattern=spec['pattern']
+        frontier_base=None
         for i,part in enumerate(pattern):
             if isinstance(part,list):
                 if pos>=len(tail) or tail[pos].lower() not in part:raise Gap('frame_separator:'+frame)
@@ -2281,7 +2638,16 @@ class Grounder:
                     if not clause:raise Gap('clause_complement_required:'+frame)
                     from .composition import compose
                     prior=set(self.w.entities)
-                    meaning,done=compose(self,clause,text,query) or self.clause(clause,text,query)
+                    # Attributed content has its own participants. A generic
+                    # antecedent from the enclosing clause cannot own a
+                    # pronoun inside a say/believe complement.
+                    prior_antecedents=getattr(self.w,'generic_antecedents',None)
+                    had_antecedents='generic_antecedents' in self.w.__dict__
+                    self.w.__dict__.pop('generic_antecedents',None)
+                    try:meaning,done=compose(self,clause,text,query) or self.clause(clause,text,query)
+                    finally:
+                        if had_antecedents:self.w.generic_antecedents=prior_antecedents
+                        else:self.w.__dict__.pop('generic_antecedents',None)
                     if set(self.w.entities)!=prior:raise Gap('scoped_clause_witness_unresolved')
                     roles[part]=Form('past',(meaning,)) if done else meaning
             else:
@@ -2309,24 +2675,37 @@ class Grounder:
                         # A coordinated nominal belongs to the existing native
                         # collection algebra, not an opaque compound label.
                         options.update(concept=True,as_kind=True)
-                    # A scoped action with a delimited but ungrounded adjunct
-                    # should keep the known action and role, not lose its root.
-                    # Do not project a bare action, occurrence, or modal sense.
-                    markers=[j for j,w in enumerate(low_chunk) if w in {'with','without'}]
-                    recover=(not query and scoped and self.w.chronological and pattern==['object'] and set(spec['roles'])=={'subject','object'} and set(roles)=={'subject'} and not self.w.seed.get('surface_role_defaults',{}).get(surface) and not self.w.seed.get('action_role_domains',{}).get(surface) and not binders and len(markers)==1 and 0<markers[0]<len(chunk)-1 and self.nominal_boundary(chunk[:markers[0]]))
-                    before=self.w.fork() if recover else None
-                    try:roles[part]=self.operand(chunk,text,**options)
-                    except Gap as exc:
-                        if before is None or not str(exc).startswith(('nominal_scope_unresolved','unresolved_nominal','nominal_budget','invalid_kind')):raise
-                        j=markers[0];g=type(self)(before);local=[]
-                        value=g.operand(chunk[:j],text,**{**options,'binders':local})
-                        content=atom(frame,**{**roles,part:value});before.check_frame(content)
-                        from .grounding import constraints
-                        if not constraints(before,g.bind_arguments(content,local)):raise Gap('incompatible_roles')
-                        self.w.__dict__.update(before.__dict__)
-                        return atom('unresolved_fragment',subject=s,content=g.bind_arguments(content,local),surface=' '.join(chunk[j:]),reason='action_attachment_unresolved')
+                    if (i==len(pattern)-1 and not rewritten
+                            and getattr(self.w,'active_reading',False)
+                            and not query and not self.w.chronological):
+                        # Only the final pattern part may end early at an
+                        # evidenced constituent boundary. The remainder block
+                        # below still owns the unconsumed suffix.
+                        frontier_base=self.w.fork()
+                        def valid(branch,value):
+                            branch.check_frame(atom(frame,**{**roles,part:value}))
+                        roles[part],consumed=self.frontier_operand(
+                            chunk,text,validate=valid,**options)
+                        stop=pos+consumed
+                    else:
+                        # A scoped action with a delimited but ungrounded adjunct
+                        # should keep the known action and role, not lose its root.
+                        # Do not project a bare action, occurrence, or modal sense.
+                        markers=[j for j,w in enumerate(low_chunk) if w in {'with','without'}]
+                        recover=(not query and scoped and self.w.chronological and pattern==['object'] and set(spec['roles'])=={'subject','object'} and set(roles)=={'subject'} and not self.w.seed.get('surface_role_defaults',{}).get(surface) and not self.w.seed.get('action_role_domains',{}).get(surface) and not binders and len(markers)==1 and 0<markers[0]<len(chunk)-1 and self.nominal_boundary(chunk[:markers[0]]))
+                        before=self.w.fork() if recover else None
+                        try:roles[part]=self.operand(chunk,text,**options)
+                        except Gap as exc:
+                            if before is None or not str(exc).startswith(('nominal_scope_unresolved','unresolved_nominal','nominal_budget','invalid_kind')):raise
+                            j=markers[0];g=type(self)(before);local=[]
+                            value=g.operand(chunk[:j],text,**{**options,'binders':local})
+                            content=atom(frame,**{**roles,part:value});before.check_frame(content)
+                            from .grounding import constraints
+                            if not constraints(before,g.bind_arguments(content,local)):raise Gap('incompatible_roles')
+                            self.w.__dict__.update(before.__dict__)
+                            return atom('unresolved_fragment',subject=s,content=g.bind_arguments(content,local),surface=' '.join(chunk[j:]),reason='action_attachment_unresolved')
             pos=stop
-        if pos!=len(tail):raise Gap('unconsumed_action_arguments:'+frame)
+        remainder=tail[pos:] if pos!=len(tail) else ()
         defaults=self.w.seed.get('surface_role_defaults',{}).get(surface,{})
         if defaults.get('frame')==frame:
             from .model import decode
@@ -2334,14 +2713,20 @@ class Grounder:
                 value=decode(value)
                 if role in roles and roles[role]!=value:raise Gap('lexical_role_conflict:'+role)
                 roles.setdefault(role,value)
-        node=atom(frame,**roles);self.w.check_frame(node)
-        if self.w.seed.get('action_role_domains',{}).get(surface):
-            from .relational import kind_evidence
-            for role,expected in self.w.seed['action_role_domains'][surface].items():
-                value=roles.get(role);typed=dict(binders).get(value,value)
-                if isinstance(typed,Atom) and typed.predicate=='possessed':typed=dict(typed.roles)['subject']
-                if kind_evidence(self.w,typed,expected,self.w.step)[0] is not True:
-                    raise Gap('lexical_action_domain_unresolved',{'surface':surface,'role':role,'expected':expected,'operand':encode(value)})
+        try:
+            node=atom(frame,**roles);self.w.check_frame(node)
+            if self.w.seed.get('action_role_domains',{}).get(surface):
+                from .relational import kind_evidence
+                for role,expected in self.w.seed['action_role_domains'][surface].items():
+                    value=roles.get(role);typed=dict(binders).get(value,value)
+                    if isinstance(typed,Atom) and typed.predicate=='possessed':typed=dict(typed.roles)['subject']
+                    if kind_evidence(self.w,typed,expected,self.w.step)[0] is not True:
+                        raise Gap('lexical_action_domain_unresolved',{'surface':surface,'role':role,'expected':expected,'operand':encode(value)})
+        except Gap:
+            # A committed frontier branch is not a source meaning if the
+            # complete frame fails its later native checks.
+            if frontier_base is not None:self.w.__dict__.update(frontier_base.__dict__)
+            raise
         if not query and not self.w.chronological and not binders:
             from .situations import qualified
             for role,value in roles.items():
@@ -2351,6 +2736,75 @@ class Grounder:
                 alternate=qualified(atom(frame,**{**roles,role:loc['subject']}),place=loc['location'])
                 return atom('unresolved_fragment',subject=s,content=node,alternative=alternate,
                             surface=' '.join(str(w) for w in tail),reason='spatial_attachment_ambiguous')
+        if remainder:
+            # A complete licensed head survives an argument this frame could
+            # not consume. The remainder stays an owned open obligation, and
+            # the enclosing modal/negation envelope is composed by the caller.
+            # Queries remain strict: an unconsumed query argument is no fact.
+            if query:raise Gap('unconsumed_action_arguments:'+frame)
+            from .reading import event_marked_arguments, open_attachment
+            from .grounding import blocking_gap
+            extra=None;branch=None
+            if 'attachment' not in roles:
+                # The marked operand is an optional suffix. Decode it on a
+                # branch so a discarded attachment cannot leave mentions or
+                # other side effects behind.
+                branch=self.w.fork();gg=type(self)(branch)
+                try:extra=event_marked_arguments(gg,remainder,text)
+                except Gap as exc:
+                    if blocking_gap(exc):raise
+                    extra=None
+                if scoped and branch.entities!=self.w.entities:extra=None
+            content=self.bind_arguments(node,binders)
+            if extra and set(extra)<={'attachment'}:
+                # The marker and its operand are owned by the same nominal
+                # algebra as any other marked argument. The frame has no
+                # declared attachment role, and an extra role must not be
+                # invented. A fully grounded marked reference is supportive
+                # context for the action, so it is logged as a decision and
+                # does not restrict the head. An ungrounded one stays open.
+                marked=extra['attachment'];value=dict(marked.roles).get('value')
+                from .grounding import atoms as meaning_atoms, constraints
+                from .reasoning import free_vars
+                def references(n):
+                    from .model import Ref
+                    if isinstance(n,Ref):yield n
+                    elif isinstance(n,Atom):
+                        for _,child in n.roles:yield from references(child)
+                    elif isinstance(n,Form):
+                        for child in n.args:yield from references(child)
+                        yield from references(n.domain)
+                def attested_ref(ref):
+                    # A kind label may be a hypothesis; an entity must
+                    # actually exist in this source world.
+                    if ref.sort=='entity':return ref in self.w.entities
+                    if ref.sort!='kind':return True
+                    return ref.name in self.w.seed['kinds'] or ref in self.w.kind_edges()
+                attested=all(attested_ref(ref) for ref in references(value)) if value is not None else False
+                grounded=(value is not None and attested and not free_vars(value)
+                          and not any(a.predicate.startswith('unresolved_')
+                                      for a in meaning_atoms(value))
+                          and constraints(branch if branch is not None else self.w,value))
+                if grounded:
+                    # The raw source keeps the phrase; the action core is the
+                    # meaning. No invented role and no structural question.
+                    # A place-compatible adjunct is an explicit situation
+                    # qualifier, not a method or a frame role. The operand's
+                    # own supported type must agree; the marker alone is not
+                    # evidence ("from Dana" or "in five minutes" stays out).
+                    marker=str(dict(marked.roles).get('marker'))
+                    from .relational import kind_evidence
+                    view=branch if branch is not None else self.w
+                    if (marker in PLACE_MARKERS and isinstance(value,Ref)
+                            and kind_evidence(view,value,'place',self.w.step)[0] is True):
+                        if branch is not None:self.w.__dict__.update(branch.__dict__)
+                        self.w.interpretation_refs.append('adjunct:place:'+marker+':'+value.name)
+                        return qualified(content,False,place=value)
+                    return content
+                if branch is not None:self.w.__dict__.update(branch.__dict__)
+                return open_attachment(s,remainder,'action_attachment_unresolved',
+                                       content=content,attachment=marked)
+            return open_attachment(s,remainder,'action_attachment_unresolved',content=content)
         return self.bind_arguments(node,binders)
     def reading_property_reply(self,words,text):
         """Bind a value or owned pronoun clause to its selected native bearer.
@@ -2363,7 +2817,8 @@ class Grounder:
         context=getattr(self.w,'reading_reply_context',None)
         if (not isinstance(context,dict) or context.get('kind') not in {'reading_property','reading_relationship','reading_structure'}
                 or not getattr(self.w,'active_reading',False) or self.w.chronological
-                or list(words)!=self.tokens(text) or text.rstrip().endswith('?')
+                or not self._owns_source(words,text,getattr(self.w,'_decode_owned_span',None))
+                or text.rstrip().endswith('?')
                 or any(getattr(self.w,k,False) for k in ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))):
             return None
         from .clarification import (reading_reply_operand,reading_reply_scoped,
@@ -2405,7 +2860,8 @@ class Grounder:
         context=getattr(self.w,'reading_reply_context',None)
         if (not isinstance(context,dict) or context.get('kind')!='reading_category'
                 or not getattr(self.w,'active_reading',False) or self.w.chronological
-                or list(words)!=self.tokens(text) or text.rstrip().endswith('?')
+                or not self._owns_source(words,text,getattr(self.w,'_decode_owned_span',None))
+                or text.rstrip().endswith('?')
                 or any(getattr(self.w,k,False) for k in ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))):
             return None
         from .model import decode
@@ -2417,6 +2873,171 @@ class Grounder:
         self.w.focus=target;self.w.meaning_focus=None
         self.w.remember_discourse(node,focus=target)
         return node,False
+
+    def _owns_source(self,words,text,span=None):
+        """True when words are the whole source or its exact owned slice."""
+        if span is None:return list(words)==self.tokens(text)
+        start,end=span
+        if not words or not all(hasattr(w,'source') and w.source==text for w in words):return False
+        if words[0].start!=start or words[-1].end!=end:return False
+        return [str(w) for w in words]==[str(t) for t in self.tokens(text[start:end])]
+
+    def _clause_initial_epistemic(self,words,text,query,reader=None):
+        """A seeded epistemic adverb before the subject owns the whole clause.
+
+        The native ``possible`` operator is the same one used after a copula;
+        this adapter only supplies its clause-initial position. The comma is
+        punctuation of the same scope, not a discourse-address boundary. The
+        complete remainder is decoded before the operator is applied, so no
+        part of the clause is left outside it.
+        """
+        if query or self.w.chronological or len(words)<2:return None
+        low=[w.lower() for w in words]
+        spec=self.w.seed.get('epistemic_adverbs',{}).get(low[0])
+        if spec is None:return None
+        rest=words[1:]
+        if rest and str(rest[0])==',':rest=rest[1:]
+        if not rest:return None
+        trial=self.w.fork()
+        try:
+            gg=type(self)(trial)
+            span=((rest[0].start,rest[-1].end)
+                  if all(hasattr(w,'source') and w.source==text for w in rest)
+                  else None)
+            prior_span=trial.__dict__.get('_decode_owned_span')
+            had_span='_decode_owned_span' in trial.__dict__
+            if span is not None:trial._decode_owned_span=span
+            try:
+                content,occurrence=(reader(gg,rest) if reader is not None
+                                    else gg.decode_words(rest,text,query))
+            finally:
+                if had_span:trial._decode_owned_span=prior_span
+                else:trial.__dict__.pop('_decode_owned_span',None)
+        except Gap:return None
+        operator=spec['operator']
+        trial.interpretation_refs.append(
+            'seed:epistemic_context:'+low[0]+':'+operator)
+        self.w.__dict__.update(trial.__dict__)
+        # An epistemic operator is never an occurrence, even when its
+        # complement is a completed action. The past scope moves inside.
+        if occurrence and not (isinstance(content,Form) and content.op in {'past','perfect'}):
+            content=Form('past',(content,))
+        return Form(operator,(content,)),False
+
+    def _address_envelope_cut(self,words,query=False):
+        """First comma after a clause-initial span with no finite predicate.
+
+        This proposes a discourse boundary; it is not evidence that the span
+        is an address. The comma must lie outside balanced quotation regions,
+        and the body after it must still contain a finite predicate. Whether
+        the matrix may be exported independently is decided separately by
+        positive address evidence.
+        """
+        if query or len(words)<3:return None
+        comma=next((i for i,w in enumerate(words) if w==',' and i>0),None)
+        if comma is None or comma+1>=len(words):return None
+        from .decoding_trace import quotation_mark,quotation_regions
+        regions=quotation_regions(words)
+        # An unbalanced or mismatched delimiter is not an owned boundary.
+        if regions is None or any(start<comma<end for start,end in regions):return None
+        span=words[:comma]
+        if any(quotation_mark(w) is not None for w in span):return None
+        # Structural shape only: numbers and bracketed material are not
+        # clause-initial address spans. This is not a word blocklist.
+        for word in span:
+            value=str(word).lower()
+            if any(char.isdigit() for char in value):return None
+            if value in {'(',')','[',']','{','}',';',':','!','?'}:return None
+        low=[w.lower() for w in words]
+        finite=(BE|HAVE|AUX|set(self.w.forms)|set(self.w.seed.get('modal_forms',{}))
+                |set(self.w.seed.get('intent_forms',{}))|{'not'})
+        phrases=tuple(p.split() for p in self.w.seed.get('predicate_phrases',{}))
+        def finite_at(i):
+            return (low[i] in finite
+                    or i+1<len(low) and (low[i] in AUX and low[i+1]=='not'
+                                         or low[i]=='did' and low[i+1] in self.w.forms)
+                    or any(low[i:i+len(p)]==p for p in phrases))
+        if any(finite_at(i) for i in range(comma)):return None
+        if not any(finite_at(i) for i in range(comma+1,len(low))):return None
+        return comma
+
+    def _positive_address(self,span_words,text):
+        """Independent nominal/name evidence for an address span.
+
+        The span must have no operator reading, and the ordinary nominal
+        decoder must resolve it in an isolated fork without creating
+        participants or claims. Unknown capitalized words such as 'Hi' do not
+        qualify; a mere absence of blocked words is not address evidence.
+        """
+        low=[str(w).lower() for w in span_words]
+        if not low:return False
+        from .meaning_search import SCOPE
+        if any(w in PRONOUN or w in SCOPE or w in self.w.seed.get('modal_forms',{})
+               or w in self.w.seed.get('epistemic_adverbs',{}) for w in low):return False
+        if ' '.join(low) in self.w.seed.get('discourse_interjections',()):return True
+        trial=self.w.fork()
+        entities=set(trial.entities);claims=dict(trial.claims)
+        try:value=type(self)(trial).np(span_words,text,subject=True,allow_new=False)
+        except Gap:return False
+        if set(trial.entities)!=entities or dict(trial.claims)!=claims:return False
+        return isinstance(value,Ref) and value.sort in {'kind','entity'}
+
+    def _envelope_span(self,words):
+        """Exact source-owned surface and offsets for a discourse span."""
+        if words and all(isinstance(w,str) and hasattr(w,'source') and w.source==words[0].source for w in words):
+            return words[0].source[words[0].start:words[-1].end],words[0].start,words[-1].end
+        # Without an owned source occurrence there are no real offsets to claim.
+        return ' '.join(str(w) for w in words),None,None
+
+    def _decode_address_envelope(self,words,text,query,cut):
+        """Offer ordinary and address-enveloped readings transactionally.
+
+        A successful ordinary reading is returned untouched. When it fails,
+        the body is decoded only inside the unresolved address envelope; it is
+        never exported as an independent conjunct merely because an address
+        candidate exists. Positive address evidence may export the matrix,
+        with the address retained as a diagnostic rather than a claim.
+        """
+        surface,start,end=self._envelope_span(words[:cut])
+        body_words=words[cut+1:]
+        ordinary=None;ordinary_error=None
+        trial=self.w.fork()
+        try:ordinary=(*type(self)(trial).decode_words(words,text,query),trial)
+        except Gap as exc:ordinary_error=exc
+        if ordinary is not None:
+            self.w.__dict__.update(ordinary[2].__dict__)
+            return ordinary[0],ordinary[1]
+        envelope=None;envelope_error=None
+        trial=self.w.fork()
+        try:
+            g=type(self)(trial)
+            span=(body_words[0].start,body_words[-1].end) if body_words and all(
+                hasattr(w,'source') and w.source==text for w in body_words) else None
+            if span is not None:trial._decode_owned_span=span
+            try:body,occurrence=g.decode_words(body_words,text,query)
+            finally:trial.__dict__.pop('_decode_owned_span',None)
+            envelope=(body,occurrence,trial)
+        except Gap as exc:envelope_error=exc
+        if envelope is None:
+            if ordinary_error is not None and envelope_error is not None:
+                ordinary_error.detail.setdefault('rejected_alternatives',[]).append(
+                    {'reason':str(envelope_error),'detail':envelope_error.detail})
+            raise ordinary_error or envelope_error
+        body,occurrence,trial=envelope
+        self.w.__dict__.update(trial.__dict__)
+        if self._positive_address(words[:cut],text):
+            # The address is diagnostic provenance, not a claim, participant,
+            # focus or second root. The matrix keeps its own occurrence.
+            decision={'kind':'discourse_address','surface':surface,'status':'attested'}
+            if start is not None:decision.update(start=start,end=end)
+            self.w.active_decisions.setdefault(self.w.input_id,[]).append(decision)
+            return body,occurrence
+        # The body is usable only through this guarded content address. A bare
+        # query cannot answer it, and no positive descriptive address unwraps it.
+        fields={'surface':surface,'reason':'discourse_address_envelope',
+                'mode':Ref('address','discourse'),'content':body}
+        if start is not None:fields.update(start=Number(start),end=Number(end))
+        return atom('unresolved_fragment',**fields),False
 
     def decode(self,text,query=False):
         if getattr(self.w,'language_adapter','en')=='native':
@@ -2433,11 +3054,18 @@ class Grounder:
                 finally:
                     if prior is None:self.w.__dict__.pop('discourse_mode',None)
                     else:self.w.discourse_mode=prior
+        epistemic=self._clause_initial_epistemic(words,text,query)
+        if epistemic is not None:return epistemic
+        cut=self._address_envelope_cut(words,query)
+        if cut is not None:return self._decode_address_envelope(words,text,query,cut)
         return self.decode_words(words,text,query)
     @traced('interpretation','words')
     def decode_words(self,words,text,query=False):
         if query:return self._decode_words(words,text,True)
         from .grounding import select_interpretation
+        # A caller may own an exact slice of a larger source. It is not the
+        # whole text, but equality checks may compare it with that slice.
+        span=getattr(self.w,'_decode_owned_span',None)
         # A ranked type selector explicitly names the category before its
         # member. Do not classify the selector phrase itself as an entity.
         low=[w.lower() for w in words]
@@ -2446,7 +3074,7 @@ class Grounder:
         if (getattr(self.w,'active_reading',False) and not self.w.chronological
                 and (ranked or len(low)>6 and low[:3] in (['the','most','common'],['the','least','common'])
                      and low[3] in {'type','kind','sort'} and low[4]=='of')
-                and list(words)==self.tokens(text)
+                and self._owns_source(words,text,span)
                 and not any(getattr(self.w,k,False) for k in ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))):
             from .reading import candidate_classification
             trial=self.w.fork();g=type(self)(trial)
@@ -2513,7 +3141,7 @@ class Grounder:
         # head/property computation is a preference, not a certified source.
         from .grounding import blocking_gap, atoms
         if (not candidates and getattr(self.w,'active_reading',False) and not self.w.chronological
-                and list(words)==self.tokens(text) and not any(blocking_gap(e) for e in errors)
+                and span is None and list(words)==self.tokens(text) and not any(blocking_gap(e) for e in errors)
                 and not any(getattr(self.w,k,False) for k in ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))):
             from .source_review import activate_nominal_matrix
             group,receipt=activate_nominal_matrix(self.w,text,())
@@ -2612,10 +3240,90 @@ class Grounder:
         raise Gap('negative_quantifier_domain_unresolved',{'surface':' '.join(words),'meaning':encode(root)})
 
     @traced('declarative','words')
+    def owned_open_child(self,node,subject):
+        """The single unresolved descendant owned by ``subject``, or None.
+
+        A reordered copular trial may close to a Form (progressive, past,
+        conjunction, ...) around the open child. Only an outermost unresolved
+        atom whose explicit subject is the already owned subject can license
+        the retained post-subject span; a different or missing owner is
+        rejected rather than borrowed.
+        """
+        found=[]
+        opaque_forms={'not','possible','exists','forall'}
+        def visit(part,path,opaque=False):
+            if isinstance(part,Atom):
+                if part.predicate in OPEN_PREDICATES:
+                    if not opaque and dict(part.roles).get('subject')==subject:
+                        found.append(part)
+                    return
+                for role,value in part.roles:visit(value,path+(role,),opaque)
+            elif isinstance(part,Form):
+                nested=opaque or part.op in opaque_forms
+                for index,arg in enumerate(part.args):visit(arg,path+(index,),nested)
+                if part.domain is not None:visit(part.domain,path+('domain',),nested)
+        visit(node,())
+        # Two occurrences are two obligations even when their values are
+        # equal; only one exact owned child licenses the retained span.
+        return found[0] if len(found)==1 else None
+
+    @traced('declarative','words')
+    def copular_clause_fallback(self,words,text):
+        """Retain a bounded open clause after what+BE classification fails.
+
+        The ordinary clause order is restored with the copula after the
+        subject. Only an unresolved, occurrence-free partial over an already
+        owned subject is accepted; a complete declarative meaning is not a
+        question answer and is never projected as one. The returned fragment
+        owns only the contiguous post-subject span, never a reordered surface.
+        """
+        from .grounding import blocking_gap
+        from .reading import open_attachment
+        aux=words[1];rest=words[2:]
+        def predicate_shaped(tail):
+            for index,word in enumerate(tail):
+                if self.participle_owns_predicate(word) or word.lower() in self.w.forms:
+                    return True
+                # An unfamiliar -ing surface is predicate evidence only with
+                # an explicit following marker; a bare suffix is not enough.
+                if (word.lower().endswith(('ing','ed')) and index+1<len(tail)
+                        and tail[index+1].lower() in FUNCTION_WORDS):
+                    return True
+            return False
+        for cut in range(1,min(len(rest),COPULAR_FALLBACK_CUTS+1)):
+            if cut>=len(rest):break
+            trial=self.w.fork()
+            try:
+                subject=type(self)(trial).np(rest[:cut],text,query=True,
+                    concept=True,as_kind=True,allow_label=True)
+            except Gap as exc:
+                if blocking_gap(exc):raise
+                continue
+            tail=rest[cut:]
+            if not predicate_shaped(tail):continue
+            option=rest[:cut]+[aux]+tail
+            trial.focus=subject
+            try:node,occurrence=type(self)(trial).clause(option,text,False)
+            except Gap as exc:
+                if blocking_gap(exc):raise
+                continue
+            if occurrence or not unresolved(node):continue
+            if any(getattr(trial,field)!=getattr(self.w,field)
+                   for field in ('entities','claims','assertions','history','events')):
+                continue
+            child=self.owned_open_child(node,subject)
+            if child is None:continue
+            self.w.interpretation_refs.extend(trial.interpretation_refs)
+            roles=dict(child.roles)
+            reason=roles.get('reason') or 'predicate_open:'+child.predicate
+            return open_attachment(subject,tail,reason)
+        return None
+
+    @traced('declarative','words')
     def _decode_words(self,words,text,query=False):
         if not words or len(words)>80:raise Gap('token_budget')
         low=[x.lower() for x in words]
-        from .composition import compose, wh
+        from .composition import compose, wh, completed_query
         from .conversation_language import designation, value_query, intention_query
         named = designation(self, words, text, query)
         if named is not None:return named
@@ -2630,6 +3338,23 @@ class Grounder:
             self.w.__dict__.update(trial.__dict__)
             return qualified(node,occurrence=occ,
                 time=Ref(f'{self.w.source}:{self.w.input_id}:{marker["label"]}','relative_time')),False
+        if (not query and not self.w.chronological and getattr(self.w,'active_reading',False)
+                and marker.get('scope')=='past_action'):
+            # A fronted past expression ('Yesterday, I reset it') licenses the
+            # same native past operator as its suffix position. The operator is
+            # composed from the expression, never guessed from the verb alone.
+            body=words[1:]
+            if body[:1]==[',']:body=body[1:]
+            if not body:raise Gap('relative_past_scope_unresolved')
+            trial=self.w.fork();trial.leading_past_marker=marker
+            try:node,occ=type(self)(trial).decode_words(body,text)
+            except Gap:pass
+            else:
+                trial.__dict__.pop('leading_past_marker',None)
+                self.w.__dict__.update(trial.__dict__)
+                from .situations import qualified
+                return qualified(node,occurrence=occ,
+                    time=Ref(f'{self.w.source}:{self.w.input_id}:{marker["label"]}','relative_time')),False
         if getattr(self.w,'active_reading',False) and not self.w.chronological:
             from .reading import existential_description
             existential=existential_description(self,words,text,query=query)
@@ -2701,6 +3426,25 @@ class Grounder:
                 operand=self.np(words[3:],text,query=True,concept=True,as_kind=True)
                 content=atom(spec['predicate'],**{spec['answer_role']:Var('answer','any'),spec['operand_role']:operand})
                 return atom('described_part',content=content,context=Var('@context','meaning')),False
+            if low[0]=='what' and not self.w.chronological:
+                # A question about asking/requesting selects the content of a
+                # retained directive. It is not a goal and supplies no policy.
+                forms=self.w.seed.get('request_content_forms',())
+                index=next((i for i in range(3,len(words))
+                            if low[i] in forms and low[i+1:] in ([],['for'])),None)
+                if index is not None:
+                    # Only a successful owner decode may commit; otherwise
+                    # the ordinary WH path keeps its own unresolved nominal.
+                    # Request content is selected for the current speaker's
+                    # own directive, never for an unrelated nominal.
+                    trial=self.w.fork()
+                    try: owner=type(self)(trial).np(words[2:index],text,query=True)
+                    except Gap: pass
+                    else:
+                        if self.w.speaker is not None and owner==self.w.speaker:
+                            self.w.__dict__.update(trial.__dict__)
+                            return atom('request_content',owner=owner,
+                                        content=Var('answer','meaning')),False
             answer=wh(self,words,text)
             if answer is not None:return answer
         else:
@@ -2730,15 +3474,66 @@ class Grounder:
             subject=self.np(words[ix+1:-1],text,query=True)
             return atom('count',subject=subject,object=Ref(self.kind(words[2:ix]),'kind'),count=Var('count','number')),False
         if query and low[0]=='where' and len(low)>2 and low[1] in BE:
-            return atom('in',subject=self.np(words[2:],text,query=True),object=Var('place')),False
+            # Containment stays the literal question. If the nominal is only
+            # partially understood, retain a source-owned kind subject and
+            # keep the place an explicit variable: no location is invented.
+            trial=self.w.fork()
+            try:
+                subject=type(self)(trial).np(words[2:],text,query=True)
+            except Gap as exc:
+                from .grounding import blocking_gap
+                if blocking_gap(exc):raise
+                span=words[2:];span_low=[word.lower() for word in span]
+                # Recovery never asserts a flat kind over a predicate,
+                # negation, modal, pronoun, function word or named span.
+                if (not span
+                        or span_low[0] in FUNCTION_WORDS and span_low[0] not in DETERMINERS
+                        or any(word[:1].isupper() and word.lower() not in DETERMINERS
+                               and word.lower() not in FUNCTION_WORDS for word in span)
+                        or any(word in BE|HAVE|AUX|{'not'}|set(self.w.seed['modal_forms'])
+                               for word in span_low)
+                        or any(word in PRONOUN for word in span_low)
+                        or any(word in FUNCTION_WORDS for word in span_low[1:])
+                        or any(self.participle_owns_predicate(word)
+                               and not (index and span_low[index-1] in DETERMINERS)
+                               for index,word in enumerate(span_low))
+                        or len(span)>1 and not self.nominal_boundary(span,open_label=True)):
+                    raise exc
+                trial=self.w.fork()
+                try:
+                    subject=type(self)(trial).np(words[2:],text,query=True,
+                        concept=True,as_kind=True,allow_label=True)
+                except Gap as retry:
+                    if blocking_gap(retry):raise retry
+                    raise exc
+            self.w.__dict__.update(trial.__dict__)
+            node=atom('in',subject=subject,object=Var('place'))
+            # A past copula owns explicit past scope; a present state cannot
+            # satisfy it merely because the question shape matches.
+            if low[1] in {'was','were'}:node=Form('past',(node,))
+            return node,False
         if query and low[0]=='what' and len(low)>2 and low[1] in BE:
-            return atom('isa',subject=self.np(words[2:],text,query=True),kind=Var('kind','kind')),False
+            # Nominal classification is tried first. A non-blocking failure
+            # continues to ordinary clause decoding instead of turning one
+            # open nominal into the whole question's meaning.
+            trial=self.w.fork()
+            try:
+                subject=type(self)(trial).np(words[2:],text,query=True)
+                self.w.__dict__.update(trial.__dict__)
+                return atom('isa',subject=subject,kind=Var('kind','kind')),False
+            except Gap as exc:
+                from .grounding import blocking_gap
+                if blocking_gap(exc):raise
+                fallback=self.copular_clause_fallback(words,text)
+                if fallback is not None:return fallback,False
+                raise
         if query and low[0] in BE|AUX|set(self.w.seed['modal_forms']):
             aux=words[0]; key=low[0]; rest=words[1:]; options=[]
             if key in BE:
-                options=[rest[:i]+[aux]+rest[i:] for i in range(1,len(rest))]
+                options=self.inversion_options(rest,aux)
             else:
                 for i in range(1,len(rest)):
+                    if key not in AUX and self.participle_owns_predicate(rest[i-1]):continue
                     if rest[i].lower() in self.w.forms or rest[i].lower() in HAVE|BE|{'not'} or rest[i].lower() in self.w.seed['intent_forms'] or any([x.lower() for x in rest[i:i+len(p.split())]]==p.split() for p in self.w.seed.get('predicate_phrases',{})):
                         options.append(rest[:i]+([] if key in AUX else [aux])+rest[i:])
             successes=[];pending=[];successful_options=[]
@@ -2797,12 +3592,7 @@ class Grounder:
                 live=domains(trial)
                 if any(domains(other)!=live for _,_,other in successes):raise Gap('question_meaning_ambiguous')
                 self.w._decode_open_domains={**self.w._decode_open_domains,**live}
-            if key=='did':
-                def completed(node):
-                    if isinstance(node,Form) and node.op=='not':return Form('not',(completed(node.args[0]),))
-                    if isinstance(node,Form) and node.op=='exists':return Form('exists',(completed(node.args[0]),),node.var,node.domain)
-                    return Form('past',(node,)) if isinstance(node,Atom) and node.predicate in self.w.seed['frames'] and not self.w.seed['frames'][node.predicate].get('stative') else node
-                n=completed(n)
+            if key in {'did','was','were'}:n=completed_query(trial,n)
             return n,False
         return self.clause(words,text,query)
 
@@ -3027,6 +3817,25 @@ class Grounder:
             action=Form('until',(action,condition))
         self.w.__dict__.update(trial.__dict__)
         return Form('request',(action,))
+    # Subset of native unary scope operators that keep an enclosed state owned
+    # by the same situation. Deliberately excludes past/perfect/future/ongoing:
+    # a temporal or aspectual envelope is a different situation and is never
+    # unwrapped by the relative-time qualifier.
+    TEMPORAL_STATE_ENVELOPES={'not','possible','capable','permitted','obligatory','necessary'}
+
+    def temporal_state_scope(self,node,depth=0):
+        """Whether a state stays owned beneath explicit unary qualification.
+
+        A bounded scope test for the existing temporal qualifier: it accepts a
+        state or unresolved property atom under unary not/possible/capable/
+        permitted/obligatory/necessary envelopes. It is not proof of the
+        state, and the complete original node is qualified, never unwrapped.
+        """
+        if isinstance(node,Atom) and node.predicate in {'state','unresolved_property'}:return True
+        if (depth>=4 or not isinstance(node,Form) or node.op not in self.TEMPORAL_STATE_ENVELOPES
+                or len(node.args)!=1):return False
+        return self.temporal_state_scope(node.args[0],depth+1)
+
     @traced('binding','words')
     def anchored(self,s,words,text,query=False):
         """Resolve a predicate against an already established subject."""
@@ -3036,6 +3845,14 @@ class Grounder:
         # not license inventing an earlier observation. Historical reports do
         # not execute past effects against today's ordered state.
         low=[w.lower() for w in words]
+        if (not query and getattr(self.w,'leading_past_marker',None) is not None
+                and low and low[0] in self.w.forms
+                and low[0] not in self.w.seed['completed_forms']):
+            # The fronted expression states the past, so any known verb surface
+            # without an already-completed past form is read under the same
+            # native past operator. This applies the pattern to unknown
+            # same-form verbs instead of consulting a fixed tense list.
+            words=['did']+list(words);low=['did']+low
         if (self.w.chronological or getattr(self.w,'active_reading',False)) and not query and len(low)>2:
             present=low[0] in {'is','are','am'};markers=self.w.seed.get('relative_temporal_adverbs',{})
             prefix=markers.get(low[1],{});suffix=markers.get(low[-1],{})
@@ -3058,7 +3875,14 @@ class Grounder:
                     if not occ or not isinstance(n,Atom):raise Gap('relative_past_scope_unresolved')
                     n=Form('past',(n,));label=suffix['label']
                 else:
-                    if occ or not isinstance(signed,Atom) or signed.predicate not in {'state','unresolved_property'}:raise Gap('relative_state_scope_unresolved')
+                    # The old bare-state check still governs live/chronological
+                    # reading. Active descriptive reading may keep the complete
+                    # state under explicit unary qualification; it is never
+                    # unwrapped into an asserted state.
+                    strict=(isinstance(signed,Atom) and signed.predicate in {'state','unresolved_property'})
+                    bounded=(not self.w.chronological and getattr(self.w,'active_reading',False)
+                             and self.temporal_state_scope(n))
+                    if occ or not (strict or bounded):raise Gap('relative_state_scope_unresolved')
                     label=(prefix if ongoing else suffix)['label']
                 self.w.__dict__.update(trial.__dict__)
                 return qualified(n,time=Ref(f'{self.w.source}:{self.w.input_id}:{label}','relative_time')),False
@@ -3172,6 +3996,9 @@ class Grounder:
         return node,occurrence
     @traced('clause','words')
     def clause(self,words,text,query=False,*,_open=False):
+        epistemic=self._clause_initial_epistemic(
+            words,text,query,reader=lambda gg,rest: gg.clause(rest,text,query))
+        if epistemic is not None:return epistemic
         if not query and not self.w.chronological:
             relation=self.numeric_relation(words,text)
             if relation is not None:return relation,False
@@ -3297,7 +4124,7 @@ class Grounder:
                 reply=getattr(trial,'reading_reply_context',None)
                 if (not query and not trial.chronological and getattr(trial,'active_reading',False)
                         and reply and reply.get('kind')=='reading_category'
-                        and list(words)==g.tokens(text) and low[cut] in {'is','are'}
+                        and g._owns_source(words,text,getattr(trial,'_decode_owned_span',None)) and low[cut] in {'is','are'}
                         and low[cut+1:cut+2] in (['a'],['an'])
                         and g.nominal_boundary(words[cut+1:],open_label=True)
                         and not any(getattr(trial,k,False) for k in ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))):
@@ -3476,7 +4303,9 @@ class Grounder:
         from .grounding import select_interpretation
         # A constructor can explicitly own one child span. Its alternatives
         # retain that span, rather than claiming to describe the whole source.
-        owned=bool(words) and tuple(words)==getattr(self.w,'_decode_clause_owner',None)
+        span=getattr(self.w,'_decode_owned_span',None)
+        owned=bool(words) and (tuple(words)==getattr(self.w,'_decode_clause_owner',None)
+                               or self._owns_source(words,text,span))
         surface=text
         if owned:
             surface=(words[0].source[words[0].start:words[-1].end]
@@ -3484,6 +4313,6 @@ class Grounder:
                      else ' '.join(words))
         return select_interpretation(self.w,successes,errors,
             missing='unknown_finite_predicate',ambiguous='clause_meaning_ambiguous',source_text=None if query else surface,
-            retain_clause=not query and (owned or list(words)==self.tokens(text) and not any(getattr(self.w,k,False) for k in
+            retain_clause=not query and (owned or self._owns_source(words,text,span) and not any(getattr(self.w,k,False) for k in
                 ('descriptive_scope','instructional_scope','functional_scope','inquiry_scope','conditional_participants'))))
 

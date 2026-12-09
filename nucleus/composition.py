@@ -5,13 +5,17 @@ from copy import deepcopy
 from datetime import date
 import json
 import re
-from .model import Atom,Form,Ref,Var,Number,atom,encode as encode_meaning
+from .model import Atom,Form,Ref,Var,Number,atom,decode,encode as encode_meaning
 from .world import Gap
 from .situations import LINKS,qualified,selection
 from .reasoning import semantic_key
 from .decoding_trace import traced
 
 ANSWER='\0answer'
+# A modal facet (how or where) is fully specified by its first few cuts. Each
+# option can fork a world and run a complete clause decode, so the option list
+# is bounded and its exhaustion is reported rather than hidden.
+HOW_MODAL_OPTION_LIMIT=4
 MONTHS={m:i for i,m in enumerate('january february march april may june july august september october november december'.split(),1)}
 
 def date_term(words):
@@ -408,6 +412,98 @@ def independent_child(words,*,allow_definite=False):
     return bool(words) and not any(w.lower() in dependent for w in words)
 
 
+def definite_guard_binders(g,words,text,depth):
+    """A definite guard participant is a bound description, not a witness.
+
+    Only the clause-initial definite nominal before the guard's first finite
+    predicate is proposed. Its domain is decoded as a concept without creating
+    an entity; a failed or non-kind domain leaves the ordinary open operand
+    instead of inventing a type. The caller owns the returned binder.
+    """
+    low=[w.lower() for w in words]
+    start=1 if low and low[0] in g.w.seed.get('epistemic_adverbs',{}) else 0
+    if low[start:start+1]!=['the']:return []
+    finite=(set(g.w.forms)|set(g.w.seed.get('modal_forms',{}))
+            |{'is','are','was','were','has','have','had','not'})
+    cut=next((i for i in range(start+1,len(low)) if low[i] in finite),len(low))
+    span=words[start:cut]
+    if len(span)<2:return []
+    trial=g.w.fork();gg=type(g)(trial)
+    try:domain=gg.np(span[1:],text,as_kind=True,concept=True,
+                     allow_new=False,allow_label=True)
+    except Gap:return []
+    if not isinstance(domain,Ref) or domain.sort!='kind':return []
+    from .grounding import digest
+    variable=Var('@conditional:'+digest(
+        [g.w.input_id,depth,[str(w) for w in span]])[:16],'entity')
+    return [(variable,domain)]
+
+
+def embedded_interrogative(g,words,cut,text,depth):
+    """Keep an ``if`` complement inside a person-subject modal predicate.
+
+    ``know if``, ``check if`` and an open ``wonder if`` describe an
+    interrogative object. They are not a matrix plus an independent condition,
+    so the conditional constructor must not hoist them into ``if(X, Y)``. The
+    question operand remains owned by an open matrix wrapper; no answer,
+    witness or fact is produced.
+    """
+    prefix=words[:cut-1] if words[cut-1]==',' else words[:cut]
+    if len(prefix)<2:return None
+    trial=g.w.fork();gg=type(g)(trial)
+    try:matrix,mo=gg.clause(prefix,text,False)
+    except Gap:return None
+    if mo or not isinstance(matrix,Atom):return None
+    owner=controlled_subject(matrix)
+    if (not isinstance(owner,Ref) or trial.compatibility(owner,'person') is not True):
+        return None
+    fields=dict(matrix.roles)
+    if matrix.predicate=='unresolved_action':
+        surface=str(fields.get('surface',''))
+    elif (matrix.predicate=='unresolved_fragment'
+          and str(fields.get('reason','')).startswith('predicate_open:missing_operand')):
+        surface=str(fields.get('surface',''))
+    else:return None
+    # The verb must be the last thing before IF: an explicit object already
+    # owns the complement and the ordinary conditional reading applies.
+    if surface.split()[-1:]!=[prefix[-1].lower()]:return None
+    def decode_question(tokens,owner):
+        return (compose(gg,tokens,text,depth=depth+1,anchor=owner)
+                or gg.clause(tokens,text,False))
+    tail=words[cut+1:]
+    condition,_=scoped_child(gg,decode_question,tail,None,'interrogative',no_witness=True)
+    g.w.__dict__.update(trial.__dict__)
+    from .reading import open_attachment
+    return open_attachment(owner,words,'embedded_interrogative_scope',
+                           content=Form('question',(condition,)),operand=matrix),False
+
+
+def directive_consequence(g,words,text):
+    """Read an imperative consequent through the existing request scope.
+
+    The enclosing conditional keeps the guard; the directive's own operand
+    names only the requested action and its explicit participants. Bound guard
+    participants are not exported into that operand, and no effect, witness or
+    occurrence follows from a request.
+    """
+    trial=g.w.fork()
+    fields=('conditional_participants','_conditional_reference_scope',
+            'instructional_scope')
+    prior={key:(key in trial.__dict__,trial.__dict__.get(key)) for key in fields}
+    trial.__dict__.pop('conditional_participants',None)
+    trial.__dict__.pop('_conditional_reference_scope',None)
+    trial.instructional_scope=True
+    try:node=type(g)(trial).instruction(words,text)
+    except Gap:node=None
+    finally:
+        for key,(present,value) in prior.items():
+            if present:trial.__dict__[key]=value
+            else:trial.__dict__.pop(key,None)
+    if node is None:return None
+    g.w.__dict__.update(trial.__dict__)
+    return node,False
+
+
 def standalone_quotation(words):
     """One balanced whole-source quote owns its existing token span."""
     from .decoding_trace import quotation_regions,quotation_mark,QUOTATION_PAIRS
@@ -564,6 +660,16 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
             body,_=construct_scoped_operand(g.w,quoted,parser,None,'quoted_content')
             quotation_receipt(g.w,body,[quoted])
             return atom('quotation',content=body),False
+    # An explicit propositional denial owns its complete THAT complement. The
+    # embedded clause keeps its own binders and occurrence; only its truth is
+    # denied. This is the ordinary native negation operator, not a fact.
+    if not query and anchor is None and not g.w.chronological and getattr(g.w,'active_reading',False):
+        for prefix in (['it','is','not','true','that'],
+                       ['it','is','not','the','case','that'],
+                       ['it','is','false','that']):
+            if low[:len(prefix)]==prefix and len(words)>len(prefix):
+                body,occurrence=scoped_child(g,decode,words[len(prefix):],None,'negated_content')
+                return Form('not',(Form('past',(body,)) if occurrence else body,)),False
     # Fronted methods use the same native controller and binder checks as
     # postposed methods. Their original token spans are never reordered.
     if not query and anchor is None and not g.w.chronological and low[0]=='using' and ',' in low:
@@ -691,10 +797,20 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 if quoted:
                     single=parser
                     parser=lambda tokens,_: quoted_sequence(gg,tokens,text,single)
-                if getattr(trial,'active_reading',False):
-                    from .grounding import construct_scoped_operand
-                    body,completed=construct_scoped_operand(trial,tail,parser,actor,'attributed_content')
-                else:body,completed=scoped_child(gg,parser,tail,actor,'attributed_content',no_witness=True)
+                # Attributed or quoted content has its own participants. A
+                # generic antecedent from the enclosing clause must not own a
+                # pronoun inside this content.
+                prior_antecedents=getattr(trial,'generic_antecedents',None)
+                had_antecedents='generic_antecedents' in trial.__dict__
+                trial.__dict__.pop('generic_antecedents',None)
+                try:
+                    if getattr(trial,'active_reading',False):
+                        from .grounding import construct_scoped_operand
+                        body,completed=construct_scoped_operand(trial,tail,parser,actor,'attributed_content')
+                    else:body,completed=scoped_child(gg,parser,tail,actor,'attributed_content',no_witness=True)
+                finally:
+                    if had_antecedents:trial.generic_antecedents=prior_antecedents
+                    else:trial.__dict__.pop('generic_antecedents',None)
                 if completed:body=Form('past',(body,))
                 trial.speaker,trial.addressee=outer_speaker,outer_addressee
                 if quoted:quotation_receipt(trial,body,plan['groups'])
@@ -871,11 +987,17 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
         temporal_as=not g.w.chronological and low[0]=='as'
         if temporal_as:connectors['as']='while'
         level=0;positions=[];commas=[]
+        from .decoding_trace import quotation_regions
+        regions=quotation_regions(words)
+        def quoted(index):
+            # An unbalanced quote is not an owned boundary: leave the whole
+            # source to the ordinary quotation path instead of splitting it.
+            return regions is None or any(start<index<end for start,end in regions)
         for i,token in enumerate(low):
             if token=='(':level+=1
             elif token==')':level-=1
             elif level==0:
-                if token in connectors:positions.append(i)
+                if token in connectors and not quoted(i):positions.append(i)
                 if token==',':commas.append(i)
         if positions:
             # Relative and reduced-purpose clauses own their own connectives.
@@ -891,10 +1013,23 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 description=nominal_function(g,words,text,child)
                 if description is not None:return description
             i=positions[0];op=connectors[low[i]]
+            if i>0 and op=='if' and not g.w.chronological and getattr(g.w,'active_reading',False):
+                try:embedded=embedded_interrogative(g,words,i,text,depth)
+                except Gap:embedded=None
+                if embedded is not None:return embedded
             prior_entities=set(g.w.entities)
             conditional_member=None;member_before=None;conditional_binders=[];conditional_scope=False
             def owned_conditional(node):
+                from .reasoning import free_vars
                 binders=([(conditional_member,Ref('entity','kind'))] if conditional_member is not None else [])+conditional_binders
+                # Keep only binders the decoded condition actually uses. A
+                # proposed definite domain that never entered the meaning is
+                # not an owner.
+                used=(free_vars(node.args[0])
+                      if isinstance(node,Form) and node.op=='if' and len(node.args)==2
+                      else free_vars(node))
+                binders=[(variable,domain) for variable,domain in binders
+                         if variable in used]
                 if not binders:return node,False
                 from .reading import accept_bound_description
                 owners=getattr(g.w,'_conditional_operand_owners',None)
@@ -904,10 +1039,18 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 # The indefinite is a variable of this conditional, not an
                 # entity, a category named "something", or later discourse.
                 trial=g.w.fork()
+                caller=g.w.fork()
                 g.w.__dict__.clear();g.w.__dict__.update(member_before.__dict__)
-                for variable,domain in reversed(binders):node=Form('forall',(node,),variable,domain)
-                enclosing=tuple(v for v in getattr(member_before,'conditional_participants',()) if isinstance(v,Var))
-                return accept_bound_description(g,trial,node,outer_bound=enclosing)
+                accepted=False
+                try:
+                    for variable,domain in reversed(binders):node=Form('forall',(node,),variable,domain)
+                    enclosing=tuple(v for v in getattr(member_before,'conditional_participants',()) if isinstance(v,Var))
+                    result=accept_bound_description(g,trial,node,outer_bound=enclosing)
+                    accepted=True
+                    return result
+                finally:
+                    if not accepted:
+                        g.w.__dict__.clear();g.w.__dict__.update(caller.__dict__)
             owned_postposed=(i>0 and op=='if' and not g.w.chronological
                              and getattr(g.w,'active_reading',False)
                              and not getattr(g.w,'instructional_scope',False))
@@ -924,264 +1067,295 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 conditional_scope=(op=='if' and not g.w.chronological and getattr(g.w,'active_reading',False)
                         and not getattr(g.w,'instructional_scope',False))
                 condition_before=g.w.fork() if conditional_scope else None
+                guard_binders=(definite_guard_binders(g,condition_words,text,depth)
+                               if conditional_scope else [])
                 if conditional_scope and (condition_words[:1] and condition_words[0].lower()=='something'
+                        or guard_binders
                         or any(isinstance(v,Var) for v in getattr(g.w,'conditional_participants',()))):
                     member_before=g.w.fork()
-                if (op=='if' and not g.w.chronological and getattr(g.w,'active_reading',False)
-                        and not getattr(g.w,'instructional_scope',False)
-                        and condition_words and condition_words[0].lower()=='something'):
-                    from .grounding import digest
-                    conditional_member=Var('@conditional:'+digest(
-                        [g.w.input_id,depth,[str(w) for w in condition_words]])[:16],'any')
-                if op=='if' and getattr(g.w,'instructional_scope',False) and main_words[:1] and main_words[0].lower()=='then':main_words=main_words[1:]
-                previous=g.w.__dict__.get('descriptive_scope');had='descriptive_scope' in g.w.__dict__
-                generic_you=(not g.w.chronological and low[0] in {'when','while','as'} and g.w.speaker is None and g.w.addressee is None and condition_words[:1] and condition_words[0].lower()=='you' and main_words[:1] and main_words[0].lower()=='you')
-                # Exploratory descriptive reading: temporal scope has its own
-                # local participants, independent of a causal/conditional rule.
-                open_temporal=(not g.w.chronological and getattr(g.w,'_decode_scoped_operations',False)
-                               and low[0] in {'when','while'})
-                generic_temporal=temporal_as or generic_you or open_temporal
-                old_generic=g.w.__dict__.get('generic_addressee');had_generic='generic_addressee' in g.w.__dict__
-                generic_rule=(op in {'if','unless'} and not g.w.chronological and not prior_entities
-                              and not getattr(g.w,'instructional_scope',False) and g.w.speaker is None and g.w.addressee is None)
-                prior_rule=g.w.__dict__.get('generic_condition_scope');had_rule='generic_condition_scope' in g.w.__dict__
-                if generic_temporal or generic_rule:g.w.descriptive_scope=True
-                if generic_rule:g.w.generic_condition_scope=True
-                if generic_you:g.w.generic_addressee=True
+                guard_participants_before=('conditional_participants' in g.w.__dict__,g.w.__dict__.get('conditional_participants'))
+                guard_domains_before=('_conditional_participant_domains' in g.w.__dict__,g.w.__dict__.get('_conditional_participant_domains'))
                 try:
-                    # Cataphora: the explicitly named matrix subject is a
-                    # local candidate, not the prior sentence's recency focus.
-                    if generic_temporal and condition_words and condition_words[0].lower()=='it':
-                        main,mo=scoped_child(g,decode,main_words,anchor,'matrix',no_witness=True)
-                        controller=controlled_subject(main)
-                        if isinstance(controller,Ref) and controller.sort=='kind' and g.w.compatibility(controller,'person') is not True:
-                            old=g.w.bound_refs.get('\0local_subject');g.w.bound_refs['\0local_subject']=controller
-                            try:
-                                condition,co=scoped_child(g,decode,['\0local_subject']+condition_words[1:],None,'temporal_condition',no_witness=True)
-                                if open_temporal and isinstance(condition,Atom) and controller in dict(condition.roles).values():
-                                    g.w.interpretation_refs.append('conditional_participant:'+controller.name)
-                            finally:
-                                if old is None:g.w.bound_refs.pop('\0local_subject',None)
-                                else:g.w.bound_refs['\0local_subject']=old
-                        else:
-                            from .reading import partial
-                            condition,co=partial(None,condition_words,'temporal_antecedent_unresolved')
-                    else:
-                        prior_child=g.w.__dict__.get('_decode_clause_owner')
-                        prior_scope=g.w.__dict__.get('_conditional_participant_scope')
-                        prior_member=dict(g.w.bound_refs) if conditional_member is not None else None
-                        if conditional_member is not None:
-                            g.w.bound_refs[condition_words[0]]=conditional_member
-                        if op=='if' and getattr(g.w,'active_reading',False):
-                            g.w._decode_clause_owner=tuple(condition_words)
-                            if (member_before is not None and (conditional_member is not None
-                                    or any(isinstance(v,Var) for v in getattr(g.w,'conditional_participants',())))):
-                                g.w._conditional_participant_scope=('guard',depth,tuple(map(str,condition_words)))
+                    if guard_binders:
+                        # The definite guard participant is a binder/domain, so the
+                        # condition can name it without introducing a witness.
+                        g.w.conditional_participants=tuple(v for v,_ in guard_binders)
+                        g.w._conditional_participant_domains={v:d for v,d in guard_binders}
+                        conditional_binders.extend(guard_binders)
+                    if (op=='if' and not g.w.chronological and getattr(g.w,'active_reading',False)
+                            and not getattr(g.w,'instructional_scope',False)
+                            and condition_words and condition_words[0].lower()=='something'):
+                        from .grounding import digest
+                        conditional_member=Var('@conditional:'+digest(
+                            [g.w.input_id,depth,[str(w) for w in condition_words]])[:16],'any')
+                    if op=='if' and getattr(g.w,'instructional_scope',False) and main_words[:1] and main_words[0].lower()=='then':main_words=main_words[1:]
+                    previous=g.w.__dict__.get('descriptive_scope');had='descriptive_scope' in g.w.__dict__
+                    generic_you=(not g.w.chronological and low[0] in {'when','while','as'} and g.w.speaker is None and g.w.addressee is None and condition_words[:1] and condition_words[0].lower()=='you' and main_words[:1] and main_words[0].lower()=='you')
+                    # Exploratory descriptive reading: temporal scope has its own
+                    # local participants, independent of a causal/conditional rule.
+                    open_temporal=(not g.w.chronological and getattr(g.w,'_decode_scoped_operations',False)
+                                   and low[0] in {'when','while'})
+                    generic_temporal=temporal_as or generic_you or open_temporal
+                    old_generic=g.w.__dict__.get('generic_addressee');had_generic='generic_addressee' in g.w.__dict__
+                    generic_rule=(op in {'if','unless'} and not g.w.chronological and not prior_entities
+                                  and not getattr(g.w,'instructional_scope',False) and g.w.speaker is None and g.w.addressee is None)
+                    prior_rule=g.w.__dict__.get('generic_condition_scope');had_rule='generic_condition_scope' in g.w.__dict__
+                    if generic_temporal or generic_rule:g.w.descriptive_scope=True
+                    if generic_rule:g.w.generic_condition_scope=True
+                    if generic_you:g.w.generic_addressee=True
+                    try:
+                        # Cataphora: the explicitly named matrix subject is a
+                        # local candidate, not the prior sentence's recency focus.
+                        if generic_temporal and condition_words and condition_words[0].lower()=='it':
+                            main,mo=scoped_child(g,decode,main_words,anchor,'matrix',no_witness=True)
+                            controller=controlled_subject(main)
+                            if isinstance(controller,Ref) and controller.sort=='kind' and g.w.compatibility(controller,'person') is not True:
+                                old=g.w.bound_refs.get('\0local_subject');g.w.bound_refs['\0local_subject']=controller
+                                try:
+                                    condition,co=scoped_child(g,decode,['\0local_subject']+condition_words[1:],None,'temporal_condition',no_witness=True)
+                                    if open_temporal and isinstance(condition,Atom) and controller in dict(condition.roles).values():
+                                        g.w.interpretation_refs.append('conditional_participant:'+controller.name)
+                                finally:
+                                    if old is None:g.w.bound_refs.pop('\0local_subject',None)
+                                    else:g.w.bound_refs['\0local_subject']=old
                             else:
-                                # A generic kind-level operational antecedent
-                                # keeps its existing contract. An enclosing
-                                # consequent cannot lend it existential scope.
-                                g.w.__dict__.pop('_conditional_participant_scope',None)
-                        try:
-                            condition,co=scoped_child(g,decode,condition_words,None,'condition',
-                                                      no_witness=generic_temporal or conditional_scope)
-                        finally:
-                            if prior_member is not None:g.w.bound_refs=prior_member
-                            if prior_child is None:g.w.__dict__.pop('_decode_clause_owner',None)
-                            else:g.w._decode_clause_owner=prior_child
-                            if prior_scope is None:g.w.__dict__.pop('_conditional_participant_scope',None)
-                            else:g.w._conditional_participant_scope=prior_scope
-                        # Positive native argument binders are available to
-                        # this implication's consequent. Negative and modal
-                        # scopes retain their existential inside that scope.
-                        # Each domain remains explicit; no witness is chosen.
-                        if (member_before is None and condition_before is not None and not co
-                                and isinstance(condition,Form) and condition.op=='exists'
-                                and isinstance(condition.var,Var)
-                                and condition.var.name.startswith('@argument:')):
-                            # Separately introduced positive arguments belong
-                            # to this condition even without a prior untyped
-                            # member. They are not new matrix witnesses or
-                            # equal-named kind labels.
-                            member_before=condition_before
-                        while (member_before is not None and not co and isinstance(condition,Form)
-                                and condition.op=='exists' and isinstance(condition.var,Var)
-                                and condition.var.name.startswith('@argument:')):
-                            conditional_binders.append((condition.var,condition.domain))
-                            condition=condition.args[0]
-                        def consequence(condition,co):
-                            # An open action exposes participant identities locally.
-                            # Only explicit references may bind its consequence;
-                            # another indefinite noun is not the same participant.
-                            local=()
-                            if (op=='if' or open_temporal) and not co and not g.w.chronological and isinstance(condition,Atom) and (condition.predicate=='unresolved_action' or condition.predicate in seed['frames'] or getattr(g.w,'_decode_scoped_operations',False) and condition.predicate=='unresolved_property'):
-                                # Known and open actions share the same local participant scope.
-                                # Scalar arguments stay in the exact condition,
-                                # but are not discourse participants. Requiring
-                                # them to be entities erased every other local
-                                # owner and prevented ordinary value-bearing
-                                # descriptions from teaching a conditional.
-                                values=tuple(v for k,v in condition.roles if k!='surface'
-                                             and k not in seed['frames'].get(condition.predicate,{}).get('constant_roles',{})
-                                             and not isinstance(v,Number))
-                                bound_members={v for v,_ in conditional_binders}|({conditional_member} if conditional_member is not None else set())
-                                if (all(isinstance(v,Ref) and v.sort=='kind' or v in bound_members for v in values)
-                                        and len(set(values))==len(values)):local=values
-                            if (op=='if' and not co and not local and not g.w.chronological
-                                    and getattr(g.w,'active_reading',False)):
-                                # All competing bearers remain local; neither
-                                # negation nor modality asserts its guarded body.
-                                bearers=property_condition_bearers(condition)
-                                if bearers and all(isinstance(v,Ref) and v.sort=='kind'
-                                        or conditional_member is not None and v==conditional_member for v in bearers):
-                                    local=tuple(sorted(bearers,key=repr))
-                            if op=='if' and not co and not local and not g.w.chronological and getattr(g.w,'active_reading',False):
-                                from .concepts import guarded_action_view
-                                view=guarded_action_view(condition)
-                                if view is not None and view['context_guard'] is not None:
-                                    # Keep every explicit participant available
-                                    # to the existing ambiguity checks. A BY
-                                    # operand competes as a referent without
-                                    # becoming an agent of the unknown action.
-                                    body=condition
-                                    while isinstance(body,Atom) and body.predicate=='unresolved_fragment':
-                                        body=dict(body.roles)['content']
-                                    values=[]
-                                    for role,value in dict(body.roles).items():
-                                        if role=='surface':continue
-                                        if role=='attachment' and isinstance(value,Atom) and value.predicate=='marked_argument':
-                                            value=dict(value.roles)['value']
-                                        values.append(value)
-                                    values=tuple(values)
-                                    if (all(isinstance(v,Atom) or isinstance(v,Ref) and v.sort=='kind' for v in values)
-                                            and len(set(values))==len(values)):local=values
-                            if op=='if' and not co and getattr(g.w,'instructional_scope',False):
-                                local=tuple(sorted(set(local)|instructional_participants(g.w,condition),key=repr))
-                            hidden_arguments=conditional_scope and scoped_condition_arguments(condition)
-                            if hidden_arguments and not local:
-                                # A modal/negative argument stays under its
-                                # binder. The separately owned controller can
-                                # still be referenced; the hidden member cannot
-                                # become a kind constant or borrow old focus.
-                                controller=controlled_subject(condition)
-                                if isinstance(controller,Ref) and controller.sort=='kind' or controller==conditional_member and controller is not None:
-                                    local=(controller,)
-                            prior=g.w.__dict__.get('conditional_participants');had_local='conditional_participants' in g.w.__dict__
-                            if local or conditional_member is not None or conditional_binders or hidden_arguments:g.w.conditional_participants=local
-                            prior_reference_scope=g.w.__dict__.get('_conditional_reference_scope')
-                            if conditional_member is not None or conditional_binders or hidden_arguments:g.w._conditional_reference_scope=True
-                            prior_generic_scope=g.w.__dict__.get('generic_condition_scope');had_generic_scope='generic_condition_scope' in g.w.__dict__
-                            if hidden_arguments:g.w.generic_condition_scope=False
-                            prior_domains=g.w.__dict__.get('_conditional_participant_domains')
-                            g.w._conditional_participant_domains={**(prior_domains or {}),**dict(conditional_binders)}
+                                from .reading import partial
+                                condition,co=partial(None,condition_words,'temporal_antecedent_unresolved')
+                        else:
+                            prior_child=g.w.__dict__.get('_decode_clause_owner')
                             prior_scope=g.w.__dict__.get('_conditional_participant_scope')
-                            if conditional_scope:
-                                g.w._conditional_participant_scope=('result',depth,tuple(map(str,condition_words)))
-                            # An explicitly retained controller is a source-local
-                            # possessive candidate, even while the predicate and
-                            # its quantity-bearing operand are unresolved.
-                            prior_owner=g.w.__dict__.get('native_operand_owner');had_owner='native_operand_owner' in g.w.__dict__
-                            prior_candidates=g.w.__dict__.get('native_operand_candidates');had_candidates='native_operand_candidates' in g.w.__dict__
-                            if getattr(g.w,'active_reading',False) and not g.w.chronological and main_words and main_words[0].lower()=='its':
-                                controller=controlled_subject(condition)
-                                if controller is not None:
-                                    g.w.native_operand_owner=controller
-                                    # Keep other direct source participants as
-                                    # alternatives, not just the preferred subject.
-                                    # Numbers, predicates and embedded propositions
-                                    # are not new candidate individuals.
-                                    body=condition
-                                    while isinstance(body,Atom) and body.predicate=='qualified':body=dict(body.roles)['content']
-                                    from .grounding import conceptual_operand
-                                    from .transitions import role_types
-                                    roles=dict(body.roles) if isinstance(body,Atom) else {}
-                                    spec=seed['frames'].get(body.predicate,{}) if isinstance(body,Atom) else {}
-                                    types=role_types(spec) if spec else {}
-                                    candidates=[v for k,v in roles.items() if k not in spec.get('constant_roles',{})
-                                                and k not in spec.get('category_roles',{}) and types.get(k,'entity')!='meaning'
-                                                and (isinstance(v,Ref) and v.sort in {'kind','entity'} or isinstance(v,Atom) and conceptual_operand(g.w,v))]
-                                    g.w.native_operand_candidates=tuple(dict.fromkeys((controller,*candidates)))
-                            prior_operands=g.w.__dict__.get('_conditional_operand_owners')
-                            if op=='if' and local:g.w._conditional_operand_owners=[]
+                            prior_member=dict(g.w.bound_refs) if conditional_member is not None else None
+                            if conditional_member is not None:
+                                g.w.bound_refs[condition_words[0]]=conditional_member
+                            if op=='if' and getattr(g.w,'active_reading',False):
+                                g.w._decode_clause_owner=tuple(condition_words)
+                                if (member_before is not None and (conditional_member is not None
+                                        or any(isinstance(v,Var) for v in getattr(g.w,'conditional_participants',())))):
+                                    g.w._conditional_participant_scope=('guard',depth,tuple(map(str,condition_words)))
+                                else:
+                                    # A generic kind-level operational antecedent
+                                    # keeps its existing contract. An enclosing
+                                    # consequent cannot lend it existential scope.
+                                    g.w.__dict__.pop('_conditional_participant_scope',None)
                             try:
-                                main,mo=scoped_child(g,decode,main_words,anchor,'matrix',
-                                                    no_witness=generic_temporal or conditional_scope or bool(local))
-                                if op=='if' and local and not mo:
-                                    from .concepts import record_conditional_operands,_ConditionalOperand
-                                    record_conditional_operands(g.w,condition,main,g.w._conditional_operand_owners)
-                                    if prior_operands is not None:
-                                        # Inner guard occurrences establish their
-                                        # own scope. Carry exact outer lineage
-                                        # into bound inner result occurrences;
-                                        # a fresh inner result remains fresh.
-                                        lineage={}
-                                        for participant in local:
-                                            if not isinstance(participant,Ref) or participant.sort!='kind':continue
-                                            mode=next((mode for value,mode in reversed(prior_operands)
-                                                       if value is participant),'open')
-                                            if mode=='fresh':mode='constant'
-                                            lineage[participant]=mode
-                                            prior_operands.append(_ConditionalOperand((participant,mode)))
-                                        for value,mode in g.w._conditional_operand_owners:
-                                            inherited=lineage.get(value,'open') if mode=='bound' else mode
-                                            prior_operands.append(_ConditionalOperand((value,inherited)))
+                                condition,co=scoped_child(g,decode,condition_words,None,'condition',
+                                                          no_witness=generic_temporal or conditional_scope)
                             finally:
-                                if prior_operands is None:g.w.__dict__.pop('_conditional_operand_owners',None)
-                                else:g.w._conditional_operand_owners=prior_operands
-                                if had_local:g.w.conditional_participants=prior
-                                else:g.w.__dict__.pop('conditional_participants',None)
-                                if prior_reference_scope is None:g.w.__dict__.pop('_conditional_reference_scope',None)
-                                else:g.w._conditional_reference_scope=prior_reference_scope
-                                if had_generic_scope:g.w.generic_condition_scope=prior_generic_scope
-                                else:g.w.__dict__.pop('generic_condition_scope',None)
-                                if prior_domains is None:g.w.__dict__.pop('_conditional_participant_domains',None)
-                                else:g.w._conditional_participant_domains=prior_domains
+                                if prior_member is not None:g.w.bound_refs=prior_member
+                                if prior_child is None:g.w.__dict__.pop('_decode_clause_owner',None)
+                                else:g.w._decode_clause_owner=prior_child
                                 if prior_scope is None:g.w.__dict__.pop('_conditional_participant_scope',None)
                                 else:g.w._conditional_participant_scope=prior_scope
-                                if had_owner:g.w.native_operand_owner=prior_owner
-                                else:g.w.__dict__.pop('native_operand_owner',None)
-                                if had_candidates:g.w.native_operand_candidates=prior_candidates
-                                else:g.w.__dict__.pop('native_operand_candidates',None)
-                            return main,mo
-                        choices=(g.w.active_attention._interpretation_candidates(condition)
-                                 if op=='if' and not co and getattr(g.w,'active_reading',False) else ())
-                        if choices:
-                            # Each guard owns its own consequence binding. Keep
-                            # complete IF alternatives; a shared ambiguous guard
-                            # cannot provide one unqualified set of participants.
-                            before=g.w.fork();branches=[];refs=list(before.interpretation_refs)
-                            try:
-                                for _,guard in choices:
-                                    g.w.__dict__.clear();g.w.__dict__.update(before.fork().__dict__)
-                                    main,mo=consequence(guard,False)
-                                    if (g.w.entities!=before.entities or g.w.claims!=before.claims
-                                            or g.w.history!=before.history or g.w.events!=before.events
-                                            or g.w.seed!=before.seed):
-                                        raise Gap('conditional_branch_effect_unresolved')
-                                    branches.append(Form('if',(guard,Form('past',(main,)) if mo else main)))
-                                    refs.extend(g.w.interpretation_refs)
-                            finally:
-                                g.w.__dict__.clear();g.w.__dict__.update(before.__dict__)
-                            # Root-bound receipts distinguish the separately
-                            # constructed consequences without exporting trials.
-                            g.w.interpretation_refs=list(dict.fromkeys(refs))
-                            surface=(words[0].source[words[0].start:words[-1].end]
-                                     if all(hasattr(w,'source') and w.source==words[0].source for w in words)
-                                     else ' '.join(words))
-                            return owned_conditional(atom('unresolved_fragment',surface=surface,
-                                        reason='interpretation_alternatives',content=Form('or',tuple(branches))))
-                        main,mo=consequence(condition,co)
+                            # Positive native argument binders are available to
+                            # this implication's consequent. Negative and modal
+                            # scopes retain their existential inside that scope.
+                            # Each domain remains explicit; no witness is chosen.
+                            if (member_before is None and condition_before is not None and not co
+                                    and isinstance(condition,Form) and condition.op=='exists'
+                                    and isinstance(condition.var,Var)
+                                    and condition.var.name.startswith('@argument:')):
+                                # Separately introduced positive arguments belong
+                                # to this condition even without a prior untyped
+                                # member. They are not new matrix witnesses or
+                                # equal-named kind labels.
+                                member_before=condition_before
+                            while (member_before is not None and not co and isinstance(condition,Form)
+                                    and condition.op=='exists' and isinstance(condition.var,Var)
+                                    and condition.var.name.startswith('@argument:')):
+                                conditional_binders.append((condition.var,condition.domain))
+                                condition=condition.args[0]
+                            def consequence(condition,co):
+                                # An open action exposes participant identities locally.
+                                # Only explicit references may bind its consequence;
+                                # another indefinite noun is not the same participant.
+                                local=()
+                                bound_members={v for v,_ in conditional_binders}|({conditional_member} if conditional_member is not None else set())
+                                if (op=='if' or open_temporal) and not co and not g.w.chronological and isinstance(condition,Atom) and (condition.predicate=='unresolved_action' or condition.predicate in seed['frames'] or getattr(g.w,'_decode_scoped_operations',False) and condition.predicate=='unresolved_property'):
+                                    # Known and open actions share the same local participant scope.
+                                    # Scalar arguments stay in the exact condition,
+                                    # but are not discourse participants. Requiring
+                                    # them to be entities erased every other local
+                                    # owner and prevented ordinary value-bearing
+                                    # descriptions from teaching a conditional.
+                                    values=tuple(v for k,v in condition.roles if k!='surface'
+                                                 and k not in seed['frames'].get(condition.predicate,{}).get('constant_roles',{})
+                                                 and not isinstance(v,Number))
+                                    if (all(isinstance(v,Ref) and v.sort=='kind' or v in bound_members for v in values)
+                                            and len(set(values))==len(values)):local=values
+                                if (op=='if' and not co and not local and not g.w.chronological
+                                        and getattr(g.w,'active_reading',False)):
+                                    # All competing bearers remain local; neither
+                                    # negation nor modality asserts its guarded body.
+                                    bearers=property_condition_bearers(condition)
+                                    if bearers and all(isinstance(v,Ref) and v.sort=='kind'
+                                            or v in bound_members for v in bearers):
+                                        local=tuple(sorted(bearers,key=repr))
+                                if op=='if' and not co and not local and not g.w.chronological and getattr(g.w,'active_reading',False):
+                                    from .concepts import guarded_action_view
+                                    view=guarded_action_view(condition)
+                                    if view is not None and view['context_guard'] is not None:
+                                        # Keep every explicit participant available
+                                        # to the existing ambiguity checks. A BY
+                                        # operand competes as a referent without
+                                        # becoming an agent of the unknown action.
+                                        body=condition
+                                        while isinstance(body,Atom) and body.predicate=='unresolved_fragment':
+                                            body=dict(body.roles)['content']
+                                        values=[]
+                                        for role,value in dict(body.roles).items():
+                                            if role=='surface':continue
+                                            if role=='attachment' and isinstance(value,Atom) and value.predicate=='marked_argument':
+                                                value=dict(value.roles)['value']
+                                            values.append(value)
+                                        values=tuple(values)
+                                        if (all(isinstance(v,Atom) or isinstance(v,Ref) and v.sort=='kind' for v in values)
+                                                and len(set(values))==len(values)):local=values
+                                if op=='if' and not co and getattr(g.w,'instructional_scope',False):
+                                    local=tuple(sorted(set(local)|instructional_participants(g.w,condition),key=repr))
+                                hidden_arguments=conditional_scope and scoped_condition_arguments(condition)
+                                if hidden_arguments and not local:
+                                    # A modal/negative argument stays under its
+                                    # binder. The separately owned controller can
+                                    # still be referenced; the hidden member cannot
+                                    # become a kind constant or borrow old focus.
+                                    controller=controlled_subject(condition)
+                                    if isinstance(controller,Ref) and controller.sort=='kind' or controller==conditional_member and controller is not None:
+                                        local=(controller,)
+                                prior=g.w.__dict__.get('conditional_participants');had_local='conditional_participants' in g.w.__dict__
+                                if local or conditional_member is not None or conditional_binders or hidden_arguments:
+                                    # Every owned binder is available to the consequent,
+                                    # not only the participants discovered in the guard
+                                    # surface. Otherwise a bound guard domain is lost
+                                    # exactly when its nominal is not repeated.
+                                    g.w.conditional_participants=tuple(dict.fromkeys(
+                                        (*local,*(v for v,_ in conditional_binders),
+                                         *((conditional_member,) if conditional_member is not None else ()))))
+                                prior_reference_scope=g.w.__dict__.get('_conditional_reference_scope')
+                                if conditional_member is not None or conditional_binders or hidden_arguments:g.w._conditional_reference_scope=True
+                                prior_generic_scope=g.w.__dict__.get('generic_condition_scope');had_generic_scope='generic_condition_scope' in g.w.__dict__
+                                if hidden_arguments:g.w.generic_condition_scope=False
+                                prior_domains=g.w.__dict__.get('_conditional_participant_domains')
+                                g.w._conditional_participant_domains={**(prior_domains or {}),**dict(conditional_binders)}
+                                prior_scope=g.w.__dict__.get('_conditional_participant_scope')
+                                if conditional_scope:
+                                    g.w._conditional_participant_scope=('result',depth,tuple(map(str,condition_words)))
+                                # An explicitly retained controller is a source-local
+                                # possessive candidate, even while the predicate and
+                                # its quantity-bearing operand are unresolved.
+                                prior_owner=g.w.__dict__.get('native_operand_owner');had_owner='native_operand_owner' in g.w.__dict__
+                                prior_candidates=g.w.__dict__.get('native_operand_candidates');had_candidates='native_operand_candidates' in g.w.__dict__
+                                if getattr(g.w,'active_reading',False) and not g.w.chronological and main_words and main_words[0].lower()=='its':
+                                    controller=controlled_subject(condition)
+                                    if controller is not None:
+                                        g.w.native_operand_owner=controller
+                                        # Keep other direct source participants as
+                                        # alternatives, not just the preferred subject.
+                                        # Numbers, predicates and embedded propositions
+                                        # are not new candidate individuals.
+                                        body=condition
+                                        while isinstance(body,Atom) and body.predicate=='qualified':body=dict(body.roles)['content']
+                                        from .grounding import conceptual_operand
+                                        from .transitions import role_types
+                                        roles=dict(body.roles) if isinstance(body,Atom) else {}
+                                        spec=seed['frames'].get(body.predicate,{}) if isinstance(body,Atom) else {}
+                                        types=role_types(spec) if spec else {}
+                                        candidates=[v for k,v in roles.items() if k not in spec.get('constant_roles',{})
+                                                    and k not in spec.get('category_roles',{}) and types.get(k,'entity')!='meaning'
+                                                    and (isinstance(v,Ref) and v.sort in {'kind','entity'} or isinstance(v,Atom) and conceptual_operand(g.w,v))]
+                                        g.w.native_operand_candidates=tuple(dict.fromkeys((controller,*candidates)))
+                                prior_operands=g.w.__dict__.get('_conditional_operand_owners')
+                                if op=='if' and local:g.w._conditional_operand_owners=[]
+                                try:
+                                    directive=(directive_consequence(g,main_words,text)
+                                               if op=='if' and not co else None)
+                                    if directive is not None:main,mo=directive
+                                    else:main,mo=scoped_child(g,decode,main_words,anchor,'matrix',
+                                                        no_witness=generic_temporal or conditional_scope or bool(local))
+                                    if op=='if' and local and not mo:
+                                        from .concepts import record_conditional_operands,_ConditionalOperand
+                                        record_conditional_operands(g.w,condition,main,g.w._conditional_operand_owners)
+                                        if prior_operands is not None:
+                                            # Inner guard occurrences establish their
+                                            # own scope. Carry exact outer lineage
+                                            # into bound inner result occurrences;
+                                            # a fresh inner result remains fresh.
+                                            lineage={}
+                                            for participant in local:
+                                                if not isinstance(participant,Ref) or participant.sort!='kind':continue
+                                                mode=next((mode for value,mode in reversed(prior_operands)
+                                                           if value is participant),'open')
+                                                if mode=='fresh':mode='constant'
+                                                lineage[participant]=mode
+                                                prior_operands.append(_ConditionalOperand((participant,mode)))
+                                            for value,mode in g.w._conditional_operand_owners:
+                                                inherited=lineage.get(value,'open') if mode=='bound' else mode
+                                                prior_operands.append(_ConditionalOperand((value,inherited)))
+                                finally:
+                                    if prior_operands is None:g.w.__dict__.pop('_conditional_operand_owners',None)
+                                    else:g.w._conditional_operand_owners=prior_operands
+                                    if had_local:g.w.conditional_participants=prior
+                                    else:g.w.__dict__.pop('conditional_participants',None)
+                                    if prior_reference_scope is None:g.w.__dict__.pop('_conditional_reference_scope',None)
+                                    else:g.w._conditional_reference_scope=prior_reference_scope
+                                    if had_generic_scope:g.w.generic_condition_scope=prior_generic_scope
+                                    else:g.w.__dict__.pop('generic_condition_scope',None)
+                                    if prior_domains is None:g.w.__dict__.pop('_conditional_participant_domains',None)
+                                    else:g.w._conditional_participant_domains=prior_domains
+                                    if prior_scope is None:g.w.__dict__.pop('_conditional_participant_scope',None)
+                                    else:g.w._conditional_participant_scope=prior_scope
+                                    if had_owner:g.w.native_operand_owner=prior_owner
+                                    else:g.w.__dict__.pop('native_operand_owner',None)
+                                    if had_candidates:g.w.native_operand_candidates=prior_candidates
+                                    else:g.w.__dict__.pop('native_operand_candidates',None)
+                                return main,mo
+                            choices=(g.w.active_attention._interpretation_candidates(condition)
+                                     if op=='if' and not co and getattr(g.w,'active_reading',False) else ())
+                            if choices:
+                                # Each guard owns its own consequence binding. Keep
+                                # complete IF alternatives; a shared ambiguous guard
+                                # cannot provide one unqualified set of participants.
+                                before=g.w.fork();branches=[];refs=list(before.interpretation_refs)
+                                try:
+                                    for _,guard in choices:
+                                        g.w.__dict__.clear();g.w.__dict__.update(before.fork().__dict__)
+                                        main,mo=consequence(guard,False)
+                                        if (g.w.entities!=before.entities or g.w.claims!=before.claims
+                                                or g.w.history!=before.history or g.w.events!=before.events
+                                                or g.w.seed!=before.seed):
+                                            raise Gap('conditional_branch_effect_unresolved')
+                                        branches.append(Form('if',(guard,Form('past',(main,)) if mo else main)))
+                                        refs.extend(g.w.interpretation_refs)
+                                finally:
+                                    g.w.__dict__.clear();g.w.__dict__.update(before.__dict__)
+                                # Root-bound receipts distinguish the separately
+                                # constructed consequences without exporting trials.
+                                g.w.interpretation_refs=list(dict.fromkeys(refs))
+                                surface=(words[0].source[words[0].start:words[-1].end]
+                                         if all(hasattr(w,'source') and w.source==words[0].source for w in words)
+                                         else ' '.join(words))
+                                return owned_conditional(atom('unresolved_fragment',surface=surface,
+                                            reason='interpretation_alternatives',content=Form('or',tuple(branches))))
+                            main,mo=consequence(condition,co)
+                    finally:
+                        if had:g.w.descriptive_scope=previous
+                        else:g.w.__dict__.pop('descriptive_scope',None)
+                        if had_generic:g.w.generic_addressee=old_generic
+                        else:g.w.__dict__.pop('generic_addressee',None)
+                        if had_rule:g.w.generic_condition_scope=prior_rule
+                        else:g.w.__dict__.pop('generic_condition_scope',None)
+                    if generic_temporal:
+                        if co or mo or set(g.w.entities)!=prior_entities:raise Gap('generic_temporal_scope_unresolved')
+                        g.w.interpretation_refs.append('generic_temporal_association:causality_unasserted')
+                        return Form('generic',(Form('while',(qualified(main),qualified(condition))),)),False
                 finally:
-                    if had:g.w.descriptive_scope=previous
-                    else:g.w.__dict__.pop('descriptive_scope',None)
-                    if had_generic:g.w.generic_addressee=old_generic
-                    else:g.w.__dict__.pop('generic_addressee',None)
-                    if had_rule:g.w.generic_condition_scope=prior_rule
-                    else:g.w.__dict__.pop('generic_condition_scope',None)
-                if generic_temporal:
-                    if co or mo or set(g.w.entities)!=prior_entities:raise Gap('generic_temporal_scope_unresolved')
-                    g.w.interpretation_refs.append('generic_temporal_association:causality_unasserted')
-                    return Form('generic',(Form('while',(qualified(main),qualified(condition))),)),False
+                    # Guard binders are local to this conditional source.
+                    # Restore the caller's world on every return path.
+                    present,value=guard_participants_before
+                    if present:g.w.conditional_participants=value
+                    else:g.w.__dict__.pop('conditional_participants',None)
+                    present,value=guard_domains_before
+                    if present:g.w._conditional_participant_domains=value
+                    else:g.w.__dict__.pop('_conditional_participant_domains',None)
             else:
                 main_words=words[:i-1] if words[i-1]==',' else words[:i]
                 generic_exception=(op=='unless' and not g.w.chronological and not prior_entities
@@ -1650,11 +1824,109 @@ def question_completions(g,options,question):
     return expanded
 
 
+def completed_query(world,node):
+    """Completed-question past scope for an action, never for a state.
+
+    ``did`` describes a completed action. Only a known non-stative frame is an
+    action; state and stative content keep their unchanged meaning. The same
+    helper serves leading-auxiliary inversion and WH inversion. Compound and
+    qualified meanings keep their own structure while each action sibling is
+    completed independently, and an already completed child is not wrapped
+    twice.
+    """
+    if isinstance(node,Form):
+        if node.op=='not':
+            return Form('not',(completed_query(world,node.args[0]),))
+        if node.op in {'and','or'}:
+            return Form(node.op,tuple(completed_query(world,arg) for arg in node.args),
+                        node.var,node.domain)
+        if node.op in {'exists','forall'}:
+            return Form(node.op,(completed_query(world,node.args[0]),),node.var,node.domain)
+    if isinstance(node,Atom) and node.predicate=='qualified':
+        roles=dict(node.roles)
+        if 'content' in roles:
+            roles['content']=completed_query(world,roles['content'])
+            return atom('qualified',**roles)
+    return (Form('past',(node,))
+            if isinstance(node,Atom) and node.predicate in world.seed['frames']
+            and not world.seed['frames'][node.predicate].get('stative') else node)
+
+
+def guarded_wh(g,words,text,cut,depth=0):
+    """Decode a WH matrix and its condition as separate native operands.
+
+    The goal stays under the exact condition through the existing
+    ``described_part`` context contract. The condition is an assumption: no
+    witness, occurrence or bare fact is exported from it. Definite guard
+    participants are binder/domain descriptions, matching the declarative
+    conditional path.
+    """
+    matrix_words=words[:cut]
+    condition_words=words[cut+1:]
+    while condition_words and str(condition_words[0])==',':
+        condition_words=condition_words[1:]
+    if len(matrix_words)<3 or not condition_words:return None
+    trial=g.w.fork();gg=type(g)(trial)
+    binders=definite_guard_binders(gg,condition_words,text,depth)
+    fields=('conditional_participants','_conditional_participant_domains',
+            '_conditional_participant_scope')
+    prior={key:(key in trial.__dict__,trial.__dict__.get(key)) for key in fields}
+    if binders:
+        trial.conditional_participants=tuple(v for v,_ in binders)
+        trial._conditional_participant_domains={v:d for v,d in binders}
+    def decode_condition(tokens,owner):
+        return (compose(gg,tokens,text,depth=depth+1,anchor=owner)
+                or gg.clause(tokens,text,False))
+    try:
+        condition,co=scoped_child(gg,decode_condition,condition_words,None,
+                                  'condition',no_witness=True)
+    except Gap as exc:
+        trial=g.w.fork();gg=type(g)(trial)
+        from .reading import open_attachment
+        condition=open_attachment(None,condition_words,'condition:'+str(exc))
+        co=False
+    finally:
+        for key,(present,value) in prior.items():
+            if present:trial.__dict__[key]=value
+            else:trial.__dict__.pop(key,None)
+    if co:condition=Form('past',(condition,))
+    for variable,domain in reversed(binders):
+        condition=Form('forall',(condition,),variable,domain)
+    try:result=wh(gg,matrix_words,text)
+    except Gap as exc:
+        from .grounding import blocking_gap
+        if blocking_gap(exc):raise
+        return None
+    # ``wh`` legitimately returns None when no WH contract applies. That is an
+    # open/unmapped question, not a crash and not a Gap.
+    if result is None:return None
+    goal,occurrence=result
+    if occurrence:goal=qualified(goal,True)
+    g.w.__dict__.update(trial.__dict__)
+    return atom('described_part',content=goal,context=condition),False
+
+
 def wh(g,words,text):
     low=[w.lower() for w in words];q=low[0]
     quantity=qualitative_existence(g,words,text,query=True)
     if quantity is not None:return quantity
     if q not in {'who','what','when','why','how','where'} or len(words)<3:return None
+    # A WH matrix followed by its condition is decoded in two owned operands
+    # before any modal-WH candidate search can consume the whole question.
+    from .decoding_trace import quotation_regions
+    regions=quotation_regions(words)
+    if regions is not None:
+        level=0
+        for index,token in enumerate(words):
+            surface=token.lower()
+            if surface=='(':level+=1
+            elif surface==')':level-=1
+            elif (level==0 and surface=='if' and index>1
+                  and words[index-1].lower()!='as'
+                  and not any(start<index<end for start,end in regions)):
+                guarded=guarded_wh(g,words,text,index)
+                if guarded is not None:return guarded
+                break
     if q=='what' and low[1:3]==['happens','as'] and not g.w.chronological:
         trial=g.w.fork();gg=type(g)(trial);trial.descriptive_scope=True
         condition,occ=compose(gg,words[3:],text,query=True) or gg.clause(words[3:],text,True)
@@ -1709,6 +1981,22 @@ def wh(g,words,text):
         sense=g.w.seed.get('functional_modal_senses',{}).get('function',{}).get(low[1],g.w.seed['modal_forms'][low[1]])
         if sense=='modal_unspecified':return atom('modal_unspecified',form=low[1],content=content),False
         return Form(sense,(content,)),False
+    if q=='what' and low[1]=='should' and len(words)>=4 and low[-1]=='do':
+        # Normative selection asks which already retained goal applies. It is
+        # not a desire fact, a permission, an authorization or an execution.
+        # Limitation: goals carry no temporal/status slot here, so a retained
+        # past desire can still answer 'what should I do'; only an explicit
+        # goal-time contract could filter it, and none exists yet.
+        trial=g.w.fork()
+        owner=type(g)(trial).np(words[2:-1],text,query=True,allow_new=False)
+        # Merge only a successful owner decode: a failed reference must not
+        # leave its discourse mentions in the question world.
+        g.w.__dict__.update(trial.__dict__)
+        receipt='query_interpretation:'+json.dumps(
+            {'kind':'normative_goal_selection','selection':'existing_goal',
+             'owner':encode_meaning(owner)},sort_keys=True)
+        if receipt not in g.w.interpretation_refs:g.w.interpretation_refs.append(receipt)
+        return atom('goal',owner=owner,content=Var('answer','meaning')),False
     if q in {'who','what'} and low[1] in g.w.seed['modal_forms']:
         # The missing participant stays inside the original modal meaning.
         # Native modal resolution decides the sense; no performed act follows.
@@ -1747,14 +2035,37 @@ def wh(g,words,text):
         s=g.np(words[2:-2],text,query=True)
         return atom('designation',subject=s,label=Var('answer','text'),frequency='often'),False
     if q=='what' and low[1] in {'is','are','was','were'}:return None
-    if q=='where' and low[1] in {'is','are'}:return None
+    if q=='where' and low[1] in {'is','are','was','were'}:return None
     aux=low[1];past=aux=='did';options=[]
-    if aux in {'did','do','does'}:
+    # ``how`` and ``where`` are the same modal facet adapter: the modal owns
+    # the decoded action and the facet supplies its own selection contract
+    # (method link or place qualifier). One option limit and one work
+    # allowance are shared by every modal facet candidate.
+    modal_facet=q in {'how','where'} and aux in g.w.seed['modal_forms']
+    modal_truncated=False
+    if aux in {'did','do','does'} or modal_facet:
         base=words[2:]
         if q in {'who','what'}:
             # The missing argument occupies a typed role in the same frame.
             if base and base[0].lower() in g.w.forms:options.append([ANSWER]+base)
             if base:options.append(base+[ANSWER])
+        elif modal_facet:
+            # The modal stays after the explicit subject and owns the decoded
+            # action. modal_unspecified(form, content) is preserved in the
+            # selected content; this adapter supplies no method, participant
+            # or occurrence of its own.
+            finite=set(g.w.forms)|{'is','are','be','has','have','not'}|set(g.w.seed['modal_forms'])
+            raw=[]
+            # Prefer the first finite verb after a complete subject; a
+            # sentence-initial finite is only a fallback.
+            for i in range(1,len(base)):
+                if base[i].lower() in finite:raw.append(base[:i]+[words[1]]+base[i:])
+            if base and base[0].lower() in finite:raw.append([words[1]]+base)
+            for option in raw:
+                if option not in options:options.append(option)
+            modal_truncated=len(options)>HOW_MODAL_OPTION_LIMIT
+            options=options[:HOW_MODAL_OPTION_LIMIT]
+            if not options:raise Gap(('how' if q=='how' else 'where')+'_modal_unresolved')
         else:options.append(base)
     elif aux in {'is','are','am','was','were'} and q in {'why','how','when','where'}:
         for i in range(1,len(words)-2):options.append(words[2:2+i]+[words[1]]+words[2+i:])
@@ -1764,12 +2075,60 @@ def wh(g,words,text):
     # Supply missing frame arguments as typed query variables, not invented facts.
     # At most three trailing roles may be omitted. Each has its own variable;
     # source/destination omissions must never force those roles to be equal.
-    expanded=question_completions(g,options,q)
-    successes=[];exact=[]
+    # A modal facet question already owns its answer variable through the
+    # selection below, so it must not be expanded into frame completions.
+    expanded=([(option,q) for option in options] if modal_facet
+              else question_completions(g,options,q))
+    def modal_senses(form):
+        senses=set(g.w.seed.get('modal_senses',{}).get(form,()))
+        for table in ('functional_modal_senses','declarative_modal_senses'):
+            for spec in g.w.seed.get(table,{}).values():
+                value=spec.get(form) if isinstance(spec,dict) else None
+                if isinstance(value,str):senses.add(value)
+                elif isinstance(value,(list,tuple)):senses.update(value)
+        return senses
+    def modal_survives(node,form):
+        """The inserted modal stays the operator of the selected action.
+
+        Modals inside nominal restrictions (a relative clause, an open
+        nominal or a participant description) do not license the question:
+        they modify the restricted operand, not the main predicate. The one
+        surviving modal must also wrap every exposed action.
+        """
+        restrictions={'restricted','participant_description',
+                      'unresolved_fragment','unresolved_nominal'}
+        senses=modal_senses(form)
+        modals=[];exposed=[]
+        def walk(value,restricted=False,modal_owner=False):
+            if isinstance(value,Atom):
+                if value.predicate in restrictions:
+                    for _,child in value.roles:walk(child,True,modal_owner)
+                    return
+                is_modal=(value.predicate in {'modal_unspecified','modal'}
+                          and dict(value.roles).get('form')==form)
+                if is_modal and not restricted:modals.append(value)
+                is_action=(value.predicate in g.w.seed['frames']
+                           and value.predicate not in {'modal_unspecified','modal'})
+                if is_action and not restricted and not modal_owner:
+                    exposed.append(value)
+                for _,child in value.roles:
+                    walk(child,restricted,modal_owner or is_modal)
+            elif isinstance(value,Form):
+                is_modal=value.op in senses
+                if is_modal and not restricted:modals.append(value)
+                for arg in value.args:
+                    walk(arg,restricted,modal_owner or is_modal)
+                if value.domain is not None:
+                    walk(value.domain,restricted,modal_owner)
+        walk(node)
+        return len(modals)==1 and not exposed
+    successes=[];exact=[];ambiguous=[]
     for opt,facet in expanded:
         trial=g.w.fork();gg=type(g)(trial)
         try:
             n,occ=gg.clause(opt,text,True)
+            if past:n=completed_query(trial,n)
+            if modal_facet and not modal_survives(n,aux):continue
             from .reasoning import free_vars
             if facet in {'who','what'} and not any(v.name=='answer' for v in free_vars(n)):continue
             if q in {'who','what'} and (past or occ):mode='occurrence'
@@ -1778,16 +2137,54 @@ def wh(g,words,text):
             signed=n.args[0] if isinstance(n,Form) and n.op=='not' else n
             owner=subject(signed)
             current=facet in {'why','how'} and aux in {'is','are','am'} and isinstance(owner,Ref) and owner.sort!='kind'
+            # selection() gives the method its own @related situation
+            # variable, separate from the @situation being asked about. The
+            # adapter relies on source method links having distinct endpoints
+            # (no self-method); it neither asserts nor proves that inequality.
             candidate=selection(n,facet,mode=mode,current=current)
             successes.append((candidate,trial))
             if opt in options:exact.append((candidate,trial))
-        except Gap:continue
+        except Gap as exc:
+            if modal_facet:
+                # A clause cut may be ambiguous only because one alternative
+                # kept the inserted modal and another dropped it. When the
+                # decoder reports equivalent commitments and exactly one
+                # alternative still carries that modal, select it.
+                alternatives=exc.detail.get('alternatives') or []
+                meanings=[]
+                for row in alternatives:
+                    if not isinstance(row,dict):continue
+                    try:value=decode(row.get('meaning'))
+                    except (ValueError,TypeError,KeyError):continue
+                    if modal_survives(value,aux):
+                        meanings.append((value,bool(row.get('occurrence'))))
+                keys={semantic_key(value) for value,_ in meanings}
+                if exc.detail.get('commitments_equivalent') and len(keys)==1:
+                    value,occurrence=meanings[0]
+                    if q in {'who','what'} and (past or occurrence):mode='occurrence'
+                    else:mode='occurrence' if past or occurrence else 'assertion' if q in {'why','how'} and aux in {'is','are','am','was','were'} else None
+                    trial=g.w.fork()
+                    candidate=selection(value,q,mode=mode)
+                    successes.append((candidate,trial));exact.append((candidate,trial))
+                    continue
+                if (str(exc) in {'clause_meaning_ambiguous','question_meaning_ambiguous','binding_budget'}
+                        or exc.detail.get('resolution_status') in {'ambiguous','exhausted'}):
+                    ambiguous.append(exc)
+            continue
     if exact:successes=exact
+    if modal_facet and not successes:
+        if ambiguous:raise ambiguous[0]
+        if modal_truncated:raise Gap('question_work_budget')
     if not successes:
         from .concepts import active_symbolic_question
         symbolic=active_symbolic_question(g,words,text)
         if symbolic is not None:return symbolic
         raise Gap('wh_meaning_unresolved')
     if len({semantic_key(n) for n,_ in successes})!=1:raise Gap('wh_meaning_ambiguous')
+    if modal_facet and modal_truncated:
+        # The selected meaning came from the retained prefix of the bounded
+        # option search; say so instead of presenting it as exhaustive.
+        marker='query_modal_search:truncated'
+        if marker not in g.w.interpretation_refs:g.w.interpretation_refs.append(marker)
     n,trial=successes[0];g.w.interpretation_refs.extend(trial.interpretation_refs)
     return n,False

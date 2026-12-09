@@ -3,7 +3,7 @@ Uses v1's immutable terms, scopes, signed proof engine and exact numbers.
 This experimental projection is rebuilt from its source, not an alternative truth oracle.
 """
 from copy import deepcopy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from pathlib import Path
 import json
 from .seed import load_seed
@@ -16,6 +16,20 @@ class Gap(ValueError):
         super().__init__(reason)
         self.detail = detail or {}
 
+def _frozen_deepcopy(self, memo, exact):
+    """Share one exact frozen record; rebuild a subclass that may add state."""
+    if type(self) is not exact:
+        result = object.__new__(type(self))
+        memo[id(self)] = result
+        for name, value in getattr(self, '__dict__', {}).items():
+            object.__setattr__(result, name, deepcopy(value, memo))
+        for spec in fields(type(self)):
+            object.__setattr__(result, spec.name, deepcopy(getattr(self, spec.name), memo))
+        return result
+    memo[id(self)] = self
+    return self
+
+
 @dataclass(frozen=True)
 class Trace:
     source: str
@@ -27,6 +41,11 @@ class Trace:
     interpretation: tuple[str, ...] = ()
     phase: int = 0
 
+    def __deepcopy__(self, memo):
+        # A trace is a frozen receipt; branches share it rather than rebuilding it.
+        return _frozen_deepcopy(self, memo, Trace)
+
+
 @dataclass(frozen=True)
 class Occurrence:
     id: Ref
@@ -35,6 +54,10 @@ class Occurrence:
     elapsed_seconds: int | None
     trace: str
     delay_seconds: int | None = None
+
+    def __deepcopy__(self, memo):
+        # Participants inside an occurrence are immutable native terms.
+        return _frozen_deepcopy(self, memo, Occurrence)
 
 @dataclass
 class Entity:
@@ -98,10 +121,11 @@ class World:
 
         Reviewed lessons rebuild the seed outside the world. A temporary
         source assumption must detach its seed before changing lexical tables.
-        Public deepcopy retains normal independent-copy semantics.
+        Frozen native terms, traces and occurrences share themselves through
+        their exact-type ``__deepcopy__``; every mutable list, map, entity
+        record and record subclass is copied independently for the branch.
         """
         memo={id(self.seed):self.seed}
-        memo.update((id(t),t) for t in self.traces.values())
         observer=getattr(self,'decoding_observer',None)
         if observer is not None:memo[id(observer)]=observer
         # Completed diagnostic snapshots are replaced, never mutated. Branches
@@ -111,38 +135,9 @@ class World:
         for field in ('_derived_binding_cache','_derived_binding_types','_derived_frontier_index'):
             cache=getattr(self,field,None)
             if cache is not None:memo[id(cache)]=cache
-        # Native terms are recursively immutable. Share them inside speculative
-        # forks, but retain independent mutable lists, maps and entity records.
-        for _,node,tr in self.assertions:memo[id(node)]=node
-        for node,_ in self.claims.values():memo[id(node)]=node
-        for event in self.events:memo[id(event)]=event
-        # Retained partial trees and attention candidates are native immutable
-        # terms too. They need not be reconstructed in every speculative parse
-        # branch. Memoize descendants because the queue holds exact subterms;
-        # keep every mutable source record, decision and queue map isolated.
-        def share_term(node):
-            if id(node) in memo:return
-            if isinstance(node,(Ref,Var,Number)):
-                memo[id(node)]=node
-            elif isinstance(node,Atom):
-                memo[id(node)]=node
-                for _,value in node.roles:share_term(value)
-            elif isinstance(node,Form):
-                memo[id(node)]=node
-                for value in node.args:share_term(value)
-                share_term(node.var);share_term(node.domain)
-        for record in getattr(self,'active_roots',{}).values():share_term(record['root'])
-        # Source-local reference-use markers must survive speculative forks
-        # alongside the exact immutable operand returned to the constructor.
-        # They are removed once the completed source records owned addresses.
-        for decisions in getattr(self,'active_decisions',{}).values():
-            for decision in decisions:share_term(decision.get('_construction_ref'))
-        attention=getattr(self,'active_attention',None)
-        if attention is not None:
-            for target in attention.targets.values():
-                share_term(target.get('fragment'))
-                for candidate in target.get('candidates',()):share_term(candidate)
-            for result in attention.results.values():share_term(result.get('selected'))
+        # Native terms, traces and occurrences share themselves through their
+        # frozen dataclass __deepcopy__; every mutable list, map and entity
+        # record is still copied independently for the speculative branch.
         return deepcopy(self,memo)
 
     def kind_edges(self, at=None):
