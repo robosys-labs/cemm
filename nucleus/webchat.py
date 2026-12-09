@@ -1,6 +1,6 @@
 """Local CEMM conversational laboratory. No LLM, external calls or second reasoner.
 
-Run: python -m cemm_grounded.webchat --db chat.sqlite
+Run: python -m nucleus.webchat --db chat.sqlite
 """
 from __future__ import annotations
 
@@ -75,6 +75,13 @@ class ChatLab:
         self.questions = {}
         if not self.sessions():
             self.new('Conversation 1')
+        else:
+            # Opening a laboratory is an explicit host enrollment, independent
+            # of words inside its retained source turns. Old scopes are rebuilt
+            # once with that identity binding; their source text stays intact.
+            for row in self.sessions():
+                if not self.engine.support_scopes[row['id']].get('participants'):
+                    self.enroll(row['id'])
 
     def close(self):
         self.engine.close()
@@ -87,10 +94,15 @@ class ChatLab:
     def new(self, title):
         title = self.text(title, limit=100)
         scope = 'chat-' + uuid4().hex
-        self.engine.read_chat([], source_scope=scope, unit_budget=self.budget)
+        self.enroll(scope)
         self.db.execute('INSERT INTO webchat_sessions(scope,title) VALUES(?,?)', (scope, title))
         self.db.commit()
         return scope
+
+    def enroll(self, scope):
+        return self.engine.read_chat([], source_scope=scope, unit_budget=self.budget,
+                                     participants={SPEAKER: 'person', ADDRESSEE: 'agent'},
+                                     self_name=ADDRESSEE)
 
     @staticmethod
     def text(value, *, limit=MAX_TEXT):
@@ -143,6 +155,13 @@ class ChatLab:
 
     def answer_text(self, answer):
         status = answer.get('native_status', answer.get('status', 'unknown'))
+        cognitive = dialogue.cognitive_reply(answer, self.engine.seed)
+        if cognitive is not None:
+            return cognitive
+        if answer.get('reference_issues'):
+            return dialogue.reference_reply(answer)
+        if answer.get('epistemic_report'):
+            return dialogue.historical_report_reply(answer)
         if status == 'conflict':
             return 'I have conflicting information. Can you help me correct it?'
         rendered_goal = dialogue.render_goal(answer, self.engine.seed)
@@ -183,9 +202,9 @@ class ChatLab:
                 + (' Native work remains pending; use Continue reading.' if not work.get('completed', True) else ''))
 
     def native_ask(self, scope, text):
-        # Existing native attributed discourse owns the participants. Empty
-        # scopes have no retained identities, and never fabricate them.
-        envelope = {'speaker': SPEAKER, 'addressee': ADDRESSEE} if self.source_docs(scope) else {}
+        # Explicit host enrollment owns both participants even before the
+        # first source sentence. A surface name alone never identifies self.
+        envelope = {'speaker': SPEAKER, 'addressee': ADDRESSEE}
         return self.engine.ask(text, source_scope=scope, unit_budget=self.budget, **envelope)
 
     @staticmethod
@@ -195,6 +214,7 @@ class ChatLab:
     @classmethod
     def inquiry_open(cls, answer):
         return (cls.native_status(answer)=='unknown'
+                or answer.get('cognition',{}).get('state') in {'unfamiliar','unresolved'}
                 or bool(answer.get('goal_dependencies',{}).get('pending')))
 
     def set_goal(self, scope, goal, inquiry):
@@ -246,6 +266,18 @@ class ChatLab:
             # Explicit new self-inquiries do replace the previous goal.
             if intent in ('identity','runtime_status','capabilities'):
                 self.set_goal(scope, text, None)
+        elif automatic and mode in {'ask','teach'} and (request := e.cognitive_text(
+                text, source_scope=scope, speaker=SPEAKER, addressee=ADDRESSEE,
+                unit_budget=self.budget)) is not None:
+            # The host dispatches an explicit native request. Quoted,
+            # conditional and third-person descriptions remain source reads.
+            mode, result = 'request', request
+            output = dialogue.cognitive_reply(result, e.seed)
+            if output is None:
+                output = 'The native cognitive request has been recorded.'
+            status = result.get('status', 'requested')
+            followup = result.get('followup_question')
+            self.set_goal(scope, text, followup if isinstance(followup, str) else None)
         elif mode == 'ask':
             result = self.native_ask(scope, text)
             output = self.answer_text(result)
@@ -271,7 +303,11 @@ class ChatLab:
             if inquiry and status != 'rejected':
                 followup = self.native_ask(scope, inquiry)
                 result['followup_answer'] = followup
-                if self.native_status(followup) in ('supported','denied','conflict'):
+                changed = (prior is None or self.native_status(prior) != self.native_status(followup)
+                           or self.answer_text(prior) != self.answer_text(followup)
+                           or self.inquiry_open(prior) and not self.inquiry_open(followup))
+                result['followup_changed'] = changed
+                if changed and self.native_status(followup) in ('supported','denied','conflict'):
                     output = 'Thanks. I can answer your earlier question now: ' + self.answer_text(followup)
                     self.set_goal(scope, inquiry, inquiry if self.inquiry_open(followup) else None)
                 else:

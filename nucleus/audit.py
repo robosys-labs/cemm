@@ -183,7 +183,10 @@ def _check(world, at=None):
                     expected_events.append((event_id,body,t.step,root));is_event=True
                     expected_assertions.append((t.step,atom('occurred',event=event_id,content=body),root))
                 if schema.get('stative') or (occurrence and world.chronological):
-                    consumed=bool(schema.get('stative'))
+                    # Aspect alone never consumes a descriptive assertion.
+                    # Only stative frames with a declared slot representation
+                    # are reconstructed exclusively from their state writes.
+                    consumed=bool(schema.get('stative') and (schema.get('effects') or schema.get('state_complement')))
                     try:writes=effects(world.seed,schema,roles,values)
                     except Gap as e:
                         if str(e).startswith(('unresolved_effect_input:','effect_constraint:')):unresolved.add((root,str(e)))

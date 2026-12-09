@@ -21,6 +21,22 @@ BUILTIN_ROLES = {
     # A standalone source quote owns a proposition without naming a speaker.
     'quotation': frozenset(('content',)),
     'computation_value': frozenset(('expression', 'value')),
+    # Reified observations use the same immutable meaning algebra. These
+    # shapes describe a receipt; admitting a source description does not run
+    # its operation or verify its historical observation.
+    'operation_mode': frozenset(('subject', 'family', 'mode')),
+    'operation_expansion': frozenset(('subject', 'content')),
+    'operation_role': frozenset(('subject', 'role', 'domain', 'accepts_open')),
+    'operation_effect': frozenset(('subject', 'index', 'content')),
+    'operation_guard': frozenset(('subject', 'index', 'content')),
+    'knowledge_change': frozenset(('subject', 'target', 'content', 'before', 'after', 'scope')),
+    'knowledge_snapshot': frozenset(('revision', 'interpretation', 'scope')),
+    'knowledge_added': frozenset(('subject', 'content')),
+    'knowledge_removed': frozenset(('subject', 'content')),
+    'knowledge_newly_observed': frozenset(('subject', 'content')),
+    'knowledge_no_longer_observed': frozenset(('subject', 'content')),
+    'knowledge_unchanged': frozenset(('subject', 'target')),
+    'knowledge_comparison_open': frozenset(('subject', 'target')),
 }
 
 # Computation already has native typed operators. Expose the same contract to
@@ -36,10 +52,19 @@ def operator_shape(world, node):
                 'reason': 'undefined_native_contract'}
     from .transitions import role_shape
     from .relational import contract
+    from .cognition import contract_shape
     roles = dict(node.roles)
     frame = world.seed['frames'].get(node.predicate)
+    if frame and frame.get('derived_expression'):
+        # A lexical carrier supplies grammar only. Its validated composition
+        # must be instantiated before it can become a native claim or query.
+        return {'known': True, 'valid': False, 'family': 'composition',
+                'reason': 'grounding_expression_requires_instantiation'}
     relation = contract(world, node)
-    if frame:
+    cognitive = contract_shape(node)
+    if cognitive is not None:
+        family, valid = 'cognition', cognitive
+    elif frame:
         family, valid = 'frame', role_shape(frame, roles)
     elif relation:
         family, valid = 'relation', set(roles) == set(relation['roles'])
@@ -59,6 +84,10 @@ def builtin_literal_problem(node):
     integers without physical units. A query may leave the number open, but an
     arbitrary participant variable cannot masquerade as a numeric count.
     """
+    from .cognition import literal_problem
+    problem = literal_problem(node)
+    if problem is not None:
+        return problem
     if isinstance(node,Atom) and node.predicate=='quotation':
         fields=dict(node.roles);content=fields.get('content')
         valid=(set(fields)=={'content'} and (isinstance(content,(Atom,Form))

@@ -33,6 +33,10 @@ def word_candidates(world,surface):
     for prefix,relation in world.seed.get('word_parts',{}).items():
         if surface.startswith(prefix) and surface[len(prefix):] in world.forms:
             base=surface[len(prefix):];frame=world.forms[base]
+            # This hypothesis API proposes a bare frame. A learned
+            # composition must not lose its parameters and nested scopes by
+            # being reduced to that frame during morphological guessing.
+            if base in world.seed.get('predicate_expressions',{}):continue
             result.append({'surface':base,'frame':frame,'parts':[prefix,base],
                            'relation':relation,'evidence':'known_word_part','status':'hypothesis'})
     return result
@@ -1034,6 +1038,38 @@ class Grounder:
                     self.w.check_frame(value);return value
                 return modified(node)
         expression=self.w.seed.get('predicate_expressions',{}).get(head)
+        if expression is not None and expression.get('kind')=='meaning':
+            # A learned predicate is a typed composition, not its lexical
+            # carrier frame. Lower parameters into the native algebra before
+            # admission, preserving observation, report and effect boundaries.
+            from .grounding_contracts import instantiate_contract
+            from .cognitive_language import topic,proposition
+            parameters=expression['parameters'];bindings={};binders=[]
+            if 'subject' in parameters:bindings['subject']=s
+            operands=set(parameters)-{'subject'}
+            if len(operands)>1:raise Gap('expression_argument_shape_unavailable')
+            if operands:
+                role=next(iter(operands));contract=parameters[role]
+                if not tail:raise Gap('expression_operand_missing')
+                if contract['type']=='meaning':
+                    body=tail[1:] if tail[0].lower()=='that' else tail
+                    bindings[role]=proposition(self,body,text)
+                elif contract['type']=='reference':
+                    if contract['accepts_open']:
+                        bindings[role]=topic(self,tail,text,query=query)
+                    else:
+                        domains=[domain for domain in contract['domains'] if domain!='any']
+                        expected=domains[0] if len(domains)==1 else 'entity'
+                        bindings[role]=self.operand(tail,text,key=role,binders=binders,
+                            owner=s,query=query,scoped=scoped,expected=expected,
+                            concept=False,allow_label=False)
+                else:
+                    bindings[role]=self.quantity(tail)
+            elif tail:raise Gap('expression_unconsumed_operands')
+            node=instantiate_contract(self.w,expression,bindings)
+            if head in self.w.learned_forms:self.w.interpretation_refs.append(self.w.learned_forms[head])
+            self.w.interpretation_refs.extend(expression.get('dependencies',()))
+            return self.bind_arguments(node,binders)
         if expression is not None:
             # Bind the declared native parameters through the existing
             # nominal/role constructor, not textual substitution. The
@@ -1495,6 +1531,9 @@ class Grounder:
             if len(condition)==1 and condition[0] in self.w.seed['properties'] or len(condition)==2 and condition[0]=='not' and condition[1] in self.w.seed['properties']:
                 from .grounding import compose_result
                 return compose_result(self.w,'acquire_state',s,s,self.pred(s,['is']+tail,text,query,True))
+        from .cognitive_language import predicate as cognitive_predicate
+        cognitive=cognitive_predicate(self,s,head,tail,text,query=query)
+        if cognitive is not None:return cognitive
         frame=self.w.forms.get(head)
         if frame and self.w.seed['frames'][frame].get('interval_relation'):
             return self.interval(s,frame,tail,text,query)
@@ -3082,7 +3121,7 @@ class Grounder:
             except Gap:result=None
             if result is not None:
                 return select_interpretation(self.w,[(*result,trial)],[],missing='source_meaning_unresolved',ambiguous='source_force_ambiguous',source_text=text)
-        candidates=[];errors=[];category_reply=None
+        candidates=[];errors=[];category_reply=None;imperative=None
         operations=('instruction','_decode_words')
         if getattr(self.w,'reading_reply_context',None) is not None:
             operations+=('reading_category_reply','reading_property_reply')
@@ -3106,7 +3145,19 @@ class Grounder:
                 if result is None:continue
                 node,occurrence=(result,False) if operation=='instruction' else result
                 if getattr(self.w,'instructional_scope',False) and trial.entities!=self.w.entities:continue
+                if operation=='_decode_words' and imperative is not None and isinstance(node,Atom) and node.predicate=='unresolved_action':
+                    subject=dict(node.roles).get('subject');created=trial.entities.get(subject)
+                    if (created is not None and subject not in self.w.entities
+                            and created.label==low[0]):
+                        # An established imperative already owns this verb.
+                        # A fallback cannot beat it by inventing a namesake
+                        # subject and treating its object as an unknown verb.
+                        # Existing names and complete declarative predicates
+                        # remain ordinary independent alternatives.
+                        imperative[2].interpretation_refs.append('instruction_reconciliation:known_verb_before_new_name')
+                        continue
                 candidates.append((node,occurrence,trial))
+                if operation=='instruction':imperative=candidates[-1]
                 if operation=='reading_category_reply':category_reply=candidates[-1]
             except Gap as exc:errors.append(exc)
         if category_reply is not None and len(candidates)>1:
@@ -3404,6 +3455,9 @@ class Grounder:
             quantified=self.quantified_state(words,text)
             if quantified is not None:return quantified
         if query:
+            from .cognitive_language import question as cognitive_question
+            cognitive=cognitive_question(self,words,text)
+            if cognitive is not None:return cognitive
             value_goal=self.computation_goal(words,text)
             if value_goal is not None:return value_goal,False
             categorical_value = value_query(self, words, text)
@@ -3770,7 +3824,7 @@ class Grounder:
         for phrase,surface in self.w.seed.get('predicate_phrases',{}).items():
             if [x.lower() for x in main[:len(phrase.split())]]==phrase.split():head=surface;break
         frame=self.w.forms.get(head)
-        if frame is None or head not in {self.w.seed['frames'][frame]['forms'][0],*self.w.seed.get('imperative_aliases',())} or self.w.candidates(main[0]):return None
+        if frame is None or head not in {self.w.seed['frames'][frame]['forms'][0],*self.w.seed.get('imperative_aliases',())} or self.w.candidates(main[0].casefold()):return None
         recipient=self.w.addressee or (Ref('person','kind') if generic else None)
         if recipient is None:raise Gap('request_addressee_missing')
         trial=self.w.fork();g=type(self)(trial)
@@ -3872,8 +3926,13 @@ class Grounder:
                     self.w.__dict__.update(trial.__dict__)
                     return qualified(n,occurrence=True,time=Ref(f'{self.w.source}:{self.w.input_id}:{suffix["label"]}','relative_time')),False
                 if historical:
-                    if not occ or not isinstance(n,Atom):raise Gap('relative_past_scope_unresolved')
-                    n=Form('past',(n,));label=suffix['label']
+                    if isinstance(n,Form) and n.op=='past' and not occ:
+                        # A past state already carries temporal scope and
+                        # does not become an acquisition/event occurrence.
+                        pass
+                    elif occ and isinstance(n,Atom):n=Form('past',(n,))
+                    else:raise Gap('relative_past_scope_unresolved')
+                    label=suffix['label']
                 else:
                     # The old bare-state check still governs live/chronological
                     # reading. Active descriptive reading may keep the complete
@@ -3949,14 +4008,38 @@ class Grounder:
         low=[x.lower() for x in words];head=low[0]
         for phrase,surface in self.w.seed.get("predicate_phrases",{}).items():
             if low[:len(phrase.split())]==phrase.split():head=surface;break
-        occurrence=head in self.w.seed['completed_forms'] and head in self.w.forms and not self.w.seed['frames'][self.w.forms[head]].get('stative')
+        frame=self.w.seed['frames'].get(self.w.forms.get(head),{})
+        expression=self.w.seed.get('predicate_expressions',{}).get(head)
+        stative=(bool(expression.get('stative')) if expression and expression.get('kind')=='meaning'
+                 else bool(frame.get('stative')))
+        occurrence=head in self.w.seed['completed_forms'] and bool(frame) and not stative
+        compound_past=(expression and expression.get('kind')=='meaning' and not isinstance(node,Atom)
+                       and (head in self.w.seed['completed_forms'] or explicit_past))
+        if compound_past:
+            # One lexical tense does not license a single event flag over
+            # mixed states, observations and actions. Retain each native
+            # scope as a historical description; execution needs an explicit
+            # occurrence contract for each actual event.
+            from .composition import completed_query
+            node=completed_query(self.w,node);occurrence=False
+        if stative and not compound_past and (head in self.w.seed['completed_forms'] or explicit_past):
+            # Tense scopes a descriptive state. It neither drops the past
+            # marker nor executes the state's slot projection in the present.
+            if not (isinstance(node,Form) and node.op=='past'):
+                node=Form('past',(node,))
         if explicit_past:
-            if not isinstance(node,Atom) or node.predicate not in self.w.seed['frames'] or self.w.seed['frames'][node.predicate].get('stative'):raise Gap('explicit_past_scope_unresolved')
-            occurrence=True
+            if stative or compound_past:
+                occurrence=False
+            else:
+                if not isinstance(node,Atom) or node.predicate not in self.w.seed['frames']:raise Gap('explicit_past_scope_unresolved')
+                occurrence=True
         if len(low)>3 and low[0] in {'was','were'} and low[2]=='by' and low[1] in self.w.seed.get('passive_forms',[]):occurrence=True
         if (not self.w.chronological and getattr(self.w,'active_reading',False)
                 and isinstance(node,Form) and node.op=='past'):
             occurrence=False
+        if not query:
+            from .transitions import reported_completion
+            node,occurrence=reported_completion(self.w,node,occurrence)
         from .grounding import resolve
         from .reasoning import free_vars
         from .grounding import constraints

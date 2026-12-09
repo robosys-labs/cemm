@@ -1467,6 +1467,27 @@ def compose(g,words,text,query=False,depth=0,anchor=None):
                 return not scope_root(n) or isinstance(n,Form) and n.op=='not' and isinstance(n.args[0],Atom) and n.args[0].predicate in {'state','isa','in','has'}
             if op!='contrast' and (not factual(main) or not factual(condition)):raise Gap('clause_scope_unresolved')
             return Form(op,(qualified(main,mo),qualified(condition,co))),False
+    if not query and not g.w.chronological:
+        # An immediately delimited propositional complement belongs to its
+        # registered predicate before THAT can be read as a root relative.
+        # The ordinary frame decoder selects the actual valency (including
+        # nominal/propositional variants) and retains all embedded scope.
+        start=1 if anchor is None else 0
+        marked=any(low[i] in g.w.forms and low[i+1]=='that'
+                   for i in range(start,len(low)-1))
+        if marked:
+            trial=g.w.fork();gg=type(g)(trial)
+            try:
+                n,o=(gg.clause(words,text) if anchor is None
+                     else gg.anchored(anchor,words,text))
+                from .grounding import atoms
+                if any(any(kind=='meaning' and isinstance(dict(a.roles).get(role),(Atom,Form,Var))
+                           for role,kind in trial.seed['frames'].get(a.predicate,{}).get('roles',{}).items())
+                       for a in atoms(n)):
+                    g.w.__dict__.update(trial.__dict__);return n,o
+            except Gap as exc:
+                from .grounding import blocking_gap
+                if blocking_gap(exc):raise
     if not query and anchor is None and not g.w.chronological:
         # An explicit controller + complement delimiter owns intervening
         # relative syntax. Try the same frame decoder before a root-relative
@@ -1825,14 +1846,12 @@ def question_completions(g,options,question):
 
 
 def completed_query(world,node):
-    """Completed-question past scope for an action, never for a state.
+    """Preserve the past scope supplied by question inversion.
 
-    ``did`` describes a completed action. Only a known non-stative frame is an
-    action; state and stative content keep their unchanged meaning. The same
-    helper serves leading-auxiliary inversion and WH inversion. Compound and
-    qualified meanings keep their own structure while each action sibling is
-    completed independently, and an already completed child is not wrapped
-    twice.
+    A past stative predicate describes an earlier condition; it does not
+    execute an event or inspect today's state. The same helper serves leading
+    auxiliary and WH inversion. Existing temporal scopes remain intact while
+    each unscoped predicate sibling receives the question's past qualifier.
     """
     if isinstance(node,Form):
         if node.op=='not':
@@ -1848,8 +1867,7 @@ def completed_query(world,node):
             roles['content']=completed_query(world,roles['content'])
             return atom('qualified',**roles)
     return (Form('past',(node,))
-            if isinstance(node,Atom) and node.predicate in world.seed['frames']
-            and not world.seed['frames'][node.predicate].get('stative') else node)
+            if isinstance(node,Atom) and node.predicate in world.seed['frames'] else node)
 
 
 def guarded_wh(g,words,text,cut,depth=0):

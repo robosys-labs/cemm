@@ -95,6 +95,8 @@ class World:
     speaker: Ref | None = None
     addressee: Ref | None = None
     self_ref: Ref = field(default_factory=lambda: Ref('cemm:self','agent'))
+    chat_participants: dict = field(default_factory=dict)
+    chat_scope: str | None = None
     input_id: str = 'native'
     holes: dict = field(default_factory=dict)
     bound_refs: dict = field(default_factory=dict)
@@ -301,11 +303,59 @@ class World:
         A collection query has no document restriction and can inspect all
         namespaced participants. Generic concepts remain shared evidence.
         """
+        if ref in self.chat_participants.values():return True
         prefix=getattr(self,'reading_document_prefix',None)
         entity=self.entities.get(ref)
         if prefix is None or entity is None:return True
         introduction=self.traces.get(entity.introduction)
         return introduction is not None and introduction.input_id.startswith(prefix)
+
+    def enroll_chat(self, participants, self_name, scope):
+        """Bind a host-declared conversation envelope to native identities.
+
+        Only explicit enrollment can designate the running system. Reading a
+        name in source text never creates this association. Enrollment is
+        reconstructed from the scope journal before its source documents.
+        """
+        from hashlib import sha256
+        if (not isinstance(scope,str) or not scope or not isinstance(participants,dict)
+                or not 1<=len(participants)<=32 or not isinstance(self_name,str)):
+            raise Gap('invalid_chat_enrollment')
+        normalized={}
+        for name,kind in participants.items():
+            if (not isinstance(name,str) or not name.strip() or name!=name.strip()
+                    or len(name)>256 or any(ord(c)<32 or ord(c)==127 for c in name)
+                    or not isinstance(kind,str) or kind not in self.seed['kinds']
+                    or 'agent' not in self.ancestors(kind)):
+                raise Gap('invalid_chat_enrollment')
+            if name.casefold() in normalized:raise Gap('ambiguous_chat_enrollment')
+            normalized[name.casefold()]=(name,kind)
+        own=self_name.casefold()
+        if own not in normalized:raise Gap('self_participant_not_enrolled')
+        if self.chat_participants:
+            expected={name:self.entities[ref].kind for name,ref in self.chat_participants.items()}
+            if (self.chat_scope!=scope or expected!={name:kind for name,(_,kind) in normalized.items()}
+                    or self.chat_participants.get(own)!=self.self_ref):
+                raise Gap('conflicting_chat_enrollment')
+            return dict(self.chat_participants)
+        if self.entities:raise Gap('chat_enrollment_requires_empty_snapshot')
+        key=sha256(scope.encode()).hexdigest()
+        prior=(self.input_id,self.interpretation_refs)
+        self.input_id='reading:chat:'+key+':envelope'
+        self.interpretation_refs=['runtime_participant:'+key]
+        try:
+            for label,(name,kind) in sorted(normalized.items()):
+                ref=(self.self_ref if label==own else
+                     Ref('chat:'+key+':participant:'+sha256(label.encode()).hexdigest()[:24]))
+                tr=self.trace('Enrolled conversation participant: '+name,'introduce_entity')
+                self.entities[ref]=Entity(ref,kind,label,self.step,tr,display=name)
+                node=atom('isa',subject=ref,kind=Ref(kind,'kind'))
+                self.assertions.append((self.step,node,tr));self.claims[tr]=(node,False)
+                self.chat_participants[label]=ref
+            self.chat_scope=scope
+        finally:
+            self.input_id,self.interpretation_refs=prior
+        return dict(self.chat_participants)
 
     def attribution_kind(self, label):
         """Explicit chat profile participant roles; ordinary transcripts keep the legacy default."""
@@ -529,6 +579,8 @@ class World:
     def check_frame(self, meaning):
         spec=self.seed['frames'].get(meaning.predicate)
         if not spec: return None
+        if spec.get('derived_expression'):
+            raise Gap('grounding_expression_requires_instantiation')
         roles=dict(meaning.roles)
         from .transitions import role_shape, role_types
         if not role_shape(spec,roles): raise Gap('unfilled_roles:'+meaning.predicate)
@@ -680,7 +732,12 @@ class World:
                             self.gaps.append({'step':self.step,'input':self.input_id,'text':text,'reason':'unknown_effect_outcome',
                                               'detail':{'meaning':encode(body),'claim':tr,'phase':self.phase,
                                                         'footprint':[{'subject':encode(ref),'dimension':slot} for ref,slot in unknown]}})
-                    if spec.get('stative'):return
+                    # Aspect does not determine the storage representation.
+                    # Only a slot-backed state relation is reconstructed from
+                    # its current effects. A descriptive state with no writes
+                    # (knowing, understanding, requiring, ...) remains an
+                    # ordinary source assertion, including its provenance.
+                    if spec.get('stative') and (spec.get('effects') or spec.get('state_complement')):return
             if spec and occurrence and not negative and not spec.get('stative'):
                 node=Form('past',(body,))
         # Keep signed assertions in source-relative evidence, including scopes.
@@ -800,8 +857,11 @@ class World:
             if attention is not None:out=chain(out,attention.projections(self,at,ownership=True))
         # Root identifiers are projections; trace dependencies are kept separately.
         roots=[]; provenance={}
+        from .cognition import reconcile_reports
+        out=reconcile_reports(self,out,at)
         from .situations import conditional_guard_rows
-        for row in conditional_guard_rows(out):
+        from .reference_identity import guard_projection
+        for row in guard_projection(self,conditional_guard_rows(out),at,graph=graph):
             node,tr,rule=row[:3]
             ownership=row[3] if len(row)==4 else None
             # All views (including situation identity and derived relation
@@ -840,6 +900,10 @@ class World:
         checked=verify_transitions(self,at)
         if not checked['valid']:
             return {'status':'unknown','complete':False,'proof_verified':False,'transition_audit':checked,'query':encode(node),'gaps':list(self.gaps),'at':self.step if at is None else at}
+        from .cognition import query_knowledge
+        cognitive=query_knowledge(self,node,at=at)
+        if cognitive is not None:
+            return {**cognitive,'transition_audit':checked}
         from .computation import query_value
         # Only an expression with an owned operand requests the source view.
         # Pure literal calculations remain independent of source assertions.
@@ -907,7 +971,8 @@ class World:
             roots.append(Root(key,self.source,' | '.join(self.traces[t].text for t in deps),result))
             prov[key]={'rule':rule,'dependencies':deps,'ownership':ownership}
             if result!=node:partial_nodes.append((result,'lower_bound_not_exact_total'))
-        r=Reasoner(roots,max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS); a=r.query(node)
+        from .observation import cognitive_reasoner
+        r,observation_stages=cognitive_reasoner(self,roots,prov,at); a=r.query(node)
         ids=[x['id'] for x in a.evidence]
         def underspecified(n):
             if isinstance(n,Atom):return n.predicate=='modal_unspecified' or any(underspecified(v) for _,v in n.roles)
@@ -930,6 +995,19 @@ class World:
                 'projection':projection,
                 'trace':trace,
                 'gaps':list(self.gaps),'scope':'source-relative','at':self.step if at is None else at}
+        learning={dep for row in projection.values()
+                  for dep in row.get('ownership',{}).get('lexical_refs',())}
+        if observation_stages is not None:
+            answer['observation_stages']=observation_stages
+            learning.update(dep for identifier in ids if identifier in r.native_observations
+                            for dep in r.native_observations[identifier].learning)
+        if learning:answer['query_learning']=sorted(learning)
+        from .reference_identity import issues_for
+        reference_issues=issues_for(self,node,at)
+        if reference_issues:answer['reference_issues']=reference_issues
+        from .cognition import historical_self_report
+        reported=historical_self_report(self,node)
+        if reported:answer['epistemic_report']=reported
         if computation is not None:
             answer['computation']=receipt
             # Known inputs survive even when another input is unresolved.
@@ -963,7 +1041,10 @@ class World:
                     self.step if at is None else at,limit=SOURCE_REASONING_FACTS)
                 relation='guarded_interval_not_exact_value'
             if target is not None:
-                partial_reasoner=Reasoner(owned_projection[0],max_work=SOURCE_REASONING_WORK,max_facts=SOURCE_REASONING_FACTS)
+                from .cognition import epistemic_predicates
+                partial_reasoner=Reasoner(owned_projection[0],max_work=SOURCE_REASONING_WORK,
+                    max_facts=SOURCE_REASONING_FACTS,runtime_self=self.self_ref,
+                    runtime_epistemic=epistemic_predicates(self))
                 partial_provenance=owned_projection[1]
                 partial_nodes.append((target,relation))
         if a.status=='unknown' and partial_nodes:

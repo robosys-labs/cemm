@@ -516,6 +516,10 @@ class ContinuousMeaning:
                 'decisions':encode({source:native.active_attention.decision_view(source,ds,native) for source,ds in getattr(native,'active_decisions',{}).items()}) if hasattr(native,'active_attention') else {},
                 'source_units':len(checkpoints),
                 'reading_evidence':{key:native.prose_sources[key] for key in dict.fromkeys(t['input'] for t in answer.get('trace',{}).values()) if key in getattr(native,'prose_sources',{})}}
+        if 'cognition' in answer:
+            result['cognition']=deepcopy(answer['cognition'])
+        for key in ('observation_stages','query_learning','inspection_verified','reference_issues','epistemic_report'):
+            if key in answer:result[key]=deepcopy(answer[key])
         if 'computation' in answer:
             result['computation']=answer['computation']
             for item in result['computation'].get('inputs',()):
@@ -532,7 +536,7 @@ class ContinuousMeaning:
             for dependency in lexical:
                 source=dependency.get('source')
                 if source in getattr(native,'prose_sources',{}):result['reading_evidence'][source]=native.prose_sources[source]
-        if answer['status']!='supported':
+        if answer['status']!='supported' and 'cognition' not in answer:
             from .acquisition import query_active_relational_learning
             interpretations=query_active_relational_learning(native,node)
             if interpretations is not None:result['learned_interpretations']=interpretations
@@ -555,9 +559,13 @@ class ContinuousMeaning:
                     for item in row.get('ownership',{}).get('lexical_refs',()) if item in definitions)
         pending=list(used)
         while pending:
-            dependency=definitions[pending.pop()].get('depends_on')
-            if dependency in definitions and dependency not in used:
-                used.add(dependency);pending.append(dependency)
+            record=definitions[pending.pop()]
+            dependencies=(*record.get('schema_dependencies',()),
+                          *record.get('expression',{}).get('dependencies',()),
+                          *((record['depends_on'],) if record.get('depends_on') else ()))
+            for dependency in dependencies:
+                if dependency in definitions and dependency not in used:
+                    used.add(dependency);pending.append(dependency)
         return [{'id':key,**deepcopy(definitions[key])} for key in sorted(used)]
 
     def _interpretation_answers(self,node,native):
@@ -913,7 +921,9 @@ class ContinuousMeaning:
             roots=[Root(f"assumption:{branch['id']}:{i}",native.source,'event-local predicted state',
                         native.normalize(atom('state',subject=r,dimension=s,value=v)),authority='assumption')
                    for i,(r,s,v) in enumerate(branch['states'])]
-            reasoner=Reasoner([*roots,*rule_roots],hypothetical=True,max_work=remaining)
+            from .cognition import epistemic_predicates
+            reasoner=Reasoner([*roots,*rule_roots],hypothetical=True,max_work=remaining,
+                runtime_self=native.self_ref,runtime_epistemic=epistemic_predicates(native))
             remaining=max(0,remaining-reasoner.build_work)
             if remaining==0:
                 branch['answer']={'status':'pending_query','complete':False}

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 from .language import Grounder
-from .model import Atom, Ref, Var, decode
+from .model import Atom, Form, Ref, Var, Number, decode
 from .conversation_language import value_surface
 from .seed import load_seed
 
@@ -151,7 +151,37 @@ def teaching_reply(engine, goal, answer, raw):
     return f'{subject[:1].upper()}{subject[1:]} {verb} {value}.'
 
 
+def historical_report_reply(answer):
+    """Keep an earlier self-report distinct from recorded runtime acquisition."""
+    status=answer.get('native_status',answer.get('status'))
+    if status=='supported':
+        return 'The conversation supports that as a report about my earlier knowledge or learning. Actual learning changes can be inspected separately.'
+    if status=='denied':
+        return 'The retained sources dispute that report about my earlier knowledge or learning.'
+    if status=='conflict':
+        return 'The retained sources disagree about my earlier knowledge or learning.'
+    return 'I have not established that earlier report from the sources available here.'
+
+
+def reference_reply(answer):
+    """Present evidence-backed identity uncertainty for any native query."""
+    issue = answer['reference_issues'][0]
+    if issue.get('state') == 'conflicted':
+        return 'The sources give conflicting descriptions of this concept. Which description should be corrected?'
+    reference = decode(issue['reference'])
+    label = reference.name
+    kinds = [decode(row['kind']).name for row in issue.get('classification_candidates', ())]
+    common = [decode(value).name for value in issue.get('common_types', ())]
+    text = ('The sources describe ' + label + ' as ' + ' and '.join(kinds[:4]) + '. ') if kinds else ''
+    useful = [name for name in common if name != 'entity']
+    if useful:
+        text += 'Both descriptions support: ' + ', '.join(useful[:4]) + '. '
+    return text + issue['question']
+
+
 def missing_answer_text(answer, question):
+    if answer.get('reference_issues'):
+        return answer['reference_issues'][0]['question']
     if normalized(question) == 'what is my name':
         return 'I don’t know your name yet. What should I call you?'
     if answer.get('query_gap'):
@@ -171,6 +201,13 @@ def acknowledgement(result, source_id, speaker):
         return 'I couldn’t apply that correction yet. Can you make it more specific?'
     if result.get('applied') is True:
         return 'Thanks for correcting me. I’ve reconsidered the affected meanings.'
+    definitions = [row for row in result.get('definition_view', {}).get('accepted', {}).values()
+                   if row.get('external_source', {}).get('document') == source_id
+                   and isinstance(row.get('surface'), str) and isinstance(row.get('known'), str)]
+    if definitions:
+        meanings = '; '.join('“' + row['surface'] + '” means “' + row['known'] + '”'
+                             for row in definitions)
+        return 'I’ve learned that ' + meanings + ' in this conversation.'
     rows = [r for r in result.get('partial_sources', ()) if r.get('source', {}).get('document') == source_id]
     if not rows:
         return 'I haven’t found a clear meaning in that yet. Can you explain it another way?'
@@ -195,6 +232,170 @@ def acknowledgement(result, source_id, speaker):
                         word = options[0]
                         return f'I understand — you’re {word}. What would you like to do?'
     return 'I’ve retained that in our conversation. You can ask me about it or teach me more.'
+
+
+
+def cognitive_reply(answer, seed, _depth=0):
+    """Present native introspection receipts without deciding what is known.
+
+    The evaluator owns evidence, polarity, uncertainty and search bounds. This
+    adapter only names the resulting native meanings; its text is never taught
+    back to the knowledge state.
+    """
+    receipt = answer.get('cognition')
+    if not isinstance(receipt, dict):
+        return None
+    labels = answer.get('render_labels', {})
+    if receipt.get('operation') in {'and', 'or'} and _depth < 8:
+        parts = [cognitive_reply({**operand, 'render_labels': labels}, seed, _depth+1)
+                 for operand in receipt.get('operands', ())]
+        if parts and all(part is not None for part in parts):
+            return '\n'.join(parts)
+    def term(value, depth=0):
+        if depth > 5:
+            return 'the nested meaning'
+        if isinstance(value, Ref):
+            if value.sort == 'kind':
+                return value.name
+            return labels.get(value.name, value.name if ':' not in value.name else 'the referenced participant')
+        if isinstance(value, Var):
+            return 'the requested information'
+        if isinstance(value, Number):
+            return str(value.value) + (' ' + value.unit if value.unit else '')
+        if isinstance(value, str):
+            return value
+        if isinstance(value, Form):
+            if value.op == 'not':
+                return 'it is not the case that ' + term(value.args[0], depth+1)
+            join = {'and': ' and ', 'or': ' or '}.get(value.op)
+            if join:
+                return join.join(term(child, depth+1) for child in value.args)
+            return value.op + ' (' + '; '.join(term(child, depth+1) for child in value.args) + ')'
+        if not isinstance(value, Atom):
+            return 'the requested information'
+        roles = dict(value.roles)
+        render = lambda field: term(roles[field], depth+1)
+        if value.predicate == 'isa' and set(roles) == {'subject', 'kind'}:
+            classification = (' is a kind of ' if isinstance(roles['subject'], Ref)
+                              and roles['subject'].sort == 'kind' else
+                              ' is an ' if render('kind')[:1].casefold() in 'aeiou' else ' is a ')
+            return render('subject') + classification + render('kind')
+        if value.predicate == 'state' and set(roles) == {'subject', 'dimension', 'value'}:
+            words = [word for word, spec in seed.get('properties', {}).items()
+                     if spec[0] == roles['dimension'] and decode(spec[1]) == roles['value']]
+            if words:
+                return render('subject') + ' is ' + words[0]
+            return render('subject') + ' has ' + str(roles['dimension']) + ' ' + render('value')
+        if value.predicate == 'designation' and set(roles) == {'subject', 'label'}:
+            return render('subject') + ' is called ' + render('label')
+        if value.predicate in {'has', 'in'} and set(roles) == {'subject', 'object'}:
+            return render('subject') + (' has ' if value.predicate == 'has' else ' is in ') + render('object')
+        if value.predicate in {'know', 'know_that'}:
+            target = 'content' if 'content' in roles else 'object'
+            return render('subject') + ' knows ' + render(target)
+        spec = seed.get('frames', {}).get(value.predicate, {})
+        if 'subject' in roles and set(roles) == {'subject', 'object'} and spec:
+            forms = spec.get('forms', ())
+            verb = forms[1] if len(forms) > 1 else value.predicate
+            return render('subject') + ' ' + verb + ' ' + render('object')
+        return value.predicate.replace('_', ' ') + ' (' + ', '.join(
+            role + ': ' + term(operand, depth+1) for role, operand in value.roles) + ')'
+    target = decode(receipt.get('target'))
+    state = receipt.get('state')
+    label = term(target) if target is not None else 'that topic'
+    if receipt.get('reason') == 'native_epistemic_assessment_not_implemented':
+        return 'I have not assessed my understanding of ' + label + '. Ask me something specific about it so we can check.'
+    native = receipt.get('native_contract')
+    if isinstance(native, dict) and state == 'known':
+        mode = native.get('mode')
+        if native.get('family') == 'cognition':
+            action = ('inspect the available knowledge' if mode == 'inspect'
+                      else 'acquire knowledge from supplied evidence')
+            text = 'I have a native ' + str(native.get('operation', label)) + ' operation to ' + action + '.'
+        else:
+            description = {'describe_state':'a descriptive state', 'model_state':'a modeled state relation',
+                           'model_event':'a modeled action', 'describe':'a descriptive relation',
+                           'evaluate':'a computation'}.get(mode, 'a semantic operation')
+            text = 'I have a native model of ' + str(native.get('operation', label)) + ' as ' + description + '.'
+            roles = native.get('role_types', {})
+            if roles:
+                text += ' Its roles are ' + ', '.join(role + ': ' + domain for role, domain in roles.items()) + '.'
+            effects = native.get('specification', {}).get('effects', ())
+            if effects:
+                text += ' The contract describes ' + str(len(effects)) + ' modeled state change' + ('s' if len(effects)!=1 else '') + '.'
+        if native.get('accepts_open_target'):
+            text += ' It can work with unfamiliar topics.'
+        return text
+    if receipt.get('mode') == 'acquire':
+        if state == 'rejected':
+            return 'I could not apply that correction. Which statement should I correct?'
+        if state == 'needs_evidence':
+            return 'I am ready to learn about ' + label + '. Tell me something about it, or give me text to read.'
+        if state == 'acquired':
+            return 'I have integrated new information about ' + label + ' from the supplied evidence.'
+        if state == 'unchanged':
+            return 'I retained the supplied evidence, but it did not add new knowledge about ' + label + '.'
+        return 'I understood part of the supplied evidence about ' + label + ', but some meanings are still unresolved.'
+    if state == 'available':
+        if receipt.get('capability') == 'acquire':
+            return 'Yes. I can learn about ' + label + ' from explanations and text you provide.'
+        if receipt.get('capability') == 'inspect':
+            return 'Yes. I can inspect the knowledge available about ' + label + '.'
+    if receipt.get('operation') == 'know_that':
+        content_status = receipt.get('content_status')
+        if state in {'known', 'partial'} and content_status == 'supported':
+            return 'I have support for that claim in the knowledge available here.'
+        if content_status == 'denied':
+            return 'I have evidence against that claim in the knowledge available here.'
+        if content_status == 'conflict' or state == 'conflicted':
+            return 'I have conflicting evidence about that claim.'
+        return 'I have not established that claim from the knowledge available here.'
+    if receipt.get('reason') == 'cognitive_target_ambiguous':
+        return 'I found more than one possible meaning for ' + label + '. Which one do you mean?'
+    direct_types = set()
+    for row in receipt.get('facts', ()):
+        meaning = decode(row.get('meaning'))
+        if (isinstance(meaning, Atom) and meaning.predicate == 'isa'
+                and any(part.get('rule') == 'asserted' for part in row.get('projection', {}).values())):
+            direct_types.add(dict(meaning.roles).get('subject'))
+    facts = []
+    for row in receipt.get('facts', ()):
+        if row.get('status') not in {'supported', 'preferred_supported'}:
+            continue
+        if any(part.get('rule') == 'unresolved_identity_candidate' for part in row.get('projection', {}).values()):
+            continue
+        meaning = decode(row.get('meaning'))
+        if (isinstance(meaning, Atom) and meaning.predicate == 'isa'
+                and dict(meaning.roles).get('subject') in direct_types
+                and row.get('projection') and all(part.get('rule') == 'taxonomy_transitivity'
+                                                for part in row['projection'].values())):
+            continue
+        if meaning is not None:
+            text = term(meaning)
+            if text not in facts:
+                facts.append(text)
+    if state == 'conflicted':
+        return 'I have conflicting information about ' + label + '. You can inspect or correct its sources.'
+    issues = receipt.get('reference_issues', ())
+    if issues:
+        issue = issues[0]
+        candidates = [term(decode(row['meaning'])) for row in issue.get('classification_candidates', ())]
+        text = ('What remains supported here: ' + '; '.join(facts[:4]) + '. ') if facts else ''
+        if candidates:
+            text += 'The sources give these competing descriptions: ' + '; '.join(candidates[:4]) + '. '
+        return text + issue['question']
+    if facts:
+        text = 'What I know here: ' + '; '.join(facts[:6]) + '.'
+        if len(facts) > 6 or not receipt.get('search_complete', True):
+            text += ' This is a bounded summary of the available information.'
+        if receipt.get('open_dependencies'):
+            text += ' Some related meanings are still unresolved.'
+        return text
+    if state == 'unfamiliar':
+        return 'I do not have substantive knowledge about ' + label + ' here yet. You can explain it to me.'
+    if state == 'partial':
+        return 'I have encountered ' + label + ', but its meaning is still incomplete.'
+    return 'I have not finished resolving what I know about ' + label + '.'
 
 
 def render_goal(answer, seed):

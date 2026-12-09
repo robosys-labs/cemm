@@ -561,7 +561,9 @@
     "charged",
     "exchanged",
     "managed",
-    "formed"
+    "formed",
+    "learned",
+    "learnt"
   ],
   "word_parts": {
     "safe": "compound",
@@ -1221,6 +1223,9 @@
     "property_interval": {
       "may": "possible",
       "can": "possible"
+    },
+    "learn": {
+      "can": "capable"
     }
   },
   "activity_genitives": {
@@ -3043,6 +3048,27 @@
         "formed"
       ],
       "pattern": []
+    },
+    "know_that": {
+      "forms": [],
+      "pattern": [
+        "content"
+      ]
+    },
+    "knowledge": {
+      "forms": [],
+      "pattern": []
+    },
+    "learn": {
+      "forms": [
+        "learn",
+        "learns",
+        "learned",
+        "learnt"
+      ],
+      "pattern": [
+        "object"
+      ]
     }
   },
   "complement_operators": {

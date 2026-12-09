@@ -385,23 +385,36 @@ def _checked_process(engine,world,row):
 
 
 def _action_definition(text):
-    """Explicit equivalence, not paraphrase inference or a new action schema."""
+    """Recognize an explicit declaration; the native compiler owns its meaning.
+
+    The bounded RHS may compose existing operators. Merely recognizing it is
+    not evidence that the composition is understood or may execute effects.
+    """
     from .language import ARTICLE,BE,HAVE,AUX,PRONOUN,FUNCTION_WORDS
     # An explicitly introduced generic argument is a parameter, not an
     # indefinite witness or a category restriction. The RHS must refer to
     # that parameter; the typed compiler below the source boundary validates
     # the complete expression. Unsupported templates remain pending.
-    parameterized=re.fullmatch(r'\s*(?:to )?([a-z]+(?: [a-z]+){0,2}) something means to ([a-z]+(?: [a-z]+){1,6})\s*[.!]?\s*',text.casefold())
+    parameterized=re.fullmatch(r'\s*(?:to )?([a-z]+(?: [a-z]+){0,2}?) (that something|something) means to ([a-z0-9 ()\'-]+?)\s*[.!]?\s*',text.casefold())
     if parameterized:
-        surface,known=parameterized.groups();rhs=known.split()
+        surface,argument,known=parameterized.groups();known=known.strip();rhs=known.split()
         reserved=ARTICLE|BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|{'not','never','always','can','must','may'}
         forbidden={'never','and','or','if','unless','then','until'}
         if (surface.split()[0] not in reserved and not set(surface.split()) & (forbidden|{'not'})
-                and rhs.count('it')==1 and rhs[0] not in reserved and not set(rhs) & forbidden):
-            return surface,known,'something'
+                and 1<=len(rhs)<=48 and 'it' in re.findall(r'[a-z]+',known)):
+            return surface,known,argument
         return None
     match=re.fullmatch(r'\s*(?:to )?([a-z]+(?: [a-z]+){0,2}) means to ([a-z]+(?: [a-z]+){0,2}?)(?: (a|an) ([a-z]+(?: [a-z]+){0,2}))?\s*[.!]?\s*',text.casefold())
-    if not match:return None
+    if not match:
+        # More complex controller-only compositions use the same native
+        # compiler. Plain frame aliases retain the established branch below.
+        generic=re.fullmatch(r'\s*(?:to )?([a-z]+(?: [a-z]+){0,2}) means to ([a-z0-9 ()\'-]+?)\s*[.!]?\s*',text.casefold())
+        if generic is None:return None
+        surface,known=generic.groups();known=known.strip()
+        reserved=ARTICLE|BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|{'not','never','always','can','must','may'}
+        if (surface.split()[0] in reserved or set(surface.split())&{'not','never','and','or','if','unless','then','until'}
+                or not 1<=len(known.split())<=48 or surface==known):return None
+        return surface,known,None
     surface,known,article,obj=match.groups()
     reserved=ARTICLE|BE|HAVE|AUX|PRONOUN|FUNCTION_WORDS|{'not','never','always','can','must','may'}
     # The explicit RHS may contain a signed state complement. The native
@@ -409,8 +422,14 @@ def _action_definition(text):
     # No scope/negation is accepted on the declared surface itself.
     rhs=known.split();signed=len(rhs)==3 and rhs[1]=='not' and not obj
     forbidden={'not','never','and','or','if','unless','then','until'}
-    if (surface==known or surface.split()[0] in reserved or known.split()[0] in reserved
-            or set(surface.split()) & forbidden or set(rhs) & (forbidden-({'not'} if signed else set()))):return None
+    if (surface==known or surface.split()[0] in reserved
+            or set(surface.split()) & forbidden):return None
+    if known.split()[0] in reserved:
+        # Native unary operators and copular state descriptions are valid
+        # bodies, not lexical targets. Other reserved forms remain rejected.
+        if not obj and rhs[0] in {'not','can','must','may','be'}:
+            return surface,known,None
+        return None
     if obj and ' ' in surface:return None # do not generalize scoped phrase morphology
     return surface,known,article+' '+obj if obj else None
 
@@ -551,6 +570,83 @@ def retain_reading_definition(world,text,source):
     return True
 
 
+def reading_definition_evidence(world,gap,at=None):
+    """Explain an accepted lexical declaration without erasing its source.
+
+    A retained declaration marker records ownership and recognition. It is
+    unresolved only while its exact live declaration lacks an accepted native
+    binding. Names or a successful unrelated alias cannot settle that marker.
+    """
+    if (gap.get('reason') not in {'explicit_action_definition','explicit_property_definition'}
+            or not getattr(world,'active_reading',False)):
+        return None
+    at=world.step if at is None else at
+    owners=getattr(world,'reading_definition_owners',{})
+    definitions=getattr(world,'reading_definitions',{})
+    reviewed={**getattr(world,'reading_reviewed_knowledge',{}),
+              **getattr(world,'reading_reviewed_properties',{})}
+    from .situations import current_context_requirement
+    def current_owner(source):
+        owner=owners.get(source)
+        if not owner or owner.get('attribution_valid') is False or not owner.get('positive'):
+            return None
+        trace=world.traces.get(owner.get('trace'))
+        kind=owner.get('definition_kind','action')
+        if (trace is None or trace.step>at or trace.input_id!=source
+                or trace.rule!='reading_'+kind+'_definition' or trace.text!=owner.get('text')):
+            return None
+        context=owner.get('context')
+        if context and (context.get('root') is None or not current_context_requirement(world,context)):
+            return None
+        return owner
+    owner=current_owner(gap.get('input'))
+    if (owner is None or owner.get('trace')!=gap.get('detail',{}).get('trace')
+            or owner.get('text')!=gap.get('text')
+            or gap['reason']!='explicit_'+owner.get('definition_kind','action')+'_definition'):
+        return None
+    def sources(record):
+        expected=record.get('owner',{}).get('context')
+        for source in record.get('equivalent_sources',[record.get('source')]):
+            live=current_owner(source)
+            if live is None:continue
+            context=live.get('context')
+            actual=({'source':context['source'],'root':encode(context['root'])}
+                    if context else None)
+            if actual==expected:yield live
+    memo={}
+    def evidence(identifier,stack=()):
+        if identifier in memo:return memo[identifier]
+        if identifier in stack or len(stack)>64:return None
+        record=definitions.get(identifier) or reviewed.get(identifier)
+        if record is None:return None
+        traces=set();identifiers={identifier}
+        if identifier in definitions:
+            live=next(sources(record),None)
+            if live is None or not record.get('owner',{}).get('decoded'):return None
+            application=record.get('application_context')
+            if application and not current_context_requirement(world,
+                    {'source':application['source'],'root':decode(application['root'])}):return None
+            traces.add(live['trace'])
+        dependencies=(*record.get('schema_dependencies',()),
+                      *record.get('expression',{}).get('dependencies',()),
+                      *((record['depends_on'],) if record.get('depends_on') else ()))
+        for dependency in dependencies:
+            nested=evidence(dependency,(*stack,identifier))
+            if nested is None:return None
+            identifiers.update(nested[0]);traces.update(nested[1])
+        memo[identifier]=(identifiers,traces)
+        return memo[identifier]
+    for identifier,record in definitions.items():
+        if (gap['input'] not in record.get('equivalent_sources',[record.get('source')])
+                or record.get('definition_kind','action')!=owner.get('definition_kind','action')
+                or record.get('surface')!=owner.get('pair',(None,))[0]):continue
+        resolved=evidence(identifier)
+        if resolved is not None:
+            return {'definition_ids':sorted(resolved[0]),
+                    'source_traces':sorted(resolved[1]|{owner['trace']})}
+    return None
+
+
 def _definition_record(portable,*,kind='action',negative=False):
     if not isinstance(portable,dict) or set(portable)!={'text','external_source'}:raise Gap('invalid_shared_action_definition')
     text,source=portable['text'],portable['external_source']
@@ -610,10 +706,11 @@ def _source_world(engine,definitions=None,*,strict=False,property_definitions=()
     if definitions is None:definitions=[_portable_definition(r) for r in engine.definitions.values() if r.get('external_source')]
     if not isinstance(definitions,list) or len(definitions)>64:raise Gap('definition_budget')
     if not isinstance(property_definitions,(list,tuple)) or len(property_definitions)>2048:raise Gap('definition_budget')
-    if not definitions and not property_definitions and not reviewed_properties and not action_declarations and not any((reviewed_knowledge or {}).values()):return World(seed=deepcopy(engine.base_seed)),[],[]
+    base=engine._native_base_seed()
+    if not definitions and not property_definitions and not reviewed_properties and not action_declarations and not any((reviewed_knowledge or {}).values()):return World(seed=base),[],[]
     accepted=[];omitted=[];pending=[_definition_record(p) for p in definitions]
     if len({r['surface'] for r in pending})!=len(pending):raise Gap('conflicting_source_definitions')
-    with Engine(seed=engine.base_seed,diagnostics=False) as scratch:
+    with Engine(seed=base,diagnostics=False,_upgrade_cognition=False) as scratch:
         reviewed=reviewed_property_view(engine.base_seed,reviewed_properties)
         scratch.property_lessons=deepcopy(reviewed)
         reviewed_rows={}

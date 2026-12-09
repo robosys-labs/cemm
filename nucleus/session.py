@@ -35,12 +35,16 @@ class Engine:
     MAX_PROSE_UNITS = 2048
     PROFILE = 'grounded-episode/65'
 
-    def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024):
+    def __init__(self, db=None, *, source='scene', chronological=False, seed=None, language_adapter=None, diagnostics=True, trace_limit=1024,_upgrade_cognition=True,_journal_prefix=None):
         if not isinstance(diagnostics,bool) or not isinstance(trace_limit,int) or not 1<=trace_limit<=8192:raise ValueError('invalid_diagnostic_options')
+        if type(_upgrade_cognition) is not bool:raise ValueError('invalid_cognitive_profile_option')
         self.diagnostics,self.trace_limit=diagnostics,trace_limit
         self.db = sqlite3.connect(':memory:' if db is None else str(db))
         self.db.execute('PRAGMA busy_timeout=3000')
         self.db.execute('CREATE TABLE IF NOT EXISTS episode_log(seq INTEGER PRIMARY KEY, op TEXT NOT NULL, payload TEXT NOT NULL)')
+        if _journal_prefix is not None:
+            if db is not None:raise ValueError('journal_snapshot_requires_memory')
+            self.db.executemany('INSERT INTO episode_log VALUES(?,?,?)',_journal_prefix)
         self.db.commit()
         if language_adapter not in {None,"en","native"}:raise Gap("unsupported_language_adapter")
         self.native_words={}
@@ -48,6 +52,8 @@ class Engine:
         self.records = []
         self.questions = {}
         self.support_scopes = {}
+        self.cognitive_goals = {}
+        self.cognitive_profile = None
         self._prose_cache = {}
         self.confirmations = {}
         self.modal_senses = {}
@@ -72,6 +78,12 @@ class Engine:
             if seed is not None and digest(base)!=self.base_digest:
                 raise Gap('seed_profile_mismatch')
         if language_adapter is not None and self.language_adapter!=language_adapter:raise Gap('language_adapter_mismatch')
+        # Record the small native-operator upgrade separately from the pinned
+        # original seed. Raw sources and reviewed lessons remain unchanged.
+        from .cognitive_profile import upgrade_patch, extend_patch
+        if _upgrade_cognition:
+            patch=upgrade_patch(self.seed)
+            if patch is not None:self._append('cognitive_profile',extend_patch(self.cognitive_profile,patch))
         self.w = self._blank()
         # Progress is a cursor, not a cached semantic conclusion. Reopen
         # deterministically reconstructs only the completed prefix.
@@ -93,11 +105,21 @@ class Engine:
         world.decoding_observer=None
         world._decode_selected=set()
         world.language_adapter=self.language_adapter
-        world.native_words=deepcopy(self.native_words)
+        from .native_pieces import active_bindings
+        world.native_binding_gaps={}
+        world.native_words=active_bindings(self,blocked=world.native_binding_gaps)
         world.modal_senses=deepcopy(self.modal_senses)
         world.property_lessons=deepcopy(self.property_lessons)
         world.source_assumptions=deepcopy(self.assumptions)
         return world
+
+    def _native_base_seed(self):
+        """The pinned native basis plus its exact recorded operator upgrade."""
+        base=deepcopy(self.base_seed)
+        if self.cognitive_profile is not None:
+            from .cognitive_profile import apply_patch
+            apply_patch(base,self.cognitive_profile)
+        return base
 
     def _apply(self, op, data):
         if op=='init':
@@ -110,6 +132,10 @@ class Engine:
             self.native_words.pop(data['surface'],None);self.cursor=0
         elif op=='append': self.records.extend(data)
         elif op=='support_scope':self.support_scopes[data['scope']]=data
+        elif op=='cognitive_goal':self.cognitive_goals[data['id']]=data
+        elif op=='cancel_cognitive_goal':self.cognitive_goals.pop(data['id'],None)
+        elif op=='cognitive_profile':
+            self.cognitive_profile=deepcopy(data);self._rebuild_seed()
         elif op=='search_progress':
             # Scheduling metadata shares the source journal without copying
             # every retained raw document on each unsuccessful provider call.
@@ -117,6 +143,8 @@ class Engine:
         elif op=='drop_support_scope':
             self.support_scopes.pop(data['scope'],None)
             self._prose_cache.pop(data['scope'],None)
+            self.cognitive_goals={key:value for key,value in self.cognitive_goals.items()
+                                  if value.get('source_scope')!=data['scope']}
         elif op=='source_knowledge':
             self.definitions.update({v['surface']:v for v in data['definitions']})
             self.records.extend(data['records']);self._rebuild_seed();self.cursor=0
@@ -170,7 +198,8 @@ class Engine:
         roots=set(removed);removed=set(removed)
         while True:
             dependents={v['id'] for v in [*self.lessons.values(),*self.direct_lessons.values(),*self.property_lessons.values()]
-                        if v.get('depends_on') in removed or set(v.get('schema_dependencies',[])) & removed}
+                        if v.get('depends_on') in removed or (set(v.get('schema_dependencies',[])) |
+                            set(v.get('expression',{}).get('dependencies',()))) & removed}
             if dependents<=removed:break
             removed.update(dependents)
         self.direct_lessons={k:v for k,v in self.direct_lessons.items() if v['id'] not in removed}
@@ -183,6 +212,9 @@ class Engine:
         uses the same closure, including after withdrawal or a restart.
         """
         self.seed=deepcopy(self.base_seed);self.lessons={}
+        if self.cognitive_profile is not None:
+            from .cognitive_profile import apply_patch
+            apply_patch(self.seed,self.cognitive_profile)
         for surface,lesson in self.property_lessons.items():self.seed['properties'][surface]=deepcopy(lesson['binding'])
         for k,lesson in self.nominal_lessons.items():
             if 'head' in lesson:self.seed['kinds'][k]=[lesson['head']]
@@ -190,6 +222,9 @@ class Engine:
         pending=list(self.direct_lessons.values());definitions=list(self.definitions.values());blocked={}
         def add(lesson):
             frame=lesson['frame'];surface=lesson['surface']
+            if ('schema' in lesson and not (lesson['schema'].get('derived_expression')
+                    and frame in self.seed['frames'])):
+                self.seed['frames'][frame]=deepcopy(lesson['schema'])
             if 'expression' in lesson:
                 target=lesson.get('phrase_target',surface)
                 self.seed.setdefault('predicate_expressions',{})[target]=deepcopy(lesson['expression'])
@@ -201,7 +236,6 @@ class Engine:
                 self.lessons[surface]=lesson;return
             if lesson.get('base'):self.seed.setdefault('imperative_aliases',[]).append(surface)
             if lesson.get('role_domains'):self.seed.setdefault('action_role_domains',{})[surface]=deepcopy(lesson['role_domains'])
-            if 'schema' in lesson:self.seed['frames'][frame]=deepcopy(lesson['schema'])
             forms=self.seed['frames'][frame]['forms']
             if surface not in forms:forms.append(surface)
             if lesson['completed'] and surface not in self.seed['completed_forms']:self.seed['completed_forms'].append(surface)
@@ -214,14 +248,17 @@ class Engine:
                 self.seed.setdefault('surface_alternatives',{})[surface]=list(lesson['frame_bindings'])
             self.lessons[surface]=lesson
         while pending or definitions:
-            progress=False;active={v['id'] for v in self.lessons.values()}
+            progress=False;active={v['id'] for v in [*self.lessons.values(),
+                *self.property_lessons.values(),*self.nominal_lessons.values()]}
             # The disposable reading compiler may preserve independently
             # validated reviewed bindings while a source shadows their word.
             # Their original dependency IDs remain evidence for frozen
             # reviewed dependents, never for unresolved reviewed declarations.
             active.update(getattr(self,'_reading_reviewed_dependencies',()))
             for lesson in pending[:]:
-                deps=set(lesson.get('schema_dependencies',[]))|({lesson['depends_on']} if lesson.get('depends_on') else set())
+                deps=(set(lesson.get('schema_dependencies',[])) |
+                      set(lesson.get('expression',{}).get('dependencies',())) |
+                      ({lesson['depends_on']} if lesson.get('depends_on') else set()))
                 if not deps<=active or ('schema' not in lesson and lesson['frame'] not in self.seed['frames']):continue
                 existing={f:n for n,s in self.seed['frames'].items() for f in s['forms']}.get(lesson['surface'])
                 if existing is not None:continue
@@ -328,9 +365,19 @@ class Engine:
                 if decision['kind']=='action':
                     surface=decision['unknown_surface'];frame=decision['frame']
                     if frame not in trial.seed['frames']:raise Gap('assumption_frame_unavailable')
+                    expression=decision.get('expression')
+                    if expression is not None:
+                        from .grounding_contracts import describe_contract
+                        active=set(trial.learned_forms.values())|set(trial.learned_frames.values())|set(trial.learned_kinds.values())
+                        active.update(row['id'] for row in getattr(trial,'property_lessons',{}).values())
+                        if not set(expression.get('dependencies',()))<=active:
+                            raise Gap('assumption_grounding_dependency_unavailable')
+                        describe_contract(trial,expression)
                     restore=(trial.forms.copy(),trial.seed,trial.confirmations.copy())
                     trial.seed=deepcopy(trial.seed)
                     trial.forms[surface]=frame
+                    if expression is not None:
+                        trial.seed.setdefault('predicate_expressions',{})[surface]=deepcopy(expression)
                     if surface not in trial.seed['frames'][frame]['forms']:trial.seed['frames'][frame]['forms'].append(surface)
                     if decision['completed'] and surface not in trial.seed['completed_forms']:trial.seed['completed_forms'].append(surface)
                 else:
@@ -607,31 +654,31 @@ class Engine:
             # preferred. The live-world answer boundary remains unchanged.
             if unresolved(n) and not active:raise Gap('query_action_unresolved',{'meaning':encode(n)})
             answer=world.ask(n)
-            if active and answer['status']=='unknown':
+            if active and answer['status']=='unknown' and 'cognition' not in answer:
                 from .situations import owned_nominal_answer
                 selected=owned_nominal_answer(world,n)
                 if selected is not None:answer=selected
-            if active and answer['status']=='unknown':
+            if active and answer['status']=='unknown' and 'cognition' not in answer:
                 from .situations import owned_inflection_answer
                 selected=owned_inflection_answer(world,n)
                 if selected is not None:answer=selected
-            if active and answer['status']=='unknown':
+            if active and answer['status']=='unknown' and 'cognition' not in answer:
                 from .situations import owned_count_answer
                 selected=owned_count_answer(world,n,answer)
                 if selected is not None:answer=selected
-            if active and answer['status']=='unknown':
+            if active and answer['status']=='unknown' and 'cognition' not in answer:
                 from .situations import owned_native_role_answer
                 selected=owned_native_role_answer(world,n)
                 if selected is not None:answer=selected
             from .situations import fixed_role_query
             role_query=fixed_role_query(world,n)
-            if role_query is not None and answer['status'] not in {'conflict','denied'}:
+            if role_query is not None and answer['status'] not in {'conflict','denied'} and 'cognition' not in answer:
                 selected=world.ask(role_query)
                 if selectable(selected):
                     answer=selected
                     answer['query_interpretation']={'kind':'scoped_fixed_role_selection','literal_query':encode(n),'selected_query':answer['query'],
                         'selection':'source_backed_fixed_roles_without_witnesses'}
-            if answer['status']=='unknown':
+            if answer['status']=='unknown' and 'cognition' not in answer:
                 from .situations import facet_role_answer
                 selected=facet_role_answer(world,n,active=active)
                 if selected is not None:answer=selected
@@ -645,7 +692,7 @@ class Engine:
                 functional_content=(roles.get('content') if set(roles)=={'content','id','mode'}
                     and isinstance(roles['id'],Var) and isinstance(roles['mode'],Var)
                     and roles['mode'].sort=='text' else None)
-            if answer['status']=='unknown' and not world.chronological and isinstance(functional_content,Atom) and functional_content.predicate in world.seed['frames']:
+            if answer['status']=='unknown' and 'cognition' not in answer and not world.chronological and isinstance(functional_content,Atom) and functional_content.predicate in world.seed['frames']:
                 owner=dict(functional_content.roles).get('subject')
                 if isinstance(owner,Ref) and owner.sort=='kind':
                     functional=world.ask(atom('function',subject=owner,content=functional_content))
@@ -654,7 +701,7 @@ class Engine:
                         answer['query_interpretation']={'kind':'generic_function',
                             'literal_query':encode(n),'selected_query':answer['query'],
                             'selection':'exact_supported_function'}
-            if answer['status']=='unknown' and isinstance(n,Atom) and n.predicate=='function':
+            if answer['status']=='unknown' and 'cognition' not in answer and isinstance(n,Atom) and n.predicate=='function':
                 # A question about use can request a stated affordance. Keep
                 # the capability wrapper in the actual answered proposition.
                 affordance=world.ask(Form('capable',(n,)))
@@ -683,7 +730,7 @@ class Engine:
                     'selected_query':answer.get('query'),'selection':'explicit_passive_role_in_retained_context',
                     'owners':owners}
             query_lessons=sorted(property_ids.intersection(trial.interpretation_refs))
-            if query_lessons:answer['query_learning']=query_lessons
+            if query_lessons:answer['query_learning']=sorted(set(answer.get('query_learning',()))|set(query_lessons))
             aliases=[x[12:] for x in trial.interpretation_refs if x.startswith('designation:') and x[12:] in world.traces]
             if aliases:
                 answer['query_designations']=sorted(set(aliases));answer.setdefault('trace',{}).update(world.explain_trace(aliases))
@@ -726,7 +773,7 @@ class Engine:
             # Carry only the labels actually used, never the whole world.
             by_name={ref.name:(entity.display or entity.label)
                      for ref,entity in world.entities.items()}
-            used=_reference_names(answer.get('bindings'))
+            used=_reference_names([answer.get('bindings'),answer.get('cognition')])
             labels={name:by_name[name] for name in used if name in by_name}
             if labels:answer['render_labels']=labels
             # A wh-location question can concern containment, topology or
@@ -759,7 +806,8 @@ class Engine:
                         labels={name:by_name[name] for name in used if name in by_name}
                         if labels:answer['render_labels']=labels
             for key in ('question','query_interpretation','query_learning','query_designations',
-                        'query_gap','detail','gaps','learning_evidence','tentative','assumptions','computation','query_context'):
+                        'query_gap','detail','gaps','learning_evidence','tentative','assumptions','computation','query_context',
+                        'cognition','inspection_verified','observation_stages','reference_issues','epistemic_report'):
                 if key in raw:answer[key]=raw[key]
             if 'query_context' in answer:answer['query_context']={**answer['query_context'],'source_scope':source_scope}
             if (raw['status']=='unknown' and raw.get('query_gap')
@@ -813,6 +861,45 @@ class Engine:
         if at is not None and (type(at) is not int or not 0<=at<=self.w.step):raise Gap('invalid_historical_step')
         world=self.w if at is None or at==self.w.step else self._reconstruct(at)
         return {**self._learning_evidence(world.ask(meaning)),'revision':self.seq,'native_query':encode(meaning)}
+
+    def cognitive(self,meaning,*,evidence=None,source_scope=None,speaker=None,
+                  addressee=None,document_id=None,unit_budget=128):
+        """Execute an explicit native inspection or acquisition intention."""
+        from .cognitive_actions import operate
+        return operate(self,meaning,evidence=evidence,source_scope=source_scope,
+                       speaker=speaker,addressee=addressee,document_id=document_id,
+                       unit_budget=unit_budget)
+
+    def cognitive_text(self,text,*,source_scope,speaker=None,addressee=None,unit_budget=128):
+        """Host-dispatched positive learning requests; ordinary text returns None."""
+        from .cognitive_actions import request_text
+        return request_text(self,text,source_scope=source_scope,speaker=speaker,
+                            addressee=addressee,unit_budget=unit_budget)
+
+    def learning_goals(self,*,source_scope=None,unit_budget=128):
+        from .cognitive_actions import goals
+        return goals(self,source_scope=source_scope,unit_budget=unit_budget)
+
+    def knowledge_change(self,target,*,before_revision,after_revision=None,source_scope=None,unit_budget=128):
+        """Inspect a native knowledge change from two exact retained revisions."""
+        from .knowledge_changes import inspect_change
+        return inspect_change(self,target,before_revision=before_revision,after_revision=after_revision,
+                              source_scope=source_scope,unit_budget=unit_budget)
+
+    def verify_knowledge_change(self,receipt):
+        from .knowledge_changes import verify_change
+        return verify_change(self,receipt)
+
+    def compare_knowledge(self,before,after,*,unit_budget=128):
+        """Compare the same native inquiry at two recorded interpretation states."""
+        from .knowledge_changes import compare_observations
+        return compare_observations(self,before,after,unit_budget=unit_budget)
+
+    def cancel_learning_goal(self,goal_id):
+        if not self._current():raise Gap('stale_session_reopen')
+        if goal_id not in self.cognitive_goals:raise Gap('unknown_cognitive_goal')
+        self._append('cancel_cognitive_goal',{'id':goal_id})
+        return {'cancelled':goal_id,'revision':self.seq}
 
     def retained_answers(self):return {key:self.ask(text) for key,text in self.questions.items()}
 
@@ -874,11 +961,27 @@ class Engine:
             if known is not None:
                 if not isinstance(known,str) or known not in self.w.forms:raise Gap('unknown_action_definition')
                 frame=self.w.forms[known]
-                original=decode(row['candidate_meaning']);roles=dict(original.roles)
+                original=decode(row['candidate_meaning'])
+                roles=(decode(row['expression_arguments']) if row.get('expression_arguments') is not None
+                       else dict(original.roles) if isinstance(original,Atom) else None)
+                if roles is None:raise Gap('incompatible_assumption_correction')
                 from .grounding import constraints
                 from .transitions import role_shape
-                meaning=atom(frame,**roles)
-                if not role_shape(self.seed['frames'][frame],roles) or not constraints(self.w,meaning):raise Gap('incompatible_assumption_correction')
+                from .grounding_contracts import expression_contract,instantiate_contract
+                expression=expression_contract(self.seed,known)
+                if expression is not None:
+                    if set(roles)!=set(expression['parameters']):
+                        raise Gap('incompatible_assumption_grounding_roles')
+                    try:meaning=instantiate_contract(self.w,expression,roles)
+                    except Gap as exc:raise Gap('incompatible_assumption_grounding:'+str(exc)) from exc
+                    expression=deepcopy(expression)
+                    dependency=self.w.learned_forms.get(known)
+                    expression['dependencies']=sorted(set(expression['dependencies'])|({dependency} if dependency else set()))
+                    row['expression']=expression;row['expression_arguments']=encode(roles)
+                else:
+                    meaning=atom(frame,**roles)
+                    if not role_shape(self.seed['frames'][frame],roles) or not constraints(self.w,meaning):raise Gap('incompatible_assumption_correction')
+                    row.pop('expression',None);row.pop('expression_arguments',None)
                 row.update(frame=frame,surface=known,completed=known in self.seed['completed_forms'],candidate_meaning=encode(meaning))
             if learn:
                 surface=row['unknown_surface']
@@ -888,6 +991,9 @@ class Engine:
                 if owned:row['revoke_lesson']=old['id']
                 row['lesson']={'surface':surface,'frame':row['frame'],'completed':row['completed'],
                                'id':f'lesson:{self.seq+1}:{surface}','evidence':{'review':assumption_id,'known':row['surface']},'depends_on':None}
+                if row.get('expression') is not None:
+                    row['lesson'].update(expression=deepcopy(row['expression']),
+                        schema_dependencies=list(row['expression']['dependencies']))
             elif previous_lesson:row['lesson']=previous_lesson
         else:
             if known is not None or learn:raise Gap('invalid_assumption_review')
@@ -990,14 +1096,15 @@ class Engine:
         from .prose_memory import read_prose
         return read_prose(self,documents,source_scope=source_scope,unit_budget=unit_budget)
 
-    def read_chat(self,turns=(),*,source_scope,unit_budget=128):
+    def read_chat(self,turns=(),*,source_scope,unit_budget=128,participants=None,self_name=None):
         """Learn from durable, attributed turns in one revisable conversation.
 
         Each turn contains text and optional id, speaker and addressee fields.
         The same native partial reader, questions and source revision apply.
         """
         from .prose_memory import read_chat
-        return read_chat(self,turns,source_scope=source_scope,unit_budget=unit_budget)
+        return read_chat(self,turns,source_scope=source_scope,unit_budget=unit_budget,
+                         participants=participants,self_name=self_name)
 
     def revise_chat(self,source_scope,turn_id,text=None,*,unit_budget=128):
         """Revise or withdraw one turn while retaining its original envelope."""
@@ -1118,6 +1225,32 @@ class Engine:
         Conflict means both proofs replay, not that either side is settled.
         """
         return self._verify_answer(answer,require_complete=False)
+
+    def verify_cognition(self,answer,*,unit_budget=128):
+        """Recompute a native inspection receipt without certifying world truth.
+
+        A changed evidence revision or a changed reconstructed prefix makes
+        the old observation stale. Ordinary theorem verification is separate.
+        """
+        if (not isinstance(answer,dict) or answer.get('revision')!=self.seq
+                or not self._current() or self.cursor<len(self.records)
+                or not isinstance(answer.get('cognition'),dict)
+                or answer.get('cognition',{}).get('mode')!='inspect'
+                or not answer.get('cognition',{}).get('inspection_verified')):
+            return False
+        try:
+            query=decode(answer['query'])
+            scope=answer.get('source_scope')
+            if scope is not None:
+                fresh=self.ask_meaning(query,source_scope=scope,unit_budget=unit_budget)
+            else:
+                fresh=self.ask_meaning(query,at=answer.get('at'))
+            def observed(value):
+                return {'status':value.get('native_status',value.get('status')),
+                        **{key:value.get(key) for key in ('query','cognition','bindings','projection','trace')}}
+            return self.seq==answer['revision'] and digest(observed(answer))==digest(observed(fresh))
+        except (Gap,ValueError,TypeError,KeyError):
+            return False
 
     def _verify_answer(self,answer,*,require_complete):
         if not isinstance(answer,dict) or answer.get('revision')!=self.seq or self.cursor<len(self.records) or not self._current():return False
@@ -1333,17 +1466,20 @@ class Engine:
         """Reviewed native lexical evidence; no English gloss required.
         Native mode is opt-in; pure computation bindings also serve English
         value goals. Rebinding replays sources as a reviewed correction.
-        Bind only stable base semantic contracts.
+        Acquired contracts retain their reviewed prerequisites through replay.
         """
-        from .native_pieces import WORD,validate_piece
-        piece=validate_piece(self.base_seed,piece)
+        from .native_pieces import WORD,validate_piece,binding_dependencies
+        piece=validate_piece(self.seed,piece)
+        dependencies=binding_dependencies(self,piece)
         if self.language_adapter!='native' and piece['type']!='computation':raise Gap('native_adapter_required')
         if not isinstance(surface,str) or not WORD.fullmatch(surface) or len(surface)>80:raise Gap('native_surface_invalid')
         surface=surface.casefold()
         if any(e.label==surface for e in self.w.entities.values()):raise Gap('native_lexical_identity_collision')
         if len(self.native_words)>=256 and surface not in self.native_words:raise Gap('native_lexicon_budget')
-        if self.native_words.get(surface,{}).get('piece')==piece:return self.resume(max_units)
-        self._append('native_bind',{'id':f'lesson:{self.seq+1}:native:{surface}','surface':surface,'piece':piece})
+        previous=self.native_words.get(surface,{})
+        if previous.get('piece')==piece and previous.get('schema_dependencies',[])==dependencies:return self.resume(max_units)
+        self._append('native_bind',{'id':f'lesson:{self.seq+1}:native:{surface}',
+                     'surface':surface,'piece':piece,'schema_dependencies':dependencies})
         self.w=self._blank();return self.resume(max_units)
 
     def unbind_word(self,surface,*,max_units=None):
@@ -1403,12 +1539,21 @@ class Engine:
         unknown. Resolve the dependency graph with the same lexical contract.
         """
         if type(exact) is not bool:raise Gap('invalid_lexical_morphology')
-        match=re.fullmatch(r'\s*(?:to\s+)?([^\W\d_]+)\s+means\s+(to\s+)?([^\W\d_]+)\s*[.!]?\s*',text,re.I)
-        if not match:raise Gap('explicit_action_definition_required')
-        surface,infinitive,known=match.groups();surface=surface.lower();known=known.lower()
+        from .external_learning import _action_definition
+        pair=_action_definition(text) if isinstance(text,str) else None
+        if pair:
+            surface,known,argument=pair;infinitive=True
+        else:
+            # Retain the legacy exact-form declaration (including completed
+            # forms) while sharing the richer explicit-infinitive compiler
+            # with ordinary source reading.
+            match=re.fullmatch(r'\s*(?:to\s+)?([^\W\d_]+)\s+means\s+(to\s+)?([^\W\d_]+)\s*[.!]?\s*',text,re.I)
+            if not match:raise Gap('explicit_action_definition_required')
+            surface,infinitive,known=match.groups();surface=surface.lower();known=known.lower();argument=None
         if surface in self.definitions:
             old=self.definitions[surface]
-            if old['known']==known and old['infinitive']==bool(infinitive) and old.get('exact',False)==exact:return self.resume(max_units)
+            if (old['known']==known and old['infinitive']==bool(infinitive)
+                    and old.get('definition_object')==argument and old.get('exact',False)==exact):return self.resume(max_units)
             raise Gap('conflicting_lesson')
         if len(self.definitions)>=64:raise Gap('definition_budget')
         # Do not silently accept a cycle as evidence of meaning. Unanchored
@@ -1419,7 +1564,11 @@ class Engine:
             seen.add(cursor)
             if cursor not in self.definitions:break
             cursor=self.definitions[cursor]['known']
-        declaration={'surface':surface,'known':known,'infinitive':bool(infinitive),'text':text,'id':f'lesson:{self.seq+1}:{surface}',**({'exact':True} if exact else {})}
+        declaration={'surface':surface,'known':known,'infinitive':bool(infinitive),'text':text,
+                     'id':f'lesson:{self.seq+1}:{surface}',**({'exact':True} if exact else {}),
+                     **({'reviewed_expression':True} if pair else {}),
+                     **({'definition_object':argument} if argument else {}),
+                     **({'source_owned_phrase':True} if pair and ' ' in surface else {})}
         entries=definition_entries(self.seed,self.lessons,declaration,property_lessons=self.property_lessons)
         if entries is None and surface in self.w.forms:raise Gap('conflicting_lesson')
         if entries==[]:return self.resume(max_units)
@@ -1745,6 +1894,16 @@ class Engine:
 
     def render(self,answer):
         status=answer['status']
+        if 'cognition' in answer:
+            from .conversation_skill import cognitive_reply
+            rendered=cognitive_reply(answer,self.seed)
+            if rendered is not None:return rendered
+        if answer.get('reference_issues'):
+            from .conversation_skill import reference_reply
+            return reference_reply(answer)
+        if answer.get('epistemic_report'):
+            from .conversation_skill import historical_report_reply
+            return historical_report_reply(answer)
         forecast=answer.get('event_forecast')
         if forecast and forecast.get('status')=='conditional_forecast':
             values=[]

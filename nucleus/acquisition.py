@@ -111,7 +111,7 @@ def _parameterized_result_entries(seed,lessons,declaration,property_lessons):
     Free parameters are not witnesses. No new effect schema is guessed.
     """
     argument=declaration.get('definition_object')
-    if not declaration.get('source_owned_expression') or argument not in {None,'something'}:return None
+    if not (declaration.get('source_owned_expression') or declaration.get('reviewed_expression')) or argument not in {None,'something'}:return None
     from .model import Var
     from .world import World,Gap
     from .language import Grounder
@@ -121,6 +121,7 @@ def _parameterized_result_entries(seed,lessons,declaration,property_lessons):
     surface,known=declaration['surface'],declaration['known']
     phrases=seed.get('predicate_phrases',{});bindings=seed.get('predicate_expressions',{})
     target=phrases.get(known,known);prior=bindings.get(target)
+    if prior is not None and prior.get('kind')=='meaning':return None
     controller=Var('@expression_subject','entity');patient=Var('@expression_object','entity');dependencies=[]
     if prior is not None and argument is None:
         template=decode(prior['template']);dependencies.extend(prior.get('dependencies',()))
@@ -183,6 +184,110 @@ def _parameterized_result_entries(seed,lessons,declaration,property_lessons):
     return entries
 
 
+def _meaning_expression_entries(seed,lessons,declaration,property_lessons):
+    """Compile an explicit reusable meaning from the existing native algebra.
+
+    Formal participants belong to this declaration, never to the conversation
+    in which it was read. The disposable decoder has no situated evidence or
+    entities. A declaration can compose implemented meanings, but cannot
+    install a new evaluator or assert that its subject has a cognitive state.
+    """
+    if not (declaration.get('source_owned_expression') or declaration.get('reviewed_expression')):
+        return None
+    from .model import Var
+    from .world import World,Gap
+    from .language import Grounder
+    from .composition import compose
+    from .reasoning import free_vars
+    from .grounding import atoms
+    from .grounding_contracts import compile_contract
+    surface,known=declaration['surface'],declaration['known']
+    argument=declaration.get('definition_object')
+    if argument not in {None,'something','that something'}:return None
+    phrases=seed.get('predicate_phrases',{});bindings=seed.get('predicate_expressions',{})
+    target=phrases.get(known,known);prior=bindings.get(target)
+    controller=Var('@expression_subject','entity');patient=Var('@expression_object','entity')
+    world=World(seed=seed);world.chronological=False;world.descriptive_scope=True
+    world.property_lessons=property_lessons or {}
+    world.learned_forms={key:row['id'] for key,row in lessons.items()}
+    world.learned_frames={row['frame']:row['id'] for row in lessons.values() if 'schema' in row}
+    dependencies=[]
+    if prior is not None and prior.get('kind')=='meaning' and argument is None:
+        template=decode(prior['template'])
+        parameters={role:decode(spec['variable']) for role,spec in prior['parameters'].items()}
+        dependencies.extend(prior.get('dependencies',()))
+        if known in lessons:dependencies.append(lessons[known]['id'])
+    else:
+        # A bare known verb is the existing exact-frame equivalence, not a
+        # new zero-argument meaning. Its ordinary compiler preserves valency.
+        if argument is None and (len(known.split())==1 or known in world.forms or known in phrases):return None
+        parameters={'subject':controller}
+        world.addressee=controller
+        if argument=='something':
+            parameters['object']=patient;world.meaning_focus=patient
+        elif argument=='that something':
+            content=Var('@expression_content','meaning')
+            parameters['content']=content;world.expression_content=content;world.meaning_focus=content
+        words=Grounder(world).tokens(known)
+        if not 1<=len(words)<=48:raise Gap('grounding_definition_budget')
+        if set(str(w).casefold() for w in words)&set(declaration.get('expression_pending_properties',())):
+            return None
+        try:
+            grounder=Grounder(world)
+            composed=compose(grounder,words,known,anchor=controller)
+            if composed is None:template=grounder.pred(controller,words,known,scoped=True)
+            else:
+                template,completed=composed
+                if completed:template=Form('past',(template,))
+        except Gap as exc:
+            # Retained declarations retry after related reading grounds their
+            # dependencies. A failed decoding never installs a guessed body.
+            if str(exc).startswith(('unknown_action:','unresolved_','missing_reference:',
+                                    'predicate_scope_unresolved','action_valency_unresolved')):
+                return None
+            raise Gap('grounding_definition:'+str(exc)) from exc
+        if world.entities or world.events or world.history or world.claims:
+            raise Gap('grounding_definition_situated_content')
+        if any(node.predicate.startswith('unresolved_') for node in atoms(template)):
+            return None
+        if free_vars(template)!=set(parameters.values()):
+            raise Gap('grounding_definition_parameters')
+        dependencies.extend(ref for ref in world.interpretation_refs
+                            if ref not in {'discourse:it','discourse:you'} and not ref.startswith('seed:'))
+    spec=compile_contract(world,template,parameters=parameters,
+                          dependencies=tuple(dict.fromkeys(dependencies)))
+    actual=bindings.get(phrases.get(surface,surface))
+    if actual is not None:
+        if actual.get('kind')=='meaning' and actual.get('id')==spec['id']:return []
+        raise Gap('conflicting_expression_meaning')
+    carriers=[node.predicate for node in atoms(template) if node.predicate in seed['frames']]
+    frame=carriers[0] if carriers else spec['id'];dependency=lessons.get(known,{}).get('id')
+    common={'frame':frame,'expression':spec,'id':declaration['id'],
+            'depends_on':dependency,'schema_dependencies':list(spec['dependencies']),
+            'evidence':declaration['text']}
+    if not carriers:
+        # A pure builtin composition still needs a surface predicate slot.
+        # This private carrier is grammar only; invocation lowers to the
+        # validated template before any assertion, observation or execution.
+        common['schema']={'roles':{role:'meaning' if value['type']=='meaning' else 'entity'
+                                  for role,value in spec['parameters'].items()},
+                          'forms':[],'effects':[],'pattern':[role for role in spec['parameters'] if role!='subject'],
+                          'concept_roles':[role for role,value in spec['parameters'].items() if value['accepts_open']],
+                          'stative':spec['stative'],'derived_expression':True}
+    if ' ' in surface:
+        if any(p==surface or p.startswith(surface+' ') or surface.startswith(p+' ') for p in phrases):
+            raise Gap('conflicting_predicate_phrase')
+        return [{**common,'surface':surface,'completed':False,
+                 'phrase_target':'@derived:'+digest([surface,spec['id']])[:24],'base':True}]
+    existing={form:name for name,value in seed['frames'].items() for form in value['forms']}
+    forms=[(surface,False)] if declaration.get('exact') else regular_forms(surface)
+    entries=[]
+    for form,completed in forms:
+        if form in existing:raise Gap('conflicting_lesson')
+        entries.append({**common,'surface':form,'completed':completed,'base':form==surface})
+    return entries
+
+
 def definition_entries(seed, lessons, declaration, *, property_lessons=None):
     """Resolve one reviewed lexical definition against the active meaning table.
     None means the target is still ungrounded; conflicts never overwrite forms.
@@ -191,7 +296,9 @@ def definition_entries(seed, lessons, declaration, *, property_lessons=None):
     surface, known, infinitive = (declaration[k] for k in ('surface','known','infinitive'))
     expression=_parameterized_result_entries(seed,lessons,declaration,property_lessons)
     if expression is not None:return expression
-    if declaration.get('definition_object')=='something':return None
+    expression=_meaning_expression_entries(seed,lessons,declaration,property_lessons)
+    if expression is not None:return expression
+    if declaration.get('definition_object') in {'something','that something'}:return None
     bindings={f:n for n,s in seed['frames'].items() for f in s['forms']}
     # A reviewed phrase may refer to an existing predicate phrase. Do not
     # synthesize inflected multiword forms or silently lose lexical parameters.

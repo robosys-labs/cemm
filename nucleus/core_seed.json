@@ -1789,9 +1789,11 @@
         "object": "entity"
       },
       "effects": [],
+      "stative": true,
       "concept_roles": [
         "object"
-      ]
+      ],
+      "epistemic_report": true
     },
     "know": {
       "roles": {
@@ -1801,7 +1803,9 @@
       "effects": [],
       "concept_roles": [
         "object"
-      ]
+      ],
+      "stative": true,
+      "epistemic_report": true
     },
     "provide": {
       "roles": {
@@ -2288,6 +2292,39 @@
         "subject": "entity"
       },
       "effects": []
+    },
+    "know_that": {
+      "roles": {
+        "subject": "agent",
+        "content": "meaning"
+      },
+      "effects": [],
+      "stative": true,
+      "epistemic_report": true
+    },
+    "knowledge": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity",
+        "content": "meaning"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "stative": true,
+      "epistemic_report": true
+    },
+    "learn": {
+      "roles": {
+        "subject": "agent",
+        "object": "entity"
+      },
+      "effects": [],
+      "concept_roles": [
+        "object"
+      ],
+      "epistemic_report": true
     }
   },
   "dimensions": {

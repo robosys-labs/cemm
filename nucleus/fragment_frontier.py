@@ -103,8 +103,11 @@ def recover(world,text,group,references,*,limit=16):
         right=min((j for j in cuts if j>i),default=len(ts))
         if left==i or low[left] in PRONOUN or _blocked(world,low[left:i]):continue
         if i+1<right and low[i+1] not in ATTACHMENTS:continue
+        from .grounding_contracts import expression_contract,instantiate_contract
+        expression=expression_contract(world.seed,w)
         surfaces=tuple(dict.fromkeys((world.forms[w],*alternate_frames(world.seed,w,world.forms[w]))))
-        unary=[f for f in surfaces if set(world.seed['frames'][f]['roles'])=={'subject'}]
+        unary=([expression['id']] if set(expression['parameters'])=={'subject'} else []) if expression else [
+            f for f in surfaces if set(world.seed['frames'][f]['roles'])=={'subject'}]
         if not unary:continue
         boundaries=[i]
         if i-left>1 and low[i-1].endswith('ly'):boundaries.append(i-1)
@@ -120,7 +123,8 @@ def recover(world,text,group,references,*,limit=16):
                 except ERRORS:continue
                 if trial.entities!=world.entities or trial.claims!=world.claims or unresolved(subject):continue
             for f in unary:
-                n=atom(f,subject=subject)
+                try:n=instantiate_contract(world,expression,{'subject':subject}) if expression else atom(f,subject=subject)
+                except ERRORS:continue
                 if constraints(world,n):record(n,tuple(range(left,stop))+(i,),(left,right),'open_unary_roles')
     # Preserve the lexical action contract even if no complete role set can
     # be decoded. A missing participant remains an open role, not a witness.
@@ -129,6 +133,13 @@ def recover(world,text,group,references,*,limit=16):
     anchors=[]
     for i,w in enumerate(low):
         if w not in world.forms:continue
+        from .grounding_contracts import expression_contract
+        expression=expression_contract(world.seed,w)
+        if expression is not None:
+            anchors.append({'surface':text[ts[i].start:ts[i].end],'span':[ts[i].start,ts[i].end],
+                'frame':expression['id'],'roles':{key:row['type'] for key,row in expression['parameters'].items()},
+                'grounding_contract':expression,'status':'open_contract','asserted':False})
+            continue
         for f in dict.fromkeys((world.forms[w],*alternate_frames(world.seed,w,world.forms[w]))):
             spec=world.seed['frames'][f]
             anchors.append({'surface':text[ts[i].start:ts[i].end],'span':[ts[i].start,ts[i].end],

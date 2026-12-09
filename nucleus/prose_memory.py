@@ -204,7 +204,14 @@ def _audit_source_episodes(memory):
     def owned(trace):
         record=memory.traces.get(trace)
         return record is not None and record.input_id in memory.prose_sources
-    if (any(not owned(entity.introduction) for entity in memory.entities.values())
+    def enrolled(entity):
+        scope=getattr(memory,'chat_scope',None)
+        if not scope or entity.ref not in getattr(memory,'chat_participants',{}).values():return False
+        trace=memory.traces.get(entity.introduction)
+        return (trace is not None and trace.input_id==_conversation_prefix(scope)+'envelope'
+                and trace.rule=='introduce_entity'
+                and 'runtime_participant:'+sha256(scope.encode()).hexdigest() in trace.interpretation)
+    if (any(not owned(entity.introduction) and not enrolled(entity) for entity in memory.entities.values())
             or any(not owned(event.trace) for event in memory.events)
             or any(not owned(trace) for rows in memory.history.values() for _,_,trace in rows)):
         raise Gap('prose_episode_source_ownership')
@@ -404,6 +411,13 @@ def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,p
             dependency=lexicon.learned_forms.get(row['known'])
             previous=getattr(lexicon,'reading_reviewed_action_overrides',{}).get(row['surface'])
             if previous:row['reviewed_prior']=deepcopy(previous)
+            target=lexicon.seed.get('predicate_phrases',{}).get(row['surface'],row['surface'])
+            expression=lexicon.seed.get('predicate_expressions',{}).get(target)
+            if expression is not None:
+                # A composition may depend on several separately taught
+                # meanings. The entire RHS is not itself a lexical key.
+                row['expression']=deepcopy(expression)
+                row['schema_dependencies']=sorted(set(expression.get('dependencies',()))-{row['id']})
         row['depends_on']=dependency if dependency!=row['id'] else None
     spatial_blocked=[]
     spatial_accepted,spatial_owned=_compile_spatial_aliases(lexicon,spatial_rows,owners,spatial_blocked)
@@ -413,8 +427,22 @@ def _compile_reading_definitions(engine,bundle,rows,source_owners,source_scope,p
     lexicon.reading_action_declarations=declarations
     return {'basis':basis,'interpretation_basis':digest([accepted,declarations,
                 getattr(lexicon,'property_lessons',{}),getattr(lexicon,'reading_reviewed_properties',{}),
-                getattr(lexicon,'reading_reviewed_knowledge',{})]),'world':lexicon,
+                getattr(lexicon,'reading_reviewed_knowledge',{}),
+                lexicon.seed.get('predicate_expressions',{})]),'world':lexicon,
             'accepted':accepted,'owned':owned,'omitted':omitted,'blocked':blocked,'spatial_blocked':spatial_blocked}
+
+
+def _local_definition_dependencies(record,markers):
+    """Preserve every prerequisite's exact lexical application context."""
+    result={**record}
+    if result.get('depends_on'):
+        result['depends_on']=markers.get(result['depends_on'],result['depends_on'])
+    if 'schema_dependencies' in result:
+        result['schema_dependencies']=[markers.get(key,key) for key in result['schema_dependencies']]
+    if 'expression' in result:
+        result['expression']={**result['expression'],
+            'dependencies':[markers.get(key,key) for key in result['expression'].get('dependencies',())]}
+    return result
 
 
 def _definition_view(engine,bundle,discovery,prior=None,source_scope=None,source_owners=None):
@@ -446,16 +474,20 @@ def _definition_view(engine,bundle,discovery,prior=None,source_scope=None,source
         # The same source definition may depend on a different local lesson
         # in another context. Its use marker must retain that exact path.
         markers={key:'lesson:reading-context:'+digest([scope,key]) for key in view['owned']}
-        local={markers[key]:{**row,'id':markers[key],'definition_id':key,
-                            'application_context':application,
-                            'depends_on':markers.get(row.get('depends_on'),row.get('depends_on'))}
+        local={markers[key]:{**_local_definition_dependencies(row,markers),'id':markers[key],'definition_id':key,
+                            'application_context':application}
                for key,row in view['owned'].items()}
         all_owned.update(local)
         if view['interpretation_basis']!=global_view['interpretation_basis']:
             native=view['world']
-            overlays[scope]=_SourceRecord({'basis':view['interpretation_basis'],'seed':native.seed,'forms':native.forms,
+            local_seed=deepcopy(native.seed)
+            if 'predicate_expressions' in local_seed:
+                local_seed['predicate_expressions']={key:{**spec,
+                    'dependencies':[markers.get(dep,dep) for dep in spec.get('dependencies',())]}
+                    for key,spec in local_seed['predicate_expressions'].items()}
+            overlays[scope]=_SourceRecord({'basis':view['interpretation_basis'],'seed':local_seed,'forms':native.forms,
                 'learned_forms':{surface:markers.get(marker,marker) for surface,marker in native.learned_forms.items()},
-                'learned_frames':native.learned_frames,'learned_kinds':native.learned_kinds,
+                'learned_frames':{key:markers.get(value,value) for key,value in native.learned_frames.items()},'learned_kinds':native.learned_kinds,
                 'learned_modifiers':native.learned_modifiers,
                 'property_lessons':{surface:{**lesson,'id':markers.get(lesson['id'],lesson['id']),
                     'depends_on':markers.get(lesson.get('depends_on'),lesson.get('depends_on'))}
@@ -613,9 +645,12 @@ def _historical_reply_context(engine,document,source_scope,unit_budget,stack=())
     return recovered,result['work']['units_decoded'],lookups,None
 
 
-def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override=None,_replay_depth=0,mode=None,_reply_history=()):
+def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override=None,_replay_depth=0,mode=None,_reply_history=(),_enrollment=None):
     mode=mode or engine.support_scopes.get(source_scope,{}).get('mode','ordinary_reading')
     conversation=mode=='conversational_reading'
+    enrollment=(_enrollment if _enrollment is not None else
+                {key:deepcopy(engine.support_scopes.get(source_scope,{}).get(key))
+                 for key in ('participants','self_name')}) if conversation else {}
     cache=(_cache_override if _cache_override is not None else
            engine._prose_cache.get(source_scope) if source_scope is not None else None)
     documents=deepcopy(documents)
@@ -659,7 +694,7 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
     unit_scopes={key:scope for key,scope in cache.get('definition_scopes',{}).items()
                  if key in valid_sources and (scope is None or scope[0] in valid_sources)} if cache else {}
     lexical=_definition_view(engine,bundle,discovery,cache.get('definition_view') if cache else None,source_scope,owners)
-    basis=digest([engine.base_digest,bundle,mode])
+    basis=digest([engine.base_digest,bundle,mode,enrollment])
     document_bases=_document_lexical_basis(documents,lexical)
     compatible=cache is not None and cache['basis']==basis
     from .reading_replay import capture_document, lexical_current, admit_document, report_view, property_only_hole
@@ -697,7 +732,10 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
         memory.prose_sources={**approved,**{row['source']:_source_record(row['external_source']) for row in view['all_owned'].values()}}
         memory.diagnostics=False;memory.active_reading=True
         memory.conversational_reading=conversation
-        if conversation:memory.reading_document_prefix=_conversation_prefix(source_scope)
+        if conversation:
+            memory.reading_document_prefix=_conversation_prefix(source_scope)
+            if enrollment.get('participants'):
+                memory.enroll_chat(enrollment['participants'],enrollment.get('self_name'),source_scope)
         memory.active_roots={};memory.active_decisions={};memory.active_attention=ActiveAttention()
         memory.active_attention.initialize_models(memory)
         return memory
@@ -894,6 +932,9 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
     work['lexical_replay_required']|=lexical_pending
     if work['capsule_documents_reused']:work['cold_rebuild']=False
     work['exhausted']|=bool(pending_units) or lexical_pending;work['completed']&=not pending_units and not lexical_pending
+    # Native absence reports need a closed source snapshot, including when
+    # the same world is queried without the text-answer wrapper.
+    memory.cognitive_snapshot_complete=not pending_units and not lexical_pending
     reader=ContinuousMeaning(memory,active_understanding=True,continue_discourse=conversation)
     if conversation:reader.base.reading_document_prefix=_conversation_prefix(source_scope)
     reader._reading_sources=sources
@@ -908,7 +949,7 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
                                'pending':deepcopy(ready_lexical['owned']) if lexical_pending else {},
                                'omitted':deepcopy(ready_lexical['omitted']),'blocked':deepcopy(ready_lexical['blocked']),
                                'contextual':deepcopy(ready_lexical['contextual'])}
-    cache={'basis':basis,'documents':deepcopy(documents[:len(checkpoints)]),'raw_documents':deepcopy(documents),'checkpoints':checkpoints,
+    cache={'basis':basis,'enrollment':deepcopy(enrollment),'documents':deepcopy(documents[:len(checkpoints)]),'raw_documents':deepcopy(documents),'checkpoints':checkpoints,
            'reports':deepcopy(reports),'receipts':deepcopy(receipts),
            'pending_document':continuation,'reconstruction_complete':pending_units==0 and not lexical_pending,
            'lexical_replay_pending':lexical_pending,'lexical_basis':lexical['interpretation_basis'],
@@ -921,7 +962,8 @@ def _read_collection(engine,documents,source_scope,unit_budget,*,_cache_override
     # Named collections retain the same continuation when the allowance ends.
     if lexical_pending and remaining>0 and _replay_depth<4:
         replay,cache=_read_collection(engine,documents,source_scope,remaining,
-                                     _cache_override=cache,_replay_depth=_replay_depth+1,mode=mode,_reply_history=_reply_history)
+                                     _cache_override=cache,_replay_depth=_replay_depth+1,mode=mode,_reply_history=_reply_history,
+                                     _enrollment=enrollment)
         later=replay['work']
         for field in ('documents_decoded','units_decoded','refinement_checks','refinement_revisions',
                       'learning_work','definition_units_scanned','lexical_scope_checks','lexical_scope_rejections',
@@ -950,6 +992,9 @@ def _publish(engine,documents,source_scope,prior,result,cache,correction=None):
     if source_scope is not None:
         documents=cache.get('raw_documents',documents)
         row={'scope':source_scope,'mode':result['source_mode'],'documents':deepcopy(documents),'topics':[]}
+        enrollment=cache.get('enrollment',{})
+        if enrollment.get('participants'):
+            row.update(participants=deepcopy(enrollment['participants']),self_name=enrollment.get('self_name'))
         # Attempts belong to the unchanged source prefix. Appending evidence
         # preserves fair progress; correction/withdrawal invalidates the agenda.
         old=prior.get('documents',[])
@@ -983,15 +1028,33 @@ def read_prose(engine,documents=(),*,source_scope=None,unit_budget=128,_reply_to
     return _publish(engine,documents,source_scope,prior,result,cache)
 
 
-def read_chat(engine,turns=(),*,source_scope,unit_budget=128,_reply_to=None):
+def read_chat(engine,turns=(),*,source_scope,unit_budget=128,_reply_to=None,participants=None,self_name=None):
     """Read attributed conversational turns through the existing native frontier.
 
     Turn order and envelopes are durable source evidence. Their meanings remain
     revisable, with no authenticated live-world assertions or executed effects.
+    Explicit host participants and self_name enroll a live conversation; plain
+    transcripts do not acquire a runtime identity from their participants' names.
     """
     _ready(engine)
     if engine.chronological:raise Gap('active_understanding_descriptive_only')
     prior=_scope(engine,source_scope,mode='conversational_reading')
+    enrollment={key:deepcopy(prior.get(key)) for key in ('participants','self_name')}
+    if participants is not None or self_name is not None:
+        if (not isinstance(participants,dict) or not 1<=len(participants)<=32
+                or any(not isinstance(name,str) or not name.strip() or name!=name.strip() or len(name)>256
+                       or any(ord(c)<32 or ord(c)==127 for c in name)
+                       or not isinstance(kind,str) or kind not in engine.seed['kinds']
+                       for name,kind in participants.items())
+                or len({name.casefold() for name in participants})!=len(participants)):
+            raise Gap('invalid_chat_enrollment')
+        if (not isinstance(self_name,str)
+                or self_name.casefold() not in {name.casefold() for name in participants}):
+            raise Gap('invalid_chat_self_binding')
+        proposed={'participants':deepcopy(participants),'self_name':self_name}
+        if enrollment.get('participants') and proposed!=enrollment:
+            raise Gap('chat_enrollment_changed')
+        enrollment=proposed
     if not isinstance(turns,(list,tuple)) or len(turns)>64:raise Gap('invalid_transcript')
     if _reply_to is not None and len(turns)!=1:raise Gap('chat_reply_requires_single_turn')
     documents=[]
@@ -1015,7 +1078,8 @@ def read_chat(engine,turns=(),*,source_scope,unit_budget=128,_reply_to=None):
         if doc['id'] in merged and doc!=merged[doc['id']]:raise Gap('retained_source_changed')
         merged[doc['id']]=doc
     documents=list(merged.values());_document_units(documents)
-    result,cache=_read_collection(engine,documents,source_scope,unit_budget,mode='conversational_reading')
+    result,cache=_read_collection(engine,documents,source_scope,unit_budget,mode='conversational_reading',
+                                  _enrollment=enrollment)
     return _publish(engine,documents,source_scope,prior,result,cache)
 
 

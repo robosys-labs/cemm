@@ -41,6 +41,7 @@ class Candidate:
     scope_open: bool=False
     lexical_support: bool=True
     bindings: tuple=()
+    learning_basis: tuple=()
 
 
 def search(world,text,*,limit=128,max_tokens=96,rank_limit=8,observed_after=(),_proposals=False,_graph=False,_surface_hints=None,_reference_hints=None,_ordered_lexical=False,_anchor=None,_category_wrappers=False,_reference_scope=False):
@@ -151,9 +152,9 @@ def search(world,text,*,limit=128,max_tokens=96,rank_limit=8,observed_after=(),_
     def bind(*operands):
         return tuple((o.binding,o.ref) for o in operands if o.binding)
 
-    def add(node,ids,anchor,sense,occ=False,prior=0.,scope_open=False,lexical=True,bindings=()):
+    def add(node,ids,anchor,sense,occ=False,prior=0.,scope_open=False,lexical=True,bindings=(),learning_basis=()):
         if len(proposed)>=limit:result['exhausted']=True;return
-        proposed.append(Candidate(node,tuple(sorted(set(ids)|{anchor})),anchor,sense,occ,prior,scope_open,lexical,bindings))
+        proposed.append(Candidate(node,tuple(sorted(set(ids)|{anchor})),anchor,sense,occ,prior,scope_open,lexical,bindings,learning_basis))
 
     for pos,i in enumerate(active):
         w=low[i];before=active[:pos];after=active[pos+1:]
@@ -173,6 +174,36 @@ def search(world,text,*,limit=128,max_tokens=96,rank_limit=8,observed_after=(),_
             reject('governing_scope');continue
         subjects=[Operand(_anchor,(),None,2)] if _anchor is not None else left_operands(before)
         if not subjects:continue
+        expression=world.seed.get('predicate_expressions',{}).get(w)
+        if expression is not None:
+            # The native constructor owns a learned composition's argument
+            # shape. Enumerating its carrier's roles would erase nested
+            # inspection, negation or effects from this alternative path.
+            for subject in subjects:
+                if subject.indices!=tuple(before):continue
+                trial=world.fork();trial.interpretation_refs.clear();gg=Grounder(trial)
+                try:
+                    node=gg.pred(subject.ref,[tokens[i],*(tokens[j] for j in after)],
+                                 text,scoped=True)
+                    if (trial.entities!=world.entities or trial.claims!=world.claims
+                            or trial.history!=world.history or trial.events!=world.events):
+                        raise Gap('expression_proposal_changed_world')
+                    from .language import unresolved
+                    from .reasoning import free_vars
+                    if unresolved(node) or free_vars(node) or not constraints(trial,node):
+                        raise Gap('expression_proposal_unresolved')
+                    completed=w in world.seed['completed_forms']
+                    occurrence=False
+                    if completed:
+                        from .composition import completed_query
+                        node=completed_query(trial,node)
+                    add(node,subject.indices+tuple(after),i,
+                        expression.get('id','learned_expression'),occurrence,
+                        prior=3.+subject.evidence,bindings=bind(subject),
+                        learning_basis=tuple(dict.fromkeys(trial.interpretation_refs)))
+                except (Gap,WorkLimit,TypeError,ValueError,KeyError) as exc:
+                    reject('expression:'+str(exc))
+            continue
         # A nonadjacent left operand has competing ownership. Score it, but
         # cannot certify it. No arbitrary selection of a subject from a list.
         first=prefix(after)
@@ -287,7 +318,7 @@ def search(world,text,*,limit=128,max_tokens=96,rank_limit=8,observed_after=(),_
                 # Every attested native frame for the anchor competes. Role
                 # allocation uses the existing type constraints, not POS tags.
                 senses=(tuple(dict.fromkeys((world.forms[w],*alternate_frames(world.seed,w,world.forms[w])))) if lexical else
-                        tuple(f for f,sp in world.seed['frames'].items() if len(sp['roles'])==2 and not sp.get('stative') and sp.get('forms') and (w.endswith('ed') or f in hints)))
+                        tuple(f for f,sp in world.seed['frames'].items() if len(sp['roles'])==2 and not sp.get('stative') and not sp.get('derived_expression') and sp.get('forms') and (w.endswith('ed') or f in hints)))
                 for frame in senses:
                     spec=world.seed['frames'][frame]
                     if 'meaning' in spec['roles'].values() or len(spec['roles'])>4:continue
@@ -376,6 +407,7 @@ def search(world,text,*,limit=128,max_tokens=96,rank_limit=8,observed_after=(),_
             elif start is not None:
                 spans.append((tokens[start].start,tokens[j-1].end));start=None
         row={'meaning':encode(p.node),'sense':p.sense,'score':round(score,6),'features':features,'scope_open':p.scope_open,'lexical_support':p.lexical_support,'surface':low[p.anchor],'occurrence':p.occurrence,'selected':[(tokens[j].start,tokens[j].end) for j in p.indices],'deferred':spans,'simulation_valid':True,'support_verified':False}
+        if p.learning_basis:row['learning_basis']=list(p.learning_basis)
         # Existing nominal contracts generate a possible missing premise.
         # It is never inserted into the base simulation or persistent world.
         from .nominals import shape
@@ -414,6 +446,7 @@ def fork_hypothesis(world, text, candidate, *, assumptions=()):
     allowed=[decode(p) for p in candidate.get('possible_premises',())]
     if any(p not in allowed for p in assumptions):raise Gap('unproposed_meaning_premise')
     trial=world.fork();trial.step+=1;trial.input_id='hypothetical:meaning-search';trial.interpretation_refs.clear();trial.holes.clear()
+    trial.interpretation_refs.extend(candidate.get('learning_basis',()))
     node=decode(candidate['meaning'])
     # Keep the original omitted spans inside the hypothetical native root.
     from .situations import admit_source_meaning

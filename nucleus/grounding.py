@@ -346,6 +346,7 @@ def constraints(world, node, *, occurrence=False):
                     except Gap:return False
         spec = world.seed['frames'].get(a.predicate)
         if spec:
+            if spec.get('derived_expression'):return False
             complement=spec.get('state_complement')
             if complement:
                 patient,condition=(roles.get(r) for r in complement)
@@ -716,7 +717,11 @@ def answer_coverage(world, node, at, projection, trace):
         eligible=all(not world.entities[r].provisional for r in seen if r in world.entities)
     scope_ops={'possible','capable','permitted','obligatory','necessary','future','reported','request','question'}
     for g in gaps:
-        reason=None;detail=g['detail'];fragment=decode(detail.get('meaning'))
+        reason=None;definition_evidence=None;detail=g['detail'];fragment=decode(detail.get('meaning'))
+        if g['reason'] in {'explicit_action_definition','explicit_property_definition'}:
+            from .external_learning import reading_definition_evidence
+            definition_evidence=reading_definition_evidence(world,g,at)
+            if definition_evidence is not None:reason='accepted_lexical_declaration'
         # Only an exact, independently admitted positive proposition can
         # disregard an explicit sibling attachment from the same source.
         if (isinstance(node,Atom) and node.predicate in {'count_bound','count','has','isa'} and projection
@@ -817,6 +822,7 @@ def answer_coverage(world, node, at, projection, trace):
                 reason='later_direct_state_observation'
         entry={'input':g['input'],'step':g['step'],'gap':g['reason']}
         if detail.get('target'):entry['target']=detail['target']
+        if definition_evidence is not None:entry['definition_evidence']=definition_evidence
         if reason:result['irrelevant'].append({**entry,'reason':reason})
         else:result['blocking'].append(entry)
     return result

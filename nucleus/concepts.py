@@ -7,6 +7,7 @@ from .model import Atom, Form, Ref, Number, encode, decode
 from .grounding import atoms, constraints
 from .acquisition import observation_roles, observational_models
 from .reading_replay_dependencies import concept_reader, nominal_reader
+from .cognition import epistemic_predicates
 
 
 def references(node):
@@ -381,7 +382,8 @@ def source_transition_models(world, categories):
             omitted.append({'meaning':encode(n),'reason':'source_dependency:'+gap['reason'],'input':gap['input']})
     if len(candidates)>128 or len(omitted)>128:raise Gap('simulation_model_budget')
     if not candidates:return [],omitted
-    reasoner=Reasoner.relevant(roots,(row[0].node for row in candidates.values()));models=[]
+    reasoner=Reasoner.relevant(roots,(row[0].node for row in candidates.values()),
+        runtime_self=world.self_ref,runtime_epistemic=epistemic_predicates(world));models=[]
     for root,kinds,guards,rows,mode,native,trace in candidates.values():
         proof=reasoner.query(root.node)
         if proof.status!='supported' or not proof.complete or not proof.proof or not all(reasoner.verify(p) for p in proof.proof):
@@ -451,7 +453,8 @@ def model_inferences(world, bound, read, identifier):
         body=conjunction([literal(r,s,v) for r,s,v in m['guard']]);head=conjunction([literal(r,s,v) for r,s,v in m['result']])
         roots.append(Root(key,'scenario','conditional application to imagined category member',Form('if',(body,head)),'assumption'))
         basis[key]={'model':m['id'],'binding':encode(m['binding'])}
-    reasoner=Reasoner(roots,max_work=16000,hypothetical=True)
+    reasoner=Reasoner(roots,max_work=16000,hypothetical=True,
+        runtime_self=world.self_ref,runtime_epistemic=epistemic_predicates(world))
     status='compatible'
     if not reasoner.complete:status='underdetermined'
     for ref,slot,value in sorted({(r,s,v) for m in rules for r,s,v in m['result']},key=str):
@@ -759,7 +762,8 @@ def rehearse_open_action(world, source, categories, read, trial, *, subtypes=Fal
         mapping={m['roles'][k]:v for k,v in roles.items()}
         content=trial.normalize(bind_action_result(m,mapping));root=Root(m['id'],world.source,world.traces[m['id']].text,Form('if',(source,content)),'assumption')
         roots.append(root);by_id[root.id]=(m,mapping,content)
-    reasoner=Reasoner([*roots,assumption],max_work=4096,hypothetical=True)
+    reasoner=Reasoner([*roots,assumption],max_work=4096,hypothetical=True,
+        runtime_self=world.self_ref,runtime_epistemic=epistemic_predicates(world))
     proposals={};conclusions={};receipts=[]
     for root in roots:
         m,mapping,content=by_id[root.id];proof=reasoner.query(content)
@@ -871,14 +875,16 @@ def rehearse_consequences(world, assumptions, queries, *, max_work=4096, inspect
         return not any(v in tentative or str(v).startswith('provisional:') for t in trace.values() for v in t['interpretation'])
     roots=[r for r in roots if source_root(r)]
     source_root_ids={r.id for r in roots}
-    base=Reasoner(roots,max_work=max_work,max_facts=2048)
+    base=Reasoner(roots,max_work=max_work,max_facts=2048,
+        runtime_self=world.self_ref,runtime_epistemic=epistemic_predicates(world))
     assumption_rows=[];added=[]
     for i,node in enumerate(assumptions,1):
         root=Root('hypothesis:'+str(i),'hypothetical','explicit supposition',node,'assumption')
         assessment=base.query(node)
         assumption_rows.append({'id':root.id,'meaning':encode(node),'source_status':assessment.status})
         added.append(root)
-    reasoner=Reasoner([*roots,*added],max_work=max_work,hypothetical=True,max_facts=2048)
+    reasoner=Reasoner([*roots,*added],max_work=max_work,hypothetical=True,max_facts=2048,
+        runtime_self=world.self_ref,runtime_epistemic=epistemic_predicates(world))
     results=[];dependency_cache={}
     for node in queries:
         answer=reasoner.query(node)
@@ -968,7 +974,9 @@ def functional_models(world, concept, *, discovery=None, max_work=None, max_fact
         key=semantic_key(n)
         if key in out:continue
         classification=atom('isa',subject=concept,kind=controller) if inherited else None
-        reasoner=Reasoner.relevant(roots,[n]+([classification] if inherited else []),max_work=max_work,max_facts=max_facts)
+        reasoner=Reasoner.relevant(roots,[n]+([classification] if inherited else []),
+            max_work=max_work,max_facts=max_facts,runtime_self=world.self_ref,
+            runtime_epistemic=epistemic_predicates(world))
         proof=reasoner.query(n)
         checks.append({'meaning':n,'complete':proof.complete,'status':proof.status,'reasons':proof.reasons,'partial_proofs':proof.proof,'premise_derivations_valid':bool(proof.proof) and all(reasoner.verify(p) for p in proof.proof),'facts':len(reasoner.facts),'build_work':reasoner.build_work,'relevance':getattr(reasoner,'relevance',None)})
         if not proof.complete:incomplete.append(checks[-1])

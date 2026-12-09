@@ -207,9 +207,15 @@ def state_exclusion(seed, node):
 
 
 def concept_grounded(world,value,depth=0):
-    """Grounded conceptual operands are not physical instance addresses."""
+    """An addressable concept is separate from a physical effect address.
+
+    Kind references have always been usable without a complete taxonomy.
+    Explicit open topics and operation identities obey the same construction
+    contract. The controller and every state/effect bearer are independently
+    checked by occurrence_bearers and actual_instance.
+    """
     if depth>16:return False
-    if isinstance(value,Ref):return value in world.entities or value.sort=='kind'
+    if isinstance(value,Ref):return value in world.entities or value.sort in {'kind','topic','operation'}
     from .relational import contract, report
     spec=contract(world,value)
     if spec and spec.get('concept_operand'):
@@ -266,6 +272,22 @@ def instance_frame(world, roles, spec):
                or role in spec.get('concept_roles',()) and concept_grounded(world,value) and registered_references(value)
                or types[role]=='meaning' and grounded_meaning(value)
                for role,value in roles.items())
+
+
+def reported_completion(world, node, completed):
+    """Keep past source meaning when an executable occurrence is unavailable.
+
+    Descriptive language can report what an abstract or runtime agent did.
+    Such a report does not create a physical controller or execute a state
+    transition. Ordered scenes and direct native occurrence admission retain
+    their stricter contracts; only language/source construction uses this
+    normalization.
+    """
+    if completed and not world.chronological and isinstance(node, Atom):
+        spec = world.seed['frames'].get(node.predicate)
+        if spec and not instance_frame(world, dict(node.roles), spec):
+            return Form('past', (node,)), False
+    return node, completed
 
 
 def guard_checks(spec, roles, read):

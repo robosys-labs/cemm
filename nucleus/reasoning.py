@@ -213,6 +213,16 @@ def _literal(node):
     return (node, positive) if isinstance(node, Atom) else None
 
 
+def _condition(node):
+    """A signed atom or an intact native observer scope, never its content."""
+    literal=_literal(node)
+    if literal is not None:return literal
+    from .cognition import OBSERVATION_FORMS
+    positive=True
+    while isinstance(node,Form) and node.op=='not':node,positive=node.args[0],not positive
+    return (node,positive) if isinstance(node,Form) and node.op in OBSERVATION_FORMS else None
+
+
 def boolean_parts(node, charge=None):
     """Bounded structural guarantees: union through AND, intersection through OR.
 
@@ -259,7 +269,7 @@ def _conjuncts(node):
 
 
 def _match_literal(pattern, actual, bindings):
-    left, right = _literal(pattern), _literal(actual)
+    left, right = _condition(pattern), _condition(actual)
     if left is None or right is None or left[1] != right[1]:
         return None
     return match(left[0], right[0], bindings)
@@ -366,6 +376,10 @@ class Clause:
     proof: Proof
 
 
+def clause_key(clause):
+    return tuple(semantic_key(part) for part in clause.body),semantic_key(clause.head)
+
+
 def _clauses(node, proof):
     """Use owned nested implications without dropping any earlier premise.
 
@@ -383,7 +397,7 @@ def _clauses(node, proof):
             domain=domain_of(node)
             if domain is not None:conditions.extend(_conjuncts(domain))
             node=node.args[0]
-        if len(conditions)>32 or any(_literal(part) is None for part in conditions):return tuple(clauses)
+        if len(conditions)>32 or any(_condition(part) is None for part in conditions):return tuple(clauses)
         bound=frozenset().union(*(free_vars(part) for part in conditions))
         if isinstance(node,Form) and node.op in {'if','forall'}:
             if implication and conditions and free_vars(node)<=bound:
@@ -399,17 +413,28 @@ def _clauses(node, proof):
 class Reasoner:
     """One bounded source view. Rebuild with active roots after any revision."""
 
-    def __init__(self, roots, max_work=4096, *, hypothetical=False, max_facts=1024):
+    def __init__(self, roots, max_work=4096, *, hypothetical=False, max_facts=1024,
+                 runtime_self=Ref('cemm:self', 'agent'), native_observations=None,
+                 runtime_epistemic=(),deferred_clauses=()):
         if type(max_work) is not int or max_work < 1:
             raise ValueError("max_work must be a positive integer")
         if type(max_facts) is not int or max_facts < 1:
             raise ValueError("max_facts must be a positive integer")
         self.max_facts=max_facts
+        self.runtime_self=runtime_self
+        self.runtime_epistemic=frozenset(runtime_epistemic)
+        # Query-local observations have a separate proof rule. Merely choosing
+        # the source authority string "observation" cannot create one.
+        self.native_observations=dict(native_observations or {})
+        self.deferred_clauses=frozenset(deferred_clauses)|frozenset(
+            key for observation in self.native_observations.values()
+            for key in observation.deferred_clauses)
         self.max_work, self.work, self.complete = max_work, 0, True
         self.hypothetical = hypothetical is True
         self.roots = {}
         self.facts, self.index, self.rules = {}, defaultdict(list), []
         self.scope_index=defaultdict(list)
+        self.observer_index=defaultdict(list)
         self.role_index=defaultdict(list)
         self._opened_existentials = frozenset()
         self._binder_depth = 0
@@ -427,7 +452,10 @@ class Reasoner:
                 if root.authority not in {"source", "definition", "reviewed", "observation"} and not (self.hypothetical and root.authority=="assumption"):
                     continue
                 semantic_key(root.node)
-                proof = Proof(root.node, "source", (), (root.id,))
+                observation=self.native_observations.get(root.id)
+                rule=('native_observation' if observation is not None and
+                      observation.conclusion==root.node else 'source')
+                proof = Proof(root.node, rule, (), (root.id,))
                 if not free_vars(root.node) or quoted_inquiry(root.node):
                     self._add(proof)
                 self.rules.extend(_clauses(root.node, proof))
@@ -439,7 +467,8 @@ class Reasoner:
 
     @classmethod
     def relevant(cls, roots, queries, *, max_work=SOURCE_REASONING_WORK,
-                 max_facts=SOURCE_REASONING_FACTS, hypothetical=False):
+                 max_facts=SOURCE_REASONING_FACTS, hypothetical=False,
+                 runtime_self=Ref('cemm:self', 'agent'),runtime_epistemic=()):
         """Conservative goal slice for closed source queries.
 
         Scan all roots before claiming completeness. Include both signs,
@@ -460,6 +489,8 @@ class Reasoner:
             literal=_literal(node)
             if literal:
                 return ('predicate',literal[0].predicate) if free_vars(literal[0]) else ('literal',semantic_key(literal[0]))
+            condition=_condition(node)
+            if condition is not None and free_vars(node):return ('observer_scope',condition[0].op)
             return ('term',semantic_key(node))
         def demand(node):
             if free_vars(node):return False
@@ -478,7 +509,8 @@ class Reasoner:
         try:closed=all(demand(q) for q in queries)
         except WorkLimit:closed=False
         if not closed:
-            return cls(roots,max_work=max_work,max_facts=max_facts,hypothetical=hypothetical)
+            return cls(roots,max_work=max_work,max_facts=max_facts,hypothetical=hypothetical,
+                       runtime_self=runtime_self,runtime_epistemic=runtime_epistemic)
         def outputs(node):
             # Exact grounded literals need not import every fact bearing the
             # same predicate. Wildcard rule-body roles still select by predicate.
@@ -486,6 +518,8 @@ class Reasoner:
             charge();yield signature(node)
             literal=_literal(node)
             if literal:yield ('predicate',literal[0].predicate)
+            condition=_condition(node)
+            if condition is not None and isinstance(condition[0],Form):yield ('observer_scope',condition[0].op)
             if isinstance(node,Form):
                 if node.op in {'and','or'}:
                     for child in node.args:yield from outputs(child)
@@ -530,7 +564,8 @@ class Reasoner:
         remaining=max_work-work
         chosen=[root for i,root in enumerate(root_rows) if i in included]
         reasoner=cls(chosen if remaining>0 else (),max_work=max(1,remaining),
-                     max_facts=max_facts,hypothetical=hypothetical)
+                     max_facts=max_facts,hypothetical=hypothetical,runtime_self=runtime_self,
+                     runtime_epistemic=runtime_epistemic)
         if failed or remaining<=0:
             reasoner.complete=False;reasoner.reasons.append(failed or 'relevance_budget_exhausted')
         reasoner.build_work+=work
@@ -549,6 +584,12 @@ class Reasoner:
 
     def _add(self, proof):
         self._charge()
+        from .cognition import reserved_runtime_literal
+        if (reserved_runtime_literal(proof.conclusion, self.runtime_self,self.runtime_epistemic) and
+                not (proof.rule=='native_observation' and len(proof.roots)==1 and
+                     proof.roots[0] in self.native_observations and
+                     self.native_observations[proof.roots[0]].conclusion==proof.conclusion)):
+            return False
         key = semantic_key(proof.conclusion)
         if key in self.facts:
             return False
@@ -562,6 +603,9 @@ class Reasoner:
                 self.role_index[literal[0].predicate,literal[1],role,semantic_key(value)].append(proof)
         elif isinstance(proof.conclusion,Form):
             self.scope_index[proof.conclusion.op].append(proof)
+            condition=_condition(proof.conclusion)
+            if condition is not None:
+                self.observer_index[condition[0].op,condition[1]].append(proof)
         node = proof.conclusion
         if isinstance(node, Form) and node.op == "and":
             for child in node.args:
@@ -594,13 +638,16 @@ class Reasoner:
                     bucket=self.role_index.get((pattern.predicate,positive,role,semantic_key(term)),())
                     if len(bucket)<len(rows):rows=bucket
                     if not rows:break
+        elif _condition(patterns[0]) is not None:
+            pattern,positive=_condition(patterns[0])
+            rows=self.observer_index.get((pattern.op,positive),())
         elif structural and isinstance(patterns[0],Form):
             pattern=patterns[0];rows=self.scope_index.get(pattern.op,())
         else:return
         for proof in tuple(rows):
             self._charge()
-            observed=_literal(proof.conclusion)[0] if literal else proof.conclusion
-            selected = match(pattern, observed, bindings)
+            selected=(_match_literal(patterns[0],proof.conclusion,bindings)
+                      if _condition(patterns[0]) is not None else match(pattern,proof.conclusion,bindings))
             if selected is not None:
                 yield from self._solutions(patterns[1:], selected, proofs + (proof,),structural=structural)
 
@@ -610,6 +657,7 @@ class Reasoner:
             changed = False
             for clause in self.rules:
                 self._charge()
+                if clause_key(clause) in self.deferred_clauses:continue
                 for bindings, witnesses in self._solutions(clause.body):
                     conclusion = substitute(clause.head, bindings)
                     if free_vars(conclusion):
@@ -702,11 +750,18 @@ class Reasoner:
                 identifier = f'@binder-local:{self._binder_depth}:{i}'
                 while identifier in forbidden_ids: identifier += ':'
                 forbidden_ids.add(identifier)
-                local_roots.append(Root(identifier, 'binder-local inference', '', proof.conclusion, 'assumption'))
+                authority='observation' if proof.rule=='native_observation' else 'assumption'
+                local_roots.append(Root(identifier, 'binder-local inference', '', proof.conclusion, authority))
             mapping = {root.id: proof for root, proof in zip(local_roots, local_proofs)}
+            observations={identifier:self.native_observations[proof.roots[0]]
+                          for identifier,proof in mapping.items()
+                          if proof.rule=='native_observation' and proof.roots[0] in self.native_observations}
             remaining = self.max_work - self.work
             if remaining < 1: raise WorkLimit('work_budget_exhausted')
-            branch = Reasoner(local_roots, max_work=remaining, max_facts=self.max_facts, hypothetical=True)
+            branch = Reasoner(local_roots, max_work=remaining, max_facts=self.max_facts,
+                              hypothetical=True, runtime_self=self.runtime_self,
+                              native_observations=observations,runtime_epistemic=self.runtime_epistemic,
+                              deferred_clauses=self.deferred_clauses)
             self._charge(branch.build_work)
             branch._opened_existentials = self._opened_existentials | {semantic_key(quantified)}
             branch._binder_depth = self._binder_depth + 1
@@ -726,7 +781,7 @@ class Reasoner:
             def restore(proof):
                 marker = id(proof)
                 if marker in memo: return memo[marker]
-                if proof.rule == 'source' and len(proof.roots) == 1 and proof.roots[0] in mapping:
+                if proof.rule in {'source','native_observation'} and len(proof.roots) == 1 and proof.roots[0] in mapping:
                     result = mapping[proof.roots[0]]
                 else:
                     premises = tuple(restore(p) for p in proof.premises)
@@ -781,11 +836,17 @@ class Reasoner:
             self._charge();identifier=f'@description-local:{self._context_depth}:{i}'
             while identifier in forbidden:identifier+=':'
             forbidden.add(identifier)
-            roots.append(Root(identifier,'description-local inference','',proof.conclusion,'assumption'))
+            authority='observation' if proof.rule=='native_observation' else 'assumption'
+            roots.append(Root(identifier,'description-local inference','',proof.conclusion,authority))
             mapping[identifier]=proof
+        observations={identifier:self.native_observations[proof.roots[0]]
+                      for identifier,proof in mapping.items()
+                      if proof.rule=='native_observation' and proof.roots[0] in self.native_observations}
         remaining=self.max_work-self.work
         if remaining<1:raise WorkLimit('work_budget_exhausted')
-        branch=Reasoner(roots,max_work=remaining,max_facts=self.max_facts,hypothetical=True)
+        branch=Reasoner(roots,max_work=remaining,max_facts=self.max_facts,hypothetical=True,
+                        runtime_self=self.runtime_self,native_observations=observations,
+                        runtime_epistemic=self.runtime_epistemic,deferred_clauses=self.deferred_clauses)
         self._charge(branch.build_work)
         branch._opened_contexts=self._opened_contexts|{key}
         branch._context_depth=self._context_depth+1
@@ -804,7 +865,7 @@ class Reasoner:
             marker=id(proof)
             if marker in memo:return memo[marker]
             self._charge()
-            if proof.rule=='source' and len(proof.roots)==1 and proof.roots[0] in mapping:
+            if proof.rule in {'source','native_observation'} and len(proof.roots)==1 and proof.roots[0] in mapping:
                 result=mapping[proof.roots[0]]
             else:
                 premises=tuple(restore(child) for child in proof.premises)
@@ -967,7 +1028,10 @@ class Reasoner:
         return Answer(status, complete, node, evidence, proofs, reasons, bindings,binding_results=binding_results)
 
     def verify(self, proof):
-        return verify(proof, self.roots.values(), max_work=self.max_work, hypothetical=self.hypothetical)
+        return verify(proof, self.roots.values(), max_work=self.max_work,
+                      hypothetical=self.hypothetical, runtime_self=self.runtime_self,
+                      native_observations=self.native_observations,
+                      runtime_epistemic=self.runtime_epistemic,deferred_clauses=self.deferred_clauses)
 
 
 def proof_dependency_status(reasoner, proofs, *, cache=None, limit=64):
@@ -1026,9 +1090,14 @@ def proof_dependency_status(reasoner, proofs, *, cache=None, limit=64):
     return conflicts,not incomplete
 
 
-def verify(proof, roots, max_work=4096, *, hypothetical=False):
+def verify(proof, roots, max_work=4096, *, hypothetical=False,
+           runtime_self=Ref('cemm:self', 'agent'), native_observations=None,
+           runtime_epistemic=(),deferred_clauses=()):
     """Independently check an emitted derivation, rather than its membership in a cache."""
     sources = {root.id: root for root in roots}
+    observations={} if native_observations is None else native_observations
+    deferred=frozenset(deferred_clauses)|frozenset(
+        key for observation in observations.values() for key in observation.deferred_clauses)
     count = 0
 
     def equal(a, b):
@@ -1038,6 +1107,18 @@ def verify(proof, roots, max_work=4096, *, hypothetical=False):
         nonlocal count
         count += 1
         if count > max_work or depth > 64 or not isinstance(item, Proof):
+            return False
+        from .cognition import reserved_runtime_literal
+        if item.rule=='native_observation':
+            if item.premises or len(item.roots)!=1:return False
+            identifier=item.roots[0]
+            source=sources.get(identifier);observation=observations.get(identifier)
+            return (source is not None and observation is not None and
+                    source.authority=='observation' and
+                    equal(item.conclusion,source.node) and
+                    equal(item.conclusion,observation.conclusion) and
+                    observation.verify())
+        if reserved_runtime_literal(item.conclusion, runtime_self,runtime_epistemic):
             return False
         if item.rule == "source":
             if item.premises or len(item.roots) != 1 or item.roots[0] not in sources:
@@ -1107,6 +1188,7 @@ def verify(proof, roots, max_work=4096, *, hypothetical=False):
             return len(premises) == 1 and equal(node, parent)
         if item.rule == "rule":
             for clause in _clauses(parent, premises[0]):
+                if clause_key(clause) in deferred:continue
                 if len(clause.body) != len(premises)-1:
                     continue
                 binding = {}

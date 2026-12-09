@@ -274,6 +274,7 @@ def solve(world,groups,*,observed_after=(),limit=512,_frontier=None,native_unifi
                                 or len(h.span)!=2 or not all(type(v) is int for v in h.span)
                                 or not 0<=h.span[0]<h.span[1]<=len(c.source)
                                 or world.forms.get(c.source[slice(*h.span)].casefold())!=h.fragment.predicate
+                                or c.source[slice(*h.span)].casefold() in world.seed.get('predicate_expressions',{})
                                 or h.requirements!=c.requirements or h.learning_basis!=c.learning_basis or not h.learning_basis
                                 or not any(x.lexical and not x.occurrence and not x.scope_open and not x.deferred and not x.bindings and x.source==c.source
                                       and x.node==replace_descriptive_address(c.node,h.address,h.fragment) for x in group)):
@@ -393,7 +394,7 @@ def propose_unit(world,text,*,limit=128,surface_hints=None,references=None,order
             if j<len(tokens) and j not in ids:
                 if start is None:start=j
             elif start is not None:spans.append((tokens[start].start,tokens[j-1].end));start=None
-        c=Choice(p.node,p.occurrence,(3. if p.lexical_support else -3.)+len(ids)*.55+p.prior-(4. if p.scope_open else 0.),p.lexical_support,text,selected,tuple(spans),p.scope_open,p.sense,p.bindings)
+        c=Choice(p.node,p.occurrence,(3. if p.lexical_support else -3.)+len(ids)*.55+p.prior-(4. if p.scope_open else 0.),p.lexical_support,text,selected,tuple(spans),p.scope_open,p.sense,p.bindings,learning_basis=p.learning_basis)
         key=semantic_key(p.node),p.occurrence,p.bindings
         if key not in choices or c.score>choices[key].score:choices[key]=c
     return tuple(choices.values()),False,{'proposed':len(raw.get('proposals',())),'scope_withheld':rejected,'generation_rejections':raw['rejected']}
@@ -572,6 +573,7 @@ def fork_graph(world,graph,*,assumptions=()):
     from .situations import admit_source_meaning
     for i,c in enumerate(graph['choices']):
         trial.step+=1;trial.input_id=f'hypothetical:graph:{i}';trial.interpretation_refs.clear();trial.holes.clear()
+        trial.interpretation_refs.extend(c.learning_basis)
         gaps=[atom('unresolved_fragment',surface=c.source[a:b],start=Number(a),end=Number(b),reason='meaning_search_attachment') for a,b in c.deferred]
         root=Form('and',(atom('qualified',content=c.node,occurrence=c.occurrence),*gaps)) if gaps else c.node
         admit_source_meaning(trial,root,c.source,set(trial.entities),c.occurrence and not gaps)
