@@ -1,0 +1,241 @@
+{
+  "schema": "cemm.external_prose_manifest/1",
+  "frozen": true,
+  "policy": {
+    "unit_budget": 128,
+    "max_cases": 16,
+    "max_probes_per_case": 16
+  },
+  "cases": [
+    {
+      "id": "account-state",
+      "split": "development",
+      "mode": "chat",
+      "source": "My account is locked.",
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "Learner",
+          "addressee": "CEMM",
+          "text": "My account is locked."
+        }
+      ],
+      "probes": [
+        {
+          "id": "account-state:locked",
+          "kind": "original",
+          "question": "Is my account locked?",
+          "expect": {
+            "status": "supported",
+            "rationale": "The source directly states that the account is locked."
+          }
+        }
+      ]
+    },
+    {
+      "id": "modal-account",
+      "split": "development",
+      "mode": "chat",
+      "source": "I cannot log in to my account.",
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "Learner",
+          "addressee": "CEMM",
+          "text": "I cannot log in to my account."
+        }
+      ],
+      "probes": [
+        {
+          "id": "modal-account:login",
+          "kind": "original",
+          "question": "Can I log in?",
+          "expect": {
+            "status": "denied",
+            "rationale": "The source denies the ability to log in."
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "split": "development",
+      "mode": "chat",
+      "source": "Customers can reset their password from the security page. If the reset page shows an error, clear the browser cache and try again.",
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "Learner",
+          "addressee": "CEMM",
+          "text": "Customers can reset their password from the security page. If the reset page shows an error, clear the browser cache and try again."
+        }
+      ],
+      "probes": [
+        {
+          "id": "faq:how-reset",
+          "kind": "original",
+          "question": "How can a customer reset a password?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The source says customers reset from the security page, but how-question decoding is not available yet."
+          }
+        },
+        {
+          "id": "faq:where-reset",
+          "kind": "original",
+          "question": "Where can a customer reset a password?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The source names the security page, but where-question decoding is not available yet."
+          }
+        },
+        {
+          "id": "faq:error-what-to-do",
+          "kind": "original",
+          "question": "What should I do if the reset page shows an error?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The source gives a conditional instruction, but conditional advice decoding is not available yet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "split": "development",
+      "mode": "chat",
+      "source": "Hi, I was charged twice for order 1234. Please refund me. Thanks, Dana",
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "Learner",
+          "addressee": "CEMM",
+          "text": "Hi, I was charged twice for order 1234. Please refund me. Thanks, Dana"
+        }
+      ],
+      "probes": [
+        {
+          "id": "billing:problem",
+          "kind": "original",
+          "question": "What is the customer's problem?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The source reports a double charge, but the customer reference is not retained for this query."
+          }
+        },
+        {
+          "id": "billing:who-charged",
+          "kind": "original",
+          "question": "Who was charged twice?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The source says the speaker was charged twice, but the wh-query is not decoded."
+          }
+        },
+        {
+          "id": "billing:what-should",
+          "kind": "original",
+          "question": "What should I do?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The question form is not decoded; even with decoding, no goal or taught policy determines what action to take."
+          }
+        },
+        {
+          "id": "billing:dana-charged",
+          "kind": "original",
+          "question": "Was Dana charged twice?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The inverted question is not decoded, and the signature does not establish that Dana is the speaker who was charged."
+          }
+        },
+        {
+          "id": "billing:was-i-charged",
+          "kind": "semantic_target",
+          "question": "Was I charged twice?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The source reports that the speaker was charged twice, but the inverted query is not decoded."
+          }
+        },
+        {
+          "id": "billing:customer-asking",
+          "kind": "semantic_target",
+          "question": "What is the customer asking for?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The source asks for a refund, but the customer nominal is unresolved in the query."
+          }
+        }
+      ]
+    },
+    {
+      "id": "realistic-email",
+      "split": "development",
+      "mode": "chat",
+      "source": "Hi support, I cannot log in to my account. I tried to reset my password twice from the security page, but the page shows an error after I enter my email address. I am using the browser on my phone. My account is probably locked now. Please help me get back into my account.",
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "Learner",
+          "addressee": "CEMM",
+          "text": "Hi support, I cannot log in to my account. I tried to reset my password twice from the security page, but the page shows an error after I enter my email address. I am using the browser on my phone. My account is probably locked now. Please help me get back into my account."
+        }
+      ],
+      "probes": [
+        {
+          "id": "realistic-email:locked",
+          "kind": "original",
+          "question": "Is the account locked?",
+          "expect": {
+            "status": "unknown",
+            "rationale": "The email only says the account is probably locked; a probable state is not a fact, so the bare locked question stays unknown."
+          }
+        },
+        {
+          "id": "realistic-email:possible-locked",
+          "kind": "semantic_target",
+          "question": "Is it possible that the account is locked?",
+          "native": {
+            "type": "Form",
+            "op": "possible",
+            "args": [
+              {
+                "type": "Atom",
+                "predicate": "state",
+                "roles": [
+                  ["subject", "SUBJECT"],
+                  ["dimension", "locked"],
+                  ["value", true]
+                ]
+              }
+            ]
+          },
+          "expect": {
+            "status": "qualified",
+            "rationale": "The retained possibility is a preferred native consequence, never a certified locked fact."
+          }
+        },
+        {
+          "id": "realistic-email:problem",
+          "kind": "original",
+          "question": "What is the customer's problem?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The email describes login and reset failures, but the customer reference is unresolved in the query."
+          }
+        },
+        {
+          "id": "realistic-email:how-reset",
+          "kind": "original",
+          "question": "How do I reset my password?",
+          "expect": {
+            "status": "known_gap",
+            "rationale": "The wh-question is not decoded; the email also describes an attempted reset and an error, not a method for resetting."
+          }
+        }
+      ]
+    }
+  ]
+}

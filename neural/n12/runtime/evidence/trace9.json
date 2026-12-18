@@ -1,0 +1,2516 @@
+{
+  "baseline": {
+    "n": 7631,
+    "custom": 636,
+    "analogy_request": 0,
+    "selected": 0,
+    "literal": 7038,
+    "span": 6199,
+    "answer": 2205,
+    "missing": 1404,
+    "reference_in_pool_missed": 4022
+  },
+  "cases": [
+    {
+      "id": "M7",
+      "question": "Where does Mommy work?",
+      "expected": [
+        "in the attic"
+      ],
+      "answer": "Was this an actual event or a reported possibility?",
+      "status": "clarify",
+      "source": "f6266bcc09c63fc27c68db4eba8a084a5ccd9f77b237cd174379e1bfafaea709",
+      "occurrences": [],
+      "disputes": [],
+      "examples": [],
+      "query": null,
+      "operation": null,
+      "activated": null,
+      "validation": {
+        "mode": "withheld",
+        "proposed": 926,
+        "eligible": 0,
+        "blocked": 926,
+        "reason": "match actor, predicate and qualifiers on one occurrence"
+      },
+      "reference_rank": null,
+      "alternatives": []
+    },
+    {
+      "id": "5abff0645542994516f45539",
+      "question": "Are Wolfgang Becker and Paul Andrew Williams both film directors?",
+      "expected": [
+        "yes"
+      ],
+      "answer": "yes",
+      "status": "guess",
+      "source": "39e1325eb6e25df102be7bf58c313fcd26fa94f0a2db93454541b6291a5667b3",
+      "occurrences": [
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "paul andrew williams",
+          "value": "british film writer",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            2
+          ],
+          "value_address": [
+            1,
+            5,
+            7
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "paul andrew williams",
+          "value": "director",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            2
+          ],
+          "value_address": [
+            1,
+            9,
+            9
+          ]
+        },
+        {
+          "relation": [
+            "date",
+            "birth"
+          ],
+          "subject": "wolfgang becker",
+          "value": "22 june 1954",
+          "sites": [
+            3
+          ],
+          "source": "document",
+          "subject_address": [
+            3,
+            35,
+            36
+          ],
+          "value_address": [
+            3,
+            38,
+            40
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "wolfgang becker",
+          "value": "german film director",
+          "sites": [
+            3
+          ],
+          "source": "document",
+          "subject_address": [
+            3,
+            35,
+            36
+          ],
+          "value_address": [
+            3,
+            43,
+            45
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "wolfgang becker",
+          "value": "writer",
+          "sites": [
+            3
+          ],
+          "source": "document",
+          "subject_address": [
+            3,
+            35,
+            36
+          ],
+          "value_address": [
+            3,
+            47,
+            47
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [
+        [
+          "film",
+          2,
+          "writer",
+          [
+            1
+          ]
+        ],
+        [
+          "film",
+          2,
+          "director",
+          [
+            3
+          ]
+        ]
+      ],
+      "query": "conjunction",
+      "operation": "joint description",
+      "activated": {
+        "mode": "coordination",
+        "basis": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "validation": {
+        "mode": "constrained"
+      },
+      "reference_rank": null,
+      "alternatives": [
+        {
+          "text": "yes",
+          "assumption": "same participant under the full nominal description and possible shared modifier within a coordinated description",
+          "support": [
+            3,
+            1
+          ],
+          "weight": 0.3333333333333333,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "Wolfgang Becker",
+              "site": 3,
+              "start": 213,
+              "end": 228,
+              "identity": [
+                "name",
+                "wolfgang becker"
+              ],
+              "document": 1
+            },
+            {
+              "text": "German film director",
+              "site": 3,
+              "start": 254,
+              "end": 274,
+              "identity": [
+                "nominal",
+                "german film director"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Paul Andrew Williams",
+              "site": 1,
+              "start": 0,
+              "end": 20,
+              "identity": [
+                "name",
+                "paul andrew williams"
+              ],
+              "document": 1
+            },
+            {
+              "text": "British film writer",
+              "site": 1,
+              "start": 26,
+              "end": 45,
+              "identity": [
+                "nominal",
+                "british film writer"
+              ],
+              "document": 1
+            },
+            {
+              "text": "director",
+              "site": 1,
+              "start": 50,
+              "end": 58,
+              "identity": [
+                "nominal",
+                "director"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        },
+        {
+          "text": "yes",
+          "assumption": "same participant under the full nominal description and possible shared modifier within a coordinated description",
+          "support": [
+            3,
+            1
+          ],
+          "weight": 0.3333333333333333,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "Wolfgang Becker",
+              "site": 3,
+              "start": 213,
+              "end": 228,
+              "identity": [
+                "name",
+                "wolfgang becker"
+              ],
+              "document": 1
+            },
+            {
+              "text": "German film director",
+              "site": 3,
+              "start": 254,
+              "end": 274,
+              "identity": [
+                "nominal",
+                "german film director"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Paul Andrew Williams",
+              "site": 1,
+              "start": 0,
+              "end": 20,
+              "identity": [
+                "name",
+                "paul andrew williams"
+              ],
+              "document": 1
+            },
+            {
+              "text": "British film writer",
+              "site": 1,
+              "start": 26,
+              "end": 45,
+              "identity": [
+                "nominal",
+                "british film writer"
+              ],
+              "document": 1
+            },
+            {
+              "text": "director",
+              "site": 1,
+              "start": 50,
+              "end": 58,
+              "identity": [
+                "nominal",
+                "director"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        }
+      ]
+    },
+    {
+      "id": "5a7da0de5542990b8f5039d7",
+      "question": "Who was born earlier, Robert Mulligan or James Foley?",
+      "expected": [
+        "Robert Patrick Mulligan"
+      ],
+      "answer": "Robert Patrick Mulligan",
+      "status": "guess",
+      "source": "48361ecb742c2bc95868209c9da34073a10ebd68ce0b494766f690a9a28376cb",
+      "occurrences": [
+        {
+          "relation": [
+            "date",
+            "birth"
+          ],
+          "subject": "james foley",
+          "value": "december 28 1953",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            1
+          ],
+          "value_address": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "james foley",
+          "value": "american film director",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            1
+          ],
+          "value_address": [
+            1,
+            8,
+            10
+          ]
+        },
+        {
+          "relation": [
+            "date",
+            "birth"
+          ],
+          "subject": "robert patrick mulligan",
+          "value": "august 23 1925",
+          "sites": [
+            4
+          ],
+          "source": "document",
+          "subject_address": [
+            4,
+            83,
+            85
+          ],
+          "value_address": [
+            4,
+            86,
+            88
+          ]
+        },
+        {
+          "relation": [
+            "date",
+            "death"
+          ],
+          "subject": "robert patrick mulligan",
+          "value": "december 20 2008",
+          "sites": [
+            4
+          ],
+          "source": "document",
+          "subject_address": [
+            4,
+            83,
+            85
+          ],
+          "value_address": [
+            4,
+            89,
+            91
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "robert patrick mulligan",
+          "value": "american film",
+          "sites": [
+            4
+          ],
+          "source": "document",
+          "subject_address": [
+            4,
+            83,
+            85
+          ],
+          "value_address": [
+            4,
+            94,
+            95
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "robert patrick mulligan",
+          "value": "television director best",
+          "sites": [
+            4
+          ],
+          "source": "document",
+          "subject_address": [
+            4,
+            83,
+            85
+          ],
+          "value_address": [
+            4,
+            97,
+            99
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [
+        [
+          "film",
+          2,
+          "director",
+          [
+            1
+          ]
+        ],
+        [
+          "american",
+          2,
+          "film",
+          [
+            4
+          ]
+        ],
+        [
+          "director",
+          2,
+          "best",
+          [
+            4
+          ]
+        ]
+      ],
+      "query": "order",
+      "operation": "event order",
+      "activated": null,
+      "validation": {
+        "mode": "constrained"
+      },
+      "reference_rank": null,
+      "alternatives": [
+        {
+          "text": "Robert Patrick Mulligan",
+          "assumption": "matching names and event dates",
+          "support": [
+            4,
+            1
+          ],
+          "weight": 0.5,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "Robert Patrick Mulligan",
+              "site": 4,
+              "start": 493,
+              "end": 516,
+              "identity": [
+                "name",
+                "robert patrick mulligan"
+              ],
+              "document": 1
+            },
+            {
+              "text": "August 23, 1925",
+              "site": 4,
+              "start": 518,
+              "end": 533,
+              "identity": [
+                "calendar",
+                "august 23 1925"
+              ],
+              "document": 1
+            },
+            {
+              "text": "James Foley",
+              "site": 1,
+              "start": 0,
+              "end": 11,
+              "identity": [
+                "name",
+                "james foley"
+              ],
+              "document": 1
+            },
+            {
+              "text": "December 28, 1953",
+              "site": 1,
+              "start": 18,
+              "end": 35,
+              "identity": [
+                "calendar",
+                "december 28 1953"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        }
+      ]
+    },
+    {
+      "id": "5a7140585542994082a3e6fa",
+      "question": "Seal Harris was born in what county?",
+      "expected": [
+        "Polk County"
+      ],
+      "answer": "Polk County",
+      "status": "guess",
+      "source": "e1790d590bd40f803485f01bddd880b773b372a22564ebbfdaba8cb2533fc773",
+      "occurrences": [
+        {
+          "relation": [
+            "prop",
+            "county seat"
+          ],
+          "subject": "polk county",
+          "value": "city",
+          "sites": [
+            3
+          ],
+          "source": "document",
+          "subject_address": [
+            3,
+            29,
+            30
+          ],
+          "value_address": [
+            3,
+            23,
+            23
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "cedartown",
+          "value": "city",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            0
+          ],
+          "value_address": [
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "relation": [
+            "place",
+            "in"
+          ],
+          "subject": "cedartown",
+          "value": "polk county",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            0
+          ],
+          "value_address": [
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "relation": [
+            "restriction",
+            "nominal"
+          ],
+          "subject": "city",
+          "value": "county seat",
+          "sites": [
+            3
+          ],
+          "source": "document",
+          "subject_address": [
+            3,
+            23,
+            23
+          ],
+          "value_address": [
+            3,
+            26,
+            27
+          ]
+        },
+        {
+          "relation": [
+            "date",
+            "birth"
+          ],
+          "subject": "seale harris",
+          "value": "march 13 1870",
+          "sites": [
+            5
+          ],
+          "source": "document",
+          "subject_address": [
+            5,
+            59,
+            60
+          ],
+          "value_address": [
+            5,
+            61,
+            63
+          ]
+        },
+        {
+          "relation": [
+            "date",
+            "death"
+          ],
+          "subject": "seale harris",
+          "value": "march 17 1957",
+          "sites": [
+            5
+          ],
+          "source": "document",
+          "subject_address": [
+            5,
+            59,
+            60
+          ],
+          "value_address": [
+            5,
+            64,
+            66
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "seale harris",
+          "value": "american physician",
+          "sites": [
+            5
+          ],
+          "source": "document",
+          "subject_address": [
+            5,
+            59,
+            60
+          ],
+          "value_address": [
+            5,
+            69,
+            70
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "seale harris",
+          "value": "researcher",
+          "sites": [
+            5
+          ],
+          "source": "document",
+          "subject_address": [
+            5,
+            59,
+            60
+          ],
+          "value_address": [
+            5,
+            72,
+            72
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [
+        [
+          "american",
+          2,
+          "physician",
+          [
+            5
+          ]
+        ]
+      ],
+      "query": null,
+      "operation": null,
+      "activated": {
+        "activated": 13,
+        "inspected": 80,
+        "source_edges": 8,
+        "selected": "retained description under a possible shared reference",
+        "relation": [
+          "place",
+          "in"
+        ]
+      },
+      "validation": {
+        "mode": "open",
+        "proposed": 871,
+        "eligible": 871,
+        "blocked": 0,
+        "reason": "open role"
+      },
+      "reference_rank": 1,
+      "alternatives": [
+        {
+          "text": "Polk County",
+          "assumption": "retained description under a possible shared reference",
+          "support": [
+            1,
+            5
+          ],
+          "weight": 0.07139511661009842,
+          "role": "relation",
+          "start": 23,
+          "end": 34,
+          "inputs": null,
+          "acquired": {
+            "relation": [
+              "place",
+              "in"
+            ],
+            "role": 1,
+            "guard": "retained description under a possible shared reference",
+            "shared": [
+              "county"
+            ],
+            "matched": true,
+            "support": [
+              1,
+              5
+            ],
+            "inputs": [
+              {
+                "text": "Cedartown",
+                "site": 1,
+                "start": 0,
+                "end": 9,
+                "identity": [
+                  "name",
+                  "cedartown"
+                ],
+                "document": 1
+              },
+              {
+                "text": "Polk County",
+                "site": 1,
+                "start": 23,
+                "end": 34,
+                "identity": [
+                  "name",
+                  "polk county"
+                ],
+                "document": 1
+              }
+            ],
+            "alternatives": [],
+            "link": {
+              "via": "Cedartown",
+              "state": "unresolved",
+              "support": [
+                1,
+                5
+              ],
+              "spans": [
+                [
+                  1,
+                  0,
+                  9
+                ],
+                [
+                  5,
+                  478,
+                  487
+                ]
+              ],
+              "extra": [
+                "birth",
+                "harri",
+                "seal"
+              ],
+              "strength": 4.5,
+              "remote": true
+            }
+          }
+        },
+        {
+          "text": "Cedartown, Georgia",
+          "assumption": "unverified relation",
+          "support": [
+            5,
+            1
+          ],
+          "weight": 0.06250170648131192,
+          "role": "relation",
+          "start": 478,
+          "end": 496,
+          "inputs": null,
+          "acquired": null
+        },
+        {
+          "text": "Polk County",
+          "assumption": "retained description",
+          "support": [
+            3
+          ],
+          "weight": 0.06111837238565956,
+          "role": "agent",
+          "start": 150,
+          "end": 161,
+          "inputs": null,
+          "acquired": {
+            "relation": [
+              "prop",
+              "county seat"
+            ],
+            "role": 0,
+            "guard": "retained description",
+            "shared": [],
+            "matched": false,
+            "support": [
+              3
+            ],
+            "inputs": [
+              {
+                "text": "Polk County",
+                "site": 3,
+                "start": 150,
+                "end": 161,
+                "identity": [
+                  "name",
+                  "polk county"
+                ],
+                "document": 1
+              },
+              {
+                "text": "city",
+                "site": 3,
+                "start": 123,
+                "end": 127,
+                "identity": [
+                  "name",
+                  "city"
+                ],
+                "document": 1
+              }
+            ],
+            "alternatives": []
+          }
+        },
+        {
+          "text": "Cedartown",
+          "assumption": "retained description under a possible shared reference",
+          "support": [
+            1,
+            5
+          ],
+          "weight": 0.05536578137863592,
+          "role": "agent",
+          "start": 0,
+          "end": 9,
+          "inputs": null,
+          "acquired": {
+            "relation": [
+              "place",
+              "in"
+            ],
+            "role": 0,
+            "guard": "retained description under a possible shared reference",
+            "shared": [
+              "county"
+            ],
+            "matched": true,
+            "support": [
+              1,
+              5
+            ],
+            "inputs": [
+              {
+                "text": "Cedartown",
+                "site": 1,
+                "start": 0,
+                "end": 9,
+                "identity": [
+                  "name",
+                  "cedartown"
+                ],
+                "document": 1
+              },
+              {
+                "text": "Polk County",
+                "site": 1,
+                "start": 23,
+                "end": 34,
+                "identity": [
+                  "name",
+                  "polk county"
+                ],
+                "document": 1
+              }
+            ],
+            "alternatives": [
+              {
+                "relation": [
+                  "kind",
+                  "description"
+                ],
+                "role": 0,
+                "guard": "retained description",
+                "shared": [],
+                "matched": false,
+                "support": [
+                  1
+                ],
+                "inputs": [
+                  {
+                    "text": "Cedartown",
+                    "site": 1,
+                    "start": 0,
+                    "end": 9,
+                    "identity": [
+                      "name",
+                      "cedartown"
+                    ],
+                    "document": 1
+                  },
+                  {
+                    "text": "city",
+                    "site": 1,
+                    "start": 15,
+                    "end": 19,
+                    "identity": [
+                      "nominal",
+                      "city"
+                    ],
+                    "document": 1
+                  }
+                ]
+              }
+            ],
+            "link": {
+              "via": "Cedartown",
+              "state": "unresolved",
+              "support": [
+                1,
+                5
+              ],
+              "spans": [
+                [
+                  1,
+                  0,
+                  9
+                ],
+                [
+                  5,
+                  478,
+                  487
+                ]
+              ],
+              "extra": [
+                "birth",
+                "harri",
+                "seal"
+              ],
+              "strength": 4.5,
+              "remote": true
+            }
+          }
+        },
+        {
+          "text": "Cedartown",
+          "assumption": "possible recurring identity",
+          "support": [
+            5,
+            1
+          ],
+          "weight": 0.045032353475054375,
+          "role": "relation",
+          "start": 478,
+          "end": 487,
+          "inputs": null,
+          "acquired": {
+            "relation": [
+              "kind",
+              "description"
+            ],
+            "role": 0,
+            "guard": "possible recurring identity",
+            "shared": [],
+            "matched": false,
+            "support": [
+              5,
+              1
+            ],
+            "inputs": [
+              {
+                "text": "Cedartown",
+                "site": 1,
+                "start": 0,
+                "end": 9,
+                "identity": [
+                  "name",
+                  "cedartown"
+                ],
+                "document": 1
+              },
+              {
+                "text": "city",
+                "site": 1,
+                "start": 15,
+                "end": 19,
+                "identity": [
+                  "nominal",
+                  "city"
+                ],
+                "document": 1
+              }
+            ],
+            "alternatives": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "5abf92c45542993fe9a41e07",
+      "question": "Southern California Logistics Airport is how many miles northwest of Victorville, California?",
+      "expected": [
+        "8 miles"
+      ],
+      "answer": "8 miles",
+      "status": "guess",
+      "source": "f571971f8857d47c0c2650fce7a1f448ae5befea9f94e96fc052686c1b1e4e7b",
+      "occurrences": [
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "george air force base",
+          "value": "former united states air force base",
+          "sites": [
+            4
+          ],
+          "source": "document",
+          "subject_address": [
+            4,
+            72,
+            75
+          ],
+          "value_address": [
+            4,
+            78,
+            83
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [],
+      "query": null,
+      "operation": "qualified measure",
+      "activated": {
+        "mode": "qualified measure",
+        "blocked": 0
+      },
+      "validation": {
+        "mode": "constrained"
+      },
+      "reference_rank": 3,
+      "alternatives": [
+        {
+          "text": "8 miles",
+          "assumption": "same owner, measure and marked reference under a possible alias in the linked passage",
+          "support": [
+            4,
+            2
+          ],
+          "weight": 0.5,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "George Air Force Base",
+              "site": 4,
+              "start": 449,
+              "end": 470,
+              "identity": [
+                "name",
+                "george air force base"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Southern California Logistics Airport",
+              "site": 2,
+              "start": 221,
+              "end": 258,
+              "identity": [
+                "name",
+                "southern california logistics airport"
+              ],
+              "document": 1
+            },
+            {
+              "text": "8 miles",
+              "site": 4,
+              "start": 544,
+              "end": 551,
+              "identity": [
+                "quantity",
+                "8 miles"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Victorville, California",
+              "site": 4,
+              "start": 574,
+              "end": 597,
+              "identity": [
+                "reference",
+                "victorville california"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        }
+      ]
+    },
+    {
+      "id": "5ab8284d5542990e739ec83f",
+      "question": "Hostel: Part III is the first film in the series to be neither written nor directed by a director born in which year ?",
+      "expected": [
+        "1972"
+      ],
+      "answer": "1972",
+      "status": "guess",
+      "source": "119492a78dfb6a4fda9482ebb6424f27d8c354aa08d6f9b4d6e562b41932f0fa",
+      "occurrences": [
+        {
+          "relation": [
+            "date",
+            "birth"
+          ],
+          "subject": "eli raphael roth",
+          "value": "april 18 1972",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            2
+          ],
+          "value_address": [
+            1,
+            4,
+            6
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "eli raphael roth",
+          "value": "american film director",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            2
+          ],
+          "value_address": [
+            1,
+            9,
+            11
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "eli raphael roth",
+          "value": "producer",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            2
+          ],
+          "value_address": [
+            1,
+            12,
+            12
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "eli raphael roth",
+          "value": "writer",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            2
+          ],
+          "value_address": [
+            1,
+            13,
+            13
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "eli raphael roth",
+          "value": "actor",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            2
+          ],
+          "value_address": [
+            1,
+            15,
+            15
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "hostel part iii",
+          "value": "2011 american horror film",
+          "sites": [
+            8
+          ],
+          "source": "document",
+          "subject_address": [
+            8,
+            151,
+            153
+          ],
+          "value_address": [
+            8,
+            156,
+            159
+          ]
+        },
+        {
+          "relation": [
+            "event",
+            "direct"
+          ],
+          "subject": "scott spiegel",
+          "value": "hostel part iii",
+          "sites": [
+            8
+          ],
+          "source": "document",
+          "subject_address": [
+            8,
+            162,
+            163
+          ],
+          "value_address": [
+            8,
+            151,
+            153
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [
+        [
+          "direct",
+          1,
+          "film",
+          [
+            8
+          ]
+        ],
+        [
+          "film",
+          2,
+          "director",
+          [
+            1
+          ]
+        ],
+        [
+          "horror",
+          2,
+          "film",
+          [
+            8
+          ]
+        ]
+      ],
+      "query": null,
+      "operation": null,
+      "activated": {
+        "activated": 1,
+        "inspected": 7,
+        "source_edges": 7,
+        "selected": "retained description",
+        "relation": [
+          "date",
+          "birth"
+        ]
+      },
+      "validation": {
+        "mode": "filtered",
+        "proposed": 1746,
+        "eligible": 7,
+        "blocked": 1739,
+        "reason": "temporal argument required"
+      },
+      "reference_rank": 1,
+      "alternatives": [
+        {
+          "text": "1972",
+          "assumption": "retained description",
+          "support": [
+            1
+          ],
+          "weight": 0.32555022962457725,
+          "role": "time",
+          "start": 33,
+          "end": 37,
+          "inputs": null,
+          "acquired": {
+            "relation": [
+              "date",
+              "birth"
+            ],
+            "role": 1,
+            "guard": "retained description",
+            "shared": [
+              "birth"
+            ],
+            "matched": false,
+            "support": [
+              1
+            ],
+            "inputs": [
+              {
+                "text": "Eli Raphael Roth",
+                "site": 1,
+                "start": 0,
+                "end": 16,
+                "identity": [
+                  "name",
+                  "eli raphael roth"
+                ],
+                "document": 1
+              },
+              {
+                "text": "April 18, 1972",
+                "site": 1,
+                "start": 23,
+                "end": 37,
+                "identity": [
+                  "calendar",
+                  "april 18 1972"
+                ],
+                "document": 1
+              }
+            ],
+            "alternatives": []
+          }
+        },
+        {
+          "text": "2005",
+          "assumption": "unverified time",
+          "support": [
+            2
+          ],
+          "weight": 0.3078123372732773,
+          "role": "time",
+          "start": 223,
+          "end": 227,
+          "inputs": null,
+          "acquired": null
+        },
+        {
+          "text": "1974",
+          "assumption": "unverified time",
+          "support": [
+            7
+          ],
+          "weight": 0.07176197813302046,
+          "role": "time",
+          "start": 898,
+          "end": 902,
+          "inputs": null,
+          "acquired": null
+        },
+        {
+          "text": "2007",
+          "assumption": "unverified time",
+          "support": [
+            2
+          ],
+          "weight": 0.04776243709732684,
+          "role": "time",
+          "start": 250,
+          "end": 254,
+          "inputs": null,
+          "acquired": null
+        },
+        {
+          "text": "2011",
+          "assumption": "unverified time",
+          "support": [
+            8
+          ],
+          "weight": 0.042773281941549945,
+          "role": "time",
+          "start": 936,
+          "end": 940,
+          "inputs": null,
+          "acquired": null
+        }
+      ]
+    },
+    {
+      "id": "5a72c6f65542994cef4bc402",
+      "question": "Wheat salad is composed typically of what red fruit?",
+      "expected": [
+        "tomato"
+      ],
+      "answer": "tomato",
+      "status": "guess",
+      "source": "7197103a4fcb8e240d5157e069f00cf2e9e28ed475e2108a08562ab3bb00c452",
+      "occurrences": [
+        {
+          "relation": [
+            "restriction",
+            "nominal"
+          ],
+          "subject": "tomato",
+          "value": "edible often red fruit",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            1,
+            1
+          ],
+          "value_address": [
+            1,
+            6,
+            9
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [],
+      "query": null,
+      "operation": "linked description",
+      "activated": {
+        "mode": "linked description",
+        "goal": [
+          "red",
+          "fruit"
+        ]
+      },
+      "validation": {
+        "mode": "constrained"
+      },
+      "reference_rank": 4,
+      "alternatives": [
+        {
+          "text": "tomato",
+          "assumption": "possible common reference and compatible reading of the full restriction",
+          "support": [
+            1,
+            3
+          ],
+          "weight": 0.5,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "tomato",
+              "site": 1,
+              "start": 4,
+              "end": 10,
+              "identity": [
+                "topic",
+                "tomato"
+              ],
+              "document": 1
+            },
+            {
+              "text": "edible, often red, fruit",
+              "site": 1,
+              "start": 38,
+              "end": 62,
+              "identity": [
+                "nominal",
+                "edible often red fruit"
+              ],
+              "document": 1
+            },
+            {
+              "text": "tomatoes",
+              "site": 3,
+              "start": 301,
+              "end": 309,
+              "identity": [
+                "mention",
+                "tomatoes"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        }
+      ]
+    },
+    {
+      "id": "5a7cd28c554299452d57ba80",
+      "question": "What Swiss football forward currently plays for the Swiss football club founded in 1905?",
+      "expected": [
+        "Andrea Locatelli"
+      ],
+      "answer": "Andrea Locatelli",
+      "status": "guess",
+      "source": "8320191cca7fd5dd79eaf3652ec61d1a8b780a6de19c20c491d3f66b58b83e11",
+      "occurrences": [
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "fc chiasso",
+          "value": "swiss football club",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            1
+          ],
+          "value_address": [
+            1,
+            4,
+            6
+          ]
+        },
+        {
+          "relation": [
+            "date",
+            "birth"
+          ],
+          "subject": "andrea locatelli",
+          "value": "23 september 1989",
+          "sites": [
+            4
+          ],
+          "source": "document",
+          "subject_address": [
+            4,
+            27,
+            28
+          ],
+          "value_address": [
+            4,
+            30,
+            32
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "andrea locatelli",
+          "value": "swiss football forward",
+          "sites": [
+            4
+          ],
+          "source": "document",
+          "subject_address": [
+            4,
+            27,
+            28
+          ],
+          "value_address": [
+            4,
+            35,
+            37
+          ]
+        },
+        {
+          "relation": [
+            "dependent",
+            "currently plays for"
+          ],
+          "subject": "andrea locatelli",
+          "value": "fc chiasso",
+          "sites": [
+            4
+          ],
+          "source": "document",
+          "subject_address": [
+            4,
+            27,
+            28
+          ],
+          "value_address": [
+            4,
+            42,
+            43
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [
+        [
+          "football",
+          2,
+          "club",
+          [
+            1
+          ]
+        ],
+        [
+          "football",
+          2,
+          "forward",
+          [
+            4
+          ]
+        ]
+      ],
+      "query": null,
+      "operation": "typed relation",
+      "activated": {
+        "mode": "typed relation",
+        "basis": [
+          [
+            4,
+            4,
+            1,
+            2
+          ]
+        ]
+      },
+      "validation": {
+        "mode": "constrained"
+      },
+      "reference_rank": 3,
+      "alternatives": [
+        {
+          "text": "Andrea Locatelli",
+          "assumption": "assuming relative attachment and shared target identity, assuming local pronoun continuity, with Chiasso still a possible referent",
+          "support": [
+            4,
+            1,
+            2
+          ],
+          "weight": 0.75,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "Andrea Locatelli",
+              "site": 4,
+              "start": 150,
+              "end": 166,
+              "identity": [
+                "name",
+                "andrea locatelli"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Swiss football forward",
+              "site": 4,
+              "start": 197,
+              "end": 219,
+              "identity": [
+                "nominal",
+                "swiss football forward"
+              ],
+              "document": 1
+            },
+            {
+              "text": "FC Chiasso",
+              "site": 4,
+              "start": 244,
+              "end": 254,
+              "identity": [
+                "name",
+                "fc chiasso"
+              ],
+              "document": 1
+            },
+            {
+              "text": "FC Chiasso",
+              "site": 1,
+              "start": 0,
+              "end": 10,
+              "identity": [
+                "name",
+                "fc chiasso"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Swiss football club",
+              "site": 1,
+              "start": 16,
+              "end": 35,
+              "identity": [
+                "nominal",
+                "swiss football club"
+              ],
+              "document": 1
+            },
+            {
+              "text": "It",
+              "site": 2,
+              "start": 54,
+              "end": 56,
+              "identity": [
+                "reference",
+                "it"
+              ],
+              "document": 1
+            },
+            {
+              "text": "1905",
+              "site": 2,
+              "start": 72,
+              "end": 76,
+              "identity": [
+                "calendar",
+                "1905"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Chiasso",
+              "site": 1,
+              "start": 45,
+              "end": 52,
+              "identity": [
+                "name",
+                "chiasso"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "question": "Which dancer designed Echo?",
+      "expected": [
+        "Nell"
+      ],
+      "answer": "Nell",
+      "status": "guess",
+      "source": "8eb05ed6a8721148af254c00ec51661e3d0b044ec68ef863878a3f80ba8607b6",
+      "occurrences": [
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "ari",
+          "value": "poet",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            0
+          ],
+          "value_address": [
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "nell",
+          "value": "dancer",
+          "sites": [
+            2
+          ],
+          "source": "document",
+          "subject_address": [
+            2,
+            4,
+            4
+          ],
+          "value_address": [
+            2,
+            7,
+            7
+          ]
+        },
+        {
+          "relation": [
+            "event",
+            "design"
+          ],
+          "subject": "ari",
+          "value": "echo",
+          "sites": [
+            3
+          ],
+          "source": "document",
+          "subject_address": [
+            3,
+            8,
+            8
+          ],
+          "value_address": [
+            3,
+            10,
+            10
+          ]
+        },
+        {
+          "relation": [
+            "event",
+            "design"
+          ],
+          "subject": "nell",
+          "value": "echo",
+          "sites": [
+            4
+          ],
+          "source": "document",
+          "subject_address": [
+            4,
+            11,
+            11
+          ],
+          "value_address": [
+            4,
+            13,
+            13
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [
+        [
+          "design",
+          0,
+          "poet",
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          "design",
+          0,
+          "dancer",
+          [
+            4,
+            2
+          ]
+        ]
+      ],
+      "query": null,
+      "operation": "typed actor",
+      "activated": {
+        "goal": [
+          "dancer"
+        ],
+        "mode": "actor",
+        "alternatives": [
+          "dancer",
+          "poet"
+        ],
+        "basis": [
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "validation": {
+        "mode": "constrained"
+      },
+      "reference_rank": 1,
+      "alternatives": [
+        {
+          "text": "Nell",
+          "assumption": "same participant under the full nominal description",
+          "support": [
+            4,
+            2
+          ],
+          "weight": 0.6666666666666666,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "Nell",
+              "site": 4,
+              "start": 52,
+              "end": 56,
+              "identity": [
+                "name",
+                "nell"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Echo",
+              "site": 4,
+              "start": 66,
+              "end": 70,
+              "identity": [
+                "name",
+                "echo"
+              ],
+              "document": 1
+            },
+            {
+              "text": "dancer",
+              "site": 2,
+              "start": 25,
+              "end": 31,
+              "identity": [
+                "nominal",
+                "dancer"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        },
+        {
+          "text": "Ari",
+          "assumption": "conditional analogy from design with the original role and modifiers",
+          "support": [
+            3,
+            4,
+            2
+          ],
+          "weight": 0.16666666666666666,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "Ari",
+              "site": 3,
+              "start": 33,
+              "end": 36,
+              "identity": [
+                "name",
+                "ari"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Echo",
+              "site": 3,
+              "start": 46,
+              "end": 50,
+              "identity": [
+                "name",
+                "echo"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Ari",
+              "site": 3,
+              "start": 33,
+              "end": 36,
+              "identity": [
+                "name",
+                "ari"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Echo",
+              "site": 3,
+              "start": 46,
+              "end": 50,
+              "identity": [
+                "name",
+                "echo"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Nell",
+              "site": 4,
+              "start": 52,
+              "end": 56,
+              "identity": [
+                "name",
+                "nell"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Echo",
+              "site": 4,
+              "start": 66,
+              "end": 70,
+              "identity": [
+                "name",
+                "echo"
+              ],
+              "document": 1
+            },
+            {
+              "text": "dancer",
+              "site": 2,
+              "start": 25,
+              "end": 31,
+              "identity": [
+                "nominal",
+                "dancer"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "question": "Which dancer designed Echo?",
+      "expected": [
+        "Nell"
+      ],
+      "answer": "Nell",
+      "status": "guess",
+      "source": "1fe68786eff1902e0e5ea34a8812ef05329e38d4296c54ce76ba4fde3daed73b",
+      "occurrences": [
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "jo",
+          "value": "dancer",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            0
+          ],
+          "value_address": [
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "relation": [
+            "event",
+            "design"
+          ],
+          "subject": "jo",
+          "value": "delta",
+          "sites": [
+            2
+          ],
+          "source": "document",
+          "subject_address": [
+            2,
+            4,
+            4
+          ],
+          "value_address": [
+            2,
+            6,
+            6
+          ]
+        },
+        {
+          "relation": [
+            "event",
+            "design"
+          ],
+          "subject": "nell",
+          "value": "echo",
+          "sites": [
+            3
+          ],
+          "source": "document",
+          "subject_address": [
+            3,
+            7,
+            7
+          ],
+          "value_address": [
+            3,
+            9,
+            9
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [
+        [
+          "design",
+          0,
+          "dancer",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "query": null,
+      "operation": "typed actor",
+      "activated": {
+        "goal": [
+          "dancer"
+        ],
+        "mode": "actor",
+        "alternatives": [
+          "dancer"
+        ],
+        "basis": [
+          [
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "validation": {
+        "mode": "constrained"
+      },
+      "reference_rank": 1,
+      "alternatives": [
+        {
+          "text": "Nell",
+          "assumption": "conditional analogy from design with the original role and modifiers",
+          "support": [
+            3,
+            2,
+            1
+          ],
+          "weight": 0.5,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "Nell",
+              "site": 3,
+              "start": 35,
+              "end": 39,
+              "identity": [
+                "name",
+                "nell"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Echo",
+              "site": 3,
+              "start": 49,
+              "end": 53,
+              "identity": [
+                "name",
+                "echo"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Nell",
+              "site": 3,
+              "start": 35,
+              "end": 39,
+              "identity": [
+                "name",
+                "nell"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Echo",
+              "site": 3,
+              "start": 49,
+              "end": 53,
+              "identity": [
+                "name",
+                "echo"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Jo",
+              "site": 2,
+              "start": 16,
+              "end": 18,
+              "identity": [
+                "name",
+                "jo"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Delta",
+              "site": 2,
+              "start": 28,
+              "end": 33,
+              "identity": [
+                "name",
+                "delta"
+              ],
+              "document": 1
+            },
+            {
+              "text": "dancer",
+              "site": 1,
+              "start": 8,
+              "end": 14,
+              "identity": [
+                "nominal",
+                "dancer"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        }
+      ]
+    },
+    {
+      "id": "chain",
+      "question": "What county was Zera born in?",
+      "expected": [
+        "Pure County"
+      ],
+      "answer": "Pure County",
+      "status": "guess",
+      "source": "da3ea2d3fc8be15747ac55b6c312ccbd0764217b13828f2b36f99ff1cd2da4f2",
+      "occurrences": [
+        {
+          "relation": [
+            "place",
+            "birth"
+          ],
+          "subject": "zera",
+          "value": "vale",
+          "sites": [
+            1
+          ],
+          "source": "document",
+          "subject_address": [
+            1,
+            0,
+            0
+          ],
+          "value_address": [
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "relation": [
+            "kind",
+            "description"
+          ],
+          "subject": "vale",
+          "value": "village",
+          "sites": [
+            2
+          ],
+          "source": "document",
+          "subject_address": [
+            2,
+            5,
+            5
+          ],
+          "value_address": [
+            2,
+            8,
+            8
+          ]
+        },
+        {
+          "relation": [
+            "place",
+            "in"
+          ],
+          "subject": "vale",
+          "value": "pure county",
+          "sites": [
+            2
+          ],
+          "source": "document",
+          "subject_address": [
+            2,
+            5,
+            5
+          ],
+          "value_address": [
+            2,
+            10,
+            11
+          ]
+        }
+      ],
+      "disputes": [],
+      "examples": [],
+      "query": null,
+      "operation": "typed place",
+      "activated": {
+        "goal": [
+          "county"
+        ],
+        "mode": "place",
+        "alternatives": [],
+        "basis": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "validation": {
+        "mode": "constrained"
+      },
+      "reference_rank": null,
+      "alternatives": [
+        {
+          "text": "Pure County",
+          "assumption": "containment and a matching geographic name",
+          "support": [
+            1,
+            2
+          ],
+          "weight": 0.75,
+          "role": "value",
+          "start": null,
+          "end": null,
+          "inputs": [
+            {
+              "text": "Vale",
+              "site": 1,
+              "start": 17,
+              "end": 21,
+              "identity": [
+                "name",
+                "vale"
+              ],
+              "document": 1
+            },
+            {
+              "text": "Pure County",
+              "site": 2,
+              "start": 44,
+              "end": 55,
+              "identity": [
+                "name",
+                "pure county"
+              ],
+              "document": 1
+            }
+          ],
+          "acquired": null
+        }
+      ]
+    }
+  ]
+}

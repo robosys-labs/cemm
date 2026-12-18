@@ -1,0 +1,204 @@
+{
+  "stages": {
+    "alias": {
+      "questions": 101,
+      "calls": 641,
+      "median_ms": 0.3201,
+      "p95_ms": 0.6262,
+      "mean_ms_per_question": 0.0506
+    },
+    "base_logits": {
+      "questions": 684,
+      "calls": 684,
+      "median_ms": 40.1745,
+      "p95_ms": 84.7407,
+      "mean_ms_per_question": 42.6499
+    },
+    "competition": {
+      "questions": 654,
+      "calls": 654,
+      "median_ms": 6.7035,
+      "p95_ms": 16.0845,
+      "mean_ms_per_question": 7.1513
+    },
+    "compose_binding": {
+      "questions": 5,
+      "calls": 5,
+      "median_ms": 0.1527,
+      "p95_ms": 0.1732,
+      "mean_ms_per_question": 0.001
+    },
+    "composition": {
+      "questions": 702,
+      "calls": 702,
+      "median_ms": 0.1129,
+      "p95_ms": 2.1333,
+      "mean_ms_per_question": 0.5724
+    },
+    "context": {
+      "questions": 649,
+      "calls": 649,
+      "median_ms": 11.4854,
+      "p95_ms": 14.1222,
+      "mean_ms_per_question": 9.9907
+    },
+    "cpu": {
+      "questions": 702,
+      "calls": 702,
+      "median_ms": 93.75,
+      "p95_ms": 171.875,
+      "mean_ms_per_question": 97.9345
+    },
+    "description": {
+      "questions": 101,
+      "calls": 101,
+      "median_ms": 0.7371,
+      "p95_ms": 1.3734,
+      "mean_ms_per_question": 0.1149
+    },
+    "domain": {
+      "questions": 651,
+      "calls": 651,
+      "median_ms": 0.6964,
+      "p95_ms": 1.3048,
+      "mean_ms_per_question": 0.6895
+    },
+    "enumeration": {
+      "questions": 684,
+      "calls": 684,
+      "median_ms": 12.9447,
+      "p95_ms": 19.2638,
+      "mean_ms_per_question": 12.8298
+    },
+    "local_role": {
+      "questions": 1,
+      "calls": 1,
+      "median_ms": 0.0804,
+      "p95_ms": 0.0804,
+      "mean_ms_per_question": 0.0001
+    },
+    "plan": {
+      "questions": 702,
+      "calls": 702,
+      "median_ms": 0.033,
+      "p95_ms": 0.0646,
+      "mean_ms_per_question": 0.0363
+    },
+    "proposals": {
+      "questions": 702,
+      "calls": 702,
+      "median_ms": 1.6928,
+      "p95_ms": 3.5755,
+      "mean_ms_per_question": 2.0268
+    },
+    "rank": {
+      "questions": 654,
+      "calls": 654,
+      "median_ms": 8.0532,
+      "p95_ms": 18.3506,
+      "mean_ms_per_question": 8.3839
+    },
+    "replay": {
+      "questions": 702,
+      "calls": 702,
+      "median_ms": 3.3199,
+      "p95_ms": 6.3988,
+      "mean_ms_per_question": 3.8136
+    },
+    "request": {
+      "questions": 684,
+      "calls": 684,
+      "median_ms": 0.3327,
+      "p95_ms": 0.9884,
+      "mean_ms_per_question": 0.4557
+    },
+    "retain": {
+      "questions": 702,
+      "calls": 702,
+      "median_ms": 0.95,
+      "p95_ms": 1.6964,
+      "mean_ms_per_question": 1.0046
+    },
+    "session": {
+      "questions": 669,
+      "calls": 970,
+      "median_ms": 1.2044,
+      "p95_ms": 2.7445,
+      "mean_ms_per_question": 1.3052
+    },
+    "shortlist": {
+      "questions": 651,
+      "calls": 651,
+      "median_ms": 0.6455,
+      "p95_ms": 1.0225,
+      "mean_ms_per_question": 0.6318
+    },
+    "span_binding": {
+      "questions": 654,
+      "calls": 5066,
+      "median_ms": 1.0465,
+      "p95_ms": 1.7947,
+      "mean_ms_per_question": 1.0636
+    },
+    "spans": {
+      "questions": 702,
+      "calls": 702,
+      "median_ms": 89.1863,
+      "p95_ms": 164.7369,
+      "mean_ms_per_question": 93.3946
+    },
+    "total": {
+      "questions": 702,
+      "calls": 702,
+      "median_ms": 94.2488,
+      "p95_ms": 174.5059,
+      "mean_ms_per_question": 98.9181
+    }
+  },
+  "flags": {
+    "composition_returned": {
+      "questions": 14,
+      "total": 14
+    },
+    "entities_before_query": {
+      "questions": 702,
+      "total": 17177
+    },
+    "matching_full_type": {
+      "questions": 1,
+      "total": 1
+    },
+    "plan_actor": {
+      "questions": 21,
+      "total": 21
+    },
+    "plan_choice": {
+      "questions": 9,
+      "total": 9
+    },
+    "plan_description": {
+      "questions": 101,
+      "total": 101
+    },
+    "plan_item": {
+      "questions": 28,
+      "total": 28
+    },
+    "plan_place": {
+      "questions": 2,
+      "total": 2
+    },
+    "relations": {
+      "questions": 553,
+      "total": 1773
+    },
+    "restrictions": {
+      "questions": 36,
+      "total": 39
+    },
+    "type_rows": {
+      "questions": 485,
+      "total": 1006
+    }
+  }
+}

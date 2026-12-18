@@ -1,0 +1,22 @@
+{
+  "seconds": 27.57,
+  "results": {
+    "fresh": {
+      "exact": 1,
+      "n": 702,
+      "errors": 0,
+      "answered": 5,
+      "f1": 0.1425,
+      "multi": 0
+    },
+    "mc500": {
+      "exact": 6,
+      "n": 200,
+      "errors": 0,
+      "answered": 14,
+      "f1": 4.7869,
+      "multi": 0
+    }
+  },
+  "reader": "150"
+}

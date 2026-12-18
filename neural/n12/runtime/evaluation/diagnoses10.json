@@ -1,0 +1,101 @@
+{
+  "5ae202f2554299234fd0438d": [
+    "join",
+    "Alias path recovered",
+    "U9 retained only birth information in the session. U10 separately preserves The Weeknd in the guest list and in the biography, then joins those two proposals to the full subject.",
+    "Keep the original mention, possible alias, profession and list role together. The subject of \u201cfeatures\u201d remains an assumption.",
+    "The answer needs records 3 and 5. U9 still favored Rihanna after removal of 5. Native substitution now fills the answer slot with the guest mention.",
+    "identities.py \u00b7 participants",
+    [
+      "Guest list",
+      "member",
+      "The Weeknd",
+      "possible alias",
+      "Abel Tesfaye",
+      "type",
+      "Canadian singer"
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "rewrite": [
+    "join",
+    "Direct type reused",
+    "The named subject and guest participant now enter the same guarded join. U9 accepted only a restriction at this step.",
+    "Retain both R3 and R5, including the assumption that the names refer to the same participant.",
+    "This is an edited control, separate from the unchanged guest question.",
+    "activation.py \u00b7 description",
+    [
+      "Guest list",
+      "member",
+      "The Weeknd",
+      "type",
+      "Canadian singer"
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "M7": [
+    "request",
+    "Location recovered with extra words",
+    "A speaker-relative topic in R1 continues through two pronouns. The location stays attached to its full restriction. The longer answer misses the exact reference.",
+    "Retain the full location and its historical source even if a shorter answer is preferred. The pronoun link remains conditional.",
+    "The old scoped report is still visible. Withdrawal of a chain premise removes the topic path.",
+    "alignment.py \u00b7 directed",
+    [
+      "My mommy",
+      "possibly",
+      "She",
+      "works in",
+      "the attic of our house"
+    ],
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "5a7cd28c554299452d57ba80": [
+    "join",
+    "Typed role retained",
+    "U9 and U10 both choose the player using the subject and marked club argument. The founding date depends on a pronoun.",
+    "Keep the competing referent Chiasso visible. Name repetition alone cannot settle ownership.",
+    "The prior reader already recovered this example after inspection. No new exact credit.",
+    "activation.py \u00b7 typed_relation",
+    [
+      "Andrea Locatelli",
+      "plays for",
+      "FC Chiasso",
+      "founded",
+      "1905"
+    ],
+    [
+      4,
+      1,
+      2
+    ]
+  ],
+  "5ab8284d5542990e739ec83f": [
+    "rank",
+    "Regression \u00b7 date ownership",
+    "The film date 2005 now leads at 0.3160. The biographical year 1972 falls to second at 0.3107. U9 chose the latter.",
+    "Bind the requested birth date to the person and preserve the negative film-credit condition. The selection lacks a complete path.",
+    "No participant join closed this question. Separate dates remain available, but selection regressed.",
+    "continuity.py \u00b7 Context.refine",
+    [
+      "Exceptional credit",
+      "person",
+      "Director",
+      "born",
+      "1972"
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}
