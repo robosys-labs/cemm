@@ -182,6 +182,51 @@ class Recovery(unittest.TestCase):
         self.check(neg,'Where did Dmitri meet Sara?','station')
         self.check(neg,'Did Sara take the train?',False)
 
+    def test_remainder_paraphrase_partitive_and_purpose(self):
+        # Remainder quantities compose the witnessed ledger (initial
+        # measured stock minus later measured outflows), grounded in
+        # the stay occurrence itself.
+        m=Sapiens().read(
+            'Marta bought four candles at the market. '
+            'She put two candles in the kitchen drawer. '
+            'She gave one candle to her brother Tomas. '
+            'The last candle stayed in her bag.')
+        self.check(m,"How many candles stayed in Marta's bag?",1)
+        rolls=Sapiens().read(
+            'The baker baked nine rolls in the morning. '
+            'He sold three rolls before noon. '
+            'His apprentice carried two rolls to the cafe. '
+            'The rest stayed on the wooden shelf.')
+        self.check(rolls,'How many rolls stayed on the shelf?',4)
+        jars=Sapiens().read(
+            'Henry packed twelve empty jars into a wooden crate. '
+            'He carried the crate to the market stall. '
+            'Three jars broke on the road. '
+            'Henry sold the unbroken jars to a potter.')
+        self.check(jars,'How many unbroken jars were left?',9)
+        # A sub-population modifier selects its own stock claim.
+        tulips=Sapiens().read(
+            'Omar planted six tulip bulbs in the garden. '
+            'Three bulbs sprouted in April. '
+            'The rabbits ate two of the sprouted tulips. '
+            'Omar kept the remaining tulips behind the fence.')
+        self.check(tulips,'What ate two of the tulips?','rabbits')
+        self.check(tulips,
+            'How many of the sprouted tulips remained after the rabbits ate two?',1)
+        # Declared-equivalence paraphrase grounds an absent operator.
+        travel=Sapiens().read(
+            'Sara did not take the train to the city. '
+            'She took the bus instead. '
+            'The bus arrived at the station at eight. '
+            'Her cousin Dmitri met her at the station.')
+        self.check(travel,'How did Sara travel?','bus')
+        # Purpose control: the taught action's patient survives even
+        # when the question mis-heads the embedded predicate.
+        dog=Sapiens().read(
+            'Felix taught his dog to fetch sticks. '
+            'The dog fetched the sticks every morning.')
+        self.check(dog,'What did the dog learn to fetch?','sticks')
+
     def test_location_inside_description(self):
         m=Sapiens().read('Dan packed a toy in a red box. Dan packed a cup in a blue box. Dan put the red box on a shelf and the blue box on a bench.')
         self.check(m,'What was in the box on the shelf?','toy')

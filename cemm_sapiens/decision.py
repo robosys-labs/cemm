@@ -516,7 +516,15 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
                             for marker in constraints)
                         if not decisive:return False
                 continue
-            if not stable(domain,expected):return False
+            if not stable(domain,expected):
+                # An exact tie in the rebuilt domain is broken toward
+                # the referent the joint resolver uniquely committed
+                # at read time; a strictly leading rival still wins.
+                _joint=getattr(v,'joint_unique_actors',())
+                _selected=max((m for val,m in domain if val==expected),default=0.)
+                _rival=max((m for val,m in domain if val!=expected),default=0.)
+                if not ((uid,term[2]) in _joint and _selected>=_rival):
+                    return False
         # State queries do not expose their source occurrence as a selected
         # variable.  Inspect the exact evidence occurrences so a fixed state
         # subject cannot hide a tied source-owned reference.

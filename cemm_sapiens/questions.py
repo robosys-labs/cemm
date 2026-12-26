@@ -1742,6 +1742,149 @@ class Compiler:
                                              polar=True,negate=self.negative,context=key(context),lesson=row.source)
                         emitted=True
                 continue
+            if (request=='number'
+                    and (any(w.has('remain','stable') for w in learned_tokens)
+                         or language.has(op,'remain','stable'))):
+                # Remainder ledger: a stay/remain/left quantity with
+                # no witnessed amount is the conserved stock of its
+                # dimension — earliest measured acquisition minus
+                # later measured outflows (plus any later acquisitions
+                # by the same operator), all grounded in claims.
+                _role_surfaces={key(str(v)) for _rk,v in roles.items()
+                                if _rk in ('actor','to','location','origin')}
+                _dims=[]
+                # The counted noun phrase directly after the quantifier
+                # names the dimension first, head last content token.
+                _qmark=next((i for i,w in enumerate(learned_tokens)
+                             if w.has('quantity','quantifier')),None)
+                if _qmark is not None:
+                    _span=[]
+                    for _w in learned_tokens[_qmark+1:]:
+                        if _span and _w.has('aux','cop','modal','remain','stable',
+                                            'verb_like') :
+                            break
+                        if _w.has('drop','skip','definite','indefinite'):
+                            continue
+                        _span.append(_w)
+                    _span_dims=[self._singular(_span[-1].form)] if _span else []
+                    _span_dims+=[self._singular(_w.form) for _w in _span[:-1]]
+                    for _f in _span_dims:
+                        if _f and _f not in _dims:
+                            _dims.append(_f)
+                for _w in learned_tokens:
+                    if _w.has('aux','modal','cop','drop','skip','interrogative',
+                              'definite','indefinite','number','quantifier',
+                              'comparative'):
+                        continue
+                    # A homograph counted noun keeps its nominal tags
+                    # even when the same form is also a verb; a purely
+                    # verbal token (the stay/left predicate itself)
+                    # never names the dimension.
+                    if _w.has('thing','noun_like','food','container','place',
+                              'person','animate','substance'):
+                        pass
+                    elif _w.has('verb_like','predicates','remain','stable',
+                                'motion','travel'):
+                        continue
+                    elif _w.known:
+                        pass
+                    else:
+                        continue
+                    if True:
+                        _f=self._singular(_w.form)
+                        if _f and _f not in _dims and _f not in {
+                                self._singular(x) for x in _role_surfaces}:
+                            _dims.append(_f)
+                # Proposal surfaces also name the dimension when the
+                # counted noun carries no nominal tags (``candles``
+                # as the number operator, ``jars`` as the item).
+                for _surf in list(roles.values())+[row.operator]:
+                    if not _surf:continue
+                    _f=self._singular(key(str(_surf)).split()[-1])
+                    if _f and _f not in _dims and _f not in {
+                            self._singular(x) for x in _role_surfaces}:
+                        _dims.append(_f)
+                def _claim_amount(_c):
+                    _v=dict(_c.roles).get('amount')
+                    if _v is None:return None
+                    _n=language.scalar(key(self.v.display(_v)))
+                    if _n is None:
+                        try:_n=float(key(self.v.display(_v)))
+                        except (TypeError,ValueError):return None
+                    return int(_n) if float(_n).is_integer() else _n
+                def _head_match(_c,_dim):
+                    return any(self._singular(key(self.v.display(x)).split()[-1])==_dim
+                               or _dim in {self._singular(t) for t in
+                                           key(self.v.display(x)).split()}
+                               for _p,x in _c.roles if _p in ('item','actor'))
+                for _dim in _dims:
+                    _measured=[_c for _c in self.v.claims
+                               if _c.sign>0 and not _c.context
+                               and _claim_amount(_c) is not None
+                               and _head_match(_c,_dim)]
+                    if not _measured:continue
+                    # An inflected modifier naming the sub-population
+                    # (its morphological roots matching a claim
+                    # operator) selects the initial stock claim.
+                    _initial=None
+                    for _w in learned_tokens:
+                        if not _w.inflected:continue
+                        try:_roots=set(language.lexicon.morph.lemmas(_w.form))
+                        except Exception:_roots=set()
+                        _roots.add(language.lemma(_w.form))
+                        _hits=[_c for _c in _measured if _c.op in _roots]
+                        if not _hits:
+                            _hits=[_c for _c in self.v.claims
+                                   if _c.sign>0 and not _c.context
+                                   and _claim_amount(_c) is not None
+                                   and _c.op in _roots]
+                        if _hits:
+                            _initial=min(_hits,key=lambda c:c.time);break
+                    if _initial is None:
+                        _initial=min(_measured,key=lambda c:c.time)
+                    _stock=_claim_amount(_initial)
+                    _later=[_c for _c in sorted(_measured,key=lambda c:c.time)
+                            if _c.time>_initial.time and _c is not _initial]
+                    _terms=[('event',_initial.uid,_initial.op)]
+                    for _p,_v in _initial.roles:
+                        if _p=='relation':continue
+                        _terms.append(('role',_initial.uid,_p,_v))
+                    _var='?stock0';_ops=[]
+                    _terms.append(('compute','plus',0,_stock,'?stock0'))
+                    for _c in _later:
+                        _sign='plus' if _c.op==_initial.op else 'minus'
+                        _ops.append((_c,_sign,_claim_amount(_c)))
+                    _result=_stock
+                    for _c,_sign,_amt in _ops:
+                        _result=_result+_amt if _sign=='plus' else _result-_amt
+                    if _result<0:continue
+                    for _i,(_c,_sign,_amt) in enumerate(_ops):
+                        _out='?answer' if _i==len(_ops)-1 else f'?stock{_i+1}'
+                        _terms.append(('event',_c.uid,_c.op))
+                        for _p,_v in _c.roles:
+                            if _p=='relation':continue
+                            _terms.append(('role',_c.uid,_p,_v))
+                        _terms.append(('compute',_sign,_var,_amt,_out))
+                        _var=_out
+                    if not _ops:
+                        _terms.append(('compute','plus',0,_stock,'?answer'))
+                    # A witnessed stay/remain occurrence at the asked
+                    # location is material evidence for the remainder.
+                    _loc_ids=set(self.ids(str(roles['location']))) if roles.get('location') else set()
+                    for _c in self.v.claims:
+                        if not language.has(_c.op,'remain','stable'):continue
+                        _cr=dict(_c.roles)
+                        if _loc_ids and _cr.get('location') not in _loc_ids:continue
+                        _terms.append(('event',_c.uid,_c.op))
+                        for _p,_v in _c.roles:
+                            if _p=='relation':continue
+                            if _p.endswith('/owner') and _v in self.v.k.mentions:continue
+                            _terms.append(('role',_c.uid,_p,_v))
+                    yield Request(QueryPlan(('?answer',),tuple(_terms)),
+                                  lesson=row.source)
+                    emitted=True
+                    break
+                if emitted:continue
             # Quantity is a fluent over an entity and dimension, not merely
             # the surface amount argument of the latest event.  Recover the
             # open dimension from learned token categories, then compile
@@ -2074,7 +2217,12 @@ class Compiler:
                      and roles.get('item')
                      and any('instrument' in dict(c.roles)
                              for c in self.v.claims if c.op==op))
-            if request in ('color','kind','name','age','attribute') and not _manner:
+            _eq_absent=(op not in {c.op for c in self.v.claims}
+                        and any(c.op in {str(x).casefold() for x in
+                                         language.lexicon.groups.get(op,())}
+                                for c in self.v.claims))
+            if (request in ('color','kind','name','age','attribute')
+                    and not _manner and not _eq_absent):
                 relation='color' if request=='color' else request
                 if (op!='state' and request=='color' and roles.get('actor') and
                         roles.get('item')):
@@ -2232,6 +2380,8 @@ class Compiler:
                     and any('instrument' in dict(c.roles)
                             for c in self.v.claims if c.op==op)):
                 slot='instrument'
+            if request=='attribute' and slot is None and _eq_absent:
+                slot='item'
             if request=='location':
                 if 'prep:origin' in row.flags:slot='origin'
                 elif 'prep:target' in row.flags:slot='to'
@@ -2350,6 +2500,46 @@ class Compiler:
                                                    'wildcard','unknown_object')):
                     continue
                 resolved[role]=str(value)
+            if (request=='object' and resolved.get('actor')
+                    and len(key(str(resolved['actor'])).split())==1
+                    and not self.ids(str(resolved['actor']))):
+                # A lone known action form in the actor surface is a
+                # mis-headed predicate, not a person referent: drop it
+                # and let the matrix predicate carry the question.
+                # Multi-token/proper actor surfaces keep their
+                # blocking force.
+                _aw=language.lexicon.word(key(str(resolved['actor'])))
+                if (_aw.known and not _aw.proper
+                        and language.lemma(_aw.form) in language.lexicon.actions):
+                    resolved.pop('actor',None)
+            if (request in ('object','attribute','person')
+                    and op not in {c.op for c in self.v.claims}
+                    and roles.get('actor')):
+                # Paraphrase by declared equivalence: when the
+                # questioned operator never occurs, an equivalent
+                # operator (curriculum synonym group) with a witnessed
+                # occurrence by the same actor grounds the answer port.
+                _eq={str(x).casefold() for x in
+                     language.lexicon.groups.get(op,())} - {op}
+                _actor_ids=set(self.ids(str(roles['actor'])))
+                if _eq and _actor_ids:
+                    for _claim in self.v.claims:
+                        if _claim.op not in _eq or _claim.sign<0 or _claim.context:continue
+                        _cr=dict(_claim.roles)
+                        _port=next((p for p,x in _claim.roles
+                                    if x in _actor_ids),None)
+                        if not _port:continue
+                        for _answer_port in ('instrument','item','to','actor'):
+                            if _answer_port not in _cr or _answer_port=='actor':continue
+                            _terms=[('event',_claim.uid,_claim.op)]
+                            for _p,_v in _claim.roles:
+                                if _p=='relation':continue
+                                _terms.append(('role',_claim.uid,_p,
+                                               '?answer' if _p==_answer_port else _v))
+                            yield Request(QueryPlan(('?answer',),tuple(_terms)),
+                                          lesson=row.source)
+                            emitted=True
+                    if emitted:continue
             if (request in ('person','object') and slot=='actor'
                     and roles.get('amount')
                     and language.lexicon.word(key(str(roles['amount']))).has('comparative')

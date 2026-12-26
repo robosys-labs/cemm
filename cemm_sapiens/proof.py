@@ -566,7 +566,15 @@ def covers_question(view,question,program):
         from .binding import orient
         orient(language,words,op,fields,row.requested)
         if row.operator=='state' or language.lexicon.word(op).has('cop'):continue
-        action=any(g[0] in ('event','frame') and g[2]==op for terms in program for g in terms)
+        # A questioned operator absent from the claims may be
+        # witnessed by a declared-equivalent operator (curriculum
+        # synonym groups); the audit credits the same equivalence
+        # the compiler used to ground the plan.
+        _allowed_ops={op}
+        if not any(c.op==op for c in view.claims):
+            _allowed_ops|={str(x).casefold() for x in
+                           language.lexicon.groups.get(op,())}
+        action=any(g[0] in ('event','frame') and g[2] in _allowed_ops for terms in program for g in terms)
         if not fields.get('location') and row.requested!='reason' and not action:continue
         # The initial frame may still contain the surface subject of
         # passive voice, or an addressee in the object position.
@@ -578,7 +586,7 @@ def covers_question(view,question,program):
                 w.has('goal_link') for w in words):
             fields['purpose']=fields.pop('to')
         # Verify explicit action arguments independently of the selected plan.
-        if not any(c.op==op for c in view.claims):continue
+        if not any(c.op in _allowed_ops for c in view.claims):continue
         required={}
         for port in ('actor','item','location','to','origin','instrument','location_attribute','particle'):
             if not fields.get(port):continue
@@ -591,7 +599,7 @@ def covers_question(view,question,program):
             required[port]=set(ids)
         def covers(terms):
             for t in terms:
-                if t[0] not in ('event','frame') or t[2]!=op:continue
+                if t[0] not in ('event','frame') or t[2] not in _allowed_ops:continue
                 slots={r[2]:r[3] for r in terms if r[0] in ('role','participant','frame_role') and r[1]==t[1]}
                 for g in terms:
                     if g[0]=='peer' and g[1]==t[1] and row.requested=='person':
@@ -621,6 +629,6 @@ def covers_question(view,question,program):
         # Different lexical frames are alternatives, not conjuncts. Each
         # successful occurrence must cover one complete reading by itself.
         for i,terms in enumerate(program):
-            if any(t[0] in ('event','frame') and t[2]==op for t in terms) or not action:
+            if any(t[0] in ('event','frame') and t[2] in _allowed_ops for t in terms) or not action:
                 requirements[i]=requirements.get(i,False) or covers(terms)
     return all(requirements.values())

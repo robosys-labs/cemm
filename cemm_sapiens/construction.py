@@ -328,11 +328,12 @@ class Lexicon:
         elif b0 in self.groups.get(a0,()):
             value=.71
         else:
-            # Productive event/property alternation: rain/rained/rainy. This is a
-            # form-level hypothesis, weaker than a taught paradigm or equivalence.
-            astem=a0[:-1] if len(a0)>3 and a0.endswith('y') else a0
-            bstem=b0[:-1] if len(b0)>3 and b0.endswith('y') else b0
-            value=.82 if astem==bstem else self.morph.similarity(a,b)
+            # Productive form alternation is a graded hypothesis from
+            # reversible morphology (Morph), weaker than a taught
+            # paradigm or equivalence.  No orthographic alternation
+            # is singled out in code; declared paradigms and the
+            # morphology memory supply language-specific ones.
+            value=self.morph.similarity(a,b)
         self._sim_cache[pair]=value
         return value
 
@@ -408,9 +409,10 @@ class Lexicon:
                 quoted=not quoted
                 seq.append(Word(raw,frozenset({'quote'})))
             elif tok in self.edges['separators']:
-                # Abbreviations are acquired orthographic units.  A full stop
+                # Abbreviations are acquired orthographic units (stems
+                # declared in curriculum data).  A separator directly
                 # after one is not a clause boundary.
-                if tok=='.' and seq and seq[-1].form in self.data.get('abbreviations',()):
+                if seq and seq[-1].form in self.data.get('abbreviations',()):
                     continue
                 if quoted:
                     continue
@@ -423,7 +425,14 @@ class Lexicon:
                 expansion=self.data['contractions'].get(raw,[raw])
                 if isinstance(expansion,str):
                     expansion=expansion.split()
-                seq.extend(self.word(s,tok[0].isupper() and not i) for i,s in enumerate(expansion))
+                # Name-case seeding is a curriculum-declared cue
+                # (``name_case``): only a language declaring an
+                # upper-initial name convention seeds proper flags
+                # from token casing; other languages rely on taught
+                # forms and lessons alone.
+                _name_cased=self.data.get('name_case')=='upper_initial'
+                seq.extend(self.word(s,_name_cased and tok[0].isupper() and not i)
+                           for i,s in enumerate(expansion))
         if seq:
             yield compact(seq)
 

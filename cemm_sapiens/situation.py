@@ -10,7 +10,6 @@ from .knowledge import Knowledge,tokens
 from .journal import digest
 
 SKIP={'op','sign','phase','confidence','speaker','condition','negated','modality','_source','tense','start','end'}
-WORD_SPAN=re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?|[^\W\d_]+(?:['’\-][^\W_]+)*",re.UNICODE)
 from functools import lru_cache
 from .construction import Lexicon
 
@@ -23,7 +22,9 @@ def cleaned(value,lexicon=None):
     # (``lead_drop``), never by spelling: a language declares which of
     # its forms may lead a nominal without changing the mechanism.
     lex=lexicon or _default_lexicon()
-    words=str(value).strip(' .,!"“”').split()
+    _edges=''.join(ch for kind in ('separators','pauses','quotes')
+                   for ch in lex.edges.get(kind,()))
+    words=str(value).strip(_edges).split()
     while words and lex.is_lead_drop(words[0].casefold()):words.pop(0)
     return ' '.join(words)
 @lru_cache(maxsize=65536)
@@ -272,7 +273,9 @@ class Situation:
                 patient=self.labels.get(dependent,dependent)
                 tail=(' '+str(patient)) if patient is not None else ''
                 _pw=key(str(patient)).split()
-                denied=(' no' if event.sign<0 and not (
+                _neg_word=(self.language.lexicon.data.get('polar_answers',{})
+                           .get('false','') if self.language else '')
+                denied=(' '+str(_neg_word) if _neg_word and event.sign<0 and not (
                         len(_pw)==1 and self._word_has(_pw[0],'neg','negative'))
                         else '')
                 surface=event.op
@@ -300,11 +303,11 @@ class Situation:
     def _contextual_operator(self,operator,text):
         """Resolve a productive form against operations already in context.
 
-        Morphology proposes several reversible roots (``mended`` can support
-        both ``mend`` and an unseen ``mende``).  A unique root already used by
-        an accessible event is stronger semantic evidence than the globally
-        most frequent suffix reversal.  Ties remain unresolved; there is no
-        strict fallback switch.
+        Morphology proposes several reversible roots for one surface
+        form.  A unique root already used by an accessible event is
+        stronger semantic evidence than the globally most frequent
+        suffix reversal.  Ties remain unresolved; there is no strict
+        fallback switch.
         """
         if not self.language or not text or not self.last:return operator
         prior={claim.op for claim in self.claims}
@@ -475,7 +478,7 @@ class Situation:
             self.labels[ident]=rendered
             self.register(rendered,ident)
             return ident
-        if proper and label==label.casefold():label=proper_label(label)
+        if proper and not self._proper_surface(label):label=proper_label(label)
         n=key(label)
         from .reference import location,bind
         address=location(proof,role,n)
@@ -562,7 +565,7 @@ class Situation:
                             continue
                         # Ordinal pairs are participant referents, not
                         # every mentioned noun: keep human/animate-headed
-                        # identities (capitalized labels count, mirroring
+                        # identities (chunker proper flags count, mirroring
                         # discourse traits) so intermediate attributes and
                         # objects do not pollute the pair.
                         _label=str(self.display(ident))
@@ -1032,10 +1035,11 @@ class Situation:
             return m
         if ids and not fresh:
             ident=ids[0]
-            # A lower-cased replay/lesson alias must not erase source casing
-            # when a later live mention supplies proper-name evidence.
-            if proper and label==label.casefold():label=proper_label(label)
-            if proper and self.labels.get(ident,'')==self.labels.get(ident,'').casefold():
+            # A mention without proper-name marking must not erase a
+            # source-cased label when a later live mention supplies
+            # proper-name evidence (chunker flags, never spelling).
+            if proper and not self._proper_surface(label):label=proper_label(label)
+            if proper and not self._proper_surface(self.labels.get(ident,'')):
                 self.labels[ident]=label
                 self.k.alias(ident,label,evidence=unique(proof))
             return ident
@@ -1107,7 +1111,8 @@ class Situation:
                 # second entity keeps one referent across mention forms.
                 _singular_use=any(
                     dict(prev.roles).get('amount') is not None
-                    and key(self.display(dict(prev.roles)['amount']))=='1'
+                    and self.language.scalar(
+                        key(self.display(dict(prev.roles)['amount'])))==1
                     and candidates[0] in dict(prev.roles).values()
                     for prev in self.claims)
                 _head_resume=((definite or proper) and _ow
@@ -1426,9 +1431,12 @@ class Situation:
                     _word=(self.language.lexicon.word(_actor)
                            if self.language else None)
                     if _word is not None and _word.known or (_word is not None and _word.tags):
-                        _quoted=(f"'{_actor}'" in raw.casefold()
-                                 or f'"{_actor}"' in raw.casefold()
-                                 or f'“{_actor}”' in raw.casefold())
+                        _raw_cf=raw.casefold()
+                        _quotes=(self.language.lexicon.edges.get('quotes',())
+                                 if self.language else ())
+                        _quoted=any(f"{q}{_actor.casefold()}" in _raw_cf
+                                    or f"{_actor.casefold()}{q}" in _raw_cf
+                                    for q in _quotes if q)
                         if not _quoted:continue
                     _glosses.append((float(_proposal.get('_confidence',1.)),
                                      _actor,_target))
@@ -1843,6 +1851,21 @@ class Situation:
                         x,basis=bindings[role]
                         if x=='@subject':x=roles.get('actor')
                         proof.extend(basis)
+                        if (role=='actor' and x and x!='@subject'
+                                and str(data.get('actor') or '')
+                                and self.language.has(str(data['actor']),
+                                                      'person_ref','plural_ref',
+                                                      'subject_ref','object_ref')):
+                            # The joint resolver returned one unique
+                            # referent for this pronoun.  Record the
+                            # commitment separately from continuity
+                            # posteriors (which must stay honest);
+                            # decision stability consults it only to
+                            # break an exact tie toward the committed
+                            # referent.
+                            if not hasattr(self,'joint_unique_actors'):
+                                self.joint_unique_actors=set()
+                            self.joint_unique_actors.add((claim_uid,role))
                     if not x and mention_key in source_mentions:
                         x=source_mentions[mention_key]
                         # Identity reuse is not proposition dependence.  The
@@ -1853,8 +1876,8 @@ class Situation:
                         # own source.  Proper-name evidence may still improve
                         # the shared entity's presentation.
                         if (role in proper_roles and x in self.k.entities and
-                                self.labels.get(x,str(v))==
-                                self.labels.get(x,str(v)).casefold()):
+                                not self._proper_surface(
+                                    self.labels.get(x,str(v)))):
                             rendered=proper_label(str(v))
                             self.labels[x]=rendered
                             self.k.alias(x,rendered,evidence=unique(proof))
@@ -1955,11 +1978,19 @@ class Situation:
                             if scalar is not None:self.k.scalars[x]=scalar
                         start=raw.casefold().find(str(v).casefold())
                         size=len(str(v))
-                        if role=='amount' and str(v).isdigit():
-                            # Exact cardinal tokens only. 1 must not cite a
-                            # digit inside 10 or an unrelated date.
-                            hits=[m.span() for m in WORD_SPAN.finditer(raw)
-                                  if self.language.scalar(m.group())==int(v)]
+                        _amt_scalar=(self.language.scalar(str(v))
+                                     if role=='amount' and self.language else None)
+                        if _amt_scalar is not None:
+                            # Exact cardinal tokens only: the value must
+                            # not cite a digit inside a larger number or
+                            # an unrelated date.  Token boundaries are
+                            # whitespace/edge spans from curriculum data.
+                            _edge_chars=''.join(
+                                ch for kind in ('separators','pauses','quotes')
+                                for ch in self.language.lexicon.edges.get(kind,()))
+                            hits=[m.span() for m in re.finditer(r'\S+',raw)
+                                  if self.language.scalar(
+                                      m.group().strip(_edge_chars))==_amt_scalar]
                             if len(hits)==1:
                                 start,end=hits[0]
                                 size=end-start

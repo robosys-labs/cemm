@@ -1330,8 +1330,16 @@ class AcquiredLanguageMemory:
         partitive=None
         for role,part in frame.roles:
             if role in ('subject','target','object') and part.word.has('placeholder','number'):
-                member=next((p for r,p in frame.roles
-                             if r in ('possessor','descriptor_possessor')),None)
+                # The member is the possessed head, not its
+                # descriptor: prefer a plain nominal possessor part
+                # over an inflected verbal descriptor part, so a
+                # partitive amount binds to the head noun.
+                _poss=[p for r,p in frame.roles if r=='possessor']
+                member=next((p for p in _poss if not p.word.inflected),None)
+                if member is None:
+                    member=next((p for r,p in frame.roles
+                                 if r=='descriptor_possessor'),None) or (
+                        _poss[0] if _poss else None)
                 if member:partitive=(role,part,member)
         for role,part in frame.roles:
             # A comparison linker (``than``) is not a referent: it must
@@ -1352,6 +1360,12 @@ class AcquiredLanguageMemory:
             # or semantic rules, not from a code-side verb list.)
             if (partitive and role in ('possessor','descriptor_possessor') and
                     part is partitive[2]):
+                continue
+            if (partitive and role=='possessor'
+                    and part.word.inflected
+                    and part is not partitive[2]):
+                # A verbal descriptor of the partitive member is its
+                # modifier, not a second possessor participant.
                 continue
             if (native=='item' and part.word.inflected and
                     (self.lemma(part.word.form) in self.lexicon.actions or
