@@ -1,11 +1,11 @@
 {
- "aggregate_sha256": "a7fe2b33bd3b65760e748cebe8a0c0e40f9b7bc99334326e837cd61074728a79",
+ "aggregate_sha256": "7f13dccf6479ec478f3934f4a0600d1f1254c018d4332aa1fd159e5acd708802",
  "file_count": 66,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
   "_training.py": "e1c802871122ef3f9d3bfdcf9646cfc3ebc5bcbcbecabafdbd4c4a73d83031d1",
   "accounting.py": "9e855b7a920810aa758aa3d36ad954a886785453b4f8347c85635fb89e97dd5e",
-  "acquired.py": "f8c448c144c30e397a047556dd844fb4b59d178dadca1416a1273502e2c959b1",
+  "acquired.py": "91f3624bc1df858297ed7d817143e4502c76474218c1351292838a61ddd0e24d",
   "associations.py": "10b7e2faab7b51c698d98ca2643e5d4b9f9c8b59dc577dd7b3db4e921aeae7c4",
   "associative_memory.py": "2eecae1a2370423e6a0d586d9491f106036955294bd7613236da3e241a9f821b",
   "binding.py": "2b8aca252d27ab94811517cfa61766f79a71f8358326d4fbd64b3799956c7842",
@@ -49,7 +49,7 @@
   "perception.py": "f22379258bc716b6f26a562daaa9f6cb2226fd47e726b2a77612d127b04aa390",
   "projection.py": "a6a6ed732640bcc08391f2efeece75584a90e4e8a345d412de46747bcc4a417a",
   "proof.py": "65ecfd58ab18fa24bb8668de0918118bd43a8380b6bbef2633dc3d10cc217b7b",
-  "questions.py": "d77635a55fcdfbebf0b4048ca53952a708798d8f1015cf9ad1106a1e41d6b193",
+  "questions.py": "75e70e317b476715a6f687ce0262b8a43d84fc2c3a7c8a92a40703b904faa32d",
   "reconcile.py": "7e6bfedd092eb00a6df8a53753609e3073d3fbb6c4ac5553657350c268bb9020",
   "reconstruction.py": "dde4f07a3723fe335ebd672d0bf1d945a02bf81a69c9bc7ac020fbe95bddab16",
   "reference.py": "4d8a953b783a1bcf7de06493b81abfec501feded03a198f492eeceec4b2412c8",
@@ -61,7 +61,7 @@
   "schema_execution.py": "e8104b2d1052ff310e8c815966b451953343af6378dda404ba3c2e787f52d839",
   "semantic_query.py": "e35678a1dc430d148dcc641da0fdd792578cba2235011593652b95d5a491e5c9",
   "semantics.py": "6319b476f0ef4cf97f54969cecf9d099d8354851af3d20a01f49900fb93da8e0",
-  "situation.py": "2064838c7f36f6897ab72be1c8e0dab837bc0a83e38a2c8db10badc7220edd0a",
+  "situation.py": "81a1aa56dd769fb31926f8ee95f6147b24594d816610853eb5af496093807567",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "17939e5d730d6770d79a453461195c2945961888f31b4613d6000124c3ec9457",
@@ -70,5 +70,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "language-general surface-hack removal: curriculum-tag/lexicon-driven cleaned/key/singular/proper/gloss/reference/spatial/numeric mechanisms (lead_drop, discourse_ordinal, honor, current_ref, affect, currency, price, preference, preparation, imagining, own_verb, tally, condition_change, consume tags; plural_alternations, spatial_qualifiers, relation_nouns, polar_answers, temporal_context_prefix, impersonal_classes, unavailable_values data); dead compile_quantity removed; 540 tests, panels unchanged (sealed/blind 40/40, neutral 42/56/57 wrong=0, fables no flips)"
+ "note": "post-promotion recall+chat round: quantity-adjunct compilation, coordinated-object descriptor splits, fronted/trailing time+location attachment, genitive owner capture, converses-derived ownership transfer, manner slot routing, speaker fallback for first-person documents, infinitive glosses, social skill layer in chat (curriculum-tagged, labeled, never overrides native answers); no surface literals in code (AGENTS functional-lingua rule); 542 tests; sealed/blind 40/40, neutral 42/56/57 wrong=0, fables no flips; fresh prose 69 pass/0 wrong vs N12 66/14"
 }

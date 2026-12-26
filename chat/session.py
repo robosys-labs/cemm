@@ -36,6 +36,53 @@ def source_rows(mind):
             and r.document in (mind.document, '*')]
 
 
+def _social_kind(mind, text):
+    """Classify a purely conversational turn by curriculum tags.
+
+    Social conventions are skill-layer behavior: they are recognized
+    from this language's declared greeting/farewell/courtesy and
+    wellbeing vocabulary, never from spellings in code, and they only
+    ever fill a turn the native reader left unanswered.
+    """
+    lang = getattr(mind, 'language', None)
+    if not lang:
+        return None
+    words = [w for chunk in lang.lexicon.chunks(text) for w in chunk
+             if not w.has('comma', 'quote')]
+    if not words:
+        return None
+    def has(*tags):
+        return any(w.has(*tags) for w in words)
+    if has('farewell'):
+        return 'farewell'
+    if has('courtesy'):
+        return 'courtesy'
+    if has('greeting'):
+        return 'greeting'
+    if has('wellbeing_cue') and has('second_person'):
+        return 'wellbeing'
+    if has('second_person') and has('interrogative'):
+        return 'identity'
+    return None
+
+def _social_text(mind, kind):
+    lang = getattr(mind, 'language', None)
+    if not lang or not kind:
+        return None
+    return lang.lexicon.data.get('chat_skill', {}).get(kind)
+
+def _pure_social(mind, text):
+    """True when every content token is social/droppable vocabulary."""
+    lang = getattr(mind, 'language', None)
+    if not lang:
+        return False
+    words = [w for chunk in lang.lexicon.chunks(text) for w in chunk
+             if not w.has('comma', 'quote')]
+    return bool(words) and all(
+        w.has('greeting', 'farewell', 'courtesy', 'drop', 'skip', 'discourse',
+              'expletive', 'location_ref')
+        for w in words)
+
 def respond(mind, question):
     decision = mind.decide(question)
     # Preserve exactly what the engine returned at this revision. A later
@@ -44,9 +91,16 @@ def respond(mind, question):
     replay = None
     if decision.status in ('supported', 'contradicted', 'assumed', 'disputed'):
         replay = mind.verify(question, decision)
-    return dict(question=question, value=decision.value, status=decision.status,
+    result = dict(question=question, value=decision.value, status=decision.status,
                 alternatives=decision.alternatives, evidence=decision.evidence,
                 replay=replay, trace=trace)
+    if decision.status == 'unknown':
+        kind = _social_kind(mind, question)
+        text = _social_text(mind, kind)
+        if text:
+            result['skill'] = text
+            result['skill_kind'] = kind
+    return result
 
 
 class Conversation:
@@ -130,6 +184,16 @@ class Conversation:
                 text_to_read = text[:pos].strip()
                 if '?' in text_to_read:
                     raise ValueError('Ask one question per turn.')
+            social_kind = (_social_kind(mind, text_to_read)
+                           if text_to_read and _pure_social(mind, text_to_read)
+                           else None)
+            if social_kind and not question:
+                # Pure conversation (greetings, thanks, farewells) is
+                # skill behavior, not story evidence: do not write it
+                # into the reading journal.
+                return dict(kind='social', user=text, skill=_social_text(mind, social_kind),
+                            skill_kind=social_kind,
+                            note='Conversational skill response (not a reading answer).')
             if text_to_read:
                 mind.read(text_to_read)
             turn = dict(user=text, kind='read' if not question else 'ask')

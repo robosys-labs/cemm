@@ -683,6 +683,35 @@ class Situation:
                 if speaker:
                     proof.extend(speaker_proof)
                     return speaker
+                # A speech frame in this same unit (attribution may
+                # follow the quote) names the speaker directly.
+                _unit=getattr(self,'_unit_speech',None)
+                if _unit and _unit[0]:
+                    _existing=self.resolve(_unit[0],False)
+                    if _existing:return _existing[0]
+                # Quoted first-person without a frame stays unresolved
+                # here; it must not default to the document speaker.
+                _rid=proof[0].detail[0] if proof and proof[0].detail else None
+                _rawtext=self._text.get(_rid,'') if _rid else ''
+                _quoted=bool(self.language
+                             and _rawtext.lstrip()[:1] in
+                             self.language.lexicon.edges.get('quotes',()))
+                if not _quoted:
+                    # No speech frame in this document: first-person
+                    # forms still denote the document's speaker.  Bind
+                    # them to one stable speaker entity for this view
+                    # instead of dropping the claim (personal prose).
+                    speaker=getattr(self,'_speaker_entity',None)
+                    if speaker is None:
+                        _forms=[f for f in self.language.lexicon.forms_with('first_person')
+                                if self.language.lexicon.word(f).has('subject_ref')]
+                        _label=min(_forms,key=lambda f:(len(f),f)) if _forms else label
+                        speaker=self.k.new_entity(_label,types=('person',),
+                                                  evidence=unique(proof))
+                        self._speaker_entity=speaker
+                        self.labels[speaker]=_label
+                        self.register(_label,speaker)
+                    return speaker
             if token and token.has('plural_ref'):
                 # Subject continuity outranks a recently mentioned plural
                 # patient.  Search the discourse actor channel first, then
@@ -2242,6 +2271,13 @@ class Situation:
     def _key(c):
         return c.context,c.op,tuple((k,v) for k,v in c.roles if k not in ('cause','reason','manner','purpose'))
     def _execute(self):
+        # Ownership-transferring verbs are exactly those the language
+        # data declares in a converse's presentation roles (plus
+        # loss-marked giving verbs); custody-only transfers declared
+        # nowhere in the converses move custody without ownership.
+        _from_verbs={v for _spec in (self.language.lexicon.data.get('converses',())
+                                     if self.language else ())
+                     for v in _spec.get('from',())}
         signs=defaultdict(set)
         for c in self.claims:
             if c.phase in ('actual','completed'):signs[self._key(c)].add(c.sign)
@@ -2381,10 +2417,7 @@ class Situation:
                     self._write('location',item,actor,c,links[0].proof if links else ())
             if self._has(op,'perceive') and loc and item:self._write('location',item,loc,c)
             if self._has(op,'own_state','take','receive','acquire') and item and 'amount' not in roles:
-                # Custody-only transfers (lend/borrow/…) move custody,
-                # never ownership.
-                if (self._has(op,'own_state','receive','acquire')
-                        and not self._has(op,'custody_transfer')):
+                if self._has(op,'own_state','receive','acquire'):
                     self._write('owner',item,actor,c)
                 self._write('custody',item,actor,c)
             if self._has(op,'give','pass','transfer') and item and to and c.sign>0 and 'amount' not in roles:
@@ -2396,11 +2429,13 @@ class Situation:
                     self.blocked.append((c.uid,'unavailable'))
                     continue
                 deps=tuple(e for row in guard for e in row.evidence)
-                if self._has(op,'give') and old and (len(old)!=1 or old[0].value!=actor):
+                _owner_transfer=(op in _from_verbs
+                                 or (self._has(op,'give') and self._has(op,'loss')))
+                if _owner_transfer and old and (len(old)!=1 or old[0].value!=actor):
                     self.blocked.append((c.uid,'owner conflict'))
                     continue
                 self._write('custody',item,to,c,deps)
-                if (self._has(op,'give') and not self._has(op,'custody_transfer')
+                if (_owner_transfer
                         and old and old[0].value==actor):
                     self._write('owner',item,to,c,(*old[0].evidence,*deps))
                     self._write('prior_owner',item,actor,c,(*old[0].evidence,*deps))

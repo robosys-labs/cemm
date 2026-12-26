@@ -1346,12 +1346,10 @@ class AcquiredLanguageMemory:
                     (part.word.has('number','time','time_hint') or
                      any(mod.has('number','time','time_hint') for mod in part.mods))):
                 native='time'
-            # A goal-motion verb's place object is the attained
-            # location, not a patient; theme-motion verbs (climb,
-            # carry) keep their place object as the patient.
-            if (native=='item' and self.has(frame.head.form,'goal_motion')
-                    and part.word.has('place','location_ref')):
-                native='location'
+            # (No place-object remapping here: whether a motion verb's
+            # place object is a goal or a theme is a lexical-semantic
+            # distinction that must come from declared constructions
+            # or semantic rules, not from a code-side verb list.)
             if (partitive and role in ('possessor','descriptor_possessor') and
                     part is partitive[2]):
                 continue
@@ -1381,8 +1379,11 @@ class AcquiredLanguageMemory:
             # A possessive determiner is a material participant, not a word to
             # discard from the nominal surface.  Preserve its owner port so
             # agreement, kinship, identity continuity, and later questions
-            # can all reconstruct the same source-owned relation.
-            if part.owner and part.owner.has('poss_ref'):
+            # can all reconstruct the same source-owned relation.  A
+            # genitive noun possessor (``neighbor's yard``) carries the
+            # same ownership claim as a possessive determiner.
+            if part.owner and (part.owner.has('poss_ref')
+                               or (part.owner.genitive and native!='actor')):
                 owner_role=native+'/owner'
                 values.setdefault(owner_role,[]).append(
                     (part.owner.form,part.owner.proper))

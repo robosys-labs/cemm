@@ -113,6 +113,7 @@ function eventCard(t,index) {
   const article = node('article')
   article.append(node('div',t.user,'speech'))
   if (t.note) article.append(node('div',t.note,'note'))
+  if (t.skill && !t.question) article.append(node('div',t.skill,'answer'))
   if (t.question) {
     article.append(node('span',t.status,'badge'),node('small','Revision '+t.revision+(t.replay === true?' · Sources replayed':'')))
     const unknown = {
@@ -122,7 +123,7 @@ function eventCard(t,index) {
       incomplete:'I reached the reasoning limit. Narrow the question.'
     }
     const value = typeof t.value === 'boolean' ? (t.value?'Yes':'No') : t.value
-    article.append(node('div',value ?? unknown[t.status] ?? 'No answer available.','answer'))
+    article.append(node('div',value ?? t.skill ?? unknown[t.status] ?? 'No answer available.','answer'))
     if (t.status === 'unresolved' && t.alternatives.length) {
       const choices = node('div',undefined,'row')
       for (const choice of t.alternatives) {

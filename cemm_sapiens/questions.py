@@ -910,6 +910,45 @@ class Compiler:
                     roles={'actor':' '.join(pieces[:-1]),'item':row.operator}
                     op=root
                     tags=language.lexicon.word(op).tags
+            # A shallow proposal can promote the subject noun to head
+            # (``Where can customers reset …?`` -> operator
+            # ``customers``, item ``reset``).  When that head has no
+            # stored occurrence, retarget to the first live verb after
+            # the auxiliary and rebuild the ports from its tail.
+            if op not in self.operations:
+                _verb_at=next((i for i,w in enumerate(learned_tokens)
+                               if i>0 and language.lemma(w.form) in self.operations
+                               and not w.has('aux','cop','modal','interrogative')),None)
+                if _verb_at is not None:
+                    _aux=max((i for i in range(_verb_at)
+                              if learned_tokens[i].has('aux','cop','modal')),default=-1)
+                    _actor_surf=phrase(w.form for w in learned_tokens[_aux+1:_verb_at]
+                                       if not w.has('drop','skip'))
+                    _ahead=_actor_surf.split()[-1:] if _actor_surf else []
+                    _nominal_head=bool(_ahead and (
+                        self._wtag(_ahead[0],'person','animate','thing','place',
+                                   'container','food','noun_like')
+                        or self.v.language.lexicon.word(_ahead[0]).proper))
+                    if (_nominal_head
+                            and (self.subjects(_actor_surf) or self.ids(_actor_surf))):
+                        from .cardinality import complements as _complements
+                        _tail=learned_tokens[_verb_at+1:]
+                        _roles=_complements(
+                            (w.form,'time' if (w.role()=='location' and j+1<len(_tail)
+                                                and _tail[j+1].has('time','time_hint'))
+                             else w.role(),
+                             w.has('drop'),
+                             w.has('relative','quote','conj','modal','negative')
+                             or (w.has('clause_link')
+                                 and w.role() not in ('before','after','time')))
+                            for j,w in enumerate(_tail))
+                        if _roles is not None and (_roles.get('item') or _roles.get('location')
+                                                   or _roles.get('to')):
+                            if roles.get('item/owner') and 'item/owner' not in _roles:
+                                _roles['item/owner']=roles['item/owner']
+                            roles={'actor':_actor_surf,**_roles}
+                            op=language.lemma(learned_tokens[_verb_at].form)
+                            tags=language.lexicon.word(op).tags
             # A time question over an aspect host (``When did Mira begin
             # painting the box?``) is answered by the host frame's own
             # temporal port; the content child need not carry it.
@@ -1896,6 +1935,18 @@ class Compiler:
                 if descriptors:roles['item']=' '.join((*descriptors,str(roles['item'])))
             if request=='owner':
                 subject=roles.get('item') or roles.get('actor')
+                # The wh-phrase head noun is the possessed entity whose
+                # owner is asked (``Whose yard did the hen …?`` asks
+                # about the yard, not the hen), even when the shallow
+                # proposal dropped it from the roles.
+                _wi=next((i for i,w in enumerate(learned_tokens)
+                          if w.has('interrogative') and w.has('poss_ref')),None)
+                if _wi is not None:
+                    _head=next((w.form for w in learned_tokens[_wi+1:]
+                                if not w.has('aux','cop','modal','drop','skip')),None)
+                    if (_head and key(_head)!=key(str(subject or ''))
+                            and (self.subjects(_head) or self.ids(_head))):
+                        subject=_head
                 for x,g in self.subjects(subject or ''):
                     yield _state('owner',x,'?answer',prefix=g)
                     emitted=True
@@ -2014,8 +2065,10 @@ class Compiler:
                     # An unmarked location question leaves the spatial port
                     # open. Infer it from the observed argument structure.
                     slots={p for c in self.v.claims if c.op==op for p,_ in c.roles
-                           if p in ('location','to')}
-                    if 'travel' in tags and 'item' not in roles:
+                           if p in ('location','to','origin')}
+                    if slots=={'origin'}:
+                        slot='origin'
+                    elif 'travel' in tags and 'item' not in roles:
                         slot='location' if slots=={'location'} else 'to'
                     else:slot='location'
             if request=='truth':slot=''
@@ -2110,6 +2163,12 @@ class Compiler:
                 if role=='relation' and not roles.get('location') and slot!='location':continue
                 surface=key(str(value))
                 word=language.lexicon.word(surface)
+                # An owner constraint whose surface resolves to no
+                # discourse entity cannot be joined; like a generic
+                # placeholder it must not veto the whole reading.
+                if (role.endswith('/owner')
+                        and not (self.ids(str(value)) or self.subjects(str(value)))):
+                    continue
                 generic=set(language.lexicon.data.get('generic_references',()))
                 # Indefinite placeholders are open ports, never literal
                 # entities that must occur in the story.

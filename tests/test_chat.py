@@ -41,6 +41,31 @@ class ChatTests(TestCase):
         self.assertIsNone(self.send('ask',text=q)['value'])
         with self.assertRaises(Conflict):self.send('retract',id=2)
 
+    def test_social_turns_are_skill_not_story(self):
+        # Pure greetings/thanks are conversational skill responses:
+        # they are not written into the reading journal as evidence.
+        turn=self.send('talk',text='Hello.')
+        self.assertEqual(turn['kind'],'social')
+        self.assertIn('help',turn['skill'])
+        self.assertEqual(self.chat.state()['sources'],[])
+        turn=self.send('talk',text='Thanks!')
+        self.assertEqual(turn['skill_kind'],'courtesy')
+        self.assertEqual(self.chat.state()['sources'],[])
+        # Social questions the reader cannot establish get a labeled
+        # skill response while the native answer stays honestly empty.
+        turn=self.send('ask',text='How are you?')
+        self.assertIsNone(turn['value'])
+        self.assertEqual(turn.get('skill_kind'),'wellbeing')
+        turn=self.send('ask',text='Who are you?')
+        self.assertEqual(turn.get('skill_kind'),'identity')
+        # A factual unknown with no social shape carries no skill text.
+        turn=self.send('ask',text='Where is Obi?')
+        self.assertIsNone(turn['value'])
+        self.assertNotIn('skill',turn)
+        # A greeting framing real prose still reads the prose.
+        turn=self.send('talk',text='Hello. Tom ran. Who ran?')
+        self.assertEqual(turn['value'],'Tom')
+
     def test_ask_is_not_a_story_write(self):
         self.send('ask',text='Where is Obi?')
         self.assertEqual(self.chat.state()['revision'],0)
