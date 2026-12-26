@@ -136,7 +136,15 @@ def arguments(parser,op,slots,variable):
             _role=_w.role() if _w is not None else ''
             if _role=='possessor':
                 break
-            _toks.append(singular(_tok) if language else _tok)
+            _toks.append((singular(_tok) if language else _tok,bool(_role)))
+        # A medial grammatical relation marker (``towards`` in
+        # ``protests towards public policy``) is not label
+        # content, but a trailing one carries the relation the
+        # description discriminates by (``turn on``, ``under``).
+        _last_content=max((i for i,(_,is_role) in enumerate(_toks)
+                           if not is_role),default=-1)
+        _toks=[tok for i,(tok,is_role) in enumerate(_toks)
+               if not is_role or i>_last_content]
         _softs=tuple(('soft','label_role',variable,r,tok) for tok in _toks)
         return [(f'?unresolved_{r}',_softs)]
     _per_role=[]

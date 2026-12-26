@@ -80,5 +80,8 @@
    "expect": [{"op": "work", "role": "actor", "label": "filaments"}]},
   {"text": "The ring shrinks to squeeze the chloroplast.",
    "expect": [{"op": "squeeze", "role": "actor", "label": "ring"},
-              {"op": "squeeze", "role": "item", "label": "chloroplast"}]}
+              {"op": "squeeze", "role": "item", "label": "chloroplast"}]},
+  {"text": "The harmlessness of such illegal protests toward public policy goals may serve a propaganda purpose.",
+   "expect": [{"op": "serve", "role": "descriptor_possessor", "label": "protests"},
+              {"op": "serve", "role": "item", "label": "propaganda"}]}
 ]

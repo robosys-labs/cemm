@@ -282,6 +282,20 @@ class SoftPlans(TestCase):
         self.assertEqual(d.value, 'propaganda')
         self.assertIn(d.status, ('supported', 'hypothesis'))
 
+    def test_descriptor_chain_actor_evidence(self):
+        # Nested PP complements of the subject head are retained
+        # as an ordered descriptor chain, and an embedded
+        # question naming the complement nominal answers through
+        # the chain's label evidence.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'The harmlessness of such illegal protests toward public '
+            'policy goals may serve a propaganda purpose.')
+        d = m.decide('Bedau notes that illegal protests towards public '
+                     'policy may serve as what purpose?')
+        self.assertEqual(d.value, 'propaganda')
+        self.assertIn(d.status, ('supported', 'hypothesis'))
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

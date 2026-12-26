@@ -917,11 +917,37 @@ class Lexicon:
                     # locates the event even when the clause has no
                     # overt subject span of its own.
                     stop=boundary if boundary is not None else len(before)
-                    described=self.parts(before[relation+1:stop])
+                    # Nested complements are an ordered chain
+                    # (``harmlessness of protests toward public
+                    # policy goals``): each embedded prepositional
+                    # segment contributes its head nominal, chained
+                    # under recursive landmark ports, instead of
+                    # keeping only the last nominal overall.
+                    _segments=[];_cur=[]
+                    for _t in before[relation+1:stop]:
+                        if _t.role():
+                            if _cur:_segments.append(tuple(_cur));_cur=[]
+                            continue
+                        _cur.append(_t)
+                    if _cur:_segments.append(tuple(_cur))
+                    described=[]
+                    for _seg in _segments:
+                        _ps=self.parts(_seg)
+                        if _ps:
+                            # One segment is one nominal: earlier
+                            # parts are its modifiers, not rival
+                            # chain links (``public policy goals``).
+                            _head=_ps[-1]
+                            _mods=tuple(_m for _p in _ps[:-1]
+                                        for _m in (*_p.mods,_p.word))+_head.mods
+                            described.append(Part(_head.word,_mods,
+                                                  _head.owner,_head.fresh,
+                                                  _head.det))
                     if described:
-                        roles.append((
-                            'location' if fronted else 'descriptor_'+before[relation].role(),
-                            described[-1]))
+                        _base=('location' if fronted
+                               else 'descriptor_'+before[relation].role())
+                        for _idx,_part in enumerate(described):
+                            roles.append((_base+'/landmark'*_idx,_part))
             if 'expletive' in flags and not question and not roles:
                 firstrole='subject'
             elif head.has('cop','direct_state') and not roles and question and ask!='person':
