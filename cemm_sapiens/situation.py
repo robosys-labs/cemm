@@ -2471,7 +2471,8 @@ class Situation:
             # Project a nested landmark as a qualified edge of its immediate
             # bearer. Outer adjuncts are not transitive properties of the actor.
             port='location'
-            while c.sign>0 and port+'/landmark' in roles and port+'/relation' in roles:
+            while (c.sign>0 and roles.get(port)
+                   and port+'/landmark' in roles and port+'/relation' in roles):
                 self._write('location',roles[port],roles[port+'/landmark'],c,
                             qualifier=roles[port+'/relation'])
                 port+='/landmark'
