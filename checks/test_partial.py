@@ -296,6 +296,24 @@ class SoftPlans(TestCase):
         self.assertEqual(d.value, 'propaganda')
         self.assertIn(d.status, ('supported', 'hypothesis'))
 
+    def test_nominal_matrix_child_is_actual_but_belief_child_scoped(self):
+        # A nominal matrix continuing the subject NP ("the
+        # historical measure ... was its duty") asserts its
+        # copular complement; an attitude matrix ("believes")
+        # keeps the complement scoped hypothetical.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'The historical measure of a steam engine efficiency was its duty.')
+        states = [c for c in m.current.claims if c.op == 'state']
+        self.assertTrue(states)
+        self.assertTrue(all(c.phase == 'actual' for c in states),
+                        [(c.phase, dict(c.roles)) for c in states])
+        m2 = Sapiens().read('Mia believes the box is heavy.')
+        states2 = [c for c in m2.current.claims if c.op == 'state']
+        self.assertTrue(states2)
+        self.assertTrue(all(c.phase == 'hypothetical' for c in states2),
+                        [(c.phase, dict(c.roles)) for c in states2])
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

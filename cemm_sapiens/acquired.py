@@ -2683,7 +2683,19 @@ class AcquiredLanguageMemory:
                         subject=last_content_subject
                     if not subject:continue
                     child_node=frame_node(('matrix',finite))
-                    shared=dict(actor=subject,phase='hypothetical',
+                    _mtok=tokens_[matrix]
+                    _nominal_matrix=bool(actors and not (
+                        actors[-1].word.proper or actors[-1].word.has(
+                            'person','animate','thing','place','container',
+                            'food','noun_like','person_ref','subject_ref',
+                            'object_ref','collective')))
+                    _scoped=(_mtok.has('attitude','belief','report','goal',
+                                       'objective','form:completed',
+                                       'form:ongoing')
+                             or not _nominal_matrix)
+                    shared=dict(actor=subject,
+                                phase=('hypothetical' if _scoped else
+                                       str(parent.get('phase','actual'))),
                                 _semantic_node=child_node,_content_parent=parent_node,
                                 _content_mode=self.lemma(tokens_[matrix].form),
                                 _content_factuality='scoped',_content_owner_role='actor',
@@ -2744,7 +2756,20 @@ class AcquiredLanguageMemory:
                 complement=surface(complement_parts)
                 if not subject or predicate is None and not complement:continue
                 child_node=frame_node(('child',matrix,cop))
-                shared=dict(actor=subject,phase='hypothetical',_semantic_node=child_node,
+                _mtok=tokens_[matrix]
+                _nominal_matrix=bool(actors and not (
+                    actors[-1].word.proper or actors[-1].word.has(
+                        'person','animate','thing','place','container',
+                        'food','noun_like','person_ref','subject_ref',
+                        'object_ref','collective')))
+                _scoped=(_mtok.has('attitude','belief','report','goal',
+                                   'objective','form:completed',
+                                   'form:ongoing')
+                         or not _nominal_matrix)
+                shared=dict(actor=subject,
+                            phase=('hypothetical' if _scoped else
+                                   str(parent.get('phase','actual'))),
+                            _semantic_node=child_node,
                             _content_parent=parent_node,
                             _content_mode=self.lemma(tokens_[matrix].form),
                             _content_factuality='scoped',_content_owner_role='actor',
