@@ -277,13 +277,27 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
             _ans_terms=[_t for _t in req.plan.constraints
                         if len(_t)==4 and _t[0] in ('role','participant','frame_role')
                         and _t[3]=='?answer']
+            _shape=getattr(req.plan,'answer_shape','')
+            _onset=False
+            _lang2=getattr(v,'language',None)
+            if _lang2 is not None:
+                _onset=any(_lang2.lexicon.classes(str(_op))
+                           & {'aspect:onset','aspectual','onset'}
+                           or _lang2.lexicon.word(str(_op)).has(
+                               'aspect:onset','aspectual')
+                           for _op in _ev_ops)
             if (_ev_ops and _ans_terms and _ans_terms[0][2] not in ('actor','amount')
-                    and getattr(req.plan,'answer_shape','')=='entity'):
+                    and (_shape=='entity'
+                         or (_ans_terms[0][2]=='time' and _onset))):
                 _witnessed_ports=set()
                 for _c in v.claims:
                     if _c.op in _ev_ops and _c.sign>0 and not _c.context:
                         _witnessed_ports|={_p for _p,_x in _c.roles}
                 for _alt in ('location','to','item','origin','instrument','purpose'):
+                    if (_shape!='entity'
+                            and not (_alt=='item'
+                                     and _ans_terms[0][2]=='time' and _onset)):
+                        continue
                     if not pos and _alt in _witnessed_ports:
                         _at=_ans_terms[0]
                         if _at[2]==_alt:continue
@@ -294,6 +308,24 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
                         _rrows=tuple(x for x in _rrows
                                      if getattr(x,'coverage',())
                                      and all(_s!='violated' for _t,_s in x.coverage))
+                        if _shape!='entity' and _rrows and _lang2 is not None:
+                            # Onset time answers must not land on a
+                            # proper place fill (began in England):
+                            # a proper fill needs time evidence of
+                            # its own to count as the onset time.
+                            def _time_fill(row):
+                                _ent=dict(row.bindings).get('?answer')
+                                _lab=str(v.labels.get(_ent,'') or '')
+                                _ws=[_lang2.lexicon.word(_t)
+                                     for _t in _lab.casefold().split()]
+                                if not _ws:return False
+                                if any(_w.has('time','time_hint','number',
+                                              'ordinal') for _w in _ws):
+                                    return True
+                                if any(ch.isdigit() for ch in _lab):
+                                    return True
+                                return not _lang2.lexicon.proper_surface(_lab)
+                            _rrows=tuple(x for x in _rrows if _time_fill(x))
                         if _rrows:pos=_rrows
         anti=req.opposite()
         neg=v.k.solve(anti) if anti else ()

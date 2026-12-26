@@ -112,6 +112,23 @@ def arguments(parser,op,slots,variable):
         _toks=[]
         for _tok in key(str(s)).split():
             _w=language.lexicon.word(_tok) if language else None
+            if _w is not None and _w.has('relative','defining'):
+                # A relative clause describes the nominal through
+                # its own predicate; its tokens are not label
+                # evidence for this filler.
+                break
+            if _w is not None and _w.has('aux','cop','modal'):
+                # A finite/modal verb inside the description opens
+                # a clause (``the movement would become ...``);
+                # label evidence ends where the clause begins.
+                break
+            if (_toks and _w is not None
+                    and (_w.has('form:completed','form:ongoing')
+                         or (_w.known and _w.has(
+                             'verb_like','predicates','stable','motion',
+                             'travel','own_state','give','take','cop',
+                             'equal','state','direct_state')))):
+                break
             if _w is not None and _w.has('drop','definite','indefinite',
                                          'interrogative','aux','cop','modal',
                                          'skip','relative','conj','together'):

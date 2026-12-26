@@ -247,6 +247,21 @@ class SoftPlans(TestCase):
         self.assertIn('San Jose', str(d.value))
         self.assertIn(d.status, ('supported', 'hypothesis'))
 
+    def test_onset_time_answer_on_item_port(self):
+        # An onset-class operator witnessed with its time fill on
+        # the item port answers a when-question through the
+        # time->item substitution, while a proper place fill on
+        # the same port does not.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('The movement began in the mid-18th century.')
+        d = m.decide('When did the movement begin?')
+        self.assertEqual(d.value, 'mid-18th')
+        self.assertIn(d.status, ('supported', 'hypothesis'))
+        m2 = Sapiens().read(
+            'The movement that would become The United Methodist Church '
+            'began in England in the mid-18th century.')
+        self.assertIsNone(m2.decide('When did the movement begin?').value)
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler
