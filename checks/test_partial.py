@@ -214,6 +214,16 @@ class SoftPlans(TestCase):
         self.assertEqual(d.value, 'north')
         self.assertIn(d.status, ('supported', 'hypothesis'))
 
+    def test_answer_port_substitution_by_witnessed_role(self):
+        # The compiled answer port (item) is not carried by the
+        # witnessed stay claim (location); the ladder retries the
+        # answer on the witnessed locative role as a soft term.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('The Panthers stayed at the San Jose Marriott.')
+        d = m.decide("In what city's Marriott did the Panthers stay?")
+        self.assertIn('San Jose', str(d.value))
+        self.assertIn(d.status, ('supported', 'hypothesis'))
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

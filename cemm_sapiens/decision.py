@@ -201,9 +201,100 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
     solutions=[]
     conflicts=[]
     admitted_by_plan={}
+    def _relaxed(plan):
+        # Execution-level relaxation ladder: demote bound referential
+        # role terms to soft label terms (head token of the grounded
+        # entity's label), absent operators to soft equivalence sets,
+        # and scalar-bound amount terms to soft scalar checks, then
+        # retry.  Kernel terms (scope/sign/time/episode) stay hard;
+        # only zero-violated relaxations are used.
+        _lang=getattr(v,'language',None)
+        _soft=list(getattr(plan,'soft',()))
+        _hard=[];_changed=False
+        _claim_ops={c.op for c in v.claims}
+        _scalar_amt={str(_t[1]):_t[2] for _t in plan.constraints
+                     if len(_t)==3 and _t[0]=='scalar'}
+        for _t in plan.constraints:
+            if len(_t)==3 and _t[0]=='scalar':
+                continue
+            if len(_t)==3 and _t[0]=='event' and str(_t[2]) not in _claim_ops:
+                _ops=set()
+                if _lang is not None:
+                    _root=_lang.lexicon.lemma.get(str(_t[2]),str(_t[2]))
+                    _ops|={str(x).casefold() for x in
+                           _lang.lexicon.groups.get(_root,())}
+                    _ops|={str(x).casefold() for x in
+                           _lang.lexicon.groups.get(str(_t[2]),())}
+                    _morph=getattr(_lang.lexicon,'morph',None)
+                    if _morph is not None:
+                        _want={str(x).casefold() for x in _morph.lemmas(str(_t[2]))}
+                        _ops|={str(c).casefold() for c in _claim_ops
+                               if str(_t[2]).casefold() in _morph.lemmas(str(c))
+                               or str(c).casefold() in _want}
+                _ops={o for o in _ops if o in _claim_ops}
+                if _ops:
+                    _soft.append(('soft','op',_t[1],','.join(sorted(_ops))))
+                    _changed=True
+                    continue
+            if (len(_t)==4 and _t[0] in ('role','participant','frame_role')
+                    and str(_t[3]) in _scalar_amt):
+                _soft.append(('soft','scalar',_t[1],str(_scalar_amt[str(_t[3])])))
+                _changed=True
+                continue
+            if (len(_t)==4 and _t[0] in ('role','participant','frame_role')
+                    and not str(_t[3]).startswith('?')
+                    and str(_t[3]) in v.k.entities):
+                _toks=key(str(v.display(_t[3]) or '')).split()
+                if _toks:
+                    _tok=_toks[-1]
+                    if _lang is not None:
+                        _tok=_lang.lexicon.singular_word(_tok)
+                    _soft.append(('soft','label_role',_t[1],_t[2],_tok))
+                    _changed=True
+                    continue
+            _hard.append(_t)
+        if not _changed:return None
+        return replace(plan,constraints=tuple(_hard),soft=tuple(_soft))
     for req in requests:
         if req.meaning and not req.meaning.covered(req.plan.constraints):continue
         pos=v.k.solve_partial(req.plan) if getattr(req.plan,'soft',()) else v.k.solve(req.plan)
+        if not pos and not req.polar:
+            _relaxed_plan=_relaxed(req.plan)
+            if _relaxed_plan is not None:
+                _rrows=v.k.solve_partial(_relaxed_plan)
+                _rrows=tuple(x for x in _rrows
+                             if getattr(x,'coverage',())
+                             and all(_s!='violated' for _t,_s in x.coverage))
+                if _rrows:pos=_rrows
+        if not pos and not req.polar:
+            # Answer-port substitution: the compiled answer port may
+            # name a role the witnessed claims do not carry for this
+            # operator (asked as item, witnessed as location).  Retry
+            # with the answer on each witnessed participant role of
+            # the same operator, as a soft term; zero-violated only.
+            _ev_ops=[_t[2] for _t in req.plan.constraints
+                     if len(_t)==3 and _t[0]=='event']
+            _ans_terms=[_t for _t in req.plan.constraints
+                        if len(_t)==4 and _t[0] in ('role','participant','frame_role')
+                        and _t[3]=='?answer']
+            if (_ev_ops and _ans_terms and _ans_terms[0][2] not in ('actor','amount')
+                    and getattr(req.plan,'answer_shape','')=='entity'):
+                _witnessed_ports=set()
+                for _c in v.claims:
+                    if _c.op in _ev_ops and _c.sign>0 and not _c.context:
+                        _witnessed_ports|={_p for _p,_x in _c.roles}
+                for _alt in ('location','to','item','origin','instrument','purpose'):
+                    if not pos and _alt in _witnessed_ports:
+                        _at=_ans_terms[0]
+                        if _at[2]==_alt:continue
+                        _new_hard=tuple(_t for _t in req.plan.constraints if _t is not _at)
+                        _new_soft=tuple(getattr(req.plan,'soft',()))+(('soft','role',_at[1],_alt,'?answer'),)
+                        _alt_plan=replace(req.plan,constraints=_new_hard,soft=_new_soft)
+                        _rrows=v.k.solve_partial(_alt_plan)
+                        _rrows=tuple(x for x in _rrows
+                                     if getattr(x,'coverage',())
+                                     and all(_s!='violated' for _t,_s in x.coverage))
+                        if _rrows:pos=_rrows
         anti=req.opposite()
         neg=v.k.solve(anti) if anti else ()
         admitted=max(0.,min(1.,float(completion.get(req.plan.constraints,1.))))

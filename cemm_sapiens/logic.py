@@ -554,8 +554,11 @@ def execute(kernel,plan,partial=False):
                 if len(token)==1:return ()
                 names.add(token)
     for _term in getattr(plan,'soft',()):
-        if (not isinstance(_term,(tuple,list)) or len(_term)!=5
-                or _term[0]!='soft' or _term[1] not in ('role','state','label_role')
+        if (not isinstance(_term,(tuple,list))
+                or _term[0]!='soft'
+                or (_term[1] in ('role','state','label_role') and len(_term)!=5)
+                or (_term[1] in ('op','scalar') and len(_term)!=4)
+                or _term[1] not in ('role','state','label_role','op','scalar')
                 or any(isinstance(x,(tuple,list,dict,set)) for x in _term)):
             return ()
     if partial:
@@ -606,6 +609,42 @@ def execute(kernel,plan,partial=False):
     if partial and getattr(plan,'soft',()):
         _cov=[]
         for _term in plan.soft:
+            if _term[1] in ('op','scalar'):
+                # Structural/scalar demotion: ('soft','op',evar,ops_csv)
+                # accepts any declared-equivalent operator present in
+                # the claims; ('soft','scalar',evar,amount) checks the
+                # bound event's amount against the scalar ledger.
+                if _term[1]=='op':
+                    _probe=[]
+                    for _opname in str(_term[3]).split(','):
+                        if not _opname:continue
+                        _g=materialize(_rows(kernel,('event',_term[2],_opname),
+                                             phase,signed,
+                                             getattr(kernel,'identity_domains',None)))
+                        if _g is None:return incomplete
+                        _probe.extend(_g)
+                else:
+                    _probe=[] if True else []
+                    _g=materialize(_rows(kernel,('role',_term[2],'amount','?softprobe'),
+                                         phase,signed,
+                                         getattr(kernel,'identity_domains',None)))
+                    if _g is None:return incomplete
+                    try:_want=float(_term[3])
+                    except (TypeError,ValueError):_want=None
+                    _probe=[_r for _r in _g
+                            if kernel.scalars.get(str(_r.bindings.get('?softprobe'))) == _want] \
+                        if _want is not None else []
+                    if not _probe and _g:
+                        _cov.append((_term,'violated'));continue
+                if not _probe:
+                    _cov.append((_term,'unknown'));continue
+                _joined=materialize(_join(rows,_probe))
+                if _joined is None:return incomplete
+                if not _joined:
+                    _cov.append((_term,'violated'));continue
+                rows=_joined
+                _cov.append((_term,'satisfied'))
+                continue
             if _term[1]=='label_role':
                 # Referential evidence by entity label: the role's
                 # filler must bear the token among its aliases.
