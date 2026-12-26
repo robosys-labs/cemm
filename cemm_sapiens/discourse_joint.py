@@ -186,7 +186,14 @@ def _pool(view,exclude=''):
             # person, place, or container; the referring expression and the
             # executable role constraints decide which reading survives.
                 seen.add(ident)
-                people.append(replace(obj,incident=c.uid,rank=rank,origin=p,
+                # A scalar-headed referent (a quantity word parsed as a
+                # participant) is never a plausible subject antecedent
+                # while any entity candidate remains: demote its rank.
+                _head=str(view.display(ident)).casefold().split()
+                _scalars=getattr(view.language.lexicon,'data',{}).get('scalar_values',{}) if view.language else {}
+                _crank=rank+(3 if _head and (_head[-1] in _scalars
+                        or view.language.lexicon.word(_head[-1]).has('number')) else 0)
+                people.append(replace(obj,incident=c.uid,rank=_crank,origin=p,
                                       prospective=_beneficiary(view,c.uid,p),evidence=c.proof))
     return tuple(people)
 

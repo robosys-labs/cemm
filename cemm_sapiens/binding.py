@@ -164,7 +164,11 @@ def focal(view,actor,*,subject=False,plural=False):
             if entity and 'partitive' in entity.types:multiple=False
             if subject and port not in ('actor','item'):continue
             recipient=fields.get('to') if view._has(c.op,'give','pass','transfer') else None
-            rows.append(Focus(ident,c.uid,giver,port,rank,person,multiple,True,
+            # Scalar-headed referents (quantity words parsed as
+            # participants) are demoted as pronoun antecedents.
+            _scalars=view.language.lexicon.data.get('scalar_values',{})
+            _frank=rank+(3 if head in _scalars or tags.has('number') else 0)
+            rows.append(Focus(ident,c.uid,giver,port,_frank,person,multiple,True,
                               recipient,c.confidence))
             sources[c.uid]=c
         if len(rows)>32:break
@@ -203,7 +207,9 @@ def focal(view,actor,*,subject=False,plural=False):
                 view.language.lexicon.singular_word(head)!=head
                 and len(view.language.lexicon.variants(head))>1)
             if entity and 'partitive' in entity.types:multiple=False
-            rows.append(Focus(ident,c.uid,giver,port,base+rank,person,multiple,True,
+            _scalars=view.language.lexicon.data.get('scalar_values',{})
+            _frank=base+rank+(3 if head in _scalars or tags.has('number') else 0)
+            rows.append(Focus(ident,c.uid,giver,port,_frank,person,multiple,True,
                               None,c.confidence))
             sources[c.uid]=c;present.add((ident,c.uid,port))
         if len(rows)>48:break

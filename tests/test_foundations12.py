@@ -227,6 +227,26 @@ class Recovery(unittest.TestCase):
             'The dog fetched the sticks every morning.')
         self.check(dog,'What did the dog learn to fetch?','sticks')
 
+    def test_fronted_prep_time_question(self):
+        # 'In what year was X founded?' must reach the same time
+        # request as 'When was X founded?' (fronted prep before wh).
+        m=Sapiens().read('The Victoria and Albert Museum was founded in 1852.')
+        self.assertEqual(str(m.decide(
+            'In what year was the Victoria and Albert Museum founded?').value),'1852')
+        self.assertEqual(str(m.decide(
+            'When was the Victoria and Albert Museum founded?').value),'1852')
+
+    def test_end_location_through_container_movement(self):
+        # 'At the end' location composes through the container's
+        # later movement (rabbit in crate, crate carried to barn);
+        # the initial placement must not answer an end question.
+        m=Sapiens().read(
+            'A truck arrived before lunch. Tom put a rabbit in a crate. '
+            'The rabbit was white. Tom carried the crate to the barn.')
+        self.check(m,'In which building was the rabbit at the end?','barn')
+        self.check(m,'Where was the rabbit at the end?','barn')
+        self.check(m,'Where is the rabbit?','crate')
+
     def test_location_inside_description(self):
         m=Sapiens().read('Dan packed a toy in a red box. Dan packed a cup in a blue box. Dan put the red box on a shelf and the blue box on a bench.')
         self.check(m,'What was in the box on the shelf?','toy')

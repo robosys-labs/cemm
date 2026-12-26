@@ -2698,6 +2698,46 @@ class Compiler:
             emitted=True
         return emitted
     def compile(self,q):
+        _reqs=list(self._compile_stream(q))
+        # Final-state location questions (``at the end``) ask where
+        # the subject ended, through its container's later movement.
+        # Emit the composed enclosed reading and prefer it over
+        # direct placement/boundary readings of the initial location.
+        _lang=getattr(self.v,'language',None)
+        if _lang and any(w.has('end','last','latest')
+                         for chunk in _lang.lexicon.chunks(q) for w in chunk):
+            _subjects=[]
+            _has_loc=False
+            for _r in _reqs:
+                for _t in _r.plan.constraints:
+                    if len(_t)==4 and _t[0] in ('role','participant','frame_role') \
+                            and _t[2]=='location' and _t[3]=='?answer':
+                        _has_loc=True
+                    if len(_t)==5 and _t[0]=='boundary_state' and _t[1]=='location':
+                        _has_loc=True
+                    if len(_t)==4 and _t[0] in ('role','participant','frame_role') \
+                            and _t[2] in ('item','actor') \
+                            and not str(_t[3]).startswith('?') \
+                            and str(_t[3]) in self.v.k.entities \
+                            and str(_t[3]) not in _subjects:
+                        _subjects.append(str(_t[3]))
+            if _has_loc and _subjects:
+                _synth=[Request(QueryPlan(('?answer',),
+                                        (('enclosed','location',_s,'?answer'),)),
+                                lesson=_reqs[0].lesson if _reqs else '')
+                        for _s in _subjects
+                        if self.v.k.solve_partial(QueryPlan(
+                            ('?answer',),(('enclosed','location',_s,'?answer'),)))]
+                if _synth:
+                    _reqs=[_r for _r in _reqs
+                           if not any(len(_t)==4 and _t[0] in ('role','participant','frame_role')
+                                      and _t[2]=='location' and _t[3]=='?answer'
+                                      or len(_t)==5 and _t[0]=='boundary_state'
+                                      and _t[1]=='location'
+                                      for _t in _r.plan.constraints)]+_synth
+        yield from _reqs
+
+    def _compile_stream(self,q):
         from .semantics import initial,anchor
         first=initial(self.v,q)
         from .semantics import universal,quantify

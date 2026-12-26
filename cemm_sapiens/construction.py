@@ -441,6 +441,14 @@ class Lexicon:
         for i in range(min(6,len(row)),0,-1):
             if tokens[:i] in self.requests:
                 return self.requests[tokens[:i]],row[i:]
+        # A fronted preposition before the wh-phrase (``In what year
+        # ...?``) carries no request of its own: retry the phrase
+        # lookup on the wh-phrase that follows it (tag-driven, so
+        # any language declaring prep-before-wh order works).
+        if len(row)>=2 and row[0].role() and row[1].has('interrogative'):
+            for i in range(min(6,len(row)-1),0,-1):
+                if tokens[1:1+i] in self.requests:
+                    return self.requests[tokens[1:1+i]],row[1+i:]
         if row and row[0].has('aux','cop','modal'):
             return 'truth',row
         return '',row
