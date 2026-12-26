@@ -23,9 +23,16 @@ class Draft(Compiler):
             for name,var in self.pending.items():
                 used=sorted({x for goal in plan.constraints for x in goal if isinstance(x,str)
                              and (x==var or x.startswith(var+'_'))})
-                # Absence of candidates means the atom has an empty domain.
-                # Neither "any entity" nor an invented object can satisfy it.
-                for token in used:obligations.append(('denotes',token,name,*self.candidates(name)))
+                # Absence of candidates for a proper surface means an
+                # empty domain (identity).  For a common surface the
+                # obligation degrades softly: the variable stays free
+                # and the rest of the plan still executes -- incomplete
+                # information degrades the smallest dependency only.
+                _cands=self.candidates(name)
+                from .nested import degradable_surface
+                if not _cands and degradable_surface(self,name):
+                    continue
+                for token in used:obligations.append(('denotes',token,name,*_cands))
             if obligations:
                 yield replace(request,plan=replace(plan,constraints=(*obligations,*plan.constraints)))
 

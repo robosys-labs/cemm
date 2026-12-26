@@ -4,12 +4,51 @@ from itertools import product
 from .nucleus import QueryPlan
 from .situation import singular, key
 
+def degradable_surface(parser,raw):
+    """True when an unresolvable single-token surface is structural
+    question vocabulary (a label/quantifier/time head noun, or a
+    purely relational form), so its port may degrade to a free
+    variable.  Proper names (including first-name mentions of a
+    proper-labeled entity), pronouns, particles, color/attribute
+    modifiers and known nominal vocabulary keep their hard empty
+    domain: wildcarding those would invent referents, erase
+    distinctions, or turn unsupported questions into guesses."""
+    _lang=getattr(getattr(parser,'v',None),'language',None)
+    _words=key(raw).split()
+    if len(_words)!=1 or not _lang:
+        return False
+    if _lang.lexicon.proper_surface(raw):
+        return False
+    # A bare first name of a proper-labeled entity is still a proper
+    # referent (the delayed-reference route), never a free variable.
+    for _label in getattr(parser.v,'names',{}):
+        _parts=key(_label).split()
+        if _parts and _parts[0]==_words[0] and _lang.lexicon.proper_surface(_label):
+            return False
+    _w=_lang.lexicon.word(_words[0])
+    if _w.proper or _w.has('person_ref','plural_ref','object_ref',
+                            'subject_ref','poss_ref','first_person',
+                            'locative','direction','verb_particle',
+                            'color','attribute'):
+        return False
+    _nominal={'thing','noun_like','food','container','place',
+              'person','animate','substance'}
+    _structural={'label','quantifier','quantity','time','time_hint'}
+    if _w.has(*_structural) and not _w.has(*_nominal):
+        return True
+    if _w.tags and _w.tags <= {'predicates','equal','naming','rename'}:
+        return True
+    return False
+
+
 def descriptions(parser, role, raw):
     """Every port, including recipients and adjuncts, may itself be a question."""
     if raw.startswith('?'):
         yield raw,()
         return
     words=key(raw).split()
+    def _degraded():
+        return degradable_surface(parser,raw)
     _gen=False
     _lang=getattr(parser.v,'language',None)
     if words and _lang:
@@ -25,8 +64,10 @@ def descriptions(parser, role, raw):
     # Every entity-valued port can carry a description. Restricting joins to
     # actors made modifiers on patients/recipients leak into event roles or
     # collapse to the head noun instead of selecting an identity.
+    _found=False
     if role=='actor' or nested or len(words)>1:
         for ident,fields in parser.subjects(raw):
+            _found=True
             if role!='actor' and fields:
                 mapping={w:w+'_'+role for field in fields for w in field
                          if isinstance(w,str) and w.startswith('?')}
@@ -34,7 +75,11 @@ def descriptions(parser, role, raw):
                 fields=tuple(tuple(mapping.get(w,w) for w in t) for t in fields)
             yield ident,fields
     else:
-        for ident in parser.ids(raw):yield ident,()
+        for ident in parser.ids(raw):
+            _found=True
+            yield ident,()
+    if not _found and _degraded():
+        yield f'?degraded_{role}',()
 
 def participants(parser,op,role,value):
     if (role=='actor' and parser.v.k.collections and value!='?answer'
