@@ -438,6 +438,12 @@ class Lexicon:
                 seq=[]
             elif tok in self.edges['pauses']:
                 seq.append(Word(raw,frozenset({'comma'})))
+            elif len(tok)==1 and unicodedata.category(tok) in ('Ps','Pe'):
+                # Bracket punctuation (any script's open/close class)
+                # delimits a parenthetical exactly as a comma pair
+                # does; previously it vanished, merging the
+                # parenthetical nominal into its neighbours.
+                seq.append(Word(raw,frozenset({'comma'})))
             elif tok[0].isalnum():
                 expansion=self.data['contractions'].get(raw,[raw])
                 if isinstance(expansion,str):

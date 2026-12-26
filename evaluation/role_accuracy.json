@@ -58,5 +58,13 @@
               {"op": "houses", "role": "amount", "label": "4500000"}]},
   {"text": "Mia cut a rope 4.5 meters long.",
    "expect": [{"op": "cut", "role": "item", "label": "rope"},
-              {"op": "cut", "role": "amount", "label": "4.5"}]}
+              {"op": "cut", "role": "amount", "label": "4.5"}]},
+  {"text": "The museum, London, houses a collection of objects.",
+   "expect": [{"op": "houses", "role": "actor", "label": "museum"}]},
+  {"text": "In winter, in London, the museum houses a collection of objects.",
+   "expect": [{"op": "houses", "role": "actor", "label": "museum"}]},
+  {"text": "Mia, the baker, made bread.",
+   "expect": [{"op": "make", "role": "actor", "label": "Mia"}]},
+  {"text": "The museum (London) houses a collection of objects.",
+   "expect": [{"op": "houses", "role": "actor", "label": "museum"}]}
 ]

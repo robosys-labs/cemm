@@ -103,6 +103,19 @@ class SchemaProse(TestCase):
         self.assertIn('4500000',child.current.display(roles['amount']))
         self.assertFalse(any(c.op=='objects' for c in child.current.claims))
 
+    def test_proper_appositive_does_not_steal_actor(self):
+        # A proper-name appositive (comma- or bracket-delimited)
+        # describes the anchor nominal; it must not become the
+        # matrix actor just because it stands nearest the verb.
+        # Fronted settings keep their own subject.
+        for text in ('The museum, London, houses a collection of objects.',
+                     'The museum (London) houses a collection of objects.',
+                     'In winter, in London, the museum houses a collection of objects.'):
+            child=Sapiens(learning=False).read(text,source='story')
+            claim=next(c for c in child.current.claims if c.op=='houses')
+            self.assertEqual(child.current.display(dict(claim.roles)['actor']).casefold(),
+                             'museum',text)
+
     def test_ordinal_survives_as_scoped_identity_constraint(self):
         child = Sapiens(learning=False).read(
             'Gus bought six rolls. He gave the first roll to his aunt.', source='story')

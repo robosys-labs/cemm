@@ -1839,15 +1839,36 @@ class AcquiredLanguageMemory:
                 w.has('conj','together') for w in frame.tokens[commas[0]+1:head_index])):
             identities=self.lexicon.parts(frame.tokens[:commas[0]])
             descriptions=self.lexicon.parts(frame.tokens[commas[0]+1:commas[1]])
-            if identities and descriptions and identities[-1].word.proper:
-                identity=self._surface(identities[-1])
-                description=self._surface(descriptions[-1])
+            _anchor=identities[-1] if identities else None
+            _desc=descriptions[-1] if descriptions else None
+            # The anchor is the first nominal when it is a proper
+            # name, and symmetrically when the description is the
+            # proper name over a nominal, non-temporal, non-setting
+            # anchor ("the museum, London, houses ..."): the chart
+            # subject is the nearest nominal, so a proper
+            # appositive otherwise steals the actor port.  A
+            # preposition-initial or temporal identity span is a
+            # fronted setting, never an anchor.
+            _prep_initial=next((w for w in frame.tokens[:commas[0]]
+                                if not w.has('drop','definite','indefinite','comma')),None)
+            _fire=bool(_anchor and _desc and (
+                _anchor.word.proper
+                or (_desc.word.proper
+                    and _anchor.word.has('thing','place','person','animate','food',
+                                         'container','noun_like','placeholder')
+                    and not _anchor.word.has('time','time_hint')
+                    and not (_prep_initial is not None and _prep_initial.role()))))
+            if _fire:
+                identity=self._surface(_anchor)
+                description=self._surface(_desc)
                 for row in rows:
                     row['actor']=identity
                     proper=set(str(row.get('_proper_roles','')).split())
                     proper.add('actor')
                     row['_proper_roles']=' '.join(sorted(proper))
-                out.append(dict(op='state',actor=identity,relation='kind',
+                _relation=('location' if _desc.word.proper and not _anchor.word.proper
+                           else 'kind')
+                out.append(dict(op='state',actor=identity,relation=_relation,
                                 value=description,_proper_roles='actor'))
         # Reported/perceived content belongs to the reporter's epistemic
         # context.  It must remain queryable without becoming an unqualified
