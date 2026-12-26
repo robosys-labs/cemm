@@ -213,6 +213,19 @@ def respond(mind, question):
         if text:
             result['skill'] = text
             result['skill_kind'] = kind
+        else:
+            # No certified reading: present the best tentative guess
+            # (the opt-in span channel) explicitly labeled tentative.
+            # The native decision above stays unknown in the trace;
+            # certification gates warrant, not availability -- a
+            # graded guess a user can correct beats silence, and it
+            # is never presented as supported.
+            guess = mind.predict(question)
+            if guess.status == 'tentative' and guess.value is not None:
+                result['value'] = guess.value
+                result['status'] = 'tentative'
+                result['alternatives'] = list(guess.alternatives)
+                result['evidence'] = list(guess.evidence)
     return result
 
 

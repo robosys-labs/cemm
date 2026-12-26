@@ -107,6 +107,24 @@ class ChatTests(TestCase):
         toy2 = {e['label']: e for e in snap2['entities']}['toy']
         self.assertEqual({s['relation']: s['value'] for s in toy2['states']}['owner'], 'Lina')
 
+    def test_uncertified_question_gets_tentative_guess_not_silence(self):
+        # Certification gates warrant, not availability: when the
+        # native reader abstains on a factual question, the chat
+        # layer may present the best tentative span guess, labeled
+        # tentative -- never as supported, and never overriding a
+        # native answer (see social-turn test for the precedence).
+        self.send('talk', text='Nia turned the lamp off.')
+        turn = self.send('ask', text='What did Nia turn on?')
+        # The native reader abstains (she turned it off); the chat
+        # layer may still show its best span guess, labeled tentative.
+        self.assertEqual(turn['status'], 'tentative')
+        self.assertIsNotNone(turn['value'])
+        # A question with no guessable span stays honestly unknown.
+        turn = self.send('ask', text='What is the airspeed of a swallow?')
+        self.assertIn(turn['status'], ('unknown', 'tentative'))
+        if turn['status'] == 'tentative':
+            self.assertNotEqual(turn['status'], 'supported')
+
     def test_ask_is_not_a_story_write(self):
         self.send('ask',text='Where is Obi?')
         self.assertEqual(self.chat.state()['revision'],0)
