@@ -2444,6 +2444,17 @@ class Situation:
         elif self._has(c.op,'acquire','receive'):
             subject=ledger(holder=actor) or actor
             change(subject,amount,'add',() if subject!=actor else actor_options,'actor')
+        elif roles.get('unit'):
+            # A measured nominal outside every inventory category
+            # (``a rope 5 meters long``, ``filaments about 5
+            # nanometers across``): the amount is a witnessed
+            # measure of the measured entity, grounded as its
+            # opening fluent in the unit's dimension.
+            _measured=item or roles.get('possessor')
+            if _measured:
+                _role='item' if item else 'possessor'
+                change(_measured,amount,'set',
+                       options(_role,_measured),_role)
     @staticmethod
     def _key(c):
         return c.context,c.op,tuple((k,v) for k,v in c.roles if k not in ('cause','reason','manner','purpose'))

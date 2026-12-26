@@ -1337,6 +1337,7 @@ class AcquiredLanguageMemory:
         if aspects:common['_aspect']=' '.join(aspects)
         values={}; definite=set(); proper_roles=set(); fresh_roles=set()
         _item_measured=False
+        _role_heads=set()
         _part_desc={}
         partitive=None
         for role,part in frame.roles:
@@ -1468,6 +1469,13 @@ class AcquiredLanguageMemory:
                 common['amount']=_amount
                 _part_desc.setdefault(value,{})['amount']=_amount
                 if native=='item':_item_measured=True
+                # A postposed measure nominal (``rope 5 meters``,
+                # ``filaments about 5 nanometers``) is not a second
+                # filler of the head's role: its head noun is the
+                # unit the amount measures in.
+                if native in _role_heads and 'unit' not in common:
+                    common['unit']=value
+            _role_heads.add(native)
         # A fronted demonstrative time segment (``That evening, …``)
         # is the event's time even though it precedes the subject.
         _front=frame.tokens[:head_index]
