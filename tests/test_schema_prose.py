@@ -171,6 +171,17 @@ class SchemaProse(TestCase):
         self.assertTrue(actors)
         self.assertTrue(all(a=='filaments' for a in actors),actors)
 
+    def test_unknown_purpose_infinitive_inherits_matrix_actor(self):
+        # An unseen verb after a goal-link marker is an embedded
+        # operation whose actor is the matrix subject, and its
+        # patient is not fused into the matrix destination.
+        child=Sapiens(learning=False).read(
+            'The ring shrinks to squeeze the chloroplast.',source='story')
+        squeeze=next(c for c in child.current.claims if c.op=='squeeze')
+        roles=dict(squeeze.roles)
+        self.assertEqual(child.current.display(roles['actor']).casefold(),'ring')
+        self.assertEqual(child.current.display(roles['item']).casefold(),'chloroplast')
+
     def test_ordinal_survives_as_scoped_identity_constraint(self):
         child = Sapiens(learning=False).read(
             'Gus bought six rolls. He gave the first roll to his aunt.', source='story')

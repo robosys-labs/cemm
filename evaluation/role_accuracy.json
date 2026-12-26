@@ -72,5 +72,8 @@
   {"text": "The ring consists of filaments arranged in rows.",
    "expect": [{"op": "arrange", "role": "actor", "label": "ring"}]},
   {"text": "Filaments about 5 nanometers across work.",
-   "expect": [{"op": "work", "role": "actor", "label": "filaments"}]}
+   "expect": [{"op": "work", "role": "actor", "label": "filaments"}]},
+  {"text": "The ring shrinks to squeeze the chloroplast.",
+   "expect": [{"op": "squeeze", "role": "actor", "label": "ring"},
+              {"op": "squeeze", "role": "item", "label": "chloroplast"}]}
 ]

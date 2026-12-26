@@ -1594,8 +1594,18 @@ class AcquiredLanguageMemory:
         # learned goal-link category and action memory, so a newly taught verb
         # participates without adding another source-code branch.
         targets=[part for role,part in frame.roles if role=='target']
+        _goal_at=next((i for i,w in enumerate(frame.tokens)
+                       if w.has('goal_link')),None)
+        _unknown_inf=bool(targets and _goal_at is not None
+                          and _goal_at+1<len(frame.tokens)
+                          and frame.tokens[_goal_at+1] is targets[0].word
+                          and not targets[0].word.proper
+                          and not targets[0].word.has(
+                              'person','animate','thing','place','container',
+                              'food','noun_like','person_ref','subject_ref',
+                              'object_ref'))
         if (len(targets)>=2 and any(w.has('goal_link') for w in frame.tokens) and
-                targets[0].word.form in self.lexicon.actions and
+                (targets[0].word.form in self.lexicon.actions or _unknown_inf) and
                 not frame.head.has('motion','travel','move_item')):
             common['purpose']=self.lemma(targets[0].word.form)
             values.pop('to',None)
@@ -2258,9 +2268,23 @@ class AcquiredLanguageMemory:
                     head.inflected or head.has('action','verb_like','motion','travel','locate',
                             'move_item','give','pass','transfer','aspectual')):
                     continue
-                subjects=self.lexicon.parts(tuple(
+                _sub_span=tuple(
                     w for w in clause[:predicate]
-                    if not w.has('drop','time','time_hint') and not w.role()))
+                    if not w.has('drop','time','time_hint') and not w.role())
+                # A finite matrix predicate inside the span (the
+                # governor of a purpose infinitive) owns what
+                # follows it; the embedded subject is the nominal
+                # before it, never the matrix verb's own surface.
+                _mpred=next((i for i,w in enumerate(_sub_span)
+                             if i and (w.has('form:completed','form:ongoing')
+                                       or (w.known and not w.has(
+                                           'person','animate','thing','place',
+                                           'container','food','noun_like',
+                                           'person_ref','subject_ref',
+                                           'object_ref')))),None)
+                if _mpred is not None and self.lexicon.parts(_sub_span[:_mpred]):
+                    _sub_span=_sub_span[:_mpred]
+                subjects=self.lexicon.parts(_sub_span)
                 patients=self.lexicon.parts(tuple(
                     w for w in clause[determinant+1:]
                     if not w.has('drop','comma','clause_link') and not w.role()))
