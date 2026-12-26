@@ -214,6 +214,29 @@ class SoftPlans(TestCase):
         self.assertEqual(d.value, 'north')
         self.assertIn(d.status, ('supported', 'hypothesis'))
 
+    def test_coordinated_soft_terms_are_partitioned(self):
+        # A coordinated-event route must carry its soft label terms in
+        # plan.soft, never inside hard constraints: a soft tuple in
+        # constraints is executed as a hard relation and the whole
+        # plan silently dies.  The ungrounded conjunct surface ('fan')
+        # degrades to a soft label term; the grounded one ('book')
+        # stays a hard reference.  Violated soft evidence (carried a
+        # book/purse, not a fan) must still withhold the answer.
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.questions import Compiler
+        m = Sapiens().read('Toni and Mary went to the park. '
+                           'Mary carried a book. Toni carried a purse.')
+        comp = Compiler(m.current)
+        reqs = list(comp.compile('Who went to the park and carried the fan?'))
+        coord = [r for r in reqs if any(len(t) == 3 and t[0] == 'event' and t[2] == 'carry'
+                                        for t in r.plan.constraints)]
+        self.assertTrue(coord)
+        for r in coord:
+            self.assertFalse(any(t and t[0] == 'soft' for t in r.plan.constraints))
+        self.assertTrue(any(r.plan.soft for r in coord))
+        self.assertEqual(m.decide('Who went to the park and carried the book?').value, 'Mary')
+        self.assertIsNone(m.decide('Who went to the park and carried the fan?').value)
+
     def test_answer_port_substitution_by_witnessed_role(self):
         # The compiled answer port (item) is not carried by the
         # witnessed stay claim (location); the ladder retries the

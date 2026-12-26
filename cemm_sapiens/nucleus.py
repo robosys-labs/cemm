@@ -260,6 +260,23 @@ class QueryPlan:
     max_assignments: int=65536
     soft: tuple=()
 
+    def __post_init__(self):
+        # Compiler routes splice argument prefixes into constraints;
+        # enforce the partition mechanically: a ('soft', ...) tuple
+        # is never a hard term.  Move any such terms to ``soft`` so
+        # every construction site partitions exactly as expand_event
+        # does, and a leaked soft term can never silently kill the
+        # whole plan in the hard join.
+        _leaked=[t for t in self.constraints if t and t[0]=='soft']
+        if _leaked:
+            object.__setattr__(self,'constraints',
+                               tuple(t for t in self.constraints
+                                     if not (t and t[0]=='soft')))
+            _merged=list(self.soft)
+            for _t in _leaked:
+                if _t not in _merged:_merged.append(_t)
+            object.__setattr__(self,'soft',tuple(_merged))
+
 
 @dataclass(frozen=True, slots=True)
 class QueryResult:
