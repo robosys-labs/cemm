@@ -1154,6 +1154,33 @@ class Situation:
         the dominated structural claims.
         """
         if not self.language:return proposals
+        # Unknown-head dominance (appositive signature): a claim
+        # whose operator the lexicon does not know, whose actor is a
+        # surface the language data does not contain at all (a
+        # modifier parsed as a subject), and whose item is already
+        # the actor of a known-operator claim in the same record, is
+        # a garbled duplicate reading (an appositive noun parsed as
+        # a predicate).  Novel verbs with grounded actors survive --
+        # they are how new vocabulary is heard.
+        _actions=getattr(self.language.lexicon,'actions',{})
+        _forms=getattr(self.language.lexicon,'forms',{})
+        _dominated=set()
+        for _i,_row in enumerate(proposals):
+            _op=str(_row.get('op',''))
+            if not _op or _op in _actions:continue
+            if 'actor' in str(_row.get('_proper_roles','')).split():
+                continue
+            _actor_toks=[t for t in key(str(_row.get('actor',''))).split()
+                         if t not in _forms]
+            _item=key(str(_row.get('item','')))
+            if not _item or not _actor_toks:continue
+            if any(_j!=_i and str(_other.get('op','')) in _actions
+                   and key(str(_other.get('actor','')))==_item
+                   for _j,_other in enumerate(proposals)):
+                _dominated.add(_i)
+        if _dominated:
+            proposals=[_row for _i,_row in enumerate(proposals) if _i not in _dominated]
+            if not proposals:return proposals
         structural=[]
         for row in proposals:
             actor=key(row.get('actor',''));item=key(row.get('item',''))

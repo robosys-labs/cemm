@@ -37,5 +37,11 @@
    "expect": [{"op": "wash", "role": "actor", "label": "Mia"},
               {"op": "wash", "role": "item", "label": "cup"}]},
   {"text": "The Victoria and Albert Museum (often abbreviated as the V&A), London, is the world's largest museum of decorative arts and design, housing a permanent collection of over 4.5 million objects. It was founded in 1852 and named after Queen Victoria and Prince Albert.",
-   "expect": [{"op": "found", "role": "actor", "label": "museum"}]}
+   "expect": [{"op": "found", "role": "actor", "label": "museum"}]},
+  {"text": "The two-tentacled cydippid Lampea feeds entirely on salps.",
+   "expect": [{"op": "feed", "role": "actor", "label": "Lampea"},
+              {"op": "feed", "role": "item", "label": "salps"}]},
+  {"text": "Lampea, a two-tentacled cydippid, feeds entirely on salps.",
+   "expect": [{"op": "feed", "role": "actor", "label": "Lampea"},
+              {"op": "feed", "role": "item", "label": "salps"}]}
 ]
