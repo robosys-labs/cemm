@@ -389,10 +389,12 @@ class Compiler:
         for op in dict.fromkeys(options):
             tag=self.context+'::'+op if self.context else op
             for prefix,terms in nested.arguments(self,op,slots,'?event'):
-                meaning=Proposition(op,tuple(t[2:] for t in terms),context=self.context,restrictions=prefix)
+                _soft=tuple(t for t in prefix if t and t[0]=='soft')
+                _hard=tuple(t for t in prefix if not (t and t[0]=='soft'))
+                meaning=Proposition(op,tuple(t[2:] for t in terms),context=self.context,restrictions=_hard)
                 plan=QueryPlan(('?answer' if slot else '?event',),
-                               (*prefix,('event','?event',tag),*sorted(terms)),
-                               answer_shape=answer_shape)
+                               (*_hard,('event','?event',tag),*sorted(terms)),
+                               answer_shape=answer_shape,soft=_soft)
                 yield Request(plan,polar=not slot,ordinal=self.ordinal,negate=self.negative,
                               lesson=lesson,meaning=meaning)
     def subject_split(self,ws):

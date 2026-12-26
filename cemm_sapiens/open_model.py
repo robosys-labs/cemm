@@ -297,6 +297,17 @@ def interpret(view,question,plans,warrant,complete=None):
             if items[-1].support<=peak:
                 items[-1]=replace(items[-1],support=peak+1e-9)
         coverage=max(coverage,grounded)
+    # Defeasible coverage accounting: soft terms that are not all
+    # satisfied lower Reading coverage below the fully-grounded
+    # rival, so partial comprehension stays visible as partial.
+    # Iterate the original plans (programs is keyed by hard
+    # constraints, under which a soft plan and its legacy twin merge).
+    for _p in dict.fromkeys((*plans,*programs.values())):
+        if getattr(_p,'soft',()):
+            _rows=view.k.solve_partial(_p)
+            if _rows and _rows[0].coverage:
+                _sat=sum(1 for _t,_s in _rows[0].coverage if _s=='satisfied')
+                coverage=min(coverage,_sat/len(_rows[0].coverage))
     # Competing source spans use the full live context. Relative learned
     # likelihood is moderated by overlap and witnessed semantic obligations.
     # Surface proposals explore the portion not already accounted for by

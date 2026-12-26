@@ -75,11 +75,15 @@ def funnel(n=240):
         if not reqs:
             stages['no_plan'] += 1
         else:
-            executable = [r for r in reqs if v.k.solve(r.plan)]
+            executable = [r for r in reqs if (v.k.solve_partial(r.plan)
+                        if getattr(r.plan, 'soft', ()) else v.k.solve(r.plan))]
             if not executable:
                 stages['plan_no_execution'] += 1
             elif not [r for r in executable
-                      if covers_question(v, it['question'], (r.plan.constraints,))]:
+                      if covers_question(v, it['question'], (r.plan.constraints,))
+                      and (not getattr(r.plan, 'soft', ())
+                           or any(all(x == 'satisfied' for _, x in row.coverage)
+                                  for row in v.k.solve_partial(r.plan)))]:
                 stages['executed_but_audit_fails'] += 1
             else:
                 stages[f"covered_decide_{s.decide(it['question']).status}"] += 1

@@ -21,9 +21,11 @@ def degradable_surface(parser,raw):
         return False
     # A bare first name of a proper-labeled entity is still a proper
     # referent (the delayed-reference route), never a free variable.
-    for _label in getattr(parser.v,'names',{}):
-        _parts=key(_label).split()
-        if _parts and _parts[0]==_words[0] and _lang.lexicon.proper_surface(_label):
+    # Labels (not normalized name keys) carry the source casing the
+    # chunker proper flags read.
+    for _label in getattr(parser.v,'labels',{}).values():
+        _parts=key(str(_label)).split()
+        if _parts and _parts[0]==_words[0] and _lang.lexicon.proper_surface(str(_label)):
             return False
     _w=_lang.lexicon.word(_words[0])
     if _w.proper or _w.has('person_ref','plural_ref','object_ref',
@@ -100,11 +102,49 @@ def arguments(parser,op,slots,variable):
         amount=language.scalar(str(surface)) if language and role=='amount' else None
         if amount is None:ordinary[role]=surface
         else:scalar[role]=float(amount)
-    for group in product(*(tuple(descriptions(parser,r,s)) for r,s in ordinary.items())):
+    def _fallback(r,s):
+        # Flexible by default: an ungroundable port degrades to a
+        # free variable plus soft label terms over its head tokens
+        # (tokens before any possessor marker; the possessor tail
+        # describes ownership, not this filler's label).  Execution
+        # scores them satisfied/violated/unknown instead of the
+        # product emptying.
+        _toks=[]
+        for _tok in key(str(s)).split():
+            _w=language.lexicon.word(_tok) if language else None
+            if _w is not None and _w.has('drop','definite','indefinite',
+                                         'interrogative','aux','cop','modal',
+                                         'skip','relative','conj','together'):
+                continue
+            _role=_w.role() if _w is not None else ''
+            if _role=='possessor':
+                break
+            _toks.append(singular(_tok) if language else _tok)
+        _softs=tuple(('soft','label_role',variable,r,tok) for tok in _toks)
+        return [(f'?unresolved_{r}',_softs)]
+    _per_role=[]
+    for r,s in ordinary.items():
+        _vals=tuple(descriptions(parser,r,s))
+        if not _vals:
+            # A bare first name of a proper-labeled entity stays a
+            # hard reference (the deferred denotes route), never a
+            # free variable.
+            _first=key(str(s)).split()[:1]
+            _proper_first=bool(_first and language and any(
+                key(str(_lab)).split()[:1]==_first
+                and language.lexicon.proper_surface(str(_lab))
+                for _lab in getattr(parser.v,'labels',{}).values()))
+            _vals=() if _proper_first else tuple(_fallback(r,s))
+        _per_role.append(_vals)
+    for group in product(*_per_role):
         resolved=dict(zip(ordinary,group))
         prefix=list(term for _,fields in group for term in fields)
         terms=[]
         for r,(ident,_) in resolved.items():
+            if isinstance(ident,str) and ident.startswith('?unresolved_'):
+                # Soft-only port: no hard role term; the soft label
+                # terms in the prefix carry its evidence.
+                continue
             if r.endswith('/owner'):
                 base=r[:-6]
                 subject=resolved.get(base,(None,()))[0]

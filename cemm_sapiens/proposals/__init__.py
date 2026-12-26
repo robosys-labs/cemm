@@ -38,7 +38,9 @@ def _compatible(claims, program):
         matching = [c for c in claims if c.op == op]
         # An unresolved description is not a bound role. Recover an excerpt
         # from such prose only if there is no conflicting concrete argument.
-        if unresolved and not matching and all(str(v).startswith('?') for _, v in roles):
+        # A var-only reading (e.g. a defeasible fallback whose operator
+        # never occurs) likewise imposes no concrete port constraint.
+        if not matching and all(str(v).startswith('?') for _, v in roles):
             return True
         for claim in matching:
             actual = dict(claim.roles)

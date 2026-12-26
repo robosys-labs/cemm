@@ -555,7 +555,7 @@ def execute(kernel,plan,partial=False):
                 names.add(token)
     for _term in getattr(plan,'soft',()):
         if (not isinstance(_term,(tuple,list)) or len(_term)!=5
-                or _term[0]!='soft' or _term[1] not in ('role','state')
+                or _term[0]!='soft' or _term[1] not in ('role','state','label_role')
                 or any(isinstance(x,(tuple,list,dict,set)) for x in _term)):
             return ()
     if partial:
@@ -606,6 +606,44 @@ def execute(kernel,plan,partial=False):
     if partial and getattr(plan,'soft',()):
         _cov=[]
         for _term in plan.soft:
+            if _term[1]=='label_role':
+                # Referential evidence by entity label: the role's
+                # filler must bear the token among its aliases.
+                # No filler rows = unknown; fillers exist but none
+                # bears the token = violated; a compatible bearer
+                # joins as satisfied.
+                _evar,_role,_token=_term[2],_term[3],str(_term[4])
+                _rules=getattr(kernel,'plural_rules',()) or ()
+                def _sing(_t):
+                    for _suf,_repl,_min,_excl in _rules:
+                        if len(_t)>=_min and _t.endswith(_suf) \
+                                and not any(_t.endswith(x) for x in _excl):
+                            return _t[:-len(_suf)]+_repl
+                    return _t
+                def _label_matches(_row):
+                    _ident=_row.bindings.get('?softprobe')
+                    _ent=kernel.entities.get(str(_ident)) if _ident else None
+                    if _ent is None:
+                        return False
+                    return any(_sing(_tok)==_sing(_token)
+                               for _alias in _ent.aliases
+                               for _tok in str(_alias).split())
+                _probe=materialize(_rows(
+                    kernel,('role',_evar,_role,'?softprobe'),phase,signed,
+                    getattr(kernel,'identity_domains',None)))
+                if _probe is None:return incomplete
+                if not _probe:
+                    _cov.append((_term,'unknown'));continue
+                _matched=[_r for _r in _probe if _label_matches(_r)]
+                if not _matched:
+                    _cov.append((_term,'violated'));continue
+                _joined=materialize(_join(rows,_matched))
+                if _joined is None:return incomplete
+                if not _joined:
+                    _cov.append((_term,'violated'));continue
+                rows=_joined
+                _cov.append((_term,'satisfied'))
+                continue
             _goal=tuple(_term[1:])
             _group=materialize(_rows(kernel,_goal,phase,signed,
                                      getattr(kernel,'identity_domains',None)))

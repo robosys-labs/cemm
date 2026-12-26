@@ -129,8 +129,10 @@ def answer(v,question):
                term[2]=='result' and term[3]!='?answer' for term in terms):
             names.add('result_host')
         return frozenset(names)
+    def _solve(plan):
+        return v.k.solve_partial(plan) if getattr(plan,'soft',()) else v.k.solve(plan)
     def executable(request):
-        if v.k.solve(request.plan):return True
+        if _solve(request.plan):return True
         opposite=request.opposite()
         if opposite and v.k.solve(opposite):return True
         # Time-scoped and modal states have an explicit negative witness
@@ -152,7 +154,19 @@ def answer(v,question):
     # one impossible plan containing both, withholding a certificate from a
     # fully reconstructed coordinated ordinal.  Keep all rivals live, but let
     # only covered ones establish the topology a complete candidate must carry.
-    covered={r.plan.constraints:covers_question(v,question,(r.plan.constraints,))
+    def _covered(request):
+        if not covers_question(v,question,(request.plan.constraints,)):
+            return False
+        if not getattr(request.plan,'soft',()):
+            return True
+        # Defeasible coverage: a plan with soft terms is covered only
+        # when some execution satisfies every soft term.  Unknown or
+        # violated terms demote it (Reading coverage < 1, no complete
+        # certificate) without erasing its executable value.
+        return any(getattr(row,'coverage',())
+                   and all(s=='satisfied' for _,s in row.coverage)
+                   for row in _solve(request.plan))
+    covered={r.plan.constraints:_covered(r)
              for r in candidates if executable(r)}
     native=frozenset().union(*(topology(r.plan.constraints) for r in candidates
                                if topology(r.plan.constraints) and
@@ -189,7 +203,7 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
     admitted_by_plan={}
     for req in requests:
         if req.meaning and not req.meaning.covered(req.plan.constraints):continue
-        pos=v.k.solve(req.plan)
+        pos=v.k.solve_partial(req.plan) if getattr(req.plan,'soft',()) else v.k.solve(req.plan)
         anti=req.opposite()
         neg=v.k.solve(anti) if anti else ()
         admitted=max(0.,min(1.,float(completion.get(req.plan.constraints,1.))))
@@ -198,6 +212,17 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
         if admitted<1.:
             pos=tuple(replace(x,probability=x.probability*admitted) for x in pos)
             neg=tuple(replace(x,probability=x.probability*admitted) for x in neg)
+        if getattr(req.plan,'soft',()):
+            # Soft evidence scales mass: satisfied terms count fully,
+            # unknown terms half (present in the question, absent in
+            # the world), violated terms not at all.  A ranking
+            # signal, never a calibrated probability.
+            def _soft_factor(x):
+                cov=getattr(x,'coverage',())
+                if not cov:return 1.
+                return sum(1. if s=='satisfied' else .5 if s=='unknown' else 0.
+                           for _,s in cov)/len(cov)
+            pos=tuple(replace(x,probability=x.probability*_soft_factor(x)) for x in pos)
         pos=tuple(x for x in pos if x.probability>0.)
         neg=tuple(x for x in neg if x.probability>0.)
         target=req.plan.constraints[-1] if req.plan.constraints else ()
@@ -593,15 +618,39 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
         # contaminating that certificate or being threshold-pruned.
         if value_stable.get(head,0.) and not rival_warrant:
             status,val='supported',head
-        elif (value_complete.get(head,0.) and
+        elif ((value_complete.get(head,0.)
+               or any(getattr(x,'coverage',())
+                      and all(_s=='satisfied'
+                              or (_s=='unknown' and len(_t)==5 and _t[1]=='label_role'
+                                  and _t[3] in ('actor','item','to','location',
+                                                'origin','instrument','companion'))
+                              for _t,_s in x.coverage)
+                      for x in pos if rendered.get(id(x))==head)) and
               (value_complete.get(head,0.)>value_complete.get(ranked[1][0],0.) or
                mass>ranked[1][1])):
             status,val='hypothesis',head
         else:status,val='unresolved',None
     elif vals:
         val=next(iter(vals))
+        # Defeasible coverage: a unique executable value whose soft
+        # terms are merely unknown (never violated) surfaces as a
+        # hypothesis instead of being erased to unresolved/None.
+        # Descriptor restrictions (shade/attribute roles) with no
+        # evidence at all still block surfacing: they identify the
+        # referent, so unevidenced is unsupported, not degraded.
+        def _soft_ok_row(x):
+            cov=getattr(x,'coverage',())
+            if not cov:return False
+            for _t,_s in cov:
+                if _s=='violated':return False
+                if _s=='unknown' and len(_t)==5 and _t[1]=='label_role' \
+                        and _t[3] not in ('actor','item','to','location',
+                                          'origin','instrument','companion'):
+                    return False
+            return True
+        _soft_ok=any(_soft_ok_row(x) for x in pos if rendered.get(id(x))==val)
         if value_stable.get(val,0.):status='supported'
-        elif value_complete.get(val,0.):status='hypothesis'
+        elif value_complete.get(val,0.) or _soft_ok:status='hypothesis'
         else:status,val='unresolved',None
     else:status,val='unknown',None
     if status=='supported':

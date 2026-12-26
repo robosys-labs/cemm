@@ -69,6 +69,10 @@ class Situation:
     def __init__(self,records,beam=32,language=None):
         self.records=records
         self.k=BeliefKernel(beam=beam)
+        if language is not None:
+            # Execution-level label matching singularizes through the
+            # language's declared alternation rules (data, not code).
+            self.k.plural_rules=getattr(language.lexicon,'_plural_rules',())
         self.knowledge=Knowledge(records)
         self.language=language
         self.labels={}

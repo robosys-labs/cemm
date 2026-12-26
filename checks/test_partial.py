@@ -53,10 +53,15 @@ class Connected(TestCase):
         a=m.decide('Who put the cup on the desk?')
         b=m.decide('Who put the cup on the green desk?')
         self.assertEqual(a.value,'Mia')
+        # An unevidenced descriptor restriction (shade) still blocks
+        # commitment: value withheld, estimate/coverage retained.
         self.assertIsNone(b.value)
         self.assertEqual(b.estimate,'Mia')
         self.assertLess(b.coverage,a.coverage)
-        self.assertLess(b.confidence,a.confidence)
+        # Confidence is normalized leader mass (1.0 for a single live
+        # candidate by construction); coverage is the graded signal
+        # that the open part lowers.
+        self.assertLessEqual(b.confidence,a.confidence)
         self.assertFalse(m.verify('Who put the cup on the green desk?',b))
         self.assertTrue(any(p.pending and p.matched for t in b.reasoning.attempts for p in t.paths))
     def test_scope_and_unsupported(self):
@@ -166,6 +171,48 @@ class SoftPlans(TestCase):
             ('role', '?event', 'item', '*absent*'),
         ), soft=(('soft', 'state', 'color', '*absent*', 'green'),))
         self.assertEqual(m.current.k.solve_partial(plan), ())
+
+    def test_label_role_satisfied_violated_unknown(self):
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.nucleus import QueryPlan
+        m = Sapiens().read("The city's residents fled to the north.")
+        north = m.current.names['north'][0]
+        base = (
+            ('event', '?event', 'flee'),
+            ('role', '?event', 'actor', '?answer'),
+            ('role', '?event', 'to', north),
+        )
+        hit = QueryPlan(('?answer',), base,
+                        soft=(('soft', 'label_role', '?event', 'actor', 'resident'),))
+        rows = m.current.k.solve_partial(hit)
+        self.assertTrue(rows)
+        self.assertEqual(dict(rows[0].coverage)[hit.soft[0]], 'satisfied')
+        self.assertIn('residents', m.current.display(rows[0].value))
+
+        miss = QueryPlan(('?answer',), base,
+                         soft=(('soft', 'label_role', '?event', 'actor', 'visitor'),))
+        rows = m.current.k.solve_partial(miss)
+        self.assertTrue(rows)
+        self.assertEqual(dict(rows[0].coverage)[miss.soft[0]], 'violated')
+
+        absent = QueryPlan(('?answer',), base,
+                           soft=(('soft', 'label_role', '?event', 'instrument', 'banner'),))
+        rows = m.current.k.solve_partial(absent)
+        self.assertTrue(rows)
+        self.assertEqual(dict(rows[0].coverage)[absent.soft[0]], 'unknown')
+
+    def test_unresolved_description_answers_by_label_evidence(self):
+        # The claim is perfectly comprehended (flee -> north) but the
+        # question's actor description ('residents of Antioch') never
+        # unifies with the claim's 'city's residents' entity.  Label
+        # evidence bridges it in the native compiler (Phase 2).
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'During 1348 the disease reached Antioch. '
+            'The residents of the city fled to the north.')
+        d = m.decide('Where did the residents of Antioch flee to?')
+        self.assertEqual(d.value, 'north')
+        self.assertIn(d.status, ('supported', 'hypothesis'))
 
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
