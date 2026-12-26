@@ -116,6 +116,15 @@ class SchemaProse(TestCase):
             self.assertEqual(child.current.display(dict(claim.roles)['actor']).casefold(),
                              'museum',text)
 
+    def test_nominal_phrase_closes_at_clause_delimiters(self):
+        # Pending modifiers never leak across a comma/bracket
+        # boundary into the next nominal's head.
+        lex=Sapiens(learning=False).language.lexicon
+        words=tuple(w for chunk in lex.chunks('as the V&A), London') for w in chunk)
+        parts=lex.parts(words)
+        self.assertEqual([p.word.form for p in parts],['v','london'])
+        self.assertFalse(any(p.word.form=='london' and p.mods for p in parts))
+
     def test_ordinal_survives_as_scoped_identity_constraint(self):
         child = Sapiens(learning=False).read(
             'Gus bought six rolls. He gave the first roll to his aunt.', source='story')

@@ -604,6 +604,16 @@ class Lexicon:
         owner=None
         fresh=det=False
         for i,t in enumerate(words):
+            if t.has('comma'):
+                # A clause delimiter closes the current nominal
+                # phrase: pending modifiers belong to a completed
+                # nominal, never to the head on the far side of
+                # the boundary ("V&A), London" must not mint one
+                # merged nominal from both sides).
+                if mods:
+                    out.append(Part(mods[-1],tuple(mods[:-1]),owner,fresh,det))
+                mods=[];owner=None;fresh=det=False
+                continue
             standalone_ref=(t.has('person_ref','object_ref','subject_ref','singular_ref','plural_ref') and
                             (i+1==len(words) or words[i+1].known or words[i+1].inflected or
                              words[i+1].has('aux','cop','modal')))
@@ -861,7 +871,22 @@ class Lexicon:
             segments=[]
             role=firstrole
             chunk=[]
+            # Comma-delimited inserts close the current after-head
+            # segment: a nominal on the far side of a clause
+            # delimiter is a separate segment, never merged into
+            # the governed nominal by modifier leakage.
+            _after_boundary=set()
+            _pending=False
+            for _w in words:
+                if _w.has('comma','quote'):
+                    _pending=True;continue
+                if _pending:
+                    _ri=positions.get(id(_w))
+                    if _ri is not None:_after_boundary.add(_ri)
+                    _pending=False
             for k,w in enumerate(after):
+                if (root+1+k) in _after_boundary and chunk:
+                    segments.append((role,chunk));chunk=[]
                 if w.has('unknown_location'):
                     roles.append(('location',Part(w)))
                     continue
