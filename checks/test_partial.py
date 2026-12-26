@@ -262,6 +262,26 @@ class SoftPlans(TestCase):
             'began in England in the mid-18th century.')
         self.assertIsNone(m2.decide('When did the movement begin?').value)
 
+    def test_modal_question_answers_hypothetical_claim(self):
+        # A modal statement is witnessed as a hypothetical frame;
+        # a modal question about it executes through the
+        # frame+phase reading and answers as a hypothesis.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('Protests may serve as propaganda.')
+        d = m.decide('What may protests serve as?')
+        self.assertEqual(d.value, 'propaganda')
+        self.assertIn(d.status, ('supported', 'hypothesis'))
+
+    def test_reported_embedded_question_route(self):
+        # A reporting matrix in the question does not consume
+        # the wh-phrase: the embedded predicate compiles with
+        # its own subject and the wh slot.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('Protests may serve as propaganda.')
+        d = m.decide('Bedau notes that protests may serve as what purpose?')
+        self.assertEqual(d.value, 'propaganda')
+        self.assertIn(d.status, ('supported', 'hypothesis'))
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

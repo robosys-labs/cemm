@@ -2735,6 +2735,35 @@ class Compiler:
                                       or len(_t)==5 and _t[0]=='boundary_state'
                                       and _t[1]=='location'
                                       for _t in _r.plan.constraints)]+_synth
+        # Modal questions (``What may protests serve as?``) ask
+        # inside a hypothetical scope: witnessed modal claims
+        # are hypothetical frames, invisible to plain event
+        # terms.  Emit execution-gated frame+phase variants of
+        # modal-question plans, as with enclosed locations.
+        if _lang and any(w.has('modal')
+                         for chunk in _lang.lexicon.chunks(q) for w in chunk):
+            _extra=[]
+            for _r in list(_reqs):
+                _ev=[_t for _t in _r.plan.constraints
+                     if len(_t)==3 and _t[0]=='event']
+                if len(_ev)!=1:continue
+                _evar,_op=_ev[0][1],_ev[0][2]
+                _cons=[]
+                for _t in _r.plan.constraints:
+                    if _t is _ev[0]:
+                        _cons.append(('frame',_evar,_op))
+                        _cons.append(('phase',_evar,'hypothetical'))
+                    elif len(_t)==4 and _t[0] in ('role','participant') and _t[1]==_evar:
+                        _cons.append(('frame_role',_t[1],_t[2],_t[3]))
+                    else:
+                        _cons.append(_t)
+                _vp=QueryPlan(_r.plan.select,tuple(_cons),
+                              aggregation=_r.plan.aggregation,
+                              answer_shape=_r.plan.answer_shape,
+                              soft=_r.plan.soft)
+                if self.v.k.solve(_vp):
+                    _extra.append(replace(_r,plan=_vp,meaning=None))
+            _reqs=_reqs+_extra
         yield from _reqs
 
     def _compile_stream(self,q):
@@ -2851,6 +2880,42 @@ class Compiler:
         for roles,slot,src in self.v.knowledge.parse(q,True):
             op=roles.pop('op')
             yield from self.expand_event(self.lex(op),roles,slot,lesson=src)
+        # Embedded complement route: a reporting/attitude matrix
+        # clause (``Bedau notes that protests may serve as what
+        # purpose?``) must not consume the wh-phrase for the
+        # matrix predicate.  When a complementizer token follows
+        # a verb-evidenced matrix token and an embedded verb
+        # governs the wh-phrase, compile the embedded clause
+        # with its own subject span and the wh slot.
+        if self.v.language:
+            from .grounding import tokenize as _tok
+            _toks=_tok(self.v.language,q)
+            _ci=next((i for i,w in enumerate(_toks)
+                      if i>=2 and w.has('relative','defining')
+                      and any(x.has('form:completed','form:ongoing')
+                              or x.inflected
+                              or (x.known and x.has(
+                                  'predicates','verb_like','motion','travel',
+                                  'own_state','give','take','say',
+                                  'communication','attitude','belief','report'))
+                              for x in _toks[:i])),None)
+            if _ci is not None:
+                _emb=next((j for j in range(_ci+1,len(_toks))
+                           if _toks[j].has('form:completed','form:ongoing')
+                           or (_toks[j].known and _toks[j].has(
+                               'predicates','verb_like','motion','travel',
+                               'own_state','give','take','say',
+                               'communication'))
+                           if not _toks[j].has('aux','cop','modal','drop')),None)
+                _wh=next((k for k in range((_emb or 0)+1,len(_toks))
+                          if _toks[k].has('interrogative')),None)
+                if _emb is not None and _wh is not None:
+                    _subj=[w.form for w in _toks[_ci+1:_emb]
+                           if not w.has('aux','modal','drop','comma')]
+                    _roles={}
+                    if _subj:_roles['actor']=' '.join(_subj)
+                    yield from self.expand_event(
+                        self.lex(_toks[_emb].form),_roles,'item')
         from .semantics import inverse,plans
         requests=tuple(inverse(self.v,q))
         if requests:
