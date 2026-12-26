@@ -154,6 +154,23 @@ class SchemaProse(TestCase):
         self.assertTrue(actors)
         self.assertTrue(all(a=='museum' for a in actors),actors)
 
+    def test_unseen_predicate_not_in_subject(self):
+        # An unseen predicate between a complete subject nominal
+        # and its governed complement is not part of the subject:
+        # the nominal before it carries the actor port.
+        child=Sapiens(learning=False).read(
+            'The ring consists of filaments arranged in rows.',source='story')
+        actors=[child.current.display(dict(c.roles).get('actor','')).casefold()
+                for c in child.current.claims if c.op=='arrange']
+        self.assertTrue(actors)
+        self.assertTrue(all(a=='ring' for a in actors),actors)
+        child=Sapiens(learning=False).read(
+            'Filaments about 5 nanometers across work.',source='story')
+        actors=[child.current.display(dict(c.roles).get('actor','')).casefold()
+                for c in child.current.claims if c.op=='work']
+        self.assertTrue(actors)
+        self.assertTrue(all(a=='filaments' for a in actors),actors)
+
     def test_ordinal_survives_as_scoped_identity_constraint(self):
         child = Sapiens(learning=False).read(
             'Gus bought six rolls. He gave the first roll to his aunt.', source='story')

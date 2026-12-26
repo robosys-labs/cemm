@@ -866,6 +866,45 @@ class Lexicon:
                         _trimmed=subject_span[:_pred]
                         if _trimmed and self.parts(_trimmed):
                             subject_span=_trimmed
+                    else:
+                        # An unseen predicate between a complete
+                        # nominal and its governed complement is
+                        # tagless: no class, inflection, or role
+                        # evidence, directly after a part whose head
+                        # is nominally evidenced ("it consists of",
+                        # "the ring consists of").  The subject is
+                        # the nominal before it; unknown compound
+                        # heads stay, because their preceding part
+                        # carries no nominal evidence.
+                        for _i in range(1,len(subject_span)):
+                            _t=subject_span[_i]
+                            if (_t.tags or _t.known or _t.inflected
+                                    or _t.proper or _t.role()
+                                    or _t.has('number','color','attribute',
+                                              'comparative','drop','definite',
+                                              'indefinite','aux','cop','modal',
+                                              'quantifier','time_hint')):
+                                continue
+                            _pre=self.parts(subject_span[:_i])
+                            if not _pre:continue
+                            _hw=_pre[-1].word
+                            if _hw.has('attribute','color','number',
+                                       'comparative','quantifier'):
+                                continue
+                            if not (self.noun(_hw) or _hw.proper):
+                                continue
+                            # The candidate must govern what
+                            # follows: the next pre-head token
+                            # carries a grammatical role or opens
+                            # a measured/determined complement.
+                            _bpos={id(x):j for j,x in enumerate(before)}
+                            _bj=_bpos.get(id(_t),-1)
+                            _next=before[_bj+1] if 0<=_bj+1<len(before) else None
+                            if _next is None or not (_next.role()
+                                    or _next.has('number','definite','indefinite')):
+                                continue
+                            subject_span=subject_span[:_i]
+                            break
                 sub=self.parts(subject_span)
                 if sub:
                     roles.append(('subject',sub[-1]))

@@ -68,5 +68,9 @@
   {"text": "The museum (London) houses a collection of objects.",
    "expect": [{"op": "houses", "role": "actor", "label": "museum"}]},
   {"text": "The museum that houses objects is large.",
-   "expect": [{"op": "be", "role": "actor", "label": "museum"}]}
+   "expect": [{"op": "be", "role": "actor", "label": "museum"}]},
+  {"text": "The ring consists of filaments arranged in rows.",
+   "expect": [{"op": "arrange", "role": "actor", "label": "ring"}]},
+  {"text": "Filaments about 5 nanometers across work.",
+   "expect": [{"op": "work", "role": "actor", "label": "filaments"}]}
 ]
