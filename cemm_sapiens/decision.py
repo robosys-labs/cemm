@@ -580,6 +580,22 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
     proofs=tuple((x.value,tuple((e.source,e.channel,e.detail) for e in x.evidence)) for x in (*pos,*neg))
     probs=tuple(vals.items())
     alternatives=tuple(vals) if not req.polar else ()
+    # Defeasible surfacing rule (shared by both value branches
+    # below): a row's soft coverage surfaces its value as a
+    # hypothesis iff no term is violated and every unknown term is
+    # a participant-role label (descriptor restrictions with no
+    # evidence still block -- they identify the referent, so
+    # unevidenced is unsupported, not degraded).
+    def _soft_ok_row(x):
+        cov=getattr(x,'coverage',())
+        if not cov:return False
+        for _t,_s in cov:
+            if _s=='violated':return False
+            if _s=='unknown' and len(_t)==5 and _t[1]=='label_role' \
+                    and _t[3] not in ('actor','item','to','location',
+                                      'origin','instrument','companion'):
+                return False
+        return True
     disputed=bool(conflicts or req.polar and pos and neg)
     if disputed:status,val='disputed',None
     elif projected_partial:
@@ -619,12 +635,7 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
         if value_stable.get(head,0.) and not rival_warrant:
             status,val='supported',head
         elif ((value_complete.get(head,0.)
-               or any(getattr(x,'coverage',())
-                      and all(_s=='satisfied'
-                              or (_s=='unknown' and len(_t)==5 and _t[1]=='label_role'
-                                  and _t[3] in ('actor','item','to','location',
-                                                'origin','instrument','companion'))
-                              for _t,_s in x.coverage)
+               or any(_soft_ok_row(x)
                       for x in pos if rendered.get(id(x))==head)) and
               (value_complete.get(head,0.)>value_complete.get(ranked[1][0],0.) or
                mass>ranked[1][1])):
@@ -632,22 +643,6 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
         else:status,val='unresolved',None
     elif vals:
         val=next(iter(vals))
-        # Defeasible coverage: a unique executable value whose soft
-        # terms are merely unknown (never violated) surfaces as a
-        # hypothesis instead of being erased to unresolved/None.
-        # Descriptor restrictions (shade/attribute roles) with no
-        # evidence at all still block surfacing: they identify the
-        # referent, so unevidenced is unsupported, not degraded.
-        def _soft_ok_row(x):
-            cov=getattr(x,'coverage',())
-            if not cov:return False
-            for _t,_s in cov:
-                if _s=='violated':return False
-                if _s=='unknown' and len(_t)==5 and _t[1]=='label_role' \
-                        and _t[3] not in ('actor','item','to','location',
-                                          'origin','instrument','companion'):
-                    return False
-            return True
         _soft_ok=any(_soft_ok_row(x) for x in pos if rendered.get(id(x))==val)
         if value_stable.get(val,0.):status='supported'
         elif value_complete.get(val,0.) or _soft_ok:status='hypothesis'

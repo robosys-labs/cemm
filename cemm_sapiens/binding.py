@@ -149,8 +149,18 @@ def focal(view,actor,*,subject=False,plural=False):
             tags=view.language.lexicon.word(head)
             person=bool(tags.has('person','person_ref') or entity and 'person' in entity.types or
                         view.language.lexicon.proper_surface(label) and not tags.has('animate','thing','food','container','place'))
+            # A lexical place/thing head (curriculum class) overrides
+            # the proper-actor person typing: organizations and
+            # locations named properly are not human referents.
+            if tags.has('thing','place','container','food'):
+                person=False
             if port=='item' and view._has(c.op,'cop','naming','attitude'):continue
-            multiple=ident in view.k.collections or len(view.language.lexicon.variants(head))>1
+            # Plurality is a property of this mention surface, not of
+            # the head's paradigm: a singular instance whose head
+            # merely *has* a plural variant is still singular here.
+            multiple=ident in view.k.collections or (
+                view.language.lexicon.singular_word(head)!=head
+                and len(view.language.lexicon.variants(head))>1)
             if entity and 'partitive' in entity.types:multiple=False
             if subject and port not in ('actor','item'):continue
             recipient=fields.get('to') if view._has(c.op,'give','pass','transfer') else None
@@ -184,7 +194,14 @@ def focal(view,actor,*,subject=False,plural=False):
             person=bool(tags.has('person','person_ref') or entity and 'person' in entity.types or
                         view.language.lexicon.proper_surface(label) and not tags.has(
                             'animate','thing','food','container','place'))
-            multiple=ident in view.k.collections or len(view.language.lexicon.variants(head))>1
+            if tags.has('thing','place','container','food'):
+                person=False
+            # Plurality is a property of this mention surface, not of
+            # the head's paradigm: a singular instance whose head
+            # merely *has* a plural variant is still singular here.
+            multiple=ident in view.k.collections or (
+                view.language.lexicon.singular_word(head)!=head
+                and len(view.language.lexicon.variants(head))>1)
             if entity and 'partitive' in entity.types:multiple=False
             rows.append(Focus(ident,c.uid,giver,port,base+rank,person,multiple,True,
                               None,c.confidence))

@@ -125,6 +125,16 @@ class ChatTests(TestCase):
         if turn['status'] == 'tentative':
             self.assertNotEqual(turn['status'], 'supported')
 
+    def test_native_hypothesis_reaches_chat_without_tentative_fallback(self):
+        # A defeasible native hypothesis (label-evidence bridge) is
+        # presented at its own warrant tier -- the chat layer must
+        # not downgrade it to tentative or re-guess over it.
+        self.send('talk', text='During 1348 the disease reached Antioch. '
+                               'The residents of the city fled to the north.')
+        turn = self.send('ask', text='Where did the residents of Antioch flee to?')
+        self.assertEqual(turn['value'], 'north')
+        self.assertIn(turn['status'], ('supported', 'hypothesis'))
+
     def test_ask_is_not_a_story_write(self):
         self.send('ask',text='Where is Obi?')
         self.assertEqual(self.chat.state()['revision'],0)

@@ -25,5 +25,15 @@
   {"text": "Omar planted six tulip bulbs in the garden. The rabbits ate two of the sprouted tulips.",
    "expect": [{"op": "plant", "role": "actor", "label": "Omar"},
               {"op": "eat", "role": "actor", "label": "rabbits"},
-              {"op": "eat", "role": "item", "label": "tulips"}]}
+              {"op": "eat", "role": "item", "label": "tulips"}]},
+  {"text": "The museum houses a collection of over four million objects. It was founded in 1852.",
+   "expect": [{"op": "found", "role": "actor", "label": "museum"}]},
+  {"text": "The Victoria and Albert Museum is in London. It was founded in 1852.",
+   "expect": [{"op": "found", "role": "actor", "label": "museum"}]},
+  {"text": "The two-tentacled cydippid Lampea feeds on salps.",
+   "expect": [{"op": "feed", "role": "actor", "label": "Lampea"},
+              {"op": "feed", "role": "item", "label": "salps"}]},
+  {"text": "Mia put a cup on the desk. She washed it.",
+   "expect": [{"op": "wash", "role": "actor", "label": "Mia"},
+              {"op": "wash", "role": "item", "label": "cup"}]}
 ]
