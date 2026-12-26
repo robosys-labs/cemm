@@ -1326,6 +1326,7 @@ class AcquiredLanguageMemory:
         if tense:common['_tense']=tense
         if aspects:common['_aspect']=' '.join(aspects)
         values={}; definite=set(); proper_roles=set(); fresh_roles=set()
+        _item_measured=False
         _part_desc={}
         partitive=None
         for role,part in frame.roles:
@@ -1353,7 +1354,20 @@ class AcquiredLanguageMemory:
             if (native=='location' and
                     (part.word.has('number','time','time_hint') or
                      any(mod.has('number','time','time_hint') for mod in part.mods))):
-                native='time'
+                # A measured concrete nominal (a numeral-plus-scale
+                # phrase over a thing head) is the item its amount
+                # measures, not a temporal setting: when the item
+                # port already holds an unmeasured nominal (``a
+                # collection of ...``), that nominal becomes the
+                # measured head's modifier instead of displacing it.
+                if (values.get('item') and not _item_measured
+                        and not part.word.has('number','time','time_hint')
+                        and any(mod.has('number') for mod in part.mods)
+                        and part.word.has('thing','noun_like','food','substance')):
+                    values['item/modifier']=values.pop('item')
+                    native='item'
+                else:
+                    native='time'
             # (No place-object remapping here: whether a motion verb's
             # place object is a goal or a theme is a lexical-semantic
             # distinction that must come from declared constructions
@@ -1418,17 +1432,32 @@ class AcquiredLanguageMemory:
             # Descriptors are explicit native roles, not silently embedded in
             # an entity name.  This lets the situation graph learn and query
             # them without a source-code colour or adjective list.
+            _nums=[]
             for mod in part.mods:
                 if mod.has('color'):
                     common['shade']=mod.form
                     common['_shade_role']=native
                     _part_desc.setdefault(value,{})['shade']=mod.form
                 elif mod.has('number'):
-                    common['amount']=mod.form
-                    _part_desc.setdefault(value,{})['amount']=mod.form
+                    _nums.append(mod.form)
                 elif mod.has('attribute'):
                     common[native+'_attribute']=mod.form
                     _part_desc.setdefault(value,{})['attribute']=mod.form
+            if _nums:
+                # A numeral and its scale compose one amount
+                # (``four`` + ``million``); neither token alone is
+                # the measured quantity, so last-modifier-wins
+                # would silently drop the numeral.  A number-tagged
+                # token that no scalar reading can decode (a
+                # comparative quantity word) is not part of the
+                # amount surface; the decodable tokens are.
+                _amount=' '.join(_nums)
+                if len(_nums)>1 and self.scalar(_amount) is None:
+                    _dec=[_t for _t in _nums if self.scalar(_t) is not None]
+                    if _dec:_amount=' '.join(_dec)
+                common['amount']=_amount
+                _part_desc.setdefault(value,{})['amount']=_amount
+                if native=='item':_item_measured=True
         # A fronted demonstrative time segment (``That evening, …``)
         # is the event's time even though it precedes the subject.
         _front=frame.tokens[:head_index]

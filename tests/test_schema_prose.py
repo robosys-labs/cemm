@@ -76,6 +76,20 @@ class SchemaProse(TestCase):
         self.assertEqual(decision.probabilities,
                          ((6,.875),(4,.125)))
 
+    def test_composed_scale_amount_and_measured_head(self):
+        # A numeral plus its scale compose one amount, and a measured
+        # concrete nominal after an unmeasured item nominal becomes
+        # the item its amount measures (the unmeasured nominal is
+        # retained as its modifier), instead of the measured head
+        # being remapped to a time port with the scale alone as amount.
+        child=Sapiens(learning=False).read(
+            'The museum houses a collection of over four million objects.',
+            source='story')
+        claim=next(c for c in child.current.claims if c.op=='houses')
+        roles=dict(claim.roles)
+        self.assertEqual(child.current.display(roles['item']),'objects')
+        self.assertEqual(child.current.display(roles['amount']),'4000000')
+
     def test_ordinal_survives_as_scoped_identity_constraint(self):
         child = Sapiens(learning=False).read(
             'Gus bought six rolls. He gave the first roll to his aunt.', source='story')

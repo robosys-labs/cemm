@@ -43,5 +43,14 @@
               {"op": "feed", "role": "item", "label": "salps"}]},
   {"text": "Lampea, a two-tentacled cydippid, feeds entirely on salps.",
    "expect": [{"op": "feed", "role": "actor", "label": "Lampea"},
-              {"op": "feed", "role": "item", "label": "salps"}]}
+              {"op": "feed", "role": "item", "label": "salps"}]},
+  {"text": "The museum houses a collection of over four million objects.",
+   "expect": [{"op": "houses", "role": "item", "label": "objects"},
+              {"op": "houses", "role": "amount", "label": "4000000"}]},
+  {"text": "Ada bought three million books.",
+   "expect": [{"op": "buy", "role": "item", "label": "books"},
+              {"op": "buy", "role": "amount", "label": "3000000"}]},
+  {"text": "Mia cut a rope 5 meters long.",
+   "expect": [{"op": "cut", "role": "item", "label": "rope"},
+              {"op": "cut", "role": "amount", "label": "5"}]}
 ]
