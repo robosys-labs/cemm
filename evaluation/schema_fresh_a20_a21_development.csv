@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Red Cloth,True,actor,Who measured the red cloth?,Tola,pass,supported,Tola,native,[],"[['Tola', 1.0]]",True
+Red Cloth,True,stopped,What did Tola stop measuring?,red cloth/a red cloth/cloth/the cloth,pass,supported,cloth,native,[],"[['cloth', 0.9954961480972891], ['measuring', 0.002701207503693886]]",True
+Red Cloth,True,aspect,What did Tola begin cutting?,red cloth/a red cloth/cloth/the cloth,pass,supported,cloth,native,[],"[['cloth', 0.9954961480972891], ['cutting it', 0.0016450588293060872]]",True
+Red Cloth,True,time,When did Tola begin cutting the cloth?,lunch/at lunch,pass,supported,lunch,native,[],"[['lunch', 0.9954961480972891]]",True
+Red Cloth,True,final,Where was the cloth at the end?,basket/a basket/inside a basket,pass,supported,basket,native,[],"[['basket', 1.0]]",True
+Breakfast Cook,True,actor,Who began washing the blue cup?,breakfast cook/the breakfast cook/cook/the cook,pass,supported,breakfast cook,native,[],"[['breakfast cook', 0.9975273768433651], ['began', 0.0018544673674760806]]",True
+Breakfast Cook,True,aspect,What did the breakfast cook begin washing?,blue cup/a blue cup/cup/the cup,pass,supported,cup,native,[],"[['cup', 0.9975273768433651]]",True
+Breakfast Cook,True,time,When did the breakfast cook begin washing the cup?,lunch/after lunch,pass,supported,after lunch,native,[],"[['after lunch', 0.9975273768433651]]",True
+Breakfast Cook,True,time,When did the breakfast cook stop washing the cup?,dinner/before dinner,pass,supported,before dinner,native,[],"[['before dinner', 0.9950608675520054]]",True
+Breakfast Cook,True,final,Where was the cup at the end?,cabinet/a cabinet/inside a cabinet,pass,supported,cabinet,native,[],"[['cabinet', 0.8996324353165485]]",True
+Station Chest,True,origin,Where did Amaka move the chest from?,hotel/the hotel,pass,supported,hotel,native,[],"[['hotel', 1.0], ['narrow yard', 0.5], ['station', 0.5]]",True
+Station Chest,True,waypoint,Where did Amaka move the chest across?,narrow yard/a narrow yard/yard/the yard,pass,supported,narrow yard,native,[],"[['narrow yard', 1.0], ['station', 0.5], ['locked gate', 0.16666666666666666], ['over stone bridge', 0.16666666666666666]]",True
+Station Chest,True,waypoint,Where did Amaka move the chest through?,locked gate/a locked gate/gate/the gate,pass,supported,locked gate,native,[],"[['locked gate', 1.0], ['narrow yard', 0.5], ['station', 0.5], ['over stone bridge', 0.16666666666666666]]",True
+Station Chest,True,waypoint,Where did Amaka move the chest over?,stone bridge/a stone bridge/over a stone bridge/bridge/the bridge,pass,supported,over stone bridge,native,[],"[['over stone bridge', 1.0], ['narrow yard', 0.5], ['station', 0.5], ['locked gate', 0.16666666666666666]]",True
+Station Chest,True,final,Where was the chest at the end?,school/the school,pass,supported,school,native,[],"[['narrow yard', 0.2], ['school', 1.0]]",True
+Wet Towel,True,cause,Why did the towel become wet?,rain soaked a cotton towel/rain soaked the towel/rain soaked towel,pass,supported,Rain soaked a cotton towel,native,[],"[['Rain soaked a cotton towel', 1.0]]",True
+Wet Towel,True,result,What did the towel become after rain soaked it?,wet,pass,supported,wet,native,[],"[['wet', 1.0]]",True
+Wet Towel,True,cause,Why did Kira stop folding the towel?,towel became wet/the towel became wet/it became wet,pass,supported,it became wet,native,[],"[['it became wet', 0.49550629043826994]]",True
+Wet Towel,True,aspect,What did Kira begin drying?,cotton towel/a cotton towel/towel/the towel,pass,supported,towel,native,[],"[['towel', 0.9954961480972891], ['drying it', 0.0016450588293060872]]",True
+Wet Towel,True,final,Where was the towel at the end?,chair/a chair/on a chair,pass,supported,chair,native,[],"[['chair', 1.0]]",True
+Honey Jar,True,nominal,Who bought a large jar of honey?,Ada,pass,supported,Ada,native,[],"[['Ada', 1.0]]",True
+Honey Jar,True,complement,What was Ada's jar of?,honey,pass,supported,honey,native,[],"[['honey', 1.0]]",True
+Honey Jar,True,beneficiary,Who was the prize for?,Ada's niece/niece,pass,supported,ada's niece,native,[],"[[""ada's niece"", 0.01098694263059318]]",True
+Honey Jar,True,property,What size was the jar?,large,pass,supported,large,native,[],"[['large', 1.0], ['prize', 0.5]]",True
+Honey Jar,True,final,Where was the jar at the end?,cupboard/a cupboard/in a cupboard,pass,supported,cupboard,native,[],"[['shop', 0.2], ['cupboard', 1.0]]",True
+Orange Share,True,initial,How many oranges were in the basket at first?,19/nineteen,pass,supported,19,native,[],"[[19, 0.5]]",True
+Orange Share,True,transfer,How many oranges did Efe give Nosa?,11/eleven,pass,supported,11,native,[],"[[11, 1.0]]",True
+Orange Share,True,container,How many oranges did Nosa put in the box?,6/six,pass,supported,6,native,[],"[[6, 1.0]]",True
+Orange Share,True,return,How many oranges did Nosa return to Efe?,5/five,pass,supported,5,native,[],"[[5, 1.0]]",True
+Orange Share,True,continuity,How many of those oranges remained with Nosa?,6/six,pass,supported,6,native,[],"[[6, 1.0]]",True
+Seven Pupils,True,ordinal,Who was second?,Beka,pass,supported,Beka,native,[],"[['Beka', 0.9974831745273488]]",True
+Seven Pupils,True,ordinal,Who was seventh?,Gora,pass,supported,Gora,native,[],"[['Gora', 0.9974831745273488]]",True
+Seven Pupils,True,coordinate,Which pupils were third and seventh?,Cora and Gora/Gora and Cora,pass,supported,Cora and Gora,native,[],"[['Cora and Gora', 0.9949726834651574]]",True
+Seven Pupils,True,group,Who carried the drums?,Cora and Gora/Gora and Cora,pass,supported,Cora and Gora,native,[],"[['Cora and Gora', 1.0]]",True
+Seven Pupils,True,destination,Where did the third and seventh pupils carry the drums?,field/the field,pass,supported,field,native,[],"[['field', 0.9949726834651574]]",True
+Clinic Box,True,perspective,Who believed that Sola wanted to carry a green box?,Emeka,pass,supported,Emeka,native,[],"[['Emeka', 0.9933398283938175]]",True
+Clinic Box,True,intention,What did Sola want to carry?,green box/a green box/box/the box,pass,supported,box,native,[],"[['box', 0.9955549422957729]]",True
+Clinic Box,True,destination,Where did Sola want to carry the box to?,clinic/the clinic,pass,supported,clinic,native,[],"[['clinic', 0.9955549422957729]]",True
+Clinic Box,True,time,When did Sola begin carrying the box?,dinner/at dinner,pass,supported,dinner,native,[],"[['dinner', 1.0]]",True
+Clinic Box,True,final,Where was the box at the end?,bench/a bench/beside a bench,pass,supported,beside bench,native,[],"[['beside bench', 1.0]]",True

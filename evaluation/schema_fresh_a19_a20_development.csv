@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Morning Parcel,True,actor,Who wrapped the paper parcel?,Fara,pass,supported,Fara,native,[],"[['Fara', 1.0]]",True
+Morning Parcel,True,stopped,What did Fara stop wrapping?,paper parcel/a paper parcel/parcel/the parcel,pass,supported,parcel,native,[],"[['parcel', 0.9954961480972891], ['wrapping', 0.002701207503693886]]",True
+Morning Parcel,True,aspect,What did Fara begin tying?,paper parcel/a paper parcel/parcel/the parcel,pass,supported,parcel,native,[],"[['parcel', 0.9954961480972891], ['tying it', 0.0016450588293060872]]",True
+Morning Parcel,True,time,When did Fara begin tying the parcel?,breakfast/at breakfast,pass,supported,breakfast,native,[],"[['breakfast', 0.9954961480972891]]",True
+Morning Parcel,True,final,Where was the parcel at the end?,blue box/a blue box/inside a blue box/box/the box,pass,supported,blue box,native,[],"[['box', 0.2], ['blue box', 1.0]]",True
+Farm Route,True,origin,Where did Jide carry the drum from?,school/the school,pass,supported,school,native,[],"[['school', 1.0], ['wet field', 0.5], ['farm', 0.5]]",True
+Farm Route,True,waypoint,Where did Jide carry the drum across?,wet field/a wet field/field/the field,pass,supported,wet field,native,[],"[['wet field', 1.0], ['farm', 0.5], ['covered gate', 0.16666666666666666], ['over wooden bridge', 0.16666666666666666]]",True
+Farm Route,True,waypoint,Where did Jide carry the drum through?,covered gate/a covered gate/gate/the gate,pass,supported,covered gate,native,[],"[['covered gate', 1.0], ['wet field', 0.5], ['farm', 0.5], ['over wooden bridge', 0.16666666666666666]]",True
+Farm Route,True,waypoint,Where did Jide carry the drum over?,wooden bridge/a wooden bridge/over a wooden bridge/bridge/the bridge,pass,supported,over wooden bridge,native,[],"[['over wooden bridge', 1.0], ['wet field', 0.5], ['farm', 0.5], ['covered gate', 0.16666666666666666]]",True
+Farm Route,True,final,Where was the drum at the end?,house/the house,pass,supported,house,native,[],"[['wet field', 0.2], ['house', 1.0]]",True
+Warm Plate,True,cause,Why did the plate become warm?,hot lamp heated a metal plate/a hot lamp heated the metal plate/lamp heated plate,pass,supported,A hot lamp heated a metal plate,native,[],"[['A hot lamp heated a metal plate', 1.0]]",True
+Warm Plate,True,result,What did the plate become after the lamp heated it?,warm,pass,supported,warm,native,[],"[['warm', 1.0]]",True
+Warm Plate,True,cause,Why did Dara stop heating the plate?,plate became warm/the plate became warm,pass,supported,the plate became warm,native,[],"[['the plate became warm', 0.989851067444414]]",True
+Warm Plate,True,aspect,What did Dara begin polishing?,metal plate/a metal plate/plate/the plate,pass,hypothesis,plate,native,[],"[['plate', 0.5932091352530412], ['lamp', 0.1977363784176804], ['polishing it', 0.0016468920563796684]]",False
+Warm Plate,True,final,Where was the plate at the end?,shelf/a shelf/on a shelf,pass,supported,shelf,native,[],"[['shelf', 1.0]]",True
+Pear Basket,True,nominal,Who bought a small basket of pears?,Nia,pass,supported,Nia,native,[],"[['Nia', 1.0]]",True
+Pear Basket,True,complement,What was Nia's basket of?,pears,pass,supported,pears,native,[],"[['pears', 1.0]]",True
+Pear Basket,True,beneficiary,Who was the gift for?,Nia's aunt/aunt,pass,supported,nia's aunt,native,[],"[[""nia's aunt"", 0.01098694263059318]]",True
+Pear Basket,True,property,What size was the basket?,small,pass,supported,small,native,[],"[['small', 1.0], ['gift', 0.00549347131529659]]",True
+Pear Basket,True,final,Where was the basket at the end?,chair/a chair/beside a chair,pass,supported,beside chair,native,[],"[['market', 0.2], ['beside chair', 1.0]]",True
+Marble Return,True,initial,How many marbles were in the box at first?,17/seventeen,pass,supported,17,native,[],"[[17, 0.5]]",True
+Marble Return,True,transfer,How many marbles did Leke hand to Sade?,9/nine,pass,supported,9,native,[],"[[9, 1.0]]",True
+Marble Return,True,container,How many marbles did Sade put in the bag?,4/four,pass,supported,4,native,[],"[[4, 1.0]]",True
+Marble Return,True,return,How many marbles did Sade give back to Leke?,5/five,pass,supported,5,native,[],"[[5, 1.0]]",True
+Marble Return,True,continuity,How many of those marbles remained with Sade?,4/four,pass,supported,4,native,[],"[[4, 1.0]]",True
+Pupil Row,True,ordinal,Who was first?,Aro,pass,supported,Aro,native,[],"[['Aro', 0.9974831745273488]]",True
+Pupil Row,True,ordinal,Who was sixth?,Fola,pass,supported,Fola,native,[],"[['Fola', 0.9974831745273488]]",True
+Pupil Row,True,coordinate,Which pupils were second and sixth?,Bina and Fola/Fola and Bina,pass,supported,Bina and Fola,native,[],"[['Bina and Fola', 0.9949726834651574]]",True
+Pupil Row,True,group,Who carried the books?,Bina and Fola/Fola and Bina,pass,supported,Fola and Bina,native,[],"[['Fola and Bina', 1.0]]",True
+Pupil Row,True,destination,Where did the second and sixth pupils carry the books?,library/the library,pass,supported,library,native,[],"[['library', 0.9949726834651574]]",True
+Puppy Opinions,True,single,What did Ravi believe the puppy wanted?,milk,pass,supported,milk,native,[],"[['milk', 0.9974040900882422], ['it and wanted bread', 0.0012361587796610805], ['it and wanted milk', 4.1197450811918346e-05]]",True
+Puppy Opinions,True,group,What did Bisi and Cora believe the puppy wanted?,bread,pass,supported,bread,native,[],"[['bread', 0.9974040900882422]]",True
+Puppy Opinions,True,believers,Who believed the puppy wanted bread?,Bisi and Cora/Cora and Bisi,pass,supported,Bisi and Cora,native,[],"[['Bisi and Cora', 0.9974040900882422]]",True
+Puppy Opinions,True,actual,What did the puppy actually drink?,milk,pass,supported,milk,native,[],"[['milk', 1.0]]",True
+Puppy Opinions,True,location,Where did the puppy drink the milk?,gate/the gate/near the gate,pass,supported,near gate,native,[],"[['near gate', 1.0]]",True
+Office Bag,True,perspective,Who believed that Oko wanted to carry a red bag?,Zara,pass,supported,Zara,native,[],"[['Zara', 0.9933398283938175]]",True
+Office Bag,True,intention,What did Oko want to carry?,red bag/a red bag/bag/the bag,pass,supported,bag,native,[],"[['bag', 0.9955549422957729]]",True
+Office Bag,True,destination,Where did Oko want to carry the bag to?,office/the office,pass,supported,office,native,[],"[['office', 0.9955549422957729]]",True
+Office Bag,True,time,When did Oko begin carrying the bag?,lunch/after lunch,pass,supported,after lunch,native,[],"[['after lunch', 0.9969451686028271]]",True
+Office Bag,True,final,Where was the bag at the end?,desk/a desk/under a desk,pass,supported,under desk,native,[],"[['under desk', 1.0]]",True

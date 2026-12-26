@@ -1,0 +1,40 @@
+story|On Saturday, Nina and her brother went to the beach. They built a castle out of sand. A big wave washed it away.
+Where did Nina go?|beach
+Who went with Nina?|brother/her brother/Nina's brother
+What did they build?|castle/sand castle/castle out of sand
+What washed the castle away?|wave/big wave
+story|A brown puppy followed Theo home from school. Theo filled a bowl with water. The puppy drank the water and fell asleep beside the steps.
+Who followed Theo home?|puppy/brown puppy
+What did Theo fill with water?|bowl
+What did the puppy drink?|water
+Where did the puppy fall asleep?|beside steps/steps
+story|It was getting dark. Ruth could not find her shoes. Dad looked under the sofa and found them there. Ruth put them on and ran outside.
+What was Ruth looking for?|shoes/her shoes
+Who found the shoes?|Dad
+Where were the shoes?|under sofa/sofa
+What did Ruth put on?|shoes/her shoes
+story|Jude was hungry, so he made a sandwich. He cut it in half. He gave one half to his sister and ate the other half.
+Why did Jude make a sandwich?|hungry/he was hungry/Jude was hungry
+What did Jude make?|sandwich
+Who got half of the sandwich?|sister/his sister/Jude's sister
+Did Jude eat the whole sandwich?|no
+story|Grace needed a pencil to draw a tree. Finn lent her a pencil. When she finished the picture, she gave the pencil back to Finn.
+What did Grace want to draw?|tree
+What did Finn lend Grace?|pencil
+Who gave the pencil back?|Grace
+Who had the pencil at the end?|Finn
+story|A little mouse lived in a hole behind the cupboard. One night it heard a loud noise. It hid under a blanket until the noise stopped.
+Where did the mouse live?|hole/hole behind cupboard/behind cupboard
+What did the mouse hear?|noise/loud noise
+Where did it hide?|under blanket/blanket
+What made the noise?|?
+story|At the park, Jo left a yellow hat on a bench. Ana picked up the hat and ran after Jo. Ana handed it to Jo at the gate.
+What color was the hat?|yellow
+Where did Jo leave the hat?|bench/on bench
+Who picked up the hat?|Ana
+Who received the hat at the gate?|Jo
+story|The bus was late. Malik waited at the bus stop with his mother. They sang a song while they waited. At last the bus came.
+What was late?|bus
+Where did Malik wait?|bus stop/at bus stop
+Who waited with Malik?|mother/his mother/Malik's mother
+What did they sing?|song

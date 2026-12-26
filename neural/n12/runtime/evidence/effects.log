@@ -1,9 +1,0 @@
-PASS Signed evidence distinguishes all four cases
-PASS Two possible keys hold the event
-PASS Explicit binding transfers only the second key
-PASS Withdrawing that binding restores ambiguity
-PASS Withdrawing ownership evidence leaves key identity unresolved
-PASS Restart preserves the hold
-PASS Historical cut retains original ambiguity
-PASS A disputed competing owner cannot select the other item
-PASS Withdrawing the transfer preserves prior ownership

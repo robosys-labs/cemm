@@ -1,0 +1,80 @@
+Laundry|A gust of wind blew a sock into the garden. Ruby found it under a bush. She washed it and hung it on the line.
+What blew into the garden?|sock
+Who found the sock?|Ruby
+Where did Ruby find the sock?|under a bush/bush
+What did Ruby wash?|sock
+Library|The library was nearly empty when Joel arrived. He chose a book about whales and sat by the window. His sister read a comic.
+What was Joel's book about?|whales
+Where did Joel sit?|window/by the window
+Who read a comic?|his sister/Joel's sister/sister
+What did Joel's sister read?|comic
+Puddle|It rained all night. In the morning Rosa put on her boots. She jumped in a puddle and splashed her brother.
+What did Rosa put on?|boots
+When did Rosa put on her boots?|morning/in the morning
+Who jumped in a puddle?|Rosa
+Who did Rosa splash?|her brother/brother
+Parcel|A parcel came for Dad while he was at work. Kim put the parcel on the bench by the door. Dad opened it after supper.
+Who put the parcel on the bench?|Kim
+Where did Kim put the parcel?|bench/on the bench/bench by the door/on the bench by the door
+Who opened the parcel?|Dad
+What was inside the parcel?|?
+Lantern|The lights went out just as we sat down to eat. Grandpa turned on the lantern and told us a funny story. Soon we were all laughing.
+What did Grandpa turn on?|lantern
+Who turned on the lantern?|Grandpa
+What did Grandpa tell us?|a funny story/story
+Why were we laughing?|Grandpa told a funny story/Grandpa told us a funny story/the funny story
+Stray|A hungry kitten followed Tess home. She gave it some milk in a saucer. It fell asleep beside the stove.
+Who did the kitten follow?|Tess
+What did Tess give the kitten?|milk/some milk
+What fell asleep beside the stove?|kitten
+Where did the kitten fall asleep?|beside the stove/stove
+Market|Sam and Ruth went to the market with their aunt. Ruth bought some pears, but Sam spent his money on a little toy boat.
+Who went to the market with Ruth and her aunt?|Sam
+What did Ruth buy?|pears/some pears
+What did Sam spend his money on?|boat/toy boat/little toy boat
+Where did Ruth go?|market
+Picnic|There were six buns in the basket. The children ate two of them before lunch. Mum kept the rest for the walk home.
+Where were the buns?|basket/in the basket
+How many buns did the children eat?|2/two
+How many buns were left?|4/four
+Who kept the rest?|Mum
+Practice|Dean wanted to play the drum. His baby sister was asleep, so he waited until she woke up. Then he played a song for her.
+What did Dean want to play?|drum
+Who was asleep?|his baby sister/baby sister/sister/Dean's baby sister
+Why did Dean wait?|his baby sister was asleep/his sister was asleep/she was asleep
+What did Dean play for his sister?|song
+Beach|A crab crawled across the sand. Nina picked up a shell and held it to her ear. The crab slipped under a rock.
+What crawled across the sand?|crab
+What did Nina pick up?|shell
+What did Nina hold to her ear?|shell
+Where did the crab go?|under a rock/rock
+Kitchen|The soup was too hot. Dad turned the stove off and poured the soup into a bowl. He left the bowl on the table to cool.
+What did Dad turn off?|stove
+What did Dad pour into the bowl?|soup
+Where did Dad leave the bowl?|on the table/table
+Why did Dad leave the bowl on the table?|to cool/to cool the soup/so the soup could cool
+Pocket|Leo found a shiny coin on the path. He put it in his pocket. At the shop he gave it to the woman behind the counter.
+What did Leo find?|coin/shiny coin
+Where did Leo put the coin?|his pocket/pocket/in his pocket
+Who gave the coin to the woman?|Leo
+What did Leo buy?|?
+Painting|Lily dipped her brush in blue paint. She painted a big fish on a piece of paper. Then she gave the picture to her uncle.
+What did Lily dip in the paint?|brush/her brush
+What did Lily paint?|fish/big fish
+What colour was the paint?|blue
+Who got the picture?|uncle/her uncle/Lily's uncle
+Puppy|“Where is my puppy?” asked Max. “Look behind the curtain,” said Gran. Max pulled the curtain aside and there was the puppy, fast asleep.
+Who asked about the puppy?|Max
+Who told Max where to look?|Gran
+Where was the puppy?|behind the curtain/curtain
+What was the puppy doing?|sleeping/asleep/fast asleep
+Race|Eva ran faster than Jack, but she stopped to tie her shoe. Jack crossed the line first. Eva clapped for him.
+Who ran faster?|Eva
+Why did Eva stop?|to tie her shoe/tie her shoe
+Who crossed the line first?|Jack
+Who did Eva clap for?|Jack
+Garden|A small tree grew beside the gate. Every morning Ivan watered it before school. On Sunday his father helped him build a fence around it.
+What grew beside the gate?|tree/small tree
+What did Ivan water?|tree/small tree
+When did Ivan water the tree?|every morning/morning/before school/every morning before school
+Who helped Ivan build the fence?|father/his father/Ivan's father

@@ -1,0 +1,32 @@
+{
+  "verb_classes": ["EV","V","V1","V2","V3","V4","ZW","ZI","ZE","H","M"],
+  "verb_tags": ["predicates","transfer","acquire","motion","loss","possession","attitude"],
+  "argument_order": ["subject","predicate","object"],
+  "adjacent_objects": ["target","object"],
+  "attach_attribute": "right",
+  "fronted_request": true,
+  "transitions": [
+    ["motion","location",["object","subject"],["location","target"]],
+    ["cop","location",["subject"],["location"]],
+    ["transfer","owner",["object"],["target"]],
+    ["acquire","owner",["object"],["subject"]],
+    ["possession","owner",["object"],["subject"]]
+  ],
+  "preferred_roles": {
+    "object": ["object","subject"],
+    "person": ["subject","target"],
+    "location": ["location","target"]
+  },
+  "projections": {
+    "person": ["subject","target","object","origin","agent","possessor"],
+    "object": ["object","subject","target","instrument","location","attribute","color","purpose"],
+    "color": ["color"],
+    "time": ["time","before","after"],
+    "location": ["location","target","origin"],
+    "number": ["number"],
+    "reason": ["cause","purpose"],
+    "kind": ["attribute","color","object","subject"],
+    "manner": ["instrument","attribute","purpose"],
+    "owner": ["possessor","subject","target"]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "revision": 1,
+  "teaching": [
+    "A person's birthday is the birthday that person is having.",
+    "Someone who came to a party attended it; the host also attended it.",
+    "To prepare for an event is to do the relevant actions before it.",
+    "Because introduces a reason.",
+    "What follows promise to is the promised action.",
+    "Words following say or tell are reported content.",
+    "With introduces companions; family includes parents and siblings.",
+    "And joins requirements; every joined requirement must be supported.",
+    "A negative alternative is selected only when the positive alternatives are supported and it is not.",
+    "Different inflections can express the same event or property."
+  ],
+  "schemas": [
+    {
+      "name": "move-to-location",
+      "operators": ["put"],
+      "roles": ["subject", "object", "location"],
+      "effects": [["location", "object", "location"]]
+    },
+    {
+      "name": "move-to-target",
+      "operators": ["put"],
+      "roles": ["subject", "object", "target"],
+      "effects": [["location", "object", "target"]]
+    },
+    {
+      "name": "travel-to-location",
+      "operators": ["go"],
+      "roles": ["subject", "location"],
+      "effects": [["location", "subject", "location"]]
+    },
+    {
+      "name": "transfer-owner",
+      "operators": ["give"],
+      "roles": ["subject", "object", "target"],
+      "effects": [["owner", "object", "target"]]
+    },
+    {
+      "name": "acquire-owner",
+      "operators": ["take"],
+      "roles": ["subject", "object"],
+      "effects": [["owner", "object", "subject"]]
+    }
+  ],
+  "relations": [
+    {
+      "relation": "location",
+      "arity": 2,
+      "functional": true,
+      "persistent": true
+    },
+    {
+      "relation": "age",
+      "arity": 2,
+      "functional": true,
+      "persistent": true
+    },
+    {
+      "relation": "duration",
+      "arity": 2,
+      "functional": true,
+      "persistent": false
+    },
+    {
+      "relation": "price",
+      "arity": 2,
+      "functional": true,
+      "persistent": true
+    },
+    {
+      "relation": "number",
+      "arity": 2,
+      "functional": true,
+      "persistent": true
+    },
+    {
+      "relation": "owner",
+      "arity": 2,
+      "functional": false,
+      "persistent": true
+    }
+  ],
+  "stopwords": [
+    "a", "an", "the", "her", "his", "their", "to", "of", "at", "in",
+    "on", "for", "was", "were", "is", "does", "did", "do", "this", "that",
+    "she", "he", "they", "it", "them", "with", "from", "as", "well"
+  ],
+  "forms": {
+    "friends": "friend", "brothers": "brother", "sisters": "sister",
+    "parents": "parent", "cars": "car", "people": "person",
+    "trees": "tree", "flowers": "flower", "animals": "animal",
+    "went": "go", "came": "come", "made": "make", "hung": "hang",
+    "brought": "bring", "got": "get", "liked": "like", "likes": "like",
+    "loved": "love", "loves": "love", "enjoyed": "enjoy", "promised": "promise",
+    "collected": "collect", "mailed": "mail", "missed": "miss",
+    "walking": "walk", "fishing": "fish", "cooking": "cook", "swimming": "swim",
+    "moved": "move", "moving": "move", "escaped": "escape", "escaping": "escape",
+    "having": "have", "had": "have", "visited": "visit", "lived": "live",
+    "said": "say", "told": "tell", "asked": "ask", "opened": "open",
+    "helped": "help", "called": "call", "calls": "call",
+    "smiled": "smile", "raised": "raise", "giving": "give", "gave": "give",
+    "snored": "snore", "clanked": "clank",
+    "played": "play", "shared": "share", "using": "use",
+    "practiced": "practice", "practicing": "practice",
+    "climbed": "climb", "climbs": "climb", "sitting": "sit",
+    "chose": "choose", "chosen": "choose", "lived": "live",
+    "tipping": "tip", "tipped": "tip", "covering": "cover"
+  },
+  "equivalence": [
+    ["go", "visit", "travel"], ["put", "place", "move"], ["leave", "escape"],
+    ["take", "get", "acquire"], ["like", "enjoy", "love"], ["father", "dad"],
+    ["mother", "mom"], ["attend", "come"], ["say", "tell"],
+    ["vacation", "summer"], ["present", "gift"], ["many", "lots"],
+    ["quit", "stop", "give up"]
+  ],
+  "taxonomy": {
+    "family": ["family", "father", "dad", "mother", "mom", "parent", "brother", "sister"],
+    "body_part": ["foot", "feet", "paw", "paws", "toe", "toes", "leg", "legs"],
+    "body_covering": ["fur", "feather", "feathers"],
+    "temperature": ["cold", "icy", "warm"]
+  },
+  "cues": {
+    "interrogative": ["who", "what", "where", "when", "why", "how", "many"],
+    "negative": ["not", "didn't", "didnt", "never", "no", "cannot", "can't", "cant"],
+    "causal_question": ["why"],
+    "causal_connector": ["because", "therefore", "since", "so"],
+    "quantity_question": ["many"],
+    "manner_question": ["how"],
+    "promise": ["promise", "promised"],
+    "reporting": ["say", "said", "tell", "told"],
+    "companion": ["with", "together"],
+    "naming_question": ["name"],
+    "naming_marker": ["name", "named", "called", "call"],
+    "hypothetical": ["thought", "planned", "maybe", "might", "wanted", "about"],
+    "temporal_after": ["after", "when"],
+    "temporal_before": ["before"],
+    "temporal_begin": ["beginning", "first"],
+    "temporal_end": ["end", "finally", "last"],
+    "conjunction": ["and"]
+  },
+  "ordinals": {"first": 0, "second": 1, "third": 2, "fourth": 3}
+}

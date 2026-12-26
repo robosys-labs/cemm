@@ -1,0 +1,1173 @@
+{
+  "version": "1.5.0a20",
+  "panel": "schema_fresh_a17.txt",
+  "panel_sha256": "90d987bef0117fa473a0d65216d49b78b178f7aa3c050c160e803ce3f64ac7f2",
+  "summary": {
+    "pass": 40,
+    "miss": 0,
+    "wrong": 0
+  },
+  "complete": 8,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Garden Board",
+      "tags": [
+        "causative",
+        "host",
+        "relational",
+        "evidence",
+        "and",
+        "endpoint",
+        "continuity"
+      ],
+      "text": "At dawn, Amara laid a board across a puddle. She stood on the board and held a basket. When the board tipped, Amara jumped off. Afterward she put the basket beside the fence.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "Where was the board at dawn?",
+          "keys": [
+            "puddle",
+            "the puddle",
+            "across the puddle"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "puddle",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "puddle",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "relation"
+          ],
+          "question": "Where did Amara stand?",
+          "keys": [
+            "board",
+            "the board",
+            "on the board"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "board",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "board",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "patient"
+          ],
+          "question": "What did Amara hold?",
+          "keys": [
+            "basket",
+            "a basket",
+            "the basket"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "basket",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "basket",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "What made Amara jump off?",
+          "keys": [
+            "board tipped",
+            "the board tipped"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "board tipped",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "board tipped",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the basket at the end?",
+          "keys": [
+            "fence",
+            "the fence",
+            "beside the fence"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside fence",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside fence",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Attic Lantern",
+      "tags": [
+        "perspective",
+        "content",
+        "nominal",
+        "property",
+        "and",
+        "reality"
+      ],
+      "text": "Rosa believed the lantern was inside the blue trunk. The lantern was actually on the attic shelf. Rosa began dusting the trunk before lunch.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "belief"
+          ],
+          "question": "Where did Rosa believe the lantern was?",
+          "keys": [
+            "blue trunk",
+            "the blue trunk",
+            "inside the blue trunk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "blue trunk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "blue trunk",
+                0.995060867552005
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "reality"
+          ],
+          "question": "Where was the lantern actually?",
+          "keys": [
+            "attic shelf",
+            "the attic shelf",
+            "on the attic shelf"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "attic shelf",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "attic shelf",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "Who began dusting the trunk?",
+          "keys": [
+            "Rosa"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Rosa",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Rosa",
+                0.9975273768433651
+              ],
+              [
+                "began",
+                0.0016484154377565162
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "content"
+          ],
+          "question": "What did Rosa begin dusting?",
+          "keys": [
+            "trunk",
+            "the trunk",
+            "blue trunk",
+            "the blue trunk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "trunk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "trunk",
+                0.9975273768433651
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Rosa begin dusting the trunk?",
+          "keys": [
+            "lunch",
+            "before lunch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "before lunch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "before lunch",
+                0.9975273768433651
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bakery Route",
+      "tags": [
+        "recursive",
+        "multi-qualifier",
+        "path",
+        "and",
+        "inverse",
+        "endpoints"
+      ],
+      "text": "Dayo carried a box from the harbor across the courtyard through a wooden doorway over a narrow bridge to the bakery. Later, Nkem took the box from the bakery to the school.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Dayo carry the box from?",
+          "keys": [
+            "harbor",
+            "the harbor"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "harbor",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "harbor",
+                1.0
+              ],
+              [
+                "courtyard",
+                0.5
+              ],
+              [
+                "bakery",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Dayo carry the box across?",
+          "keys": [
+            "courtyard",
+            "the courtyard"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "courtyard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "courtyard",
+                1.0
+              ],
+              [
+                "bakery",
+                0.5
+              ],
+              [
+                "wooden doorway",
+                0.16666666666666666
+              ],
+              [
+                "over narrow bridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Dayo carry the box through?",
+          "keys": [
+            "wooden doorway",
+            "a wooden doorway",
+            "doorway"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "wooden doorway",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wooden doorway",
+                1.0
+              ],
+              [
+                "courtyard",
+                0.5
+              ],
+              [
+                "bakery",
+                0.5
+              ],
+              [
+                "over narrow bridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Dayo carry the box over?",
+          "keys": [
+            "over narrow bridge",
+            "narrow bridge",
+            "a narrow bridge",
+            "bridge"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "over narrow bridge",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "over narrow bridge",
+                1.0
+              ],
+              [
+                "courtyard",
+                0.5
+              ],
+              [
+                "bakery",
+                0.5
+              ],
+              [
+                "wooden doorway",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the box at the end?",
+          "keys": [
+            "school",
+            "the school"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "school",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "courtyard",
+                0.2
+              ],
+              [
+                "school",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Apple Basket",
+      "tags": [
+        "quantity",
+        "continuity",
+        "through",
+        "holder",
+        "container",
+        "and",
+        "return"
+      ],
+      "text": "A basket held twelve apples. Uma gave five apples from the basket to Deka. Deka put two of them in a bowl and returned the other three to Uma.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "How many apples were in the basket at first?",
+          "keys": [
+            "12",
+            "twelve"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 12,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                12,
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "transfer"
+          ],
+          "question": "How many apples did Uma give Deka?",
+          "keys": [
+            "5",
+            "five"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 5,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                5,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "container"
+          ],
+          "question": "How many apples did Deka put in the bowl?",
+          "keys": [
+            "2",
+            "two"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 2,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                2,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "return"
+          ],
+          "question": "How many apples did Deka return to Uma?",
+          "keys": [
+            "3",
+            "three"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 3,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                3,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "continuity"
+          ],
+          "question": "How many of those apples remained with Deka?",
+          "keys": [
+            "2",
+            "two"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 2,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                2,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Fair Treat",
+      "tags": [
+        "nominal",
+        "complements",
+        "definite",
+        "description",
+        "and",
+        "beneficiary"
+      ],
+      "text": "At the fair, Teni bought a bottle of juice. Kola bought a sack of flour. The bottle of juice was a treat for Teni's cousin. Teni set the treat on a bench.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who bought a bottle of juice?",
+          "keys": [
+            "Teni"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Teni",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Teni",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who bought a sack of flour?",
+          "keys": [
+            "Kola"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kola",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kola",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "complement"
+          ],
+          "question": "What was in Teni's bottle?",
+          "keys": [
+            "juice"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "juice",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "juice",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who was the treat for?",
+          "keys": [
+            "Teni's cousin",
+            "cousin"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "teni's cousin",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "teni's cousin",
+                0.01098694263059318
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the treat at the end?",
+          "keys": [
+            "bench",
+            "a bench",
+            "on a bench"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bench",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bench",
+                0.4945065286847034
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Runner Order",
+      "tags": [
+        "coordinated",
+        "ordinal",
+        "description",
+        "and",
+        "collective",
+        "path"
+      ],
+      "text": "Four runners waited by a track. Omi was first, Peni was second, Ralu was third, and Sefi was fourth. The first and third runners carried cones to the field.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Omi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Omi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Omi",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was second?",
+          "keys": [
+            "Peni"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Peni",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Peni",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "coordinate"
+          ],
+          "question": "Which runners were first and third?",
+          "keys": [
+            "Omi and Ralu",
+            "Ralu and Omi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Omi and Ralu",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Omi and Ralu",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the cones?",
+          "keys": [
+            "Omi and Ralu",
+            "Ralu and Omi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ralu and Omi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ralu and Omi",
+                0.8446375965030364
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did the first and third runners carry the cones?",
+          "keys": [
+            "field",
+            "the field"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "field",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "field",
+                0.7098261181172525
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kite Repair",
+      "tags": [
+        "nested",
+        "intention",
+        "beneficiary",
+        "aspect",
+        "and",
+        "result",
+        "location"
+      ],
+      "text": "Zara wanted Beni to mend a kite for her brother. Beni began tying the torn kite. After he finished, Beni placed the kite on a chair.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "Who wanted Beni to mend a kite?",
+          "keys": [
+            "Zara"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Zara",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Zara",
+                0.6768289420682732
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "content"
+          ],
+          "question": "What did Zara want Beni to mend?",
+          "keys": [
+            "kite",
+            "a kite",
+            "the kite"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "kite",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "kite",
+                0.6768289420682732
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who did Zara want Beni to mend the kite for?",
+          "keys": [
+            "brother",
+            "her brother"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "brother",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "brother",
+                0.6768289420682732
+              ],
+              [
+                "Beni",
+                0.0003147910315220857
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Beni begin tying?",
+          "keys": [
+            "torn kite",
+            "the torn kite",
+            "kite",
+            "the kite"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "kite",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "kite",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the kite at the end?",
+          "keys": [
+            "chair",
+            "a chair",
+            "on a chair"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "chair",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "chair",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Soft Wax",
+      "tags": [
+        "temporal",
+        "result",
+        "state",
+        "aspect",
+        "and",
+        "causal",
+        "inversion"
+      ],
+      "text": "Lami heated the wax until the wax became soft. Because the wax became soft, Lami stopped heating and began shaping it. Finally she placed it in a round tin.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What did the wax become after Lami heated it?",
+          "keys": [
+            "soft"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "soft",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "soft",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did Lami stop heating?",
+          "keys": [
+            "wax became soft",
+            "the wax became soft"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "the wax became soft",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "the wax became soft",
+                0.989851067444414
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Lami begin shaping?",
+          "keys": [
+            "wax",
+            "the wax"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "wax",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wax",
+                0.3961330728936856
+              ],
+              [
+                "shaping it",
+                0.0016468920563796684
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the wax at the end?",
+          "keys": [
+            "round tin",
+            "a round tin",
+            "tin",
+            "the tin",
+            "in a round tin"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "round tin",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "tin",
+                0.2
+              ],
+              [
+                "round tin",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "property"
+          ],
+          "question": "What shape was the tin?",
+          "keys": [
+            "round"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "round",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "round",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7251 @@
+{
+ "breaks": [
+  ".",
+  "?",
+  "!",
+  ";"
+ ],
+ "ignore": [
+  ",",
+  "\"",
+  "“",
+  "”"
+ ],
+ "truth": {
+  "0": "no",
+  "1": "yes"
+ },
+ "keys": {
+  "r1": [
+   1
+  ],
+  "r2": [
+   1
+  ],
+  "r3": [
+   1
+  ],
+  "r5": [
+   1
+  ],
+  "r6": [
+   1
+  ],
+  "r13": [
+   1
+  ],
+  "z1": [
+   1
+  ],
+  "z2": [
+   1
+  ],
+  "z3": [
+   1
+  ],
+  "z5": [
+   1
+  ],
+  "z6": [
+   1
+  ],
+  "z10": [
+   1,
+   2
+  ],
+  "z11": [
+   1,
+   2,
+   3
+  ],
+  "z12": [
+   1,
+   2
+  ],
+  "z13": [
+   1,
+   2
+  ],
+  "z14": [
+   1,
+   2
+  ],
+  "z15": [
+   1,
+   2
+  ],
+  "z16": [
+   1,
+   2
+  ],
+  "z17": [
+   1,
+   2
+  ]
+ },
+ "default_role": "o",
+ "roles": {
+  "r1": [
+   "o",
+   "p"
+  ],
+  "r2": [
+   "o",
+   "l"
+  ],
+  "r3": [
+   "o",
+   null
+  ],
+  "r4": [
+   "p",
+   "o"
+  ],
+  "r5": [
+   "p",
+   null
+  ],
+  "r6": [
+   "p",
+   null
+  ],
+  "r7": [
+   "p",
+   "o"
+  ],
+  "r8": [
+   "p",
+   "p"
+  ],
+  "v1": [
+   "p",
+   "o",
+   "p"
+  ],
+  "v2": [
+   "p",
+   "o",
+   "l"
+  ],
+  "v3": [
+   "p",
+   "l"
+  ],
+  "v4": [
+   "p",
+   "o"
+  ],
+  "v5": [
+   "p",
+   "o"
+  ],
+  "v6": [
+   "p",
+   "o"
+  ],
+  "v7": [
+   "p",
+   "o"
+  ],
+  "v8": [
+   "p",
+   "o"
+  ],
+  "v9": [
+   "p",
+   "o"
+  ],
+  "v10": [
+   "p",
+   "o"
+  ],
+  "v11": [
+   "p",
+   "o"
+  ],
+  "v12": [
+   "p",
+   "o"
+  ],
+  "v13": [
+   "p",
+   "o"
+  ],
+  "v14": [
+   "p",
+   "o"
+  ],
+  "v15": [
+   "p",
+   "o"
+  ],
+  "v16": [
+   "p",
+   "o"
+  ],
+  "v17": [
+   "p",
+   "o"
+  ],
+  "v18": [
+   "p",
+   "o"
+  ],
+  "v19": [
+   "p",
+   "o"
+  ],
+  "v20": [
+   "p",
+   "o"
+  ],
+  "v21": [
+   "p",
+   "o"
+  ],
+  "v22": [
+   "p",
+   "o"
+  ],
+  "v23": [
+   "p",
+   "o"
+  ],
+  "r13": [
+   "o",
+   null
+  ],
+  "r14": [
+   null,
+   "p",
+   "o",
+   null,
+   "l"
+  ],
+  "z1": [
+   "p",
+   null
+  ],
+  "z2": [
+   "p",
+   null
+  ],
+  "z3": [
+   "p",
+   "l"
+  ],
+  "z4": [
+   "p",
+   "p"
+  ],
+  "z5": [
+   "p",
+   "l"
+  ],
+  "z6": [
+   "p",
+   "l"
+  ],
+  "z7": [
+   "p",
+   "o"
+  ],
+  "z8": [
+   "p",
+   null
+  ],
+  "z9": [
+   "p",
+   "l"
+  ],
+  "z10": [
+   "p",
+   "o",
+   null
+  ],
+  "z11": [
+   "p",
+   null,
+   "o",
+   "l"
+  ],
+  "z12": [
+   "p",
+   null,
+   null
+  ],
+  "z13": [
+   "p",
+   null,
+   null
+  ],
+  "z14": [
+   "p",
+   "l",
+   null
+  ],
+  "z15": [
+   "p",
+   null,
+   null
+  ],
+  "z16": [
+   "p",
+   null,
+   null
+  ],
+  "z17": [
+   "p",
+   null,
+   "o"
+  ],
+  "z18": [
+   "o",
+   "o",
+   "o"
+  ],
+  "z19": [
+   "p",
+   null,
+   "p"
+  ],
+  "z20": [
+   "p",
+   null,
+   "o"
+  ],
+  "z21": [
+   "p",
+   "o",
+   null
+  ],
+  "z22": [
+   "p",
+   null,
+   "l"
+  ],
+  "z23": [
+   "p",
+   null,
+   "o",
+   null
+  ],
+  "z24": [
+   "p",
+   null,
+   null
+  ],
+  "z25": [
+   "p",
+   "p"
+  ]
+ },
+ "changes": [
+  [
+   [],
+   [
+    [
+     "r1",
+     "b",
+     "c"
+    ]
+   ],
+   [
+    "a",
+    "b",
+    "c"
+   ],
+   "v1"
+  ],
+  [
+   [],
+   [
+    [
+     "r2",
+     "b",
+     "c"
+    ]
+   ],
+   [
+    "a",
+    "b",
+    "c"
+   ],
+   "v2"
+  ],
+  [
+   [],
+   [
+    [
+     "r2",
+     "a",
+     "b"
+    ]
+   ],
+   [
+    "a",
+    "b"
+   ],
+   "v3"
+  ],
+  [
+   [],
+   [
+    [
+     "r1",
+     "b",
+     "a"
+    ]
+   ],
+   [
+    "a",
+    "b"
+   ],
+   "v4"
+  ],
+  [
+   [],
+   [
+    [
+     "r1",
+     "b",
+     "a"
+    ]
+   ],
+   [
+    "a",
+    "b"
+   ],
+   "v5"
+  ],
+  [
+   [],
+   [
+    [
+     "r1",
+     "b",
+     "a"
+    ]
+   ],
+   [
+    "a",
+    "b"
+   ],
+   "v6"
+  ],
+  [
+   [],
+   [
+    [
+     "r9",
+     "b",
+     "s1"
+    ]
+   ],
+   [
+    "a",
+    "b"
+   ],
+   "v8"
+  ],
+  [
+   [],
+   [
+    [
+     "r9",
+     "b",
+     "s2"
+    ]
+   ],
+   [
+    "a",
+    "b"
+   ],
+   "v9"
+  ]
+ ],
+ "lexicon": {
+  "D": {
+   "d": [
+    "the",
+    "some",
+    "this",
+    "that",
+    "his",
+    "my",
+    "our",
+    "her",
+    "their",
+    "its",
+    "your",
+    "both",
+    "each",
+    "those",
+    "these"
+   ]
+  },
+  "A": {
+   "d": [
+    "is",
+    "are",
+    "was",
+    "were",
+    "be"
+   ]
+  },
+  "B": {
+   "d": [
+    "do",
+    "does",
+    "did"
+   ]
+  },
+  "T": {
+   "d": [
+    "then",
+    "later",
+    "next",
+    "finally",
+    "afterwards",
+    "now",
+    "first",
+    "after that",
+    "one day",
+    "soon",
+    "soon after",
+    "at first",
+    "in the end",
+    "at last",
+    "a little later",
+    "a few minutes later",
+    "the next day",
+    "that day",
+    "one morning",
+    "one afternoon",
+    "one evening",
+    "that morning",
+    "that afternoon",
+    "that night",
+    "once",
+    "once upon a time"
+   ]
+  },
+  "P": {
+   "s1": [
+    "in",
+    "inside",
+    "into",
+    "inside of",
+    "within"
+   ],
+   "s2": [
+    "on",
+    "on top of",
+    "onto",
+    "upon"
+   ],
+   "s3": [
+    "at"
+   ],
+   "s5": [
+    "under"
+   ],
+   "s6": [
+    "outside",
+    "outside of"
+   ]
+  },
+  "TO": {
+   "d": [
+    "to",
+    "toward",
+    "into",
+    "onto"
+   ]
+  },
+  "V1": {
+   "v1": [
+    "give",
+    "gave",
+    "given",
+    "gives",
+    "hand",
+    "handed",
+    "hands",
+    "lend",
+    "lent",
+    "pass",
+    "passed",
+    "send",
+    "sent",
+    "brought"
+   ]
+  },
+  "V2": {
+   "v2": [
+    "put",
+    "puts",
+    "place",
+    "placed",
+    "places",
+    "move",
+    "moved",
+    "moves",
+    "carry",
+    "carried",
+    "hide",
+    "hid",
+    "hidden",
+    "leave",
+    "left",
+    "take",
+    "took",
+    "drop",
+    "dropped",
+    "set",
+    "bring",
+    "brought",
+    "throw",
+    "threw"
+   ]
+  },
+  "V3": {
+   "v3": [
+    "go",
+    "goes",
+    "went",
+    "gone",
+    "walk",
+    "walked",
+    "walks",
+    "run",
+    "ran",
+    "runs",
+    "move",
+    "moved",
+    "travel",
+    "traveled",
+    "travelled",
+    "return",
+    "returned",
+    "come",
+    "came",
+    "stay",
+    "stayed",
+    "drive",
+    "drove",
+    "fly",
+    "flew",
+    "rush",
+    "rushed",
+    "head",
+    "headed",
+    "jump",
+    "jumped",
+    "ride",
+    "rode",
+    "play",
+    "played",
+    "live",
+    "lived",
+    "lives",
+    "sit",
+    "sat",
+    "arrived",
+    "arrive",
+    "sleep",
+    "slept",
+    "walked back",
+    "ran back",
+    "hurried",
+    "hurried back",
+    "stepped",
+    "raced",
+    "hopped",
+    "went back",
+    "returned back",
+    "is going",
+    "was going",
+    "is sitting",
+    "was sitting",
+    "is standing",
+    "was standing",
+    "stood",
+    "travelled back",
+    "swam",
+    "sailed",
+    "danced"
+   ]
+  },
+  "V4": {
+   "v4": [
+    "get",
+    "gets",
+    "got",
+    "received",
+    "receive",
+    "grabbed",
+    "grab",
+    "take",
+    "took",
+    "pick up",
+    "picked up",
+    "picks up",
+    "kept",
+    "keep",
+    "collect from",
+    "grabbed hold of"
+   ],
+   "v5": [
+    "buy",
+    "bought",
+    "purchase",
+    "purchased",
+    "paid for"
+   ],
+   "v6": [
+    "find",
+    "found",
+    "discover",
+    "discovered",
+    "came across"
+   ],
+   "v8": [
+    "open",
+    "opened"
+   ],
+   "v9": [
+    "close",
+    "closed",
+    "shut"
+   ]
+  },
+  "H": {
+   "r1": [
+    "has",
+    "have",
+    "had",
+    "owns",
+    "own",
+    "owned",
+    "holds",
+    "hold",
+    "held",
+    "holding",
+    "carries",
+    "carry",
+    "carried",
+    "is holding",
+    "was holding",
+    "is carrying",
+    "was carrying"
+   ]
+  },
+  "V": {
+   "r4": [
+    "like",
+    "liked",
+    "likes",
+    "love",
+    "loves",
+    "loved",
+    "enjoy",
+    "enjoys",
+    "enjoyed"
+   ],
+   "r7": [
+    "want",
+    "wants",
+    "wanted",
+    "need",
+    "needs",
+    "needed"
+   ],
+   "r8": [
+    "meet",
+    "met",
+    "visit",
+    "visited"
+   ],
+   "v7": [
+    "eat",
+    "ate",
+    "eats",
+    "eating",
+    "eaten",
+    "finished eating"
+   ],
+   "v10": [
+    "drink",
+    "drank",
+    "drinks",
+    "drinking"
+   ],
+   "v11": [
+    "see",
+    "sees",
+    "saw",
+    "notice",
+    "noticed",
+    "watch",
+    "watched",
+    "seeing",
+    "spotted"
+   ],
+   "v12": [
+    "make",
+    "makes",
+    "made",
+    "build",
+    "built",
+    "making",
+    "building"
+   ],
+   "v13": [
+    "read",
+    "reads",
+    "reading"
+   ],
+   "v14": [
+    "play",
+    "plays",
+    "played"
+   ],
+   "v15": [
+    "wear",
+    "wore",
+    "wears",
+    "wearing",
+    "worn"
+   ],
+   "v16": [
+    "ride",
+    "rode",
+    "rides",
+    "riding"
+   ],
+   "v17": [
+    "wash",
+    "washed",
+    "clean",
+    "cleaned",
+    "washing",
+    "cleaning"
+   ],
+   "v18": [
+    "draw",
+    "drew",
+    "paint",
+    "painted",
+    "drawing",
+    "painting"
+   ],
+   "v19": [
+    "throw",
+    "threw",
+    "throwing",
+    "thrown"
+   ],
+   "v20": [
+    "chase",
+    "chased",
+    "chasing"
+   ],
+   "v21": [
+    "use",
+    "uses",
+    "used",
+    "using"
+   ],
+   "v22": [
+    "choose",
+    "chose",
+    "chosen",
+    "choosing"
+   ],
+   "v23": [
+    "help",
+    "helped",
+    "helping"
+   ],
+   "z41": [
+    "cook",
+    "cooks",
+    "cooked",
+    "cooking"
+   ],
+   "z42": [
+    "bake",
+    "baked",
+    "bakes",
+    "baking"
+   ],
+   "z43": [
+    "write",
+    "writes",
+    "wrote",
+    "written",
+    "writing"
+   ],
+   "z44": [
+    "hear",
+    "hears",
+    "heard",
+    "hearing"
+   ],
+   "z45": [
+    "visit",
+    "visits",
+    "visiting"
+   ],
+   "z46": [
+    "catch",
+    "catches",
+    "caught",
+    "catching"
+   ],
+   "z47": [
+    "lose",
+    "loses",
+    "lost",
+    "losing"
+   ],
+   "z48": [
+    "fix",
+    "fixed",
+    "fixes",
+    "fixing",
+    "repair",
+    "repaired"
+   ],
+   "z49": [
+    "break",
+    "breaks",
+    "broke",
+    "broken",
+    "breaking"
+   ],
+   "z50": [
+    "call",
+    "calls",
+    "called",
+    "calling"
+   ],
+   "z51": [
+    "sell",
+    "sold",
+    "sells",
+    "selling"
+   ],
+   "z52": [
+    "hug",
+    "hugged",
+    "hugs",
+    "hugging"
+   ],
+   "z53": [
+    "kick",
+    "kicks",
+    "kicked",
+    "kicking"
+   ],
+   "z54": [
+    "feed",
+    "feeds",
+    "fed",
+    "feeding"
+   ],
+   "z55": [
+    "pet",
+    "pets",
+    "petted",
+    "petting"
+   ],
+   "z56": [
+    "sing",
+    "sang",
+    "sings",
+    "singing"
+   ],
+   "z57": [
+    "plant",
+    "planted",
+    "plants",
+    "planting"
+   ],
+   "z58": [
+    "pick",
+    "picks",
+    "picked",
+    "picking"
+   ],
+   "z59": [
+    "cut",
+    "cuts",
+    "cutting"
+   ],
+   "z60": [
+    "follow",
+    "follows",
+    "followed",
+    "following"
+   ],
+   "z61": [
+    "hate",
+    "hates",
+    "hated",
+    "dislike",
+    "dislikes",
+    "disliked"
+   ],
+   "z62": [
+    "prefer",
+    "prefers",
+    "preferred"
+   ],
+   "z63": [
+    "remember",
+    "remembers",
+    "remembered"
+   ],
+   "z64": [
+    "forget",
+    "forgot",
+    "forgets"
+   ],
+   "z65": [
+    "visit with",
+    "visited with"
+   ],
+   "z66": [
+    "bring",
+    "brings",
+    "brought"
+   ],
+   "z67": [
+    "teach",
+    "taught",
+    "teaches",
+    "teaching"
+   ],
+   "z68": [
+    "pull",
+    "pulled",
+    "pulls",
+    "pulling"
+   ],
+   "z69": [
+    "push",
+    "pushes",
+    "pushed",
+    "pushing"
+   ],
+   "z70": [
+    "pack",
+    "packed",
+    "packs",
+    "packing"
+   ],
+   "z71": [
+    "count",
+    "counts",
+    "counted",
+    "counting"
+   ],
+   "z72": [
+    "smell",
+    "smelled",
+    "smells",
+    "smelt"
+   ],
+   "z73": [
+    "collect",
+    "collected",
+    "collects",
+    "collecting"
+   ],
+   "z74": [
+    "taste",
+    "tasted",
+    "tastes"
+   ],
+   "z75": [
+    "finish",
+    "finishes",
+    "finished"
+   ],
+   "z76": [
+    "win",
+    "wins",
+    "won"
+   ],
+   "z77": [
+    "throw away",
+    "threw away"
+   ],
+   "z78": [
+    "water",
+    "waters",
+    "watered",
+    "watering"
+   ],
+   "z79": [
+    "climb",
+    "climbs",
+    "climbed",
+    "climbing"
+   ]
+  },
+  "M": {
+   "m1": [
+    "think",
+    "thinks",
+    "believed",
+    "believe",
+    "believes",
+    "thought"
+   ],
+   "m2": [
+    "say",
+    "says",
+    "said"
+   ],
+   "m3": [
+    "know",
+    "knows",
+    "knew"
+   ]
+  },
+  "C": {
+   "red": [
+    "red"
+   ],
+   "yellow": [
+    "yellow"
+   ],
+   "green": [
+    "green"
+   ],
+   "orange": [
+    "orange"
+   ],
+   "blue": [
+    "blue"
+   ],
+   "purple": [
+    "purple"
+   ],
+   "brown": [
+    "brown"
+   ],
+   "black": [
+    "black"
+   ],
+   "white": [
+    "white"
+   ],
+   "pink": [
+    "pink"
+   ],
+   "grey": [
+    "grey",
+    "gray"
+   ],
+   "gold": [
+    "gold",
+    "golden"
+   ],
+   "silver": [
+    "silver"
+   ]
+  },
+  "U": {
+   "d": [
+    "big",
+    "little",
+    "small",
+    "tiny",
+    "new",
+    "old",
+    "large",
+    "young",
+    "favorite",
+    "other",
+    "very",
+    "long",
+    "short",
+    "pretty",
+    "nice",
+    "funny",
+    "happy",
+    "sad",
+    "tall",
+    "wooden",
+    "plastic",
+    "heavy",
+    "empty",
+    "beautiful",
+    "soft"
+   ]
+  },
+  "N": {
+   "1": [
+    "one",
+    "1"
+   ],
+   "2": [
+    "two",
+    "2"
+   ],
+   "3": [
+    "three",
+    "3"
+   ],
+   "4": [
+    "four",
+    "4"
+   ],
+   "5": [
+    "five",
+    "5"
+   ],
+   "6": [
+    "six",
+    "6"
+   ],
+   "7": [
+    "seven",
+    "7"
+   ],
+   "8": [
+    "eight",
+    "8"
+   ],
+   "9": [
+    "nine",
+    "9"
+   ],
+   "10": [
+    "ten",
+    "10"
+   ],
+   "0": [
+    "zero",
+    "0"
+   ],
+   "11": [
+    "eleven",
+    "11"
+   ],
+   "12": [
+    "twelve",
+    "12",
+    "a dozen"
+   ],
+   "13": [
+    "thirteen",
+    "13"
+   ],
+   "14": [
+    "fourteen",
+    "14"
+   ],
+   "15": [
+    "fifteen",
+    "15"
+   ],
+   "16": [
+    "sixteen",
+    "16"
+   ],
+   "17": [
+    "seventeen",
+    "17"
+   ],
+   "18": [
+    "eighteen",
+    "18"
+   ],
+   "19": [
+    "nineteen",
+    "19"
+   ],
+   "20": [
+    "twenty",
+    "20"
+   ],
+   "30": [
+    "thirty",
+    "30"
+   ],
+   "40": [
+    "forty",
+    "40"
+   ],
+   "50": [
+    "fifty",
+    "50"
+   ],
+   "100": [
+    "one hundred",
+    "100"
+   ]
+  },
+  "F": {
+   "r3": [
+    "color",
+    "colour"
+   ],
+   "r5": [
+    "name"
+   ],
+   "r6": [
+    "age"
+   ]
+  },
+  "L": {
+   "d": [
+    "he",
+    "she",
+    "him",
+    "her",
+    "they",
+    "them"
+   ]
+  },
+  "W": {
+   "d": [
+    "who",
+    "whom",
+    "which person",
+    "which child",
+    "which one"
+   ]
+  },
+  "X": {
+   "d": [
+    "what",
+    "which",
+    "what thing",
+    "which object",
+    "which item"
+   ]
+  },
+  "Y": {
+   "d": [
+    "where",
+    "in which place",
+    "at what place"
+   ]
+  },
+  "I": {
+   "d": [
+    "isn't",
+    "wasn't",
+    "weren't",
+    "is not",
+    "was not",
+    "were not"
+   ]
+  },
+  "J": {
+   "d": [
+    "did not",
+    "does not",
+    "didn't",
+    "doesn't",
+    "never"
+   ]
+  },
+  "K": {
+   "d": [
+    "what color",
+    "what colour",
+    "which color",
+    "which colour"
+   ]
+  },
+  "G": {
+   "d": [
+    "and",
+    "and then",
+    "then",
+    "but",
+    "so"
+   ]
+  },
+  "DN": {
+   "d": [
+    "a",
+    "an",
+    "another"
+   ]
+  },
+  "Z": {
+   "s4": [
+    "near",
+    "by",
+    "beside",
+    "next to",
+    "close to",
+    "alongside",
+    "right next to"
+   ],
+   "s7": [
+    "behind",
+    "in back of"
+   ],
+   "s8": [
+    "over",
+    "above"
+   ],
+   "z31": [
+    "in front of"
+   ],
+   "z32": [
+    "below",
+    "beneath",
+    "underneath"
+   ],
+   "z33": [
+    "across from",
+    "opposite"
+   ],
+   "z34": [
+    "to the left of",
+    "left of"
+   ],
+   "z35": [
+    "to the right of",
+    "right of"
+   ],
+   "z36": [
+    "far from"
+   ],
+   "z37": [
+    "around"
+   ]
+  },
+  "EV": {
+   "r4": [
+    "enjoy",
+    "enjoyed",
+    "enjoying",
+    "enjoys",
+    "like",
+    "liked",
+    "likes",
+    "love",
+    "loved",
+    "loves"
+   ],
+   "r7": [
+    "need",
+    "needed",
+    "needs",
+    "want",
+    "wanted",
+    "wanting",
+    "wants"
+   ],
+   "r8": [
+    "meet",
+    "meeting",
+    "met",
+    "visit",
+    "visited",
+    "visiting"
+   ],
+   "u001": [
+    "accepted"
+   ],
+   "u002": [
+    "add",
+    "added"
+   ],
+   "u003": [
+    "allow",
+    "allowed"
+   ],
+   "u004": [
+    "annoy",
+    "annoyed",
+    "annoying"
+   ],
+   "u005": [
+    "answer",
+    "answered",
+    "answers"
+   ],
+   "u006": [
+    "apologized"
+   ],
+   "u007": [
+    "appear",
+    "appeared"
+   ],
+   "u008": [
+    "ask",
+    "asked",
+    "asking",
+    "asks"
+   ],
+   "u009": [
+    "awoke"
+   ],
+   "u010": [
+    "back",
+    "backed"
+   ],
+   "u011": [
+    "bake",
+    "baked"
+   ],
+   "u012": [
+    "bark",
+    "barked",
+    "barking",
+    "barks"
+   ],
+   "u013": [
+    "beat",
+    "beating",
+    "beats"
+   ],
+   "u014": [
+    "become",
+    "becomes"
+   ],
+   "u015": [
+    "began"
+   ],
+   "u016": [
+    "begin",
+    "begins"
+   ],
+   "u017": [
+    "belong",
+    "belonged"
+   ],
+   "u018": [
+    "block",
+    "blocked"
+   ],
+   "u019": [
+    "blow",
+    "blowing"
+   ],
+   "u020": [
+    "borrow",
+    "borrowed"
+   ],
+   "u021": [
+    "broke"
+   ],
+   "u022": [
+    "brush",
+    "brushed",
+    "brushes",
+    "brushing"
+   ],
+   "u023": [
+    "bump",
+    "bumped"
+   ],
+   "u024": [
+    "call",
+    "called",
+    "calling",
+    "calls"
+   ],
+   "u025": [
+    "catch"
+   ],
+   "u026": [
+    "catches"
+   ],
+   "u027": [
+    "caught"
+   ],
+   "u028": [
+    "celebrate"
+   ],
+   "u029": [
+    "change",
+    "changed"
+   ],
+   "u030": [
+    "check",
+    "checked",
+    "checks"
+   ],
+   "u031": [
+    "cheer",
+    "cheered",
+    "cheering"
+   ],
+   "u032": [
+    "chew",
+    "chewed",
+    "chewing"
+   ],
+   "u033": [
+    "clap",
+    "clapped"
+   ],
+   "u034": [
+    "clear",
+    "cleared"
+   ],
+   "u035": [
+    "climb",
+    "climbed",
+    "climbing"
+   ],
+   "u036": [
+    "collect",
+    "collected",
+    "collecting"
+   ],
+   "u037": [
+    "competed",
+    "competing"
+   ],
+   "u038": [
+    "complete",
+    "completed"
+   ],
+   "u039": [
+    "contain",
+    "contained",
+    "containing"
+   ],
+   "u040": [
+    "cook",
+    "cooked",
+    "cooking",
+    "cooks"
+   ],
+   "u041": [
+    "cough",
+    "coughed"
+   ],
+   "u042": [
+    "count",
+    "counted",
+    "counting"
+   ],
+   "u043": [
+    "cover",
+    "covered",
+    "covering"
+   ],
+   "u044": [
+    "crawl",
+    "crawled",
+    "crawling"
+   ],
+   "u045": [
+    "cross",
+    "crossed"
+   ],
+   "u046": [
+    "cry",
+    "crying"
+   ],
+   "u047": [
+    "dare",
+    "dared"
+   ],
+   "u048": [
+    "deliver",
+    "delivered",
+    "delivering"
+   ],
+   "u049": [
+    "die",
+    "died"
+   ],
+   "u050": [
+    "disappeared"
+   ],
+   "u051": [
+    "dream",
+    "dreamed"
+   ],
+   "u052": [
+    "dried"
+   ],
+   "u053": [
+    "dug"
+   ],
+   "u054": [
+    "end",
+    "ended"
+   ],
+   "u055": [
+    "entered"
+   ],
+   "u056": [
+    "explained"
+   ],
+   "u057": [
+    "fed"
+   ],
+   "u058": [
+    "feed",
+    "feeding",
+    "feeds"
+   ],
+   "u059": [
+    "finish",
+    "finished",
+    "finishes",
+    "finishing"
+   ],
+   "u060": [
+    "fish",
+    "fished",
+    "fishing"
+   ],
+   "u061": [
+    "fix",
+    "fixed",
+    "fixing"
+   ],
+   "u062": [
+    "float",
+    "floated",
+    "floating"
+   ],
+   "u063": [
+    "fold",
+    "folded"
+   ],
+   "u064": [
+    "follow",
+    "followed",
+    "following"
+   ],
+   "u065": [
+    "forget"
+   ],
+   "u066": [
+    "forgot"
+   ],
+   "u067": [
+    "forward"
+   ],
+   "u068": [
+    "gather",
+    "gathered",
+    "gathering"
+   ],
+   "u069": [
+    "gotten"
+   ],
+   "u070": [
+    "grew",
+    "grow",
+    "growing",
+    "grows"
+   ],
+   "u071": [
+    "grin",
+    "grinned"
+   ],
+   "u072": [
+    "ground",
+    "grounded"
+   ],
+   "u073": [
+    "hang",
+    "hanging"
+   ],
+   "u074": [
+    "happen",
+    "happened",
+    "happening"
+   ],
+   "u075": [
+    "hat",
+    "hate",
+    "hated"
+   ],
+   "u076": [
+    "hear",
+    "heard",
+    "hearing",
+    "hears"
+   ],
+   "u077": [
+    "heat",
+    "heated"
+   ],
+   "u078": [
+    "hit"
+   ],
+   "u079": [
+    "hop",
+    "hoped",
+    "hopped"
+   ],
+   "u080": [
+    "hug",
+    "hugged"
+   ],
+   "u081": [
+    "hung"
+   ],
+   "u082": [
+    "hurried"
+   ],
+   "u083": [
+    "ignore",
+    "ignored"
+   ],
+   "u084": [
+    "imagine",
+    "imagined"
+   ],
+   "u085": [
+    "invite",
+    "invited"
+   ],
+   "u086": [
+    "join",
+    "joined",
+    "joining"
+   ],
+   "u087": [
+    "kiss",
+    "kissed"
+   ],
+   "u088": [
+    "knock",
+    "knocked",
+    "knocking"
+   ],
+   "u089": [
+    "laid"
+   ],
+   "u090": [
+    "land",
+    "landed",
+    "lands"
+   ],
+   "u091": [
+    "laugh",
+    "laughed",
+    "laughs"
+   ],
+   "u092": [
+    "lay",
+    "laying"
+   ],
+   "u093": [
+    "lean",
+    "leaned"
+   ],
+   "u094": [
+    "learn",
+    "learned",
+    "learning"
+   ],
+   "u095": [
+    "led"
+   ],
+   "u096": [
+    "let",
+    "lets"
+   ],
+   "u097": [
+    "lick",
+    "licked",
+    "licking",
+    "licks"
+   ],
+   "u098": [
+    "lied"
+   ],
+   "u099": [
+    "lift",
+    "lifted"
+   ],
+   "u100": [
+    "listen",
+    "listened",
+    "listening"
+   ],
+   "u101": [
+    "lock",
+    "locked"
+   ],
+   "u102": [
+    "look",
+    "looked",
+    "looking"
+   ],
+   "u103": [
+    "lose"
+   ],
+   "u104": [
+    "marry"
+   ],
+   "u105": [
+    "match",
+    "matched",
+    "matching"
+   ],
+   "u106": [
+    "meow",
+    "meowed"
+   ],
+   "u107": [
+    "mind",
+    "minded"
+   ],
+   "u108": [
+    "miss",
+    "missed",
+    "misses"
+   ],
+   "u109": [
+    "order",
+    "ordered"
+   ],
+   "u110": [
+    "pack",
+    "packed"
+   ],
+   "u111": [
+    "pay",
+    "paying"
+   ],
+   "u112": [
+    "peel",
+    "peeled"
+   ],
+   "u113": [
+    "pet",
+    "petted"
+   ],
+   "u114": [
+    "pick",
+    "picked",
+    "picking",
+    "picks"
+   ],
+   "u115": [
+    "plan",
+    "planned",
+    "planning"
+   ],
+   "u116": [
+    "plant",
+    "planted"
+   ],
+   "u117": [
+    "point",
+    "pointed",
+    "points"
+   ],
+   "u118": [
+    "pour",
+    "poured"
+   ],
+   "u119": [
+    "practice",
+    "practiced"
+   ],
+   "u120": [
+    "pray",
+    "prayed",
+    "praying"
+   ],
+   "u121": [
+    "prefer",
+    "preferred",
+    "prefers"
+   ],
+   "u122": [
+    "pressed"
+   ],
+   "u123": [
+    "pretend",
+    "pretended",
+    "pretends"
+   ],
+   "u124": [
+    "promise",
+    "promised"
+   ],
+   "u125": [
+    "protect",
+    "protected",
+    "protecting"
+   ],
+   "u126": [
+    "pull",
+    "pulled",
+    "pulling"
+   ],
+   "u127": [
+    "push",
+    "pushed",
+    "pushing"
+   ],
+   "u128": [
+    "raced",
+    "races"
+   ],
+   "u129": [
+    "rain",
+    "rained",
+    "raining"
+   ],
+   "u130": [
+    "raise",
+    "raised"
+   ],
+   "u131": [
+    "reach",
+    "reached"
+   ],
+   "u132": [
+    "remember",
+    "remembered",
+    "remembers"
+   ],
+   "u133": [
+    "removed",
+    "removing"
+   ],
+   "u134": [
+    "ring",
+    "ringing"
+   ],
+   "u135": [
+    "roll",
+    "rolled",
+    "rolling"
+   ],
+   "u136": [
+    "round",
+    "rounded"
+   ],
+   "u137": [
+    "rub",
+    "rubbed"
+   ],
+   "u138": [
+    "rule",
+    "ruled"
+   ],
+   "u139": [
+    "sail",
+    "sailed"
+   ],
+   "u140": [
+    "sang"
+   ],
+   "u141": [
+    "save",
+    "saved"
+   ],
+   "u142": [
+    "scar",
+    "scared",
+    "scaring"
+   ],
+   "u143": [
+    "scare"
+   ],
+   "u144": [
+    "scraped",
+    "scrapes"
+   ],
+   "u145": [
+    "scratch",
+    "scratched"
+   ],
+   "u146": [
+    "scream",
+    "screamed"
+   ],
+   "u147": [
+    "seem",
+    "seemed"
+   ],
+   "u148": [
+    "sew",
+    "sewing"
+   ],
+   "u149": [
+    "share",
+    "shared"
+   ],
+   "u150": [
+    "shoot",
+    "shooting"
+   ],
+   "u151": [
+    "show",
+    "showed",
+    "showing",
+    "shows"
+   ],
+   "u152": [
+    "sign",
+    "signing"
+   ],
+   "u153": [
+    "sing",
+    "singing"
+   ],
+   "u154": [
+    "skip",
+    "skipped"
+   ],
+   "u155": [
+    "slow",
+    "slowed"
+   ],
+   "u156": [
+    "smash",
+    "smashed",
+    "smashing"
+   ],
+   "u157": [
+    "smell",
+    "smelled",
+    "smelling"
+   ],
+   "u158": [
+    "snack",
+    "snacked"
+   ],
+   "u159": [
+    "sneak",
+    "sneaked"
+   ],
+   "u160": [
+    "sneeze",
+    "sneezed"
+   ],
+   "u161": [
+    "sniffed"
+   ],
+   "u162": [
+    "snow",
+    "snowed"
+   ],
+   "u163": [
+    "soak",
+    "soaking"
+   ],
+   "u164": [
+    "speak",
+    "speaking"
+   ],
+   "u165": [
+    "spend",
+    "spending",
+    "spends",
+    "spent"
+   ],
+   "u166": [
+    "spill",
+    "spilled"
+   ],
+   "u167": [
+    "splash",
+    "splashed",
+    "splashing"
+   ],
+   "u168": [
+    "split"
+   ],
+   "u169": [
+    "spread"
+   ],
+   "u170": [
+    "stand",
+    "standing"
+   ],
+   "u171": [
+    "star",
+    "starred"
+   ],
+   "u172": [
+    "start",
+    "started",
+    "starting",
+    "starts"
+   ],
+   "u173": [
+    "steal",
+    "stealing"
+   ],
+   "u174": [
+    "step",
+    "stepped"
+   ],
+   "u175": [
+    "stole"
+   ],
+   "u176": [
+    "stood"
+   ],
+   "u177": [
+    "stop",
+    "stopped"
+   ],
+   "u178": [
+    "swam"
+   ],
+   "u179": [
+    "swim",
+    "swims"
+   ],
+   "u180": [
+    "swung"
+   ],
+   "u181": [
+    "talk",
+    "talked",
+    "talking",
+    "talks"
+   ],
+   "u182": [
+    "taught"
+   ],
+   "u183": [
+    "teach",
+    "teaching"
+   ],
+   "u184": [
+    "tease"
+   ],
+   "u185": [
+    "tell",
+    "telling",
+    "tells"
+   ],
+   "u186": [
+    "test",
+    "tested"
+   ],
+   "u187": [
+    "thank",
+    "thanked"
+   ],
+   "u188": [
+    "tie",
+    "tied"
+   ],
+   "u189": [
+    "told"
+   ],
+   "u190": [
+    "toss",
+    "tossed",
+    "tosses"
+   ],
+   "u191": [
+    "touch",
+    "touched",
+    "touches"
+   ],
+   "u192": [
+    "trade",
+    "traded"
+   ],
+   "u193": [
+    "treat",
+    "treated",
+    "treating"
+   ],
+   "u194": [
+    "trick",
+    "tricked"
+   ],
+   "u195": [
+    "tried",
+    "tries",
+    "try",
+    "trying"
+   ],
+   "u196": [
+    "trip",
+    "tripped",
+    "tripping"
+   ],
+   "u197": [
+    "turn",
+    "turned"
+   ],
+   "u198": [
+    "understand",
+    "understanding"
+   ],
+   "u199": [
+    "volunteer",
+    "volunteered"
+   ],
+   "u200": [
+    "wag",
+    "wagged",
+    "wagging"
+   ],
+   "u201": [
+    "wait",
+    "waited",
+    "waiting",
+    "waits"
+   ],
+   "u202": [
+    "wake",
+    "wakes"
+   ],
+   "u203": [
+    "wandered"
+   ],
+   "u204": [
+    "warn",
+    "warned"
+   ],
+   "u205": [
+    "water",
+    "watered"
+   ],
+   "u206": [
+    "waved"
+   ],
+   "u207": [
+    "wiggle",
+    "wiggled"
+   ],
+   "u208": [
+    "win",
+    "wins"
+   ],
+   "u209": [
+    "wish",
+    "wished"
+   ],
+   "u210": [
+    "woke"
+   ],
+   "u211": [
+    "won"
+   ],
+   "u212": [
+    "wonder",
+    "wondered"
+   ],
+   "u213": [
+    "work",
+    "worked",
+    "working",
+    "works"
+   ],
+   "u214": [
+    "write"
+   ],
+   "u215": [
+    "wrote"
+   ],
+   "u216": [
+    "yell",
+    "yelled",
+    "yelling"
+   ],
+   "v1": [
+    "brought",
+    "gave",
+    "give",
+    "given",
+    "gives",
+    "hand",
+    "handed",
+    "handing",
+    "hands",
+    "lend",
+    "lent",
+    "pass",
+    "passed",
+    "passing",
+    "send",
+    "sending",
+    "sent"
+   ],
+   "v10": [
+    "drank",
+    "drink",
+    "drinking",
+    "drinks"
+   ],
+   "v11": [
+    "notice",
+    "noticed",
+    "saw",
+    "see",
+    "seeing",
+    "seen",
+    "sees",
+    "watch",
+    "watched",
+    "watches",
+    "watching"
+   ],
+   "v12": [
+    "build",
+    "building",
+    "built",
+    "made",
+    "make",
+    "makes"
+   ],
+   "v13": [
+    "read",
+    "reading",
+    "reads"
+   ],
+   "v14": [
+    "play",
+    "played",
+    "plays"
+   ],
+   "v15": [
+    "wear",
+    "wearing",
+    "wears",
+    "wore"
+   ],
+   "v16": [
+    "ride",
+    "rides",
+    "rode"
+   ],
+   "v17": [
+    "clean",
+    "cleaned",
+    "cleaning",
+    "wash",
+    "washed",
+    "washing"
+   ],
+   "v18": [
+    "draw",
+    "drawing",
+    "drew",
+    "paint",
+    "painted"
+   ],
+   "v19": [
+    "threw",
+    "throw"
+   ],
+   "v2": [
+    "bring",
+    "bringing",
+    "brings",
+    "brought",
+    "carried",
+    "carry",
+    "carrying",
+    "drop",
+    "dropped",
+    "drops",
+    "hid",
+    "hidden",
+    "hide",
+    "hides",
+    "hiding",
+    "leave",
+    "leaves",
+    "left",
+    "move",
+    "moved",
+    "moves",
+    "place",
+    "placed",
+    "places",
+    "put",
+    "puts",
+    "set",
+    "take",
+    "threw",
+    "throw",
+    "throwing",
+    "throws",
+    "took"
+   ],
+   "v20": [
+    "chase",
+    "chased",
+    "chases"
+   ],
+   "v21": [
+    "use",
+    "used",
+    "uses"
+   ],
+   "v22": [
+    "choose",
+    "chose",
+    "chosen"
+   ],
+   "v23": [
+    "help",
+    "helped",
+    "helping",
+    "helps"
+   ],
+   "v3": [
+    "arrive",
+    "arrived",
+    "arrives",
+    "came",
+    "come",
+    "comes",
+    "drive",
+    "drove",
+    "flew",
+    "fly",
+    "flying",
+    "go",
+    "goes",
+    "going",
+    "gone",
+    "head",
+    "headed",
+    "heading",
+    "jump",
+    "jumped",
+    "jumping",
+    "jumps",
+    "live",
+    "lived",
+    "lives",
+    "move",
+    "moved",
+    "play",
+    "played",
+    "playing",
+    "ran",
+    "return",
+    "returned",
+    "returning",
+    "ride",
+    "rode",
+    "run",
+    "runs",
+    "rush",
+    "rushed",
+    "rushes",
+    "rushing",
+    "sat",
+    "sit",
+    "sleep",
+    "sleeping",
+    "slept",
+    "stay",
+    "stayed",
+    "travel",
+    "traveled",
+    "traveling",
+    "travelled",
+    "travels",
+    "walk",
+    "walked",
+    "walking",
+    "walks",
+    "went"
+   ],
+   "v4": [
+    "get",
+    "gets",
+    "got",
+    "grab",
+    "grabbed",
+    "grabs",
+    "keep",
+    "keeping",
+    "keeps",
+    "kept",
+    "pick up",
+    "picked up",
+    "picks up",
+    "receive",
+    "received",
+    "take",
+    "takes",
+    "took"
+   ],
+   "v5": [
+    "bought",
+    "buy",
+    "buying",
+    "buys",
+    "purchase",
+    "purchased"
+   ],
+   "v6": [
+    "discover",
+    "discovered",
+    "find",
+    "finding",
+    "finds",
+    "found"
+   ],
+   "v7": [
+    "ate",
+    "eat",
+    "eating",
+    "eats"
+   ],
+   "v8": [
+    "open",
+    "opened",
+    "opening",
+    "opens"
+   ],
+   "v9": [
+    "close",
+    "closed",
+    "shut"
+   ]
+  },
+  "ZE": {
+   "z1": [
+    "feel",
+    "feels",
+    "felt",
+    "is feeling",
+    "was feeling",
+    "became",
+    "got very",
+    "seemed",
+    "looked"
+   ]
+  },
+  "ZF": {
+   "happy": [
+    "happy",
+    "glad"
+   ],
+   "sad": [
+    "sad",
+    "unhappy"
+   ],
+   "angry": [
+    "angry",
+    "mad"
+   ],
+   "excited": [
+    "excited"
+   ],
+   "tired": [
+    "tired"
+   ],
+   "sleepy": [
+    "sleepy"
+   ],
+   "afraid": [
+    "afraid",
+    "scared",
+    "frightened"
+   ],
+   "hungry": [
+    "hungry"
+   ],
+   "thirsty": [
+    "thirsty"
+   ],
+   "surprised": [
+    "surprised"
+   ],
+   "worried": [
+    "worried"
+   ],
+   "nervous": [
+    "nervous"
+   ],
+   "upset": [
+    "upset"
+   ],
+   "lonely": [
+    "lonely"
+   ],
+   "bored": [
+    "bored"
+   ],
+   "proud": [
+    "proud"
+   ],
+   "sick": [
+    "sick",
+    "ill"
+   ],
+   "cold": [
+    "cold"
+   ],
+   "hot": [
+    "hot"
+   ],
+   "wet": [
+    "wet"
+   ],
+   "hurt": [
+    "hurt"
+   ]
+  },
+  "ZP": {
+   "z2": [
+    "works as",
+    "worked as",
+    "became",
+    "wants to be"
+   ]
+  },
+  "ZW": {
+   "z3": [
+    "works",
+    "worked",
+    "work",
+    "is working",
+    "was working"
+   ],
+   "z5": [
+    "lives",
+    "live",
+    "lived",
+    "resides",
+    "reside"
+   ],
+   "z6": [
+    "studies",
+    "studied",
+    "study"
+   ]
+  },
+  "ZI": {
+   "cry": [
+    "cry",
+    "cried",
+    "cries",
+    "crying"
+   ],
+   "laugh": [
+    "laugh",
+    "laughed",
+    "laughs",
+    "laughing"
+   ],
+   "smile": [
+    "smile",
+    "smiled",
+    "smiles",
+    "smiling"
+   ],
+   "stop": [
+    "stop",
+    "stopped",
+    "stops"
+   ],
+   "leave": [
+    "leave",
+    "left",
+    "leaves"
+   ],
+   "hide": [
+    "hide",
+    "hid",
+    "hides"
+   ],
+   "sleep": [
+    "sleep",
+    "slept",
+    "sleeps"
+   ],
+   "run": [
+    "run",
+    "ran",
+    "runs"
+   ],
+   "jump": [
+    "jump",
+    "jumped",
+    "jumps"
+   ],
+   "dance": [
+    "dance",
+    "danced",
+    "dances"
+   ],
+   "fall": [
+    "fall",
+    "fell",
+    "falls"
+   ],
+   "yell": [
+    "yell",
+    "yelled",
+    "yells"
+   ],
+   "shout": [
+    "shout",
+    "shouted",
+    "shouts"
+   ],
+   "wait": [
+    "wait",
+    "waited",
+    "waits"
+   ],
+   "swim": [
+    "swim",
+    "swam",
+    "swims"
+   ],
+   "sing": [
+    "sing",
+    "sang",
+    "sings"
+   ]
+  },
+  "ZR": {
+   "z81": [
+    "bigger",
+    "larger"
+   ],
+   "z82": [
+    "smaller"
+   ],
+   "z83": [
+    "taller"
+   ],
+   "z84": [
+    "shorter"
+   ],
+   "z85": [
+    "older"
+   ],
+   "z86": [
+    "younger"
+   ],
+   "z87": [
+    "heavier"
+   ],
+   "z88": [
+    "lighter"
+   ],
+   "z89": [
+    "faster"
+   ],
+   "z90": [
+    "slower"
+   ],
+   "z91": [
+    "longer"
+   ]
+  },
+  "ZC": {
+   "d": [
+    "because",
+    "since"
+   ]
+  },
+  "ZQ": {
+   "d": [
+    "why",
+    "for what reason"
+   ]
+  },
+  "ZB": {
+   "d": [
+    "really",
+    "very",
+    "quite",
+    "so",
+    "a little"
+   ]
+  },
+  "ZJ": {
+   "d": [
+    "and",
+    "and then",
+    "then"
+   ]
+  },
+  "ZX": {
+   "d": [
+    "together with",
+    "along with",
+    "with"
+   ]
+  },
+  "ZY": {
+   "d": [
+    "from",
+    "out of"
+   ]
+  },
+  "ZN": {
+   "d": [
+    "there are",
+    "there is",
+    "there was",
+    "there were"
+   ]
+  },
+  "ZL": {
+   "d": [
+    "who",
+    "that"
+   ]
+  },
+  "ZU": {
+   "d": [
+    "always",
+    "often",
+    "usually",
+    "also",
+    "sometimes",
+    "quickly",
+    "slowly",
+    "carefully",
+    "suddenly",
+    "happily",
+    "quietly",
+    "immediately",
+    "gently",
+    "just",
+    "already",
+    "finally"
+   ]
+  },
+  "ZT": {
+   "morning": [
+    "this morning",
+    "in the morning"
+   ],
+   "afternoon": [
+    "this afternoon",
+    "in the afternoon"
+   ],
+   "evening": [
+    "in the evening",
+    "this evening"
+   ],
+   "night": [
+    "at night",
+    "last night"
+   ],
+   "noon": [
+    "at noon"
+   ],
+   "breakfast": [
+    "at breakfast"
+   ],
+   "lunch": [
+    "at lunch"
+   ],
+   "dinner": [
+    "at dinner"
+   ],
+   "monday": [
+    "on monday"
+   ],
+   "tuesday": [
+    "on tuesday"
+   ],
+   "wednesday": [
+    "on wednesday"
+   ],
+   "thursday": [
+    "on thursday"
+   ],
+   "friday": [
+    "on friday"
+   ],
+   "saturday": [
+    "on saturday"
+   ],
+   "sunday": [
+    "on sunday"
+   ]
+  }
+ },
+ "closed": [
+  "it",
+  "he",
+  "she",
+  "him",
+  "her",
+  "them",
+  "they",
+  "there",
+  "who",
+  "what",
+  "which",
+  "where",
+  "why",
+  "when",
+  "how",
+  "whom",
+  "is",
+  "was",
+  "were",
+  "are",
+  "did",
+  "does",
+  "can",
+  "will",
+  "if",
+  "not",
+  "then",
+  "and",
+  "before",
+  "after",
+  "to",
+  "in",
+  "on",
+  "at",
+  "under",
+  "inside",
+  "beside",
+  "outside",
+  "by",
+  "behind",
+  "over",
+  "from",
+  "that",
+  "a",
+  "an",
+  "the",
+  "because",
+  "when",
+  "while",
+  "with",
+  "between",
+  "than",
+  "during",
+  "through",
+  "for",
+  "as",
+  "whether",
+  "but",
+  "or",
+  "somewhere",
+  "whose"
+ ],
+ "constructions": [
+  [
+   "E",
+   [
+    "$*"
+   ],
+   [
+    ".",
+    "$0"
+   ],
+   0.8
+  ],
+  [
+   "E",
+   [
+    "$D",
+    "$E"
+   ],
+   "$1"
+  ],
+  [
+   "E",
+   [
+    "$U",
+    "$E"
+   ],
+   "$1",
+   0.96
+  ],
+  [
+   "E",
+   [
+    "$C",
+    "$E"
+   ],
+   [
+    "attr",
+    "$1",
+    "r3",
+    "$0"
+   ],
+   0.8
+  ],
+  [
+   "E",
+   [
+    "$L"
+   ],
+   [
+    "%",
+    "p"
+   ],
+   8
+  ],
+  [
+   "E",
+   [
+    "it"
+   ],
+   [
+    "%",
+    "o"
+   ],
+   8
+  ],
+  [
+   "E",
+   [
+    "there"
+   ],
+   [
+    "%",
+    "l"
+   ],
+   6
+  ],
+  [
+   "E",
+   [
+    "the",
+    "$C",
+    "one"
+   ],
+   [
+    "%",
+    "",
+    [
+     "r3",
+     "?0",
+     "$1"
+    ]
+   ],
+   10
+  ],
+  [
+   "E",
+   [
+    "the",
+    "$E",
+    "that",
+    "$E",
+    "$H"
+   ],
+   [
+    "%",
+    "",
+    [
+     "r1",
+     "?0",
+     "$3"
+    ]
+   ],
+   1
+  ],
+  [
+   "PP",
+   [
+    "$P",
+    "$E"
+   ],
+   "$1"
+  ],
+  [
+   "PP",
+   [
+    "$TO",
+    "$E"
+   ],
+   "$1"
+  ],
+  [
+   "S",
+   [
+    "$T",
+    "$S"
+   ],
+   "$1"
+  ],
+  [
+   "S",
+   [
+    "$S",
+    "$G",
+    "$S"
+   ],
+   [
+    "seq",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$S",
+    "after",
+    "$S"
+   ],
+   [
+    "seq",
+    "$2",
+    "$0"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$S",
+    "before",
+    "$S"
+   ],
+   [
+    "seq",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$M",
+    "that",
+    "$S"
+   ],
+   [
+    "@",
+    "$1",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$M",
+    "$S"
+   ],
+   [
+    "@",
+    "$1",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$H",
+    "$E"
+   ],
+   [
+    "+",
+    "$1",
+    "$2",
+    "$0"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$H",
+    "$D",
+    "$C",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$4",
+     "$0"
+    ],
+    [
+     "+",
+     "r3",
+     "$4",
+     "$3"
+    ]
+   ],
+   4
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$H",
+    "$E",
+    "and",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$2",
+     "$0"
+    ],
+    [
+     "+",
+     "$1",
+     "$4",
+     "$0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$H",
+    "$N",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$3",
+     "$0"
+    ],
+    [
+     "+",
+     "r10",
+     "$0",
+     "$3",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$J",
+    "$H",
+    "$E"
+   ],
+   [
+    "-",
+    "$2",
+    "$3",
+    "$0"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "belongs",
+    "to",
+    "$E"
+   ],
+   [
+    "+",
+    "r1",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$P",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "r2",
+     "$0",
+     "$3"
+    ],
+    [
+     "+",
+     "r13",
+     "$0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$I",
+    "$P",
+    "$E"
+   ],
+   [
+    "-",
+    "$2",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$C"
+   ],
+   [
+    "+",
+    "r3",
+    "$0",
+    "$2"
+   ],
+   5
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$E"
+   ],
+   [
+    "+",
+    "r11",
+    "$0",
+    "$2"
+   ],
+   0.4
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$I",
+    "$E"
+   ],
+   [
+    "-",
+    "r11",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$D",
+    "$C",
+    "$E",
+    "$A",
+    "$P",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "r3",
+     [
+      "new",
+      "$2"
+     ],
+     "$1"
+    ],
+    [
+     "+",
+     "r2",
+     [
+      "new",
+      "$2"
+     ],
+     "$5"
+    ],
+    [
+     "+",
+     "r13",
+     [
+      "new",
+      "$2"
+     ],
+     "$4"
+    ]
+   ],
+   6
+  ],
+  [
+   "S",
+   [
+    "there",
+    "$A",
+    "$E",
+    "$PP"
+   ],
+   [
+    "+",
+    "r2",
+    "$2",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V1",
+    "$E",
+    "to",
+    "$E"
+   ],
+   [
+    "!",
+    "$1",
+    "$0",
+    "$2",
+    "$4"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V1",
+    "$E",
+    "$E"
+   ],
+   [
+    "!",
+    "$1",
+    "$0",
+    "$3",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$V1",
+    "to",
+    "$E",
+    "by",
+    "$E"
+   ],
+   [
+    "!",
+    "$2",
+    "$6",
+    "$0",
+    "$4"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$V1",
+    "$E",
+    "by",
+    "$E"
+   ],
+   [
+    "!",
+    "$2",
+    "$5",
+    "$3",
+    "$0"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V2",
+    "$E",
+    "$P",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2",
+     "$4"
+    ],
+    [
+     "+",
+     "r13",
+     "$2",
+     "$3"
+    ],
+    [
+     "+",
+     "r14",
+     "$1",
+     "$0",
+     "$2",
+     "$3",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$V2",
+    "$PP",
+    "by",
+    "$E"
+   ],
+   [
+    "!",
+    "$2",
+    "$5",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V3",
+    "$PP"
+   ],
+   [
+    "!",
+    "$1",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V4",
+    "$E"
+   ],
+   [
+    "!",
+    "$1",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$E"
+   ],
+   [
+    "+",
+    "$1",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$J",
+    "$V",
+    "$E"
+   ],
+   [
+    "-",
+    "$2",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$V",
+    "$E"
+   ],
+   [
+    "+",
+    "$2",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$V",
+    "by",
+    "$E"
+   ],
+   [
+    "+",
+    "$2",
+    "$4",
+    "$0"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$E",
+    "and",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "$1",
+     "$0",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "and",
+    "$E",
+    "$V",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$3",
+     "$0",
+     "$4"
+    ],
+    [
+     "+",
+     "$3",
+     "$2",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$E",
+    "$PP"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "r2",
+     "$0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V3",
+    "$PP",
+    "to",
+    "$V",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "r12",
+     "$0",
+     "$4",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$N",
+    "years",
+    "old"
+   ],
+   [
+    "+",
+    "r6",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "name",
+    "$A",
+    "$E"
+   ],
+   [
+    "+",
+    "r5",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "named",
+    "$E"
+   ],
+   [
+    "+",
+    "r5",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "called",
+    "$E"
+   ],
+   [
+    "+",
+    "r5",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "all",
+    "$E",
+    "are",
+    "$E"
+   ],
+   [
+    ":",
+    [
+     [
+      "r11",
+      "?0",
+      "$1"
+     ]
+    ],
+    [
+     "r11",
+     "?0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$A",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r2",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$A",
+    "$E",
+    "now"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r2",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$B",
+    "$E",
+    "$V3"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$B",
+    "$E",
+    "$V2",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "$4",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$B",
+    "$E",
+    "$M",
+    "$E",
+    "$A"
+   ],
+   [
+    "@",
+    "$3",
+    "$2",
+    [
+     "?",
+     "?0",
+     [
+      "r2",
+      "$4",
+      "?0"
+     ]
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$A",
+    "$E",
+    "before",
+    "$E",
+    "$V2",
+    "$E"
+   ],
+   [
+    "^",
+    [
+     "?",
+     "?0",
+     [
+      "r2",
+      "$2",
+      "?0"
+     ]
+    ],
+    [
+     "$5",
+     "$4",
+     "$6",
+     "?1"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$A",
+    "$E",
+    "before",
+    "$E"
+   ],
+   [
+    "^",
+    [
+     "?",
+     "?0",
+     [
+      "r2",
+      "$2",
+      "?0"
+     ]
+    ],
+    [
+     "r2",
+     "$2",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$H",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$H",
+    "$E",
+    "now"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$B",
+    "$E",
+    "belong",
+    "to"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r1",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$V1",
+    "$E",
+    "to",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "?0",
+     "$2",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$V1",
+    "$E",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "?0",
+     "$3",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$B",
+    "$E",
+    "$V1",
+    "$E",
+    "to"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "$4",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$V2",
+    "$E",
+    "$P",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r14",
+     "$1",
+     "?0",
+     "$2",
+     "$3",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$V3",
+    "$PP"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$V4",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$V",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$B",
+    "$E",
+    "$V"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V1",
+    "to",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "?0",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V1",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "?0",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V2",
+    "$P",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r14",
+     "$3",
+     "$2",
+     "?0",
+     "$4",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V4"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$H"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "$P",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r2",
+     "?0",
+     "$3"
+    ],
+    [
+     "r13",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r11",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$K",
+    "$A",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r3",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "the",
+    "$F",
+    "of",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$5",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "how",
+    "old",
+    "$A",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r6",
+     "$3",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "how",
+    "many",
+    "$E",
+    "$B",
+    "$E",
+    "have"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r10",
+     "$4",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$A",
+    "$E",
+    "$P",
+    "$E"
+   ],
+   [
+    "&",
+    [
+     "?=",
+     "r2",
+     "$1",
+     "$3"
+    ],
+    [
+     "?=",
+     "r13",
+     "$1",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$A",
+    "$E",
+    "$C"
+   ],
+   [
+    "?=",
+    "r3",
+    "$1",
+    "$2"
+   ],
+   5
+  ],
+  [
+   "Q",
+   [
+    "$A",
+    "$E",
+    "$E"
+   ],
+   [
+    "?=",
+    "r11",
+    "$1",
+    "$2"
+   ],
+   0.4
+  ],
+  [
+   "Q",
+   [
+    "$B",
+    "$E",
+    "$V",
+    "$E"
+   ],
+   [
+    "?=",
+    "$2",
+    "$1",
+    "$3"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$B",
+    "$E",
+    "$H",
+    "$E"
+   ],
+   [
+    "?=",
+    "$2",
+    "$3",
+    "$1"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$B",
+    "$E",
+    "$V3",
+    "$PP"
+   ],
+   [
+    "?=",
+    "$2",
+    "$1",
+    "$3"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$B",
+    "$E",
+    "$V1",
+    "$E",
+    "to",
+    "$E"
+   ],
+   [
+    "?=",
+    "$2",
+    "$1",
+    "$3",
+    "$5"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$A",
+    "the",
+    "$E",
+    "that",
+    "$E",
+    "$V4"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$6",
+     "$5",
+     "$3"
+    ],
+    [
+     "r2",
+     "$3",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$H",
+    "the",
+    "$C",
+    "one"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r1",
+     "?1",
+     "?0"
+    ],
+    [
+     "r3",
+     "?1",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$K",
+    "$A",
+    "the",
+    "$E",
+    "that",
+    "$E",
+    "$V4"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$6",
+     "$5",
+     "$3"
+    ],
+    [
+     "r3",
+     "$3",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$Q"
+   ],
+   "$0"
+  ],
+  [
+   "E",
+   [
+    "$DN",
+    "$E"
+   ],
+   [
+    "new",
+    "$1"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$I",
+    "$C"
+   ],
+   [
+    "-",
+    "r3",
+    "$0",
+    "$2"
+   ],
+   5
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V2",
+    "$E",
+    "to",
+    "$E"
+   ],
+   [
+    "!",
+    "$1",
+    "$0",
+    "$2",
+    "$4"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$DN",
+    "$C",
+    "$E",
+    "$A",
+    "$P",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "r3",
+     [
+      "new",
+      "$2"
+     ],
+     "$1"
+    ],
+    [
+     "+",
+     "r2",
+     [
+      "new",
+      "$2"
+     ],
+     "$5"
+    ],
+    [
+     "+",
+     "r13",
+     [
+      "new",
+      "$2"
+     ],
+     "$4"
+    ]
+   ],
+   6
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$H",
+    "$DN",
+    "$C",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     [
+      "new",
+      "$4"
+     ],
+     "$0"
+    ],
+    [
+     "+",
+     "r3",
+     [
+      "new",
+      "$4"
+     ],
+     "$3"
+    ]
+   ],
+   4
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$Z",
+    "$E"
+   ],
+   [
+    "+",
+    "$2",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "$Z",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$2",
+     "?0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$A",
+    "$E",
+    "$Z",
+    "$E"
+   ],
+   [
+    "?=",
+    "$2",
+    "$1",
+    "$3"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$V2",
+    "$E",
+    "to",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "?0",
+     "$2",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V2",
+    "to",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "?0",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "yesterday",
+    "$S"
+   ],
+   [
+    "t",
+    "-1",
+    "$1"
+   ]
+  ],
+  [
+   "ZF",
+   [
+    "$ZB",
+    "$ZF"
+   ],
+   "$1"
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZE",
+    "$ZF"
+   ],
+   [
+    "+",
+    "$1",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$ZF"
+   ],
+   [
+    "+",
+    "z1",
+    "$0",
+    "$2"
+   ],
+   3
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$I",
+    "$ZF"
+   ],
+   [
+    "-",
+    "z1",
+    "$0",
+    "$2"
+   ],
+   3
+  ],
+  [
+   "Q",
+   [
+    "how",
+    "$B",
+    "$E",
+    "feel"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z1",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "how",
+    "$A",
+    "$E",
+    "feeling"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z1",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$ZE",
+    "$ZF"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z1",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$ZF"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z1",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$A",
+    "$E",
+    "$ZF"
+   ],
+   [
+    "?=",
+    "z1",
+    "$1",
+    "$2"
+   ],
+   3
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZI"
+   ],
+   [
+    "+",
+    "z8",
+    "$0",
+    "$1"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$ZI"
+   ],
+   [
+    "+",
+    "z8",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$ZI"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z8",
+     "?0",
+     "$1"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$B",
+    "$E",
+    "$ZI"
+   ],
+   [
+    "?=",
+    "z8",
+    "$1",
+    "$2"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "do"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z8",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZI",
+    "$ZC",
+    "$E",
+    "$A",
+    "$ZF"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "z8",
+     "$0",
+     "$1"
+    ],
+    [
+     "+",
+     "z1",
+     "$3",
+     "$5"
+    ],
+    [
+     "+",
+     "z12",
+     "$0",
+     "$1",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZI",
+    "$ZC",
+    "$E",
+    "$ZE",
+    "$ZF"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "z8",
+     "$0",
+     "$1"
+    ],
+    [
+     "+",
+     "z1",
+     "$3",
+     "$5"
+    ],
+    [
+     "+",
+     "z12",
+     "$0",
+     "$1",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$ZQ",
+    "$B",
+    "$E",
+    "$ZI"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z12",
+     "$2",
+     "$3",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$ZF",
+    "$ZC",
+    "$E",
+    "$ZI"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "z1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "z8",
+     "$4",
+     "$5"
+    ],
+    [
+     "+",
+     "z13",
+     "$0",
+     "$2",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$ZQ",
+    "$A",
+    "$E",
+    "$ZF"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z13",
+     "$2",
+     "$3",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V3",
+    "$PP",
+    "to",
+    "$ZI"
+   ],
+   [
+    "*",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "z14",
+     "$0",
+     "$2",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$ZQ",
+    "$B",
+    "$E",
+    "$V3",
+    "$PP"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z14",
+     "$2",
+     "$4",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V3",
+    "$PP",
+    "to",
+    "do"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z14",
+     "$2",
+     "$4",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V3",
+    "$PP",
+    "to",
+    "$V"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r12",
+     "$2",
+     "$5",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZP",
+    "$E"
+   ],
+   [
+    "+",
+    "$1",
+    "$0",
+    "$2"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "work",
+    "as"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z2",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r11",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "works",
+    "as",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z2",
+     "?0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZW",
+    "$P",
+    "$E"
+   ],
+   [
+    "+",
+    "$1",
+    "$0",
+    "$3"
+   ],
+   2
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$B",
+    "$E",
+    "$ZW"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "?0"
+    ]
+   ],
+   2
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$ZW",
+    "$P",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "?0",
+     "$3"
+    ]
+   ],
+   2
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$ZR",
+    "than",
+    "$E"
+   ],
+   [
+    "+",
+    "$2",
+    "$0",
+    "$4"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$A",
+    "$E",
+    "$ZR",
+    "than",
+    "$E"
+   ],
+   [
+    "?=",
+    "$2",
+    "$1",
+    "$4"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$ZR",
+    "than",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$2",
+     "?0",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "$ZR",
+    "than",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$2",
+     "?0",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "between",
+    "$E",
+    "and",
+    "$E"
+   ],
+   [
+    "+",
+    "z18",
+    "$0",
+    "$3",
+    "$5"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "between",
+    "$E",
+    "and",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z18",
+     "?0",
+     "$3",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$A",
+    "$ZX",
+    "$E"
+   ],
+   [
+    "+",
+    "z4",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$ZX",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z4",
+     "?0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$E",
+    "with"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z4",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$P",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r2",
+     "?0",
+     "$3"
+    ],
+    [
+     "r13",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$Z",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$2",
+     "?0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V3",
+    "$PP",
+    "$ZX",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "!",
+     "$1",
+     "$4",
+     "$2"
+    ],
+    [
+     "+",
+     "z4",
+     "$0",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V3",
+    "$ZX",
+    "$E",
+    "$PP"
+   ],
+   [
+    "*",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$4"
+    ],
+    [
+     "!",
+     "$1",
+     "$3",
+     "$4"
+    ],
+    [
+     "+",
+     "z4",
+     "$0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$B",
+    "$E",
+    "$V3",
+    "$PP",
+    "with"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "$4"
+    ],
+    [
+     "$3",
+     "?0",
+     "$4"
+    ],
+    [
+     "z4",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V3",
+    "$ZY",
+    "$E",
+    "to",
+    "$E"
+   ],
+   [
+    "seq",
+    [
+     "+",
+     "r2",
+     "$0",
+     "$3"
+    ],
+    [
+     "!",
+     "$1",
+     "$0",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V2",
+    "$E",
+    "$ZY",
+    "$E",
+    "to",
+    "$E"
+   ],
+   [
+    "seq",
+    [
+     "+",
+     "r2",
+     "$2",
+     "$4"
+    ],
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2",
+     "$6"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "and",
+    "$E",
+    "$V3",
+    "$PP"
+   ],
+   [
+    "*",
+    [
+     "!",
+     "$3",
+     "$0",
+     "$4"
+    ],
+    [
+     "!",
+     "$3",
+     "$2",
+     "$4"
+    ],
+    [
+     "+",
+     "z4",
+     "$0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "and",
+    "$E",
+    "$A",
+    "$P",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "r2",
+     "$0",
+     "$5"
+    ],
+    [
+     "+",
+     "r13",
+     "$0",
+     "$4"
+    ],
+    [
+     "+",
+     "r2",
+     "$2",
+     "$5"
+    ],
+    [
+     "+",
+     "r13",
+     "$2",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V3",
+    "$PP",
+    "$ZJ",
+    "$V3",
+    "$PP"
+   ],
+   [
+    "seq",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "!",
+     "$4",
+     "$0",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V4",
+    "$E",
+    "$ZJ",
+    "$V2",
+    "it",
+    "$P",
+    "$E"
+   ],
+   [
+    "seq",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "!",
+     "$4",
+     "$0",
+     "$2",
+     "$7"
+    ],
+    [
+     "+",
+     "r13",
+     "$2",
+     "$6"
+    ],
+    [
+     "+",
+     "r14",
+     "$4",
+     "$0",
+     "$2",
+     "$6",
+     "$7"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V4",
+    "$E",
+    "$ZJ",
+    "$V1",
+    "it",
+    "to",
+    "$E"
+   ],
+   [
+    "seq",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "!",
+     "$4",
+     "$0",
+     "$2",
+     "$7"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$E",
+    "$ZJ",
+    "$V",
+    "$E"
+   ],
+   [
+    "seq",
+    [
+     "+",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "$4",
+     "$0",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$E",
+    "$ZJ",
+    "$V",
+    "it"
+   ],
+   [
+    "seq",
+    [
+     "+",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "$4",
+     "$0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V4",
+    "$E",
+    "$ZJ",
+    "$V",
+    "it"
+   ],
+   [
+    "seq",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "$4",
+     "$0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$E",
+    "$P",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "r2",
+     "$0",
+     "$4"
+    ],
+    [
+     "+",
+     "r13",
+     "$0",
+     "$3"
+    ],
+    [
+     "+",
+     "z11",
+     "$0",
+     "$1",
+     "$2",
+     "$4"
+    ]
+   ],
+   2
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$B",
+    "$E",
+    "$V",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z11",
+     "$2",
+     "$3",
+     "$4",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V",
+    "$P",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z11",
+     "$2",
+     "$3",
+     "?0",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$E",
+    "$ZX",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "z17",
+     "$0",
+     "$1",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$V",
+    "$E",
+    "with"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "$4"
+    ],
+    [
+     "z17",
+     "$2",
+     "$3",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$E",
+    "for",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "z19",
+     "$0",
+     "$2",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$B",
+    "$E",
+    "$V",
+    "$E",
+    "for"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "$4"
+    ],
+    [
+     "z19",
+     "$2",
+     "$4",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$E",
+    "$ZT"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "z23",
+     "$0",
+     "$1",
+     "$2",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "when",
+    "$B",
+    "$E",
+    "$V",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z23",
+     "$2",
+     "$3",
+     "$4",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V3",
+    "$PP",
+    "$ZT"
+   ],
+   [
+    "*",
+    [
+     "!",
+     "$1",
+     "$0",
+     "$2"
+    ],
+    [
+     "+",
+     "z22",
+     "$0",
+     "$3",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "when",
+    "$B",
+    "$E",
+    "$V3",
+    "$PP"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "$4"
+    ],
+    [
+     "z22",
+     "$2",
+     "?0",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$V",
+    "$N",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "$1",
+     "$0",
+     "$3"
+    ],
+    [
+     "+",
+     "z10",
+     "$0",
+     "$3",
+     "$2"
+    ],
+    [
+     "+",
+     "z21",
+     "$0",
+     "$3",
+     "$1"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "how",
+    "many",
+    "$E",
+    "$B",
+    "$E",
+    "$V"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z10",
+     "$4",
+     "$2",
+     "?0"
+    ],
+    [
+     "z21",
+     "$4",
+     "$2",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$ZN",
+    "$N",
+    "$E",
+    "$P",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "+",
+     "r2",
+     "$2",
+     "$4"
+    ],
+    [
+     "+",
+     "r13",
+     "$2",
+     "$3"
+    ],
+    [
+     "+",
+     "z10",
+     "$4",
+     "$2",
+     "$1"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "how",
+    "many",
+    "$E",
+    "$A",
+    "$P",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z10",
+     "$5",
+     "$2",
+     "?0"
+    ],
+    [
+     "r13",
+     "$2",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "how",
+    "many",
+    "$E",
+    "$A",
+    "there",
+    "$P",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "z10",
+     "$6",
+     "$2",
+     "?0"
+    ],
+    [
+     "r13",
+     "$2",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "how",
+    "many",
+    "people",
+    "$V",
+    "$E"
+   ],
+   [
+    "#",
+    [
+     "?",
+     "?0",
+     [
+      "$3",
+      "?0",
+      "$4"
+     ]
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "how",
+    "many",
+    "people",
+    "$V3",
+    "$PP"
+   ],
+   [
+    "#",
+    [
+     "?",
+     "?0",
+     [
+      "$3",
+      "?0",
+      "$4"
+     ]
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "every",
+    "$E",
+    "$V",
+    "$E"
+   ],
+   [
+    ":",
+    [
+     [
+      "r11",
+      "?0",
+      "$1"
+     ]
+    ],
+    [
+     "$2",
+     "?0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "all",
+    "$E",
+    "$V",
+    "$E"
+   ],
+   [
+    ":",
+    [
+     [
+      "r11",
+      "?0",
+      "$1"
+     ]
+    ],
+    [
+     "$2",
+     "?0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "every",
+    "$E",
+    "is",
+    "$E"
+   ],
+   [
+    ":",
+    [
+     [
+      "r11",
+      "?0",
+      "$1"
+     ]
+    ],
+    [
+     "r11",
+     "?0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZU",
+    "$V",
+    "$E"
+   ],
+   [
+    "+",
+    "$2",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZU",
+    "$V3",
+    "$PP"
+   ],
+   [
+    "!",
+    "$2",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZU",
+    "$V4",
+    "$E"
+   ],
+   [
+    "!",
+    "$2",
+    "$0",
+    "$3"
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZU",
+    "$V2",
+    "$E",
+    "$P",
+    "$E"
+   ],
+   [
+    "*",
+    [
+     "!",
+     "$2",
+     "$0",
+     "$3",
+     "$5"
+    ],
+    [
+     "+",
+     "r13",
+     "$3",
+     "$4"
+    ],
+    [
+     "+",
+     "r14",
+     "$2",
+     "$0",
+     "$3",
+     "$4",
+     "$5"
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$ZU",
+    "$V1",
+    "$E",
+    "to",
+    "$E"
+   ],
+   [
+    "!",
+    "$2",
+    "$0",
+    "$3",
+    "$5"
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "$E",
+    "$V"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$V",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$2",
+     "?0",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "$E",
+    "$H"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$H",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$2",
+     "$3",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$E",
+    "$V",
+    "by"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "?0",
+     "$2"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "$V",
+    "by",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$2",
+     "$4",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "$V2",
+    "$P",
+    "$E",
+    "by",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$2",
+     "$6",
+     "?0",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$A",
+    "$V1",
+    "to",
+    "$E",
+    "by",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$2",
+     "$6",
+     "?0",
+     "$4"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$A",
+    "$E",
+    "$V1",
+    "to"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$3",
+     "?1",
+     "$2",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "whose",
+    "$E",
+    "$A",
+    "it"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r1",
+     "$1",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "whose",
+    "$E",
+    "$A",
+    "this"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "r1",
+     "$1",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$A",
+    "the",
+    "$E",
+    "$ZL",
+    "$E",
+    "$V"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$6",
+     "$5",
+     "$3"
+    ],
+    [
+     "r2",
+     "$3",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$K",
+    "$A",
+    "the",
+    "$E",
+    "$ZL",
+    "$E",
+    "$V"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$6",
+     "$5",
+     "$3"
+    ],
+    [
+     "r3",
+     "$3",
+     "?0"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$V",
+    "the",
+    "$E",
+    "$ZL",
+    "$E",
+    "$V"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "$1",
+     "?0",
+     "$3"
+    ],
+    [
+     "$6",
+     "$5",
+     "$3"
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$Y",
+    "$B",
+    "$E",
+    "$M",
+    "that",
+    "$E",
+    "$A"
+   ],
+   [
+    "@",
+    "$3",
+    "$2",
+    [
+     "?",
+     "?0",
+     [
+      "r2",
+      "$5",
+      "?0"
+     ]
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$B",
+    "$E",
+    "$M",
+    "$H",
+    "$E"
+   ],
+   [
+    "@",
+    "$3",
+    "$2",
+    [
+     "?",
+     "?0",
+     [
+      "$4",
+      "$5",
+      "?0"
+     ]
+    ]
+   ]
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$M",
+    "$E",
+    "$V"
+   ],
+   [
+    "@",
+    "$3",
+    "$2",
+    [
+     "?",
+     "?0",
+     [
+      "$5",
+      "$4",
+      "?0"
+     ]
+    ]
+   ]
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$EV",
+    "$E"
+   ],
+   [
+    "+",
+    "λf63df06f1405",
+    "$0",
+    "$1",
+    "$2"
+   ],
+   0.257510065989456
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$EV"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "λf63df06f1405",
+     "$2",
+     "$3",
+     "?0"
+    ]
+   ],
+   0.23070858062030306
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$EV",
+    "$TO",
+    "eat"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "λf63df06f1405",
+     "$2",
+     "$3",
+     "?0"
+    ]
+   ],
+   0.1455609079175885
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$EV",
+    "$E",
+    "hungry"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "λf63df06f1405",
+     "?0",
+     "$1",
+     "$2"
+    ]
+   ],
+   0.1455609079175885
+  ],
+  [
+   "S",
+   [
+    "$E",
+    "$EV",
+    "$DN",
+    "$E"
+   ],
+   [
+    "+",
+    "λ43d1ed895c54",
+    "$0",
+    "$1",
+    "$3"
+   ],
+   0.2218070977791825
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$EV",
+    "$D",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "λ43d1ed895c54",
+     "?0",
+     "$1",
+     "$3"
+    ]
+   ],
+   0.1455609079175885
+  ],
+  [
+   "Q",
+   [
+    "$W",
+    "$EV",
+    "$DN",
+    "$E"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "λ43d1ed895c54",
+     "?0",
+     "$1",
+     "$3"
+    ]
+   ],
+   0.1455609079175885
+  ],
+  [
+   "Q",
+   [
+    "$X",
+    "$B",
+    "$E",
+    "$EV"
+   ],
+   [
+    "?",
+    "?0",
+    [
+     "λ43d1ed895c54",
+     "$2",
+     "$3",
+     "?0"
+    ]
+   ],
+   0.1455609079175885
+  ]
+ ],
+ "instruction": {
+  "input_sha256": {
+   "mc160.train.tsv": "4a131bb34a3e15f6042792a6771dae860eb31e3fc8ef03244aa080a4f7c57acc",
+   "mc160.train.ans": "8cda8ed11db06727b0f437b6f87205fb4d83f4c02bcdec7f3f7dd2fdfb277225",
+   "mc500.train.tsv": "9586018203c23e854df19624784fdf6676313eb7531d5f1068723238c7970f49",
+   "mc500.train.ans": "0abaa1cb98bcc1c12c8c65ff8d0848e8279473fe806f7b7f68cb1aa292265314"
+  },
+  "induction": {
+   "examples": 1480,
+   "alignments": 17,
+   "statement_forms": 2,
+   "projection_forms": 6
+  }
+ }
+}

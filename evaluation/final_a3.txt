@@ -1,0 +1,60 @@
+party|It was Kalu's birthday. His friends came over after lunch. They played hide and seek until Mum called them in for cake.
+Whose birthday was it?|Kalu/Kalu's
+When did the friends come over?|after lunch
+What game did they play?|hide and seek
+Who called the children in?|Mum
+morning|When the alarm rang, Tess pulled the blanket over her head. Her dad opened the curtains and sunlight filled the room. At last Tess got out of bed.
+What rang?|alarm
+What did Tess pull over her head?|blanket
+Who opened the curtains?|dad/her dad/Tess's dad
+Did Tess get out of bed in the end?|yes
+fishing|Ken and his grandpa sat on a rock beside the lake. They caught two fish. Grandpa let the smaller fish go and Ken carried the other one home.
+Who sat with Ken?|grandpa/his grandpa/Ken's grandpa
+Where was the rock?|beside lake/by lake
+How many fish did they catch?|two/2/two fish
+Which fish did Ken take home?|bigger fish/larger fish/big one/bigger one/larger one
+painting|Amina wanted to paint a rainbow. She filled a cup with water and dipped her brush into it. The cat knocked the cup over.
+What did Amina want to paint?|rainbow
+What did Amina fill with water?|cup
+What did she dip in the water?|brush/her brush
+Who knocked the cup over?|cat
+rescue|A little bird fell out of its nest. Jo picked it up very gently. He put it in a shoe box and called his mother.
+What fell out of the nest?|bird/little bird
+Who picked up the bird?|Jo
+Where did Jo put the bird?|shoe box/in shoe box
+Who did Jo call?|mother/his mother/Jo's mother
+bakery|The baker took a tray of rolls out of the oven. He put the tray on a shelf above the counter. The whole room smelled of warm bread.
+Who took the tray out of the oven?|baker
+What was on the tray?|rolls/bread rolls
+Where did the baker put the tray?|shelf/on shelf/shelf above counter/on shelf above counter
+Where was the shelf?|above counter
+lost|Before school, Luz put a red ribbon in her hair. By lunchtime it was gone. Her teacher found the ribbon under a desk and gave it back to her.
+What color was the ribbon?|red
+Who found the ribbon?|teacher/her teacher/Luz's teacher
+Where did the teacher find it?|under desk
+Who took the ribbon out of Luz's hair?|?
+help|Obi and his sister went to the garden to help Dad. They picked carrots and beans. Dad washed the carrots while Obi carried the beans inside.
+Where did Obi go?|garden/to garden
+Who went with Obi?|sister/his sister/Obi's sister
+What did they pick?|carrots and beans/beans and carrots
+Who washed the carrots?|Dad
+accident|The wheel came off Pia's toy truck. Pia tried to fix it, but the wheel kept falling off. Her brother fixed the truck with some glue.
+What came off the truck?|wheel
+Who tried to fix the truck first?|Pia
+Who fixed the truck?|brother/her brother/Pia's brother
+What did her brother use to fix the truck?|glue/some glue
+walk|As soon as the dog saw its lead, it ran to the door. Ben put on his coat and took the dog for a walk. Halfway down the street they met a friend.
+Where did the dog run?|door/to door
+What did Ben put on?|coat/his coat
+Who took the dog for a walk?|Ben
+What was the friend's name?|?
+surprise|It was dark in the tent, so Lani switched on her torch. A huge shadow appeared on the wall. It was only her little brother holding up a toy dinosaur.
+Why did Lani switch on her torch?|dark/it was dark/it was dark in tent
+What appeared on the wall?|shadow/huge shadow
+What was her brother holding?|dinosaur/toy dinosaur
+Was there a real dinosaur in the tent?|no
+queue|Nora waited at the ticket office with her aunt. A man in a blue cap gave them two tickets. They hurried through the gate just as the train arrived.
+Who waited with Nora?|aunt/her aunt/Nora's aunt
+Where did Nora wait?|ticket office/at ticket office
+How many tickets did the man give them?|2/two/two tickets
+What arrived as they went through the gate?|train

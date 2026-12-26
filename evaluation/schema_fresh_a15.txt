@@ -1,0 +1,60 @@
+# Post-seal ordinary-prose panel. Authored only after a15_source.seal.json
+# froze the implementation at source SHA-256
+# 5558db23005005200254ab108284b9801c5d57dd4bacfcee4bda1556d6f3ef34.
+# No story or question below was used to change the implementation.
+
+Silver Key|temporal boundaries and identity continuity|At breakfast, Nia placed a silver key in a drawer. Before lunch, she took the key from the drawer and slipped it into her pocket. After lunch, she left it on the desk.
+initial|Where was the silver key at breakfast?|drawer/a drawer/in a drawer
+boundary|Where was the key before Nia took it?|drawer/a drawer/in a drawer
+transition|Who took the key from the drawer?|Nia
+intermediate|Where was the key after Nia slipped it away?|pocket/her pocket/in her pocket
+final|Where was the key at the end?|desk/the desk/on the desk
+
+Two Jars|nominal complements and possessive reference|Malik carried a jar of honey. Ada carried a jar of rice. The jar of honey belonged to Malik's aunt. Malik later set his aunt's jar on the counter.
+nominal|Who carried a jar of honey?|Malik
+nominal|Who carried a jar of rice?|Ada
+complement|What was in Malik's jar?|honey
+owner|Who owned the jar of honey?|Malik's aunt/aunt
+final|Where was the aunt's jar at the end?|counter/the counter/on the counter
+
+Open Window|causal inversion and result states|Because a gust pushed the window, the window swung open. Rain wet the floor, so the floor became slippery. Zuri closed the window before she wiped the floor.
+cause|Why did the window swing open?|a gust pushed the window/gust pushed the window
+result|What happened to the window after the gust pushed it?|open/swung open
+cause|Why did the floor become slippery?|rain wet the floor
+state|What did the floor become?|slippery
+boundary|Was the window open after Zuri closed it?|no/false
+
+Garden Cart|multi-qualifier path and endpoint|Ola pushed a cart from the garage across the garden through a wooden gate to the shed. Bisi then pulled the cart from the shed to the porch.
+origin|Where did Ola push the cart from?|garage/the garage
+waypoint|Where did Ola push the cart across?|garden/the garden
+waypoint|Where did Ola push the cart through?|wooden gate/a wooden gate/gate
+destination|Where did Ola push the cart to?|shed/the shed
+final|Where was the cart at the end?|porch/the porch
+
+Missing Wrench|nested intention perspective and aspect|Nora wanted Kalu to repair the wagon. Kalu believed the wrench was inside the blue chest. He began searching inside the chest, but the wrench was actually under the table.
+intention|Who wanted Kalu to repair the wagon?|Nora
+content|What did Nora want Kalu to repair?|wagon/the wagon
+belief|Where did Kalu believe the wrench was?|blue chest/the blue chest/inside the blue chest
+aspect|Who began searching inside the chest?|Kalu
+reality|Where was the wrench actually?|table/the table/under the table
+
+Dance Line|coordinated ordinal descriptions and group question|Four dancers stood in a line. Tola was first, Mira was second, Nneka was third, and Uche was fourth. The second and fourth dancers carried ribbons to the stage.
+ordinal|Who was second?|Mira
+ordinal|Who was fourth?|Uche
+coordinate|Which dancers were second and fourth?|Mira and Uche/Uche and Mira
+group|Who carried the ribbons?|Mira and Uche/Uche and Mira
+destination|Where did the second and fourth dancers carry the ribbons?|stage/the stage
+
+Shared Pears|quantity continuity across owners and containers|A basket held twelve pears. Simi gave five pears from the basket to Ken. Ken put two of them in a bowl and returned the other three to Simi.
+initial|How many pears were in the basket at first?|12/twelve
+transfer|How many pears did Simi give Ken?|5/five
+container|How many pears did Ken put in the bowl?|2/two
+return|How many pears did Ken return to Simi?|3/three
+continuity|How many of those pears remained with Ken?|2/two
+
+Thick Soup|aspectual content causal result and transfer|Dayo began stirring the soup in a pot. He heated it until the soup became thick. Because it became thick, Dayo stopped stirring and poured the soup into a bowl.
+aspect|Who began stirring the soup?|Dayo
+location|Where did Dayo stir the soup?|pot/a pot/in a pot
+result|What did the soup become after Dayo heated it?|thick
+cause|Why did Dayo stop stirring?|the soup became thick/soup became thick/it became thick
+final|Where was the soup at the end?|bowl/a bowl/in a bowl

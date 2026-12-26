@@ -1,0 +1,10 @@
+{
+  "sealed_on": "2026-12-23",
+  "panel": "schema_unseen_a9.txt",
+  "panel_sha256": "61976e2d4ef1db3e3973f111ee82c59923dc92ae15c91d24b328f5bcec3423ed",
+  "nucleus_python_tree_sha256": "823e2b513f1b2d6dd04f7a55d34ec6a72595268308c39adee9ed14ab6cbe96f3",
+  "stories": 8,
+  "questions": 40,
+  "stride": 6,
+  "policy": "No nucleus changes after observing this run."
+}

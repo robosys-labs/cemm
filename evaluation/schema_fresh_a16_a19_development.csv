@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+River Blanket,True,initial,Where was the blanket at noon?,river/the river/beside the river,pass,supported,beside river,native,[],"[['beside river', 1.0]]",True
+River Blanket,True,relation,Where did Imani sit?,blanket/the blanket/on the blanket,pass,supported,blanket,native,[],"[['blanket', 1.0]]",True
+River Blanket,True,patient,What did Imani open?,basket/a basket/the basket,pass,supported,basket,native,[],"[['basket', 1.0]]",True
+River Blanket,True,cause,What made Imani jump away?,blanket slid/the blanket slid,pass,supported,blanket slid,native,[],"[['blanket slid', 1.0]]",True
+River Blanket,True,final,Where was the basket at the end?,grass/the grass/on the grass,pass,supported,grass,native,[],"[['grass', 1.0]]",True
+Workshop Plan,True,intention,Who wanted Musa to build a shelf?,Leah,pass,supported,Leah,native,[],"[['Leah', 0.6768976450980351]]",True
+Workshop Plan,True,content,What did Leah want Musa to build?,shelf/a shelf/the shelf,pass,supported,shelf,native,[],"[['shelf', 0.6768976450980351]]",True
+Workshop Plan,True,beneficiary,Who did Leah want Musa to build the shelf for?,uncle/her uncle,pass,supported,uncle,native,[],"[['uncle', 0.6768976450980351], ['Musa', 0.00030557931224149156]]",True
+Workshop Plan,True,belief,Where did Musa believe the hammer was?,green cabinet/the green cabinet/inside the green cabinet,pass,supported,green cabinet,native,[],"[['green cabinet', 1.0]]",True
+Workshop Plan,True,reality,Where was the hammer actually?,workbench/the workbench/under the workbench,pass,supported,under workbench,native,[],"[['under workbench', 1.0]]",True
+Orange Crate,True,initial,How many oranges were in the crate at first?,14/fourteen,pass,supported,14,native,[],"[[14, 0.5]]",True
+Orange Crate,True,transfer,How many oranges did Pala give Jide?,6/six,pass,supported,6,native,[],"[[6, 1.0]]",True
+Orange Crate,True,container,How many oranges did Jide put in the bag?,2/two,pass,supported,2,native,[],"[[2, 1.0]]",True
+Orange Crate,True,return,How many oranges did Jide hand back to Pala?,4/four,pass,supported,4,native,[],"[[4, 1.0]]",True
+Orange Crate,True,continuity,How many of those oranges remained with Jide?,2/two,pass,supported,2,native,[],"[[2, 1.0]]",True
+Clinic Parcel,True,origin,Where did Kofi carry the parcel from?,station/the station,pass,supported,station,native,[],"[['station', 1.0], ['square', 0.5], ['clinic', 0.5]]",True
+Clinic Parcel,True,waypoint,Where did Kofi carry the parcel across?,square/the square,pass,supported,square,native,[],"[['square', 1.0], ['clinic', 0.5], ['iron arch', 0.16666666666666666], ['over footbridge', 0.16666666666666666]]",True
+Clinic Parcel,True,waypoint,Where did Kofi carry the parcel through?,iron arch/an iron arch/arch,pass,supported,iron arch,native,[],"[['iron arch', 1.0], ['square', 0.5], ['clinic', 0.5], ['over footbridge', 0.16666666666666666]]",True
+Clinic Parcel,True,waypoint,Where did Kofi carry the parcel over?,over footbridge/footbridge/a footbridge,pass,supported,over footbridge,native,[],"[['over footbridge', 1.0], ['square', 0.5], ['clinic', 0.5], ['iron arch', 0.16666666666666666]]",True
+Clinic Parcel,True,final,Where was the parcel at the end?,school/the school,pass,supported,school,native,[],"[['square', 0.2], ['school', 1.0]]",True
+Library Line,True,ordinal,Who was second?,Boma,pass,supported,Boma,native,[],"[['Boma', 0.9974831745273488]]",True
+Library Line,True,ordinal,Who was fourth?,Ladi,pass,supported,Ladi,native,[],"[['Ladi', 0.9974831745273488]]",True
+Library Line,True,coordinate,Which children were first and fourth?,Reni and Ladi/Ladi and Reni,pass,supported,Reni and Ladi,native,[],"[['Reni and Ladi', 0.9949726834651574]]",True
+Library Line,True,group,Who carried the books?,Reni and Ladi/Ladi and Reni,pass,supported,Ladi and Reni,native,[],"[['Ladi and Reni', 1.0]]",True
+Library Line,True,destination,Where did the first and fourth children carry the books?,library/the library,pass,supported,library,native,[],"[['library', 0.9949726834651574]]",True
+Shiny Bell,True,aspect,Who began polishing the bell?,Efe,pass,supported,Efe,native,[],"[['Efe', 0.7909455136707216]]",True
+Shiny Bell,True,content,What did Efe begin polishing?,old bell/an old bell/bell/the bell,pass,supported,bell,native,[],"[['bell', 0.7909455136707216]]",True
+Shiny Bell,True,result,What did the bell become after Efe rubbed it?,shiny,pass,supported,shiny,native,[],"[['shiny', 1.0]]",True
+Shiny Bell,True,cause,Why did Efe stop polishing?,bell became shiny/the bell became shiny,pass,supported,the bell became shiny,native,[],"[['the bell became shiny', 0.6859475459995411], ['polishing', 0.45843189331484424]]",True
+Shiny Bell,True,final,Where was the bell at the end?,shelf/a shelf/on a shelf,pass,supported,shelf,native,[],"[['shelf', 0.9605755775205379]]",True
+Market Gifts,True,nominal,Who bought a jar of jam?,Lora,pass,supported,Lora,native,[],"[['Lora', 1.0]]",True
+Market Gifts,True,nominal,Who bought a bag of rice?,Bayo,pass,supported,Bayo,native,[],"[['Bayo', 1.0]]",True
+Market Gifts,True,complement,What was in Lora's jar?,jam,pass,supported,jam,native,[],"[['jam', 1.0]]",True
+Market Gifts,True,beneficiary,Who was the present for?,Lora's sister/sister,pass,supported,lora's sister,native,[],"[[""lora's sister"", 0.01098694263059318]]",True
+Market Gifts,True,final,Where was the present at the end?,table/the table/on the table,pass,supported,table,native,[],"[['table', 1.0]]",True
+Lunch Glove,True,initial,Where was the glove at breakfast?,chair/a chair/on a chair,pass,hypothesis,chair,native,[],"[['chair', 1.0], ['office', 0.3333333333333333], ['hook', 0.3333333333333333]]",False
+Lunch Glove,True,actor,Who carried the glove to the office?,Oke,pass,supported,Oke,native,[],"[['Oke', 1.0]]",True
+Lunch Glove,True,origin,Where did Oke carry the glove from?,chair/the chair,pass,supported,chair,native,[],"[['chair', 1.0], ['office', 0.5]]",True
+Lunch Glove,True,destination,Where did Oke carry the glove to?,office/the office,pass,supported,office,native,[],"[['office', 1.0]]",True
+Lunch Glove,True,final,Where was the glove at the end?,hook/a hook/on a hook,pass,supported,hook,native,[],"[['chair', 0.2], ['hook', 1.0]]",True

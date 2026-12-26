@@ -1,0 +1,14 @@
+{
+  "panel": "schema_fresh_a18.txt",
+  "sealed_at": "2026-12-23",
+  "status": "unexecuted",
+  "panel_sha256": "63a4d0ea9d8e692bca2863bf5e36e4122b561062297908e42fbd3bfad77c6c3d",
+  "runner": "run_story_panel.py",
+  "runner_sha256": "b4ddff73c05a59ec7d454479c00cdf77f4cb9fdc8a9050215284be362938e357",
+  "source_seal": "a18_source.seal.json",
+  "source_seal_sha256": "96df8461f71f6b20e8e15702decb2bf1f66e5ec7d5c098d2953451694b7791e4",
+  "source_sha256": "f5af1cd5e0d90e992e097daa05237cbf104a14fd2a48d71565e18f46388eacd1",
+  "stories": 8,
+  "questions": 40,
+  "policy": "This panel was authored and hashed only after the semantic source was sealed. It is executed exactly once as the final a18 fresh evaluation; its source and answer key are not used to modify a18."
+}

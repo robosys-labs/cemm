@@ -1,0 +1,1186 @@
+{
+  "version": "1.5.0a21",
+  "panel": "schema_fresh_a21.txt",
+  "panel_sha256": "0eff9bf09ec8a353a3ea92bf6bc4656675d9d6f6ae1ce753e416fdd7739a4639",
+  "summary": {
+    "pass": 38,
+    "miss": 2,
+    "wrong": 0
+  },
+  "complete": 6,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Wooden Box",
+      "tags": [
+        "onset",
+        "cessation",
+        "event",
+        "identity",
+        "pronoun",
+        "and",
+        "two",
+        "temporal",
+        "boundaries"
+      ],
+      "text": "Before lunch, Mira began painting a wooden box. At dinner, she stopped painting and placed the box inside the attic.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who began painting the wooden box?",
+          "keys": [
+            "Mira"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Mira",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Mira",
+                0.9975273768433651
+              ],
+              [
+                "began",
+                0.0018544673674760806
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Mira begin painting?",
+          "keys": [
+            "wooden box",
+            "a wooden box",
+            "box",
+            "the box"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "box",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "box",
+                0.9975273768433651
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Mira begin painting the box?",
+          "keys": [
+            "lunch",
+            "before lunch"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "begin"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "stopped"
+          ],
+          "question": "What did Mira stop painting?",
+          "keys": [
+            "wooden box",
+            "a wooden box",
+            "box",
+            "the box"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "box",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "box",
+                0.9950608675520054
+              ],
+              [
+                "painting",
+                0.001482967994682289
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Mira stop painting the box?",
+          "keys": [
+            "dinner",
+            "at dinner"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "dinner",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "dinner",
+                0.9950608675520054
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Market Basket",
+      "tags": [
+        "recursive",
+        "route",
+        "qualified",
+        "landmarks",
+        "and",
+        "inverse",
+        "endpoints"
+      ],
+      "text": "Deka carried a basket from the garden across a wide field through a painted doorway over a narrow bridge to the market. Later, Reni took the basket from the market to the house.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Deka carry the basket from?",
+          "keys": [
+            "garden",
+            "the garden"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "garden",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "garden",
+                1.0
+              ],
+              [
+                "wide field",
+                0.5
+              ],
+              [
+                "market",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Deka carry the basket across?",
+          "keys": [
+            "wide field",
+            "a wide field",
+            "field",
+            "the field"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "wide field",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wide field",
+                1.0
+              ],
+              [
+                "market",
+                0.5
+              ],
+              [
+                "painted doorway",
+                0.16666666666666666
+              ],
+              [
+                "over narrow bridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Deka carry the basket through?",
+          "keys": [
+            "painted doorway",
+            "a painted doorway",
+            "doorway",
+            "the doorway"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "painted doorway",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "painted doorway",
+                1.0
+              ],
+              [
+                "wide field",
+                0.5
+              ],
+              [
+                "market",
+                0.5
+              ],
+              [
+                "over narrow bridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Deka carry the basket over?",
+          "keys": [
+            "narrow bridge",
+            "a narrow bridge",
+            "over a narrow bridge",
+            "bridge",
+            "the bridge"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "over narrow bridge",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "over narrow bridge",
+                1.0
+              ],
+              [
+                "wide field",
+                0.5
+              ],
+              [
+                "market",
+                0.5
+              ],
+              [
+                "painted doorway",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the basket at the end?",
+          "keys": [
+            "house",
+            "the house"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "house",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wide field",
+                0.2
+              ],
+              [
+                "house",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Cracked Bowl",
+      "tags": [
+        "causal",
+        "source",
+        "result",
+        "state",
+        "aspect",
+        "reason",
+        "and",
+        "endpoint"
+      ],
+      "text": "A falling stone struck a glass bowl, so the bowl became cracked. Because it became cracked, Sola stopped filling the bowl and placed it under a tap.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "patient"
+          ],
+          "question": "What struck the glass bowl?",
+          "keys": [
+            "falling stone",
+            "a falling stone",
+            "stone",
+            "the stone"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "falling stone",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "falling stone",
+                0.19105846267711427
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the bowl become cracked?",
+          "keys": [
+            "falling stone struck a glass bowl",
+            "a falling stone struck the bowl",
+            "stone struck bowl"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "A falling stone struck a glass bowl",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "A falling stone struck a glass bowl",
+                0.8089415373228858
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What did the bowl become after the stone struck it?",
+          "keys": [
+            "cracked"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "stone and struck it"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did Sola stop filling the bowl?",
+          "keys": [
+            "bowl became cracked",
+            "the bowl became cracked",
+            "it became cracked"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "it became cracked",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "it became cracked",
+                0.49630022850431765
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the bowl at the end?",
+          "keys": [
+            "tap",
+            "a tap",
+            "under a tap"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "under tap",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under tap",
+                0.8996324353165485
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Chalk Carton",
+      "tags": [
+        "nominal",
+        "complement",
+        "unique",
+        "head",
+        "beneficiary",
+        "property",
+        "and",
+        "location"
+      ],
+      "text": "At the school, Kena bought a small carton of chalk. Ladi bought a bottle of water. The carton of chalk was a gift for Kena's nephew. Kena stored the carton inside a drawer.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who bought a small carton of chalk?",
+          "keys": [
+            "Kena"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kena",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kena",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "complement"
+          ],
+          "question": "What was Kena's carton of?",
+          "keys": [
+            "chalk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "chalk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "chalk",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who was the gift for?",
+          "keys": [
+            "Kena's nephew",
+            "nephew"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "kena's nephew",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "kena's nephew",
+                0.01098694263059318
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "property"
+          ],
+          "question": "What size was the carton?",
+          "keys": [
+            "small"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "small",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "small",
+                1.0
+              ],
+              [
+                "gift",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the carton at the end?",
+          "keys": [
+            "drawer",
+            "a drawer",
+            "inside a drawer"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "drawer",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "school",
+                0.2
+              ],
+              [
+                "drawer",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bean Tin",
+      "tags": [
+        "quantity",
+        "continuity",
+        "across",
+        "owner",
+        "source",
+        "container",
+        "and",
+        "return"
+      ],
+      "text": "A sack held twenty beans. Rina gave twelve beans from the sack to Kofi. Kofi put seven of them in a tin and returned the other five to Rina.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "How many beans were in the sack at first?",
+          "keys": [
+            "20",
+            "twenty"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 20,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                20,
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "transfer"
+          ],
+          "question": "How many beans did Rina give Kofi?",
+          "keys": [
+            "12",
+            "twelve"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 12,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                12,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "container"
+          ],
+          "question": "How many beans did Kofi put in the tin?",
+          "keys": [
+            "7",
+            "seven"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 7,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                7,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "return"
+          ],
+          "question": "How many beans did Kofi return to Rina?",
+          "keys": [
+            "5",
+            "five"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 5,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                5,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "continuity"
+          ],
+          "question": "How many of those beans remained with Kofi?",
+          "keys": [
+            "7",
+            "seven"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 7,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                7,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Eight Children",
+      "tags": [
+        "extended",
+        "ordinal",
+        "sequence",
+        "coordinated",
+        "description",
+        "and",
+        "group",
+        "path"
+      ],
+      "text": "Eight children waited in a line. Afi was first, Beni was second, Cami was third, Dori was fourth, Eni was fifth, Fari was sixth, Gani was seventh, and Hawa was eighth. The third and eighth children carried flags to the yard.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Afi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Afi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Afi",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was eighth?",
+          "keys": [
+            "Hawa"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Hawa",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Hawa",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "coordinate"
+          ],
+          "question": "Which children were third and eighth?",
+          "keys": [
+            "Cami and Hawa",
+            "Hawa and Cami"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Cami and Hawa",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Cami and Hawa",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the flags?",
+          "keys": [
+            "Cami and Hawa",
+            "Hawa and Cami"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Cami and Hawa",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Cami and Hawa",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did the third and eighth children carry the flags?",
+          "keys": [
+            "yard",
+            "the yard"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "yard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "yard",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Church Bell",
+      "tags": [
+        "nested",
+        "perspective",
+        "intention",
+        "aspect",
+        "time",
+        "and",
+        "final",
+        "state"
+      ],
+      "text": "Jora believed that Peni wanted to carry a silver bell to the church. Peni began carrying it after breakfast. Later, she placed the bell on a table.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "Who believed that Peni wanted to carry a silver bell?",
+          "keys": [
+            "Jora"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Jora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Jora",
+                0.9933398283938175
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "What did Peni want to carry?",
+          "keys": [
+            "silver bell",
+            "a silver bell",
+            "bell",
+            "the bell"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bell",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bell",
+                0.9955549422957729
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Peni want to carry the bell to?",
+          "keys": [
+            "church",
+            "the church"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "church",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "church",
+                0.9955549422957729
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Peni begin carrying the bell?",
+          "keys": [
+            "breakfast",
+            "after breakfast"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "after breakfast",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "after breakfast",
+                0.9969451686028271
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the bell at the end?",
+          "keys": [
+            "table",
+            "a table",
+            "on a table"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "table",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "table",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bird Beliefs",
+      "tags": [
+        "coordinated",
+        "group",
+        "perspective",
+        "contrast",
+        "and",
+        "actual",
+        "outcome"
+      ],
+      "text": "A bird waited near a tree. Kemi believed it wanted seeds, while Daro and Esi believed it wanted bread. The bird later ate seeds under the tree.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "single"
+          ],
+          "question": "What did Kemi believe the bird wanted?",
+          "keys": [
+            "seeds"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "seeds",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "seeds",
+                0.9974040900882422
+              ],
+              [
+                "it and wanted bread",
+                0.0012361587796610805
+              ],
+              [
+                "it and wanted seeds",
+                4.1197450811918346e-05
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "What did Daro and Esi believe the bird wanted?",
+          "keys": [
+            "bread"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bread",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bread",
+                0.9974040900882422
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "believers"
+          ],
+          "question": "Who believed the bird wanted bread?",
+          "keys": [
+            "Daro and Esi",
+            "Esi and Daro"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Daro and Esi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Daro and Esi",
+                0.9974040900882422
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "actual"
+          ],
+          "question": "What did the bird actually eat?",
+          "keys": [
+            "seeds"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "seeds",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "seeds",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did the bird eat the seeds?",
+          "keys": [
+            "tree",
+            "the tree",
+            "under the tree"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "under tree",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under tree",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

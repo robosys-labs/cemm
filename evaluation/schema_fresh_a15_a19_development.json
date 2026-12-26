@@ -1,0 +1,1147 @@
+{
+  "version": "1.5.0a19",
+  "panel": "schema_fresh_a15.txt",
+  "panel_sha256": "b9ed09df8881d8d80db299918fa09d2a15a355b4059f9e5d8e8ce32ec7b2e39d",
+  "summary": {
+    "pass": 40,
+    "miss": 0,
+    "wrong": 0
+  },
+  "complete": 8,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Silver Key",
+      "tags": [
+        "temporal",
+        "boundaries",
+        "and",
+        "identity",
+        "continuity"
+      ],
+      "text": "At breakfast, Nia placed a silver key in a drawer. Before lunch, she took the key from the drawer and slipped it into her pocket. After lunch, she left it on the desk.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "Where was the silver key at breakfast?",
+          "keys": [
+            "drawer",
+            "a drawer",
+            "in a drawer"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "drawer",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "drawer",
+                1.0
+              ],
+              [
+                "desk",
+                0.3333333333333333
+              ],
+              [
+                "pocket",
+                0.3333333333333333
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "boundary"
+          ],
+          "question": "Where was the key before Nia took it?",
+          "keys": [
+            "drawer",
+            "a drawer",
+            "in a drawer"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "drawer",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "drawer",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "transition"
+          ],
+          "question": "Who took the key from the drawer?",
+          "keys": [
+            "Nia"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Nia",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Nia",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "intermediate"
+          ],
+          "question": "Where was the key after Nia slipped it away?",
+          "keys": [
+            "pocket",
+            "her pocket",
+            "in her pocket"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "pocket",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pocket",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the key at the end?",
+          "keys": [
+            "desk",
+            "the desk",
+            "on the desk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "desk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "drawer",
+                0.2
+              ],
+              [
+                "desk",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Two Jars",
+      "tags": [
+        "nominal",
+        "complements",
+        "and",
+        "possessive",
+        "reference"
+      ],
+      "text": "Malik carried a jar of honey. Ada carried a jar of rice. The jar of honey belonged to Malik's aunt. Malik later set his aunt's jar on the counter.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who carried a jar of honey?",
+          "keys": [
+            "Malik"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Malik",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Malik",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who carried a jar of rice?",
+          "keys": [
+            "Ada"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ada",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ada",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "complement"
+          ],
+          "question": "What was in Malik's jar?",
+          "keys": [
+            "honey"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "honey",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "honey",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "owner"
+          ],
+          "question": "Who owned the jar of honey?",
+          "keys": [
+            "Malik's aunt",
+            "aunt"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "malik's aunt",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "malik's aunt",
+                0.5
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the aunt's jar at the end?",
+          "keys": [
+            "counter",
+            "the counter",
+            "on the counter"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "counter",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "counter",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Open Window",
+      "tags": [
+        "causal",
+        "inversion",
+        "and",
+        "result",
+        "states"
+      ],
+      "text": "Because a gust pushed the window, the window swung open. Rain wet the floor, so the floor became slippery. Zuri closed the window before she wiped the floor.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the window swing open?",
+          "keys": [
+            "a gust pushed the window",
+            "gust pushed the window"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "gust pushed window",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "gust pushed window",
+                0.23599252869588783
+              ],
+              [
+                "window swung",
+                0.1573283524639252
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What happened to the window after the gust pushed it?",
+          "keys": [
+            "open",
+            "swung open"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "open",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "open",
+                0.23599252869588783
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the floor become slippery?",
+          "keys": [
+            "rain wet the floor"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Rain wet floor",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Rain wet floor",
+                0.72
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "state"
+          ],
+          "question": "What did the floor become?",
+          "keys": [
+            "slippery"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "slippery",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "slippery",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "boundary"
+          ],
+          "question": "Was the window open after Zuri closed it?",
+          "keys": [
+            "no",
+            "false"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "contradicted",
+            "value": false,
+            "route": "native",
+            "missing": [],
+            "probabilities": [],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Garden Cart",
+      "tags": [
+        "multi-qualifier",
+        "path",
+        "and",
+        "endpoint"
+      ],
+      "text": "Ola pushed a cart from the garage across the garden through a wooden gate to the shed. Bisi then pulled the cart from the shed to the porch.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Ola push the cart from?",
+          "keys": [
+            "garage",
+            "the garage"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "garage",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "garage",
+                1.0
+              ],
+              [
+                "garden",
+                0.5
+              ],
+              [
+                "shed",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Ola push the cart across?",
+          "keys": [
+            "garden",
+            "the garden"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "garden",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "garden",
+                1.0
+              ],
+              [
+                "shed",
+                0.5
+              ],
+              [
+                "wooden gate",
+                0.25
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Ola push the cart through?",
+          "keys": [
+            "wooden gate",
+            "a wooden gate",
+            "gate"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "wooden gate",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wooden gate",
+                1.0
+              ],
+              [
+                "garden",
+                0.5
+              ],
+              [
+                "shed",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Ola push the cart to?",
+          "keys": [
+            "shed",
+            "the shed"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shed",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shed",
+                1.0
+              ],
+              [
+                "garden",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the cart at the end?",
+          "keys": [
+            "porch",
+            "the porch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "porch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "garden",
+                0.2
+              ],
+              [
+                "porch",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Missing Wrench",
+      "tags": [
+        "nested",
+        "intention",
+        "perspective",
+        "and",
+        "aspect"
+      ],
+      "text": "Nora wanted Kalu to repair the wagon. Kalu believed the wrench was inside the blue chest. He began searching inside the chest, but the wrench was actually under the table.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "Who wanted Kalu to repair the wagon?",
+          "keys": [
+            "Nora"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Nora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Nora",
+                0.6768976450980351
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "content"
+          ],
+          "question": "What did Nora want Kalu to repair?",
+          "keys": [
+            "wagon",
+            "the wagon"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "wagon",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wagon",
+                0.6768976450980351
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "belief"
+          ],
+          "question": "Where did Kalu believe the wrench was?",
+          "keys": [
+            "blue chest",
+            "the blue chest",
+            "inside the blue chest"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "blue chest",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "blue chest",
+                0.995060867552005
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "Who began searching inside the chest?",
+          "keys": [
+            "Kalu"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "Kalu",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kalu",
+                0.7491284779633965
+              ],
+              [
+                "Nora",
+                0.24970949265446551
+              ],
+              [
+                "wrench",
+                0.993311038850764
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "reality"
+          ],
+          "question": "Where was the wrench actually?",
+          "keys": [
+            "table",
+            "the table",
+            "under the table"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "under table",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under table",
+                0.5016778518301621
+              ],
+              [
+                "blue chest",
+                0.49832214816983794
+              ]
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "Dance Line",
+      "tags": [
+        "coordinated",
+        "ordinal",
+        "descriptions",
+        "and",
+        "group",
+        "question"
+      ],
+      "text": "Four dancers stood in a line. Tola was first, Mira was second, Nneka was third, and Uche was fourth. The second and fourth dancers carried ribbons to the stage.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was second?",
+          "keys": [
+            "Mira"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Mira",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Mira",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was fourth?",
+          "keys": [
+            "Uche"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Uche",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Uche",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "coordinate"
+          ],
+          "question": "Which dancers were second and fourth?",
+          "keys": [
+            "Mira and Uche",
+            "Uche and Mira"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Mira and Uche",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Mira and Uche",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the ribbons?",
+          "keys": [
+            "Mira and Uche",
+            "Uche and Mira"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Uche and Mira",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Uche and Mira",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did the second and fourth dancers carry the ribbons?",
+          "keys": [
+            "stage",
+            "the stage"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "stage",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "stage",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Shared Pears",
+      "tags": [
+        "quantity",
+        "continuity",
+        "across",
+        "owners",
+        "and",
+        "containers"
+      ],
+      "text": "A basket held twelve pears. Simi gave five pears from the basket to Ken. Ken put two of them in a bowl and returned the other three to Simi.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "How many pears were in the basket at first?",
+          "keys": [
+            "12",
+            "twelve"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 12,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                12,
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "transfer"
+          ],
+          "question": "How many pears did Simi give Ken?",
+          "keys": [
+            "5",
+            "five"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 5,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                5,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "container"
+          ],
+          "question": "How many pears did Ken put in the bowl?",
+          "keys": [
+            "2",
+            "two"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 2,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                2,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "return"
+          ],
+          "question": "How many pears did Ken return to Simi?",
+          "keys": [
+            "3",
+            "three"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 3,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                3,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "continuity"
+          ],
+          "question": "How many of those pears remained with Ken?",
+          "keys": [
+            "2",
+            "two"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 2,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                2,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Thick Soup",
+      "tags": [
+        "aspectual",
+        "content",
+        "causal",
+        "result",
+        "and",
+        "transfer"
+      ],
+      "text": "Dayo began stirring the soup in a pot. He heated it until the soup became thick. Because it became thick, Dayo stopped stirring and poured the soup into a bowl.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "Who began stirring the soup?",
+          "keys": [
+            "Dayo"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Dayo",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Dayo",
+                0.4517088148674837
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did Dayo stir the soup?",
+          "keys": [
+            "pot",
+            "a pot",
+            "in a pot"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "pot",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pot",
+                0.4517088148674837
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What did the soup become after Dayo heated it?",
+          "keys": [
+            "thick"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "thick",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "thick",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did Dayo stop stirring?",
+          "keys": [
+            "the soup became thick",
+            "soup became thick",
+            "it became thick"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "it became thick",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "it became thick",
+                0.23992520886566585
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the soup at the end?",
+          "keys": [
+            "bowl",
+            "a bowl",
+            "in a bowl"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bowl",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pot",
+                0.09034176297349675
+              ],
+              [
+                "bowl",
+                0.9605755775205379
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

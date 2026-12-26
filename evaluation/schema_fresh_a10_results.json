@@ -1,0 +1,1081 @@
+{
+  "version": "1.5.0a10",
+  "panel": "schema_fresh_a10.txt",
+  "panel_sha256": "2e3c5c3aacfda44fec36e150d72af3012931a8f9f7692d5141c35dca940afd9d",
+  "summary": {
+    "pass": 28,
+    "miss": 7,
+    "wrong": 5
+  },
+  "complete": 2,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Lantern Plan",
+      "tags": [
+        "nested",
+        "intention",
+        "aspect",
+        "beneficiary"
+      ],
+      "text": "Chidi believed that Amina wanted to paint a yellow lantern for her mother. Amina began painting it in the kitchen. Before supper, she placed the lantern on the table.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "Who believed that Amina wanted to paint a lantern?",
+          "keys": [
+            "Chidi"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "What did Amina want to paint?",
+          "keys": [
+            "yellow lantern",
+            "lantern",
+            "a yellow lantern"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "lantern",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "lantern",
+                0.9926050122499952
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who did Amina want to paint the lantern for?",
+          "keys": [
+            "mother",
+            "her mother"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unresolved",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "source replay failed"
+            ],
+            "probabilities": [
+              [
+                "yellow Mother",
+                0.9926050122499952
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Amina begin painting?",
+          "keys": [
+            "yellow lantern",
+            "lantern",
+            "the lantern"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unresolved",
+            "value": null,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "lantern",
+                0.4
+              ],
+              [
+                "table",
+                0.4
+              ],
+              [
+                "kitchen",
+                0.2
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "Where was the lantern at the end?",
+          "keys": [
+            "table",
+            "on the table"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "table",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "table",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Garden Queue",
+      "tags": [
+        "coordinated",
+        "ordinals",
+        "identity"
+      ],
+      "text": "Three children waited at the garden gate. Efe was first, Zain was second, and Udo was third. The third child opened the gate. The first child carried a red bucket into the garden.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Efe"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Efe",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Efe",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was second?",
+          "keys": [
+            "Zain"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Zain",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Zain",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was third?",
+          "keys": [
+            "Udo"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Udo",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Udo",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "What did the third child open?",
+          "keys": [
+            "gate",
+            "the gate"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "child"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who carried the red bucket?",
+          "keys": [
+            "Efe",
+            "the first child",
+            "first child"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Efe",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Efe",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Apple Pail",
+      "tags": [
+        "quantity",
+        "container",
+        "holder",
+        "continuity"
+      ],
+      "text": "A pail held twelve apples. Nkem took four apples from the pail and gave the pail to Obi. Obi added two apples to it.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many apples did the pail hold at first?",
+          "keys": [
+            "12",
+            "twelve"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 12,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                12,
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many apples did Nkem take?",
+          "keys": [
+            "4",
+            "four"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 4,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                4,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "holder"
+          ],
+          "question": "Who received the pail?",
+          "keys": [
+            "Obi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Obi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Obi",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many apples did Obi add?",
+          "keys": [
+            "2",
+            "two"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 2,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                2,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "How many apples were in the pail at the end?",
+          "keys": [
+            "10",
+            "ten"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "supported",
+            "value": 8,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                8,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Museum Route",
+      "tags": [
+        "inverse",
+        "path",
+        "ordered",
+        "stages"
+      ],
+      "text": "Kunle walked from the school through a park to the museum. He stopped beside a pond, then went through a gate. At the museum, Kunle met Sade.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Kunle walk from?",
+          "keys": [
+            "school",
+            "the school"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "school",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "school",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Kunle walk through?",
+          "keys": [
+            "park",
+            "a park",
+            "the park"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "park",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "park",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Kunle walk to?",
+          "keys": [
+            "museum",
+            "the museum"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "museum",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "museum",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did Kunle stop?",
+          "keys": [
+            "pond",
+            "beside a pond"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside pond",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside pond",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "identity"
+          ],
+          "question": "Who did Kunle meet?",
+          "keys": [
+            "Sade"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Sade",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Sade",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Two Accounts",
+      "tags": [
+        "group",
+        "perspective",
+        "nested",
+        "content"
+      ],
+      "text": "Halima and her brother watched a dog near the fence. They both thought the dog was hungry. Halima believed it wanted water, but her brother believed it wanted food. The dog drank water.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "group"
+          ],
+          "question": "What did Halima and her brother watch?",
+          "keys": [
+            "dog",
+            "a dog"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "What did Halima believe the dog wanted?",
+          "keys": [
+            "water"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "hypothesis",
+            "value": "dog",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "dog",
+                0.4444444444444445
+              ],
+              [
+                "fence",
+                0.22222222222222224
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "What did her brother believe the dog wanted?",
+          "keys": [
+            "food"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "hypothesis",
+            "value": "dog",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "dog",
+                0.7499999999999999
+              ],
+              [
+                "fence",
+                0.25
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did the dog drink?",
+          "keys": [
+            "water"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "water",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "water",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "Who believed the dog wanted water?",
+          "keys": [
+            "Halima"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "hypothesis",
+            "value": "believed it",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "believed it",
+                0.33333333333333337
+              ]
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "Wet Rug",
+      "tags": [
+        "cause",
+        "attribute",
+        "result",
+        "state"
+      ],
+      "text": "A strong wind pushed the window open. Because rain came through the window, the rug became wet. Dami moved the rug beside the fire. Later the rug became dry.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "What pushed the window open?",
+          "keys": [
+            "strong wind",
+            "wind",
+            "a strong wind"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "wind",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wind",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the rug become wet?",
+          "keys": [
+            "rain came through the window",
+            "because rain came through the window"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What became wet?",
+          "keys": [
+            "rug",
+            "the rug"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "rug",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "rug",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did Dami move the rug?",
+          "keys": [
+            "fire",
+            "beside the fire"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside fire",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside fire",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What became dry?",
+          "keys": [
+            "rug",
+            "the rug"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "rug",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "rug",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Blue Key",
+      "tags": [
+        "containment",
+        "path",
+        "cross",
+        "sentence",
+        "state"
+      ],
+      "text": "Tola put a blue key inside a wooden box. Her father moved the box from the desk to the shelf. Tola opened the box and took the key out. She placed the key under a cup.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "containment"
+          ],
+          "question": "Where did Tola put the key?",
+          "keys": [
+            "box",
+            "wooden box",
+            "inside a wooden box"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "box",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "box",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "identity"
+          ],
+          "question": "Who moved the box?",
+          "keys": [
+            "father",
+            "her father"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "father",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "father",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did her father move the box from?",
+          "keys": [
+            "desk",
+            "the desk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "desk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "desk",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did her father move the box to?",
+          "keys": [
+            "shelf",
+            "the shelf"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shelf",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shelf",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "Where was the key at the end?",
+          "keys": [
+            "cup",
+            "a cup",
+            "under a cup"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "under cup",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under cup",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "River Team",
+      "tags": [
+        "coordinated",
+        "group",
+        "question",
+        "perspective"
+      ],
+      "text": "Ravi, Meena, and Jo walked to the river together. Ravi and Meena carried a basket, while Jo carried a rope. They crossed a bridge and rested under a tree.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who walked to the river?",
+          "keys": [
+            "Ravi Meena Jo",
+            "Ravi and Meena and Jo",
+            "Ravi, Meena, and Jo"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "supported",
+            "value": "Ravi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ravi",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "What did Ravi and Meena carry?",
+          "keys": [
+            "basket",
+            "a basket"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "basket",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "basket",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Jo carry?",
+          "keys": [
+            "rope",
+            "a rope"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "rope",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "rope",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did they walk?",
+          "keys": [
+            "river",
+            "the river"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did they rest?",
+          "keys": [
+            "tree",
+            "a tree",
+            "under a tree"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "under tree",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under tree",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

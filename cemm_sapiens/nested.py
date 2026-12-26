@@ -1,0 +1,167 @@
+"""Compile nested argument, distribution and sequence constraints as native joins."""
+from dataclasses import replace
+from itertools import product
+from .nucleus import QueryPlan
+from .situation import singular, key
+
+def descriptions(parser, role, raw):
+    """Every port, including recipients and adjuncts, may itself be a question."""
+    if raw.startswith('?'):
+        yield raw,()
+        return
+    words=key(raw).split()
+    _gen=False
+    _lang=getattr(parser.v,'language',None)
+    if words and _lang:
+        _gen=_lang.lexicon.possessive_stem(words[0])[1]
+    def _tag(w,*tags):
+        fn=getattr(parser,'_wtag',None)
+        return bool(fn and fn(w,*tags))
+    def _role(w):
+        fn=getattr(parser,'_wrole',None)
+        return fn(w) if fn else ''
+    nested=bool(any(_tag(w,'relative') or _role(w)=='with' or _role(w)=='possessor'
+                    for w in words) or _gen)
+    # Every entity-valued port can carry a description. Restricting joins to
+    # actors made modifiers on patients/recipients leak into event roles or
+    # collapse to the head noun instead of selecting an identity.
+    if role=='actor' or nested or len(words)>1:
+        for ident,fields in parser.subjects(raw):
+            if role!='actor' and fields:
+                mapping={w:w+'_'+role for field in fields for w in field
+                         if isinstance(w,str) and w.startswith('?')}
+                ident=mapping.get(ident,ident)
+                fields=tuple(tuple(mapping.get(w,w) for w in t) for t in fields)
+            yield ident,fields
+    else:
+        for ident in parser.ids(raw):yield ident,()
+
+def participants(parser,op,role,value):
+    if (role=='actor' and parser.v.k.collections and value!='?answer'
+            and value not in parser.v.k.collections):
+        return 'participant'
+    return 'role'
+
+def arguments(parser,op,slots,variable):
+    # Cardinal spellings denote magnitudes, not independently named objects.
+    # Keep the occurrence-local amount identity open and join it to the native
+    # scalar ledger.  This lets ``three`` match a stored entity displayed as
+    # ``3`` without teaching a spelling alias, and prevents ``four`` from
+    # matching an otherwise identical three-item event.
+    scalar={}
+    ordinary={}
+    language=getattr(parser.v,'language',None)
+    for role,surface in slots.items():
+        amount=language.scalar(str(surface)) if language and role=='amount' else None
+        if amount is None:ordinary[role]=surface
+        else:scalar[role]=float(amount)
+    for group in product(*(tuple(descriptions(parser,r,s)) for r,s in ordinary.items())):
+        resolved=dict(zip(ordinary,group))
+        prefix=list(term for _,fields in group for term in fields)
+        terms=[]
+        for r,(ident,_) in resolved.items():
+            if r.endswith('/owner'):
+                base=r[:-6]
+                subject=resolved.get(base,(None,()))[0]
+                if subject:prefix.append(('state','owner',subject,ident))
+                continue
+            terms.append((participants(parser,op,r,ident),variable,r,ident))
+        for role,amount in scalar.items():
+            stem=str(variable).lstrip('?').replace(':','_').replace('.','_') or 'event'
+            ident=f'?{stem}_{role}'
+            prefix.append(('scalar',ident,amount))
+            terms.append((participants(parser,op,role,ident),variable,role,ident))
+        yield tuple(prefix),tuple(terms)
+
+def marked_event(p,phrase,event='?marker'):
+    """A phrase that explicitly names the occurrence needed for a time cut."""
+    from .questions import phrase as join
+    split=p.subject_split(phrase)
+    if split>=len(phrase):return
+    op=p.lex(phrase[split])
+    args=p._args(phrase[split+1:],op)
+    args['actor']=join(phrase[:split])
+    for prefix,terms in arguments(p,op,args,event):
+        yield (*prefix,('event',event,op),*terms,('stamp',event,'?boundary'))
+
+def temporal_quantity(p,ws):
+    from .questions import Request, phrase
+    lang=getattr(p.v,'language',None)
+    def _tag(w,*tags):
+        return bool(lang and lang.lexicon.word(w).has(*tags))
+    j=next(i for i,x in enumerate(ws) if _tag(x,'before','after'))
+    ask,link,anchor=ws[:j],ws[j],ws[j+1:]
+    pivot=next((i for i,x in enumerate(ask[1:],1) if _tag(x,'aux','cop','modal')),None)
+    if pivot is None or not anchor:return
+    _lex=lang.lexicon if lang else None
+    unit=singular(phrase(ask[1:pivot]),_lex)
+    subj=ask[pivot+1:]
+    if subj and _tag(subj[-1],'remain'):subj=subj[:-1]
+    if subj and lang and lang.has(p.lex(subj[-1]),'own_state','own','contain'):subj=subj[:-1]
+    if not subj or not unit:return
+    for subject,pre in p.subjects(phrase(subj)):
+        nominal=phrase(anchor)
+        aliases=(lang.lexicon.data.get('event_nominals',{}) if lang else {})
+        if nominal in aliases:
+            op=aliases[nominal]
+            units=tuple(i for label,ids in p.v.names.items() if singular(label,_lex)==unit for i in ids)
+            anchors=[(('event','?marker',op),('role','?marker',role,subject),('role','?marker','item',u),
+                      ('stamp','?marker','?boundary')) for u in units for role in ('actor','to')]
+        else:anchors=marked_event(p,anchor)
+        for fields in anchors:
+            quantity=('quantity_window',subject,unit,'?answer',unit,'?start','?stop')
+            _after=_tag(link,'after')
+            tests=(('compute','le' if _after else 'lower','?start','?boundary',True),
+                   ('compute','greater' if _after else 'ge','?stop','?boundary',True))
+            yield Request(QueryPlan(('?answer',),(*pre,*fields,quantity,*tests)))
+
+def relative_time(p,op,sub,tail):
+    """Tie both events to the same subject unless the second subject is explicit."""
+    from .questions import Request,phrase
+    _lang=getattr(p.v,'language',None)
+    def _tag(w,*tags):
+        return bool(_lang and _lang.lexicon.word(w).has(*tags))
+    ix=next(i for i,x in enumerate(tail) if _tag(x,'before','after'))
+    anchor=tail[ix+1:]
+    if not anchor:return
+    for subject,base in p.subjects(sub):
+        fields=p._args(tail[:ix],op)
+        roles=tuple(fields)
+        if fields.get('to'):continue
+        for ids in product(*(p.ids(fields[k]) for k in roles)):
+            filters=tuple(('role','?event',r,x) for r,x in zip(roles,ids))
+            common=(*base,('event','?event',op),(participants(p,op,'actor',subject),'?event','actor',subject),
+                    ('role','?event','to','?answer'),*filters,('stamp','?event','?tick'))
+            options=list(marked_event(p,anchor))
+            if not options:
+                options=[(('event','?marker',op),(participants(p,op,'actor',subject),'?marker','actor',subject),
+                          ('role','?marker','to',a),('stamp','?marker','?boundary'))
+                         for a in p.ids(phrase(anchor))]
+            for other in options:
+                earlier=_tag(tail[ix],'before')
+                compare=('compute','lower' if earlier else 'greater','?tick','?boundary',True)
+                yield Request(QueryPlan(('?answer',),(*common,*other,compare)),ordinal=-1 if earlier else 0)
+
+def coordinated(p,ws):
+    """Shared subject conjunction. No answer is supported by just one conjunct."""
+    from .questions import Request
+    _lang=getattr(p.v,'language',None)
+    def _conj(w):
+        return bool(_lang and _lang.lexicon.word(w).has('conj')
+                    and not _lang.lexicon.word(w).has('alternative','disjunction'))
+    chunks=[[]]
+    for i,w in enumerate(ws):
+        if _conj(w) and i+1<len(ws) and p.lex(ws[i+1]) in p.operations:chunks.append([])
+        else:chunks[-1].append(w)
+    if len(chunks)<2 or any(not chunk for chunk in chunks):return
+    choices=[]
+    for i,chunk in enumerate(chunks):
+        op=p.lex(chunk[0])
+        if op not in p.operations:return
+        slots=p._args(chunk[1:],op)
+        event='?event' if i==0 else f'?additional{i}'
+        kind='participant' if (_lang and _lang.has(op,'motion','travel')) and p.v.k.collections else 'role'
+        choices.append([(*prefix,('event',event,op),(kind,event,'actor','?answer'),*terms)
+                        for prefix,terms in arguments(p,op,slots,event)])
+    for terms in product(*choices):
+        yield Request(QueryPlan(('?answer',),tuple(t for clause in terms for t in clause)))

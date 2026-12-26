@@ -1,0 +1,60 @@
+# Post-seal ordinary-prose panel. Authored only after a18_source.seal.json
+# froze the implementation at source SHA-256
+# f5af1cd5e0d90e992e097daa05237cbf104a14fd2a48d71565e18f46388eacd1.
+# No story, question, or answer below was used to change the implementation.
+
+Clay Block|coordinated aspect lexical anchor and temporal boundary|After breakfast, Sola shaped a clay block. Sola stopped shaping and began smoothing it before lunch. Later, she placed the block beside a window.
+actor|Who shaped the clay block?|Sola
+stopped|What did Sola stop shaping?|clay block/the clay block/block/the block
+aspect|What did Sola begin smoothing?|clay block/the clay block/block/the block
+time|When did Sola begin smoothing the block?|lunch/before lunch
+final|Where was the block at the end?|window/a window/beside a window
+
+Museum Crate|recursive multi-qualifier path and later endpoint|Jori carried a crate from the pier across a market through a painted arch over a sloping ramp to the museum. Later, Femi took the crate from the museum to the lodge.
+origin|Where did Jori carry the crate from?|pier/the pier
+waypoint|Where did Jori carry the crate across?|market/a market/the market
+waypoint|Where did Jori carry the crate through?|painted arch/a painted arch/arch/the arch
+waypoint|Where did Jori carry the crate over?|sloping ramp/a sloping ramp/over a sloping ramp/ramp
+final|Where was the crate at the end?|lodge/the lodge
+
+Drum Line|coordinated ordinal description and collective destination|Five drummers stood in a line. Kira was first, Noma was second, Osei was third, Padi was fourth, and Ruma was fifth. The second and fifth drummers carried banners to the courtyard.
+ordinal|Who was first?|Kira
+ordinal|Who was fifth?|Ruma
+coordinate|Which drummers were second and fifth?|Noma and Ruma/Ruma and Noma
+group|Who carried the banners?|Noma and Ruma/Ruma and Noma
+destination|Where did the second and fifth drummers carry the banners?|courtyard/the courtyard
+
+Bead Pouch|nominal complement beneficiary property and identity|At the craft stall, Abeni bought a pouch of beads. Leke bought a carton of chalk. The pouch of beads was a present for Abeni's niece. Abeni put the small pouch inside a drawer.
+nominal|Who bought a pouch of beads?|Abeni
+complement|What was Abeni's pouch of?|beads
+beneficiary|Who was the present for?|Abeni's niece/niece
+property|What size was the pouch?|small
+final|Where was the pouch at the end?|drawer/a drawer/inside a drawer
+
+Dented Bucket|causal inversion result state and endpoint continuity|A falling branch struck a bucket, so the bucket became dented. Because it became dented, Ivo stopped filling the bucket and placed it under a tap.
+patient|What struck the bucket?|falling branch/a falling branch/branch/the branch
+cause|Why did the bucket become dented?|falling branch struck a bucket/a falling branch struck the bucket/branch struck bucket
+result|What did the bucket become after the branch struck it?|dented
+cause|Why did Ivo stop filling the bucket?|bucket became dented/the bucket became dented/it became dented
+final|Where was the bucket at the end?|tap/a tap/under a tap
+
+Button Tin|quantity continuity across owner container and return|A tin held sixteen buttons. Ada gave seven buttons from the tin to Boma. Boma put three of them in a pouch and returned the other four to Ada.
+initial|How many buttons were in the tin at first?|16/sixteen
+transfer|How many buttons did Ada give Boma?|7/seven
+container|How many buttons did Boma put in the pouch?|3/three
+return|How many buttons did Boma return to Ada?|4/four
+continuity|How many of those buttons remained with Boma?|3/three
+
+Porch Lamp|nested perspective intention aspect and temporal content|Nneka believed that Iro wanted to carry a lamp to the porch. Iro began carrying it after dinner. Later, he set the lamp on a bench.
+perspective|Who believed that Iro wanted to carry a lamp?|Nneka
+intention|What did Iro want to carry?|lamp/a lamp/the lamp
+destination|Where did Iro want to carry the lamp to?|porch/the porch
+time|When did Iro begin carrying the lamp?|dinner/after dinner
+final|Where was the lamp at the end?|bench/a bench/on a bench
+
+Rabbit Beliefs|coordinated group perspective and actual outcome|A rabbit waited near a hedge. Luma believed it wanted carrots, while Sani and Teri believed it wanted leaves. The rabbit later ate leaves beside the hedge.
+single|What did Luma believe the rabbit wanted?|carrots
+group|What did Sani and Teri believe the rabbit wanted?|leaves
+actual|What did the rabbit actually eat?|leaves
+location|Where did the rabbit eat the leaves?|hedge/the hedge/beside the hedge
+actor|Who ate the leaves?|rabbit/the rabbit

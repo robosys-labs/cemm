@@ -1,0 +1,48 @@
+Attic Box|attributes result|On Saturday, Imani found a small wooden box in the attic. The box was dusty, but its lid was blue. She wiped the lid with a cloth. The lid became clean.
+identity|Who found the box?|Imani
+location|Where did Imani find the box?|attic/in the attic
+attribute|What color was the lid?|blue
+attribute|What was dusty?|box/wooden box
+result|What became clean?|lid/the lid
+Overflow|cause result|Heavy rain filled the ditch beside the road. Because the ditch overflowed, water covered the path. Niko carried his bicycle through the gate. His shoes became wet.
+cause|Why did water cover the path?|the ditch overflowed/ditch overflowed/because the ditch overflowed
+cause|What filled the ditch?|heavy rain/rain
+location|Where was the ditch?|beside the road/road
+object|What did Niko carry?|bicycle/his bicycle
+result|What became wet?|shoes/his shoes
+Bread Plan|intention attributes|Zara wanted to bake bread for her aunt. She put flour in a bowl and looked for the yeast. The yeast was on the shelf. Before lunch, Zara began mixing the flour.
+intention|What did Zara want to bake?|bread
+intention|Who did Zara want to bake bread for?|aunt/her aunt
+object|What did Zara put in the bowl?|flour
+location|Where was the yeast?|shelf/on the shelf
+activity|What did Zara begin mixing?|flour/the flour
+Two Views|group perspective|Ruth and Malik walked to the pond together. They saw a duck near the reeds. Ruth thought the duck was sleeping, but Malik believed it was looking for food. The duck flew across the pond.
+group|Who walked with Ruth?|Malik
+group|What did Ruth and Malik see?|duck/a duck
+perspective|What did Ruth think the duck was doing?|sleeping
+perspective|What did Malik believe the duck was doing?|looking for food
+path|Where did the duck fly?|across the pond/pond
+Market Walk|ordered path|Arun left the library and walked through the market to the station. He stopped beside a fountain, then continued along the narrow street. At the station, he met Lena.
+origin|Where did Arun leave?|library/the library
+waypoint|Where did Arun walk through?|market/the market
+destination|Where did Arun walk to?|station/the station
+waypoint|Where did Arun stop?|beside a fountain/fountain
+identity|Who did Arun meet?|Lena
+Orange Basket|quantity transitions|Mina had nine oranges in a basket. She gave three oranges to her neighbor and used two oranges for juice. Later, her son added one orange to the basket.
+quantity|How many oranges did Mina have at first?|9/nine
+quantity|How many oranges did Mina give away?|3/three
+quantity|How many oranges did Mina use for juice?|2/two
+quantity|How many oranges did her son add?|1/one
+result|How many oranges were in the basket after he added one?|5/five
+At the Sink|ordinals group|Four children lined up at the sink. Kofi was first, Lila was second, and Sani was third. The second child washed a red cup. The first child carried a plate to the table.
+ordinal|Who was first?|Kofi
+ordinal|Who was second?|Lila
+ordinal|Who was third?|Sani
+ordinal|What did the second child wash?|red cup/cup/a red cup
+ordinal|Who carried a plate to the table?|Kofi/the first child/first child
+Silver Coin|cross sentence states|Eva put a silver coin inside a jar. Her brother moved the jar from the desk to the cupboard. Later, Eva took the coin out and placed it under a book. At bedtime, the jar was still in the cupboard.
+containment|Where did Eva put the coin?|jar/inside a jar/in the jar
+identity|Who moved the jar?|brother/her brother
+origin|Where did her brother move the jar from?|desk/the desk
+destination|Where did her brother move the jar to?|cupboard/the cupboard
+result|Where was the coin at the end?|under a book/book

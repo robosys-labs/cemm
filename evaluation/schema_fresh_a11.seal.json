@@ -1,0 +1,10 @@
+{
+  "panel": "schema_fresh_a11.txt",
+  "panel_sha256": "0521aa2de0ac5c1c3bb3afaa9c49a5edff14b3f508fcc6234c0f8ac7d8b54419",
+  "created_after_source_seal": "0d78f7f17a49c702da492d43d3d046c11f13d0b8776f358fcbc8745e4c12af57",
+  "stories": 8,
+  "questions": 40,
+  "learning": false,
+  "executions_before_seal": 0,
+  "policy": "Run once against the sealed source; do not alter semantic source after inspection."
+}

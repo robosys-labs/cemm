@@ -1,0 +1,18 @@
+evaluation,a11,a12,delta_or_note
+core_checks,189/189,189/189,no regression
+acceptance,58/58,58/58,no regression
+full_tests,185/185,199/199,14 additional tests
+foundational_atomic,11/11,25/25,14 additional gates
+age5_overall,88/100,92/100,+4
+age5_content,94/100,96/100,+2
+gutenberg_exact,9/10,9/10,unchanged
+gutenberg_acceptable,10/10,10/10,unchanged
+transfer,58 pass; 3 wrong; 3 miss,58 pass; 3 wrong; 3 miss,unchanged
+ordinary_prose,24/32; 4 complete,24/32; 4 complete,unchanged
+development,39/64; 4 complete,39/64; 4 complete,unchanged
+second_panel,23/48; 1 complete,23/48; 1 complete,unchanged
+final_panel,37/48; 4 complete; 0 wrong,37/48; 4 complete; 0 wrong,unchanged
+a9_prior_fresh_replay,27/40; 2 complete,39/40; 7 complete,+12 questions
+a10_prior_fresh_replay,28/40; 2 complete,40/40; 8 complete,+12 questions
+a11_prior_fresh_replay,33/40; 4 complete,40/40; 8 complete,+7 questions
+a12_post_seal_fresh,not applicable,30/40; 3 complete,new blind panel

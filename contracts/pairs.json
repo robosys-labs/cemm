@@ -1,0 +1,18 @@
+[
+  ["P01","agent","Who pushed the cart?",["Nora pushed the cart. Eli watched.","Nora"],["Eli pushed the cart. Nora watched.","Eli"]],
+  ["P02","voice","Who was helped?",["Nora was helped by Eli.","Nora"],["Eli was helped by Nora.","Eli"]],
+  ["P03","origin","Where did Ada move from?",["Ada moved from Osu to Yaba.","Osu"],["Ada moved from Yaba to Osu.","Yaba"]],
+  ["P04","calendar","When did Ada move to Yaba?",["In 2015 Ada moved to Yaba. In 2019 Ben moved to Yaba.","2015"],["In 2019 Ada moved to Yaba. In 2015 Ben moved to Yaba.","2019"]],
+  ["P05","apposition","What is the name of the baker?",["The baker, Emeka Obi, met the teacher, Ruth Cole.","Emeka Obi"],["The teacher, Emeka Obi, met the baker, Ruth Cole.","Ruth Cole"]],
+  ["P06","identity","Which person held the blue bag?",["Nora held a blue bag. Eli held a red bag.","Nora"],["Nora held a red bag. Eli held a blue bag.","Eli"]],
+  ["P07","intention","Who opened the box?",["Mia wanted to open the box. Tom opened the box.","Tom"],["Tom wanted to open the box. Mia opened the box.","Mia"]],
+  ["P08","polarity","Who took the key?",["Ada did not take the key. Ben took the key.","Ben"],["Ben did not take the key. Ada took the key.","Ada"]],
+  ["P09","current owner","Who owns the ball now?",["Ada owned the ball. Ada gave the ball to Ben.","Ben"],["Ada owned the ball. Ada lent the ball to Ben.","Ada"]],
+  ["P10","alternative ending","Where is the coin now?",["Ada put the coin in a box. Later she moved the coin to a bag.","bag"],["Ada put the coin in a box. Later she moved the coin to a cup.","cup"]],
+  ["P11","nested possession","Where did the owner of the hat go?",["Nora owns a hat. Eli owns a bag. Nora went to the farm. Eli went to the shop.","farm"],["Nora owns a bag. Eli owns a hat. Nora went to the farm. Eli went to the shop.","shop"]],
+  ["P12","transfer and join","Where did the recipient of the book move?",["Mia owned a book. She gave it to Ada. Ada moved to Kano. Ben moved to Lagos.","Kano"],["Mia owned a book. She gave it to Ben. Ada moved to Kano. Ben moved to Lagos.","Lagos"]],
+  ["P13","belief","Where does Nora think the ring is?",["Nora thinks the ring is in the jar. It is really in the bag.","jar"],["Nora thinks the ring is in the bag. It is really in the jar.","bag"]],
+  ["P14","causal role","What made the cup fall?",["The cat made the cup fall. The dog ran away.","cat"],["The dog made the cup fall. The cat ran away.","dog"]],
+  ["P15","computed quantity","How many coins does Ada have now?",["Ada had five coins. She gave Ben two coins.","3","three"],["Ada had five coins. Ben gave her two coins.","7","seven"]],
+  ["P16","new relation","Who is the guide?",["In this story a zup is a guide. Ben is a zup. Ada is a cook.","Ben"],["In this story a zup is a guide. Ada is a zup. Ben is a cook.","Ada"]]
+]

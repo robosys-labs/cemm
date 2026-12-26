@@ -16,6 +16,29 @@ Tentative learning and remembered partial interpretations need not be verified t
 
 The primary objective is reliable comprehension and autonomous acquisition/reuse from ordinary unseen multi-paragraph prose. Measure candidate coverage, conditional native computability, working agreement, closed meanings, unsupported/incorrect assertions, unmapped targets, source coverage and resource cost separately. Conditional proof is not comprehension accuracy. Never count hypotheses as verified answers or omit unmapped targets. Freeze the source/probe manifest before testing; disclose development-set and holdout distinctions. Test both successful reuse and retraction, scope safety, reference ambiguity, independence from unrelated gaps, and preservation of live knowledge. Prefer bounded testable changes and existing native mechanisms. Report incomplete runs and regressions explicitly; no source-specific hacks or inflated scores.
 
+## Experiential mistakes and autonomous correction
+
+A mistake a child could reasonably make is excusable for CEMM when it is an
+experiential error that further learning or autonomous self-training can
+correct. Preserve the original observation, competing interpretations and
+dependencies so that new experience can revise the guess and its consequences.
+Keep the initial error visible. Distinguish demonstrated autonomous correction,
+recovery after clarification, a plausible learning path awaiting evidence and
+a structural limitation. Explain which additional experience would resolve
+the mistake and test that path when possible. A missing representation or
+revision mechanism requires engineering work. Repeating a model's own guess
+does not supply independent evidence. These distinctions never relax scope,
+proof, authorization or live-effect boundaries.
+
+## Ownership and provisional object identity
+
+For an object such as a ball or a car, keep its identity unresolved until
+claimed. Within one reading session assume repeated compatible descriptions
+refer to the same working object unless the source distinguishes them. Retain
+competing identities across sessions. Ownership evidence can anchor or revise
+a binding. A custodian, a reported claim or an assumed binding alone cannot
+prove ownership. Preserve explicit distinctions and the history of transfers.
+
 ## Clarification is a valid comprehension path
 
 For the 50% grounding requirement, a system-generated relevant question followed
@@ -562,3 +585,36 @@ An empty binding list on a closed question is not absence of conditional proof.
 Render a current goal-matching native conditional proof with its unresolved
 participant, retaining native status and clarification; do not select an
 unverified controller merely because its answer is conversationally useful.
+
+### Standard visual diagnosis for CEMM
+
+Begin comprehension investigations with an unchanged-source visual trace.
+Follow the U9 reference workflow in ../CEMM_U9/DEBUGGING.md and TRACES.html.
+For other runtimes trace their actual native objects and dependencies.
+Show source ownership, atomic representation, competing role bindings,
+observed versus required meaning, first divergent code location, alternative
+ranks and answer support. Separate measured evidence from analyst hypotheses.
+Test withdrawal and prior-cut restoration, then replay the unchanged case after
+any repair. Preserve unresolved, contradicted, disputed and pending states.
+Keep edited controls separate from independent external evaluation.
+
+### N19.8 reading and failure records
+
+Keep one active source journal for reading, role hypotheses, signed relationships,
+state, learning and revision. An unclaimed object has provisional identity.
+Within a session, continue a compatible referent unless the source distinguishes
+it. Across sessions retain competing identities and their ownership evidence.
+
+An ordinary child-like mistake is excusable as an experiential gap when further
+reading or autonomous learning can correct it. Record the initial error and
+the evidence that changed it. Separate demonstrated recovery from an unsupported
+hope of recovery. A missing representational or revision mechanism is an
+engineering gap. No guess can serve as its own independent teaching example.
+
+Every failure report and diagnostic trace must include the affected nucleus
+components, source ownership, revision, native addresses, alternatives, ranks
+and unresolved dependencies when available. Pair the measured gap with a
+commented snapshot of the actual relevant functions, including module, source
+line range and hash. Distinguish the first observed divergence from a proposed
+cause. Omit private frame locals and unrelated source text. Verify revision,
+withdrawal and historical cuts on the unchanged passage.

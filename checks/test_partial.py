@@ -1,0 +1,100 @@
+from unittest import TestCase
+from cemm_sapiens.open_model import join,distribute,Option
+from cemm_sapiens.logic import _Row
+def row(**kw):return _Row(kw,{}, {},())
+class Atoms(TestCase):
+    def test_no_splicing(self):
+        paths,cut=join([[row(e='x')],[row(e='y',a='z')],[row(e='x',b='r')]],32)
+        self.assertFalse(cut)
+        self.assertEqual(paths[0].matched,(0,2))
+        self.assertEqual(paths[0].pending,(1,))
+        self.assertFalse(any(len(p.matched)==3 for p in paths))
+        self.assertTrue(any(dict(p.bindings).get('a')=='z' for p in paths))
+    def test_incomplete(self):
+        path=join([[row(a='x')],[]],32)[0][0]
+        self.assertEqual(path.support,.5)
+        self.assertEqual(join([[],[]],32)[0][0].pending,(0,1))
+    def test_mass(self):
+        a=Option('x',0,.5,'p',(),());b=Option('y',0,.5,'p',(),())
+        d=distribute([a,a,b])
+        self.assertEqual(d.residual,.5)
+        self.assertIsNone(d.leader)
+        self.assertAlmostEqual(sum(x.weight for x in d.options)+d.residual,1.)
+        self.assertEqual(distribute([a]).leader.weight,.5)
+    def test_dependency(self):
+        r=_Row({'v':1},{'i':'x'},{'i':.25},())
+        s=_Row({'v':1},{'i':'y'},{'i':.75},())
+        self.assertAlmostEqual(join([[r],[r]],32)[0][0].likelihood,.25)
+        self.assertFalse(any(len(p.matched)==2 for p in join([[r],[s]],32)[0]))
+        self.assertTrue(join([[r,s]],1)[1])
+
+class Connected(TestCase):
+    def test_open_then_corroborated_then_withdrawn(self):
+        from cemm_sapiens import Sapiens
+        m=Sapiens().read('Ada met Jo. She laughed and smiled.',source='narrator')
+        def options(d):
+            return {o.value:o.weight for o in d.reasoning.distribution.options}
+        q='Who laughed?'
+        cutoff=m.revision
+        a=m.decide(q)
+        self.assertIsNone(a.estimate)
+        self.assertEqual(options(a)['Ada'],options(a)['Jo'])
+        m.read('Ada is a girl.',source='description')
+        b=m.decide(q)
+        self.assertEqual(b.estimate,'Ada')
+        self.assertGreater(options(b)['Ada'],options(b)['Jo'])
+        self.assertGreater(options(b)['Jo'],0)
+        self.assertEqual(m.decide(q,as_of=cutoff),a)
+        m.retract('description')
+        self.assertEqual(m.decide(q).reasoning,a.reasoning)
+    def test_known_and_open_parts_coexist(self):
+        from cemm_sapiens import Sapiens
+        m=Sapiens().read('Mia put a cup on the desk.')
+        a=m.decide('Who put the cup on the desk?')
+        b=m.decide('Who put the cup on the green desk?')
+        self.assertEqual(a.value,'Mia')
+        self.assertIsNone(b.value)
+        self.assertEqual(b.estimate,'Mia')
+        self.assertLess(b.coverage,a.coverage)
+        self.assertLess(b.confidence,a.confidence)
+        self.assertFalse(m.verify('Who put the cup on the green desk?',b))
+        self.assertTrue(any(p.pending and p.matched for t in b.reasoning.attempts for p in t.paths))
+    def test_scope_and_unsupported(self):
+        from cemm_sapiens import Sapiens
+        for s in ['Jill wanted to open the gate.','Jill did not open the gate.']:
+            d=Sapiens().read(s).decide('Who opened the gate?')
+            self.assertIsNone(d.estimate)
+            self.assertTrue(d.reasoning.conflicts)
+            self.assertAlmostEqual(d.reasoning.distribution.residual,1.)
+    def test_unparsed_material_keeps_addresses(self):
+        from cemm_sapiens import Sapiens
+        m=Sapiens().read('Zeffel.',source='phrase')
+        self.assertIn('zeffel',m.nucleus.residuals)
+        m.read('Zeffel held a box.',source='episode')
+        addresses,domain=m.nucleus.residuals['zeffel']
+        self.assertEqual({x[0] for x in addresses},{'r1','r2'})
+        self.assertTrue(domain)
+        m.retract('episode')
+        self.assertFalse(m.nucleus.residuals['zeffel'][1])
+        m.new_episode('separate')
+        self.assertNotIn('zeffel',m.nucleus.residuals)
+    def test_no_role_splice(self):
+        from cemm_sapiens import Sapiens,QueryPlan
+        m=Sapiens().read('Ada met Jo. She thanked her.')
+        plan=QueryPlan(('?a','?b'),(('event','?e','thank'),('role','?e','actor','?a'),('role','?e','item','?b')))
+        rows,_=m.nucleus.partial_bindings(plan)
+        complete=[dict(r.bindings) for r in rows if not r.pending]
+        self.assertTrue(complete)
+        self.assertTrue(all(x['?a']!=x['?b'] for x in complete))
+
+class ProjectionEvidence(TestCase):
+    def test_condition_once_without_erasing_rival(self):
+        from cemm_sapiens.open_model import execution_support
+        values=[Option(s,0.,.7,'binding',(),(0,)) for s in ('p','q')]
+        a,b=execution_support(values,'p',1.,[2])
+        self.assertEqual(a.support,.7)
+        self.assertLess(b.support,a.support)
+        self.assertGreater(b.support,0.)
+        self.assertEqual(execution_support(values,'p',0.,[2]),values)
+        self.assertGreater(execution_support(values,'p',.4,[2])[1].support,b.support)
+        self.assertEqual(execution_support(values,None,1.,[2]),values)

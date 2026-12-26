@@ -1,0 +1,11 @@
+{
+  "version": "1.5.0a15",
+  "authored_after_source_seal": true,
+  "source_sha256": "5558db23005005200254ab108284b9801c5d57dd4bacfcee4bda1556d6f3ef34",
+  "panel": "schema_fresh_a15.txt",
+  "panel_sha256": "b9ed09df8881d8d80db299918fa09d2a15a355b4059f9e5d8e8ce32ec7b2e39d",
+  "story_count": 8,
+  "question_count": 40,
+  "status": "sealed_before_execution",
+  "policy": "The panel is immutable after its first execution; failures are reported without semantic source edits."
+}

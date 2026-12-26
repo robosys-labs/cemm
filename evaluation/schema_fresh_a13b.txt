@@ -1,0 +1,59 @@
+# Replacement blind panel. Authored only after
+# evaluation/a13_final_source.seal.json froze the repaired source. None of
+# these stories or questions appeared in the aborted a13 panel.
+
+Harbor Barrel|recursive path transfer and final location|Jaro rolled a barrel from the warehouse across the yard through an iron arch to the boat. Nila took the barrel from him. She placed it beside a rope.
+origin|Where did Jaro roll the barrel from?|warehouse/the warehouse
+waypoint|Where did Jaro roll the barrel across?|yard/the yard
+waypoint|Where did Jaro roll the barrel through?|iron arch/arch/an iron arch
+destination|Where did Jaro roll the barrel to?|boat/the boat
+location|Where was the barrel at the end?|rope/beside a rope/beside the rope
+
+Apple Box|cardinal restriction and inventory history|A box contained eight apples. Simi took two apples from it. Kalu later put three apples into the box.
+initial|How many apples were in the box at first?|8/eight
+amount|Who took two apples from the box?|Simi
+amount|Who put three apples into the box?|Kalu
+object|What did Kalu put into the box?|apples
+result|How many apples were in the box at the end?|9/nine
+
+Blue Towel|fronted cause transition boundary and outcome|Because blue ink leaked onto a towel, the towel became blue. Reni scrubbed the towel, so it became clean. She laid it on the rail.
+cause|Why did the towel become blue?|blue ink leaked onto a towel/blue ink leaked onto the towel
+result|What became blue?|towel/the towel
+actor|Who scrubbed the towel?|Reni
+boundary|What did the towel become after Reni scrubbed it?|clean
+location|Where did Reni lay the towel?|rail/the rail/on the rail
+
+Sleepy Dog|bounded initial location nominal endpoint and denial|A dog sat beside the wall. Later it ran to a pail of water. The pail was metal, but it was not empty.
+initial|Where was the dog at first?|wall/beside the wall
+destination|Where did the dog run?|pail of water/a pail of water
+later|Where was the dog later?|pail/pail of water/a pail of water
+attribute|Was the pail metal?|yes/true
+negative|Was the pail empty?|no/false
+
+Tea And Cocoa|nominal dependent discrimination and later owner state|Zara lifted a cup of tea. Muna lifted a cup of cocoa. Zara later set her cup on the counter.
+nominal|Who lifted a cup of tea?|Zara
+nominal|Who lifted a cup of cocoa?|Muna
+object|What did Zara lift?|cup of tea/a cup of tea
+object|What did Muna lift?|cup of cocoa/a cup of cocoa
+location|Where was Zara's cup at the end?|counter/the counter/on the counter
+
+Hiker Camp|ordinal identities coordinated actor and qualified path|Three hikers waited by the road. Yemi was first, Gora was second, and Pako was third. Gora and Pako carried a tent across the meadow through a cave to the camp.
+ordinal|Who was first?|Yemi
+ordinal|Who was second?|Gora
+group|Who carried the tent?|Gora and Pako
+waypoint|Where did Gora and Pako carry the tent through?|cave/a cave/the cave
+destination|Where did Gora and Pako carry the tent to?|camp/the camp
+
+Dry Coat|before and after state execution|The coat was wet. Pius dried the coat. The coat became dry. Later he hung it on a hook.
+after|Was the coat dry after Pius dried it?|yes/true
+after|Was the coat wet after Pius dried it?|no/false
+before|Was the coat wet before Pius dried it?|yes/true
+actor|Who dried the coat?|Pius
+location|Where was the coat at the end?|hook/a hook/on a hook
+
+Stopped Trunk|path causal inversion and later result|A porter dragged a trunk from the station across the square through a side door to the hotel. Because a strap caught on the rail, the trunk stopped near the fountain. Ema pulled the strap, so it became loose.
+origin|Where did the porter drag the trunk from?|station/the station
+waypoint|Where did the porter drag the trunk through?|side door/a side door/door
+destination|Where did the porter drag the trunk to?|hotel/the hotel
+cause|Why did the trunk stop?|a strap caught on the rail/strap caught on the rail
+boundary|What did the strap become after Ema pulled it?|loose

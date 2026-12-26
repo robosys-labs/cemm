@@ -1,0 +1,1058 @@
+{
+  "version": "1.5.0a11",
+  "panel": "schema_unseen_a9.txt",
+  "panel_sha256": "61976e2d4ef1db3e3973f111ee82c59923dc92ae15c91d24b328f5bcec3423ed",
+  "summary": {
+    "pass": 39,
+    "miss": 1,
+    "wrong": 0
+  },
+  "complete": 7,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Attic Box",
+      "tags": [
+        "attributes",
+        "result"
+      ],
+      "text": "On Saturday, Imani found a small wooden box in the attic. The box was dusty, but its lid was blue. She wiped the lid with a cloth. The lid became clean.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "identity"
+          ],
+          "question": "Who found the box?",
+          "keys": [
+            "Imani"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Imani",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Imani",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did Imani find the box?",
+          "keys": [
+            "attic",
+            "in the attic"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "attic",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "attic",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "attribute"
+          ],
+          "question": "What color was the lid?",
+          "keys": [
+            "blue"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "blue",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "blue",
+                7.434533010978901e-05
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "attribute"
+          ],
+          "question": "What was dusty?",
+          "keys": [
+            "box",
+            "wooden box"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "box",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "box",
+                0.5016974176248399
+              ],
+              [
+                "lid",
+                0.4983025823751601
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What became clean?",
+          "keys": [
+            "lid",
+            "the lid"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "lid",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "lid",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Overflow",
+      "tags": [
+        "cause",
+        "result"
+      ],
+      "text": "Heavy rain filled the ditch beside the road. Because the ditch overflowed, water covered the path. Niko carried his bicycle through the gate. His shoes became wet.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did water cover the path?",
+          "keys": [
+            "the ditch overflowed",
+            "ditch overflowed",
+            "because the ditch overflowed"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "ditch overflowed",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "ditch overflowed",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "What filled the ditch?",
+          "keys": [
+            "heavy rain",
+            "rain"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "rain",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "rain",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the ditch?",
+          "keys": [
+            "beside the road",
+            "road"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Niko carry?",
+          "keys": [
+            "bicycle",
+            "his bicycle"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bicycle",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bicycle",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What became wet?",
+          "keys": [
+            "shoes",
+            "his shoes"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shoes",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shoes",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bread Plan",
+      "tags": [
+        "intention",
+        "attributes"
+      ],
+      "text": "Zara wanted to bake bread for her aunt. She put flour in a bowl and looked for the yeast. The yeast was on the shelf. Before lunch, Zara began mixing the flour.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "What did Zara want to bake?",
+          "keys": [
+            "bread"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bread",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bread",
+                0.995060867552005
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "Who did Zara want to bake bread for?",
+          "keys": [
+            "aunt",
+            "her aunt"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "aunt",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "aunt",
+                0.995060867552005
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Zara put in the bowl?",
+          "keys": [
+            "flour"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "flour",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "flour",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the yeast?",
+          "keys": [
+            "shelf",
+            "on the shelf"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shelf",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shelf",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "activity"
+          ],
+          "question": "What did Zara begin mixing?",
+          "keys": [
+            "flour",
+            "the flour"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "flour",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "flour",
+                0.995060867552005
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Two Views",
+      "tags": [
+        "group",
+        "perspective"
+      ],
+      "text": "Ruth and Malik walked to the pond together. They saw a duck near the reeds. Ruth thought the duck was sleeping, but Malik believed it was looking for food. The duck flew across the pond.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who walked with Ruth?",
+          "keys": [
+            "Malik"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Malik",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Malik",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "What did Ruth and Malik see?",
+          "keys": [
+            "duck",
+            "a duck"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "duck",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "duck",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "What did Ruth think the duck was doing?",
+          "keys": [
+            "sleeping"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "sleeping",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "sleeping",
+                0.995060867552005
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "What did Malik believe the duck was doing?",
+          "keys": [
+            "looking for food"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "looking for food",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "looking for food",
+                0.995060867552005
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "path"
+          ],
+          "question": "Where did the duck fly?",
+          "keys": [
+            "across the pond",
+            "pond"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "pond",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pond",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Market Walk",
+      "tags": [
+        "ordered",
+        "path"
+      ],
+      "text": "Arun left the library and walked through the market to the station. He stopped beside a fountain, then continued along the narrow street. At the station, he met Lena.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Arun leave?",
+          "keys": [
+            "library",
+            "the library"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "library",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "library",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Arun walk through?",
+          "keys": [
+            "market",
+            "the market"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "market",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "market",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Arun walk to?",
+          "keys": [
+            "station",
+            "the station"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "station",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "station",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Arun stop?",
+          "keys": [
+            "beside a fountain",
+            "fountain"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside fountain",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside fountain",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "identity"
+          ],
+          "question": "Who did Arun meet?",
+          "keys": [
+            "Lena"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Lena",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Lena",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Orange Basket",
+      "tags": [
+        "quantity",
+        "transitions"
+      ],
+      "text": "Mina had nine oranges in a basket. She gave three oranges to her neighbor and used two oranges for juice. Later, her son added one orange to the basket.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many oranges did Mina have at first?",
+          "keys": [
+            "9",
+            "nine"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 9,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                9,
+                0.25
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many oranges did Mina give away?",
+          "keys": [
+            "3",
+            "three"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 3,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                3,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many oranges did Mina use for juice?",
+          "keys": [
+            "2",
+            "two"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 2,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                2,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many oranges did her son add?",
+          "keys": [
+            "1",
+            "one"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 1,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                1,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "How many oranges were in the basket after he added one?",
+          "keys": [
+            "5",
+            "five"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 5,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                5,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "At the Sink",
+      "tags": [
+        "ordinals",
+        "group"
+      ],
+      "text": "Four children lined up at the sink. Kofi was first, Lila was second, and Sani was third. The second child washed a red cup. The first child carried a plate to the table.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Kofi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kofi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kofi",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was second?",
+          "keys": [
+            "Lila"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Lila",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Lila",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was third?",
+          "keys": [
+            "Sani"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Sani",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Sani",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "What did the second child wash?",
+          "keys": [
+            "red cup",
+            "cup",
+            "a red cup"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "red cup",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "red cup",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who carried a plate to the table?",
+          "keys": [
+            "Kofi",
+            "the first child",
+            "first child"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kofi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kofi",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Silver Coin",
+      "tags": [
+        "cross",
+        "sentence",
+        "states"
+      ],
+      "text": "Eva put a silver coin inside a jar. Her brother moved the jar from the desk to the cupboard. Later, Eva took the coin out and placed it under a book. At bedtime, the jar was still in the cupboard.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "containment"
+          ],
+          "question": "Where did Eva put the coin?",
+          "keys": [
+            "jar",
+            "inside a jar",
+            "in the jar"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "jar",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "jar",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "identity"
+          ],
+          "question": "Who moved the jar?",
+          "keys": [
+            "brother",
+            "her brother"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "brother",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "brother",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did her brother move the jar from?",
+          "keys": [
+            "desk",
+            "the desk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "desk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "desk",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did her brother move the jar to?",
+          "keys": [
+            "cupboard",
+            "the cupboard"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cupboard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cupboard",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "Where was the coin at the end?",
+          "keys": [
+            "under a book",
+            "book"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "under book",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under book",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

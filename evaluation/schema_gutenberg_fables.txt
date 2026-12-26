@@ -1,0 +1,47 @@
+# Fresh Gutenberg fables panel. Authored after freezing a22 source at aggregate SHA-256
+# 78cde82dd812a6aceaec17bbf48f28b7502c2267b86c16c1302301cf11e59b09 (a22_final_source.seal.json).
+# Texts are verbatim from Project Gutenberg #18732 (Aesop's Fables, 1884 Worthington
+# revision), joined across line breaks only; morals excluded. No story below was used
+# to change the implementation.
+
+Fox and Crow|flattery deception belief and outcome|A Crow, having stolen a bit of flesh, perched in a tree, and held it in her beak. A Fox, seeing her, longed to possess himself of the flesh, and by a wily stratagem succeeded. "How handsome is the Crow," he exclaimed, "in the beauty of her shape and in the fairness of her complexion! Oh, if her voice were only equal to her beauty, she would deservedly be considered the Queen of Birds!" This he said deceitfully, having greater admiration for the meat than for the crow. But the Crow, all her vanity aroused by the cunning flattery, and anxious to refute the reflection cast upon her voice, set up a loud caw, and dropped the flesh. The Fox quickly picked it up, and thus addressed the Crow: "My good Crow, your voice is right enough, but your wit is wanting.".
+thief|Who stole the flesh?|crow/the crow
+want|What did the fox long to possess?|flesh/meat/the flesh
+praise|What did the fox say the crow would be if her voice equaled her beauty?|queen of birds/the queen of birds
+why_caw|Why did the crow set up a loud caw?|flattery/vanity/refute the reflection on her voice/to prove her voice/caw
+outcome|Who got the flesh in the end?|fox/the fox
+
+Hare and Tortoise|race sequence sleep and outcome|A Hare one day ridiculed the short feet and slow pace of the Tortoise. The latter, laughing, said: "Though you be swift as the wind, I will beat you in a race." The Hare, deeming her assertion to be simply impossible, assented to the proposal; and they agreed that the Fox should choose the course, and fix the goal. On the day appointed for the race they started together. The Tortoise never for a moment stopped, but went on with a slow but steady pace straight to the end of the course. The Hare, trusting to his native swiftness, cared little about the race, and lying down by the wayside, fell fast asleep. At last waking up, and moving as fast as he could, he saw the Tortoise had reached the goal, and was comfortably dozing after her fatigue.
+mockery|Who ridiculed the tortoise?|hare/the hare
+judge|Who should choose the course and fix the goal?|fox/the fox
+sleep|What did the hare do during the race?|slept/fell asleep/asleep/sleep
+winner|Who won the race?|tortoise/the tortoise
+why_win|Why did the tortoise win?|never stopped/steady pace/slow but steady/tortoise never stopped
+
+Mice in Council|proposal execution gap|The Mice summoned a council to decide how they might best devise means for obtaining notice of the approach of their great enemy the Cat. Among the many plans devised, the one that found most favor was the proposal to tie a bell to the neck of the Cat, that the Mice, being warned by the sound of the tinkling, might run away and hide themselves in their holes at his approach. But when the Mice further debated who among them should thus "bell the Cat," there was no one found to do it.
+enemy|Who was the mice's great enemy?|cat/the cat
+proposal|What plan found most favor at the council?|tie a bell to the neck of the cat/bell the cat/tie bell/bell
+why_bell|Why did the mice want to tie a bell to the cat?|warned by the tinkling/warning/notice of approach/run away and hide/tinkling
+volunteer|Who among the mice volunteered to bell the cat?|no one/nobody/none/no mouse
+purpose_event|What had the mice summoned the council to decide?|notice of the approach of the cat/means for obtaining notice/how to get notice of the cat
+
+Lion and Mouse|mercy reciprocity and rescue|A Lion was awakened from sleep by a Mouse running over his face. Rising up in anger, he caught him and was about to kill him, when the Mouse piteously entreated, saying: "If you would only spare my life, I would be sure to repay your kindness." The Lion laughed and let him go. It happened shortly after this that the Lion was caught by some hunters, who bound him by strong ropes to the ground. The Mouse, recognizing his roar, came up and gnawed the rope with his teeth, and, setting him free, exclaimed: "You ridiculed the idea of my ever being able to help you, not expecting to receive from me any repayment of your favor; but now you know that it is possible for even a Mouse to confer benefits on a Lion.".
+waker|Who awakened the lion from sleep?|mouse/the mouse
+promise|What did the mouse promise if the lion spared his life?|repay your kindness/repay/repay kindness
+freeing|Who set the lion free?|mouse/the mouse
+how_free|How did the mouse set the lion free?|gnawed the rope/gnawed rope with his teeth/gnaw rope
+hunters|Who caught and bound the lion?|hunters/some hunters
+
+Milkmaid Dreams|imagined future belief and accident|A Maid was carrying her pail of milk to the farm-house, when she fell a-musing. "The money for which this milk will be sold will buy at least three hundred eggs. The eggs, allowing for all mishaps, will produce two hundred and fifty chickens. The chickens will become ready for market when poultry will fetch the highest price; so that by the end of the year I shall have money enough to buy a new gown. In this dress I will go to the Christmas junketings, when all the young fellows will propose to me, but I will toss my head, and refuse them every one." At this moment she tossed her head in unison with her thoughts, when down fell the Milk-pot to the ground, and broke into a hundred pieces, and all her fine schemes perished in a moment.
+carrying|What was the maid carrying?|pail of milk/milk/a pail of milk
+eggs|What did the maid think the money from the milk would buy?|eggs/three hundred eggs
+chickens|What did the maid think the eggs would produce?|chickens/two hundred and fifty chickens
+gown|What did the maid think she would buy by the end of the year?|new gown/gown/a new gown
+accident|What happened to the milk-pot?|fell and broke/broke into pieces/broke/fell to ground
+
+Goose Golden Eggs|greed and loss|A certain man had the good fortune to possess a Goose that laid him a Golden Egg every day. But dissatisfied with so slow an income, and thinking to seize the whole treasure at once, he killed the Goose, and cutting her open, found her just what any other goose would be!.
+owner|Who possessed the goose?|a man/man/the man
+daily|What did the goose lay every day?|golden egg/a golden egg/each day golden egg
+why_kill|Why did the man kill the goose?|dissatisfied with slow income/seize the whole treasure at once/slow income/to seize whole treasure
+found|What did the man find inside the goose?|just a goose/ordinary goose/just what any other goose would be/goose
+outcome|What did the man lose by killing the goose?|golden eggs/golden egg every day/income

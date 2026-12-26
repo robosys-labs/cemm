@@ -1,0 +1,21 @@
+layer,artifact,status,passed,total,complete_stories,stories,wrong,sha256,notes
+source,evaluation/a21_source.seal.json,sealed,,,,,,d098f8bb6da7887402d8842b524ede6554acca61d32e73d159c472c67f9cc93c,semantic source frozen before panel authorship
+source,semantic source scope,sealed,,,,,,b3b6c7caab91772844c197995ae0166159cf6e51f2430aa48b891f0df690e650,96 scoped files
+regression,checks,pass,189,189,,,,,rerun after final panel with no source drift
+regression,acceptance,pass,58,58,,,,,rerun after final panel with no source drift
+regression,tests,pass,252,252,,,,,includes 53 semantic reconstruction atomic tests
+regression,combined,pass,499,499,,,,a8fbdd055e1b8558aef4912bc57da7a26f407de8684b10e4979e401a3347d43b,canonical pre-panel verification summary
+diagnostic,evaluation/a21_age5_general_comprehension.json,pass,100,100,,,,55186c162ae6955ab476442cab5f5f4aea7b8b6e08a974ac05666b71244a6753,sealed diagnostic
+development,evaluation/schema_fresh_a14_a21_development.json,pass,40,40,8,8,0,c3b55fc214d0a072008a1df3cd3f7f98faebf0450aef220a50d6887ea8878002,a14 replay on a21
+development,evaluation/schema_fresh_a15_a21_development.json,pass,40,40,8,8,0,a6d497d2e94330c9023b9df1460e282a8d9719dfe4baf11cbbba06fead3f444a,a15 replay on a21
+development,evaluation/schema_fresh_a16_a21_development.json,pass,40,40,8,8,0,b013e2876d5833253b0a17be1d2b824c24d659d78b5d9e0d104c7801295428bf,a16 replay on a21
+development,evaluation/schema_fresh_a17_a21_development.json,pass,40,40,8,8,0,a0a183dd2209a036b98e8537ecc06845ba6cf8847b215fe792ce0a571e7e3524,a17 replay on a21
+development,evaluation/schema_fresh_a18_a21_development.json,pass,40,40,8,8,0,a810e88154e468b9ad8490540aa9f93fa52cffb145d85194b889cf261abfc7b0,a18 replay on a21
+development,evaluation/schema_fresh_a19_a21_development.json,pass,40,40,8,8,0,67c400875475c6d4a2496392c31c783351095894bbe4c5941959804d2bc99925,a19 replay on a21
+development,evaluation/schema_fresh_a20_a21_development.json,pass,40,40,8,8,0,e55f73f8e9316857dc24f956968d364f974ff5a53c1b1ef2585a017c7feb810c,a20 replay on a21
+fresh,evaluation/schema_fresh_a21.txt,sealed,,40,,8,,0eff9bf09ec8a353a3ea92bf6bc4656675d9d6f6ae1ce753e416fdd7739a4639,authored after source seal
+fresh,evaluation/schema_fresh_a21.seal.json,sealed,,,,,,fedbc20c0725e131cabdd5d068f4f4353c526b40ad8b442c553babcd0bff94d6,unexecuted-state panel seal
+fresh,evaluation/schema_fresh_a21_results.json,partial,38,40,6,8,0,cb17912a20e297da2cad7f4035664d28980133cbb772c94b0714d21d42c4fe34,executed exactly once; two unknowns
+fresh,evaluation/schema_fresh_a21_results.csv,partial,38,40,6,8,0,5a24a8f399f0e60a3d74e07bf153c378d1c7202f0284ed5b7b51a945ec8b3689,row-level result export
+miss,When did Mira begin painting the box?,unknown,0,1,,,0,,forward host/content graph present; inverse plan detaches begin from paint
+miss,What did the bowl become after the stone struck it?,unknown,0,1,,,0,,forward event result and causal edge present; inverse plan flattens subordinate event and selects wrong answer port

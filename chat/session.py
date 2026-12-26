@@ -1,0 +1,178 @@
+"""The web client records user actions. All assertions and answers belong to Sapiens."""
+from __future__ import annotations
+
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import RLock
+import json
+
+from cemm_sapiens import Sapiens, __version__
+from cemm_sapiens.facade import segment
+from cemm_sapiens.journal import Journal
+
+
+class Conflict(Exception):
+    """No changes were made. Refresh before issuing the command again."""
+
+
+def field(body, key):
+    value = body.get(key)
+    if not isinstance(value, str) or not value.strip() or '\x00' in value:
+        raise ValueError(f"Enter a valid {key}.")
+    value.encode('utf-8')
+    return value.strip()
+
+
+def version(path):
+    return sha256(path.read_bytes()).hexdigest() if path.exists() else 'empty'
+
+
+def source_rows(mind):
+    current = {r.rev for r in mind.current.records}
+    return [dict(id=r.rev, source=r.source, kind=r.kind, data=r.data,
+                 active=r.rev in current, shared=r.document == '*', time=r.valid)
+            for r in mind.journal.records if r.kind != 'withdraw'
+            and r.document in (mind.document, '*')]
+
+
+def respond(mind, question):
+    decision = mind.decide(question)
+    # Preserve exactly what the engine returned at this revision. A later
+    # correction or retraction does not rewrite a prior question's answer.
+    trace = mind.explain(question)
+    replay = None
+    if decision.status in ('supported', 'contradicted', 'assumed', 'disputed'):
+        replay = mind.verify(question, decision)
+    return dict(question=question, value=decision.value, status=decision.status,
+                alternatives=decision.alternatives, evidence=decision.evidence,
+                replay=replay, trace=trace)
+
+
+class Conversation:
+    """Serialize local turns. A complete native checkpoint is the unit of publication."""
+
+    def __init__(self, path):
+        self.path = Path(path).expanduser().resolve()
+        self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.lock = RLock()
+        self._read()
+
+    def _read(self):
+        if not self.path.exists():
+            return Sapiens(), {'documents': ['d1'], 'turns': []}
+        _, metadata = Journal.load(self.path)
+        if 'chat_v1' not in metadata:
+            raise ValueError('Choose a dedicated chat checkpoint path.')
+        return Sapiens.load(self.path), metadata['chat_v1']
+
+    def _save(self, mind, history, expected):
+        # Reuse the reader's serializer, including new fields introduced in later releases.
+        with TemporaryDirectory(dir=self.path.parent) as private:
+            scratch = Path(private) / 'reader'
+            mind.save(scratch)
+            journal, metadata = Journal.load(scratch)
+            metadata['chat_v1'] = history
+            if version(self.path) != expected:
+                raise Conflict('Another window changed this conversation. Review the latest state.')
+            journal.checkpoint(self.path, **metadata)
+
+    @staticmethod
+    def _view(mind, history, stamp):
+        return dict(engine=__version__, revision=mind.revision, stamp=stamp,
+                    documents=history['documents'], document=mind.document,
+                    sources=source_rows(mind),
+                    turns=[t for t in history['turns'] if t['doc'] == mind.document])
+
+    def state(self):
+        with self.lock:
+            return self._view(*self._read(), version(self.path))
+
+    def submit(self, body):
+        if not isinstance(body, dict):
+            raise ValueError('Expected a conversation request.')
+        with self.lock:
+            expected = version(self.path)
+            if body.get('stamp') != expected:
+                raise Conflict('This story has changed. Review it before sending again.')
+            # A rejected turn discards the in-memory working copy only.
+            mind, history = self._read()
+            action = field(body, 'action')
+            if action in ('new', 'switch'):
+                docs = history['documents']
+                if action == 'new':
+                    name = f'd{len(docs)+1}'
+                    docs.append(name)
+                else:
+                    name = field(body, 'document')
+                    if name not in docs:
+                        raise ValueError('Unknown story.')
+                mind.new_episode(name)
+            else:
+                turn = self._apply(mind, history, action, body)
+                turn.update(doc=mind.document, revision=mind.revision)
+                # Store the same JSON representation received by the browser.
+                history['turns'].append(json.loads(json.dumps(turn, allow_nan=False)))
+            self._save(mind, history, expected)
+            return self._view(mind, history, version(self.path))
+
+    def _apply(self, mind, history, action, body):
+        start = mind.revision
+        source = f'r{start+1}'
+        if action in ('talk', 'read', 'ask'):
+            text = field(body, 'text')
+            text_to_read, question = text, None
+            if action == 'ask':
+                text_to_read, question = '', text
+            elif action == 'talk' and text.endswith('?'):
+                parts = list(segment(text))
+                question, pos = parts[-1]
+                text_to_read = text[:pos].strip()
+                if '?' in text_to_read:
+                    raise ValueError('Ask one question per turn.')
+            if text_to_read:
+                mind.read(text_to_read)
+            turn = dict(user=text, kind='read' if not question else 'ask')
+            if text_to_read:
+                turn['records'] = [r.source for r in mind.journal.records[start:]]
+                turn['note'] = 'Added to this story as reported text.'
+            if question:
+                turn.update(respond(mind, question))
+            return turn
+        if action == 'teach':
+            word, meaning = field(body, 'word'), field(body, 'meaning')
+            if not all(x.isalpha() for x in (word, meaning)):
+                raise ValueError('Use one verb in each field.')
+            mind.teach_operator(word.casefold(), meaning.casefold(), source=source)
+            return dict(kind=action, user=f'Teach “{word}” as “{meaning}”',
+                        note='Saved this verb lesson for all stories.', records=[source])
+        if action == 'clarify':
+            choice = field(body, 'choice')
+            last = next((t for t in reversed(history['turns']) if t['doc'] == mind.document), {})
+            if (last.get('status') != 'unresolved' or last.get('revision') != start
+                    or choice not in last.get('alternatives', [])):
+                raise Conflict('Ask again to see the current alternatives.')
+            q = last['question']
+            mind.clarify(q, choice, source=source)
+            return dict(kind=action, user=f'I mean {choice}.', records=[source],
+                        note='Applied this clarification in the current story.', **respond(mind, q))
+        if action in ('correct', 'retract'):
+            target = body.get('id')
+            if type(target) is not int:
+                raise ValueError('Select a record.')
+            row = next((r for r in mind.current.records if r.rev == target), None)
+            if row is None:
+                raise Conflict('That record is no longer active here.')
+            if action == 'correct':
+                replacement = field(body, 'text')
+                if row.kind != 'text' or len(list(segment(replacement))) != 1 or replacement.endswith('?'):
+                    raise ValueError('Replace one active sentence with one statement.')
+                mind.correct(target, replacement, source=source)
+                return dict(kind=action, user=f'Correct {row.source} → {replacement}',
+                            note='Replaced that statement at its original story time.', records=[source])
+            # A correction has a withdrawal and replacement sharing one source.
+            # Retracting the pair restores the original observation.
+            mind.retract(row.source)
+            return dict(kind=action, user=f'Retract {row.source}',
+                        note='Rebuilt the current story from the remaining sources.')
+        raise ValueError('Unknown conversation action.')

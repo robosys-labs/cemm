@@ -1,0 +1,80 @@
+outing|After breakfast, Zain and his cousin walked to the library. They chose a book about whales. On the way home it started to rain, so they ran the rest of the way.
+Where did Zain walk?|library/to library
+Who walked with Zain?|cousin/his cousin/Zain's cousin
+What was the book about?|whales
+Why did they run?|rain/it started to rain/because it started to rain/it was raining
+picnic|Molly spread a cloth on the grass. Before anyone could sit down, a goat grabbed the cloth in its teeth. Molly chased the goat all the way to the fence.
+What did Molly spread on the grass?|cloth
+Who grabbed the cloth?|goat
+What did Molly chase?|goat
+Did the goat eat the cloth?|?
+shelter|A sparrow lived in a nest above the kitchen window. Every morning it woke Rosa up with its singing. Today the nest was empty.
+Where did the sparrow live?|nest/nest above kitchen window/above kitchen window
+Where was the nest?|above kitchen window
+Who did the sparrow wake up?|Rosa
+Why was the nest empty?|?
+errand|Grandpa gave Tayo a little money to buy bread. At the shop, Tayo counted his coins twice. He came home with a warm loaf and one coin left.
+Who gave Tayo money?|Grandpa
+What was Tayo supposed to buy?|bread/loaf/loaf of bread
+What did Tayo count?|coins/his coins
+How many coins did Tayo have left?|1/one/one coin
+rain|The rain stopped and the sun came out. Efe put on her boots. She jumped into a puddle and splashed her little brother.
+What stopped?|rain
+What did Efe put on?|boots/her boots
+Where did Efe jump?|puddle/into puddle
+Who got splashed?|brother/little brother/her little brother/Efe's little brother
+departure|Suki waited at the school gate with her uncle. A red van drove past them. Then a green van stopped and they climbed inside.
+Where did Suki wait?|school gate/at school gate
+Who waited with Suki?|uncle/her uncle/Suki's uncle
+What color was the van that stopped?|green
+Which van did they get into?|green/green van
+discovery|A frog hid under a leaf and a snail crawled up a stone. Leo watched them both for a while. When he turned round, the frog had gone.
+Where did the frog hide?|under leaf/leaf
+What crawled up a stone?|snail
+Who watched the frog and the snail?|Leo
+Where did the frog go?|?
+drink|Noor was thirsty, so she filled a glass with juice. She took one sip and pulled a funny face. The juice was sour.
+What did Noor fill with juice?|glass
+Why did Noor fill the glass?|thirsty/Noor was thirsty/she was thirsty
+How did the juice taste?|sour
+Why did Noor pull a funny face?|sour/juice was sour/it was sour/because juice was sour
+birthday|Ike was making a card for Grandma. He drew a red flower on the front and wrote his name inside. He slipped the card into an envelope.
+Who was the card for?|Grandma
+What did Ike draw?|red flower/flower
+What did he write inside the card?|name/his name/Ike's name/Ike
+Where did Ike put the card?|envelope/in envelope/into envelope
+play|Kemi and Dara played in the yard. They dug a hole beside the mango tree and filled it with stones. Their dog sat and watched.
+Who played with Dara?|Kemi
+Where did Kemi play?|yard/in yard
+What did they dig?|hole
+What did they put in the hole?|stones
+bedtime|A toy train was in a basket beside the bed. Mo took the train out and pushed it across the floor. The basket stayed where it was.
+Where was the basket?|beside bed
+What did Mo take out of the basket?|train/toy train
+What did Mo push?|train/toy train
+Was the train still in the basket at the end?|no
+message|Dad called from the kitchen. “Please bring me a spoon,” he said. Lola brought him a fork by mistake. Dad laughed and pointed to the spoons.
+Where was Dad when he called?|kitchen/in kitchen
+What did Dad ask for?|spoon
+What did Lola bring him?|fork
+Why did Dad laugh?|Lola brought a fork/Lola brought him a fork/she brought a fork instead of a spoon/Lola brought a fork instead of a spoon/she brought the wrong thing
+pet|There was a scratching sound at the door. Amira opened it and saw a wet puppy. She dried the puppy with a towel and gave it some water.
+Who opened the door?|Amira
+What did Amira see?|puppy/wet puppy
+What did Amira use to dry the puppy?|towel
+What did she give the puppy?|water/some water
+garden|Ben planted three seeds in a pot. His sister watered them every day. Two little shoots came up, but the last seed never grew.
+How many seeds did Ben plant?|3/three/three seeds
+Where did Ben plant the seeds?|pot/in pot
+Who watered the seeds?|sister/his sister/Ben's sister
+How many seeds grew?|2/two/two seeds
+ending-a|Nelly left her scarf on a chair. When she came back, the chair was empty. Yusuf had moved the scarf to the sofa because he needed the chair.
+Where did Nelly leave her scarf?|chair/on chair
+Who moved the scarf?|Yusuf
+Where is the scarf now?|sofa/on sofa
+Why did Yusuf move the scarf?|Yusuf needed chair/he needed chair/needed chair
+ending-b|Nelly left her scarf on a chair. When she came back, the chair was empty. Hana had moved the scarf to the shelf because she needed the chair.
+Where did Nelly leave her scarf?|chair/on chair
+Who moved the scarf?|Hana
+Where is the scarf now?|shelf/on shelf
+Why did Hana move the scarf?|Hana needed chair/she needed chair/needed chair

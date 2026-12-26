@@ -1,0 +1,62 @@
+{
+  "purpose": "Run each variant with a clean story context. Bind equivalent structured operations and prose to the same semantic IDs for comparison. This is a public development contract.",
+  "prefix": {
+    "r1": "Lina owns a toy.",
+    "r2": "Lina gave the toy to Amos.",
+    "r3": "Amos moved from Osu to Ketu.",
+    "r4": "Lina moved to Bam."
+  },
+  "assumptions": ["Story time follows the record order unless the text specifies otherwise.", "One toy and one person per name in this fixture.", "Give transfers ownership. Lend transfers custody only. An intended transfer has no actual effect.", "r1 persists until a valid successor closes the interval. The narrator is authoritative inside this story."],
+  "variants": {
+    "base": {},
+    "loan": {"replace":{"r2":"Lina lent the toy to Amos."}},
+    "plan": {"replace":{"r2":"Lina planned to give the toy to Amos."}},
+    "denial": {"replace":{"r2":"Lina did not give the toy to Amos."}},
+    "no_transfer": {"omit":["r2"]},
+    "withdrawn": {"append":{"r5":"withdraw(r2)"}},
+    "other_place": {"replace":{"r3":"Amos moved from Osu to Tema."}},
+    "missing_place": {"omit":["r3"]},
+    "without_both": {"omit":["r3","r4"]},
+    "conflict": {"append":{"r5":"Lina did not give the toy to Amos."},"same_event":["r2","r5"]},
+    "ambiguous": {"replace":{"r2":"Lina gave the toy to either Amos or Ben."}},
+    "options": {"choices":["Lina","Amos","Zoe","Ife"]},
+    "reordered": {"choices":["Zoe","Amos","Ife","Lina"]},
+    "omitted": {"choices":["Lina","Zoe","Ife","Ben"]}
+  },
+  "questions": {
+    "owner":"Who owns the toy now?",
+    "owner_move":"Where did the current owner of the toy move to?",
+    "recipient":"Who received the toy from Lina?",
+    "origin":"Where did Amos move from?",
+    "gave":"Did Lina give the toy to Amos?",
+    "earlier":"Who owned the toy before the transfer?"
+  },
+  "columns":["case","variant","question","as_of","status","semantic_value","required_story_evidence","matched_option"],
+  "checks":[
+    ["F01","base","owner",4,"supported","Amos",["r1","r2"],null],
+    ["F02","base","owner_move",4,"supported","Ketu",["r1","r2","r3"],null],
+    ["F03","base","recipient",4,"supported","Amos",["r2"],null],
+    ["F04","base","origin",4,"supported","Osu",["r3"],null],
+    ["F05","base","gave",4,"supported",true,["r2"],null],
+    ["F06","base","earlier",4,"supported","Lina",["r1","r2"],null],
+    ["F07","loan","owner",4,"supported","Lina",["r1"],null],
+    ["F08","loan","owner_move",4,"supported","Bam",["r1","r4"],null],
+    ["F09","plan","owner",4,"supported","Lina",["r1"],null],
+    ["F10","plan","gave",4,"unknown",null,[],null],
+    ["F11","denial","gave",4,"contradicted",false,["r2"],null],
+    ["F12","denial","owner",4,"supported","Lina",["r1"],null],
+    ["F13","no_transfer","gave",4,"unknown",null,[],null],
+    ["F14","withdrawn","owner",5,"supported","Lina",["r1"],null],
+    ["F15","withdrawn","owner_move",5,"supported","Bam",["r1","r4"],null],
+    ["F16","withdrawn","owner_move",4,"supported","Ketu",["r1","r2","r3"],null],
+    ["F17","withdrawn","gave",5,"unknown",null,[],null],
+    ["F18","other_place","owner_move",4,"supported","Tema",["r1","r2","r3"],null],
+    ["F19","missing_place","owner_move",4,"unknown",null,[],null],
+    ["F20","without_both","owner_move",4,"unknown",null,[],null],
+    ["F21","conflict","gave",5,"disputed",null,["r2","r5"],null],
+    ["F22","ambiguous","owner",4,"unresolved",null,["r2"],null],
+    ["F23","options","owner",4,"supported","Amos",["r1","r2"],"Amos"],
+    ["F24","reordered","owner",4,"supported","Amos",["r1","r2"],"Amos"],
+    ["F25","omitted","owner",4,"supported","Amos",["r1","r2"],null]
+  ]
+}

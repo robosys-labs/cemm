@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Wooden Box,False,actor,Who began painting the wooden box?,Mira,pass,supported,Mira,native,[],"[['Mira', 0.9975273768433651], ['began', 0.0018544673674760806]]",True
+Wooden Box,False,aspect,What did Mira begin painting?,wooden box/a wooden box/box/the box,pass,supported,box,native,[],"[['box', 0.9975273768433651]]",True
+Wooden Box,False,time,When did Mira begin painting the box?,lunch/before lunch,miss,unknown,,deferred,['begin'],[],False
+Wooden Box,False,stopped,What did Mira stop painting?,wooden box/a wooden box/box/the box,pass,supported,box,native,[],"[['box', 0.9950608675520054], ['painting', 0.001482967994682289]]",True
+Wooden Box,False,time,When did Mira stop painting the box?,dinner/at dinner,pass,supported,dinner,native,[],"[['dinner', 0.9950608675520054]]",True
+Market Basket,True,origin,Where did Deka carry the basket from?,garden/the garden,pass,supported,garden,native,[],"[['garden', 1.0], ['wide field', 0.5], ['market', 0.5]]",True
+Market Basket,True,waypoint,Where did Deka carry the basket across?,wide field/a wide field/field/the field,pass,supported,wide field,native,[],"[['wide field', 1.0], ['market', 0.5], ['painted doorway', 0.16666666666666666], ['over narrow bridge', 0.16666666666666666]]",True
+Market Basket,True,waypoint,Where did Deka carry the basket through?,painted doorway/a painted doorway/doorway/the doorway,pass,supported,painted doorway,native,[],"[['painted doorway', 1.0], ['wide field', 0.5], ['market', 0.5], ['over narrow bridge', 0.16666666666666666]]",True
+Market Basket,True,waypoint,Where did Deka carry the basket over?,narrow bridge/a narrow bridge/over a narrow bridge/bridge/the bridge,pass,supported,over narrow bridge,native,[],"[['over narrow bridge', 1.0], ['wide field', 0.5], ['market', 0.5], ['painted doorway', 0.16666666666666666]]",True
+Market Basket,True,final,Where was the basket at the end?,house/the house,pass,supported,house,native,[],"[['wide field', 0.2], ['house', 1.0]]",True
+Cracked Bowl,False,patient,What struck the glass bowl?,falling stone/a falling stone/stone/the stone,pass,supported,falling stone,native,[],"[['falling stone', 0.19105846267711427]]",True
+Cracked Bowl,False,cause,Why did the bowl become cracked?,falling stone struck a glass bowl/a falling stone struck the bowl/stone struck bowl,pass,supported,A falling stone struck a glass bowl,native,[],"[['A falling stone struck a glass bowl', 0.8089415373228858]]",True
+Cracked Bowl,False,result,What did the bowl become after the stone struck it?,cracked,miss,unknown,,native,['stone and struck it'],[],False
+Cracked Bowl,False,cause,Why did Sola stop filling the bowl?,bowl became cracked/the bowl became cracked/it became cracked,pass,supported,it became cracked,native,[],"[['it became cracked', 0.49630022850431765]]",True
+Cracked Bowl,False,final,Where was the bowl at the end?,tap/a tap/under a tap,pass,supported,under tap,native,[],"[['under tap', 0.8996324353165485]]",True
+Chalk Carton,True,nominal,Who bought a small carton of chalk?,Kena,pass,supported,Kena,native,[],"[['Kena', 1.0]]",True
+Chalk Carton,True,complement,What was Kena's carton of?,chalk,pass,supported,chalk,native,[],"[['chalk', 1.0]]",True
+Chalk Carton,True,beneficiary,Who was the gift for?,Kena's nephew/nephew,pass,supported,kena's nephew,native,[],"[[""kena's nephew"", 0.01098694263059318]]",True
+Chalk Carton,True,property,What size was the carton?,small,pass,supported,small,native,[],"[['small', 1.0], ['gift', 0.5]]",True
+Chalk Carton,True,final,Where was the carton at the end?,drawer/a drawer/inside a drawer,pass,supported,drawer,native,[],"[['school', 0.2], ['drawer', 1.0]]",True
+Bean Tin,True,initial,How many beans were in the sack at first?,20/twenty,pass,supported,20,native,[],"[[20, 0.5]]",True
+Bean Tin,True,transfer,How many beans did Rina give Kofi?,12/twelve,pass,supported,12,native,[],"[[12, 1.0]]",True
+Bean Tin,True,container,How many beans did Kofi put in the tin?,7/seven,pass,supported,7,native,[],"[[7, 1.0]]",True
+Bean Tin,True,return,How many beans did Kofi return to Rina?,5/five,pass,supported,5,native,[],"[[5, 1.0]]",True
+Bean Tin,True,continuity,How many of those beans remained with Kofi?,7/seven,pass,supported,7,native,[],"[[7, 1.0]]",True
+Eight Children,True,ordinal,Who was first?,Afi,pass,supported,Afi,native,[],"[['Afi', 0.9974831745273488]]",True
+Eight Children,True,ordinal,Who was eighth?,Hawa,pass,supported,Hawa,native,[],"[['Hawa', 0.9974831745273488]]",True
+Eight Children,True,coordinate,Which children were third and eighth?,Cami and Hawa/Hawa and Cami,pass,supported,Cami and Hawa,native,[],"[['Cami and Hawa', 0.9949726834651574]]",True
+Eight Children,True,group,Who carried the flags?,Cami and Hawa/Hawa and Cami,pass,supported,Cami and Hawa,native,[],"[['Cami and Hawa', 1.0]]",True
+Eight Children,True,destination,Where did the third and eighth children carry the flags?,yard/the yard,pass,supported,yard,native,[],"[['yard', 0.9949726834651574]]",True
+Church Bell,True,perspective,Who believed that Peni wanted to carry a silver bell?,Jora,pass,supported,Jora,native,[],"[['Jora', 0.9933398283938175]]",True
+Church Bell,True,intention,What did Peni want to carry?,silver bell/a silver bell/bell/the bell,pass,supported,bell,native,[],"[['bell', 0.9955549422957729]]",True
+Church Bell,True,destination,Where did Peni want to carry the bell to?,church/the church,pass,supported,church,native,[],"[['church', 0.9955549422957729]]",True
+Church Bell,True,time,When did Peni begin carrying the bell?,breakfast/after breakfast,pass,supported,after breakfast,native,[],"[['after breakfast', 0.9969451686028271]]",True
+Church Bell,True,final,Where was the bell at the end?,table/a table/on a table,pass,supported,table,native,[],"[['table', 1.0]]",True
+Bird Beliefs,True,single,What did Kemi believe the bird wanted?,seeds,pass,supported,seeds,native,[],"[['seeds', 0.9974040900882422], ['it and wanted bread', 0.0012361587796610805], ['it and wanted seeds', 4.1197450811918346e-05]]",True
+Bird Beliefs,True,group,What did Daro and Esi believe the bird wanted?,bread,pass,supported,bread,native,[],"[['bread', 0.9974040900882422]]",True
+Bird Beliefs,True,believers,Who believed the bird wanted bread?,Daro and Esi/Esi and Daro,pass,supported,Daro and Esi,native,[],"[['Daro and Esi', 0.9974040900882422]]",True
+Bird Beliefs,True,actual,What did the bird actually eat?,seeds,pass,supported,seeds,native,[],"[['seeds', 1.0]]",True
+Bird Beliefs,True,location,Where did the bird eat the seeds?,tree/the tree/under the tree,pass,supported,under tree,native,[],"[['under tree', 1.0]]",True

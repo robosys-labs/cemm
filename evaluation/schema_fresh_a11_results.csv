@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Family Card,False,perspective,Who believed that Lora hoped to make a card?,Ebi,pass,supported,Ebi,native,[],"[['Ebi', 0.992600457008635]]",True
+Family Card,False,goal,What did Lora hope to make?,red card/card/a red card,pass,supported,card,native,[],"[['card', 0.9950608675520052]]",True
+Family Card,False,beneficiary,Who did Lora hope to make the card for?,grandfather/her grandfather,pass,supported,grandfather,native,[],"[['grandfather', 0.9950608675520052]]",True
+Family Card,False,aspect,What did Lora begin making?,red card/card/the card,miss,unresolved,,native,[],"[['card', 0.5], ['drawer', 0.5]]",False
+Family Card,False,result,Where was the card at the end?,drawer/a drawer/inside a drawer,pass,supported,drawer,native,[],"[['drawer', 1.0]]",True
+Classroom Order,True,ordinal,Who was first?,Ayo,pass,supported,Ayo,native,[],"[['Ayo', 0.9975105732948173]]",True
+Classroom Order,True,ordinal,Who was second?,Binta,pass,supported,Binta,native,[],"[['Binta', 0.9975105732948173]]",True
+Classroom Order,True,ordinal,Who was third?,Chuka,pass,supported,Chuka,native,[],"[['Chuka', 0.9975105732948173]]",True
+Classroom Order,True,ordinal,What did the second pupil open?,blue bag/bag/a blue bag,pass,supported,blue bag,native,[],"[['blue bag', 0.9975105732948173]]",True
+Classroom Order,True,ordinal,Who carried a book to the desk?,Chuka/the third pupil/third pupil,pass,supported,Chuka,native,[],"[['Chuka', 1.0]]",True
+Pear Crate,True,quantity,How many pears did the crate hold at first?,15/fifteen,pass,supported,15,native,[],"[[15, 0.3333333333333333]]",True
+Pear Crate,True,quantity,How many pears did Sewa remove?,5/five,pass,supported,5,native,[],"[[5, 1.0]]",True
+Pear Crate,True,holder,Who received the crate?,Duro,pass,supported,Duro,native,[],"[['Duro', 1.0]]",True
+Pear Crate,True,quantity,How many pears did Duro add?,3/three,pass,supported,3,native,[],"[[3, 1.0]]",True
+Pear Crate,True,result,How many pears were in the crate at the end?,13/thirteen,pass,supported,13,native,[],"[[13, 1.0]]",True
+Shed Route,False,group,What did Miko and Dara carry?,box/a box,pass,supported,box,native,[],"[['box', 1.0]]",True
+Shed Route,False,origin,Where did Miko and Dara carry the box from?,barn/the barn,wrong,supported,yard,native,[],"[['yard', 1.0]]",True
+Shed Route,False,waypoint,Where did they carry the box through?,yard/the yard,miss,unresolved,,native,[],"[['yard', 1.0], ['shed', 1.0]]",False
+Shed Route,False,destination,Where did they carry the box to?,shed/the shed,miss,unknown,,native,['no supported binding'],[],False
+Shed Route,False,location,Where did they stop?,tree/a tree/beside a tree,pass,supported,beside tree,native,[],"[['beside tree', 1.0]]",True
+Three Opinions,False,group,"What did Kira, Omo, and Teni watch?",bird/a bird,miss,unknown,,native,['no supported binding'],[],False
+Three Opinions,False,perspective,What did Kira believe the bird wanted?,water,pass,supported,water,native,[],"[['water', 0.6632099459498362]]",True
+Three Opinions,False,perspective,What did Omo and Teni believe the bird wanted?,food,wrong,hypothesis,water,native,[],"[['water', 0.5384615384615384], ['food', 0.4615384615384615]]",False
+Three Opinions,False,object,What did the bird eat?,food,pass,supported,food,native,[],"[['food', 1.0]]",True
+Three Opinions,False,perspective,Who believed the bird wanted water?,Kira,pass,supported,Kira,native,[],"[['Kira', 0.6632099459498362]]",True
+Broken Glass,False,object,What hit the window?,ball/a ball,pass,supported,ball,native,[],"[['ball', 1.0]]",True
+Broken Glass,False,cause,Why did the glass become broken?,ball struck the glass/the ball struck the glass/because the ball struck the glass,pass,supported,ball struck glass,native,[],"[['ball struck glass', 1.0]]",True
+Broken Glass,False,result,What became broken?,glass/the glass,miss,unknown,,native,['no supported binding'],[],False
+Broken Glass,False,origin,Where did Kalu move the glass from?,floor/the floor,pass,supported,floor,native,[],"[['floor', 1.0]]",True
+Broken Glass,False,destination,Where did Kalu move the glass to?,box/a box,pass,supported,box,native,[],"[['box', 1.0]]",True
+Hidden Key,True,containment,Where did Nma place the key?,cup/a cup/inside a cup,pass,supported,cup,native,[],"[['cup', 1.0]]",True
+Hidden Key,True,identity,Who moved the cup?,aunt/her aunt,pass,supported,aunt,native,[],"[['aunt', 1.0]]",True
+Hidden Key,True,origin,Where did her aunt move the cup from?,shelf/the shelf,pass,supported,shelf,native,[],"[['shelf', 1.0]]",True
+Hidden Key,True,destination,Where did her aunt move the cup to?,table/the table,pass,supported,table,native,[],"[['table', 1.0]]",True
+Hidden Key,True,result,Where was the key at the end?,plate/a plate/under a plate,pass,supported,under plate,native,[],"[['under plate', 0.5]]",True
+Farm Team,True,group,Who walked to the farm?,"Tobi Enya Fola/Tobi and Enya and Fola/Tobi, Enya, and Fola",pass,supported,tobi and enya and fola,native,[],"[['tobi and enya and fola', 1.0]]",True
+Farm Team,True,group,What did Tobi and Enya carry?,basket/a basket,pass,supported,basket,native,[],"[['basket', 1.0]]",True
+Farm Team,True,object,What did Fola carry?,rope/a rope,pass,supported,rope,native,[],"[['rope', 1.0]]",True
+Farm Team,True,aspect,What did they begin crossing?,bridge/a bridge,pass,supported,bridge,native,[],"[['bridge', 1.0]]",True
+Farm Team,True,location,Where did they rest?,tree/a tree/beside a tree,pass,supported,beside tree,native,[],"[['beside tree', 1.0]]",True

@@ -1,0 +1,31 @@
+{
+  "revision": 1,
+  "inventory": {
+    "aspectual": [
+      "begin", "began", "begun", "beginning", "begins",
+      "start", "started", "starting", "starts",
+      "continue", "continued", "continuing", "continues",
+      "finish", "finished", "finishing", "finishes",
+      "stop", "stopped", "stopping", "stops"
+    ],
+    "aspect:onset": [
+      "begin", "began", "begun", "beginning", "begins",
+      "start", "started", "starting", "starts"
+    ],
+    "aspect:continuation": [
+      "continue", "continued", "continuing", "continues"
+    ],
+    "aspect:completion": [
+      "finish", "finished", "finishing", "finishes"
+    ],
+    "aspect:cessation": [
+      "stop", "stopped", "stopping", "stops"
+    ]
+  },
+  "aspect_models": [
+    {"tag": "aspect:onset", "phase": "ongoing", "relation": "onset", "factuality": "actual"},
+    {"tag": "aspect:continuation", "phase": "ongoing", "relation": "continuation", "factuality": "actual"},
+    {"tag": "aspect:completion", "phase": "completed", "relation": "completion", "factuality": "actual"},
+    {"tag": "aspect:cessation", "phase": "ongoing", "relation": "cessation", "factuality": "actual"}
+  ]
+}

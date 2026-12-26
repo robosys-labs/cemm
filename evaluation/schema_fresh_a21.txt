@@ -1,0 +1,60 @@
+# Post-seal ordinary-prose panel. Authored only after a21_source.seal.json
+# froze the implementation at source SHA-256
+# b3b6c7caab91772844c197995ae0166159cf6e51f2430aa48b891f0df690e650.
+# No story, question, or answer below was used to change the implementation.
+
+Wooden Box|onset cessation event identity pronoun and two temporal boundaries|Before lunch, Mira began painting a wooden box. At dinner, she stopped painting and placed the box inside the attic.
+actor|Who began painting the wooden box?|Mira
+aspect|What did Mira begin painting?|wooden box/a wooden box/box/the box
+time|When did Mira begin painting the box?|lunch/before lunch
+stopped|What did Mira stop painting?|wooden box/a wooden box/box/the box
+time|When did Mira stop painting the box?|dinner/at dinner
+
+Market Basket|recursive route qualified landmarks and inverse endpoints|Deka carried a basket from the garden across a wide field through a painted doorway over a narrow bridge to the market. Later, Reni took the basket from the market to the house.
+origin|Where did Deka carry the basket from?|garden/the garden
+waypoint|Where did Deka carry the basket across?|wide field/a wide field/field/the field
+waypoint|Where did Deka carry the basket through?|painted doorway/a painted doorway/doorway/the doorway
+waypoint|Where did Deka carry the basket over?|narrow bridge/a narrow bridge/over a narrow bridge/bridge/the bridge
+final|Where was the basket at the end?|house/the house
+
+Cracked Bowl|causal source result state aspect reason and endpoint|A falling stone struck a glass bowl, so the bowl became cracked. Because it became cracked, Sola stopped filling the bowl and placed it under a tap.
+patient|What struck the glass bowl?|falling stone/a falling stone/stone/the stone
+cause|Why did the bowl become cracked?|falling stone struck a glass bowl/a falling stone struck the bowl/stone struck bowl
+result|What did the bowl become after the stone struck it?|cracked
+cause|Why did Sola stop filling the bowl?|bowl became cracked/the bowl became cracked/it became cracked
+final|Where was the bowl at the end?|tap/a tap/under a tap
+
+Chalk Carton|nominal complement unique head beneficiary property and location|At the school, Kena bought a small carton of chalk. Ladi bought a bottle of water. The carton of chalk was a gift for Kena's nephew. Kena stored the carton inside a drawer.
+nominal|Who bought a small carton of chalk?|Kena
+complement|What was Kena's carton of?|chalk
+beneficiary|Who was the gift for?|Kena's nephew/nephew
+property|What size was the carton?|small
+final|Where was the carton at the end?|drawer/a drawer/inside a drawer
+
+Bean Tin|quantity continuity across owner source container and return|A sack held twenty beans. Rina gave twelve beans from the sack to Kofi. Kofi put seven of them in a tin and returned the other five to Rina.
+initial|How many beans were in the sack at first?|20/twenty
+transfer|How many beans did Rina give Kofi?|12/twelve
+container|How many beans did Kofi put in the tin?|7/seven
+return|How many beans did Kofi return to Rina?|5/five
+continuity|How many of those beans remained with Kofi?|7/seven
+
+Eight Children|extended ordinal sequence coordinated description and group path|Eight children waited in a line. Afi was first, Beni was second, Cami was third, Dori was fourth, Eni was fifth, Fari was sixth, Gani was seventh, and Hawa was eighth. The third and eighth children carried flags to the yard.
+ordinal|Who was first?|Afi
+ordinal|Who was eighth?|Hawa
+coordinate|Which children were third and eighth?|Cami and Hawa/Hawa and Cami
+group|Who carried the flags?|Cami and Hawa/Hawa and Cami
+destination|Where did the third and eighth children carry the flags?|yard/the yard
+
+Church Bell|nested perspective intention aspect time and final state|Jora believed that Peni wanted to carry a silver bell to the church. Peni began carrying it after breakfast. Later, she placed the bell on a table.
+perspective|Who believed that Peni wanted to carry a silver bell?|Jora
+intention|What did Peni want to carry?|silver bell/a silver bell/bell/the bell
+destination|Where did Peni want to carry the bell to?|church/the church
+time|When did Peni begin carrying the bell?|breakfast/after breakfast
+final|Where was the bell at the end?|table/a table/on a table
+
+Bird Beliefs|coordinated group perspective contrast and actual outcome|A bird waited near a tree. Kemi believed it wanted seeds, while Daro and Esi believed it wanted bread. The bird later ate seeds under the tree.
+single|What did Kemi believe the bird wanted?|seeds
+group|What did Daro and Esi believe the bird wanted?|bread
+believers|Who believed the bird wanted bread?|Daro and Esi/Esi and Daro
+actual|What did the bird actually eat?|seeds
+location|Where did the bird eat the seeds?|tree/the tree/under the tree

@@ -1,0 +1,110 @@
+{
+  "version": "1.5.0a20",
+  "sealed_at": "2026-12-23",
+  "status": "pre-panel-final",
+  "source_sha256": "b4c1ae5b03739b2cdc44fb89c8cb049f72455302c16aead91770ec38478d77a7",
+  "source_hash_method": "sha256 of path-sorted per-file sha256sum lines with trailing newline",
+  "source_scope": "cemm_sapiens/**/*.py, adaptive/**/*.py, cemm_core/**/*.py, curricula/*.json, pyproject.toml",
+  "source_files": 96,
+  "python_files": 79,
+  "curriculum_files": 16,
+  "metadata_files": 1,
+  "verification_summary_sha256": "39031df3b2a5145105bb75d44c170a1dcab36c5dc0d0e90a8c820020a31da642",
+  "verification_summary_hash_method": "sha256 of canonical compact sorted-key JSON",
+  "verification": {
+    "checks": {
+      "passed": 189,
+      "total": 189
+    },
+    "acceptance": {
+      "passed": 58,
+      "total": 58
+    },
+    "tests": {
+      "passed": 250,
+      "total": 250
+    },
+    "combined": {
+      "passed": 497,
+      "total": 497
+    }
+  },
+  "development_replay": {
+    "panel": "schema_fresh_a19.txt",
+    "panel_sha256": "23935f1daa8f53b662c36b06855dd3a3a9b43fa9687f247bab145d3e5b115bc9",
+    "result_sha256": "043b720be8874c93639f593975b9481ee382fdbf50e940d729023dccbde6b24f",
+    "pass": 40,
+    "questions": 40,
+    "complete_stories": 8,
+    "stories": 8,
+    "sealed_a19_pass": 38,
+    "sealed_a19_miss": 1,
+    "sealed_a19_wrong": 1,
+    "sealed_a19_complete_stories": 7,
+    "improvement": 2
+  },
+  "prior_panel_replays": [
+    {
+      "panel": "schema_fresh_a18.txt",
+      "panel_sha256": "63a4d0ea9d8e692bca2863bf5e36e4122b561062297908e42fbd3bfad77c6c3d",
+      "result_sha256": "c8c59a355c410404bb5f9b8983d052d3c4733c4f4c21cffd82ed3ea13b1b563d",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    },
+    {
+      "panel": "schema_fresh_a17.txt",
+      "panel_sha256": "90d987bef0117fa473a0d65216d49b78b178f7aa3c050c160e803ce3f64ac7f2",
+      "result_sha256": "e064ffabc1bb0e9b95d92c431ba00cd101bd98496675a67380a3a06de60a74e2",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    },
+    {
+      "panel": "schema_fresh_a16.txt",
+      "panel_sha256": "0932dc4bcffab58e947fb0f4c0c64a799c7fe6c9041c9fe5c01e2bc264bb20a9",
+      "result_sha256": "117627eeb50f8ef68f5da836626280a635f1902c95834115447a5b291572317e",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    },
+    {
+      "panel": "schema_fresh_a15.txt",
+      "panel_sha256": "b9ed09df8881d8d80db299918fa09d2a15a355b4059f9e5d8e8ce32ec7b2e39d",
+      "result_sha256": "58235ae382723c1794e243ae3808c24fd33a7e274738cb03d32ed7762a985ed5",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    },
+    {
+      "panel": "schema_fresh_a14.txt",
+      "panel_sha256": "c14fa9bd4f84575f888a86eba1430e1d40f4ae25c4ccce0bad5454e7a471e483",
+      "result_sha256": "a07f9e87c7ec282e9add07d172cbdc6b92a1119beb14a77ff4353d13315e05f9",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    }
+  ],
+  "sealed_diagnostic": {
+    "panel": "age5_general_comprehension_v1.json",
+    "panel_sha256": "d62aa72f2e6857784a2a4f03544e9f5e7662691889d9778dddd1dfc3db4bef8d",
+    "runner_sha256": "ef0c2baab4a55283a639dd5a12583638ed8879b88f27f4105c42c669ecd662fc",
+    "result_sha256": "4802be8700dee03ed4613cefa69ed8069bfc3ed456d09c947af59890944b5016",
+    "pass": 100,
+    "questions": 100
+  },
+  "failed_transfer_preserved": {
+    "source_seal": "a19_source.seal.json",
+    "source_seal_sha256": "5aeff894c95db0d8f140411bb223b99aa52120a83936e0e8eb1bcc50811d2126",
+    "panel_seal": "schema_fresh_a19.seal.json",
+    "panel_seal_sha256": "2d0741b0593d30a103b1d78acf420337c73d610ddac85ed07fc857c5eb672f88",
+    "result": "schema_fresh_a19_results.json",
+    "result_sha256": "fe1619a82ecadc124c837cac73931cea1f3a84fd0e742a84eb6682abb5ca33f3"
+  },
+  "policy": "This source was sealed before the a20 fresh panel was authored. No semantic source, curriculum, or test changes are permitted after panel authorship or execution."
+}

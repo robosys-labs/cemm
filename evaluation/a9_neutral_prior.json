@@ -1,0 +1,1410 @@
+{
+  "version": "1.5.0a9",
+  "panel_sha256": "2c151ae4ad68ab5f8c9773716af8c250cd4e0b54af15692a11fb4ae87c093338",
+  "summary": {
+    "pass": 57,
+    "miss": 7,
+    "wrong": 0
+  },
+  "complete": 10,
+  "stories": [
+    {
+      "title": "Breakfast",
+      "text": "The kitchen smelled of toast. Amaka poured some tea into a cup and carried it to Granny. Granny smiled and thanked her.",
+      "answers": [
+        {
+          "group": [],
+          "question": "What did Amaka pour into the cup?",
+          "keys": [
+            "tea",
+            "some tea"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "tea",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "tea",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who carried the cup to Granny?",
+          "keys": [
+            "Amaka"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Amaka",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Amaka",
+                0.5714285714285714
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who smiled?",
+          "keys": [
+            "Granny"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Granny",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Granny",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who did Granny thank?",
+          "keys": [
+            "Amaka"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Amaka",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Amaka",
+                1.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Station",
+      "text": "At the station, Miles sat on his suitcase. His train was late, so he bought a newspaper. It was almost dark when the train arrived.",
+      "answers": [
+        {
+          "group": [],
+          "question": "Where did Miles sit?",
+          "keys": [
+            "on his suitcase",
+            "his suitcase",
+            "suitcase"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "suitcase",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "suitcase",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What did Miles buy?",
+          "keys": [
+            "newspaper"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "newspaper",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "newspaper",
+                0.01098694263059318
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Why did Miles buy a newspaper?",
+          "keys": [
+            "his train was late",
+            "the train was late",
+            "because his train was late"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "His train was late",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "His train was late",
+                0.00012071290836794578
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Was the train late?",
+          "keys": [
+            "yes"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": true,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "train",
+                1.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Drizzle",
+      "text": "A few drops of rain landed on June's nose. She put on her raincoat and ran down the hill. Her little brother stayed inside.",
+      "answers": [
+        {
+          "group": [],
+          "question": "What did June put on?",
+          "keys": [
+            "raincoat",
+            "her raincoat"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "raincoat",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "raincoat",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who ran down the hill?",
+          "keys": [
+            "June"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "June",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "June",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who stayed inside?",
+          "keys": [
+            "her little brother",
+            "little brother",
+            "brother",
+            "June's little brother"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "brother",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "brother",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What landed on June's nose?",
+          "keys": [
+            "rain",
+            "a few drops of rain",
+            "drops of rain",
+            "raindrops"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "drops of rain",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "drops of rain",
+                1.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Seeds",
+      "text": "Omar planted three seeds in a pot. Only two of them grew. He kept the pot on the kitchen windowsill, where it was sunny.",
+      "answers": [
+        {
+          "group": [],
+          "question": "How many seeds did Omar plant?",
+          "keys": [
+            "3",
+            "three"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 3,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                3,
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "How many seeds grew?",
+          "keys": [
+            "2",
+            "two"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 2,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                2,
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Where did Omar keep the pot?",
+          "keys": [
+            "on the kitchen windowsill",
+            "kitchen windowsill",
+            "windowsill"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "kitchen windowsill",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "kitchen windowsill",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Why did he keep the pot there?",
+          "keys": [
+            "it was sunny",
+            "because it was sunny",
+            "for sunlight"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": []
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bell",
+      "text": "Someone rang the bell during supper. Dad opened the door and saw a girl with a parcel. She had come to the wrong house.",
+      "answers": [
+        {
+          "group": [],
+          "question": "When did someone ring the bell?",
+          "keys": [
+            "during supper",
+            "supper"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "supper",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "supper",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who opened the door?",
+          "keys": [
+            "Dad"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Dad",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Dad",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What was the girl carrying?",
+          "keys": [
+            "parcel"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": []
+          }
+        },
+        {
+          "group": [],
+          "question": "What was the girl's name?",
+          "keys": [
+            "?"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": []
+          }
+        }
+      ]
+    },
+    {
+      "title": "Woods",
+      "text": "As they walked through the woods, Ada and Noel heard a strange noise. A squirrel ran across the path and climbed a tree. Noel laughed.",
+      "answers": [
+        {
+          "group": [],
+          "question": "Who heard a noise with Ada?",
+          "keys": [
+            "Noel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Noel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Noel",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What ran across the path?",
+          "keys": [
+            "squirrel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "squirrel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "squirrel",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What did the squirrel climb?",
+          "keys": [
+            "tree"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "tree",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "tree",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who laughed?",
+          "keys": [
+            "Noel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Noel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Noel",
+                1.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Birthday",
+      "text": "Dad brought a cake into the room. He put it on a pile of plates. The candles were already burning when Ella came in.",
+      "answers": [
+        {
+          "group": [],
+          "question": "Who brought the cake into the room?",
+          "keys": [
+            "Dad"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Dad",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Dad",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What did Dad put on the pile?",
+          "keys": [
+            "cake"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "cake",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cake",
+                0.6666666666666666
+              ],
+              [
+                "room",
+                0.3333333333333333
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Where did Dad put the cake?",
+          "keys": [
+            "pile",
+            "pile of plates",
+            "on a pile of plates",
+            "on the pile of plates"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "pile",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pile",
+                0.6666666666666666
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who came in while the candles were burning?",
+          "keys": [
+            "Ella"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": []
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sleepover",
+      "text": "Rita and her cousin were telling stories in bed. Mum turned off the light and shut the door. The girls went on talking in whispers.",
+      "answers": [
+        {
+          "group": [],
+          "question": "Who was telling stories with Rita?",
+          "keys": [
+            "her cousin",
+            "Rita's cousin",
+            "cousin"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cousin",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cousin",
+                0.8446375965030364
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What did Mum turn off?",
+          "keys": [
+            "light"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "light",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "light",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who shut the door?",
+          "keys": [
+            "Mum"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Mum",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Mum",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "How did the girls talk after that?",
+          "keys": [
+            "in whispers",
+            "whispers",
+            "they whispered"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": []
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bridge",
+      "text": "A little goat stood on the bridge. A truck stopped because the goat was in the way. The farmer led the goat back to the field.",
+      "answers": [
+        {
+          "group": [],
+          "question": "Where did the goat stand?",
+          "keys": [
+            "bridge",
+            "on the bridge"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bridge",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bridge",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What stopped?",
+          "keys": [
+            "truck"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "truck",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "truck",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Why did the truck stop?",
+          "keys": [
+            "the goat was in the way",
+            "because the goat was in the way"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "the goat was in the way",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "the goat was in the way",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Where did the farmer take the goat?",
+          "keys": [
+            "field",
+            "to the field",
+            "back to the field"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": []
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lost glove",
+      "text": "On the way to school, Finn dropped a glove. Bella picked it up and put it in her bag. At lunchtime she gave it back to Finn.",
+      "answers": [
+        {
+          "group": [],
+          "question": "What did Finn drop?",
+          "keys": [
+            "glove"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "glove",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "glove",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who picked up the glove?",
+          "keys": [
+            "Bella"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Bella",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Bella",
+                0.6666666666666666
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Where did Bella put the glove?",
+          "keys": [
+            "bag",
+            "her bag",
+            "in her bag"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bag",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bag",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "When did Bella give the glove back?",
+          "keys": [
+            "lunchtime",
+            "at lunchtime"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "lunchtime",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "lunchtime",
+                1.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sandwich",
+      "text": "\u201cI'm hungry,\u201d said Emeka. His aunt cut a sandwich in half. She ate one half and gave the other to Emeka.",
+      "answers": [
+        {
+          "group": [],
+          "question": "Who was hungry?",
+          "keys": [
+            "Emeka"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": []
+          }
+        },
+        {
+          "group": [],
+          "question": "Who cut the sandwich?",
+          "keys": [
+            "aunt",
+            "his aunt",
+            "Emeka's aunt"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "aunt",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "aunt",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What did his aunt cut in half?",
+          "keys": [
+            "sandwich"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "sandwich",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "sandwich",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who received the other half?",
+          "keys": [
+            "Emeka"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": []
+          }
+        }
+      ]
+    },
+    {
+      "title": "Radio",
+      "text": "The hall was quiet. Pat turned the radio on and began to dance. A moment later the baby woke up.",
+      "answers": [
+        {
+          "group": [],
+          "question": "What did Pat turn on?",
+          "keys": [
+            "radio"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "radio",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "radio",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who began to dance?",
+          "keys": [
+            "Pat"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Pat",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Pat",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who woke up?",
+          "keys": [
+            "baby"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "baby",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "baby",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What song was playing?",
+          "keys": [
+            "?"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": []
+          }
+        }
+      ]
+    },
+    {
+      "title": "Boat",
+      "text": "Ali made a boat out of paper. He set it on the water. A puff of wind carried it across the pond.",
+      "answers": [
+        {
+          "group": [],
+          "question": "Who made the boat?",
+          "keys": [
+            "Ali"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ali",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ali",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What was the boat made of?",
+          "keys": [
+            "paper"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "paper",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "paper",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Where did Ali set the boat?",
+          "keys": [
+            "water",
+            "on the water"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "water",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "water",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What carried the boat across the pond?",
+          "keys": [
+            "a puff of wind",
+            "wind"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "puff of wind",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "puff of wind",
+                0.6666666666666666
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Vet",
+      "text": "A brown dog followed Lucy home. She noticed a thorn in its paw and called the vet. The vet pulled the thorn out with tweezers.",
+      "answers": [
+        {
+          "group": [],
+          "question": "Who did the dog follow?",
+          "keys": [
+            "Lucy"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Lucy",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Lucy",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What colour was the dog?",
+          "keys": [
+            "brown"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "brown",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "brown",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who did Lucy call?",
+          "keys": [
+            "vet"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "vet",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "vet",
+                0.75
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What did the vet use to pull out the thorn?",
+          "keys": [
+            "tweezers"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "tweezers",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "tweezers",
+                1.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Drawing",
+      "text": "Zara drew a house with a red roof. She showed it to her father. He hung the drawing above his desk.",
+      "answers": [
+        {
+          "group": [],
+          "question": "What did Zara draw?",
+          "keys": [
+            "house",
+            "a house with a red roof"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "house",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "house",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "What colour was the roof?",
+          "keys": [
+            "red"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "red",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "red",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who hung the drawing above the desk?",
+          "keys": [
+            "father",
+            "her father",
+            "Zara's father"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "father",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "father",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Where did he hang the drawing?",
+          "keys": [
+            "above the desk",
+            "above his desk",
+            "desk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "above desk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "above desk",
+                1.0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hiding",
+      "text": "Before dinner, Paul hid a marble in a tin. While he was outside, Grace moved it to a drawer. Paul came back and looked in the tin.",
+      "answers": [
+        {
+          "group": [],
+          "question": "Where did Paul hide the marble?",
+          "keys": [
+            "tin",
+            "in a tin"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "tin",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "tin",
+                1.0
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Who moved the marble?",
+          "keys": [
+            "Grace"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Grace",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Grace",
+                0.6666666666666666
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Where was the marble at the end?",
+          "keys": [
+            "drawer",
+            "in a drawer"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "drawer",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "drawer",
+                0.5
+              ]
+            ]
+          }
+        },
+        {
+          "group": [],
+          "question": "Where did Paul look for it?",
+          "keys": [
+            "tin",
+            "in the tin"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "tin",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "tin",
+                1.0
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

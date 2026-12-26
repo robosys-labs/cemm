@@ -1,0 +1,36 @@
+{
+  "version": "1.5.0a14",
+  "sealed_at": "2026-12-23",
+  "status": "final",
+  "source_sha256": "dd4ffe216d8ac25113bdf2d73acb8945f43e5bc03ceb59501c71d259dc5e0a2e",
+  "source_hash_method": "sha256 of path-sorted per-file sha256sum lines with trailing newline",
+  "source_scope": "cemm_sapiens/**/*.py, adaptive/**/*.py, cemm_core/**/*.py, curricula/*.json, pyproject.toml",
+  "source_files": 96,
+  "python_files": 79,
+  "curriculum_files": 16,
+  "metadata_files": 1,
+  "verification_summary_sha256": "5e125c395aa2b882ec935d753fc6f9901a1573d333c2e3473273b87555ff9d2f",
+  "verification_summary_hash_method": "sha256 of canonical compact sorted-key JSON",
+  "verification": {
+    "checks": {"passed": 189, "total": 189},
+    "acceptance": {"passed": 58, "total": 58},
+    "tests": {"passed": 215, "total": 215},
+    "combined": {"passed": 462, "total": 462}
+  },
+  "development_replay": {
+    "panel": "schema_fresh_a13b.txt",
+    "panel_sha256": "ed345e1889f1265662c052088da42e7fe8da107314d683bfbf0345fe37da8288",
+    "pass": 40,
+    "questions": 40,
+    "complete_stories": 8,
+    "stories": 8
+  },
+  "sealed_diagnostic": {
+    "panel": "age5_general_comprehension_v1.json",
+    "pass": 90,
+    "questions": 100,
+    "baseline_a13_pass": 90,
+    "regression": 0
+  },
+  "policy": "No semantic source, curriculum, or test changes after a14 fresh-panel authorship or execution."
+}

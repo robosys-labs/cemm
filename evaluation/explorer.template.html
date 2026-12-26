@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>CEMM · Question traces</title>
+<style>
+*{box-sizing:border-box}body{color:#142d3c;background:radial-gradient(ellipse at 7% 0,#d9efee,transparent 54%),#f1f5f9;margin:0;font:15px/1.52 system-ui,-apple-system,sans-serif}main{max-width:1230px;margin:auto;padding:36px 4vw}header,nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-1.3px}h2{font-size:clamp(19px,3vw,26px);line-height:1.3;letter-spacing:-.55px;margin:12px 0}h3{font-weight:630;font-size:15px}small,.quiet{color:#506573;font-size:13px}.tag{color:#126560;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1px}section{background:#ffffffde;border-radius:19px;border:1px solid #dce6ec;margin:16px 0;padding:20px;box-shadow:0 5px 20px #21365605}nav{padding:22px 0 5px}input,button,select{border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;border:1px solid #b8cbd5;background:#ffffffd9;color:inherit;max-width:100%}button{cursor:pointer}button:hover{background:#d4ece9}select,input{flex:1;min-width:150px}input{flex:1.2}button:disabled{opacity:.42;cursor:default}.wide{width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid section{margin:0;min-width:0}.score{padding:5px 12px;font-weight:600;background:#ebf3f6;border-radius:30px;font-size:13px}.ok{color:#076354}.miss{color:#9d3c24}.neutral{color:#536878}.answer{overflow-wrap:anywhere}.row{display:grid;grid-template-columns:1.2fr 1.7fr 1fr 1fr;gap:8px;align-items:center;border-top:1px solid #e8eef3;padding:11px 0;font-size:14px}.row:first-child{border:0}.head{font-size:12px;color:#536878}.story{line-height:1.77;margin-top:10px}.story span{display:block;padding:3px 7px;border-radius:8px}.source{background:#d6f3eb}.hit{background:#fbecc9}pre{padding:12px;background:#f2f6fa;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Consolas,monospace;max-height:365px;overflow-y:auto}summary{cursor:pointer;margin-top:12px}b{font-weight:650}p{margin-top:7px}#result{overflow-wrap:anywhere}.callout{background:#16374a;color:#ecfbff;padding:18px 20px;border-radius:16px;margin:14px 0}#results{margin-top:10px}footer{padding:8px 0} @media(max-width:660px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr 1.25fr .9fr;font-size:13px}.row>:nth-child(3){display:none}section{padding:14px}main{padding:24px 4%}}
+</style>
+<main>
+<header><div><div class="tag">CEMM SAPIENS &nbsp; / &nbsp; 1.2.0rc3</div><h1>Question traces</h1></div><small>Local audit · 22 December 2026</small></header>
+<p class="quiet">Compare answers, the conditions each reader tried to bind, and the source sentences it used. The 32 reviewed questions overlap the other panels.</p>
+<nav>
+<select id="panel" aria-label="Panel"><option value="">All panels</option><option value="mc_test">MCTest · MC160</option><option value="squad_test">SQuAD</option><option value="audit">1.1 reviewed set</option></select>
+<select id="filter" aria-label="Comparison"><option value="">All outcomes</option><option value="gain">Recovered by 1.2</option><option value="lost">Lost from rewrite</option><option value="u">U5 right, 1.2 missed</option><option value="a">1.1 right, 1.2 missed</option><option value="wrong">1.2 nonmatching answer</option><option value="guess">Retrieval alone succeeded</option></select>
+<select id="reason" aria-label="1.2 stage"><option value="">All 1.2 stages</option></select>
+<input id="query" placeholder="Question, word or ID" aria-label="Search"><button id="reset">Reset</button>
+</nav>
+<div class="flex"><span id="counts" class="quiet" aria-live="polite"></span><div><button id="prev">← Previous</button> <button id="next">Next →</button></div></div>
+<select id="results" aria-label="Select question" class="wide"></select>
+<div id="result"></div>
+<footer class="quiet">Exact match uses the supplied normalized references. Missing answers count as misses. Replaying an interpretation checks its sources and execution. It cannot establish that the interpretation is correct. No network requests.</footer>
+</main>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),data=JSON.parse($('dataset').textContent),all=data.rows;
+const html=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nice=s=>html(s).replaceAll('_',' '),code=x=>'<pre>'+html(JSON.stringify(x,null,2))+'</pre>';
+const methods=[['rc3','Rewrite 1.0 RC3'],['alt','Alternate 1.1'],['u5','U5'],['candidate','1.2 strict'],['predict','1.2 guarded'],['retrieve','1.2 retrieval']];
+let hits=[],pos=0;
+const checks={gain:r=>r.candidate.ok&&!r.rc3.ok,lost:r=>r.rc3.ok&&!r.candidate.ok,u:r=>r.u5.ok&&!r.candidate.ok,a:r=>r.alt.ok&&!r.candidate.ok,wrong:r=>!r.candidate.ok&&r.candidate.a!=null,guess:r=>r.retrieve.ok&&!r.candidate.ok&&!r.predict.ok};
+function refilter(initial){
+ const search=$('query').value.toLowerCase().trim(),check=checks[$('filter').value];
+ hits=all.filter(r=>(!$('panel').value||r.panel===$('panel').value)&&(!check||check(r))&&(!$('reason').value||$('reason').value===r.candidate.stage)&&(!search||[r.id,r.source,r.question,...r.refs].join(' ').toLowerCase().includes(search)));
+ pos=initial?Math.max(0,hits.findIndex(x=>x.id==='S2368')):0;
+ $('results').innerHTML=hits.map((r,i)=>'<option value="'+i+'">'+html(r.id+' · '+r.question)+'</option>').join('');
+ show();
+}
+function trace(t,name){
+ let a=t.atom||{},goals=a.goals||[],rows=a.atoms||goals.map((g,j)=>({atom:g,rows:(a.counts||[])[j]}));
+ return '<section><h3>'+name+'</h3><p class="tag">'+nice(t.stage)+'</p><p class="quiet">'+t.events+' events · '+t.states+' states · '+html(t.route)+'</p>'+
+ (t.missing.length?'<p><b>Pending</b> &nbsp;'+html(t.missing.join(' · '))+'</p>':'')+
+ (rows.length?'<p class="quiet">Atomic matches before joining</p>'+rows.map(x=>'<p class="'+(x.rows===0?'miss':'neutral')+'"><b>'+html(x.rows??'ƒ')+'</b> &nbsp;'+html(x.atom.join(' '))+'</p>').join(''):'')+
+ '<details><summary>Plans and bindings</summary>'+code({first_three_plans:t.trace,attempt:t.atom,sources:t.evidence,proof:t.proof})+'</details></section>';
+}
+function show(){
+ let r=hits[pos];$('results').selectedIndex=pos;$('prev').disabled=!pos;$('next').disabled=pos>=hits.length-1;
+ $('counts').textContent=hits.length?(pos+1).toLocaleString()+' of '+hits.length.toLocaleString()+' matching questions':'No matching questions';
+ if(!r){$('result').innerHTML='';return}
+ const head='<section><div class="flex"><div class="tag">'+html(r.id)+' · '+nice(r.panel)+'</div><small>'+html(r.source)+'</small></div><h2>'+html(r.question)+'</h2><p><b>Accepted answers</b> &nbsp;'+html([...new Set(r.refs)].join(' · '))+'</p></section>';
+ const score='<section><div class="row head"><b>Reader</b><b>First response</b><b>Status</b><b>Exact match</b></div>'+methods.map(([k,s])=>{let x=r[k];return '<div class="row"><b>'+html(s)+'</b><span class="answer">'+html(x.a)+'</span><span>'+html(x.s)+'</span><b class="'+(x.ok?'ok':x.a==null?'neutral':'miss')+'">'+(x.ok?'Matched':x.a==null?'No answer':'Missed')+'</b></div>'}).join('')+'<details><summary>1.1 constraints and excerpt coordinates</summary>'+code({alternate:r.alt,guarded:r.predict.span,loose:r.retrieve.span})+'</details></section>';
+ const story=data.stories[r.doc].map((s,i)=>{let id='r'+(i+1),marked=r.candidate.evidence.includes(id),excerpt=r.retrieve.span?.[0]?.[0]===id;return '<span class="'+(marked?'source':excerpt?'hit':'')+'"><small>'+id+' &nbsp;</small>'+html(s)+'</span>'}).join('');
+ $('result').innerHTML=head+score+'<div class="grid">'+trace(r.rc3,'Rewrite 1.0 RC3')+trace(r.candidate,'1.2 strict')+'</div><section><h3>Passage</h3><p class="quiet">Green marks a strict source. Gold marks an excerpt from retrieval. Sentence identifiers follow the 1.2 journal.</p><div class="story">'+story+'</div></section>';
+}
+$('reason').innerHTML+=[...new Set(all.map(r=>r.candidate.stage))].sort().map(x=>'<option value="'+html(x)+'">'+nice(x)+'</option>').join('');
+for(let x of ['panel','filter','reason','query'])$(x).oninput=()=>refilter(false);
+$('results').onchange=()=>{pos=$('results').selectedIndex;show()};
+$('prev').onclick=()=>{if(pos)pos--;show()};$('next').onclick=()=>{if(pos+1<hits.length)pos++;show()};
+$('reset').onclick=()=>{for(let k of ['query','panel','filter','reason'])$(k).value='';refilter(true)};
+refilter(true);
+</script></html>

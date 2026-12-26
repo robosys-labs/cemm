@@ -1,0 +1,80 @@
+Breakfast|The kitchen smelled of toast. Amaka poured some tea into a cup and carried it to Granny. Granny smiled and thanked her.
+What did Amaka pour into the cup?|tea/some tea
+Who carried the cup to Granny?|Amaka
+Who smiled?|Granny
+Who did Granny thank?|Amaka
+Station|At the station, Miles sat on his suitcase. His train was late, so he bought a newspaper. It was almost dark when the train arrived.
+Where did Miles sit?|on his suitcase/his suitcase/suitcase
+What did Miles buy?|newspaper
+Why did Miles buy a newspaper?|his train was late/the train was late/because his train was late
+Was the train late?|yes
+Drizzle|A few drops of rain landed on June's nose. She put on her raincoat and ran down the hill. Her little brother stayed inside.
+What did June put on?|raincoat/her raincoat
+Who ran down the hill?|June
+Who stayed inside?|her little brother/little brother/brother/June's little brother
+What landed on June's nose?|rain/a few drops of rain/drops of rain/raindrops
+Seeds|Omar planted three seeds in a pot. Only two of them grew. He kept the pot on the kitchen windowsill, where it was sunny.
+How many seeds did Omar plant?|3/three
+How many seeds grew?|2/two
+Where did Omar keep the pot?|on the kitchen windowsill/kitchen windowsill/windowsill
+Why did he keep the pot there?|it was sunny/because it was sunny/for sunlight
+Bell|Someone rang the bell during supper. Dad opened the door and saw a girl with a parcel. She had come to the wrong house.
+When did someone ring the bell?|during supper/supper
+Who opened the door?|Dad
+What was the girl carrying?|parcel
+What was the girl's name?|?
+Woods|As they walked through the woods, Ada and Noel heard a strange noise. A squirrel ran across the path and climbed a tree. Noel laughed.
+Who heard a noise with Ada?|Noel
+What ran across the path?|squirrel
+What did the squirrel climb?|tree
+Who laughed?|Noel
+Birthday|Dad brought a cake into the room. He put it on a pile of plates. The candles were already burning when Ella came in.
+Who brought the cake into the room?|Dad
+What did Dad put on the pile?|cake
+Where did Dad put the cake?|pile/pile of plates/on a pile of plates/on the pile of plates
+Who came in while the candles were burning?|Ella
+Sleepover|Rita and her cousin were telling stories in bed. Mum turned off the light and shut the door. The girls went on talking in whispers.
+Who was telling stories with Rita?|her cousin/Rita's cousin/cousin
+What did Mum turn off?|light
+Who shut the door?|Mum
+How did the girls talk after that?|in whispers/whispers/they whispered
+Bridge|A little goat stood on the bridge. A truck stopped because the goat was in the way. The farmer led the goat back to the field.
+Where did the goat stand?|bridge/on the bridge
+What stopped?|truck
+Why did the truck stop?|the goat was in the way/because the goat was in the way
+Where did the farmer take the goat?|field/to the field/back to the field
+Lost glove|On the way to school, Finn dropped a glove. Bella picked it up and put it in her bag. At lunchtime she gave it back to Finn.
+What did Finn drop?|glove
+Who picked up the glove?|Bella
+Where did Bella put the glove?|bag/her bag/in her bag
+When did Bella give the glove back?|lunchtime/at lunchtime
+Sandwich|“I'm hungry,” said Emeka. His aunt cut a sandwich in half. She ate one half and gave the other to Emeka.
+Who was hungry?|Emeka
+Who cut the sandwich?|aunt/his aunt/Emeka's aunt
+What did his aunt cut in half?|sandwich
+Who received the other half?|Emeka
+Radio|The hall was quiet. Pat turned the radio on and began to dance. A moment later the baby woke up.
+What did Pat turn on?|radio
+Who began to dance?|Pat
+Who woke up?|baby
+What song was playing?|?
+Boat|Ali made a boat out of paper. He set it on the water. A puff of wind carried it across the pond.
+Who made the boat?|Ali
+What was the boat made of?|paper
+Where did Ali set the boat?|water/on the water
+What carried the boat across the pond?|a puff of wind/wind
+Vet|A brown dog followed Lucy home. She noticed a thorn in its paw and called the vet. The vet pulled the thorn out with tweezers.
+Who did the dog follow?|Lucy
+What colour was the dog?|brown
+Who did Lucy call?|vet
+What did the vet use to pull out the thorn?|tweezers
+Drawing|Zara drew a house with a red roof. She showed it to her father. He hung the drawing above his desk.
+What did Zara draw?|house/a house with a red roof
+What colour was the roof?|red
+Who hung the drawing above the desk?|father/her father/Zara's father
+Where did he hang the drawing?|above the desk/above his desk/desk
+Hiding|Before dinner, Paul hid a marble in a tin. While he was outside, Grace moved it to a drawer. Paul came back and looked in the tin.
+Where did Paul hide the marble?|tin/in a tin
+Who moved the marble?|Grace
+Where was the marble at the end?|drawer/in a drawer
+Where did Paul look for it?|tin/in the tin

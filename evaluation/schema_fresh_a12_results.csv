@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Blue Mat,True,perspective,Who believed that Kene planned to make a mat?,Zola,pass,supported,Zola,native,[],"[['Zola', 0.9967018127352174]]",True
+Blue Mat,True,goal,What did Kene plan to make?,blue mat/mat/a blue mat,pass,supported,mat,native,[],"[['mat', 0.9983495443657083]]",True
+Blue Mat,True,beneficiary,Who did Kene plan to make the mat for?,aunt/his aunt,pass,supported,aunt,native,[],"[['aunt', 0.9983495443657083]]",True
+Blue Mat,True,aspect,What did Kene begin making?,blue mat/mat/the mat,pass,supported,mat,native,[],"[['mat', 1.0]]",True
+Blue Mat,True,result,Where was the mat at the end?,basket/a basket/inside a basket,pass,supported,basket,native,[],"[['basket', 1.0]]",True
+Camp Line,True,ordinal,Who was first?,Imani,pass,supported,Imani,native,[],"[['Imani', 0.9975105732948173]]",True
+Camp Line,True,ordinal,Who was second?,Jide,pass,supported,Jide,native,[],"[['Jide', 0.9975105732948173]]",True
+Camp Line,True,ordinal,Who was third?,Kora,pass,supported,Kora,native,[],"[['Kora', 0.9975105732948173]]",True
+Camp Line,True,ordinal,What did the second child carry?,red flag/flag/a red flag,pass,supported,red flag,native,[],"[['red flag', 1.0]]",True
+Camp Line,True,ordinal,Who opened a tin?,Kora/the third child/third child,pass,supported,Kora,native,[],"[['Kora', 1.0]]",True
+Orange Basket,False,quantity,How many oranges did the basket hold at first?,18/eighteen,pass,supported,18,native,[],"[[18, 0.3333333333333333]]",True
+Orange Basket,False,quantity,How many oranges did Naya remove?,6/six,pass,supported,6,native,[],"[[6, 1.0]]",True
+Orange Basket,False,transfer,Who received the basket?,Obo,pass,supported,Obo,native,[],"[['Obo', 1.0]]",True
+Orange Basket,False,quantity,How many oranges were in the basket at the end?,16/sixteen,pass,supported,16,native,[],"[[16, 1.0]]",True
+Orange Basket,False,quantity,Who added four oranges to the basket?,Obo,miss,unknown,,deferred,['four'],[],False
+Hall Lantern,False,group,Who carried the lantern?,"Tari, Ugo, and Vina/Tari Ugo and Vina",wrong,supported,tari and ugo and vina,native,[],"[['tari and ugo and vina', 1.0]]",True
+Hall Lantern,False,object,"What did Tari, Ugo, and Vina carry?",lantern/a lantern,pass,supported,lantern,native,[],"[['lantern', 1.0]]",True
+Hall Lantern,False,origin,Where did they carry the lantern from?,shed/the shed,pass,supported,shed,native,[],"[['shed', 1.0], ['courtyard', 0.3333333333333333], ['hall', 0.3333333333333333]]",True
+Hall Lantern,False,waypoint,Where did they carry the lantern through?,arch/narrow arch/a narrow arch,miss,unresolved,,native,[],"[['courtyard', 0.5], ['hall', 0.3333333333333333]]",False
+Hall Lantern,False,destination,Where did they carry the lantern to?,hall/the hall,pass,supported,hall,native,[],"[['hall', 1.0], ['courtyard', 0.3333333333333333]]",True
+Thirsty Cat,False,perspective,What did Boma think the cat wanted?,fish,pass,supported,fish,native,[],"[['fish', 1.0]]",True
+Thirsty Cat,False,perspective,What did Celi and Dumi believe the cat wanted?,milk,pass,supported,milk,native,[],"[['milk', 0.9928685296735963], ['cat', 0.0002755543445404141], ['fence', 0.00013777717227020706], ['fish', 0.00013777717227020706]]",True
+Thirsty Cat,False,group,Who believed that the cat wanted milk?,Celi and Dumi,pass,supported,Celi and Dumi,native,[],"[['Celi and Dumi', 0.9928685296735963]]",True
+Thirsty Cat,False,actual,Where did the cat actually walk?,bowl of water/water bowl,wrong,supported,bowl,native,[],"[['bowl', 1.0]]",True
+Thirsty Cat,False,location,Where was the cat at first?,fence/beside the fence,wrong,supported,bowl,native,[],"[['bowl', 1.0]]",True
+Painted Cloth,False,result,What became red?,cloth/the cloth,wrong,hypothesis,red cloth,native,[],"[['red cloth', 1.0], ['red paint', 0.5]]",False
+Painted Cloth,False,cause,Why did the cloth become red?,red paint spilled on the cloth/paint spilled on the cloth,miss,unknown,,native,['no supported binding'],[],False
+Painted Cloth,False,object,What did Eno wash?,cloth/the cloth,wrong,supported,red cloth,native,[],"[['red cloth', 1.0]]",True
+Painted Cloth,False,result,What did the cloth become after Eno washed it?,clean,miss,unknown,,native,['eno and washed it'],[],False
+Painted Cloth,False,location,Where was the cloth at the end?,window/beside the window,pass,supported,beside window,native,[],"[['beside window', 1.0]]",True
+Dry Floor,True,goal,What did Rafi want to keep out of the room?,rain/the rain,pass,supported,rain,native,[],"[['rain', 0.995060867552005]]",True
+Dry Floor,True,object,What did Rafi close?,window/the window,pass,supported,window,native,[],"[['window', 1.0]]",True
+Dry Floor,True,cause,Why did Rafi close the window?,he wanted the floor to stay dry/wanted the floor to stay dry/to keep the floor dry,pass,supported,he wanted the floor to stay dry,native,[],"[['he wanted the floor to stay dry', 0.9975273768433651]]",True
+Dry Floor,True,result,What was dry later?,floor/the floor,pass,supported,floor,native,[],"[['floor', 0.01098694263059318]]",True
+Dry Floor,True,truth,Did Rafi close the window?,yes/true,pass,supported,True,native,[],"[['Rafi closed window', 1.0]]",True
+School Box,False,origin,Where did Sani move the box from?,shop/the shop,pass,supported,shop,native,[],"[['shop', 1.0], ['house', 0.5]]",True
+School Box,False,destination,Where did Sani move the box to?,house/the house,pass,supported,house,native,[],"[['house', 1.0]]",True
+School Box,False,origin,Where did Sani carry the box from?,house/the house,pass,supported,house,native,[],"[['house', 1.0], ['yard', 0.5], ['school', 0.5]]",True
+School Box,False,waypoint,Where did Sani carry the box through?,yard/the yard,pass,supported,yard,native,[],"[['yard', 1.0], ['school', 0.5]]",True
+School Box,False,truth,Was the box broken?,no/false,miss,unknown,,native,['no supported binding'],[],False

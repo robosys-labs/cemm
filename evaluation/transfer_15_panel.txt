@@ -1,0 +1,80 @@
+placement|Rosa put a feather in a jar. Noah put a ring in a bag.
+What did Rosa put in the jar?|feather
+What did Noah put in the jar?|?
+What did Noah put in the bag?|ring
+Who put the feather in the jar?|Rosa
+placement|Dina put a bead in a cup. She moved the bead to the shelf. Timi put a key in the cup.
+What did Dina put in the cup?|bead
+What did Timi put in the cup?|key
+Where is the bead now?|shelf
+Where is the key now?|cup
+viewpoint|Ida thought the bell was in the bag. The bell was in the drawer.
+Where did Ida think the bell was?|bag
+Did Ida think the bell was in the bag?|yes
+Did Ida think the bell was in the drawer?|no
+Where is the bell really?|drawer
+viewpoint|Sami thought the book was in the basket. Noor thought the book was in the box. The book was in the basket.
+Did Noor think the book was in the box?|yes
+Did Sami think the book was in the box?|no
+Where did Noor think the book was?|box
+Where is the book really?|basket
+history|In the morning the cart was white. At lunch Femi painted it red. In the evening Femi painted it blue.
+What color was the cart before lunch?|white
+What color was the cart just before the evening?|red
+What color was the cart after the evening?|blue
+What color was the cart before breakfast?|?
+history|Asha put the drum in the box. Later Asha moved the drum to the table. Asha moved the drum to the shelf.
+Where is the drum now?|shelf
+Where was the drum at first?|box
+Where was the drum just before Asha moved it to the shelf?|table
+Who moved the drum to the shelf?|Asha
+amount|Ivy had seven beads. Ivy gave four beads to Luke.
+How many beads did Ivy have at first?|7
+How many beads did Ivy give to Luke?|4
+How many beads does Ivy have now?|3
+How many beads did Luke receive?|4
+amount|Zara had six pears. She gave two of them to Remi.
+How many pears does Zara have left?|4
+How many pears did Zara have at first?|6
+Who received the pears?|Remi
+How many pears did Zara give to Remi?|2
+reason|Tola opened the gate because Dan knocked.
+Who opened the gate?|Tola
+Why did Tola open the gate?|Dan knocked
+Did Tola open the gate?|yes
+Why did Dan knock?|?
+reason|When Musa washed a cup, Nneka closed the door.
+Who closed the door?|Nneka
+What did Musa wash?|cup
+Why did Nneka close the door?|?
+Did Musa close the door?|?
+coordination|Rita found a doll behind the bed and gave it to Paul. Paul put it in a box.
+Who found the doll?|Rita
+What did Rita give to Paul?|doll
+Who received the doll?|Paul
+Where is the doll now?|box
+coordination|Ola found a coin under the bench and put it in a jar.
+Who found the coin?|Ola
+Who put the coin in the jar?|Ola
+What did Ola put in the jar?|coin
+Where is the coin now?|jar
+spatial|Max put a ring in a bag. Max put the bag in a basket. Then Max carried the basket to the park.
+Is the ring inside the basket?|yes
+Is the ring in the park?|yes
+What did Max put in the bag?|ring
+Where is the basket now?|park
+learning|Tess fenked a plate to June. After that June had the plate and Tess did not. Oli fenked a stone to Lucy. After that Lucy had the stone and Oli did not. Today Sina fenked a bell to Dele.
+Who had the bell after Sina fenked it?|Dele
+What did Sina no longer have?|bell
+Who received the plate?|June
+Did Sina still have the bell after she fenked it?|no
+narrative|A little boy named Jim was hungry. He found a banana in the kitchen. He ate the banana and smiled.
+What did Jim find?|banana
+Where did Jim find the banana?|kitchen
+What did Jim eat?|banana
+Why did Jim eat the banana?|hungry/he was hungry/Jim was hungry
+narrative|Lena went to the market with her father. She bought a loaf of bread. On the way home she shared the bread with her sister.
+Where did Lena go?|market
+What did Lena buy?|loaf of bread/bread
+Who bought the bread?|Lena
+Who did Lena share the bread with?|sister/her sister

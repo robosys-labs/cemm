@@ -1,0 +1,60 @@
+# Post-seal ordinary-prose panel. Authored only after a19_source.seal.json
+# froze the implementation at source SHA-256
+# f1e3f9bd7e84b01a77455c2b49f9c2dd6311c1b82aaff8b7a72d259282bb10f1.
+# No story, question, or answer below was used to change the implementation.
+
+Morning Parcel|temporal aspect boundary definite compound and endpoint|Before breakfast, Fara wrapped a paper parcel. At breakfast, she stopped wrapping and began tying it. Later, Fara put the parcel inside a blue box and carried the box to the porch.
+actor|Who wrapped the paper parcel?|Fara
+stopped|What did Fara stop wrapping?|paper parcel/a paper parcel/parcel/the parcel
+aspect|What did Fara begin tying?|paper parcel/a paper parcel/parcel/the parcel
+time|When did Fara begin tying the parcel?|breakfast/at breakfast
+final|Where was the parcel at the end?|blue box/a blue box/inside a blue box/box/the box
+
+Farm Route|recursive path participial landmark and inverse endpoints|Jide carried a drum from the school across a wet field through a covered gate over a wooden bridge to the farm. At noon, Ayo took the drum from the farm to the house.
+origin|Where did Jide carry the drum from?|school/the school
+waypoint|Where did Jide carry the drum across?|wet field/a wet field/field/the field
+waypoint|Where did Jide carry the drum through?|covered gate/a covered gate/gate/the gate
+waypoint|Where did Jide carry the drum over?|wooden bridge/a wooden bridge/over a wooden bridge/bridge/the bridge
+final|Where was the drum at the end?|house/the house
+
+Warm Plate|causal source result state aspect inversion and final location|A hot lamp heated a metal plate, so the plate became warm. Because the plate became warm, Dara stopped heating it and began polishing it. Later, she placed the plate on a shelf.
+cause|Why did the plate become warm?|hot lamp heated a metal plate/a hot lamp heated the metal plate/lamp heated plate
+result|What did the plate become after the lamp heated it?|warm
+cause|Why did Dara stop heating the plate?|plate became warm/the plate became warm
+aspect|What did Dara begin polishing?|metal plate/a metal plate/plate/the plate
+final|Where was the plate at the end?|shelf/a shelf/on a shelf
+
+Pear Basket|nominal complement unique description beneficiary and property|At the market, Nia bought a small basket of pears. Omi bought a bottle of juice. The basket of pears was a gift for Nia's aunt. Nia set the basket beside a chair.
+nominal|Who bought a small basket of pears?|Nia
+complement|What was Nia's basket of?|pears
+beneficiary|Who was the gift for?|Nia's aunt/aunt
+property|What size was the basket?|small
+final|Where was the basket at the end?|chair/a chair/beside a chair
+
+Marble Return|quantity continuity across source owner container and return|A box held seventeen marbles. Leke handed nine marbles from the box to Sade. Sade put four of them in a bag and gave the other five back to Leke.
+initial|How many marbles were in the box at first?|17/seventeen
+transfer|How many marbles did Leke hand to Sade?|9/nine
+container|How many marbles did Sade put in the bag?|4/four
+return|How many marbles did Sade give back to Leke?|5/five
+continuity|How many of those marbles remained with Sade?|4/four
+
+Pupil Row|coordinated ordinal descriptions and collective execution|Six pupils stood in a row. Aro was first, Bina was second, Cedi was third, Duma was fourth, Eni was fifth, and Fola was sixth. The second and sixth pupils carried books to the library.
+ordinal|Who was first?|Aro
+ordinal|Who was sixth?|Fola
+coordinate|Which pupils were second and sixth?|Bina and Fola/Fola and Bina
+group|Who carried the books?|Bina and Fola/Fola and Bina
+destination|Where did the second and sixth pupils carry the books?|library/the library
+
+Puppy Opinions|coordinated group perspective and actual outcome|A puppy waited beside a gate. Ravi believed it wanted milk, while Bisi and Cora believed it wanted bread. The puppy actually drank milk near the gate.
+single|What did Ravi believe the puppy wanted?|milk
+group|What did Bisi and Cora believe the puppy wanted?|bread
+believers|Who believed the puppy wanted bread?|Bisi and Cora/Cora and Bisi
+actual|What did the puppy actually drink?|milk
+location|Where did the puppy drink the milk?|gate/the gate/near the gate
+
+Office Bag|nested perspective intention aspect time and result location|Zara believed that Oko wanted to carry a red bag to the office. Oko began carrying it after lunch. Later, he placed the bag under a desk.
+perspective|Who believed that Oko wanted to carry a red bag?|Zara
+intention|What did Oko want to carry?|red bag/a red bag/bag/the bag
+destination|Where did Oko want to carry the bag to?|office/the office
+time|When did Oko begin carrying the bag?|lunch/after lunch
+final|Where was the bag at the end?|desk/a desk/under a desk

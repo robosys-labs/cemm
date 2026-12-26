@@ -1,0 +1,18 @@
+{
+  "version": "1.5.0a11",
+  "sealed_at": "2026-12-23",
+  "source_sha256": "0d78f7f17a49c702da492d43d3d046c11f13d0b8776f358fcbc8745e4c12af57",
+  "source_hash_method": "sha256 of sorted per-file sha256sum output",
+  "source_files": 86,
+  "python_files": 68,
+  "curriculum_files": 17,
+  "metadata_files": 1,
+  "verification_log_sha256": "b81ca823acbcbd07d1667cdbdee82420761c9642d8bbf0d3292090df00c25800",
+  "verification": {
+    "checks": {"passed": 189, "total": 189},
+    "acceptance": {"passed": 58, "total": 58},
+    "tests": {"passed": 185, "total": 185},
+    "combined": {"passed": 432, "total": 432}
+  },
+  "policy": "No semantic source or curriculum changes after the fresh a11 panel is authored or opened."
+}

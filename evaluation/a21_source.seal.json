@@ -1,0 +1,113 @@
+{
+  "version": "1.5.0a21",
+  "sealed_at": "2026-12-23",
+  "status": "pre-panel-final",
+  "source_sha256": "b3b6c7caab91772844c197995ae0166159cf6e51f2430aa48b891f0df690e650",
+  "source_hash_method": "sha256 of path-sorted per-file sha256sum lines with trailing newline",
+  "source_scope": "cemm_sapiens/**/*.py, adaptive/**/*.py, cemm_core/**/*.py, curricula/*.json, pyproject.toml",
+  "source_files": 96,
+  "python_files": 79,
+  "curriculum_files": 16,
+  "metadata_files": 1,
+  "verification_summary_sha256": "a8fbdd055e1b8558aef4912bc57da7a26f407de8684b10e4979e401a3347d43b",
+  "verification_summary_hash_method": "sha256 of canonical compact sorted-key JSON",
+  "verification": {
+    "checks": {
+      "passed": 189,
+      "total": 189
+    },
+    "acceptance": {
+      "passed": 58,
+      "total": 58
+    },
+    "tests": {
+      "passed": 252,
+      "total": 252
+    },
+    "combined": {
+      "passed": 499,
+      "total": 499
+    }
+  },
+  "development_replay": {
+    "panel": "schema_fresh_a20.txt",
+    "panel_sha256": "b1e350ec3f4da6ca33d3e77cadb8a27ca22a48f0d295351e0d844aa99e53bc19",
+    "result_sha256": "e55f73f8e9316857dc24f956968d364f974ff5a53c1b1ef2585a017c7feb810c",
+    "pass": 40,
+    "questions": 40,
+    "complete_stories": 8,
+    "stories": 8,
+    "sealed_a20_pass": 39,
+    "sealed_a20_miss": 1,
+    "sealed_a20_wrong": 0,
+    "sealed_a20_complete_stories": 7,
+    "improvement": 1
+  },
+  "prior_panel_replays": [
+    {
+      "panel": "schema_fresh_a19.txt",
+      "result_sha256": "67c400875475c6d4a2496392c31c783351095894bbe4c5941959804d2bc99925",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    },
+    {
+      "panel": "schema_fresh_a18.txt",
+      "result_sha256": "a810e88154e468b9ad8490540aa9f93fa52cffb145d85194b889cf261abfc7b0",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    },
+    {
+      "panel": "schema_fresh_a17.txt",
+      "result_sha256": "a0a183dd2209a036b98e8537ecc06845ba6cf8847b215fe792ce0a571e7e3524",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    },
+    {
+      "panel": "schema_fresh_a16.txt",
+      "result_sha256": "b013e2876d5833253b0a17be1d2b824c24d659d78b5d9e0d104c7801295428bf",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    },
+    {
+      "panel": "schema_fresh_a15.txt",
+      "result_sha256": "a6d497d2e94330c9023b9df1460e282a8d9719dfe4baf11cbbba06fead3f444a",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    },
+    {
+      "panel": "schema_fresh_a14.txt",
+      "result_sha256": "c3b55fc214d0a072008a1df3cd3f7f98faebf0450aef220a50d6887ea8878002",
+      "pass": 40,
+      "questions": 40,
+      "complete_stories": 8,
+      "stories": 8
+    }
+  ],
+  "sealed_diagnostic": {
+    "panel": "age5_general_comprehension_v1.json",
+    "panel_sha256": "d62aa72f2e6857784a2a4f03544e9f5e7662691889d9778dddd1dfc3db4bef8d",
+    "runner_sha256": "ef0c2baab4a55283a639dd5a12583638ed8879b88f27f4105c42c669ecd662fc",
+    "result_sha256": "55186c162ae6955ab476442cab5f5f4aea7b8b6e08a974ac05666b71244a6753",
+    "pass": 100,
+    "questions": 100
+  },
+  "failed_transfer_preserved": {
+    "source_seal": "a20_source.seal.json",
+    "source_seal_sha256": "4bbe8e784f1bc9ea1099f3e4414ee63bcb54b7c0967182b31639bb8d42c04b63",
+    "panel_seal": "schema_fresh_a20.seal.json",
+    "panel_seal_sha256": "721a492e1d680ec0a1c9f6ac0d2667cf4de44651c0915178fce93f68db531739",
+    "result": "schema_fresh_a20_results.json",
+    "result_sha256": "126525840f4aefb49f5a53c07cb25ee7dba29ef26ecd85be2e9d1869afc794e7"
+  },
+  "policy": "This source was sealed before the a21 fresh panel was authored. No semantic source, curriculum, or test changes are permitted after panel authorship or execution."
+}

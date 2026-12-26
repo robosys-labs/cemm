@@ -1,0 +1,59 @@
+# Post-seal ordinary-prose panel. Authored only after a14_source.seal.json
+# froze the implementation. No story or question below appeared in an atomic
+# control or an earlier schema panel.
+
+Pond Sled|qualified route transfer and final state|Rafi pulled a sled from the shed across the field through a narrow gate to the pond. Lami took the sled from Rafi. She left it beside a tree.
+origin|Where did Rafi pull the sled from?|shed/the shed
+waypoint|Where did Rafi pull the sled across?|field/the field
+waypoint|Where did Rafi pull the sled through?|narrow gate/a narrow gate/gate
+destination|Where did Rafi pull the sled to?|pond/the pond
+location|Where was the sled at the end?|tree/beside a tree/beside the tree
+
+Orange Tub|role-conditioned source and inventory history|A tub held ten oranges. Sade removed four oranges from it. Wale later added two oranges to the tub.
+initial|How many oranges were in the tub at first?|10/ten
+amount|Who removed four oranges from the tub?|Sade
+amount|Who added two oranges to the tub?|Wale
+object|What did Wale add to the tub?|oranges
+result|How many oranges were in the tub at the end?|8/eight
+
+Crooked Wire|causal patient continuity against older topic|A wagon waited near the barn. Ikenna bent a wire, so it became crooked. He hung it on a peg.
+actor|Who bent the wire?|Ikenna
+result|What did the wire become after Ikenna bent it?|crooked
+cause|Why did the wire become crooked?|Ikenna bent a wire/Ikenna bent the wire
+object|What did Ikenna hang?|wire/the wire
+location|Where was the wire at the end?|peg/a peg/on a peg
+
+Milk And Water|nominal dependent and possessive endpoint|Nora carried a bottle of milk. Binta carried a bottle of water. Nora later placed her bottle inside the cupboard.
+nominal|Who carried a bottle of milk?|Nora
+nominal|Who carried a bottle of water?|Binta
+object|What did Nora carry?|bottle of milk/a bottle of milk
+object|What did Binta carry?|bottle of water/a bottle of water
+location|Where was Nora's bottle at the end?|cupboard/the cupboard/inside the cupboard
+
+Brass Lantern|clause-local contrast and later location|A lantern stood beside the door. The lantern was brass, but it was not broken. Later Kene put it on a shelf.
+initial|Where was the lantern at first?|door/the door/beside the door
+attribute|Was the lantern brass?|yes/true
+negative|Was the lantern broken?|no/false
+actor|Who put the lantern on the shelf?|Kene
+location|Where was the lantern at the end?|shelf/a shelf/on a shelf
+
+Painted Chair|fronted cause and chained result|Because red paint dripped on a chair, the chair became red. Chika wiped the chair, so it became clean. She carried it to the porch.
+cause|Why did the chair become red?|red paint dripped on a chair/red paint dripped on the chair
+result|What became red?|chair/the chair
+actor|Who wiped the chair?|Chika
+boundary|What did the chair become after Chika wiped it?|clean
+location|Where was the chair at the end?|porch/the porch
+
+School Drum|ordinals coordinated group and qualified route|Three pupils waited by the steps. Amaka was first, Jide was second, and Kosi was third. Amaka and Kosi carried a drum across the yard through a doorway to the hall.
+ordinal|Who was first?|Amaka
+ordinal|Who was third?|Kosi
+group|Who carried the drum?|Amaka and Kosi
+waypoint|Where did Amaka and Kosi carry the drum through?|doorway/a doorway/the doorway
+destination|Where did Amaka and Kosi carry the drum to?|hall/the hall
+
+Birthday Cake|nested intention aspect and cross-sentence result|Mari wanted Tobi to bake a cake. Tobi began mixing flour in a bowl. He baked the cake and placed it on a plate.
+intention|Who wanted Tobi to bake a cake?|Mari
+content|What did Mari want Tobi to bake?|cake/a cake
+aspect|Who began mixing flour?|Tobi
+location|Where did Tobi mix the flour?|bowl/a bowl/in a bowl
+result|Where was the cake at the end?|plate/a plate/on a plate

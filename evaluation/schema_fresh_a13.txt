@@ -1,0 +1,58 @@
+# Authored only after evaluation/a13_source.seal.json froze the 1.5.0a13
+# semantic source. This panel had zero executions before its own seal.
+
+Market Parcel|multi qualifier path and transfer|Amaka carried a parcel from the porch across the garden through a wooden gate to the market. At the market, she handed the parcel to Tunde. He left it beside a stall.
+origin|Where did Amaka carry the parcel from?|porch/the porch
+waypoint|Where did Amaka carry the parcel across?|garden/the garden
+waypoint|Where did Amaka carry the parcel through?|wooden gate/gate/a wooden gate
+destination|Where did Amaka carry the parcel to?|market/the market
+recipient|Who received the parcel from Amaka?|Tunde
+
+Pear Crate|scalar event restriction and quantity continuity|A crate held ten pears. Uche removed three pears. Later, Binta added two pears to the crate.
+initial|How many pears did the crate hold at first?|10/ten
+amount|Who removed three pears?|Uche
+amount|Who added two pears to the crate?|Binta
+item|What did Binta add to the crate?|pears
+result|How many pears were in the crate at the end?|9/nine
+
+Green Cloth|fronted cause result boundary and later location|Because green paint spilled on a cloth, the cloth became green. Ada washed the cloth, so it became clean. She hung it beside the window.
+cause|Why did the cloth become green?|green paint spilled on a cloth/green paint spilled on the cloth
+result|What became green?|cloth/the cloth
+actor|Who washed the cloth?|Ada
+boundary|What did the cloth become after Ada washed it?|clean
+location|Where did Ada hang the cloth?|window/beside the window
+
+Thirsty Kitten|initial state nominal destination and explicit negative|A kitten waited under the chair. Later it walked to a dish of water. The dish was full, but it was not broken.
+initial|Where was the kitten at first?|chair/under the chair
+destination|Where did the kitten walk?|dish of water/a dish of water
+later|Where was the kitten later?|dish of water/a dish of water/dish
+attribute|Was the dish full?|yes/true
+negative|Was the dish broken?|no/false
+
+Two Jars|nominal complement discrimination and ownership continuity|Kemi carried a jar of milk. Fola carried a jar of honey. At lunchtime, Kemi put her jar on the shelf.
+nominal|Who carried a jar of milk?|Kemi
+nominal|Who carried a jar of honey?|Fola
+object|What did Kemi carry?|jar of milk/a jar of milk
+object|What did Fola carry?|jar of honey/a jar of honey
+location|Where was Kemi's jar at the end?|shelf/the shelf/on the shelf
+
+Pupil Row|ordinals coordinated group and path|Four pupils stood in a row. Sade was first, Emeka was second, Lolu was third, and Tayo was fourth. Emeka and Lolu carried a drum through the hall to the stage.
+ordinal|Who was first?|Sade
+ordinal|Who was second?|Emeka
+group|Who carried the drum?|Emeka and Lolu
+waypoint|Where did Emeka and Lolu carry the drum through?|hall/the hall
+destination|Where did Emeka and Lolu carry the drum to?|stage/the stage
+
+Clean Lamp|temporal state windows and inverse truth|The lamp was dusty. Nneka cleaned the lamp. The lamp became bright. Later she set it on the desk.
+after|Was the lamp bright after Nneka cleaned it?|yes/true
+after|Was the lamp dusty after Nneka cleaned it?|no/false
+before|Was the lamp dusty before Nneka cleaned it?|yes/true
+actor|Who cleaned the lamp?|Nneka
+location|Where was the lamp at the end?|desk/the desk/on the desk
+
+Blocked Road|path fronted cause and cross clause result|A farmer pushed a cart from the barn across the field through a narrow tunnel to the mill. Because a branch blocked the road, the cart stopped beside the bridge. Obi moved the branch, so the road became clear.
+origin|Where did the farmer push the cart from?|barn/the barn
+waypoint|Where did the farmer push the cart through?|narrow tunnel/tunnel/a narrow tunnel
+destination|Where did the farmer push the cart to?|mill/the mill
+cause|Why did the cart stop?|a branch blocked the road/branch blocked the road
+boundary|What did the road become after Obi moved the branch?|clear

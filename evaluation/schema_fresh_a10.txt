@@ -1,0 +1,58 @@
+# Created only after the 1.5.0a10 semantic source freeze.  No answer feedback is
+# supplied to the reader, and learning is disabled by run_story_panel.py.
+
+Lantern Plan|nested intention aspect beneficiary|Chidi believed that Amina wanted to paint a yellow lantern for her mother. Amina began painting it in the kitchen. Before supper, she placed the lantern on the table.
+perspective|Who believed that Amina wanted to paint a lantern?|Chidi
+intention|What did Amina want to paint?|yellow lantern/lantern/a yellow lantern
+beneficiary|Who did Amina want to paint the lantern for?|mother/her mother
+aspect|What did Amina begin painting?|yellow lantern/lantern/the lantern
+result|Where was the lantern at the end?|table/on the table
+
+Garden Queue|coordinated ordinals identity|Three children waited at the garden gate. Efe was first, Zain was second, and Udo was third. The third child opened the gate. The first child carried a red bucket into the garden.
+ordinal|Who was first?|Efe
+ordinal|Who was second?|Zain
+ordinal|Who was third?|Udo
+ordinal|What did the third child open?|gate/the gate
+ordinal|Who carried the red bucket?|Efe/the first child/first child
+
+Apple Pail|quantity container holder continuity|A pail held twelve apples. Nkem took four apples from the pail and gave the pail to Obi. Obi added two apples to it.
+quantity|How many apples did the pail hold at first?|12/twelve
+quantity|How many apples did Nkem take?|4/four
+holder|Who received the pail?|Obi
+quantity|How many apples did Obi add?|2/two
+result|How many apples were in the pail at the end?|10/ten
+
+Museum Route|inverse path ordered stages|Kunle walked from the school through a park to the museum. He stopped beside a pond, then went through a gate. At the museum, Kunle met Sade.
+origin|Where did Kunle walk from?|school/the school
+waypoint|Where did Kunle walk through?|park/a park/the park
+destination|Where did Kunle walk to?|museum/the museum
+location|Where did Kunle stop?|pond/beside a pond
+identity|Who did Kunle meet?|Sade
+
+Two Accounts|group perspective nested content|Halima and her brother watched a dog near the fence. They both thought the dog was hungry. Halima believed it wanted water, but her brother believed it wanted food. The dog drank water.
+group|What did Halima and her brother watch?|dog/a dog
+perspective|What did Halima believe the dog wanted?|water
+perspective|What did her brother believe the dog wanted?|food
+object|What did the dog drink?|water
+perspective|Who believed the dog wanted water?|Halima
+
+Wet Rug|cause attribute result state|A strong wind pushed the window open. Because rain came through the window, the rug became wet. Dami moved the rug beside the fire. Later the rug became dry.
+cause|What pushed the window open?|strong wind/wind/a strong wind
+cause|Why did the rug become wet?|rain came through the window/because rain came through the window
+result|What became wet?|rug/the rug
+location|Where did Dami move the rug?|fire/beside the fire
+result|What became dry?|rug/the rug
+
+Blue Key|containment path cross sentence state|Tola put a blue key inside a wooden box. Her father moved the box from the desk to the shelf. Tola opened the box and took the key out. She placed the key under a cup.
+containment|Where did Tola put the key?|box/wooden box/inside a wooden box
+identity|Who moved the box?|father/her father
+origin|Where did her father move the box from?|desk/the desk
+destination|Where did her father move the box to?|shelf/the shelf
+result|Where was the key at the end?|cup/a cup/under a cup
+
+River Team|coordinated group question perspective|Ravi, Meena, and Jo walked to the river together. Ravi and Meena carried a basket, while Jo carried a rope. They crossed a bridge and rested under a tree.
+group|Who walked to the river?|Ravi Meena Jo/Ravi and Meena and Jo/Ravi, Meena, and Jo
+group|What did Ravi and Meena carry?|basket/a basket
+object|What did Jo carry?|rope/a rope
+destination|Where did they walk?|river/the river
+location|Where did they rest?|tree/a tree/under a tree

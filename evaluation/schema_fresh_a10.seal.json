@@ -1,0 +1,11 @@
+{
+  "version": "1.5.0a10",
+  "sealed_on": "2026-12-23",
+  "panel_sha256": "2e3c5c3aacfda44fec36e150d72af3012931a8f9f7692d5141c35dca940afd9d",
+  "runner_sha256": "b4ddff73c05a59ec7d454479c00cdf77f4cb9fdc8a9050215284be362938e357",
+  "semantic_source_tree_sha256": "69c0aa31604230a1f2b12a5bb7928ff01f7361445aae65174245d206d3d6afba",
+  "stories": 8,
+  "questions": 40,
+  "learning": false,
+  "policy": "Single execution after both panel and semantic source were sealed; no answer-driven source changes."
+}

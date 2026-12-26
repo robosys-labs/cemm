@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Garden Board,True,initial,Where was the board at dawn?,puddle/the puddle/across the puddle,pass,supported,puddle,native,[],"[['puddle', 1.0]]",True
+Garden Board,True,relation,Where did Amara stand?,board/the board/on the board,pass,supported,board,native,[],"[['board', 1.0]]",True
+Garden Board,True,patient,What did Amara hold?,basket/a basket/the basket,pass,supported,basket,native,[],"[['basket', 1.0]]",True
+Garden Board,True,cause,What made Amara jump off?,board tipped/the board tipped,pass,supported,board tipped,native,[],"[['board tipped', 1.0]]",True
+Garden Board,True,final,Where was the basket at the end?,fence/the fence/beside the fence,pass,supported,beside fence,native,[],"[['beside fence', 1.0]]",True
+Attic Lantern,False,belief,Where did Rosa believe the lantern was?,blue trunk/the blue trunk/inside the blue trunk,pass,supported,blue trunk,native,[],"[['blue trunk', 0.995060867552005]]",True
+Attic Lantern,False,reality,Where was the lantern actually?,attic shelf/the attic shelf/on the attic shelf,pass,supported,attic shelf,native,[],"[['attic shelf', 1.0]]",True
+Attic Lantern,False,aspect,Who began dusting the trunk?,Rosa,pass,supported,Rosa,native,[],"[['Rosa', 0.9975273768433651], ['began', 0.0016484154377565162]]",True
+Attic Lantern,False,content,What did Rosa begin dusting?,trunk/the trunk/blue trunk/the blue trunk,pass,supported,trunk,native,[],"[['trunk', 0.9975273768433651]]",True
+Attic Lantern,False,time,When did Rosa begin dusting the trunk?,lunch/before lunch,miss,unknown,,deferred,['begin'],[],False
+Bakery Route,False,origin,Where did Dayo carry the box from?,harbor/the harbor,pass,supported,harbor,native,[],"[['harbor', 1.0], ['courtyard', 0.5], ['bakery', 0.5]]",True
+Bakery Route,False,waypoint,Where did Dayo carry the box across?,courtyard/the courtyard,pass,supported,courtyard,native,[],"[['courtyard', 1.0], ['bakery', 0.5], ['doorway', 0.16666666666666666], ['over bridge', 0.16666666666666666]]",True
+Bakery Route,False,waypoint,Where did Dayo carry the box through?,wooden doorway/a wooden doorway/doorway,pass,supported,doorway,native,[],"[['doorway', 1.0], ['courtyard', 0.5], ['bakery', 0.5], ['over bridge', 0.16666666666666666]]",True
+Bakery Route,False,waypoint,Where did Dayo carry the box over?,over narrow bridge/narrow bridge/a narrow bridge/bridge,wrong,supported,over bridge,native,[],"[['over bridge', 1.0], ['courtyard', 0.5], ['bakery', 0.5], ['doorway', 0.16666666666666666]]",True
+Bakery Route,False,final,Where was the box at the end?,school/the school,pass,supported,school,native,[],"[['courtyard', 0.2], ['school', 1.0]]",True
+Apple Basket,True,initial,How many apples were in the basket at first?,12/twelve,pass,supported,12,native,[],"[[12, 0.5]]",True
+Apple Basket,True,transfer,How many apples did Uma give Deka?,5/five,pass,supported,5,native,[],"[[5, 1.0]]",True
+Apple Basket,True,container,How many apples did Deka put in the bowl?,2/two,pass,supported,2,native,[],"[[2, 1.0]]",True
+Apple Basket,True,return,How many apples did Deka return to Uma?,3/three,pass,supported,3,native,[],"[[3, 1.0]]",True
+Apple Basket,True,continuity,How many of those apples remained with Deka?,2/two,pass,supported,2,native,[],"[[2, 1.0]]",True
+Fair Treat,True,nominal,Who bought a bottle of juice?,Teni,pass,supported,Teni,native,[],"[['Teni', 1.0]]",True
+Fair Treat,True,nominal,Who bought a sack of flour?,Kola,pass,supported,Kola,native,[],"[['Kola', 1.0]]",True
+Fair Treat,True,complement,What was in Teni's bottle?,juice,pass,supported,juice,native,[],"[['juice', 1.0]]",True
+Fair Treat,True,beneficiary,Who was the treat for?,Teni's cousin/cousin,pass,supported,teni's cousin,native,[],"[[""teni's cousin"", 0.01098694263059318]]",True
+Fair Treat,True,final,Where was the treat at the end?,bench/a bench/on a bench,pass,supported,bench,native,[],"[['bench', 0.4945065286847034]]",True
+Runner Order,False,ordinal,Who was first?,Omi,pass,supported,Omi,native,[],"[['Omi', 0.9974831745273488]]",True
+Runner Order,False,ordinal,Who was second?,Peni,pass,supported,Peni,native,[],"[['Peni', 0.9974831745273488]]",True
+Runner Order,False,coordinate,Which runners were first and third?,Omi and Ralu/Ralu and Omi,miss,unresolved,,native,[],"[['Omi and Ralu', 0.5969836100790944]]",False
+Runner Order,False,group,Who carried the cones?,Omi and Ralu/Ralu and Omi,pass,supported,Ralu and Omi,native,[],"[['Ralu and Omi', 0.8446375965030364]]",True
+Runner Order,False,destination,Where did the first and third runners carry the cones?,field/the field,miss,unknown,,native,['no supported binding'],[],False
+Kite Repair,True,intention,Who wanted Beni to mend a kite?,Zara,pass,supported,Zara,native,[],"[['Zara', 0.6768289420682732]]",True
+Kite Repair,True,content,What did Zara want Beni to mend?,kite/a kite/the kite,pass,supported,kite,native,[],"[['kite', 0.6768289420682732]]",True
+Kite Repair,True,beneficiary,Who did Zara want Beni to mend the kite for?,brother/her brother,pass,supported,brother,native,[],"[['brother', 0.6768289420682732], ['Beni', 0.0003147910315220857]]",True
+Kite Repair,True,aspect,What did Beni begin tying?,torn kite/the torn kite/kite/the kite,pass,supported,kite,native,[],"[['kite', 1.0]]",True
+Kite Repair,True,final,Where was the kite at the end?,chair/a chair/on a chair,pass,supported,chair,native,[],"[['chair', 1.0]]",True
+Soft Wax,False,result,What did the wax become after Lami heated it?,soft,pass,supported,soft,native,[],"[['soft', 1.0]]",True
+Soft Wax,False,cause,Why did Lami stop heating?,wax became soft/the wax became soft,pass,supported,the wax became soft,native,[],"[['the wax became soft', 0.9899546898420442]]",True
+Soft Wax,False,aspect,What did Lami begin shaping?,wax/the wax,wrong,supported,shaping it,native,[],"[['shaping it', 0.7419424073791128]]",True
+Soft Wax,False,final,Where was the wax at the end?,round tin/a round tin/tin/the tin/in a round tin,pass,supported,round tin,native,[],"[['tin', 0.2], ['round tin', 1.0]]",True
+Soft Wax,False,property,What shape was the tin?,round,miss,unknown,,native,['no supported binding'],[],False

@@ -1,0 +1,8 @@
+{
+  "sealed_at": "2026-12-22T20:00:00+01:00",
+  "sealed_before_first_cemm_run": true,
+  "panel_sha256": "d62aa72f2e6857784a2a4f03544e9f5e7662691889d9778dddd1dfc3db4bef8d",
+  "runner_sha256": "ef0c2baab4a55283a639dd5a12583638ed8879b88f27f4105c42c669ecd662fc",
+  "policy": "Any change to the panel, answers, status expectations, normalization, scoring, or failure-layer classifier creates a new diagnostic version. Results from a mismatched runner or panel are invalid.",
+  "first_run_release": "CEMM Sapiens 1.4.0a7"
+}

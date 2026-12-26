@@ -1,0 +1,1196 @@
+{
+  "version": "1.5.0a20",
+  "panel": "schema_fresh_a20.txt",
+  "panel_sha256": "b1e350ec3f4da6ca33d3e77cadb8a27ca22a48f0d295351e0d844aa99e53bc19",
+  "summary": {
+    "pass": 39,
+    "miss": 1,
+    "wrong": 0
+  },
+  "complete": 7,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Red Cloth",
+      "tags": [
+        "fronted",
+        "temporal",
+        "aspect",
+        "pronoun",
+        "continuity",
+        "and",
+        "final",
+        "container"
+      ],
+      "text": "Before breakfast, Tola measured a red cloth. At lunch, she stopped measuring and began cutting it. Later, Tola put the cloth inside a basket.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who measured the red cloth?",
+          "keys": [
+            "Tola"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Tola",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Tola",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "stopped"
+          ],
+          "question": "What did Tola stop measuring?",
+          "keys": [
+            "red cloth",
+            "a red cloth",
+            "cloth",
+            "the cloth"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cloth",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cloth",
+                0.9954961480972891
+              ],
+              [
+                "measuring",
+                0.002701207503693886
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Tola begin cutting?",
+          "keys": [
+            "red cloth",
+            "a red cloth",
+            "cloth",
+            "the cloth"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cloth",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cloth",
+                0.9954961480972891
+              ],
+              [
+                "cutting it",
+                0.0016450588293060872
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Tola begin cutting the cloth?",
+          "keys": [
+            "lunch",
+            "at lunch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "lunch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "lunch",
+                0.9954961480972891
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the cloth at the end?",
+          "keys": [
+            "basket",
+            "a basket",
+            "inside a basket"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "basket",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "basket",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Breakfast Cook",
+      "tags": [
+        "time-like",
+        "nominal",
+        "contrast",
+        "and",
+        "explicit",
+        "aspect",
+        "boundaries"
+      ],
+      "text": "The breakfast cook began washing a blue cup after lunch. He stopped washing before dinner and placed the cup inside a cabinet.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who began washing the blue cup?",
+          "keys": [
+            "breakfast cook",
+            "the breakfast cook",
+            "cook",
+            "the cook"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "breakfast cook",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "breakfast cook",
+                0.9975273768433651
+              ],
+              [
+                "began",
+                0.0018544673674760806
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did the breakfast cook begin washing?",
+          "keys": [
+            "blue cup",
+            "a blue cup",
+            "cup",
+            "the cup"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cup",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cup",
+                0.9975273768433651
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did the breakfast cook begin washing the cup?",
+          "keys": [
+            "lunch",
+            "after lunch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "after lunch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "after lunch",
+                0.9975273768433651
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did the breakfast cook stop washing the cup?",
+          "keys": [
+            "dinner",
+            "before dinner"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the cup at the end?",
+          "keys": [
+            "cabinet",
+            "a cabinet",
+            "inside a cabinet"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cabinet",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cabinet",
+                0.8996324353165485
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Station Chest",
+      "tags": [
+        "recursive",
+        "qualified",
+        "path",
+        "participial",
+        "landmark",
+        "and",
+        "endpoint",
+        "change"
+      ],
+      "text": "Amaka moved a chest from the hotel across a narrow yard through a locked gate over a stone bridge to the station. Later, Beni carried the chest from the station to the school.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Amaka move the chest from?",
+          "keys": [
+            "hotel",
+            "the hotel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "hotel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "hotel",
+                1.0
+              ],
+              [
+                "narrow yard",
+                0.5
+              ],
+              [
+                "station",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Amaka move the chest across?",
+          "keys": [
+            "narrow yard",
+            "a narrow yard",
+            "yard",
+            "the yard"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "narrow yard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "narrow yard",
+                1.0
+              ],
+              [
+                "station",
+                0.5
+              ],
+              [
+                "locked gate",
+                0.16666666666666666
+              ],
+              [
+                "over stone bridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Amaka move the chest through?",
+          "keys": [
+            "locked gate",
+            "a locked gate",
+            "gate",
+            "the gate"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "locked gate",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "locked gate",
+                1.0
+              ],
+              [
+                "narrow yard",
+                0.5
+              ],
+              [
+                "station",
+                0.5
+              ],
+              [
+                "over stone bridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Amaka move the chest over?",
+          "keys": [
+            "stone bridge",
+            "a stone bridge",
+            "over a stone bridge",
+            "bridge",
+            "the bridge"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "over stone bridge",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "over stone bridge",
+                1.0
+              ],
+              [
+                "narrow yard",
+                0.5
+              ],
+              [
+                "station",
+                0.5
+              ],
+              [
+                "locked gate",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the chest at the end?",
+          "keys": [
+            "school",
+            "the school"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "school",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "narrow yard",
+                0.2
+              ],
+              [
+                "school",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Wet Towel",
+      "tags": [
+        "causal",
+        "event",
+        "result",
+        "state",
+        "aspect",
+        "reason",
+        "and",
+        "endpoint"
+      ],
+      "text": "Rain soaked a cotton towel, so the towel became wet. Because it became wet, Kira stopped folding the towel and began drying it. Later, she placed the towel on a chair.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the towel become wet?",
+          "keys": [
+            "rain soaked a cotton towel",
+            "rain soaked the towel",
+            "rain soaked towel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Rain soaked a cotton towel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Rain soaked a cotton towel",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What did the towel become after rain soaked it?",
+          "keys": [
+            "wet"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "wet",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wet",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did Kira stop folding the towel?",
+          "keys": [
+            "towel became wet",
+            "the towel became wet",
+            "it became wet"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "it became wet",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "it became wet",
+                0.49550629043826994
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Kira begin drying?",
+          "keys": [
+            "cotton towel",
+            "a cotton towel",
+            "towel",
+            "the towel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "towel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "towel",
+                0.9954961480972891
+              ],
+              [
+                "drying it",
+                0.0016450588293060872
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the towel at the end?",
+          "keys": [
+            "chair",
+            "a chair",
+            "on a chair"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "chair",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "chair",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Honey Jar",
+      "tags": [
+        "nominal",
+        "complement",
+        "definite",
+        "head",
+        "beneficiary",
+        "property",
+        "and",
+        "location"
+      ],
+      "text": "At the shop, Ada bought a large jar of honey. Boma bought a sack of rice. The jar of honey was a prize for Ada's niece. Ada stored the jar in a cupboard.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who bought a large jar of honey?",
+          "keys": [
+            "Ada"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ada",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ada",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "complement"
+          ],
+          "question": "What was Ada's jar of?",
+          "keys": [
+            "honey"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "honey",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "honey",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who was the prize for?",
+          "keys": [
+            "Ada's niece",
+            "niece"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "ada's niece",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "ada's niece",
+                0.01098694263059318
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "property"
+          ],
+          "question": "What size was the jar?",
+          "keys": [
+            "large"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "large",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "large",
+                1.0
+              ],
+              [
+                "prize",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the jar at the end?",
+          "keys": [
+            "cupboard",
+            "a cupboard",
+            "in a cupboard"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cupboard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shop",
+                0.2
+              ],
+              [
+                "cupboard",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Orange Share",
+      "tags": [
+        "quantity",
+        "continuity",
+        "through",
+        "transfer",
+        "container",
+        "and",
+        "return"
+      ],
+      "text": "A basket contained nineteen oranges. Efe gave eleven oranges from the basket to Nosa. Nosa put six of them in a box and returned the other five to Efe.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "How many oranges were in the basket at first?",
+          "keys": [
+            "19",
+            "nineteen"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 19,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                19,
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "transfer"
+          ],
+          "question": "How many oranges did Efe give Nosa?",
+          "keys": [
+            "11",
+            "eleven"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 11,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                11,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "container"
+          ],
+          "question": "How many oranges did Nosa put in the box?",
+          "keys": [
+            "6",
+            "six"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 6,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                6,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "return"
+          ],
+          "question": "How many oranges did Nosa return to Efe?",
+          "keys": [
+            "5",
+            "five"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 5,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                5,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "continuity"
+          ],
+          "question": "How many of those oranges remained with Nosa?",
+          "keys": [
+            "6",
+            "six"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 6,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                6,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Seven Pupils",
+      "tags": [
+        "extended",
+        "ordinal",
+        "descriptions",
+        "coordinated",
+        "group",
+        "and",
+        "destination"
+      ],
+      "text": "Seven pupils stood in a line. Ayo was first, Beka was second, Cora was third, Deni was fourth, Ema was fifth, Fina was sixth, and Gora was seventh. The third and seventh pupils carried drums to the field.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was second?",
+          "keys": [
+            "Beka"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Beka",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Beka",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was seventh?",
+          "keys": [
+            "Gora"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Gora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Gora",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "coordinate"
+          ],
+          "question": "Which pupils were third and seventh?",
+          "keys": [
+            "Cora and Gora",
+            "Gora and Cora"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Cora and Gora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Cora and Gora",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the drums?",
+          "keys": [
+            "Cora and Gora",
+            "Gora and Cora"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Cora and Gora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Cora and Gora",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did the third and seventh pupils carry the drums?",
+          "keys": [
+            "field",
+            "the field"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "field",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "field",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Clinic Box",
+      "tags": [
+        "nested",
+        "perspective",
+        "intention",
+        "fronted",
+        "aspect",
+        "boundary",
+        "and",
+        "result",
+        "location"
+      ],
+      "text": "Emeka believed that Sola wanted to carry a green box to the clinic. At dinner, Sola began carrying it. Later, she placed the box beside a bench.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "Who believed that Sola wanted to carry a green box?",
+          "keys": [
+            "Emeka"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Emeka",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Emeka",
+                0.9933398283938175
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "What did Sola want to carry?",
+          "keys": [
+            "green box",
+            "a green box",
+            "box",
+            "the box"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "box",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "box",
+                0.9955549422957729
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Sola want to carry the box to?",
+          "keys": [
+            "clinic",
+            "the clinic"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "clinic",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "clinic",
+                0.9955549422957729
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Sola begin carrying the box?",
+          "keys": [
+            "dinner",
+            "at dinner"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "dinner",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "dinner",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the box at the end?",
+          "keys": [
+            "bench",
+            "a bench",
+            "beside a bench"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside bench",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside bench",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

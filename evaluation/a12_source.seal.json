@@ -1,0 +1,19 @@
+{
+  "version": "1.5.0a12",
+  "sealed_at": "2026-12-23",
+  "source_sha256": "8c091c33397151f6cd86cc4c8341e6d5c8f93e96e8ffebbae1a2a75318f1aa36",
+  "source_hash_method": "sha256 of path-sorted per-file sha256sum lines with trailing newline",
+  "source_files": 85,
+  "python_files": 68,
+  "curriculum_files": 16,
+  "metadata_files": 1,
+  "verification_summary_sha256": "8ba73cdf69086c7b475bd392178d3d38ba6687d35e81d39b666397282990c46f",
+  "verification_summary_hash_method": "sha256 of canonical compact sorted-key JSON",
+  "verification": {
+    "checks": {"passed": 189, "total": 189},
+    "acceptance": {"passed": 58, "total": 58},
+    "tests": {"passed": 199, "total": 199},
+    "combined": {"passed": 446, "total": 446}
+  },
+  "policy": "No semantic source, curriculum, or test changes after the fresh a12 panel is authored or opened."
+}

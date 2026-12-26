@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Clay Block,True,actor,Who shaped the clay block?,Sola,pass,supported,Sola,native,[],"[['Sola', 1.0]]",True
+Clay Block,True,stopped,What did Sola stop shaping?,clay block/the clay block/block/the block,pass,supported,clay block,native,[],"[['clay block', 0.3961330728936856], ['shaping', 0.00203629895786323]]",True
+Clay Block,True,aspect,What did Sola begin smoothing?,clay block/the clay block/block/the block,pass,supported,clay block,native,[],"[['clay block', 0.2719285901780572], ['smoothing it', 0.0016472468094228716]]",True
+Clay Block,True,time,When did Sola begin smoothing the block?,lunch/before lunch,pass,supported,before lunch,native,[],"[['before lunch', 0.2719285901780572]]",True
+Clay Block,True,final,Where was the block at the end?,window/a window/beside a window,pass,supported,beside window,native,[],"[['beside window', 1.0]]",True
+Museum Crate,True,origin,Where did Jori carry the crate from?,pier/the pier,pass,supported,pier,native,[],"[['pier', 1.0], ['market', 0.5], ['museum', 0.5]]",True
+Museum Crate,True,waypoint,Where did Jori carry the crate across?,market/a market/the market,pass,supported,market,native,[],"[['market', 1.0], ['museum', 0.5], ['painted arch', 0.16666666666666666], ['over sloping ramp', 0.16666666666666666]]",True
+Museum Crate,True,waypoint,Where did Jori carry the crate through?,painted arch/a painted arch/arch/the arch,pass,supported,painted arch,native,[],"[['painted arch', 1.0], ['market', 0.5], ['museum', 0.5], ['over sloping ramp', 0.16666666666666666]]",True
+Museum Crate,True,waypoint,Where did Jori carry the crate over?,sloping ramp/a sloping ramp/over a sloping ramp/ramp,pass,supported,over sloping ramp,native,[],"[['over sloping ramp', 1.0], ['market', 0.5], ['museum', 0.5], ['painted arch', 0.16666666666666666]]",True
+Museum Crate,True,final,Where was the crate at the end?,lodge/the lodge,pass,supported,lodge,native,[],"[['market', 0.2], ['lodge', 1.0]]",True
+Drum Line,True,ordinal,Who was first?,Kira,pass,supported,Kira,native,[],"[['Kira', 0.9974831745273488]]",True
+Drum Line,True,ordinal,Who was fifth?,Ruma,pass,supported,Ruma,native,[],"[['Ruma', 0.9974831745273488]]",True
+Drum Line,True,coordinate,Which drummers were second and fifth?,Noma and Ruma/Ruma and Noma,pass,supported,Noma and Ruma,native,[],"[['Noma and Ruma', 0.9949726834651574]]",True
+Drum Line,True,group,Who carried the banners?,Noma and Ruma/Ruma and Noma,pass,supported,Ruma and Noma,native,[],"[['Ruma and Noma', 1.0]]",True
+Drum Line,True,destination,Where did the second and fifth drummers carry the banners?,courtyard/the courtyard,pass,supported,courtyard,native,[],"[['courtyard', 0.9949726834651574]]",True
+Bead Pouch,True,nominal,Who bought a pouch of beads?,Abeni,pass,supported,Abeni,native,[],"[['Abeni', 1.0]]",True
+Bead Pouch,True,complement,What was Abeni's pouch of?,beads,pass,supported,beads,native,[],"[['beads', 1.0]]",True
+Bead Pouch,True,beneficiary,Who was the present for?,Abeni's niece/niece,pass,supported,abeni's niece,native,[],"[[""abeni's niece"", 1.0]]",True
+Bead Pouch,True,property,What size was the pouch?,small,pass,supported,small,native,[],"[['small', 1.0], ['present', 0.4945065286847034]]",True
+Bead Pouch,True,final,Where was the pouch at the end?,drawer/a drawer/inside a drawer,pass,supported,drawer,native,[],"[['stall', 0.2], ['drawer', 1.0]]",True
+Dented Bucket,True,patient,What struck the bucket?,falling branch/a falling branch/branch/the branch,pass,supported,branch,native,[],"[['branch', 0.10036756468345172]]",True
+Dented Bucket,True,cause,Why did the bucket become dented?,falling branch struck a bucket/a falling branch struck the bucket/branch struck bucket,pass,supported,A falling branch struck a bucket,native,[],"[['dented', 0.6133725805991237], ['A falling branch struck a bucket', 0.631650771182836]]",True
+Dented Bucket,True,result,What did the bucket become after the branch struck it?,dented,pass,supported,dented,native,[],"[['dented', 0.008840792974043632]]",True
+Dented Bucket,True,cause,Why did Ivo stop filling the bucket?,bucket became dented/the bucket became dented/it became dented,pass,supported,it became dented,native,[],"[['it became dented', 0.9132508557288841]]",True
+Dented Bucket,True,final,Where was the bucket at the end?,tap/a tap/under a tap,pass,supported,under tap,native,[],"[['under tap', 0.8996324353165482]]",True
+Button Tin,True,initial,How many buttons were in the tin at first?,16/sixteen,pass,supported,16,native,[],"[[16, 0.5]]",True
+Button Tin,True,transfer,How many buttons did Ada give Boma?,7/seven,pass,supported,7,native,[],"[[7, 1.0]]",True
+Button Tin,True,container,How many buttons did Boma put in the pouch?,3/three,pass,supported,3,native,[],"[[3, 1.0]]",True
+Button Tin,True,return,How many buttons did Boma return to Ada?,4/four,pass,supported,4,native,[],"[[4, 1.0]]",True
+Button Tin,True,continuity,How many of those buttons remained with Boma?,3/three,pass,supported,3,native,[],"[[3, 1.0]]",True
+Porch Lamp,True,perspective,Who believed that Iro wanted to carry a lamp?,Nneka,pass,supported,Nneka,native,[],"[['Nneka', 0.9933398283938175]]",True
+Porch Lamp,True,intention,What did Iro want to carry?,lamp/a lamp/the lamp,pass,supported,lamp,native,[],"[['lamp', 0.9955549422957729]]",True
+Porch Lamp,True,destination,Where did Iro want to carry the lamp to?,porch/the porch,pass,supported,porch,native,[],"[['porch', 0.9955549422957729]]",True
+Porch Lamp,True,time,When did Iro begin carrying the lamp?,dinner/after dinner,pass,supported,after dinner,native,[],"[['after dinner', 0.9969451686028271]]",True
+Porch Lamp,True,final,Where was the lamp at the end?,bench/a bench/on a bench,pass,supported,bench,native,[],"[['bench', 1.0]]",True
+Rabbit Beliefs,True,single,What did Luma believe the rabbit wanted?,carrots,pass,supported,carrots,native,[],"[['carrots', 0.9974040900882422], ['rabbit', 0.0009271190847458103], ['hedge', 0.0003090396949152701], ['it and wanted carrots', 4.1197450811918346e-05]]",True
+Rabbit Beliefs,True,group,What did Sani and Teri believe the rabbit wanted?,leaves,pass,supported,leaves,native,[],"[['leaves', 0.9974040900882422]]",True
+Rabbit Beliefs,True,actual,What did the rabbit actually eat?,leaves,pass,supported,leaves,native,[],"[['leaves', 1.0]]",True
+Rabbit Beliefs,True,location,Where did the rabbit eat the leaves?,hedge/the hedge/beside the hedge,pass,supported,beside hedge,native,[],"[['beside hedge', 1.0]]",True
+Rabbit Beliefs,True,actor,Who ate the leaves?,rabbit/the rabbit,pass,supported,rabbit,native,[],"[['rabbit', 1.0]]",True

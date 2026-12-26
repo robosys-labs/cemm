@@ -1,0 +1,15 @@
+{
+  "version": "1.5.0a10",
+  "sealed_on": "2026-12-23",
+  "semantic_source_tree_sha256": "69c0aa31604230a1f2b12a5bb7928ff01f7361445aae65174245d206d3d6afba",
+  "semantic_source_files": 86,
+  "regression_log_sha256": "a28d5742bb99d9c3498d5f455aedbc4792c6617181523897bb126847f741e452",
+  "regression_tests": {
+    "checks": 189,
+    "acceptance": 58,
+    "tests": 180,
+    "total": 427,
+    "failed": 0
+  },
+  "policy": "No semantic source or curriculum changes after opening the fresh a10 panel."
+}

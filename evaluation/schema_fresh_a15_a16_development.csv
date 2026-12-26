@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Silver Key,True,initial,Where was the silver key at breakfast?,drawer/a drawer/in a drawer,pass,hypothesis,drawer,native,[],"[['drawer', 1.0], ['desk', 0.3333333333333333], ['pocket', 0.3333333333333333]]",False
+Silver Key,True,boundary,Where was the key before Nia took it?,drawer/a drawer/in a drawer,pass,supported,drawer,native,[],"[['drawer', 1.0]]",True
+Silver Key,True,transition,Who took the key from the drawer?,Nia,pass,supported,Nia,native,[],"[['Nia', 1.0]]",True
+Silver Key,True,intermediate,Where was the key after Nia slipped it away?,pocket/her pocket/in her pocket,pass,supported,pocket,native,[],"[['pocket', 1.0]]",True
+Silver Key,True,final,Where was the key at the end?,desk/the desk/on the desk,pass,supported,desk,native,[],"[['drawer', 0.2], ['desk', 1.0]]",True
+Two Jars,True,nominal,Who carried a jar of honey?,Malik,pass,supported,Malik,native,[],"[['Malik', 1.0]]",True
+Two Jars,True,nominal,Who carried a jar of rice?,Ada,pass,supported,Ada,native,[],"[['Ada', 1.0]]",True
+Two Jars,True,complement,What was in Malik's jar?,honey,pass,supported,honey,native,[],"[['honey', 0.5]]",True
+Two Jars,True,owner,Who owned the jar of honey?,Malik's aunt/aunt,pass,hypothesis,malik's aunt,native,[],"[[""malik's aunt"", 0.5]]",False
+Two Jars,True,final,Where was the aunt's jar at the end?,counter/the counter/on the counter,pass,supported,counter,native,[],"[['counter', 1.0]]",True
+Open Window,True,cause,Why did the window swing open?,a gust pushed the window/gust pushed the window,pass,supported,gust pushed window,native,[],"[['gust pushed window', 0.23599252869588783], ['window swung', 0.1573283524639252]]",True
+Open Window,True,result,What happened to the window after the gust pushed it?,open/swung open,pass,supported,open,native,[],"[['open', 0.23599252869588783]]",True
+Open Window,True,cause,Why did the floor become slippery?,rain wet the floor,pass,supported,Rain wet floor,native,[],"[['Rain wet floor', 0.72]]",True
+Open Window,True,state,What did the floor become?,slippery,pass,supported,slippery,native,[],"[['slippery', 1.0]]",True
+Open Window,True,boundary,Was the window open after Zuri closed it?,no/false,pass,contradicted,False,native,[],[],True
+Garden Cart,True,origin,Where did Ola push the cart from?,garage/the garage,pass,supported,garage,native,[],"[['garage', 1.0], ['garden', 0.5], ['shed', 0.5]]",True
+Garden Cart,True,waypoint,Where did Ola push the cart across?,garden/the garden,pass,supported,garden,native,[],"[['garden', 1.0], ['shed', 0.5], ['gate', 0.25]]",True
+Garden Cart,True,waypoint,Where did Ola push the cart through?,wooden gate/a wooden gate/gate,pass,supported,gate,native,[],"[['gate', 1.0], ['garden', 0.5], ['shed', 0.5]]",True
+Garden Cart,True,destination,Where did Ola push the cart to?,shed/the shed,pass,supported,shed,native,[],"[['shed', 1.0], ['garden', 0.5]]",True
+Garden Cart,True,final,Where was the cart at the end?,porch/the porch,pass,supported,porch,native,[],"[['garden', 0.2], ['porch', 1.0]]",True
+Missing Wrench,True,intention,Who wanted Kalu to repair the wagon?,Nora,pass,supported,Nora,native,[],"[['Nora', 0.6768976450980351]]",True
+Missing Wrench,True,content,What did Nora want Kalu to repair?,wagon/the wagon,pass,supported,wagon,native,[],"[['wagon', 0.6768976450980351]]",True
+Missing Wrench,True,belief,Where did Kalu believe the wrench was?,blue chest/the blue chest/inside the blue chest,pass,supported,blue chest,native,[],"[['blue chest', 0.995060867552005], ['chest', 0.0008242077188782581]]",True
+Missing Wrench,True,aspect,Who began searching inside the chest?,Kalu,pass,hypothesis,Kalu,native,[],"[['Kalu', 0.7491284779633965], ['Nora', 0.24970949265446551], ['wrench', 0.993311038850764]]",False
+Missing Wrench,True,reality,Where was the wrench actually?,table/the table/under the table,pass,hypothesis,under table,native,[],"[['under table', 0.5016778518301621], ['chest', 0.49832214816983794]]",False
+Dance Line,True,ordinal,Who was second?,Mira,pass,supported,Mira,native,[],"[['Mira', 0.9974831745273488]]",True
+Dance Line,True,ordinal,Who was fourth?,Uche,pass,supported,Uche,native,[],"[['Uche', 0.9974831745273488]]",True
+Dance Line,True,coordinate,Which dancers were second and fourth?,Mira and Uche/Uche and Mira,pass,supported,Mira and Uche,native,[],"[['Mira and Uche', 0.9949726834651574]]",True
+Dance Line,True,group,Who carried the ribbons?,Mira and Uche/Uche and Mira,pass,supported,Uche and Mira,native,[],"[['Uche and Mira', 1.0]]",True
+Dance Line,True,destination,Where did the second and fourth dancers carry the ribbons?,stage/the stage,pass,supported,stage,native,[],"[['stage', 1.0]]",True
+Shared Pears,True,initial,How many pears were in the basket at first?,12/twelve,pass,supported,12,native,[],"[[12, 0.5]]",True
+Shared Pears,True,transfer,How many pears did Simi give Ken?,5/five,pass,supported,5,native,[],"[[5, 1.0]]",True
+Shared Pears,True,container,How many pears did Ken put in the bowl?,2/two,pass,supported,2,native,[],"[[2, 1.0]]",True
+Shared Pears,True,return,How many pears did Ken return to Simi?,3/three,pass,supported,3,native,[],"[[3, 1.0]]",True
+Shared Pears,True,continuity,How many of those pears remained with Ken?,2/two,pass,supported,2,native,[],"[[2, 1.0]]",True
+Thick Soup,True,aspect,Who began stirring the soup?,Dayo,pass,supported,Dayo,native,[],"[['Dayo', 0.4517088148674837]]",True
+Thick Soup,True,location,Where did Dayo stir the soup?,pot/a pot/in a pot,pass,supported,pot,native,[],"[['pot', 0.4517088148674837]]",True
+Thick Soup,True,result,What did the soup become after Dayo heated it?,thick,pass,supported,thick,native,[],"[['thick', 1.0]]",True
+Thick Soup,True,cause,Why did Dayo stop stirring?,the soup became thick/soup became thick/it became thick,pass,supported,it became thick,native,[],"[['it became thick', 0.23992520886566585]]",True
+Thick Soup,True,final,Where was the soup at the end?,bowl/a bowl/in a bowl,pass,supported,bowl,native,[],"[['pot', 0.09034176297349675], ['bowl', 0.9605755775205379]]",True

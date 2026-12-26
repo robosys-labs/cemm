@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Pond Sled,False,origin,Where did Rafi pull the sled from?,shed/the shed,miss,unknown,,deferred,['rafi pull'],[],False
+Pond Sled,False,waypoint,Where did Rafi pull the sled across?,field/the field,miss,unknown,,deferred,['rafi pull'],[],False
+Pond Sled,False,waypoint,Where did Rafi pull the sled through?,narrow gate/a narrow gate/gate,miss,unknown,,deferred,['rafi pull'],[],False
+Pond Sled,False,destination,Where did Rafi pull the sled to?,pond/the pond,miss,unknown,,deferred,['rafi pull'],[],False
+Pond Sled,False,location,Where was the sled at the end?,tree/beside a tree/beside the tree,pass,supported,beside tree,native,[],"[['beside tree', 0.5]]",True
+Orange Tub,True,initial,How many oranges were in the tub at first?,10/ten,pass,supported,10,native,[],"[[10, 0.3333333333333333]]",True
+Orange Tub,True,amount,Who removed four oranges from the tub?,Sade,pass,supported,Sade,native,[],"[['Sade', 1.0]]",True
+Orange Tub,True,amount,Who added two oranges to the tub?,Wale,pass,supported,Wale,native,[],"[['Wale', 1.0]]",True
+Orange Tub,True,object,What did Wale add to the tub?,oranges,pass,supported,oranges,native,[],"[['oranges', 1.0]]",True
+Orange Tub,True,result,How many oranges were in the tub at the end?,8/eight,pass,supported,8,native,[],"[[8, 1.0]]",True
+Crooked Wire,False,actor,Who bent the wire?,Ikenna,miss,unknown,,deferred,"['bent', 'wire']",[],False
+Crooked Wire,False,result,What did the wire become after Ikenna bent it?,crooked,miss,unknown,,native,"['bent', 'ikenna and it', 'wire']",[],False
+Crooked Wire,False,cause,Why did the wire become crooked?,Ikenna bent a wire/Ikenna bent the wire,miss,unknown,,native,['wire'],[],False
+Crooked Wire,False,object,What did Ikenna hang?,wire/the wire,miss,unknown,,deferred,['ikenna'],[],False
+Crooked Wire,False,location,Where was the wire at the end?,peg/a peg/on a peg,miss,unknown,,native,['wire'],[],False
+Milk And Water,True,nominal,Who carried a bottle of milk?,Nora,pass,supported,Nora,native,[],"[['Nora', 1.0]]",True
+Milk And Water,True,nominal,Who carried a bottle of water?,Binta,pass,supported,Binta,native,[],"[['Binta', 1.0]]",True
+Milk And Water,True,object,What did Nora carry?,bottle of milk/a bottle of milk,pass,supported,bottle of milk,native,[],"[['bottle of milk', 1.0]]",True
+Milk And Water,True,object,What did Binta carry?,bottle of water/a bottle of water,pass,supported,bottle of water,native,[],"[['bottle of water', 1.0]]",True
+Milk And Water,True,location,Where was Nora's bottle at the end?,cupboard/the cupboard/inside the cupboard,pass,supported,cupboard,native,[],"[['cupboard', 0.5]]",True
+Brass Lantern,False,initial,Where was the lantern at first?,door/the door/beside the door,pass,supported,door,native,[],"[['door', 0.5]]",True
+Brass Lantern,False,attribute,Was the lantern brass?,yes/true,miss,unknown,,native,['no supported binding'],[],False
+Brass Lantern,False,negative,Was the lantern broken?,no/false,pass,contradicted,False,native,[],[],True
+Brass Lantern,False,actor,Who put the lantern on the shelf?,Kene,pass,supported,Kene,native,[],"[['Kene', 1.0]]",True
+Brass Lantern,False,location,Where was the lantern at the end?,shelf/a shelf/on a shelf,pass,supported,shelf,native,[],"[['shelf', 0.5]]",True
+Painted Chair,True,cause,Why did the chair become red?,red paint dripped on a chair/red paint dripped on the chair,pass,supported,red paint dripped on a chair,native,[],"[['red paint dripped on a chair', 1.0]]",True
+Painted Chair,True,result,What became red?,chair/the chair,pass,supported,chair,native,[],"[['chair', 1.0]]",True
+Painted Chair,True,actor,Who wiped the chair?,Chika,pass,supported,Chika,native,[],"[['Chika', 1.0]]",True
+Painted Chair,True,boundary,What did the chair become after Chika wiped it?,clean,pass,supported,clean,native,[],"[['clean', 1.0]]",True
+Painted Chair,True,location,Where was the chair at the end?,porch/the porch,pass,supported,porch,native,[],"[['porch', 1.0]]",True
+School Drum,True,ordinal,Who was first?,Amaka,pass,supported,Amaka,native,[],"[['Amaka', 0.9975105732948173]]",True
+School Drum,True,ordinal,Who was third?,Kosi,pass,supported,Kosi,native,[],"[['Kosi', 0.9975105732948173]]",True
+School Drum,True,group,Who carried the drum?,Amaka and Kosi,pass,supported,Amaka and Kosi,native,[],"[['Amaka and Kosi', 1.0]]",True
+School Drum,True,waypoint,Where did Amaka and Kosi carry the drum through?,doorway/a doorway/the doorway,pass,supported,doorway,native,[],"[['doorway', 1.0], ['yard', 0.35]]",True
+School Drum,True,destination,Where did Amaka and Kosi carry the drum to?,hall/the hall,pass,supported,hall,native,[],"[['hall', 1.0]]",True
+Birthday Cake,False,intention,Who wanted Tobi to bake a cake?,Mari,miss,unknown,,native,['no supported binding'],[],False
+Birthday Cake,False,content,What did Mari want Tobi to bake?,cake/a cake,miss,unknown,,native,['no supported binding'],[],False
+Birthday Cake,False,aspect,Who began mixing flour?,Tobi,pass,supported,Tobi,native,[],"[['Tobi', 1.0]]",True
+Birthday Cake,False,location,Where did Tobi mix the flour?,bowl/a bowl/in a bowl,pass,supported,bowl,native,[],"[['bowl', 1.0]]",True
+Birthday Cake,False,result,Where was the cake at the end?,plate/a plate/on a plate,pass,supported,plate,native,[],"[['plate', 1.0]]",True

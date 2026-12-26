@@ -1,0 +1,60 @@
+# Post-seal ordinary-prose panel. Authored only after a16_source.seal.json
+# froze the implementation at source SHA-256
+# 5c84a6b83eb0d4af80d7bf9cbb413b9a963c6f24f6d0a8180a50ce83cf7620d7.
+# No story, question, or answer below was used to change the implementation.
+
+River Blanket|temporal boundary relational cause and result location|At noon, Imani placed a blanket beside the river. She sat on the blanket and opened a basket. When the blanket slid, Imani jumped away. Afterward she moved the basket to the grass.
+initial|Where was the blanket at noon?|river/the river/beside the river
+relation|Where did Imani sit?|blanket/the blanket/on the blanket
+patient|What did Imani open?|basket/a basket/the basket
+cause|What made Imani jump away?|blanket slid/the blanket slid
+final|Where was the basket at the end?|grass/the grass/on the grass
+
+Workshop Plan|nested intention beneficiary perspective and aspect|Leah wanted Musa to build a shelf for her uncle. Musa believed the hammer was inside the green cabinet. He began measuring a plank, but the hammer was actually under the workbench.
+intention|Who wanted Musa to build a shelf?|Leah
+content|What did Leah want Musa to build?|shelf/a shelf/the shelf
+beneficiary|Who did Leah want Musa to build the shelf for?|uncle/her uncle
+belief|Where did Musa believe the hammer was?|green cabinet/the green cabinet/inside the green cabinet
+reality|Where was the hammer actually?|workbench/the workbench/under the workbench
+
+Orange Crate|quantity continuity through holder container and return|A crate held fourteen oranges. Pala gave six oranges from the crate to Jide. Jide put two of them in a bag and handed the other four back to Pala.
+initial|How many oranges were in the crate at first?|14/fourteen
+transfer|How many oranges did Pala give Jide?|6/six
+container|How many oranges did Jide put in the bag?|2/two
+return|How many oranges did Jide hand back to Pala?|4/four
+continuity|How many of those oranges remained with Jide?|2/two
+
+Clinic Parcel|recursive qualified path and inverse endpoints|Kofi carried a parcel from the station across the square through an iron arch over a footbridge to the clinic. Later Sade took the parcel from the clinic to the school.
+origin|Where did Kofi carry the parcel from?|station/the station
+waypoint|Where did Kofi carry the parcel across?|square/the square
+waypoint|Where did Kofi carry the parcel through?|iron arch/an iron arch/arch
+waypoint|Where did Kofi carry the parcel over?|over footbridge/footbridge/a footbridge
+final|Where was the parcel at the end?|school/the school
+
+Library Line|coordinated ordinal descriptions and collective execution|Five children waited in a line. Reni was first, Boma was second, Kira was third, Ladi was fourth, and Muna was fifth. The first and fourth children carried books to the library.
+ordinal|Who was second?|Boma
+ordinal|Who was fourth?|Ladi
+coordinate|Which children were first and fourth?|Reni and Ladi/Ladi and Reni
+group|Who carried the books?|Reni and Ladi/Ladi and Reni
+destination|Where did the first and fourth children carry the books?|library/the library
+
+Shiny Bell|aspect content temporal result and causal inversion|Efe began polishing an old bell. She rubbed it until the bell became shiny. Because the bell became shiny, Efe stopped polishing and placed it on a shelf.
+aspect|Who began polishing the bell?|Efe
+content|What did Efe begin polishing?|old bell/an old bell/bell/the bell
+result|What did the bell become after Efe rubbed it?|shiny
+cause|Why did Efe stop polishing?|bell became shiny/the bell became shiny
+final|Where was the bell at the end?|shelf/a shelf/on a shelf
+
+Market Gifts|nominal complements description identity and possessor|At the market, Lora bought a jar of jam. Bayo bought a bag of rice. The jar of jam was a present for Lora's sister. Lora placed the present on the table while Bayo left the rice in a cupboard.
+nominal|Who bought a jar of jam?|Lora
+nominal|Who bought a bag of rice?|Bayo
+complement|What was in Lora's jar?|jam
+beneficiary|Who was the present for?|Lora's sister/sister
+final|Where was the present at the end?|table/the table/on the table
+
+Lunch Glove|temporal identity continuity and from-to inversion|At breakfast, Bella left a glove on a chair. Before lunch, Oke carried the glove from the chair to the office. At lunchtime, Bella took the glove from Oke and hung it on a hook.
+initial|Where was the glove at breakfast?|chair/a chair/on a chair
+actor|Who carried the glove to the office?|Oke
+origin|Where did Oke carry the glove from?|chair/the chair
+destination|Where did Oke carry the glove to?|office/the office
+final|Where was the glove at the end?|hook/a hook/on a hook

@@ -1,0 +1,1051 @@
+{
+  "version": "1.5.0a14",
+  "panel": "schema_fresh_a14.txt",
+  "panel_sha256": "c14fa9bd4f84575f888a86eba1430e1d40f4ae25c4ccce0bad5454e7a471e483",
+  "summary": {
+    "pass": 28,
+    "miss": 12,
+    "wrong": 0
+  },
+  "complete": 4,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Pond Sled",
+      "tags": [
+        "qualified",
+        "route",
+        "transfer",
+        "and",
+        "final",
+        "state"
+      ],
+      "text": "Rafi pulled a sled from the shed across the field through a narrow gate to the pond. Lami took the sled from Rafi. She left it beside a tree.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Rafi pull the sled from?",
+          "keys": [
+            "shed",
+            "the shed"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "rafi pull"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Rafi pull the sled across?",
+          "keys": [
+            "field",
+            "the field"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "rafi pull"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Rafi pull the sled through?",
+          "keys": [
+            "narrow gate",
+            "a narrow gate",
+            "gate"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "rafi pull"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Rafi pull the sled to?",
+          "keys": [
+            "pond",
+            "the pond"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "rafi pull"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the sled at the end?",
+          "keys": [
+            "tree",
+            "beside a tree",
+            "beside the tree"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside tree",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside tree",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Orange Tub",
+      "tags": [
+        "role-conditioned",
+        "source",
+        "and",
+        "inventory",
+        "history"
+      ],
+      "text": "A tub held ten oranges. Sade removed four oranges from it. Wale later added two oranges to the tub.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "How many oranges were in the tub at first?",
+          "keys": [
+            "10",
+            "ten"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 10,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                10,
+                0.3333333333333333
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "amount"
+          ],
+          "question": "Who removed four oranges from the tub?",
+          "keys": [
+            "Sade"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Sade",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Sade",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "amount"
+          ],
+          "question": "Who added two oranges to the tub?",
+          "keys": [
+            "Wale"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Wale",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Wale",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Wale add to the tub?",
+          "keys": [
+            "oranges"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "oranges",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "oranges",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "How many oranges were in the tub at the end?",
+          "keys": [
+            "8",
+            "eight"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 8,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                8,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Crooked Wire",
+      "tags": [
+        "causal",
+        "patient",
+        "continuity",
+        "against",
+        "older",
+        "topic"
+      ],
+      "text": "A wagon waited near the barn. Ikenna bent a wire, so it became crooked. He hung it on a peg.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who bent the wire?",
+          "keys": [
+            "Ikenna"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "bent",
+              "wire"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What did the wire become after Ikenna bent it?",
+          "keys": [
+            "crooked"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "bent",
+              "ikenna and it",
+              "wire"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the wire become crooked?",
+          "keys": [
+            "Ikenna bent a wire",
+            "Ikenna bent the wire"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "wire"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Ikenna hang?",
+          "keys": [
+            "wire",
+            "the wire"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "ikenna"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the wire at the end?",
+          "keys": [
+            "peg",
+            "a peg",
+            "on a peg"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "wire"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "Milk And Water",
+      "tags": [
+        "nominal",
+        "dependent",
+        "and",
+        "possessive",
+        "endpoint"
+      ],
+      "text": "Nora carried a bottle of milk. Binta carried a bottle of water. Nora later placed her bottle inside the cupboard.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who carried a bottle of milk?",
+          "keys": [
+            "Nora"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Nora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Nora",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who carried a bottle of water?",
+          "keys": [
+            "Binta"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Binta",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Binta",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Nora carry?",
+          "keys": [
+            "bottle of milk",
+            "a bottle of milk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bottle of milk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bottle of milk",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Binta carry?",
+          "keys": [
+            "bottle of water",
+            "a bottle of water"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bottle of water",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bottle of water",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was Nora's bottle at the end?",
+          "keys": [
+            "cupboard",
+            "the cupboard",
+            "inside the cupboard"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cupboard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cupboard",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Brass Lantern",
+      "tags": [
+        "clause-local",
+        "contrast",
+        "and",
+        "later",
+        "location"
+      ],
+      "text": "A lantern stood beside the door. The lantern was brass, but it was not broken. Later Kene put it on a shelf.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "Where was the lantern at first?",
+          "keys": [
+            "door",
+            "the door",
+            "beside the door"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "door",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "door",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "attribute"
+          ],
+          "question": "Was the lantern brass?",
+          "keys": [
+            "yes",
+            "true"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "negative"
+          ],
+          "question": "Was the lantern broken?",
+          "keys": [
+            "no",
+            "false"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "contradicted",
+            "value": false,
+            "route": "native",
+            "missing": [],
+            "probabilities": [],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who put the lantern on the shelf?",
+          "keys": [
+            "Kene"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kene",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kene",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the lantern at the end?",
+          "keys": [
+            "shelf",
+            "a shelf",
+            "on a shelf"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shelf",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shelf",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Painted Chair",
+      "tags": [
+        "fronted",
+        "cause",
+        "and",
+        "chained",
+        "result"
+      ],
+      "text": "Because red paint dripped on a chair, the chair became red. Chika wiped the chair, so it became clean. She carried it to the porch.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the chair become red?",
+          "keys": [
+            "red paint dripped on a chair",
+            "red paint dripped on the chair"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "red paint dripped on a chair",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "red paint dripped on a chair",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What became red?",
+          "keys": [
+            "chair",
+            "the chair"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "chair",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "chair",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who wiped the chair?",
+          "keys": [
+            "Chika"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Chika",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Chika",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "boundary"
+          ],
+          "question": "What did the chair become after Chika wiped it?",
+          "keys": [
+            "clean"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "clean",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "clean",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the chair at the end?",
+          "keys": [
+            "porch",
+            "the porch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "porch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "porch",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "School Drum",
+      "tags": [
+        "ordinals",
+        "coordinated",
+        "group",
+        "and",
+        "qualified",
+        "route"
+      ],
+      "text": "Three pupils waited by the steps. Amaka was first, Jide was second, and Kosi was third. Amaka and Kosi carried a drum across the yard through a doorway to the hall.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Amaka"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Amaka",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Amaka",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was third?",
+          "keys": [
+            "Kosi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kosi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kosi",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the drum?",
+          "keys": [
+            "Amaka and Kosi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Amaka and Kosi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Amaka and Kosi",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Amaka and Kosi carry the drum through?",
+          "keys": [
+            "doorway",
+            "a doorway",
+            "the doorway"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "doorway",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "doorway",
+                1.0
+              ],
+              [
+                "yard",
+                0.35
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Amaka and Kosi carry the drum to?",
+          "keys": [
+            "hall",
+            "the hall"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "hall",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "hall",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Birthday Cake",
+      "tags": [
+        "nested",
+        "intention",
+        "aspect",
+        "and",
+        "cross-sentence",
+        "result"
+      ],
+      "text": "Mari wanted Tobi to bake a cake. Tobi began mixing flour in a bowl. He baked the cake and placed it on a plate.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "Who wanted Tobi to bake a cake?",
+          "keys": [
+            "Mari"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "content"
+          ],
+          "question": "What did Mari want Tobi to bake?",
+          "keys": [
+            "cake",
+            "a cake"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "Who began mixing flour?",
+          "keys": [
+            "Tobi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Tobi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Tobi",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did Tobi mix the flour?",
+          "keys": [
+            "bowl",
+            "a bowl",
+            "in a bowl"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bowl",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bowl",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "Where was the cake at the end?",
+          "keys": [
+            "plate",
+            "a plate",
+            "on a plate"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "plate",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "plate",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

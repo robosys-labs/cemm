@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEMM · Reading room</title>
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#176b58"/><g fill="none" stroke="#e3fff1" stroke-width="2"><circle cx="13" cy="16" r="7"/><circle cx="19" cy="16" r="7"/></g></svg>CEMM <span>Sapiens</span></div>
+  <div id="save" role="status">Connecting…</div>
+  <select id="doc" aria-label="Active story"></select>
+  <button id="new">New story</button>
+  <button id="sources" aria-controls="panel" aria-expanded="false">Sources</button>
+</header>
+<main>
+  <div id="room">
+    <section id="stream" aria-label="Conversation">
+      <div id="welcome">
+        <div class="eyebrow">READING ROOM</div>
+        <h1>What should I read?</h1>
+        <p>Share a story, ask a question and see which sentences support the answer.</p>
+        <div id="examples" aria-label="Examples"></div>
+      </div>
+      <div id="log" role="log" aria-label="Messages"></div>
+    </section>
+    <footer>
+      <div id="error" role="alert" hidden></div>
+      <form id="composer">
+        <textarea id="text" aria-label="Story or question" rows="2" placeholder="Write a sentence or ask a question…" required></textarea>
+        <div class="row">
+          <select id="mode" aria-label="Input mode"><option value="talk">Auto</option><option value="ask">Ask</option><option value="read">Read</option></select>
+          <button type="button" id="teach">＋ Teach a verb</button>
+          <button type="submit" class="primary">Send ↑</button>
+        </div>
+      </form>
+      <small id="meta">Enter to send · Shift + Enter for a new line</small>
+    </footer>
+  </div>
+  <aside id="panel" hidden>
+    <div class="row"><b>Source history</b><button id="hide" aria-label="Close sources">×</button></div>
+    <p id="stats"></p>
+    <div id="records"></div>
+  </aside>
+</main>
+<dialog id="dialog">
+  <form id="editor">
+    <h2 id="title"></h2>
+    <p id="hint"></p>
+    <div id="fields"></div>
+    <div class="row"><button id="cancel" type="button">Cancel</button><button id="apply" class="primary">Save</button></div>
+  </form>
+</dialog>
+</body>
+</html>

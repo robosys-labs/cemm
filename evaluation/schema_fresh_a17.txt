@@ -1,0 +1,60 @@
+# Post-seal ordinary-prose panel. Authored only after a17_source.seal.json
+# froze the implementation at source SHA-256
+# 6367eb743fcce2b0b9840e649842fa6b6251d6bb083ed09e513b0a70e2072275.
+# No story, question, or answer below was used to change the implementation.
+
+Garden Board|causative host relational evidence and endpoint continuity|At dawn, Amara laid a board across a puddle. She stood on the board and held a basket. When the board tipped, Amara jumped off. Afterward she put the basket beside the fence.
+initial|Where was the board at dawn?|puddle/the puddle/across the puddle
+relation|Where did Amara stand?|board/the board/on the board
+patient|What did Amara hold?|basket/a basket/the basket
+cause|What made Amara jump off?|board tipped/the board tipped
+final|Where was the basket at the end?|fence/the fence/beside the fence
+
+Attic Lantern|perspective content nominal property and reality|Rosa believed the lantern was inside the blue trunk. The lantern was actually on the attic shelf. Rosa began dusting the trunk before lunch.
+belief|Where did Rosa believe the lantern was?|blue trunk/the blue trunk/inside the blue trunk
+reality|Where was the lantern actually?|attic shelf/the attic shelf/on the attic shelf
+aspect|Who began dusting the trunk?|Rosa
+content|What did Rosa begin dusting?|trunk/the trunk/blue trunk/the blue trunk
+time|When did Rosa begin dusting the trunk?|lunch/before lunch
+
+Bakery Route|recursive multi-qualifier path and inverse endpoints|Dayo carried a box from the harbor across the courtyard through a wooden doorway over a narrow bridge to the bakery. Later, Nkem took the box from the bakery to the school.
+origin|Where did Dayo carry the box from?|harbor/the harbor
+waypoint|Where did Dayo carry the box across?|courtyard/the courtyard
+waypoint|Where did Dayo carry the box through?|wooden doorway/a wooden doorway/doorway
+waypoint|Where did Dayo carry the box over?|over narrow bridge/narrow bridge/a narrow bridge/bridge
+final|Where was the box at the end?|school/the school
+
+Apple Basket|quantity continuity through holder container and return|A basket held twelve apples. Uma gave five apples from the basket to Deka. Deka put two of them in a bowl and returned the other three to Uma.
+initial|How many apples were in the basket at first?|12/twelve
+transfer|How many apples did Uma give Deka?|5/five
+container|How many apples did Deka put in the bowl?|2/two
+return|How many apples did Deka return to Uma?|3/three
+continuity|How many of those apples remained with Deka?|2/two
+
+Fair Treat|nominal complements definite description and beneficiary|At the fair, Teni bought a bottle of juice. Kola bought a sack of flour. The bottle of juice was a treat for Teni's cousin. Teni set the treat on a bench.
+nominal|Who bought a bottle of juice?|Teni
+nominal|Who bought a sack of flour?|Kola
+complement|What was in Teni's bottle?|juice
+beneficiary|Who was the treat for?|Teni's cousin/cousin
+final|Where was the treat at the end?|bench/a bench/on a bench
+
+Runner Order|coordinated ordinal description and collective path|Four runners waited by a track. Omi was first, Peni was second, Ralu was third, and Sefi was fourth. The first and third runners carried cones to the field.
+ordinal|Who was first?|Omi
+ordinal|Who was second?|Peni
+coordinate|Which runners were first and third?|Omi and Ralu/Ralu and Omi
+group|Who carried the cones?|Omi and Ralu/Ralu and Omi
+destination|Where did the first and third runners carry the cones?|field/the field
+
+Kite Repair|nested intention beneficiary aspect and result location|Zara wanted Beni to mend a kite for her brother. Beni began tying the torn kite. After he finished, Beni placed the kite on a chair.
+intention|Who wanted Beni to mend a kite?|Zara
+content|What did Zara want Beni to mend?|kite/a kite/the kite
+beneficiary|Who did Zara want Beni to mend the kite for?|brother/her brother
+aspect|What did Beni begin tying?|torn kite/the torn kite/kite/the kite
+final|Where was the kite at the end?|chair/a chair/on a chair
+
+Soft Wax|temporal result state aspect and causal inversion|Lami heated the wax until the wax became soft. Because the wax became soft, Lami stopped heating and began shaping it. Finally she placed it in a round tin.
+result|What did the wax become after Lami heated it?|soft
+cause|Why did Lami stop heating?|wax became soft/the wax became soft
+aspect|What did Lami begin shaping?|wax/the wax
+final|Where was the wax at the end?|round tin/a round tin/tin/the tin/in a round tin
+property|What shape was the tin?|round

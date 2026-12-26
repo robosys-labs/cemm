@@ -1,0 +1,58 @@
+# Authored only after evaluation/a12_source.seal.json froze the 1.5.0a12
+# semantic source. Learning is disabled and no answer feedback is supplied.
+
+Blue Mat|nested perspective intention aspect|Zola believed that Kene planned to make a blue mat for his aunt. Kene began making it on the veranda. Before dinner, he placed the mat inside a basket.
+perspective|Who believed that Kene planned to make a mat?|Zola
+goal|What did Kene plan to make?|blue mat/mat/a blue mat
+beneficiary|Who did Kene plan to make the mat for?|aunt/his aunt
+aspect|What did Kene begin making?|blue mat/mat/the mat
+result|Where was the mat at the end?|basket/a basket/inside a basket
+
+Camp Line|coordinated ordinal descriptions|Five children stood in a line outside the library. Imani was first, Jide was second, and Kora was third. The second child carried a red flag. The third child opened a tin.
+ordinal|Who was first?|Imani
+ordinal|Who was second?|Jide
+ordinal|Who was third?|Kora
+ordinal|What did the second child carry?|red flag/flag/a red flag
+ordinal|Who opened a tin?|Kora/the third child/third child
+
+Orange Basket|quantity continuity container transfer|A large basket held eighteen oranges. Naya removed six oranges from the basket and gave the basket to Obo. Obo added four oranges to it.
+quantity|How many oranges did the basket hold at first?|18/eighteen
+quantity|How many oranges did Naya remove?|6/six
+transfer|Who received the basket?|Obo
+quantity|How many oranges were in the basket at the end?|16/sixteen
+quantity|Who added four oranges to the basket?|Obo
+
+Hall Lantern|coordinated group ordered path|Tari, Ugo, and Vina carried a lantern from the shed across the courtyard through a narrow arch to the hall.
+group|Who carried the lantern?|Tari, Ugo, and Vina/Tari Ugo and Vina
+object|What did Tari, Ugo, and Vina carry?|lantern/a lantern
+origin|Where did they carry the lantern from?|shed/the shed
+waypoint|Where did they carry the lantern through?|arch/narrow arch/a narrow arch
+destination|Where did they carry the lantern to?|hall/the hall
+
+Thirsty Cat|group perspective and actual outcome|A cat crouched beside the fence. Boma thought it wanted fish. Celi and Dumi believed it wanted milk. In fact, the cat walked to a bowl of water.
+perspective|What did Boma think the cat wanted?|fish
+perspective|What did Celi and Dumi believe the cat wanted?|milk
+group|Who believed that the cat wanted milk?|Celi and Dumi
+actual|Where did the cat actually walk?|bowl of water/water bowl
+location|Where was the cat at first?|fence/beside the fence
+
+Painted Cloth|cause result state and later location|Because red paint spilled on the cloth, the cloth became red. Eno washed the cloth, so it became clean. She hung it beside the window.
+result|What became red?|cloth/the cloth
+cause|Why did the cloth become red?|red paint spilled on the cloth/paint spilled on the cloth
+object|What did Eno wash?|cloth/the cloth
+result|What did the cloth become after Eno washed it?|clean
+location|Where was the cloth at the end?|window/beside the window
+
+Dry Floor|nested goal cause and outcome|Rafi wanted to keep the rain out of the room. He closed the window because he wanted the floor to stay dry. Later the floor was dry.
+goal|What did Rafi want to keep out of the room?|rain/the rain
+object|What did Rafi close?|window/the window
+cause|Why did Rafi close the window?|he wanted the floor to stay dry/wanted the floor to stay dry/to keep the floor dry
+result|What was dry later?|floor/the floor
+truth|Did Rafi close the window?|yes/true
+
+School Box|two paths temporal sequence and negative state|On Monday Sani moved a wooden box from the shop to the house. On Tuesday he carried it from the house through the yard to the school. The box was heavy, but it was not broken.
+origin|Where did Sani move the box from?|shop/the shop
+destination|Where did Sani move the box to?|house/the house
+origin|Where did Sani carry the box from?|house/the house
+waypoint|Where did Sani carry the box through?|yard/the yard
+truth|Was the box broken?|no/false

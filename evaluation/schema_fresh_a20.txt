@@ -1,0 +1,60 @@
+# Post-seal ordinary-prose panel. Authored only after a20_source.seal.json
+# froze the implementation at source SHA-256
+# b4c1ae5b03739b2cdc44fb89c8cb049f72455302c16aead91770ec38478d77a7.
+# No story, question, or answer below was used to change the implementation.
+
+Red Cloth|fronted temporal aspect pronoun continuity and final container|Before breakfast, Tola measured a red cloth. At lunch, she stopped measuring and began cutting it. Later, Tola put the cloth inside a basket.
+actor|Who measured the red cloth?|Tola
+stopped|What did Tola stop measuring?|red cloth/a red cloth/cloth/the cloth
+aspect|What did Tola begin cutting?|red cloth/a red cloth/cloth/the cloth
+time|When did Tola begin cutting the cloth?|lunch/at lunch
+final|Where was the cloth at the end?|basket/a basket/inside a basket
+
+Breakfast Cook|time-like nominal contrast and explicit aspect boundaries|The breakfast cook began washing a blue cup after lunch. He stopped washing before dinner and placed the cup inside a cabinet.
+actor|Who began washing the blue cup?|breakfast cook/the breakfast cook/cook/the cook
+aspect|What did the breakfast cook begin washing?|blue cup/a blue cup/cup/the cup
+time|When did the breakfast cook begin washing the cup?|lunch/after lunch
+time|When did the breakfast cook stop washing the cup?|dinner/before dinner
+final|Where was the cup at the end?|cabinet/a cabinet/inside a cabinet
+
+Station Chest|recursive qualified path participial landmark and endpoint change|Amaka moved a chest from the hotel across a narrow yard through a locked gate over a stone bridge to the station. Later, Beni carried the chest from the station to the school.
+origin|Where did Amaka move the chest from?|hotel/the hotel
+waypoint|Where did Amaka move the chest across?|narrow yard/a narrow yard/yard/the yard
+waypoint|Where did Amaka move the chest through?|locked gate/a locked gate/gate/the gate
+waypoint|Where did Amaka move the chest over?|stone bridge/a stone bridge/over a stone bridge/bridge/the bridge
+final|Where was the chest at the end?|school/the school
+
+Wet Towel|causal event result state aspect reason and endpoint|Rain soaked a cotton towel, so the towel became wet. Because it became wet, Kira stopped folding the towel and began drying it. Later, she placed the towel on a chair.
+cause|Why did the towel become wet?|rain soaked a cotton towel/rain soaked the towel/rain soaked towel
+result|What did the towel become after rain soaked it?|wet
+cause|Why did Kira stop folding the towel?|towel became wet/the towel became wet/it became wet
+aspect|What did Kira begin drying?|cotton towel/a cotton towel/towel/the towel
+final|Where was the towel at the end?|chair/a chair/on a chair
+
+Honey Jar|nominal complement definite head beneficiary property and location|At the shop, Ada bought a large jar of honey. Boma bought a sack of rice. The jar of honey was a prize for Ada's niece. Ada stored the jar in a cupboard.
+nominal|Who bought a large jar of honey?|Ada
+complement|What was Ada's jar of?|honey
+beneficiary|Who was the prize for?|Ada's niece/niece
+property|What size was the jar?|large
+final|Where was the jar at the end?|cupboard/a cupboard/in a cupboard
+
+Orange Share|quantity continuity through transfer container and return|A basket contained nineteen oranges. Efe gave eleven oranges from the basket to Nosa. Nosa put six of them in a box and returned the other five to Efe.
+initial|How many oranges were in the basket at first?|19/nineteen
+transfer|How many oranges did Efe give Nosa?|11/eleven
+container|How many oranges did Nosa put in the box?|6/six
+return|How many oranges did Nosa return to Efe?|5/five
+continuity|How many of those oranges remained with Nosa?|6/six
+
+Seven Pupils|extended ordinal descriptions coordinated group and destination|Seven pupils stood in a line. Ayo was first, Beka was second, Cora was third, Deni was fourth, Ema was fifth, Fina was sixth, and Gora was seventh. The third and seventh pupils carried drums to the field.
+ordinal|Who was second?|Beka
+ordinal|Who was seventh?|Gora
+coordinate|Which pupils were third and seventh?|Cora and Gora/Gora and Cora
+group|Who carried the drums?|Cora and Gora/Gora and Cora
+destination|Where did the third and seventh pupils carry the drums?|field/the field
+
+Clinic Box|nested perspective intention fronted aspect boundary and result location|Emeka believed that Sola wanted to carry a green box to the clinic. At dinner, Sola began carrying it. Later, she placed the box beside a bench.
+perspective|Who believed that Sola wanted to carry a green box?|Emeka
+intention|What did Sola want to carry?|green box/a green box/box/the box
+destination|Where did Sola want to carry the box to?|clinic/the clinic
+time|When did Sola begin carrying the box?|dinner/at dinner
+final|Where was the box at the end?|bench/a bench/beside a bench

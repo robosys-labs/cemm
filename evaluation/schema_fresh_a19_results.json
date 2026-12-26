@@ -1,0 +1,1194 @@
+{
+  "version": "1.5.0a19",
+  "panel": "schema_fresh_a19.txt",
+  "panel_sha256": "23935f1daa8f53b662c36b06855dd3a3a9b43fa9687f247bab145d3e5b115bc9",
+  "summary": {
+    "pass": 38,
+    "miss": 1,
+    "wrong": 1
+  },
+  "complete": 7,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Morning Parcel",
+      "tags": [
+        "temporal",
+        "aspect",
+        "boundary",
+        "definite",
+        "compound",
+        "and",
+        "endpoint"
+      ],
+      "text": "Before breakfast, Fara wrapped a paper parcel. At breakfast, she stopped wrapping and began tying it. Later, Fara put the parcel inside a blue box and carried the box to the porch.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who wrapped the paper parcel?",
+          "keys": [
+            "Fara"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Fara",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Fara",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "stopped"
+          ],
+          "question": "What did Fara stop wrapping?",
+          "keys": [
+            "paper parcel",
+            "a paper parcel",
+            "parcel",
+            "the parcel"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "supported",
+            "value": "wrapping",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wrapping",
+                0.004051811255540829
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Fara begin tying?",
+          "keys": [
+            "paper parcel",
+            "a paper parcel",
+            "parcel",
+            "the parcel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "parcel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "parcel",
+                0.9954961480972891
+              ],
+              [
+                "tying it",
+                0.0016450588293060872
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Fara begin tying the parcel?",
+          "keys": [
+            "breakfast",
+            "at breakfast"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "begin"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the parcel at the end?",
+          "keys": [
+            "blue box",
+            "a blue box",
+            "inside a blue box",
+            "box",
+            "the box"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "blue box",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "box",
+                0.2
+              ],
+              [
+                "blue box",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Farm Route",
+      "tags": [
+        "recursive",
+        "path",
+        "participial",
+        "landmark",
+        "and",
+        "inverse",
+        "endpoints"
+      ],
+      "text": "Jide carried a drum from the school across a wet field through a covered gate over a wooden bridge to the farm. At noon, Ayo took the drum from the farm to the house.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Jide carry the drum from?",
+          "keys": [
+            "school",
+            "the school"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "school",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "school",
+                1.0
+              ],
+              [
+                "wet field",
+                0.5
+              ],
+              [
+                "farm",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Jide carry the drum across?",
+          "keys": [
+            "wet field",
+            "a wet field",
+            "field",
+            "the field"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "wet field",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wet field",
+                1.0
+              ],
+              [
+                "farm",
+                0.5
+              ],
+              [
+                "covered gate",
+                0.16666666666666666
+              ],
+              [
+                "over wooden bridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Jide carry the drum through?",
+          "keys": [
+            "covered gate",
+            "a covered gate",
+            "gate",
+            "the gate"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "covered gate",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "covered gate",
+                1.0
+              ],
+              [
+                "wet field",
+                0.5
+              ],
+              [
+                "farm",
+                0.5
+              ],
+              [
+                "over wooden bridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Jide carry the drum over?",
+          "keys": [
+            "wooden bridge",
+            "a wooden bridge",
+            "over a wooden bridge",
+            "bridge",
+            "the bridge"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "over wooden bridge",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "over wooden bridge",
+                1.0
+              ],
+              [
+                "wet field",
+                0.5
+              ],
+              [
+                "farm",
+                0.5
+              ],
+              [
+                "covered gate",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the drum at the end?",
+          "keys": [
+            "house",
+            "the house"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "house",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wet field",
+                0.2
+              ],
+              [
+                "house",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Warm Plate",
+      "tags": [
+        "causal",
+        "source",
+        "result",
+        "state",
+        "aspect",
+        "inversion",
+        "and",
+        "final",
+        "location"
+      ],
+      "text": "A hot lamp heated a metal plate, so the plate became warm. Because the plate became warm, Dara stopped heating it and began polishing it. Later, she placed the plate on a shelf.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the plate become warm?",
+          "keys": [
+            "hot lamp heated a metal plate",
+            "a hot lamp heated the metal plate",
+            "lamp heated plate"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "A hot lamp heated a metal plate",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "A hot lamp heated a metal plate",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What did the plate become after the lamp heated it?",
+          "keys": [
+            "warm"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "warm",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "warm",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did Dara stop heating the plate?",
+          "keys": [
+            "plate became warm",
+            "the plate became warm"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "the plate became warm",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "the plate became warm",
+                0.989851067444414
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Dara begin polishing?",
+          "keys": [
+            "metal plate",
+            "a metal plate",
+            "plate",
+            "the plate"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "plate",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "plate",
+                0.5932091352530412
+              ],
+              [
+                "lamp",
+                0.1977363784176804
+              ],
+              [
+                "polishing it",
+                0.0016468920563796684
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the plate at the end?",
+          "keys": [
+            "shelf",
+            "a shelf",
+            "on a shelf"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shelf",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shelf",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pear Basket",
+      "tags": [
+        "nominal",
+        "complement",
+        "unique",
+        "description",
+        "beneficiary",
+        "and",
+        "property"
+      ],
+      "text": "At the market, Nia bought a small basket of pears. Omi bought a bottle of juice. The basket of pears was a gift for Nia's aunt. Nia set the basket beside a chair.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who bought a small basket of pears?",
+          "keys": [
+            "Nia"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Nia",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Nia",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "complement"
+          ],
+          "question": "What was Nia's basket of?",
+          "keys": [
+            "pears"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "pears",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pears",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who was the gift for?",
+          "keys": [
+            "Nia's aunt",
+            "aunt"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "nia's aunt",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "nia's aunt",
+                0.01098694263059318
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "property"
+          ],
+          "question": "What size was the basket?",
+          "keys": [
+            "small"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "small",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "small",
+                1.0
+              ],
+              [
+                "gift",
+                0.00549347131529659
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the basket at the end?",
+          "keys": [
+            "chair",
+            "a chair",
+            "beside a chair"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside chair",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "market",
+                0.2
+              ],
+              [
+                "beside chair",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Marble Return",
+      "tags": [
+        "quantity",
+        "continuity",
+        "across",
+        "source",
+        "owner",
+        "container",
+        "and",
+        "return"
+      ],
+      "text": "A box held seventeen marbles. Leke handed nine marbles from the box to Sade. Sade put four of them in a bag and gave the other five back to Leke.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "How many marbles were in the box at first?",
+          "keys": [
+            "17",
+            "seventeen"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 17,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                17,
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "transfer"
+          ],
+          "question": "How many marbles did Leke hand to Sade?",
+          "keys": [
+            "9",
+            "nine"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 9,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                9,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "container"
+          ],
+          "question": "How many marbles did Sade put in the bag?",
+          "keys": [
+            "4",
+            "four"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 4,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                4,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "return"
+          ],
+          "question": "How many marbles did Sade give back to Leke?",
+          "keys": [
+            "5",
+            "five"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 5,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                5,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "continuity"
+          ],
+          "question": "How many of those marbles remained with Sade?",
+          "keys": [
+            "4",
+            "four"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 4,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                4,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pupil Row",
+      "tags": [
+        "coordinated",
+        "ordinal",
+        "descriptions",
+        "and",
+        "collective",
+        "execution"
+      ],
+      "text": "Six pupils stood in a row. Aro was first, Bina was second, Cedi was third, Duma was fourth, Eni was fifth, and Fola was sixth. The second and sixth pupils carried books to the library.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Aro"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Aro",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Aro",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was sixth?",
+          "keys": [
+            "Fola"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Fola",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Fola",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "coordinate"
+          ],
+          "question": "Which pupils were second and sixth?",
+          "keys": [
+            "Bina and Fola",
+            "Fola and Bina"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Bina and Fola",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Bina and Fola",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the books?",
+          "keys": [
+            "Bina and Fola",
+            "Fola and Bina"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Fola and Bina",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Fola and Bina",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did the second and sixth pupils carry the books?",
+          "keys": [
+            "library",
+            "the library"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "library",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "library",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Puppy Opinions",
+      "tags": [
+        "coordinated",
+        "group",
+        "perspective",
+        "and",
+        "actual",
+        "outcome"
+      ],
+      "text": "A puppy waited beside a gate. Ravi believed it wanted milk, while Bisi and Cora believed it wanted bread. The puppy actually drank milk near the gate.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "single"
+          ],
+          "question": "What did Ravi believe the puppy wanted?",
+          "keys": [
+            "milk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "milk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "milk",
+                0.9974040900882422
+              ],
+              [
+                "it and wanted bread",
+                0.0012361587796610805
+              ],
+              [
+                "it and wanted milk",
+                4.1197450811918346e-05
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "What did Bisi and Cora believe the puppy wanted?",
+          "keys": [
+            "bread"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bread",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bread",
+                0.9974040900882422
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "believers"
+          ],
+          "question": "Who believed the puppy wanted bread?",
+          "keys": [
+            "Bisi and Cora",
+            "Cora and Bisi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Bisi and Cora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Bisi and Cora",
+                0.9974040900882422
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "actual"
+          ],
+          "question": "What did the puppy actually drink?",
+          "keys": [
+            "milk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "milk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "milk",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did the puppy drink the milk?",
+          "keys": [
+            "gate",
+            "the gate",
+            "near the gate"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "near gate",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "near gate",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Office Bag",
+      "tags": [
+        "nested",
+        "perspective",
+        "intention",
+        "aspect",
+        "time",
+        "and",
+        "result",
+        "location"
+      ],
+      "text": "Zara believed that Oko wanted to carry a red bag to the office. Oko began carrying it after lunch. Later, he placed the bag under a desk.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "Who believed that Oko wanted to carry a red bag?",
+          "keys": [
+            "Zara"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Zara",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Zara",
+                0.9933398283938175
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "What did Oko want to carry?",
+          "keys": [
+            "red bag",
+            "a red bag",
+            "bag",
+            "the bag"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bag",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bag",
+                0.9955549422957729
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Oko want to carry the bag to?",
+          "keys": [
+            "office",
+            "the office"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "office",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "office",
+                0.9955549422957729
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Oko begin carrying the bag?",
+          "keys": [
+            "lunch",
+            "after lunch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "after lunch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "after lunch",
+                0.9969451686028271
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the bag at the end?",
+          "keys": [
+            "desk",
+            "a desk",
+            "under a desk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "under desk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under desk",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

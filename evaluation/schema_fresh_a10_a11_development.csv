@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Lantern Plan,True,perspective,Who believed that Amina wanted to paint a lantern?,Chidi,pass,supported,Chidi,native,[],"[['Chidi', 1.0]]",True
+Lantern Plan,True,intention,What did Amina want to paint?,yellow lantern/lantern/a yellow lantern,pass,supported,lantern,native,[],"[['lantern', 1.0]]",True
+Lantern Plan,True,beneficiary,Who did Amina want to paint the lantern for?,mother/her mother,pass,supported,mother,native,[],"[['mother', 1.0]]",True
+Lantern Plan,True,aspect,What did Amina begin painting?,yellow lantern/lantern/the lantern,pass,supported,lantern,native,[],"[['lantern', 1.0]]",True
+Lantern Plan,True,result,Where was the lantern at the end?,table/on the table,pass,supported,table,native,[],"[['table', 1.0]]",True
+Garden Queue,True,ordinal,Who was first?,Efe,pass,supported,Efe,native,[],"[['Efe', 0.9975105732948173]]",True
+Garden Queue,True,ordinal,Who was second?,Zain,pass,supported,Zain,native,[],"[['Zain', 0.9975105732948173]]",True
+Garden Queue,True,ordinal,Who was third?,Udo,pass,supported,Udo,native,[],"[['Udo', 0.9975105732948173]]",True
+Garden Queue,True,ordinal,What did the third child open?,gate/the gate,pass,supported,gate,native,[],"[['gate', 0.9975105732948173]]",True
+Garden Queue,True,ordinal,Who carried the red bucket?,Efe/the first child/first child,pass,supported,Efe,native,[],"[['Efe', 1.0]]",True
+Apple Pail,True,quantity,How many apples did the pail hold at first?,12/twelve,pass,supported,12,native,[],"[[12, 0.3333333333333333]]",True
+Apple Pail,True,quantity,How many apples did Nkem take?,4/four,pass,supported,4,native,[],"[[4, 1.0]]",True
+Apple Pail,True,holder,Who received the pail?,Obi,pass,supported,Obi,native,[],"[['Obi', 1.0]]",True
+Apple Pail,True,quantity,How many apples did Obi add?,2/two,pass,supported,2,native,[],"[[2, 1.0]]",True
+Apple Pail,True,result,How many apples were in the pail at the end?,10/ten,pass,supported,10,native,[],"[[10, 1.0]]",True
+Museum Route,True,origin,Where did Kunle walk from?,school/the school,pass,supported,school,native,[],"[['school', 1.0]]",True
+Museum Route,True,waypoint,Where did Kunle walk through?,park/a park/the park,pass,supported,park,native,[],"[['park', 1.0]]",True
+Museum Route,True,destination,Where did Kunle walk to?,museum/the museum,pass,supported,museum,native,[],"[['museum', 1.0]]",True
+Museum Route,True,location,Where did Kunle stop?,pond/beside a pond,pass,supported,beside pond,native,[],"[['beside pond', 1.0]]",True
+Museum Route,True,identity,Who did Kunle meet?,Sade,pass,supported,Sade,native,[],"[['Sade', 1.0]]",True
+Two Accounts,True,group,What did Halima and her brother watch?,dog/a dog,pass,supported,dog,native,[],"[['dog', 1.0]]",True
+Two Accounts,True,perspective,What did Halima believe the dog wanted?,water,pass,supported,water,native,[],"[['water', 0.7417036809897202]]",True
+Two Accounts,True,perspective,What did her brother believe the dog wanted?,food,pass,supported,food,native,[],"[['food', 0.5933629447917761]]",True
+Two Accounts,True,object,What did the dog drink?,water,pass,supported,water,native,[],"[['water', 1.0]]",True
+Two Accounts,True,perspective,Who believed the dog wanted water?,Halima,pass,supported,Halima,native,[],"[['Halima', 0.7417036809897202]]",True
+Wet Rug,True,cause,What pushed the window open?,strong wind/wind/a strong wind,pass,supported,wind,native,[],"[['wind', 1.0]]",True
+Wet Rug,True,cause,Why did the rug become wet?,rain came through the window/because rain came through the window,pass,supported,rain came through the window,native,[],"[['rain came through the window', 1.0]]",True
+Wet Rug,True,result,What became wet?,rug/the rug,pass,supported,rug,native,[],"[['rug', 1.0]]",True
+Wet Rug,True,location,Where did Dami move the rug?,fire/beside the fire,pass,supported,beside fire,native,[],"[['beside fire', 1.0]]",True
+Wet Rug,True,result,What became dry?,rug/the rug,pass,supported,rug,native,[],"[['rug', 1.0]]",True
+Blue Key,True,containment,Where did Tola put the key?,box/wooden box/inside a wooden box,pass,supported,box,native,[],"[['box', 1.0]]",True
+Blue Key,True,identity,Who moved the box?,father/her father,pass,supported,father,native,[],"[['father', 1.0]]",True
+Blue Key,True,origin,Where did her father move the box from?,desk/the desk,pass,supported,desk,native,[],"[['desk', 1.0]]",True
+Blue Key,True,destination,Where did her father move the box to?,shelf/the shelf,pass,supported,shelf,native,[],"[['shelf', 1.0]]",True
+Blue Key,True,result,Where was the key at the end?,cup/a cup/under a cup,pass,supported,under cup,native,[],"[['under cup', 0.5]]",True
+River Team,True,group,Who walked to the river?,"Ravi Meena Jo/Ravi and Meena and Jo/Ravi, Meena, and Jo",pass,supported,ravi and meena and jo,native,[],"[['ravi and meena and jo', 1.0]]",True
+River Team,True,group,What did Ravi and Meena carry?,basket/a basket,pass,supported,basket,native,[],"[['basket', 1.0]]",True
+River Team,True,object,What did Jo carry?,rope/a rope,pass,supported,rope,native,[],"[['rope', 1.0]]",True
+River Team,True,destination,Where did they walk?,river/the river,pass,supported,river,native,[],"[['river', 1.0]]",True
+River Team,True,location,Where did they rest?,tree/a tree/under a tree,pass,supported,under tree,native,[],"[['under tree', 1.0]]",True

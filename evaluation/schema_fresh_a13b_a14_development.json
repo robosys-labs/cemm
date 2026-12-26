@@ -1,0 +1,1130 @@
+{
+  "version": "1.5.0a14",
+  "panel": "schema_fresh_a13b.txt",
+  "panel_sha256": "ed345e1889f1265662c052088da42e7fe8da107314d683bfbf0345fe37da8288",
+  "summary": {
+    "pass": 40,
+    "miss": 0,
+    "wrong": 0
+  },
+  "complete": 8,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Harbor Barrel",
+      "tags": [
+        "recursive",
+        "path",
+        "transfer",
+        "and",
+        "final",
+        "location"
+      ],
+      "text": "Jaro rolled a barrel from the warehouse across the yard through an iron arch to the boat. Nila took the barrel from him. She placed it beside a rope.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Jaro roll the barrel from?",
+          "keys": [
+            "warehouse",
+            "the warehouse"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "warehouse",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "warehouse",
+                1.0
+              ],
+              [
+                "yard",
+                0.5
+              ],
+              [
+                "boat",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Jaro roll the barrel across?",
+          "keys": [
+            "yard",
+            "the yard"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "yard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "yard",
+                1.0
+              ],
+              [
+                "boat",
+                0.5
+              ],
+              [
+                "iron arch",
+                0.25
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Jaro roll the barrel through?",
+          "keys": [
+            "iron arch",
+            "arch",
+            "an iron arch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "iron arch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "iron arch",
+                1.0
+              ],
+              [
+                "yard",
+                0.5
+              ],
+              [
+                "boat",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Jaro roll the barrel to?",
+          "keys": [
+            "boat",
+            "the boat"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "boat",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "boat",
+                1.0
+              ],
+              [
+                "yard",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the barrel at the end?",
+          "keys": [
+            "rope",
+            "beside a rope",
+            "beside the rope"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside rope",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside rope",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Apple Box",
+      "tags": [
+        "cardinal",
+        "restriction",
+        "and",
+        "inventory",
+        "history"
+      ],
+      "text": "A box contained eight apples. Simi took two apples from it. Kalu later put three apples into the box.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "How many apples were in the box at first?",
+          "keys": [
+            "8",
+            "eight"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 8,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                8,
+                0.3333333333333333
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "amount"
+          ],
+          "question": "Who took two apples from the box?",
+          "keys": [
+            "Simi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Simi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Simi",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "amount"
+          ],
+          "question": "Who put three apples into the box?",
+          "keys": [
+            "Kalu"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kalu",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kalu",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Kalu put into the box?",
+          "keys": [
+            "apples"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "apples",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "apples",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "How many apples were in the box at the end?",
+          "keys": [
+            "9",
+            "nine"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 9,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                9,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Blue Towel",
+      "tags": [
+        "fronted",
+        "cause",
+        "transition",
+        "boundary",
+        "and",
+        "outcome"
+      ],
+      "text": "Because blue ink leaked onto a towel, the towel became blue. Reni scrubbed the towel, so it became clean. She laid it on the rail.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the towel become blue?",
+          "keys": [
+            "blue ink leaked onto a towel",
+            "blue ink leaked onto the towel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "blue ink leaked onto a towel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "blue ink leaked onto a towel",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What became blue?",
+          "keys": [
+            "towel",
+            "the towel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "towel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "towel",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who scrubbed the towel?",
+          "keys": [
+            "Reni"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Reni",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Reni",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "boundary"
+          ],
+          "question": "What did the towel become after Reni scrubbed it?",
+          "keys": [
+            "clean"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "clean",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "clean",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did Reni lay the towel?",
+          "keys": [
+            "rail",
+            "the rail",
+            "on the rail"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "rail",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "rail",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sleepy Dog",
+      "tags": [
+        "bounded",
+        "initial",
+        "location",
+        "nominal",
+        "endpoint",
+        "and",
+        "denial"
+      ],
+      "text": "A dog sat beside the wall. Later it ran to a pail of water. The pail was metal, but it was not empty.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "Where was the dog at first?",
+          "keys": [
+            "wall",
+            "beside the wall"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "wall",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "wall",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did the dog run?",
+          "keys": [
+            "pail of water",
+            "a pail of water"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "pail of water",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pail of water",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "later"
+          ],
+          "question": "Where was the dog later?",
+          "keys": [
+            "pail",
+            "pail of water",
+            "a pail of water"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "pail",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pail",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "attribute"
+          ],
+          "question": "Was the pail metal?",
+          "keys": [
+            "yes",
+            "true"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": true,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pail",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "negative"
+          ],
+          "question": "Was the pail empty?",
+          "keys": [
+            "no",
+            "false"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "contradicted",
+            "value": false,
+            "route": "native",
+            "missing": [],
+            "probabilities": [],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Tea And Cocoa",
+      "tags": [
+        "nominal",
+        "dependent",
+        "discrimination",
+        "and",
+        "later",
+        "owner",
+        "state"
+      ],
+      "text": "Zara lifted a cup of tea. Muna lifted a cup of cocoa. Zara later set her cup on the counter.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who lifted a cup of tea?",
+          "keys": [
+            "Zara"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Zara",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Zara",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who lifted a cup of cocoa?",
+          "keys": [
+            "Muna"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Muna",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Muna",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Zara lift?",
+          "keys": [
+            "cup of tea",
+            "a cup of tea"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cup of tea",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cup of tea",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Muna lift?",
+          "keys": [
+            "cup of cocoa",
+            "a cup of cocoa"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cup of cocoa",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cup of cocoa",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was Zara's cup at the end?",
+          "keys": [
+            "counter",
+            "the counter",
+            "on the counter"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "counter",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "counter",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hiker Camp",
+      "tags": [
+        "ordinal",
+        "identities",
+        "coordinated",
+        "actor",
+        "and",
+        "qualified",
+        "path"
+      ],
+      "text": "Three hikers waited by the road. Yemi was first, Gora was second, and Pako was third. Gora and Pako carried a tent across the meadow through a cave to the camp.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Yemi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Yemi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Yemi",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was second?",
+          "keys": [
+            "Gora"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Gora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Gora",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the tent?",
+          "keys": [
+            "Gora and Pako"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Gora and Pako",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Gora and Pako",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Gora and Pako carry the tent through?",
+          "keys": [
+            "cave",
+            "a cave",
+            "the cave"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cave",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cave",
+                1.0
+              ],
+              [
+                "meadow",
+                0.35
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Gora and Pako carry the tent to?",
+          "keys": [
+            "camp",
+            "the camp"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "camp",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "camp",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Dry Coat",
+      "tags": [
+        "before",
+        "and",
+        "after",
+        "state",
+        "execution"
+      ],
+      "text": "The coat was wet. Pius dried the coat. The coat became dry. Later he hung it on a hook.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "after"
+          ],
+          "question": "Was the coat dry after Pius dried it?",
+          "keys": [
+            "yes",
+            "true"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": true,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "coat",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "after"
+          ],
+          "question": "Was the coat wet after Pius dried it?",
+          "keys": [
+            "no",
+            "false"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "contradicted",
+            "value": false,
+            "route": "native",
+            "missing": [],
+            "probabilities": [],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "before"
+          ],
+          "question": "Was the coat wet before Pius dried it?",
+          "keys": [
+            "yes",
+            "true"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": true,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "coat",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who dried the coat?",
+          "keys": [
+            "Pius"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Pius",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Pius",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the coat at the end?",
+          "keys": [
+            "hook",
+            "a hook",
+            "on a hook"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "hook",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "hook",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Stopped Trunk",
+      "tags": [
+        "path",
+        "causal",
+        "inversion",
+        "and",
+        "later",
+        "result"
+      ],
+      "text": "A porter dragged a trunk from the station across the square through a side door to the hotel. Because a strap caught on the rail, the trunk stopped near the fountain. Ema pulled the strap, so it became loose.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did the porter drag the trunk from?",
+          "keys": [
+            "station",
+            "the station"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "station",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "station",
+                1.0
+              ],
+              [
+                "side door",
+                0.5
+              ],
+              [
+                "hotel",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did the porter drag the trunk through?",
+          "keys": [
+            "side door",
+            "a side door",
+            "door"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "side door",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "side door",
+                1.0
+              ],
+              [
+                "hotel",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did the porter drag the trunk to?",
+          "keys": [
+            "hotel",
+            "the hotel"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "hotel",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "hotel",
+                1.0
+              ],
+              [
+                "side door",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the trunk stop?",
+          "keys": [
+            "a strap caught on the rail",
+            "strap caught on the rail"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "a strap caught on the rail",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "a strap caught on the rail",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "boundary"
+          ],
+          "question": "What did the strap become after Ema pulled it?",
+          "keys": [
+            "loose"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "loose",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "loose",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

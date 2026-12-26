@@ -1,0 +1,13 @@
+{
+  "version": "1.5.0a17",
+  "sealed_at": "2026-12-23",
+  "source_sha256": "6367eb743fcce2b0b9840e649842fa6b6251d6bb083ed09e513b0a70e2072275",
+  "source_seal": "a17_source.seal.json",
+  "panel": "schema_fresh_a17.txt",
+  "panel_sha256": "90d987bef0117fa473a0d65216d49b78b178f7aa3c050c160e803ce3f64ac7f2",
+  "stories": 8,
+  "questions": 40,
+  "learning": false,
+  "authorship": "Authored after the source seal and before first execution.",
+  "policy": "No source, curriculum, test, story, question, or answer changes after first execution."
+}

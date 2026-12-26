@@ -1,0 +1,48 @@
+{
+  "version": "1.5.0a16",
+  "sealed_at": "2026-12-23",
+  "status": "final",
+  "source_sha256": "5c84a6b83eb0d4af80d7bf9cbb413b9a963c6f24f6d0a8180a50ce83cf7620d7",
+  "source_hash_method": "sha256 of path-sorted per-file sha256sum lines with trailing newline",
+  "source_scope": "cemm_sapiens/**/*.py, adaptive/**/*.py, cemm_core/**/*.py, curricula/*.json, pyproject.toml",
+  "source_files": 96,
+  "python_files": 79,
+  "curriculum_files": 16,
+  "metadata_files": 1,
+  "verification_summary_sha256": "87343f75e23905ef3076fda0e1bfb7cdce0963b1539aeaf021e8d9002f1b3f7f",
+  "verification_summary_hash_method": "sha256 of canonical compact sorted-key JSON",
+  "verification": {
+    "checks": {"passed": 189, "total": 189},
+    "acceptance": {"passed": 58, "total": 58},
+    "tests": {"passed": 232, "total": 232},
+    "combined": {"passed": 479, "total": 479}
+  },
+  "development_replay": {
+    "panel": "schema_fresh_a15.txt",
+    "panel_sha256": "b9ed09df8881d8d80db299918fa09d2a15a355b4059f9e5d8e8ce32ec7b2e39d",
+    "result_sha256": "6f54051f37be1362cb9440dd6c46b421f63cb79a4b5b0712ad7453df6e8f2929",
+    "pass": 40,
+    "questions": 40,
+    "complete_stories": 8,
+    "stories": 8
+  },
+  "prior_unseen_replay": {
+    "panel": "schema_fresh_a14.txt",
+    "panel_sha256": "c14fa9bd4f84575f888a86eba1430e1d40f4ae25c4ccce0bad5454e7a471e483",
+    "result_sha256": "a832644f07804cf1c019837888f9ccff2c23c0f0a448b6dcded336c0f31ea021",
+    "pass": 40,
+    "questions": 40,
+    "complete_stories": 8,
+    "stories": 8
+  },
+  "sealed_diagnostic": {
+    "panel": "age5_general_comprehension_v1.json",
+    "panel_sha256": "d62aa72f2e6857784a2a4f03544e9f5e7662691889d9778dddd1dfc3db4bef8d",
+    "result_sha256": "6f41492aa87d9d8a401fb8fcd924327261ee68a42ad915047583999cece8ada3",
+    "pass": 100,
+    "questions": 100,
+    "baseline_a15_pass": 98,
+    "improvement": 2
+  },
+  "policy": "No semantic source, curriculum, or test changes after a16 fresh-panel authorship or execution."
+}

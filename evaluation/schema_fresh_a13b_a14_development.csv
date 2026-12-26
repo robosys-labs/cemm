@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Harbor Barrel,True,origin,Where did Jaro roll the barrel from?,warehouse/the warehouse,pass,supported,warehouse,native,[],"[['warehouse', 1.0], ['yard', 0.5], ['boat', 0.5]]",True
+Harbor Barrel,True,waypoint,Where did Jaro roll the barrel across?,yard/the yard,pass,supported,yard,native,[],"[['yard', 1.0], ['boat', 0.5], ['iron arch', 0.25]]",True
+Harbor Barrel,True,waypoint,Where did Jaro roll the barrel through?,iron arch/arch/an iron arch,pass,supported,iron arch,native,[],"[['iron arch', 1.0], ['yard', 0.5], ['boat', 0.5]]",True
+Harbor Barrel,True,destination,Where did Jaro roll the barrel to?,boat/the boat,pass,supported,boat,native,[],"[['boat', 1.0], ['yard', 0.5]]",True
+Harbor Barrel,True,location,Where was the barrel at the end?,rope/beside a rope/beside the rope,pass,supported,beside rope,native,[],"[['beside rope', 0.5]]",True
+Apple Box,True,initial,How many apples were in the box at first?,8/eight,pass,supported,8,native,[],"[[8, 0.3333333333333333]]",True
+Apple Box,True,amount,Who took two apples from the box?,Simi,pass,supported,Simi,native,[],"[['Simi', 1.0]]",True
+Apple Box,True,amount,Who put three apples into the box?,Kalu,pass,supported,Kalu,native,[],"[['Kalu', 1.0]]",True
+Apple Box,True,object,What did Kalu put into the box?,apples,pass,supported,apples,native,[],"[['apples', 1.0]]",True
+Apple Box,True,result,How many apples were in the box at the end?,9/nine,pass,supported,9,native,[],"[[9, 1.0]]",True
+Blue Towel,True,cause,Why did the towel become blue?,blue ink leaked onto a towel/blue ink leaked onto the towel,pass,supported,blue ink leaked onto a towel,native,[],"[['blue ink leaked onto a towel', 1.0]]",True
+Blue Towel,True,result,What became blue?,towel/the towel,pass,supported,towel,native,[],"[['towel', 1.0]]",True
+Blue Towel,True,actor,Who scrubbed the towel?,Reni,pass,supported,Reni,native,[],"[['Reni', 1.0]]",True
+Blue Towel,True,boundary,What did the towel become after Reni scrubbed it?,clean,pass,supported,clean,native,[],"[['clean', 1.0]]",True
+Blue Towel,True,location,Where did Reni lay the towel?,rail/the rail/on the rail,pass,supported,rail,native,[],"[['rail', 1.0]]",True
+Sleepy Dog,True,initial,Where was the dog at first?,wall/beside the wall,pass,supported,wall,native,[],"[['wall', 0.5]]",True
+Sleepy Dog,True,destination,Where did the dog run?,pail of water/a pail of water,pass,supported,pail of water,native,[],"[['pail of water', 1.0]]",True
+Sleepy Dog,True,later,Where was the dog later?,pail/pail of water/a pail of water,pass,supported,pail,native,[],"[['pail', 0.5]]",True
+Sleepy Dog,True,attribute,Was the pail metal?,yes/true,pass,supported,True,native,[],"[['pail', 1.0]]",True
+Sleepy Dog,True,negative,Was the pail empty?,no/false,pass,contradicted,False,native,[],[],True
+Tea And Cocoa,True,nominal,Who lifted a cup of tea?,Zara,pass,supported,Zara,native,[],"[['Zara', 1.0]]",True
+Tea And Cocoa,True,nominal,Who lifted a cup of cocoa?,Muna,pass,supported,Muna,native,[],"[['Muna', 1.0]]",True
+Tea And Cocoa,True,object,What did Zara lift?,cup of tea/a cup of tea,pass,supported,cup of tea,native,[],"[['cup of tea', 1.0]]",True
+Tea And Cocoa,True,object,What did Muna lift?,cup of cocoa/a cup of cocoa,pass,supported,cup of cocoa,native,[],"[['cup of cocoa', 1.0]]",True
+Tea And Cocoa,True,location,Where was Zara's cup at the end?,counter/the counter/on the counter,pass,supported,counter,native,[],"[['counter', 0.5]]",True
+Hiker Camp,True,ordinal,Who was first?,Yemi,pass,supported,Yemi,native,[],"[['Yemi', 0.9975105732948173]]",True
+Hiker Camp,True,ordinal,Who was second?,Gora,pass,supported,Gora,native,[],"[['Gora', 0.9975105732948173]]",True
+Hiker Camp,True,group,Who carried the tent?,Gora and Pako,pass,supported,Gora and Pako,native,[],"[['Gora and Pako', 1.0]]",True
+Hiker Camp,True,waypoint,Where did Gora and Pako carry the tent through?,cave/a cave/the cave,pass,supported,cave,native,[],"[['cave', 1.0], ['meadow', 0.35]]",True
+Hiker Camp,True,destination,Where did Gora and Pako carry the tent to?,camp/the camp,pass,supported,camp,native,[],"[['camp', 1.0]]",True
+Dry Coat,True,after,Was the coat dry after Pius dried it?,yes/true,pass,supported,True,native,[],"[['coat', 1.0]]",True
+Dry Coat,True,after,Was the coat wet after Pius dried it?,no/false,pass,contradicted,False,native,[],[],True
+Dry Coat,True,before,Was the coat wet before Pius dried it?,yes/true,pass,supported,True,native,[],"[['coat', 1.0]]",True
+Dry Coat,True,actor,Who dried the coat?,Pius,pass,supported,Pius,native,[],"[['Pius', 1.0]]",True
+Dry Coat,True,location,Where was the coat at the end?,hook/a hook/on a hook,pass,supported,hook,native,[],"[['hook', 1.0]]",True
+Stopped Trunk,True,origin,Where did the porter drag the trunk from?,station/the station,pass,supported,station,native,[],"[['station', 1.0], ['side door', 0.5], ['hotel', 0.5]]",True
+Stopped Trunk,True,waypoint,Where did the porter drag the trunk through?,side door/a side door/door,pass,supported,side door,native,[],"[['side door', 1.0], ['hotel', 0.5]]",True
+Stopped Trunk,True,destination,Where did the porter drag the trunk to?,hotel/the hotel,pass,supported,hotel,native,[],"[['hotel', 1.0], ['side door', 0.5]]",True
+Stopped Trunk,True,cause,Why did the trunk stop?,a strap caught on the rail/strap caught on the rail,pass,supported,a strap caught on the rail,native,[],"[['a strap caught on the rail', 1.0]]",True
+Stopped Trunk,True,boundary,What did the strap become after Ema pulled it?,loose,pass,supported,loose,native,[],"[['loose', 1.0]]",True

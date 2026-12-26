@@ -1,0 +1,41 @@
+story,complete,group,question,expected,grade,status,value,route,missing,probabilities,verified
+Attic Box,True,identity,Who found the box?,Imani,pass,supported,Imani,native,[],"[['Imani', 1.0]]",True
+Attic Box,True,location,Where did Imani find the box?,attic/in the attic,pass,supported,attic,native,[],"[['attic', 1.0]]",True
+Attic Box,True,attribute,What color was the lid?,blue,pass,hypothesis,blue,native,[],"[['blue', 7.434533010978901e-05]]",False
+Attic Box,True,attribute,What was dusty?,box/wooden box,pass,hypothesis,box,native,[],"[['box', 0.5016974176248399], ['lid', 0.4983025823751601]]",False
+Attic Box,True,result,What became clean?,lid/the lid,pass,supported,lid,native,[],"[['lid', 1.0]]",True
+Overflow,False,cause,Why did water cover the path?,the ditch overflowed/ditch overflowed/because the ditch overflowed,pass,supported,ditch overflowed,native,[],"[['ditch overflowed', 1.0]]",True
+Overflow,False,cause,What filled the ditch?,heavy rain/rain,pass,supported,rain,native,[],"[['rain', 1.0]]",True
+Overflow,False,location,Where was the ditch?,beside the road/road,miss,unknown,,native,['no supported binding'],[],False
+Overflow,False,object,What did Niko carry?,bicycle/his bicycle,pass,supported,bicycle,native,[],"[['bicycle', 1.0]]",True
+Overflow,False,result,What became wet?,shoes/his shoes,pass,supported,shoes,native,[],"[['shoes', 1.0]]",True
+Bread Plan,True,intention,What did Zara want to bake?,bread,pass,supported,bread,native,[],"[['bread', 0.995060867552005]]",True
+Bread Plan,True,intention,Who did Zara want to bake bread for?,aunt/her aunt,pass,supported,aunt,native,[],"[['aunt', 0.995060867552005]]",True
+Bread Plan,True,object,What did Zara put in the bowl?,flour,pass,supported,flour,native,[],"[['flour', 1.0]]",True
+Bread Plan,True,location,Where was the yeast?,shelf/on the shelf,pass,supported,shelf,native,[],"[['shelf', 1.0]]",True
+Bread Plan,True,activity,What did Zara begin mixing?,flour/the flour,pass,supported,flour,native,[],"[['flour', 0.995060867552005]]",True
+Two Views,True,group,Who walked with Ruth?,Malik,pass,supported,Malik,native,[],"[['Malik', 1.0]]",True
+Two Views,True,group,What did Ruth and Malik see?,duck/a duck,pass,supported,duck,native,[],"[['duck', 1.0]]",True
+Two Views,True,perspective,What did Ruth think the duck was doing?,sleeping,pass,supported,sleeping,native,[],"[['sleeping', 0.995060867552005]]",True
+Two Views,True,perspective,What did Malik believe the duck was doing?,looking for food,pass,supported,looking for food,native,[],"[['looking for food', 0.995060867552005]]",True
+Two Views,True,path,Where did the duck fly?,across the pond/pond,pass,supported,pond,native,[],"[['pond', 1.0]]",True
+Market Walk,True,origin,Where did Arun leave?,library/the library,pass,supported,library,native,[],"[['library', 1.0]]",True
+Market Walk,True,waypoint,Where did Arun walk through?,market/the market,pass,supported,market,native,[],"[['market', 1.0]]",True
+Market Walk,True,destination,Where did Arun walk to?,station/the station,pass,supported,station,native,[],"[['station', 1.0]]",True
+Market Walk,True,waypoint,Where did Arun stop?,beside a fountain/fountain,pass,supported,beside fountain,native,[],"[['beside fountain', 1.0]]",True
+Market Walk,True,identity,Who did Arun meet?,Lena,pass,supported,Lena,native,[],"[['Lena', 1.0]]",True
+Orange Basket,True,quantity,How many oranges did Mina have at first?,9/nine,pass,supported,9,native,[],"[[9, 0.25]]",True
+Orange Basket,True,quantity,How many oranges did Mina give away?,3/three,pass,supported,3,native,[],"[[3, 1.0]]",True
+Orange Basket,True,quantity,How many oranges did Mina use for juice?,2/two,pass,supported,2,native,[],"[[2, 1.0]]",True
+Orange Basket,True,quantity,How many oranges did her son add?,1/one,pass,supported,1,native,[],"[[1, 1.0]]",True
+Orange Basket,True,result,How many oranges were in the basket after he added one?,5/five,pass,supported,5,native,[],"[[5, 1.0]]",True
+At the Sink,True,ordinal,Who was first?,Kofi,pass,supported,Kofi,native,[],"[['Kofi', 0.9975105732948173]]",True
+At the Sink,True,ordinal,Who was second?,Lila,pass,supported,Lila,native,[],"[['Lila', 0.9975105732948173]]",True
+At the Sink,True,ordinal,Who was third?,Sani,pass,supported,Sani,native,[],"[['Sani', 0.9975105732948173]]",True
+At the Sink,True,ordinal,What did the second child wash?,red cup/cup/a red cup,pass,supported,red cup,native,[],"[['red cup', 1.0]]",True
+At the Sink,True,ordinal,Who carried a plate to the table?,Kofi/the first child/first child,pass,supported,Kofi,native,[],"[['Kofi', 1.0]]",True
+Silver Coin,True,containment,Where did Eva put the coin?,jar/inside a jar/in the jar,pass,supported,jar,native,[],"[['jar', 1.0]]",True
+Silver Coin,True,identity,Who moved the jar?,brother/her brother,pass,supported,brother,native,[],"[['brother', 1.0]]",True
+Silver Coin,True,origin,Where did her brother move the jar from?,desk/the desk,pass,supported,desk,native,[],"[['desk', 1.0]]",True
+Silver Coin,True,destination,Where did her brother move the jar to?,cupboard/the cupboard,pass,supported,cupboard,native,[],"[['cupboard', 1.0]]",True
+Silver Coin,True,result,Where was the coin at the end?,under a book/book,pass,supported,under book,native,[],"[['under book', 0.5]]",True

@@ -1,0 +1,58 @@
+# Authored only after the 1.5.0a11 semantic source was frozen. Learning is
+# disabled and no answer feedback is supplied to the reader.
+
+Family Card|nested belief goal aspect|Ebi believed that Lora hoped to make a red card for her grandfather. Lora began making it in the kitchen. After lunch, she put the card inside a drawer.
+perspective|Who believed that Lora hoped to make a card?|Ebi
+goal|What did Lora hope to make?|red card/card/a red card
+beneficiary|Who did Lora hope to make the card for?|grandfather/her grandfather
+aspect|What did Lora begin making?|red card/card/the card
+result|Where was the card at the end?|drawer/a drawer/inside a drawer
+
+Classroom Order|coordinated ordinals description|Four pupils stood in a line by the classroom door. Ayo was first, Binta was second, and Chuka was third. The second pupil opened a blue bag. The third pupil carried a book to the desk.
+ordinal|Who was first?|Ayo
+ordinal|Who was second?|Binta
+ordinal|Who was third?|Chuka
+ordinal|What did the second pupil open?|blue bag/bag/a blue bag
+ordinal|Who carried a book to the desk?|Chuka/the third pupil/third pupil
+
+Pear Crate|inventory custody quantity continuity|A wooden crate held fifteen pears. Sewa removed five pears from the crate and gave the crate to Duro. Duro added three pears to it.
+quantity|How many pears did the crate hold at first?|15/fifteen
+quantity|How many pears did Sewa remove?|5/five
+holder|Who received the crate?|Duro
+quantity|How many pears did Duro add?|3/three
+result|How many pears were in the crate at the end?|13/thirteen
+
+Shed Route|group mover inverse path|Miko and Dara carried a box from the barn through the yard to the shed. They stopped beside a tree. At the shed, Dara opened the box.
+group|What did Miko and Dara carry?|box/a box
+origin|Where did Miko and Dara carry the box from?|barn/the barn
+waypoint|Where did they carry the box through?|yard/the yard
+destination|Where did they carry the box to?|shed/the shed
+location|Where did they stop?|tree/a tree/beside a tree
+
+Three Opinions|serial group perspective content|Kira, Omo, and Teni watched a bird near the pond. They thought the bird was tired. Kira believed it wanted water, while Omo and Teni believed it wanted food. The bird ate food.
+group|What did Kira, Omo, and Teni watch?|bird/a bird
+perspective|What did Kira believe the bird wanted?|water
+perspective|What did Omo and Teni believe the bird wanted?|food
+object|What did the bird eat?|food
+perspective|Who believed the bird wanted water?|Kira
+
+Broken Glass|fronted cause attribute path|A ball hit the window. Because the ball struck the glass, the glass became broken. Kalu moved the broken glass from the floor to a box. Later, the glass became clean.
+object|What hit the window?|ball/a ball
+cause|Why did the glass become broken?|ball struck the glass/the ball struck the glass/because the ball struck the glass
+result|What became broken?|glass/the glass
+origin|Where did Kalu move the glass from?|floor/the floor
+destination|Where did Kalu move the glass to?|box/a box
+
+Hidden Key|containment carrier path result|Nma placed a green key inside a cup. Her aunt moved the cup from the shelf to the table. Nma took the key out and hid it under a plate.
+containment|Where did Nma place the key?|cup/a cup/inside a cup
+identity|Who moved the cup?|aunt/her aunt
+origin|Where did her aunt move the cup from?|shelf/the shelf
+destination|Where did her aunt move the cup to?|table/the table
+result|Where was the key at the end?|plate/a plate/under a plate
+
+Farm Team|serial group aspect continuation|Tobi, Enya, and Fola walked to the farm together. Tobi and Enya carried a basket, while Fola carried a rope. They began crossing a bridge. Afterward they rested beside a tree.
+group|Who walked to the farm?|Tobi Enya Fola/Tobi and Enya and Fola/Tobi, Enya, and Fola
+group|What did Tobi and Enya carry?|basket/a basket
+object|What did Fola carry?|rope/a rope
+aspect|What did they begin crossing?|bridge/a bridge
+location|Where did they rest?|tree/a tree/beside a tree

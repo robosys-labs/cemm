@@ -1,0 +1,60 @@
+market|On Sunday, Fola and her mum went to the market. They bought tomatoes and onions. Back home, Mum cut the onions and Fola washed the tomatoes.
+Where did Fola go?|market/to market
+Who went with Fola?|mum/her mum/Fola's mum
+What did they buy?|tomatoes and onions/onions and tomatoes
+Who washed the tomatoes?|Fola
+kitten|At first nobody could see the new kitten. Then a small pink nose poked out of a shoe under the hall table. May lifted the shoe and the kitten jumped out.
+What was everyone looking for?|kitten/new kitten
+What color was the nose?|pink
+Where was the shoe?|under hall table/under table
+What did May lift?|shoe
+wind|Sam hung his wet shirt on the line. The wind blew it into the garden next door. A neighbour found the shirt and brought it back.
+What did Sam hang on the line?|shirt/wet shirt/his wet shirt
+What blew the shirt away?|wind
+Who found the shirt?|neighbour/a neighbour
+Was the shirt dry when Sam hung it up?|no
+breakfast|Dami was late for school, so he skipped breakfast. At break time his tummy rumbled. His friend gave him half a sandwich.
+Why did Dami skip breakfast?|late/late for school/he was late for school/Dami was late for school
+What did Dami skip?|breakfast
+Who gave Dami food?|friend/his friend/Dami's friend
+Was Dami hungry at break time?|yes
+music|Rafi beat a drum while his sister shook a tin of beans. The baby clapped her hands and laughed. When the music stopped, she started to cry.
+Who beat the drum?|Rafi
+What did his sister shake?|tin/tin of beans
+Who clapped her hands?|baby
+When did the baby start to cry?|when music stopped/music stopped/after music stopped
+storm|Lina and her father waited in a little shop near the bridge. It was raining hard outside. When the rain stopped, they walked home together.
+Who waited with Lina?|father/her father/Lina's father
+Where did Lina wait?|shop/little shop/in little shop/shop near bridge
+Where was the shop?|near bridge
+How did they get home?|walked/they walked/they walked home/on foot/walk
+secret|“Close your eyes,” said Aisha. Toby covered his face with both hands. Aisha hid a marble in a sock and put the sock in a drawer.
+Who told Toby to close his eyes?|Aisha
+What did Toby cover with his hands?|face/his face
+Where did Aisha hide the marble?|sock/in sock
+Is the marble inside the drawer?|yes
+paint|The lid came off a pot of paint. Blue paint ran across the floor and splashed the wall. Dad wiped the floor with an old towel.
+What color was the paint?|blue
+What did Dad wipe?|floor
+What did Dad use to wipe the floor?|towel/old towel
+Who took the lid off?|?
+ducklings|Four ducklings followed their mother to the pond. Three went straight into the water. The smallest one stayed on the bank until its mother called.
+How many ducklings were there?|4/four/four ducklings
+Where did the ducklings go with their mother?|pond/to pond
+How many went straight into the water?|3/three/three ducklings
+Which duckling stayed on the bank?|smallest/smallest one/smallest duckling
+fort|Jules and Eva built a fort out of cushions. They put a blanket over the top. Eva crawled inside, but Jules stayed outside to guard the door.
+What did they build?|fort/fort out of cushions
+What was the fort made of?|cushions
+Who went inside the fort?|Eva
+Why did Jules stay outside?|guard door/to guard door/he wanted to guard door/to guard the door
+lunch|A fly landed on a slice of bread. Nuru waved a napkin and the fly flew away. She put the bread in a lunch box.
+What landed on the bread?|fly
+What did Nuru wave?|napkin
+Where did Nuru put the bread?|lunch box/in lunch box
+Did Nuru eat the bread?|?
+return|On the way home from school, Musa found a purse beside a tree. He took it to the police station. The next day an old woman came to thank him.
+What did Musa find?|purse
+Where did Musa find the purse?|beside tree/tree
+Where did Musa take the purse?|police station/to police station
+Who came to thank Musa?|woman/old woman

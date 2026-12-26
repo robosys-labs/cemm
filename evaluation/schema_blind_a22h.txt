@@ -1,0 +1,60 @@
+# Blind panel authored after freezing a22 source at aggregate SHA-256
+# 8a269e6def197ed324d5a6fee557692a0f195147b8594ecad418236da13986e8
+# (70 cemm_sapiens .py files; see a22h_source.seal.json).
+# No story, question, or answer below was used to change the implementation.
+
+Fronted Kettle|aspect onset cessation fronted boundary pronoun and final place|Before dawn, Priya began filling a copper kettle. At noon, she stopped filling the kettle and set it beside the stove.
+actor|Who began filling the copper kettle?|Priya
+item|What did Priya begin filling?|copper kettle/a copper kettle/kettle/the kettle
+begintime|When did Priya begin filling the kettle?|dawn/before dawn
+stopped|What did Priya stop filling?|copper kettle/a copper kettle/kettle/the kettle
+final|Where was the kettle at the end?|stove/the stove/beside the stove
+
+Recursive Crate|recursive route qualified landmarks and inverse endpoints|Oren carried a timber crate from the shed across the frozen pond through a low gate over a stone wall to the barn. Later, Marta took the crate from the barn to the orchard.
+origin|Where did Oren carry the crate from?|shed/the shed
+across|Where did Oren carry the crate across?|frozen pond/a frozen pond/pond/the pond
+through|Where did Oren carry the crate through?|low gate/a low gate/gate/the gate
+over|Where did Oren carry the crate over?|stone wall/a stone wall/over a stone wall/wall/the wall
+final|Where was the crate at the end?|orchard/the orchard
+
+Broken Jar|causal source result state aspect reason and endpoint|A rolling cart bumped a clay jar, so the jar became broken. Because it became broken, Hana stopped filling the jar and placed it behind the door.
+patient|What bumped the clay jar?|rolling cart/a rolling cart/cart/the cart
+result|What did the jar become after the cart bumped it?|broken
+filler|Who stopped filling the jar?|Hana
+reason|Why did Hana stop filling the jar?|broken/jar became broken/it became broken/became broken
+final|Where was the jar at the end?|door/the door/behind the door
+
+Cinnamon Bundle|nominal complement unique head beneficiary property and location|At the market, Joren bought a small bundle of cinnamon sticks. Petal bought a jar of honey. The bundle of cinnamon was a gift for Joren's cousin. Joren placed the bundle inside a cupboard.
+buyer|Who bought a small bundle of cinnamon sticks?|Joren
+complement|What was Joren's bundle of?|cinnamon sticks/cinnamon
+beneficiary|Who was the gift for?|Joren's cousin/cousin
+size|What size was the bundle?|small
+final|Where was the bundle at the end?|cupboard/a cupboard/inside a cupboard
+
+Plum Crate|quantity transfer give-away amount container return and continuity|Tomas had eleven plums in a crate. He gave four plums to his sister and used three plums for a pie. Later, his daughter put two plums into the crate.
+initial|How many plums were in the crate at first?|11/eleven
+gaveaway|How many plums did Tomas give away?|4/four
+used|How many plums did Tomas use for a pie?|3/three
+returned|How many plums did Tomas's daughter put into the crate?|2/two
+finalstock|How many plums were in the crate at the end?|6/six
+
+Musician Line|extended ordinal sequence coordinated description and group path|Six musicians waited behind the stage. Afia was first, Bend was second, Cila was third, Doro was fourth, Ema was fifth, and Femi was sixth. The second and fifth musicians carried banners to the square.
+first|Who was first?|Afia
+sixth|Who was sixth?|Femi
+coordinate|Which musicians were second and fifth?|Bend and Ema/Ema and Bend
+carriers|Who carried the banners?|Bend and Ema/Ema and Bend
+destination|Where did the second and fifth musicians carry the banners?|square/the square
+
+Lamp Switch|particle discrimination pronoun patient and sleep location|The room was dark. Nils turned on the lamp. Vera turned it off again. A cat slept under the table.
+turnedon|Who turned on the lamp?|Nils
+turnedoff|Who turned off the lamp?|Vera
+patient|What did Vera turn off?|lamp/the lamp
+offvariant|Who turned the lamp off?|Vera
+catplace|Where did the cat sleep?|table/the table/under the table
+
+Fox Beliefs|coordinated group perspective contrast and actual outcome|A fox waited near a fence. Mina believed it wanted berries, while Pau and Runa believed it wanted nuts. The fox later ate berries under the fence.
+single|What did Mina believe the fox wanted?|berries
+group|What did Pau and Runa believe the fox wanted?|nuts
+believers|Who believed the fox wanted nuts?|Pau and Runa/Runa and Pau
+actual|What did the fox actually eat?|berries
+location|Where did the fox eat the berries?|fence/the fence/under the fence

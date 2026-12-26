@@ -1,0 +1,28 @@
+{
+  "version": "1.5.0a13",
+  "sealed_at": "2026-12-23",
+  "status": "final",
+  "source_sha256": "0d90a43303f7e39fda5dbb3ac555c9eca16425e89351e782b9bc8864fbdad554",
+  "source_hash_method": "sha256 of path-sorted per-file sha256sum lines with trailing newline",
+  "source_scope": "cemm_sapiens/**/*.py, adaptive/**/*.py, cemm_core/**/*.py, curricula/*.json, pyproject.toml",
+  "source_files": 96,
+  "python_files": 79,
+  "curriculum_files": 16,
+  "metadata_files": 1,
+  "verification_summary_sha256": "bc95c25299c7dd2b63bd0a84cc1543b2024c355edcabc24a44367d1dea280da1",
+  "verification_summary_hash_method": "sha256 of canonical compact sorted-key JSON",
+  "verification": {
+    "checks": {"passed": 189, "total": 189},
+    "acceptance": {"passed": 58, "total": 58},
+    "tests": {"passed": 211, "total": 211},
+    "combined": {"passed": 458, "total": 458}
+  },
+  "regression": {
+    "panel": "schema_fresh_a12.txt",
+    "pass": 40,
+    "questions": 40,
+    "complete_stories": 8,
+    "stories": 8
+  },
+  "policy": "No semantic source, curriculum, or test changes after the replacement fresh panel is authored or opened."
+}

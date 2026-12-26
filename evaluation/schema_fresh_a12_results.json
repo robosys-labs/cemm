@@ -1,0 +1,1118 @@
+{
+  "version": "1.5.0a12",
+  "panel": "schema_fresh_a12.txt",
+  "panel_sha256": "88fa35e37be9eedb3558d77f4c317741117aab5061035bb21c517ca2af5927a2",
+  "summary": {
+    "pass": 30,
+    "miss": 5,
+    "wrong": 5
+  },
+  "complete": 3,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Blue Mat",
+      "tags": [
+        "nested",
+        "perspective",
+        "intention",
+        "aspect"
+      ],
+      "text": "Zola believed that Kene planned to make a blue mat for his aunt. Kene began making it on the veranda. Before dinner, he placed the mat inside a basket.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "Who believed that Kene planned to make a mat?",
+          "keys": [
+            "Zola"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Zola",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Zola",
+                0.9967018127352174
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "goal"
+          ],
+          "question": "What did Kene plan to make?",
+          "keys": [
+            "blue mat",
+            "mat",
+            "a blue mat"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "mat",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "mat",
+                0.9983495443657083
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who did Kene plan to make the mat for?",
+          "keys": [
+            "aunt",
+            "his aunt"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "aunt",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "aunt",
+                0.9983495443657083
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Kene begin making?",
+          "keys": [
+            "blue mat",
+            "mat",
+            "the mat"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "mat",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "mat",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "Where was the mat at the end?",
+          "keys": [
+            "basket",
+            "a basket",
+            "inside a basket"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "basket",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "basket",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Camp Line",
+      "tags": [
+        "coordinated",
+        "ordinal",
+        "descriptions"
+      ],
+      "text": "Five children stood in a line outside the library. Imani was first, Jide was second, and Kora was third. The second child carried a red flag. The third child opened a tin.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Imani"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Imani",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Imani",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was second?",
+          "keys": [
+            "Jide"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Jide",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Jide",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was third?",
+          "keys": [
+            "Kora"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kora",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "What did the second child carry?",
+          "keys": [
+            "red flag",
+            "flag",
+            "a red flag"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "red flag",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "red flag",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who opened a tin?",
+          "keys": [
+            "Kora",
+            "the third child",
+            "third child"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kora",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Orange Basket",
+      "tags": [
+        "quantity",
+        "continuity",
+        "container",
+        "transfer"
+      ],
+      "text": "A large basket held eighteen oranges. Naya removed six oranges from the basket and gave the basket to Obo. Obo added four oranges to it.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many oranges did the basket hold at first?",
+          "keys": [
+            "18",
+            "eighteen"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 18,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                18,
+                0.3333333333333333
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many oranges did Naya remove?",
+          "keys": [
+            "6",
+            "six"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 6,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                6,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "transfer"
+          ],
+          "question": "Who received the basket?",
+          "keys": [
+            "Obo"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Obo",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Obo",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many oranges were in the basket at the end?",
+          "keys": [
+            "16",
+            "sixteen"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 16,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                16,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "Who added four oranges to the basket?",
+          "keys": [
+            "Obo"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "deferred",
+            "missing": [
+              "four"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hall Lantern",
+      "tags": [
+        "coordinated",
+        "group",
+        "ordered",
+        "path"
+      ],
+      "text": "Tari, Ugo, and Vina carried a lantern from the shed across the courtyard through a narrow arch to the hall.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the lantern?",
+          "keys": [
+            "Tari, Ugo, and Vina",
+            "Tari Ugo and Vina"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "supported",
+            "value": "tari and ugo and vina",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "tari and ugo and vina",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Tari, Ugo, and Vina carry?",
+          "keys": [
+            "lantern",
+            "a lantern"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "lantern",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "lantern",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did they carry the lantern from?",
+          "keys": [
+            "shed",
+            "the shed"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shed",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shed",
+                1.0
+              ],
+              [
+                "courtyard",
+                0.3333333333333333
+              ],
+              [
+                "hall",
+                0.3333333333333333
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did they carry the lantern through?",
+          "keys": [
+            "arch",
+            "narrow arch",
+            "a narrow arch"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unresolved",
+            "value": null,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "courtyard",
+                0.5
+              ],
+              [
+                "hall",
+                0.3333333333333333
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did they carry the lantern to?",
+          "keys": [
+            "hall",
+            "the hall"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "hall",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "hall",
+                1.0
+              ],
+              [
+                "courtyard",
+                0.3333333333333333
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Thirsty Cat",
+      "tags": [
+        "group",
+        "perspective",
+        "and",
+        "actual",
+        "outcome"
+      ],
+      "text": "A cat crouched beside the fence. Boma thought it wanted fish. Celi and Dumi believed it wanted milk. In fact, the cat walked to a bowl of water.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "What did Boma think the cat wanted?",
+          "keys": [
+            "fish"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "fish",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "fish",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "What did Celi and Dumi believe the cat wanted?",
+          "keys": [
+            "milk"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "milk",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "milk",
+                0.9928685296735963
+              ],
+              [
+                "cat",
+                0.0002755543445404141
+              ],
+              [
+                "fence",
+                0.00013777717227020706
+              ],
+              [
+                "fish",
+                0.00013777717227020706
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who believed that the cat wanted milk?",
+          "keys": [
+            "Celi and Dumi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Celi and Dumi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Celi and Dumi",
+                0.9928685296735963
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "actual"
+          ],
+          "question": "Where did the cat actually walk?",
+          "keys": [
+            "bowl of water",
+            "water bowl"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "supported",
+            "value": "bowl",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bowl",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the cat at first?",
+          "keys": [
+            "fence",
+            "beside the fence"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "supported",
+            "value": "bowl",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bowl",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Painted Cloth",
+      "tags": [
+        "cause",
+        "result",
+        "state",
+        "and",
+        "later",
+        "location"
+      ],
+      "text": "Because red paint spilled on the cloth, the cloth became red. Eno washed the cloth, so it became clean. She hung it beside the window.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What became red?",
+          "keys": [
+            "cloth",
+            "the cloth"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "hypothesis",
+            "value": "red cloth",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "red cloth",
+                1.0
+              ],
+              [
+                "red paint",
+                0.5
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the cloth become red?",
+          "keys": [
+            "red paint spilled on the cloth",
+            "paint spilled on the cloth"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Eno wash?",
+          "keys": [
+            "cloth",
+            "the cloth"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "supported",
+            "value": "red cloth",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "red cloth",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What did the cloth become after Eno washed it?",
+          "keys": [
+            "clean"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "eno and washed it"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where was the cloth at the end?",
+          "keys": [
+            "window",
+            "beside the window"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside window",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside window",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Dry Floor",
+      "tags": [
+        "nested",
+        "goal",
+        "cause",
+        "and",
+        "outcome"
+      ],
+      "text": "Rafi wanted to keep the rain out of the room. He closed the window because he wanted the floor to stay dry. Later the floor was dry.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "goal"
+          ],
+          "question": "What did Rafi want to keep out of the room?",
+          "keys": [
+            "rain",
+            "the rain"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "rain",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "rain",
+                0.995060867552005
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Rafi close?",
+          "keys": [
+            "window",
+            "the window"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "window",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "window",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did Rafi close the window?",
+          "keys": [
+            "he wanted the floor to stay dry",
+            "wanted the floor to stay dry",
+            "to keep the floor dry"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "he wanted the floor to stay dry",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "he wanted the floor to stay dry",
+                0.9975273768433651
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What was dry later?",
+          "keys": [
+            "floor",
+            "the floor"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "floor",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "floor",
+                0.01098694263059318
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "truth"
+          ],
+          "question": "Did Rafi close the window?",
+          "keys": [
+            "yes",
+            "true"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": true,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Rafi closed window",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "School Box",
+      "tags": [
+        "two",
+        "paths",
+        "temporal",
+        "sequence",
+        "and",
+        "negative",
+        "state"
+      ],
+      "text": "On Monday Sani moved a wooden box from the shop to the house. On Tuesday he carried it from the house through the yard to the school. The box was heavy, but it was not broken.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Sani move the box from?",
+          "keys": [
+            "shop",
+            "the shop"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shop",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shop",
+                1.0
+              ],
+              [
+                "house",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Sani move the box to?",
+          "keys": [
+            "house",
+            "the house"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "house",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "house",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Sani carry the box from?",
+          "keys": [
+            "house",
+            "the house"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "house",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "house",
+                1.0
+              ],
+              [
+                "yard",
+                0.5
+              ],
+              [
+                "school",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Sani carry the box through?",
+          "keys": [
+            "yard",
+            "the yard"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "yard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "yard",
+                1.0
+              ],
+              [
+                "school",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "truth"
+          ],
+          "question": "Was the box broken?",
+          "keys": [
+            "no",
+            "false"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        }
+      ]
+    }
+  ]
+}

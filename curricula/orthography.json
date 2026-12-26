@@ -1,0 +1,25 @@
+{
+  "revision": 1,
+  "abbreviations": [
+    "mr",
+    "mrs",
+    "ms",
+    "dr",
+    "st",
+    "prof",
+    "e.g",
+    "i.e"
+  ],
+  "name_minor_words": [
+    "and",
+    "of",
+    "the",
+    "a",
+    "an",
+    "to",
+    "in",
+    "on",
+    "at",
+    "from"
+  ]
+}

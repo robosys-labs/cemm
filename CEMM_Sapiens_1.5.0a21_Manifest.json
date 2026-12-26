@@ -1,0 +1,49 @@
+{
+  "version": "1.5.0a21",
+  "sealed_at": "2026-12-23",
+  "semantic_source": {
+    "sha256": "b3b6c7caab91772844c197995ae0166159cf6e51f2430aa48b891f0df690e650",
+    "seal": "evaluation/a21_source.seal.json",
+    "seal_sha256": "d098f8bb6da7887402d8842b524ede6554acca61d32e73d159c472c67f9cc93c"
+  },
+  "verification": {
+    "checks": {"passed": 189, "total": 189},
+    "acceptance": {"passed": 58, "total": 58},
+    "tests": {"passed": 252, "total": 252},
+    "combined": {"passed": 499, "total": 499}
+  },
+  "age5_diagnostic": {
+    "artifact": "evaluation/a21_age5_general_comprehension.json",
+    "passed": 100,
+    "total": 100,
+    "sha256": "55186c162ae6955ab476442cab5f5f4aea7b8b6e08a974ac05666b71244a6753"
+  },
+  "final_fresh_panel": {
+    "panel": "evaluation/schema_fresh_a21.txt",
+    "panel_sha256": "0eff9bf09ec8a353a3ea92bf6bc4656675d9d6f6ae1ce753e416fdd7739a4639",
+    "seal": "evaluation/schema_fresh_a21.seal.json",
+    "seal_sha256": "fedbc20c0725e131cabdd5d068f4f4353c526b40ad8b442c553babcd0bff94d6",
+    "result": "evaluation/schema_fresh_a21_results.json",
+    "result_sha256": "cb17912a20e297da2cad7f4035664d28980133cbb772c94b0714d21d42c4fe34",
+    "csv": "evaluation/schema_fresh_a21_results.csv",
+    "csv_sha256": "5a24a8f399f0e60a3d74e07bf153c378d1c7202f0284ed5b7b51a945ec8b3689",
+    "passed": 38,
+    "questions": 40,
+    "complete_stories": 6,
+    "stories": 8,
+    "wrong": 0,
+    "execution_count": 1,
+    "post_panel_semantic_changes": 0
+  },
+  "reports": {
+    "validation": {
+      "artifact": "CEMM_Sapiens_1.5.0a21_Validation.md",
+      "sha256": "9c72b6ef81936be4f5c3366aea07037c9f76818cbc4229a01c2c9c70e02907c5"
+    },
+    "evidence": {
+      "artifact": "CEMM_Sapiens_1.5.0a21_Evidence.csv",
+      "sha256": "672a4034a6809a601198c54ef7a54d2c346f75077728af6e1b5309b50c6e5420"
+    }
+  },
+  "claim_boundary": "The final two failures are unresolved inverse graph-address mismatches; this build does not claim complete ordinary-language comprehension or human age equivalence."
+}

@@ -1,0 +1,1083 @@
+{
+  "version": "1.5.0a11",
+  "panel": "schema_fresh_a11.txt",
+  "panel_sha256": "0521aa2de0ac5c1c3bb3afaa9c49a5edff14b3f508fcc6234c0f8ac7d8b54419",
+  "summary": {
+    "pass": 33,
+    "miss": 5,
+    "wrong": 2
+  },
+  "complete": 4,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Family Card",
+      "tags": [
+        "nested",
+        "belief",
+        "goal",
+        "aspect"
+      ],
+      "text": "Ebi believed that Lora hoped to make a red card for her grandfather. Lora began making it in the kitchen. After lunch, she put the card inside a drawer.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "Who believed that Lora hoped to make a card?",
+          "keys": [
+            "Ebi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ebi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ebi",
+                0.992600457008635
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "goal"
+          ],
+          "question": "What did Lora hope to make?",
+          "keys": [
+            "red card",
+            "card",
+            "a red card"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "card",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "card",
+                0.9950608675520052
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who did Lora hope to make the card for?",
+          "keys": [
+            "grandfather",
+            "her grandfather"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "grandfather",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "grandfather",
+                0.9950608675520052
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Lora begin making?",
+          "keys": [
+            "red card",
+            "card",
+            "the card"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unresolved",
+            "value": null,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "card",
+                0.5
+              ],
+              [
+                "drawer",
+                0.5
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "Where was the card at the end?",
+          "keys": [
+            "drawer",
+            "a drawer",
+            "inside a drawer"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "drawer",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "drawer",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Classroom Order",
+      "tags": [
+        "coordinated",
+        "ordinals",
+        "description"
+      ],
+      "text": "Four pupils stood in a line by the classroom door. Ayo was first, Binta was second, and Chuka was third. The second pupil opened a blue bag. The third pupil carried a book to the desk.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Ayo"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ayo",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ayo",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was second?",
+          "keys": [
+            "Binta"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Binta",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Binta",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was third?",
+          "keys": [
+            "Chuka"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Chuka",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Chuka",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "What did the second pupil open?",
+          "keys": [
+            "blue bag",
+            "bag",
+            "a blue bag"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "blue bag",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "blue bag",
+                0.9975105732948173
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who carried a book to the desk?",
+          "keys": [
+            "Chuka",
+            "the third pupil",
+            "third pupil"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Chuka",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Chuka",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pear Crate",
+      "tags": [
+        "inventory",
+        "custody",
+        "quantity",
+        "continuity"
+      ],
+      "text": "A wooden crate held fifteen pears. Sewa removed five pears from the crate and gave the crate to Duro. Duro added three pears to it.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many pears did the crate hold at first?",
+          "keys": [
+            "15",
+            "fifteen"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 15,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                15,
+                0.3333333333333333
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many pears did Sewa remove?",
+          "keys": [
+            "5",
+            "five"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 5,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                5,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "holder"
+          ],
+          "question": "Who received the crate?",
+          "keys": [
+            "Duro"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Duro",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Duro",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "quantity"
+          ],
+          "question": "How many pears did Duro add?",
+          "keys": [
+            "3",
+            "three"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 3,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                3,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "How many pears were in the crate at the end?",
+          "keys": [
+            "13",
+            "thirteen"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 13,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                13,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Shed Route",
+      "tags": [
+        "group",
+        "mover",
+        "inverse",
+        "path"
+      ],
+      "text": "Miko and Dara carried a box from the barn through the yard to the shed. They stopped beside a tree. At the shed, Dara opened the box.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "group"
+          ],
+          "question": "What did Miko and Dara carry?",
+          "keys": [
+            "box",
+            "a box"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "box",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "box",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Miko and Dara carry the box from?",
+          "keys": [
+            "barn",
+            "the barn"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "supported",
+            "value": "yard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "yard",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did they carry the box through?",
+          "keys": [
+            "yard",
+            "the yard"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unresolved",
+            "value": null,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "yard",
+                1.0
+              ],
+              [
+                "shed",
+                1.0
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did they carry the box to?",
+          "keys": [
+            "shed",
+            "the shed"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did they stop?",
+          "keys": [
+            "tree",
+            "a tree",
+            "beside a tree"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside tree",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside tree",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Three Opinions",
+      "tags": [
+        "serial",
+        "group",
+        "perspective",
+        "content"
+      ],
+      "text": "Kira, Omo, and Teni watched a bird near the pond. They thought the bird was tired. Kira believed it wanted water, while Omo and Teni believed it wanted food. The bird ate food.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "group"
+          ],
+          "question": "What did Kira, Omo, and Teni watch?",
+          "keys": [
+            "bird",
+            "a bird"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "What did Kira believe the bird wanted?",
+          "keys": [
+            "water"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "water",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "water",
+                0.6632099459498362
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "What did Omo and Teni believe the bird wanted?",
+          "keys": [
+            "food"
+          ],
+          "grade": "wrong",
+          "decision": {
+            "status": "hypothesis",
+            "value": "water",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "water",
+                0.5384615384615384
+              ],
+              [
+                "food",
+                0.4615384615384615
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did the bird eat?",
+          "keys": [
+            "food"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "food",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "food",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "Who believed the bird wanted water?",
+          "keys": [
+            "Kira"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kira",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kira",
+                0.6632099459498362
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Broken Glass",
+      "tags": [
+        "fronted",
+        "cause",
+        "attribute",
+        "path"
+      ],
+      "text": "A ball hit the window. Because the ball struck the glass, the glass became broken. Kalu moved the broken glass from the floor to a box. Later, the glass became clean.",
+      "complete": false,
+      "answers": [
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What hit the window?",
+          "keys": [
+            "ball",
+            "a ball"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "ball",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "ball",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the glass become broken?",
+          "keys": [
+            "ball struck the glass",
+            "the ball struck the glass",
+            "because the ball struck the glass"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "ball struck glass",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "ball struck glass",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What became broken?",
+          "keys": [
+            "glass",
+            "the glass"
+          ],
+          "grade": "miss",
+          "decision": {
+            "status": "unknown",
+            "value": null,
+            "route": "native",
+            "missing": [
+              "no supported binding"
+            ],
+            "probabilities": [],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Kalu move the glass from?",
+          "keys": [
+            "floor",
+            "the floor"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "floor",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "floor",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Kalu move the glass to?",
+          "keys": [
+            "box",
+            "a box"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "box",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "box",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hidden Key",
+      "tags": [
+        "containment",
+        "carrier",
+        "path",
+        "result"
+      ],
+      "text": "Nma placed a green key inside a cup. Her aunt moved the cup from the shelf to the table. Nma took the key out and hid it under a plate.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "containment"
+          ],
+          "question": "Where did Nma place the key?",
+          "keys": [
+            "cup",
+            "a cup",
+            "inside a cup"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "cup",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "cup",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "identity"
+          ],
+          "question": "Who moved the cup?",
+          "keys": [
+            "aunt",
+            "her aunt"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "aunt",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "aunt",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did her aunt move the cup from?",
+          "keys": [
+            "shelf",
+            "the shelf"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shelf",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shelf",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did her aunt move the cup to?",
+          "keys": [
+            "table",
+            "the table"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "table",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "table",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "Where was the key at the end?",
+          "keys": [
+            "plate",
+            "a plate",
+            "under a plate"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "under plate",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under plate",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Farm Team",
+      "tags": [
+        "serial",
+        "group",
+        "aspect",
+        "continuation"
+      ],
+      "text": "Tobi, Enya, and Fola walked to the farm together. Tobi and Enya carried a basket, while Fola carried a rope. They began crossing a bridge. Afterward they rested beside a tree.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who walked to the farm?",
+          "keys": [
+            "Tobi Enya Fola",
+            "Tobi and Enya and Fola",
+            "Tobi, Enya, and Fola"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "tobi and enya and fola",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "tobi and enya and fola",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "What did Tobi and Enya carry?",
+          "keys": [
+            "basket",
+            "a basket"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "basket",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "basket",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "object"
+          ],
+          "question": "What did Fola carry?",
+          "keys": [
+            "rope",
+            "a rope"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "rope",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "rope",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did they begin crossing?",
+          "keys": [
+            "bridge",
+            "a bridge"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bridge",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bridge",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did they rest?",
+          "keys": [
+            "tree",
+            "a tree",
+            "beside a tree"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside tree",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside tree",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

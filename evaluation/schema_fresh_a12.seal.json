@@ -1,0 +1,14 @@
+{
+  "version": "1.5.0a12",
+  "sealed_at": "2026-12-23",
+  "panel": "schema_fresh_a12.txt",
+  "panel_sha256": "88fa35e37be9eedb3558d77f4c317741117aab5061035bb21c517ca2af5927a2",
+  "runner_sha256": "b4ddff73c05a59ec7d454479c00cdf77f4cb9fdc8a9050215284be362938e357",
+  "source_seal_sha256": "886b3493e1a95cd64f1515518c033cef26e18e54bafe2f3d2b47d268e1b7214b",
+  "story_count": 8,
+  "question_count": 40,
+  "executions_before_seal": 0,
+  "learning": false,
+  "answer_feedback": false,
+  "policy": "The panel was authored after the semantic source seal and sealed before its first execution."
+}

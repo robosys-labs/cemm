@@ -1,0 +1,1176 @@
+{
+  "version": "1.5.0a18",
+  "panel": "schema_fresh_a16.txt",
+  "panel_sha256": "0932dc4bcffab58e947fb0f4c0c64a799c7fe6c9041c9fe5c01e2bc264bb20a9",
+  "summary": {
+    "pass": 40,
+    "miss": 0,
+    "wrong": 0
+  },
+  "complete": 8,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "River Blanket",
+      "tags": [
+        "temporal",
+        "boundary",
+        "relational",
+        "cause",
+        "and",
+        "result",
+        "location"
+      ],
+      "text": "At noon, Imani placed a blanket beside the river. She sat on the blanket and opened a basket. When the blanket slid, Imani jumped away. Afterward she moved the basket to the grass.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "Where was the blanket at noon?",
+          "keys": [
+            "river",
+            "the river",
+            "beside the river"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside river",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside river",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "relation"
+          ],
+          "question": "Where did Imani sit?",
+          "keys": [
+            "blanket",
+            "the blanket",
+            "on the blanket"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "blanket",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "blanket",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "patient"
+          ],
+          "question": "What did Imani open?",
+          "keys": [
+            "basket",
+            "a basket",
+            "the basket"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "basket",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "basket",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "What made Imani jump away?",
+          "keys": [
+            "blanket slid",
+            "the blanket slid"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "blanket slid",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "blanket slid",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the basket at the end?",
+          "keys": [
+            "grass",
+            "the grass",
+            "on the grass"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "grass",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "grass",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Workshop Plan",
+      "tags": [
+        "nested",
+        "intention",
+        "beneficiary",
+        "perspective",
+        "and",
+        "aspect"
+      ],
+      "text": "Leah wanted Musa to build a shelf for her uncle. Musa believed the hammer was inside the green cabinet. He began measuring a plank, but the hammer was actually under the workbench.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "Who wanted Musa to build a shelf?",
+          "keys": [
+            "Leah"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Leah",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Leah",
+                0.6768976450980351
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "content"
+          ],
+          "question": "What did Leah want Musa to build?",
+          "keys": [
+            "shelf",
+            "a shelf",
+            "the shelf"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shelf",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shelf",
+                0.6768976450980351
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who did Leah want Musa to build the shelf for?",
+          "keys": [
+            "uncle",
+            "her uncle"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "uncle",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "uncle",
+                0.6768976450980351
+              ],
+              [
+                "Musa",
+                0.00030557931224149156
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "belief"
+          ],
+          "question": "Where did Musa believe the hammer was?",
+          "keys": [
+            "green cabinet",
+            "the green cabinet",
+            "inside the green cabinet"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "green cabinet",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "green cabinet",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "reality"
+          ],
+          "question": "Where was the hammer actually?",
+          "keys": [
+            "workbench",
+            "the workbench",
+            "under the workbench"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "under workbench",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under workbench",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Orange Crate",
+      "tags": [
+        "quantity",
+        "continuity",
+        "through",
+        "holder",
+        "container",
+        "and",
+        "return"
+      ],
+      "text": "A crate held fourteen oranges. Pala gave six oranges from the crate to Jide. Jide put two of them in a bag and handed the other four back to Pala.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "How many oranges were in the crate at first?",
+          "keys": [
+            "14",
+            "fourteen"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 14,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                14,
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "transfer"
+          ],
+          "question": "How many oranges did Pala give Jide?",
+          "keys": [
+            "6",
+            "six"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 6,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                6,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "container"
+          ],
+          "question": "How many oranges did Jide put in the bag?",
+          "keys": [
+            "2",
+            "two"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 2,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                2,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "return"
+          ],
+          "question": "How many oranges did Jide hand back to Pala?",
+          "keys": [
+            "4",
+            "four"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 4,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                4,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "continuity"
+          ],
+          "question": "How many of those oranges remained with Jide?",
+          "keys": [
+            "2",
+            "two"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 2,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                2,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Clinic Parcel",
+      "tags": [
+        "recursive",
+        "qualified",
+        "path",
+        "and",
+        "inverse",
+        "endpoints"
+      ],
+      "text": "Kofi carried a parcel from the station across the square through an iron arch over a footbridge to the clinic. Later Sade took the parcel from the clinic to the school.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Kofi carry the parcel from?",
+          "keys": [
+            "station",
+            "the station"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "station",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "station",
+                1.0
+              ],
+              [
+                "square",
+                0.5
+              ],
+              [
+                "clinic",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Kofi carry the parcel across?",
+          "keys": [
+            "square",
+            "the square"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "square",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "square",
+                1.0
+              ],
+              [
+                "clinic",
+                0.5
+              ],
+              [
+                "iron arch",
+                0.16666666666666666
+              ],
+              [
+                "over footbridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Kofi carry the parcel through?",
+          "keys": [
+            "iron arch",
+            "an iron arch",
+            "arch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "iron arch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "iron arch",
+                1.0
+              ],
+              [
+                "square",
+                0.5
+              ],
+              [
+                "clinic",
+                0.5
+              ],
+              [
+                "over footbridge",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Kofi carry the parcel over?",
+          "keys": [
+            "over footbridge",
+            "footbridge",
+            "a footbridge"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "over footbridge",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "over footbridge",
+                1.0
+              ],
+              [
+                "square",
+                0.5
+              ],
+              [
+                "clinic",
+                0.5
+              ],
+              [
+                "iron arch",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the parcel at the end?",
+          "keys": [
+            "school",
+            "the school"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "school",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "square",
+                0.2
+              ],
+              [
+                "school",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Library Line",
+      "tags": [
+        "coordinated",
+        "ordinal",
+        "descriptions",
+        "and",
+        "collective",
+        "execution"
+      ],
+      "text": "Five children waited in a line. Reni was first, Boma was second, Kira was third, Ladi was fourth, and Muna was fifth. The first and fourth children carried books to the library.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was second?",
+          "keys": [
+            "Boma"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Boma",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Boma",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was fourth?",
+          "keys": [
+            "Ladi"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ladi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ladi",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "coordinate"
+          ],
+          "question": "Which children were first and fourth?",
+          "keys": [
+            "Reni and Ladi",
+            "Ladi and Reni"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Reni and Ladi",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Reni and Ladi",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the books?",
+          "keys": [
+            "Reni and Ladi",
+            "Ladi and Reni"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ladi and Reni",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ladi and Reni",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did the first and fourth children carry the books?",
+          "keys": [
+            "library",
+            "the library"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "library",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "library",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Shiny Bell",
+      "tags": [
+        "aspect",
+        "content",
+        "temporal",
+        "result",
+        "and",
+        "causal",
+        "inversion"
+      ],
+      "text": "Efe began polishing an old bell. She rubbed it until the bell became shiny. Because the bell became shiny, Efe stopped polishing and placed it on a shelf.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "Who began polishing the bell?",
+          "keys": [
+            "Efe"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Efe",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Efe",
+                0.7909455136707216
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "content"
+          ],
+          "question": "What did Efe begin polishing?",
+          "keys": [
+            "old bell",
+            "an old bell",
+            "bell",
+            "the bell"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bell",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bell",
+                0.7909455136707216
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What did the bell become after Efe rubbed it?",
+          "keys": [
+            "shiny"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shiny",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shiny",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did Efe stop polishing?",
+          "keys": [
+            "bell became shiny",
+            "the bell became shiny"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "the bell became shiny",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "the bell became shiny",
+                0.6859475459995411
+              ],
+              [
+                "polishing",
+                0.45843189331484424
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the bell at the end?",
+          "keys": [
+            "shelf",
+            "a shelf",
+            "on a shelf"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "shelf",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "shelf",
+                0.9605755775205379
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Market Gifts",
+      "tags": [
+        "nominal",
+        "complements",
+        "description",
+        "identity",
+        "and",
+        "possessor"
+      ],
+      "text": "At the market, Lora bought a jar of jam. Bayo bought a bag of rice. The jar of jam was a present for Lora's sister. Lora placed the present on the table while Bayo left the rice in a cupboard.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who bought a jar of jam?",
+          "keys": [
+            "Lora"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Lora",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Lora",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who bought a bag of rice?",
+          "keys": [
+            "Bayo"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Bayo",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Bayo",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "complement"
+          ],
+          "question": "What was in Lora's jar?",
+          "keys": [
+            "jam"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "jam",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "jam",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who was the present for?",
+          "keys": [
+            "Lora's sister",
+            "sister"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "lora's sister",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "lora's sister",
+                0.01098694263059318
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the present at the end?",
+          "keys": [
+            "table",
+            "the table",
+            "on the table"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "table",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "table",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lunch Glove",
+      "tags": [
+        "temporal",
+        "identity",
+        "continuity",
+        "and",
+        "from-to",
+        "inversion"
+      ],
+      "text": "At breakfast, Bella left a glove on a chair. Before lunch, Oke carried the glove from the chair to the office. At lunchtime, Bella took the glove from Oke and hung it on a hook.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "Where was the glove at breakfast?",
+          "keys": [
+            "chair",
+            "a chair",
+            "on a chair"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "hypothesis",
+            "value": "chair",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "chair",
+                1.0
+              ],
+              [
+                "office",
+                0.3333333333333333
+              ],
+              [
+                "hook",
+                0.3333333333333333
+              ]
+            ],
+            "verified": false
+          }
+        },
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who carried the glove to the office?",
+          "keys": [
+            "Oke"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Oke",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Oke",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Oke carry the glove from?",
+          "keys": [
+            "chair",
+            "the chair"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "chair",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "chair",
+                1.0
+              ],
+              [
+                "office",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Oke carry the glove to?",
+          "keys": [
+            "office",
+            "the office"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "office",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "office",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the glove at the end?",
+          "keys": [
+            "hook",
+            "a hook",
+            "on a hook"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "hook",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "chair",
+                0.2
+              ],
+              [
+                "hook",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

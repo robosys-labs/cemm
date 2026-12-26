@@ -1,0 +1,1187 @@
+{
+  "version": "1.5.0a20",
+  "panel": "schema_fresh_a18.txt",
+  "panel_sha256": "63a4d0ea9d8e692bca2863bf5e36e4122b561062297908e42fbd3bfad77c6c3d",
+  "summary": {
+    "pass": 40,
+    "miss": 0,
+    "wrong": 0
+  },
+  "complete": 8,
+  "story_count": 8,
+  "question_count": 40,
+  "stories": [
+    {
+      "title": "Clay Block",
+      "tags": [
+        "coordinated",
+        "aspect",
+        "lexical",
+        "anchor",
+        "and",
+        "temporal",
+        "boundary"
+      ],
+      "text": "After breakfast, Sola shaped a clay block. Sola stopped shaping and began smoothing it before lunch. Later, she placed the block beside a window.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who shaped the clay block?",
+          "keys": [
+            "Sola"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Sola",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Sola",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "stopped"
+          ],
+          "question": "What did Sola stop shaping?",
+          "keys": [
+            "clay block",
+            "the clay block",
+            "block",
+            "the block"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "clay block",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "clay block",
+                0.3961330728936856
+              ],
+              [
+                "shaping",
+                0.00203629895786323
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "aspect"
+          ],
+          "question": "What did Sola begin smoothing?",
+          "keys": [
+            "clay block",
+            "the clay block",
+            "block",
+            "the block"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "clay block",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "clay block",
+                0.2719285901780572
+              ],
+              [
+                "smoothing it",
+                0.0016472468094228716
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Sola begin smoothing the block?",
+          "keys": [
+            "lunch",
+            "before lunch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "before lunch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "before lunch",
+                0.2719285901780572
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the block at the end?",
+          "keys": [
+            "window",
+            "a window",
+            "beside a window"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside window",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside window",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Museum Crate",
+      "tags": [
+        "recursive",
+        "multi-qualifier",
+        "path",
+        "and",
+        "later",
+        "endpoint"
+      ],
+      "text": "Jori carried a crate from the pier across a market through a painted arch over a sloping ramp to the museum. Later, Femi took the crate from the museum to the lodge.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "origin"
+          ],
+          "question": "Where did Jori carry the crate from?",
+          "keys": [
+            "pier",
+            "the pier"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "pier",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "pier",
+                1.0
+              ],
+              [
+                "market",
+                0.5
+              ],
+              [
+                "museum",
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Jori carry the crate across?",
+          "keys": [
+            "market",
+            "a market",
+            "the market"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "market",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "market",
+                1.0
+              ],
+              [
+                "museum",
+                0.5
+              ],
+              [
+                "painted arch",
+                0.16666666666666666
+              ],
+              [
+                "over sloping ramp",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Jori carry the crate through?",
+          "keys": [
+            "painted arch",
+            "a painted arch",
+            "arch",
+            "the arch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "painted arch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "painted arch",
+                1.0
+              ],
+              [
+                "market",
+                0.5
+              ],
+              [
+                "museum",
+                0.5
+              ],
+              [
+                "over sloping ramp",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "waypoint"
+          ],
+          "question": "Where did Jori carry the crate over?",
+          "keys": [
+            "sloping ramp",
+            "a sloping ramp",
+            "over a sloping ramp",
+            "ramp"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "over sloping ramp",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "over sloping ramp",
+                1.0
+              ],
+              [
+                "market",
+                0.5
+              ],
+              [
+                "museum",
+                0.5
+              ],
+              [
+                "painted arch",
+                0.16666666666666666
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the crate at the end?",
+          "keys": [
+            "lodge",
+            "the lodge"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "lodge",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "market",
+                0.2
+              ],
+              [
+                "lodge",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Drum Line",
+      "tags": [
+        "coordinated",
+        "ordinal",
+        "description",
+        "and",
+        "collective",
+        "destination"
+      ],
+      "text": "Five drummers stood in a line. Kira was first, Noma was second, Osei was third, Padi was fourth, and Ruma was fifth. The second and fifth drummers carried banners to the courtyard.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was first?",
+          "keys": [
+            "Kira"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Kira",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Kira",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "ordinal"
+          ],
+          "question": "Who was fifth?",
+          "keys": [
+            "Ruma"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ruma",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ruma",
+                0.9974831745273488
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "coordinate"
+          ],
+          "question": "Which drummers were second and fifth?",
+          "keys": [
+            "Noma and Ruma",
+            "Ruma and Noma"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Noma and Ruma",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Noma and Ruma",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "Who carried the banners?",
+          "keys": [
+            "Noma and Ruma",
+            "Ruma and Noma"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Ruma and Noma",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Ruma and Noma",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did the second and fifth drummers carry the banners?",
+          "keys": [
+            "courtyard",
+            "the courtyard"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "courtyard",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "courtyard",
+                0.9949726834651574
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bead Pouch",
+      "tags": [
+        "nominal",
+        "complement",
+        "beneficiary",
+        "property",
+        "and",
+        "identity"
+      ],
+      "text": "At the craft stall, Abeni bought a pouch of beads. Leke bought a carton of chalk. The pouch of beads was a present for Abeni's niece. Abeni put the small pouch inside a drawer.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "nominal"
+          ],
+          "question": "Who bought a pouch of beads?",
+          "keys": [
+            "Abeni"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Abeni",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Abeni",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "complement"
+          ],
+          "question": "What was Abeni's pouch of?",
+          "keys": [
+            "beads"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beads",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beads",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "beneficiary"
+          ],
+          "question": "Who was the present for?",
+          "keys": [
+            "Abeni's niece",
+            "niece"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "abeni's niece",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "abeni's niece",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "property"
+          ],
+          "question": "What size was the pouch?",
+          "keys": [
+            "small"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "small",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "small",
+                1.0
+              ],
+              [
+                "present",
+                0.4945065286847034
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the pouch at the end?",
+          "keys": [
+            "drawer",
+            "a drawer",
+            "inside a drawer"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "drawer",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "stall",
+                0.2
+              ],
+              [
+                "drawer",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Dented Bucket",
+      "tags": [
+        "causal",
+        "inversion",
+        "result",
+        "state",
+        "and",
+        "endpoint",
+        "continuity"
+      ],
+      "text": "A falling branch struck a bucket, so the bucket became dented. Because it became dented, Ivo stopped filling the bucket and placed it under a tap.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "patient"
+          ],
+          "question": "What struck the bucket?",
+          "keys": [
+            "falling branch",
+            "a falling branch",
+            "branch",
+            "the branch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "branch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "branch",
+                0.10036756468345172
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did the bucket become dented?",
+          "keys": [
+            "falling branch struck a bucket",
+            "a falling branch struck the bucket",
+            "branch struck bucket"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "A falling branch struck a bucket",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "dented",
+                0.6133725805991237
+              ],
+              [
+                "A falling branch struck a bucket",
+                0.631650771182836
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "result"
+          ],
+          "question": "What did the bucket become after the branch struck it?",
+          "keys": [
+            "dented"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "dented",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "dented",
+                0.008840792974043632
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "cause"
+          ],
+          "question": "Why did Ivo stop filling the bucket?",
+          "keys": [
+            "bucket became dented",
+            "the bucket became dented",
+            "it became dented"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "it became dented",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "it became dented",
+                0.9132508557288841
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the bucket at the end?",
+          "keys": [
+            "tap",
+            "a tap",
+            "under a tap"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "under tap",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "under tap",
+                0.8996324353165482
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Button Tin",
+      "tags": [
+        "quantity",
+        "continuity",
+        "across",
+        "owner",
+        "container",
+        "and",
+        "return"
+      ],
+      "text": "A tin held sixteen buttons. Ada gave seven buttons from the tin to Boma. Boma put three of them in a pouch and returned the other four to Ada.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "initial"
+          ],
+          "question": "How many buttons were in the tin at first?",
+          "keys": [
+            "16",
+            "sixteen"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 16,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                16,
+                0.5
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "transfer"
+          ],
+          "question": "How many buttons did Ada give Boma?",
+          "keys": [
+            "7",
+            "seven"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 7,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                7,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "container"
+          ],
+          "question": "How many buttons did Boma put in the pouch?",
+          "keys": [
+            "3",
+            "three"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 3,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                3,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "return"
+          ],
+          "question": "How many buttons did Boma return to Ada?",
+          "keys": [
+            "4",
+            "four"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 4,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                4,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "continuity"
+          ],
+          "question": "How many of those buttons remained with Boma?",
+          "keys": [
+            "3",
+            "three"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": 3,
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                3,
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Porch Lamp",
+      "tags": [
+        "nested",
+        "perspective",
+        "intention",
+        "aspect",
+        "and",
+        "temporal",
+        "content"
+      ],
+      "text": "Nneka believed that Iro wanted to carry a lamp to the porch. Iro began carrying it after dinner. Later, he set the lamp on a bench.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "perspective"
+          ],
+          "question": "Who believed that Iro wanted to carry a lamp?",
+          "keys": [
+            "Nneka"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "Nneka",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "Nneka",
+                0.9933398283938175
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "intention"
+          ],
+          "question": "What did Iro want to carry?",
+          "keys": [
+            "lamp",
+            "a lamp",
+            "the lamp"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "lamp",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "lamp",
+                0.9955549422957729
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "destination"
+          ],
+          "question": "Where did Iro want to carry the lamp to?",
+          "keys": [
+            "porch",
+            "the porch"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "porch",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "porch",
+                0.9955549422957729
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "time"
+          ],
+          "question": "When did Iro begin carrying the lamp?",
+          "keys": [
+            "dinner",
+            "after dinner"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "after dinner",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "after dinner",
+                0.9969451686028271
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "final"
+          ],
+          "question": "Where was the lamp at the end?",
+          "keys": [
+            "bench",
+            "a bench",
+            "on a bench"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "bench",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "bench",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "title": "Rabbit Beliefs",
+      "tags": [
+        "coordinated",
+        "group",
+        "perspective",
+        "and",
+        "actual",
+        "outcome"
+      ],
+      "text": "A rabbit waited near a hedge. Luma believed it wanted carrots, while Sani and Teri believed it wanted leaves. The rabbit later ate leaves beside the hedge.",
+      "complete": true,
+      "answers": [
+        {
+          "group": [
+            "single"
+          ],
+          "question": "What did Luma believe the rabbit wanted?",
+          "keys": [
+            "carrots"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "carrots",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "carrots",
+                0.9974040900882422
+              ],
+              [
+                "rabbit",
+                0.0009271190847458103
+              ],
+              [
+                "hedge",
+                0.0003090396949152701
+              ],
+              [
+                "it and wanted carrots",
+                4.1197450811918346e-05
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "group"
+          ],
+          "question": "What did Sani and Teri believe the rabbit wanted?",
+          "keys": [
+            "leaves"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "leaves",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "leaves",
+                0.9974040900882422
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "actual"
+          ],
+          "question": "What did the rabbit actually eat?",
+          "keys": [
+            "leaves"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "leaves",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "leaves",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "location"
+          ],
+          "question": "Where did the rabbit eat the leaves?",
+          "keys": [
+            "hedge",
+            "the hedge",
+            "beside the hedge"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "beside hedge",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "beside hedge",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        },
+        {
+          "group": [
+            "actor"
+          ],
+          "question": "Who ate the leaves?",
+          "keys": [
+            "rabbit",
+            "the rabbit"
+          ],
+          "grade": "pass",
+          "decision": {
+            "status": "supported",
+            "value": "rabbit",
+            "route": "native",
+            "missing": [],
+            "probabilities": [
+              [
+                "rabbit",
+                1.0
+              ]
+            ],
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}

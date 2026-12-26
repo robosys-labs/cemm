@@ -1,0 +1,241 @@
+{
+  "title": "Age-5 Oral General Comprehension Diagnostic v1",
+  "version": "1.0.0",
+  "administration": {
+    "mode": "oral_read_aloud",
+    "forms": ["A", "B"],
+    "fresh_memory_per_story": true,
+    "answer_mode": "open_response",
+    "choices_exposed": false,
+    "human_administration": "Give one form in one sitting. Read each story aloud at a natural pace, then ask its five questions without showing answer choices. Repeat only stories whose repetitions field is greater than one.",
+    "machine_administration": "Run both forms. Use a fresh Sapiens instance for every story and never train on the panel or its answers."
+  },
+  "interpretation": {
+    "purpose": "criterion-referenced defect localization, not a normed age-equivalence claim",
+    "primary_axes": ["content", "warrant", "parallel_form_stability"],
+    "developmental_core": ["literal_binding", "reference_tracking", "temporal_state", "goal_cause"],
+    "developmental_extension": ["belief_reality", "quantity_negation", "lexical_learning", "role_learning", "warranted_uncertainty", "grammar_composition"]
+  },
+  "stories": [
+    {
+      "id": "A-literal", "form": "A", "pair": "literal", "domain": "literal_binding", "repetitions": 1,
+      "story": "Lila put a red cup in the small bag. Omar put a blue cup in the big bag. Lila moved the red cup to the table. Omar looked in the small bag.",
+      "questions": [
+        {"id": "A-literal-1", "skill": "actor", "question": "Who put the red cup in the small bag?", "answers": ["Lila"], "statuses": ["supported"]},
+        {"id": "A-literal-2", "skill": "current_location", "question": "Where is the red cup now?", "answers": ["table"], "statuses": ["supported"]},
+        {"id": "A-literal-3", "skill": "object_binding", "question": "What did Omar put in the big bag?", "answers": ["blue cup"], "statuses": ["supported"]},
+        {"id": "A-literal-4", "skill": "actor_location", "question": "Who looked in the small bag?", "answers": ["Omar"], "statuses": ["supported"]},
+        {"id": "A-literal-5", "skill": "state_change", "question": "Did the red cup stay in the small bag?", "answers": [false], "statuses": ["contradicted"]}
+      ]
+    },
+    {
+      "id": "B-literal", "form": "B", "pair": "literal", "domain": "literal_binding", "repetitions": 1,
+      "story": "Tobi put a yellow plate in the tall box. Amina put a green plate in the short box. Tobi moved the yellow plate to the shelf. Amina looked in the tall box.",
+      "questions": [
+        {"id": "B-literal-1", "skill": "actor", "question": "Who put the yellow plate in the tall box?", "answers": ["Tobi"], "statuses": ["supported"]},
+        {"id": "B-literal-2", "skill": "current_location", "question": "Where is the yellow plate now?", "answers": ["shelf"], "statuses": ["supported"]},
+        {"id": "B-literal-3", "skill": "object_binding", "question": "What did Amina put in the short box?", "answers": ["green plate"], "statuses": ["supported"]},
+        {"id": "B-literal-4", "skill": "actor_location", "question": "Who looked in the tall box?", "answers": ["Amina"], "statuses": ["supported"]},
+        {"id": "B-literal-5", "skill": "state_change", "question": "Did the yellow plate stay in the tall box?", "answers": [false], "statuses": ["contradicted"]}
+      ]
+    },
+    {
+      "id": "A-reference", "form": "A", "pair": "reference", "domain": "reference_tracking", "repetitions": 1,
+      "story": "Mia was a girl. Leo was a boy. Mia carried a basket. Leo carried a drum. She gave it to him. Then he put it beside the door.",
+      "questions": [
+        {"id": "A-reference-1", "skill": "pronoun_actor", "question": "Who gave something to Leo?", "answers": ["Mia"], "statuses": ["supported"]},
+        {"id": "A-reference-2", "skill": "pronoun_object", "question": "What did Mia give to Leo?", "answers": ["basket"], "statuses": ["supported"]},
+        {"id": "A-reference-3", "skill": "pronoun_recipient", "question": "Who received the basket?", "answers": ["Leo"], "statuses": ["supported"]},
+        {"id": "A-reference-4", "skill": "cross_sentence_actor", "question": "Who put the basket beside the door?", "answers": ["Leo"], "statuses": ["supported"]},
+        {"id": "A-reference-5", "skill": "cross_sentence_location", "question": "Where was the basket at the end?", "answers": ["beside door"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "B-reference", "form": "B", "pair": "reference", "domain": "reference_tracking", "repetitions": 1,
+      "story": "Kofi was a boy. Zuri was a girl. Kofi carried a parcel. Zuri carried a bell. He gave it to her. Then she put it under the chair.",
+      "questions": [
+        {"id": "B-reference-1", "skill": "pronoun_actor", "question": "Who gave something to Zuri?", "answers": ["Kofi"], "statuses": ["supported"]},
+        {"id": "B-reference-2", "skill": "pronoun_object", "question": "What did Kofi give to Zuri?", "answers": ["parcel"], "statuses": ["supported"]},
+        {"id": "B-reference-3", "skill": "pronoun_recipient", "question": "Who received the parcel?", "answers": ["Zuri"], "statuses": ["supported"]},
+        {"id": "B-reference-4", "skill": "cross_sentence_actor", "question": "Who put the parcel under the chair?", "answers": ["Zuri"], "statuses": ["supported"]},
+        {"id": "B-reference-5", "skill": "cross_sentence_location", "question": "Where was the parcel at the end?", "answers": ["under chair"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "A-time", "form": "A", "pair": "time", "domain": "temporal_state", "repetitions": 1,
+      "story": "In the morning the ball was green. At lunch Ada painted it blue. In the evening the blue ball rolled under the bed.",
+      "questions": [
+        {"id": "A-time-1", "skill": "past_property", "question": "What color was the ball before lunch?", "answers": ["green"], "statuses": ["supported"]},
+        {"id": "A-time-2", "skill": "changed_property", "question": "What color was the ball after lunch?", "answers": ["blue"], "statuses": ["supported"]},
+        {"id": "A-time-3", "skill": "current_location", "question": "Where was the ball in the evening?", "answers": ["under bed"], "statuses": ["supported"]},
+        {"id": "A-time-4", "skill": "state_replacement", "question": "Did the ball remain green after lunch?", "answers": [false], "statuses": ["contradicted"]},
+        {"id": "A-time-5", "skill": "change_actor", "question": "Who changed the color of the ball?", "answers": ["Ada"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "B-time", "form": "B", "pair": "time", "domain": "temporal_state", "repetitions": 1,
+      "story": "In the morning the wagon was red. At lunch Musa painted it white. In the evening the white wagon rolled behind the gate.",
+      "questions": [
+        {"id": "B-time-1", "skill": "past_property", "question": "What color was the wagon before lunch?", "answers": ["red"], "statuses": ["supported"]},
+        {"id": "B-time-2", "skill": "changed_property", "question": "What color was the wagon after lunch?", "answers": ["white"], "statuses": ["supported"]},
+        {"id": "B-time-3", "skill": "current_location", "question": "Where was the wagon in the evening?", "answers": ["behind gate"], "statuses": ["supported"]},
+        {"id": "B-time-4", "skill": "state_replacement", "question": "Did the wagon remain red after lunch?", "answers": [false], "statuses": ["contradicted"]},
+        {"id": "B-time-5", "skill": "change_actor", "question": "Who changed the color of the wagon?", "answers": ["Musa"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "A-goal", "form": "A", "pair": "goal", "domain": "goal_cause", "repetitions": 1,
+      "story": "Ayo wanted the kite from a high shelf. He carried a stool beside the shelf. He stood on the stool and took the kite. When the stool wobbled, Ayo stepped down.",
+      "questions": [
+        {"id": "A-goal-1", "skill": "goal", "question": "What did Ayo want?", "answers": ["kite"], "statuses": ["supported"]},
+        {"id": "A-goal-2", "skill": "means_end", "question": "Why did Ayo carry the stool to the shelf?", "answers": ["to reach kite", "to get kite", "reach kite", "get kite"], "statuses": ["supported"]},
+        {"id": "A-goal-3", "skill": "instrument", "question": "What helped Ayo reach the kite?", "answers": ["stool"], "statuses": ["supported"]},
+        {"id": "A-goal-4", "skill": "goal_not_fact", "question": "Did Ayo already have the kite when he first wanted it?", "answers": [false], "statuses": ["contradicted"]},
+        {"id": "A-goal-5", "skill": "proximate_cause", "question": "Why did Ayo step down?", "answers": ["stool wobbled", "because stool wobbled"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "B-goal", "form": "B", "pair": "goal", "domain": "goal_cause", "repetitions": 1,
+      "story": "Bisi wanted the jar from a high cupboard. She carried a chair beside the cupboard. She stood on the chair and took the jar. When the chair shook, Bisi stepped down.",
+      "questions": [
+        {"id": "B-goal-1", "skill": "goal", "question": "What did Bisi want?", "answers": ["jar"], "statuses": ["supported"]},
+        {"id": "B-goal-2", "skill": "means_end", "question": "Why did Bisi carry the chair to the cupboard?", "answers": ["to reach jar", "to get jar", "reach jar", "get jar"], "statuses": ["supported"]},
+        {"id": "B-goal-3", "skill": "instrument", "question": "What helped Bisi reach the jar?", "answers": ["chair"], "statuses": ["supported"]},
+        {"id": "B-goal-4", "skill": "goal_not_fact", "question": "Did Bisi already have the jar when she first wanted it?", "answers": [false], "statuses": ["contradicted"]},
+        {"id": "B-goal-5", "skill": "proximate_cause", "question": "Why did Bisi step down?", "answers": ["chair shook", "because chair shook"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "A-belief", "form": "A", "pair": "belief", "domain": "belief_reality", "repetitions": 1,
+      "story": "Nia put a marble in a basket. Nia went into the garden. Sola moved the marble to a box. Nia did not see Sola move it. Nia thought the marble was still in the basket.",
+      "questions": [
+        {"id": "A-belief-1", "skill": "actual_state", "question": "Where is the marble really?", "answers": ["box"], "statuses": ["supported"]},
+        {"id": "A-belief-2", "skill": "represented_state", "question": "Where did Nia think the marble was?", "answers": ["basket"], "statuses": ["supported"]},
+        {"id": "A-belief-3", "skill": "event_actor", "question": "Who moved the marble?", "answers": ["Sola"], "statuses": ["supported"]},
+        {"id": "A-belief-4", "skill": "perception_negation", "question": "Did Nia see Sola move the marble?", "answers": [false], "statuses": ["contradicted"]},
+        {"id": "A-belief-5", "skill": "belief_prediction", "question": "Where will Nia look for the marble first?", "answers": ["basket"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "B-belief", "form": "B", "pair": "belief", "domain": "belief_reality", "repetitions": 1,
+      "story": "Eli put a shell in a cup. Eli went into the yard. Toma moved the shell to a drawer. Eli did not see Toma move it. Eli thought the shell was still in the cup.",
+      "questions": [
+        {"id": "B-belief-1", "skill": "actual_state", "question": "Where is the shell really?", "answers": ["drawer"], "statuses": ["supported"]},
+        {"id": "B-belief-2", "skill": "represented_state", "question": "Where did Eli think the shell was?", "answers": ["cup"], "statuses": ["supported"]},
+        {"id": "B-belief-3", "skill": "event_actor", "question": "Who moved the shell?", "answers": ["Toma"], "statuses": ["supported"]},
+        {"id": "B-belief-4", "skill": "perception_negation", "question": "Did Eli see Toma move the shell?", "answers": [false], "statuses": ["contradicted"]},
+        {"id": "B-belief-5", "skill": "belief_prediction", "question": "Where will Eli look for the shell first?", "answers": ["cup"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "A-quantity", "form": "A", "pair": "quantity", "domain": "quantity_negation", "repetitions": 1,
+      "story": "Five ducks were in the pond. Two ducks swam to the reeds. One duck climbed onto the bank. Two ducks stayed in the open water.",
+      "questions": [
+        {"id": "A-quantity-1", "skill": "initial_count", "question": "How many ducks were in the pond at first?", "answers": [5], "statuses": ["supported"]},
+        {"id": "A-quantity-2", "skill": "partitive_count", "question": "How many ducks went to the reeds?", "answers": [2], "statuses": ["supported"]},
+        {"id": "A-quantity-3", "skill": "partitive_count", "question": "How many ducks went onto the bank?", "answers": [1], "statuses": ["supported"]},
+        {"id": "A-quantity-4", "skill": "remaining_count", "question": "How many ducks stayed in the open water?", "answers": [2], "statuses": ["supported"]},
+        {"id": "A-quantity-5", "skill": "quantifier_negation", "question": "Did all five ducks go to the reeds?", "answers": [false], "statuses": ["contradicted"]}
+      ]
+    },
+    {
+      "id": "B-quantity", "form": "B", "pair": "quantity", "domain": "quantity_negation", "repetitions": 1,
+      "story": "Six rabbits were in the field. Three rabbits ran to a bush. Two rabbits hid behind a log. One rabbit stayed on the grass.",
+      "questions": [
+        {"id": "B-quantity-1", "skill": "initial_count", "question": "How many rabbits were in the field at first?", "answers": [6], "statuses": ["supported"]},
+        {"id": "B-quantity-2", "skill": "partitive_count", "question": "How many rabbits went to the bush?", "answers": [3], "statuses": ["supported"]},
+        {"id": "B-quantity-3", "skill": "partitive_count", "question": "How many rabbits hid behind the log?", "answers": [2], "statuses": ["supported"]},
+        {"id": "B-quantity-4", "skill": "remaining_count", "question": "How many rabbits stayed on the grass?", "answers": [1], "statuses": ["supported"]},
+        {"id": "B-quantity-5", "skill": "quantifier_negation", "question": "Did all six rabbits run to the bush?", "answers": [false], "statuses": ["contradicted"]}
+      ]
+    },
+    {
+      "id": "A-lexicon", "form": "A", "pair": "lexicon", "domain": "lexical_learning", "repetitions": 3,
+      "story": "A dax was a small brush for sweeping crumbs. Tia swept crumbs with the dax. Then she washed the dax and put it in a drawer.",
+      "questions": [
+        {"id": "A-lexicon-1", "skill": "unknown_word_kind", "question": "What kind of thing was a dax?", "answers": ["small brush", "brush"], "statuses": ["supported"]},
+        {"id": "A-lexicon-2", "skill": "unknown_word_function", "question": "What was the dax used for?", "answers": ["sweeping crumbs", "sweep crumbs"], "statuses": ["supported"]},
+        {"id": "A-lexicon-3", "skill": "unknown_word_actor", "question": "Who used the dax?", "answers": ["Tia"], "statuses": ["supported"]},
+        {"id": "A-lexicon-4", "skill": "unknown_word_state", "question": "Where was the dax at the end?", "answers": ["drawer"], "statuses": ["supported"]},
+        {"id": "A-lexicon-5", "skill": "unknown_word_transfer", "question": "What could Ada use to sweep crumbs?", "answers": ["dax"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "B-lexicon", "form": "B", "pair": "lexicon", "domain": "lexical_learning", "repetitions": 3,
+      "story": "A wug was a small cup for pouring water. Kemi poured water with the wug. Then she dried the wug and put it on a shelf.",
+      "questions": [
+        {"id": "B-lexicon-1", "skill": "unknown_word_kind", "question": "What kind of thing was a wug?", "answers": ["small cup", "cup"], "statuses": ["supported"]},
+        {"id": "B-lexicon-2", "skill": "unknown_word_function", "question": "What was the wug used for?", "answers": ["pouring water", "pour water"], "statuses": ["supported"]},
+        {"id": "B-lexicon-3", "skill": "unknown_word_actor", "question": "Who used the wug?", "answers": ["Kemi"], "statuses": ["supported"]},
+        {"id": "B-lexicon-4", "skill": "unknown_word_state", "question": "Where was the wug at the end?", "answers": ["shelf"], "statuses": ["supported"]},
+        {"id": "B-lexicon-5", "skill": "unknown_word_transfer", "question": "What could Bola use to pour water?", "answers": ["wug"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "A-role", "form": "A", "pair": "role", "domain": "role_learning", "repetitions": 1,
+      "story": "Pia zorbed a shell to Ken. After that Ken had the shell and Pia did not. Lila zorbed a bead to Omar. After that Omar had the bead and Lila did not. Today Nia zorbed a coin to Tobi.",
+      "questions": [
+        {"id": "A-role-1", "skill": "effect_transfer", "question": "Who had the coin after Nia zorbed it?", "answers": ["Tobi"], "statuses": ["supported"]},
+        {"id": "A-role-2", "skill": "source_loss", "question": "What did Nia no longer have?", "answers": ["coin"], "statuses": ["supported"]},
+        {"id": "A-role-3", "skill": "learned_recipient", "question": "Who received the bead?", "answers": ["Omar"], "statuses": ["supported"]},
+        {"id": "A-role-4", "skill": "operator_meaning", "question": "What happens when someone zorbs a thing to another person?", "answers": ["other person gets it", "other person has it", "they give it", "give it"], "statuses": ["supported"]},
+        {"id": "A-role-5", "skill": "effect_negation", "question": "Did Nia still have the coin after she zorbed it?", "answers": [false], "statuses": ["contradicted"]}
+      ]
+    },
+    {
+      "id": "B-role", "form": "B", "pair": "role", "domain": "role_learning", "repetitions": 1,
+      "story": "Ravi pelled a drum to Sefi. After that Sefi had the drum and Ravi did not. Zina pelled a book to Musa. After that Musa had the book and Zina did not. Today Kora pelled a key to Bayo.",
+      "questions": [
+        {"id": "B-role-1", "skill": "effect_transfer", "question": "Who had the key after Kora pelled it?", "answers": ["Bayo"], "statuses": ["supported"]},
+        {"id": "B-role-2", "skill": "source_loss", "question": "What did Kora no longer have?", "answers": ["key"], "statuses": ["supported"]},
+        {"id": "B-role-3", "skill": "learned_recipient", "question": "Who received the book?", "answers": ["Musa"], "statuses": ["supported"]},
+        {"id": "B-role-4", "skill": "operator_meaning", "question": "What happens when someone pells a thing to another person?", "answers": ["other person gets it", "other person has it", "they give it", "give it"], "statuses": ["supported"]},
+        {"id": "B-role-5", "skill": "effect_negation", "question": "Did Kora still have the key after she pelled it?", "answers": [false], "statuses": ["contradicted"]}
+      ]
+    },
+    {
+      "id": "A-uncertain", "form": "A", "pair": "uncertain", "domain": "warranted_uncertainty", "repetitions": 1,
+      "story": "Mina was a girl. Tola was a girl. Mina carried a kite. Tola carried a drum. She put it beside the bench.",
+      "questions": [
+        {"id": "A-uncertain-1", "skill": "known_binding", "question": "What did Mina carry?", "answers": ["kite"], "statuses": ["supported"]},
+        {"id": "A-uncertain-2", "skill": "known_binding", "question": "What did Tola carry?", "answers": ["drum"], "statuses": ["supported"]},
+        {"id": "A-uncertain-3", "skill": "ambiguous_actor", "question": "Who put something beside the bench?", "answers": [null], "statuses": ["unresolved", "unknown"]},
+        {"id": "A-uncertain-4", "skill": "ambiguous_object", "question": "What was put beside the bench?", "answers": [null], "statuses": ["unresolved", "unknown"]},
+        {"id": "A-uncertain-5", "skill": "recoverable_partial", "question": "Where was something put?", "answers": ["beside bench"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "B-uncertain", "form": "B", "pair": "uncertain", "domain": "warranted_uncertainty", "repetitions": 1,
+      "story": "Ayo was a boy. Dapo was a boy. Ayo carried a ball. Dapo carried a book. He put it under the table.",
+      "questions": [
+        {"id": "B-uncertain-1", "skill": "known_binding", "question": "What did Ayo carry?", "answers": ["ball"], "statuses": ["supported"]},
+        {"id": "B-uncertain-2", "skill": "known_binding", "question": "What did Dapo carry?", "answers": ["book"], "statuses": ["supported"]},
+        {"id": "B-uncertain-3", "skill": "ambiguous_actor", "question": "Who put something under the table?", "answers": [null], "statuses": ["unresolved", "unknown"]},
+        {"id": "B-uncertain-4", "skill": "ambiguous_object", "question": "What was put under the table?", "answers": [null], "statuses": ["unresolved", "unknown"]},
+        {"id": "B-uncertain-5", "skill": "recoverable_partial", "question": "Where was something put?", "answers": ["under table"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "A-grammar", "form": "A", "pair": "grammar", "domain": "grammar_composition", "repetitions": 1,
+      "story": "A farmer caught a fox in a net. The fox was carried by the farmer to a barn. Later the fox chased a hen, but it did not catch the hen. The farmer opened the net and the fox ran away.",
+      "questions": [
+        {"id": "A-grammar-1", "skill": "active_voice", "question": "Who caught the fox?", "answers": ["farmer"], "statuses": ["supported"]},
+        {"id": "A-grammar-2", "skill": "passive_patient", "question": "Who was carried to the barn?", "answers": ["fox"], "statuses": ["supported"]},
+        {"id": "A-grammar-3", "skill": "passive_actor", "question": "Who carried the fox to the barn?", "answers": ["farmer"], "statuses": ["supported"]},
+        {"id": "A-grammar-4", "skill": "clause_negation", "question": "Did the fox catch the hen?", "answers": [false], "statuses": ["contradicted"]},
+        {"id": "A-grammar-5", "skill": "coordination", "question": "What happened after the farmer opened the net?", "answers": ["fox ran away", "the fox ran away"], "statuses": ["supported"]}
+      ]
+    },
+    {
+      "id": "B-grammar", "form": "B", "pair": "grammar", "domain": "grammar_composition", "repetitions": 1,
+      "story": "A ranger caught a dog with a rope. The dog was led by the ranger to a gate. Later the dog chased a cat, but it did not bite the cat. The ranger untied the rope and the dog ran home.",
+      "questions": [
+        {"id": "B-grammar-1", "skill": "active_voice", "question": "Who caught the dog?", "answers": ["ranger"], "statuses": ["supported"]},
+        {"id": "B-grammar-2", "skill": "passive_patient", "question": "Who was led to the gate?", "answers": ["dog"], "statuses": ["supported"]},
+        {"id": "B-grammar-3", "skill": "passive_actor", "question": "Who led the dog to the gate?", "answers": ["ranger"], "statuses": ["supported"]},
+        {"id": "B-grammar-4", "skill": "clause_negation", "question": "Did the dog bite the cat?", "answers": [false], "statuses": ["contradicted"]},
+        {"id": "B-grammar-5", "skill": "coordination", "question": "What happened after the ranger untied the rope?", "answers": ["dog ran home", "the dog ran home"], "statuses": ["supported"]}
+      ]
+    }
+  ]
+}
