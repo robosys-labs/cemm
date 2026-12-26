@@ -901,6 +901,43 @@ class Situation:
                         if tags & {'person','animate','person_ref','pron_person'}:continue
                         proof.extend(prev.proof)
                         return candidate
+            if token and token.has('male','female'):
+                # A gendered pronoun must not default to the most
+                # recent actor when that actor carries no person
+                # evidence: prefer an explicitly form-matching
+                # referent, then a person-typed participant, over
+                # an untyped salient entity.
+                from .reference import entity_form
+                _desired='male' if token.has('male') else 'female'
+                for _prev in reversed(self.last):
+                    _roles=dict(_prev.roles)
+                    _cands=[_roles[k] for k in ('actor','to','item','location')
+                            if _roles.get(k) and _roles[k]!=actor
+                            and entity_form(self,_roles[k])==_desired]
+                    if len(_cands)==1:
+                        proof.extend(_prev.proof)
+                        return _cands[0]
+                for _prev in reversed(self.last):
+                    _roles=dict(_prev.roles)
+                    _cands=[]
+                    for _k in ('actor','to','item','location'):
+                        _v=_roles.get(_k)
+                        if not _v or _v==actor or _v not in self.k.entities:continue
+                        if 'person' in self.k.entities[_v].types:
+                            _cands.append(_v)
+                    _cands=unique(_cands)
+                    if len(_cands)==1:
+                        proof.extend(_prev.proof)
+                        return _cands[0]
+                for _prev in reversed(self.last):
+                    _roles=dict(_prev.roles)
+                    _cands=[_roles[k] for k in ('actor/owner',)
+                            if _roles.get(k) and _roles[k]!=actor
+                            and _roles[k] in self.k.entities]
+                    _cands=unique(_cands)
+                    if len(_cands)==1:
+                        proof.extend(_prev.proof)
+                        return _cands[0]
             for prev in reversed(self.last):
                 roles=dict(prev.roles)
                 if self._has(prev.op,'cause'):
@@ -1063,16 +1100,37 @@ class Situation:
                 # tag set would let a plural (``oranges``) inherit its
                 # singular's colour and wrongly resume the old entity.
                 _exact=('color' in self.language.lexicon.forms.get(_ow[0],()))
-                if ((_ow and _exact)
+                # A definite (or properly named) single-head mention
+                # resumes the unique earlier bearer of that head, even
+                # when the bearer is a plain plural or a possessive
+                # phrase.  Resuming by head instead of minting a
+                # second entity keeps one referent across mention forms.
+                _singular_use=any(
+                    dict(prev.roles).get('amount') is not None
+                    and key(self.display(dict(prev.roles)['amount']))=='1'
+                    and candidates[0] in dict(prev.roles).values()
+                    for prev in self.claims)
+                _head_resume=((definite or proper) and _ow
+                              and singular(_ow[-1],_lex)==singular(n,_lex)
+                              and (proper or _singular_use)
+                              and candidates[0] not in self.k.collections
+                              and candidates[0] not in
+                                  {row.subject for row in self.k.ordinals}
+                              and not any(self.language.lexicon.word(w).has('ordinal')
+                                          for w in _ow))
+                if ((_ow and _exact) or _head_resume
                         or (self._proper_surface(original)
                             and len(original.split())>1
                             and not self._proper_surface(label))):
                     proof.extend(self.k.entities[candidates[0]].evidence)
+                    self.register(label,candidates[0])
                     return candidates[0]
         if n in self.collections and all(self.collections[n]):
             ident=self.k.new_collection(self.collections[n],label=label,evidence=unique(proof))
-        else:ident=self.k.new_entity(label,types=('person',) if proper and role=='actor' else (),
-                                     evidence=unique(proof))
+        else:ident=self.k.new_entity(label,types=('person',)
+                                     if proper and (role=='actor'
+                                                    or role.endswith('/owner'))
+                                     else (),evidence=unique(proof))
         self.labels[ident]=label
         self.register(label,ident)
         return ident
@@ -2016,7 +2074,11 @@ class Situation:
                 self.claims.append(claim)
                 if r.kind=='text':self.inputs[r.key].append((claim,{port:data.get(port) for port in roles}))
                 if ((not context or scenario and context==scenario) and
-                        phase in ('actual','completed') and sign>0 and int(data.get('_rank',0))==0):
+                        phase in ('actual','completed') and int(data.get('_rank',0))==0):
+                    # Discourse focus tracks referents, not polarity:
+                    # participants of a denied occurrence remain
+                    # available to later pronouns (their sign still
+                    # gates actualization in _execute).
                     self.last.append(claim)
                 if self._has(op,'naming','rename') and 'item' in roles and 'actor' in roles and sign>0 and phase=='actual':
                     self.titles[roles['actor']]=roles['item']

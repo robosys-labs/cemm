@@ -147,16 +147,106 @@ function eventCard(t,index) {
   }
   return article
 }
-function render(data) {
-  state = data
-  el('doc').replaceChildren(...data.documents.map((id,i)=>new Option('Story '+(i+1),id)))
-  el('doc').value = data.document
-  el('save').textContent = state.stamp === 'empty' ? 'Local session' : 'Saved locally'
+let prevKnowledge = null
+function renderKnowledge(k) {
+  if (!k) return
+  const prevEntities = new Map((prevKnowledge?.entities || []).map(e => [e.id, JSON.stringify(e)]))
+  const prevEvents = new Set((prevKnowledge?.events || []).map(e => e.id))
+  const prevQuant = new Map((prevKnowledge?.quantities || []).map(q => [q.id, JSON.stringify(q)]))
+  const counts = k.counts || {}
+  el('kstats').textContent = `${counts.entities||0} entities · ${counts.events||0} events · ${counts.states||0} state facts · ${counts.quantities||0} quantities · Revision ${k.revision}`
+  let changedEntities = 0, freshEvents = 0, changedQuant = 0
+  el('kentities').replaceChildren()
+  el('kmentionlist').replaceChildren()
+  for (const e of k.entities) {
+    const changed = prevKnowledge && prevEntities.get(e.id) !== JSON.stringify(e)
+    if (changed) changedEntities++
+    if (e.mention_only) {
+      el('kmentionlist').append(node('span', e.label, 'chip'))
+      continue
+    }
+    const card = node('div', undefined, 'kcard' + (changed ? ' changed' : ''))
+    card.dataset.entity = e.id
+    const head = node('div', undefined, 'krow')
+    head.append(node('span', e.label, 'klabel'))
+    for (const t of e.types) head.append(node('span', t, 'chip type'))
+    card.append(head)
+    for (const state of e.states) {
+      const row = node('div', undefined, 'krow')
+      row.append(node('b', state.relation + ' → '), node('span', String(state.value)))
+      if (state.polarity < 0) row.append(node('span', ' (denied)', 'chip neg'))
+      if (state.mode && state.mode !== 'reported') row.append(node('span', state.mode, 'chip'))
+      row.append(node('small', ' · from ' + (state.sources||[]).filter(s=>!s.startsWith('curriculum:')).join(', ')))
+      card.append(row)
+    }
+    for (const [rel, values] of Object.entries(e.properties || {})) {
+      if ((e.states||[]).some(s => s.relation === rel)) continue
+      const row = node('div', undefined, 'krow')
+      row.append(node('b', rel + ' → '), node('span', values.join(', ')))
+      card.append(row)
+    }
+    if (e.capabilities?.length) {
+      const row = node('div', undefined, 'krow')
+      row.append(node('b', 'seen acting: '))
+      for (const op of e.capabilities) row.append(node('span', op, 'chip'))
+      card.append(row)
+    }
+    el('kentities').append(card)
+  }
+  if (!k.entities.some(e => !e.mention_only)) el('kentities').append(node('p', 'Nothing read yet. Entities, properties and capabilities appear here as you read.'))
+  el('kevents').replaceChildren()
+  for (const ev of [...k.events].reverse()) {
+    const fresh = prevKnowledge && ev.id && !prevEvents.has(ev.id)
+    if (fresh) freshEvents++
+    const row = node('div', undefined, 'kevent' + (fresh ? ' changed' : ''))
+    row.append(node('span', (ev.sign < 0 ? 'not ' : '') + ev.op, 'kop'))
+    for (const [role, value] of Object.entries(ev.roles || {})) {
+      row.append(node('span', ' · ' + role + ': ' + value, 'krole'))
+    }
+    if (ev.missing?.length) row.append(node('span', 'missing ' + ev.missing.join(', '), 'chip neg'))
+    el('kevents').append(row)
+  }
+  if (!k.events.length) el('kevents').append(node('p', 'No events yet.'))
+  el('kquant').replaceChildren()
+  for (const q of k.quantities) {
+    const changed = prevKnowledge && prevQuant.get(q.id) !== JSON.stringify(q)
+    if (changed) changedQuant++
+    const row = node('div', undefined, 'krow' + (changed ? ' changed' : ''))
+    row.append(node('b', String(q.subject) + ' · ' + q.dimension + ' = '), node('span', String(q.value) + (q.unit ? ' ' + q.unit : '')))
+    row.append(node('small', (q.exact ? ' exact' : ' estimated') + ' · step ' + q.start))
+    el('kquant').append(row)
+  }
+  if (!k.quantities.length) el('kquant').append(node('p', 'No quantities yet.'))
+  el('kopen').replaceChildren()
+  const open = k.open || {}
+  const lines = []
+  for (const b of open.blocked || []) lines.push(`Blocked ${b.op || b.claim}: ${b.reason}`)
+  if (open.unsettled) lines.push(`${open.unsettled} unsettled claim(s)`)
+  if (open.disputes) lines.push(`${open.disputes} disputed key(s)`)
+  el('kopen').append(node('div', lines.length ? lines.join(' · ') : 'Nothing open. Blocked, unsettled and disputed items will appear here.'))
+  const summary = []
+  if (prevKnowledge && k.revision !== prevKnowledge.revision) {
+    if (changedEntities) summary.push(changedEntities + ' entit' + (changedEntities === 1 ? 'y' : 'ies') + ' new/changed')
+    if (freshEvents) summary.push(freshEvents + ' new event' + (freshEvents === 1 ? '' : 's'))
+    if (changedQuant) summary.push(changedQuant + ' quantity change' + (changedQuant === 1 ? '' : 's'))
+  }
+  el('kchange').textContent = summary.length ? 'Updated: ' + summary.join(' · ') : ''
+  prevKnowledge = k
+}
+function renderSources(data) {
   const count = data.sources.filter(r=>r.active).length
   el('sources').textContent = 'Sources · '+count
   el('stats').textContent = count+' active · Revision '+data.revision
   el('records').replaceChildren(...data.sources.slice().reverse().map(sourceCard))
   if (!data.sources.length) el('records').append(node('p','Read a sentence or teach a verb to add your first source.'))
+}
+function render(data) {
+  state = data
+  el('doc').replaceChildren(...data.documents.map((id,i)=>new Option('Story '+(i+1),id)))
+  el('doc').value = data.document
+  el('save').textContent = state.stamp === 'empty' ? 'Local session' : 'Saved locally'
+  renderSources(data)
+  renderKnowledge(data.knowledge)
   el('welcome').hidden = data.turns.length>0
   el('log').replaceChildren(...data.turns.map(eventCard))
   el('meta').textContent = 'v'+data.engine+' · Enter to send · Shift + Enter for a new line'
@@ -177,6 +267,33 @@ for (const [label,story,q] of [
   el('examples').append(b)
 }
 el('sources').onclick = ()=>panel(el('panel').hidden)
+el('knowledgebtn').onclick = ()=>{
+  const box = el('knowledge')
+  box.hidden = !box.hidden
+  el('knowledgebtn').setAttribute('aria-expanded', String(!box.hidden))
+}
+if (matchMedia('(max-width:900px)').matches) {
+  el('knowledge').hidden = true
+  el('knowledgebtn').setAttribute('aria-expanded', 'false')
+}
+async function pollKnowledge() {
+  if (busy || document.hidden || !state) return
+  try {
+    const response = await fetch('/api/state')
+    const data = await response.json()
+    if (!response.ok || data.stamp === state.stamp) return
+    token = data.token
+    state = data
+    el('doc').replaceChildren(...data.documents.map((id,i)=>new Option('Story '+(i+1),id)))
+    el('doc').value = data.document
+    el('save').textContent = state.stamp === 'empty' ? 'Local session' : 'Saved locally'
+    renderSources(data)
+    renderKnowledge(data.knowledge)
+    el('log').replaceChildren(...data.turns.map(eventCard))
+    el('welcome').hidden = data.turns.length>0
+  } catch {}
+}
+setInterval(pollKnowledge, 4000)
 el('hide').onclick = ()=>panel(false)
 el('new').onclick = ()=>submit({action:'new'})
 el('doc').onchange = ()=>submit({action:'switch',document:el('doc').value})

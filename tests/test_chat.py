@@ -66,6 +66,47 @@ class ChatTests(TestCase):
         turn=self.send('talk',text='Hello. Tom ran. Who ran?')
         self.assertEqual(turn['value'],'Tom')
 
+    def test_knowledge_snapshot_tracks_session_state(self):
+        # The browser payload carries a live, labeled snapshot of the
+        # native view: entities with types/properties, current states,
+        # events and quantities -- updated on every turn, empty before.
+        empty = self.chat.state()['knowledge']
+        self.assertEqual(empty['entities'], [])
+        self.assertEqual(empty['events'], [])
+        self.send('talk', text='Lina owns a toy. She gave it to Amos. '
+                               'Amos moved to Ketu. Mia had five coins. '
+                               'She gave two of them to Ada.')
+        snap = self.chat.state()['knowledge']
+        by_label = {e['label']: e for e in snap['entities']}
+        toy = by_label['toy']
+        # Entity properties aggregate every evidenced value; the
+        # current value lives in states (latest open fluent).
+        self.assertEqual(toy['properties'].get('owner'), ['Amos', 'Lina'])
+        self.assertEqual(toy['properties'].get('prior_owner'), ['Lina'])
+        states = {s['relation']: s['value'] for s in toy['states']}
+        self.assertEqual(states['owner'], 'Amos')
+        self.assertEqual(states['custody'], 'Amos')
+        lina = by_label['Lina']
+        self.assertIn('give', lina['capabilities'])
+        self.assertIn('own', lina['capabilities'])
+        self.assertIn('person', lina['types'])
+        amos = by_label['Amos']
+        self.assertEqual({s['relation']: s['value'] for s in amos['states']}['location'], 'Ketu')
+        ops = [e['op'] for e in snap['events']]
+        self.assertEqual(ops, ['own', 'give', 'move', 'have', 'give'])
+        give = snap['events'][1]
+        self.assertEqual(give['roles'].get('to'), 'Amos')
+        self.assertEqual(give['roles'].get('item'), 'toy')
+        quantities = {(q['subject'], q['dimension']): q['value'] for q in snap['quantities']}
+        self.assertEqual(quantities[('Mia', 'coin')], 5)
+        self.assertEqual(snap['counts']['entities'], len(snap['entities']))
+        self.assertGreater(snap['counts']['states'], 0)
+        # Retraction visibly removes the facts again (realtime panel).
+        self.send('retract', id=2)
+        snap2 = self.chat.state()['knowledge']
+        toy2 = {e['label']: e for e in snap2['entities']}['toy']
+        self.assertEqual({s['relation']: s['value'] for s in toy2['states']}['owner'], 'Lina')
+
     def test_ask_is_not_a_story_write(self):
         self.send('ask',text='Where is Obi?')
         self.assertEqual(self.chat.state()['revision'],0)

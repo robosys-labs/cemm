@@ -36,6 +36,119 @@ def source_rows(mind):
             and r.document in (mind.document, '*')]
 
 
+def _num(value):
+    return int(value) if float(value).is_integer() else value
+
+
+def knowledge_snapshot(mind):
+    """A display snapshot of the current native view for the chat UI.
+
+    This is presentation only: it reads the already-built Situation
+    (entities, typed state fluents, claims, quantities) and labels
+    every id through the view's own labels. It never writes kernels,
+    claims or journal records, and an empty story yields empty lists.
+    """
+    view = mind.current
+    kernel = view.k
+    labels = dict(getattr(view, 'labels', {}) or {})
+
+    def label(entity_id):
+        entity_id = str(entity_id)
+        if entity_id in labels:
+            return labels[entity_id]
+        entity = kernel.entities.get(entity_id)
+        if entity is not None and entity.aliases:
+            return max(entity.aliases, key=entity.aliases.get)
+        return entity_id
+
+    def evidence_sources(evidence):
+        seen = []
+        for leaf in evidence or ():
+            source = getattr(leaf, 'source', None)
+            if source and source not in seen:
+                seen.append(source)
+        return seen
+
+    # Current fluent per (subject, relation): the latest open interval,
+    # falling back to the latest closed one.
+    current_states = {}
+    for state in kernel.states:
+        key = (state.subject, state.relation)
+        prior = current_states.get(key)
+        rank = (state.end is None, state.start or 0)
+        if prior is None or rank > prior[0]:
+            current_states[key] = (rank, state)
+
+    claims = list(getattr(view, 'claims', ()) or ())
+    capabilities = {}
+    for claim in claims:
+        roles = dict(claim.roles)
+        actor = roles.get('actor')
+        if actor and claim.op not in ('be', 'state'):
+            capabilities.setdefault(str(actor), set()).add(claim.op)
+
+    entities = []
+    for entity_id, entity in sorted(kernel.entities.items()):
+        properties = {rel: [label(v) for v in sorted(values, key=lambda v: label(v))]
+                      for rel, values in sorted(entity.properties.items())}
+        states = []
+        for (subject, relation), (_rank, state) in sorted(current_states.items()):
+            if subject != entity_id:
+                continue
+            states.append(dict(relation=relation, value=label(state.value),
+                               polarity=state.polarity,
+                               mode=str(getattr(state.epistemic, 'value', state.epistemic)),
+                               start=state.start, end=state.end,
+                               confidence=_num(state.confidence),
+                               sources=evidence_sources(state.evidence)))
+        caps = sorted(capabilities.get(entity_id, ()))
+        entities.append(dict(
+            id=entity_id, label=label(entity_id),
+            aliases=sorted(entity.aliases), types=sorted(entity.types),
+            properties=properties, states=states, capabilities=caps,
+            # Presentation flag: the kernel also tracks bare mention
+            # artifacts (relation words, phrases); they carry no type,
+            # property, state or action and the UI collapses them.
+            mention_only=not (entity.types or properties or states or caps)))
+
+    events = []
+    for claim in claims:
+        events.append(dict(
+            id=str(getattr(claim, 'uid', '') or ''),
+            op=claim.op,
+            roles={role: label(value) for role, value in claim.roles
+                   if role not in ('relation',)},
+            sign=claim.sign, phase=claim.phase,
+            missing=[str(m) for m in getattr(claim, 'missing_roles', ()) or ()],
+            sources=evidence_sources(getattr(claim, 'proof', ()))))
+
+    quantities = []
+    for q in getattr(kernel, 'quantities', ()) or ():
+        quantities.append(dict(
+            id=str(getattr(q, 'identity', '') or ''), subject=label(q.subject),
+            subject_id=str(q.subject), dimension=str(q.dimension),
+            value=_num(q.value), unit=label(q.unit) if str(q.unit) in labels or str(q.unit) in kernel.entities else str(q.unit),
+            exact=bool(getattr(q, 'exact', False)), start=getattr(q, 'start', None),
+            confidence=_num(q.confidence)))
+
+    claim_ops = {str(getattr(c, 'uid', '')): c.op for c in claims}
+    blocked = []
+    for entry in getattr(view, 'blocked', ()) or ():
+        try:
+            uid, reason = entry
+        except (TypeError, ValueError):
+            continue
+        blocked.append(dict(claim=str(uid), op=claim_ops.get(str(uid), ''), reason=str(reason)))
+    open_items = dict(blocked=blocked,
+                      unsettled=len(getattr(view, 'unsettled', ()) or ()),
+                      disputes=len(getattr(view, 'disputes', ()) or ()))
+    return dict(revision=mind.revision, document=mind.document,
+                entities=entities, events=events, quantities=quantities,
+                open=open_items,
+                counts=dict(entities=len(entities), events=len(events),
+                            states=len(kernel.states), quantities=len(quantities)))
+
+
 def _social_kind(mind, text):
     """Classify a purely conversational turn by curriculum tags.
 
@@ -135,7 +248,7 @@ class Conversation:
     def _view(mind, history, stamp):
         return dict(engine=__version__, revision=mind.revision, stamp=stamp,
                     documents=history['documents'], document=mind.document,
-                    sources=source_rows(mind),
+                    sources=source_rows(mind), knowledge=knowledge_snapshot(mind),
                     turns=[t for t in history['turns'] if t['doc'] == mind.document])
 
     def state(self):

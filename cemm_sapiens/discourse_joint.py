@@ -150,7 +150,10 @@ def _pool(view,exclude=''):
                 (c.phase not in ('actual','completed') and
                  any(accessible(view,c,p) for p,_ in c.roles)))
     for c in reversed(scope):
-        if c.uid==exclude or c.context or c.sign<0:continue
+        if c.uid==exclude or c.context:continue
+        # A negated occurrence still introduces its participants as
+        # discourse referents (the subject of a denied event can be
+        # picked up again); only the event itself stays denied.
         factual=c.phase in ('actual','completed')
         if not factual and not any(accessible(view,c,p) for p,_ in c.roles):continue
         if c.op!=last:rank+=1

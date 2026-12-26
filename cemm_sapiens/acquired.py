@@ -1383,10 +1383,21 @@ class AcquiredLanguageMemory:
             # genitive noun possessor (``neighbor's yard``) carries the
             # same ownership claim as a possessive determiner.
             if part.owner and (part.owner.has('poss_ref')
-                               or (part.owner.genitive and native!='actor')):
+                               or (part.owner.genitive
+                                   and (native!='actor'
+                                        or part.word.has('thing','noun_like',
+                                                         'place','food',
+                                                         'container','substance',
+                                                         'animate','person')))):
+                # An actor-role genitive on a concrete possessed
+                # head still introduces its owner as a participant;
+                # on an abstract relation head it does not (the
+                # relation itself, not an ownership fluent, is the
+                # content there).
                 owner_role=native+'/owner'
                 values.setdefault(owner_role,[]).append(
                     (part.owner.form,part.owner.proper))
+                if part.owner.proper:proper_roles.add(owner_role)
             if part.word.proper:proper_roles.add(native)
             if part.det and not part.fresh:definite.add(native)
             if part.fresh:fresh_roles.add(native)

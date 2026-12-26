@@ -13,6 +13,7 @@
   <div id="save" role="status">Connecting…</div>
   <select id="doc" aria-label="Active story"></select>
   <button id="new">New story</button>
+  <button id="knowledgebtn" aria-controls="knowledge" aria-expanded="true">Knowledge</button>
   <button id="sources" aria-controls="panel" aria-expanded="false">Sources</button>
 </header>
 <main>
@@ -39,6 +40,20 @@
       <small id="meta">Enter to send · Shift + Enter for a new line</small>
     </footer>
   </div>
+  <aside id="knowledge" aria-label="Session knowledge">
+    <div class="row"><b>Session knowledge</b></div>
+    <p id="kstats"></p>
+    <div id="kchange" role="status"></div>
+    <h3>Entities &amp; objects</h3>
+    <div id="kentities"></div>
+    <details id="kmentions"><summary>Mentioned forms</summary><div id="kmentionlist"></div></details>
+    <h3>Events</h3>
+    <div id="kevents"></div>
+    <h3>Quantities</h3>
+    <div id="kquant"></div>
+    <h3>Open &amp; blocked</h3>
+    <div id="kopen"></div>
+  </aside>
   <aside id="panel" hidden>
     <div class="row"><b>Source history</b><button id="hide" aria-label="Close sources">×</button></div>
     <p id="stats"></p>

@@ -146,6 +146,42 @@ class Recovery(unittest.TestCase):
         m=Sapiens().read('A tag meant the item was ready.')
         self.check(m,'Which item was ready?',None)
 
+    def test_identity_continuity_across_mention_forms(self):
+        # One referent under plural, singular, possessive-compound
+        # and sequential mention forms stays one entity: the found
+        # hen is a kept hen, the coat's owner is the woman who kept
+        # the coins, and a later loan recipient follows the earlier.
+        m=Sapiens().read(
+            "Greta kept six brown hens behind her house. "
+            "Every morning she collected their eggs. "
+            "One hen ran away to the neighbor's yard. "
+            "Greta found the hen beside the well.")
+        self.check(m,'Whose yard did the hen run away to?','neighbor')
+        self.check(m,"Where did the hen run away to?","neighbor's yard")
+        self.check(m,'Where did Greta find the runaway hen?','beside well')
+        coat=Sapiens().read(
+            "Greta's blue coat had three deep pockets. "
+            "In the left pocket lay a brass key. "
+            "In the right pocket she kept coins. "
+            "The middle pocket held a folded map.")
+        self.check(coat,'What did Greta keep in the right pocket?','coins')
+        tools=Sapiens().read(
+            'Tomas lent his hammer to old Stefan. '
+            'Stefan returned the hammer the next day. '
+            'Tomas then lent the hammer to his daughter Ilse. '
+            'Ilse hung the hammer on the shed wall.')
+        d=tools.decide('Who did Tomas lend the hammer to after Stefan?')
+        self.assertEqual(d.status,'supported')
+        self.assertIn('Ilse',d.value)
+        neg=Sapiens().read(
+            'Sara did not take the train to the city. '
+            'She took the bus instead. '
+            'The bus arrived at the station at eight. '
+            'Her cousin Dmitri met her at the station.')
+        self.check(neg,'Who met Sara at the station?','Dmitri')
+        self.check(neg,'Where did Dmitri meet Sara?','station')
+        self.check(neg,'Did Sara take the train?',False)
+
     def test_location_inside_description(self):
         m=Sapiens().read('Dan packed a toy in a red box. Dan packed a cup in a blue box. Dan put the red box on a shelf and the blue box on a bench.')
         self.check(m,'What was in the box on the shelf?','toy')

@@ -126,6 +126,50 @@ class Compiler:
     def _singular(self,word):
         lang=getattr(self.v,'language',None)
         return singular(word,lang.lexicon if lang else None)
+    def _head_variants(self,raw):
+        """Every registered entity whose label head (last token,
+        singularized through the lexicon) matches a single-word
+        surface: a compound bearer and a bare-head mention of the
+        same referent stay jointly addressable as candidates."""
+        n=key(raw)
+        if len(n.split())!=1 or not n:
+            return ()
+        participants=getattr(self,'_participants',None)
+        if participants is None:
+            participants=set()
+            for claim in self.v.claims:
+                participants.update(str(x) for _,x in claim.roles)
+            for state in self.v.k.states:
+                participants.add(str(state.subject));participants.add(str(state.value))
+            participants.update(str(q.subject) for q in self.v.k.quantities)
+            self._participants=participants
+        found=[]
+        for label,idents in self.v.names.items():
+            parts=key(label).split()
+            if not parts or self._singular(parts[-1])!=self._singular(n):
+                continue
+            # Clause-phrase entities (pronoun-led or containing a
+            # lexical verb before the head) are not referents of
+            # their head noun, however often they participate.
+            if any(self._wtag(w,'person_ref','subject_ref','object_ref')
+                   or self.lex(w) in self.operations for w in parts[:-1]):
+                continue
+            if True:
+                for ident in idents:
+                    entity=self.v.k.entities.get(ident)
+                    # Verb-phrase affordance/event entities share a
+                    # head noun with their object; they are not
+                    # referent candidates for that noun.  Referent
+                    # candidates must actually participate in claims,
+                    # states or quantities.
+                    if entity is not None and set(entity.types) & {'event','affordance'}:
+                        continue
+                    if ident in self.v.k.collections:
+                        continue
+                    if str(ident) not in participants:
+                        continue
+                    found.append(ident)
+        return tuple(dict.fromkeys(found))
     def _op_has(self,op,*tags):
         lang=getattr(self.v,'language',None)
         return bool(lang and lang.has(op,*tags))
@@ -178,11 +222,12 @@ class Compiler:
         if exact:
             language=getattr(self.v,'language',None)
             word=language.lexicon.word(n.split()[-1]) if language else None
-            if (len(n.split())==1 and word and not word.proper and
-                    word.has('thing','food','container','noun_like')):
-                variants=unique(ident for label,ids in self.v.names.items()
-                                if self._singular(label)==self._singular(n) for ident in ids)
-                if variants:return variants
+            if (len(n.split())==1 and word and not word.proper
+                    and not word.has('person_ref','plural_ref','object_ref',
+                                     'poss_ref','interrogative','placeholder',
+                                     'number','current_ref')):
+                merged=unique((*exact,*self._head_variants(n)))
+                if len(merged)>len(exact):return merged
             return exact
         if self.v.language and self.v.language.has(n,'person_ref','plural_ref','object_ref','poss_ref'):
             linked=self.reference_domain(n)
@@ -238,7 +283,11 @@ class Compiler:
         # independently resolvable word ``block``.  Relational/genitive
         # descriptions above still take precedence, while genuinely unseen
         # modifier+head combinations continue into the constraint path below.
-        if exact:return [(subject,()) for subject in exact]
+        if exact:
+            if len(w)==1:
+                merged=unique((*exact,*self._head_variants(w[0])))
+                return [(subject,()) for subject in merged]
+            return [(subject,()) for subject in exact]
         # A postnominal relation constrains the head referent; it is not an
         # adjective and must be joined before ordinary modifier rejection.
         for j in range(1,len(w)-1):
@@ -252,7 +301,8 @@ class Compiler:
         # with stored properties.  Modifiers are constraints, not characters
         # in a newly invented entity name (``green dog`` -> dog AND green).
         if len(w)>1:
-            heads=self.v.resolve(w[-1],False)
+            heads=tuple(dict.fromkeys((*self.v.resolve(w[-1],False),
+                                       *self._head_variants(w[-1]))))
             modifiers=phrase(w[:-1])
             matches=[]
             for subject in heads:
@@ -261,6 +311,46 @@ class Compiler:
                         if key(self.v.display(state.value))==modifiers:
                             matches.append((subject,(('state',relation,subject,state.value),)))
             if matches:return list(dict.fromkeys(matches))
+            # An event-derived modifier restricts its head to referents
+            # participating in that event: the modifier's morphological
+            # roots (lexicon Morph lemmas) matched against claim
+            # operations, with the actual participation port as guard.
+            if len(modifiers.split())==1 and getattr(self.v,'language',None):
+                _lang=self.v.language
+                _roots=set()
+                try:
+                    _roots.update(_lang.lexicon.morph.lemmas(modifiers))
+                except Exception:
+                    pass
+                _lemma=getattr(_lang,'lemma',None)
+                if _lemma:
+                    try:_roots.add(_lemma(modifiers))
+                    except Exception:pass
+                # A compound modifier built from two lexicon-known
+                # forms contributes each part's root: the event part
+                # is the restriction, the remainder is its cue.
+                for _i in range(2,len(modifiers)):
+                    _a,_b=modifiers[:_i],modifiers[_i:]
+                    if ((_lang.lexicon.word(_a).known or _lang.lexicon.word(_a).tags)
+                            and (_lang.lexicon.word(_b).known or _lang.lexicon.word(_b).tags)
+                            and (_lang.lexicon.word(_a).known or _lang.lexicon.word(_b).known)):
+                        _roots.update((_a,_b))
+                        if _lemma:
+                            for _p in (_a,_b):
+                                try:_roots.add(_lemma(_p))
+                                except Exception:pass
+                _ops={c.op for c in self.v.claims}
+                for subject in heads:
+                    for claim in self.v.claims:
+                        if claim.op not in _roots or claim.op not in _ops:continue
+                        if claim.sign<0 or claim.context:continue
+                        for port,value in claim.roles:
+                            if value==subject:
+                                matches.append((subject,
+                                    (('event','?modifier_event',claim.op),
+                                     ('role','?modifier_event',port,subject))))
+                                break
+                if matches:return list(dict.fromkeys(matches))
             # An exact multiword identity was tried above.  If only the head
             # resolves, every remaining word is a semantic restriction and
             # must be evidenced.  Falling through to loose tail matching made
@@ -1259,6 +1349,52 @@ class Compiler:
                                           lesson=row.source)
                             emitted=True
                     if emitted:continue
+            if (request=='object' and roles.get('location')
+                    and not roles.get('actor') and not roles.get('item')
+                    and not roles.get('location_attribute')
+                    and tags & {'remain','stable','cop'}):
+                # Contents of a place: any entity located there,
+                # however it arrived (placed, kept, lying).  The
+                # qualified spatial relation expresses exactly that
+                # port with its witnessed relation qualifier.
+                _loc_surface=str(roles['location'])
+                if roles.get('location/landmark'):
+                    _loc_surface=' '.join(x for x in (
+                        _loc_surface,str(roles.get('location/relation') or ''),
+                        str(roles['location/landmark'])) if x)
+                _place_ids={x for x,_ in self.subjects(_loc_surface)}
+                _same_op_here=any(
+                    _c.op==op and dict(_c.roles).get('location') in _place_ids
+                    for _c in self.v.claims)
+                if not _same_op_here:
+                    _marker=str(roles.get('relation') or '')
+                    for _place,_prefix in self.subjects(_loc_surface):
+                        for req in self._spatial('?answer',_place,_marker):
+                            yield replace(req,plan=replace(
+                                req.plan,constraints=(*_prefix,*req.plan.constraints)))
+                            emitted=True
+                # The witnessed located occurrence of the question's
+                # own predicate, and of any other predicate that
+                # placed a participant at this place: the located
+                # participant port is the answer either way.
+                for _claim in self.v.claims:
+                    if _same_op_here and _claim.op!=op:continue
+                    if (_claim.op!=op
+                            and not language.has(_claim.op,'remain','stable')):continue
+                    _cr=dict(_claim.roles)
+                    if _cr.get('location') not in _place_ids:continue
+                    _slot=('item' if _cr.get('item') else
+                           'actor' if _cr.get('actor') else None)
+                    if not _slot:continue
+                    _fixed={'location':str(roles['location'])}
+                    if _cr.get('relation'):
+                        _fixed['relation']=str(roles.get('relation') or
+                                                self.v.display(_cr['relation']))
+                    yield from self.expand_event(
+                        _claim.op,_fixed,_slot,lesson=row.source,
+                        answer_shape='entity')
+                    emitted=True
+                if emitted:continue
             if request=='object' and episode.get('instrument_relation') and not roles.get('actor'):
                 embedded=next((i for i,w in enumerate(learned_tokens)
                                if i>0 and w.has('motion','travel') and
@@ -1308,7 +1444,42 @@ class Compiler:
                     continue
                 if request=='object' and roles.get('actor'):
                     denied=('negative' in row.flags or 'neg' in row.flags)
-                    for owner in self.ids(str(roles['actor'])):
+                    # A wh kind noun classifies the answer: when this
+                    # event's content port carries a referent in that
+                    # kind, the content — not the owned container —
+                    # is the requested object.
+                    _op_at=next((i for i,w in enumerate(learned_tokens)
+                                 if language.lemma(w.form)==op),len(learned_tokens))
+                    _wants=set()
+                    for _w in learned_tokens[:_op_at]:
+                        if _w.has('aux','modal','cop','drop','skip',
+                                  'interrogative','definite','indefinite'):
+                            continue
+                        if key(_w.form) not in {key(str(x)) for x in roles.values()}:
+                            _wants.add(key(_w.form))
+                            _wants.update(language.lexicon.classes(_w.form))
+                    _owners=self.ids(str(roles['actor']))
+                    _content_ok=False
+                    if _wants:
+                        for _claim in self.v.claims:
+                            if _claim.op!=op:continue
+                            _cr=dict(_claim.roles)
+                            if _cr.get('actor') not in _owners:continue
+                            _content=_cr.get('item/content')
+                            if not _content:continue
+                            _clabel=key(self.v.display(_content))
+                            _cclasses={_clabel,*language.lexicon.classes(_clabel),
+                                       *[key(self.v.display(s.value))
+                                         for s in self.v.state('kind',_content)]}
+                            if _cclasses&_wants:
+                                _content_ok=True;break
+                    if _content_ok:
+                        yield from self.expand_event(
+                            op,{'actor':str(roles['actor'])},'item/content',
+                            lesson=row.source,answer_shape='entity')
+                        emitted=True
+                        continue
+                    for owner in _owners:
                         req=_state('owner','?answer',owner,lesson=row.source)
                         yield Request(req.plan,negate=denied,lesson=row.source)
                         emitted=True
@@ -1845,7 +2016,10 @@ class Compiler:
                         ('compute','greater' if _inc else 'lower',
                          '?left','?right',True))),lesson=row.source)
                     emitted=True
-                continue
+                    continue
+                # No declared direction sense for this degree: fall
+                # through to the grounded comparative-choice route
+                # below instead of discarding the proposal.
             if op=='activity_query' and roles.get('actor'):
                 for actor in self.ids(str(roles['actor'])):
                     yield Request(QueryPlan(('?answer',),(
@@ -2176,11 +2350,159 @@ class Compiler:
                                                    'wildcard','unknown_object')):
                     continue
                 resolved[role]=str(value)
+            if (request in ('person','object') and slot=='actor'
+                    and roles.get('amount')
+                    and language.lexicon.word(key(str(roles['amount']))).has('comparative')
+                    and roles.get('item')):
+                # A comparative choice question lists the quantified
+                # noun and the candidate actors as alternatives
+                # (``more fish, Pavel or Tomas``).  Ground each
+                # candidate's witnessed amount for this operator and
+                # let a compute-greater constraint select at execution.
+                _groups=[];_group=[]
+                for _tok in key(str(roles['item'])).split():
+                    if language.lexicon.word(_tok).has('disjunction','alternative'):
+                        if _group:_groups.append(_group);_group=[]
+                    else:
+                        _group.append(_tok)
+                if _group:_groups.append(_group)
+                if len(_groups)>=3:
+                    _quant=' '.join(_groups[0])
+                    _quant_ids=set(self.ids(_quant))
+                    _cand_amounts=[]
+                    for _cand_surface in (' '.join(g) for g in _groups[1:]):
+                        for _cid in self.ids(_cand_surface):
+                            _vals=set()
+                            for _claim in self.v.claims:
+                                if _claim.op!=op or _claim.sign<0:continue
+                                _cr=dict(_claim.roles)
+                                if _cr.get('actor')!=_cid:continue
+                                if _quant_ids and _cr.get('item') not in _quant_ids:continue
+                                _amt=_cr.get('amount')
+                                if _amt is None:continue
+                                _num=language.scalar(key(self.v.display(_amt)))
+                                if _num is None:
+                                    try:_num=float(key(self.v.display(_amt)))
+                                    except (TypeError,ValueError):continue
+                                _vals.add((_num,_claim))
+                            if len(_vals)==1:
+                                _num,_claim=next(iter(_vals))
+                                _cand_amounts.append((_cid,int(_num) if float(_num).is_integer() else _num,_claim))
+                    if len(_cand_amounts)>=2:
+                        for _cid,_num,_claim in _cand_amounts:
+                            _others=[n for _,n,_c in _cand_amounts if _c is not _claim]
+                            _terms=[('event',_claim.uid,op),
+                                    ('role',_claim.uid,'actor','?answer')]
+                            for _port,_val in _claim.roles:
+                                if _port=='actor' or _port=='relation':continue
+                                _terms.append(('role',_claim.uid,_port,_val))
+                            # Every named alternative is material: the
+                            # rival's witnessed occurrence is part of
+                            # the plan the compute constraint selects.
+                            for _rid,_rnum,_rclaim in _cand_amounts:
+                                if _rclaim is _claim:continue
+                                _terms.append(('event',_rclaim.uid,op))
+                                _terms.append(('role',_rclaim.uid,'actor',_rid))
+                                _rroles=dict(_rclaim.roles)
+                                if _rroles.get('amount'):
+                                    _terms.append(('role',_rclaim.uid,'amount',
+                                                   _rroles['amount']))
+                                if _rroles.get('item'):
+                                    _terms.append(('role',_rclaim.uid,'item',
+                                                   _rroles['item']))
+                            _terms.append(('compute','greater',_num,max(_others),True))
+                            yield Request(QueryPlan(('?answer',),tuple(_terms)),
+                                          lesson=row.source)
+                            emitted=True
+                        if emitted:continue
+            if (request=='location' and slot=='location'
+                    and op not in {c.op for c in self.v.claims}
+                    and roles.get('actor')):
+                # A residence-style predicate that never occurs as an
+                # event (``live``) is answered by any witnessed
+                # located occurrence the entity participates in:
+                # its location port in that occurrence is the answer.
+                _actor_ids=set(self.ids(str(roles['actor'])))
+                for _claim in self.v.claims:
+                    if _claim.sign<0 or _claim.context:continue
+                    _cr=dict(_claim.roles)
+                    if not _cr.get('location'):continue
+                    _port=next((p for p,x in _claim.roles
+                                if x in _actor_ids and p not in ('location',)),None)
+                    if not _port:continue
+                    yield from self.expand_event(
+                        _claim.op,{_port:str(roles['actor'])},'location',
+                        lesson=row.source,answer_shape='spatial')
+                    emitted=True
+            _order_role=next((r for r in ('after','before')
+                              if resolved.get(r)),None)
+            if _order_role and slot:
+                # A temporal adjunct is an ordering filter over
+                # occurrences, not a participant role: ground each
+                # matching occurrence after (or before) the latest
+                # (earliest) occurrence involving the anchor entity.
+                _anchor_surface=resolved.pop(_order_role)
+                resolved.pop('relation',None)
+                _anchor_ids=set(self.ids(str(_anchor_surface)))
+                _anchor_times=[c.time for c in self.v.claims
+                               if _anchor_ids & {x for _,x in c.roles}]
+                if _anchor_times:
+                    _bound=(max(_anchor_times) if _order_role=='after'
+                            else min(_anchor_times))
+                    _fixed_ids={r:set(self.ids(str(v)))
+                                for r,v in resolved.items()}
+                    for _claim in self.v.claims:
+                        if _claim.op!=op or _claim.sign<0 or _claim.context:continue
+                        if _order_role=='after' and not _claim.time>_bound:continue
+                        if _order_role=='before' and not _claim.time<_bound:continue
+                        _cr=dict(_claim.roles)
+                        if _cr.get(slot) is None:continue
+                        if any(_cr.get(r) not in ids for r,ids in _fixed_ids.items()
+                               if ids):continue
+                        _terms=[('event',_claim.uid,op)]
+                        for _port,_val in _claim.roles:
+                            if _port in ('relation','phase','sign'):continue
+                            _terms.append(('role',_claim.uid,_port,
+                                           '?answer' if _port==slot else _val))
+                        yield Request(QueryPlan(('?answer',),tuple(_terms)),
+                                      lesson=row.source)
+                        emitted=True
+                if emitted:continue
             yield from self.expand_event(
                 op,resolved,slot,lesson=row.source,
                 answer_shape=('entity' if request in
                               ('person','object') else
                               'spatial' if request=='location' else 'scalar'))
+            if request=='object' and slot=='item':
+                # A wh kind noun ("what fruit …?") dropped from the
+                # proposal roles classifies the answer: when the
+                # event's content port carries a referent whose
+                # lexicon classes (or witnessed kind) match that
+                # noun, the content port is the requested slot.
+                _op_at=next((i for i,w in enumerate(learned_tokens)
+                             if language.lemma(w.form)==op),len(learned_tokens))
+                _kinds={w.form for w in learned_tokens[:_op_at]
+                        if not w.has('aux','modal','cop','drop','skip',
+                                     'interrogative','definite','indefinite')
+                        and (w.has('thing','food','container','noun_like')
+                             or language.lexicon.word(w.form).known)}
+                _wants=set()
+                for _k in _kinds:
+                    _wants.add(key(_k));_wants.update(language.lexicon.classes(_k))
+                if _wants:
+                    for _claim in self.v.claims:
+                        if _claim.op!=op:continue
+                        _content=dict(_claim.roles).get('item/content')
+                        if not _content:continue
+                        _clabel=key(self.v.display(_content))
+                        _cclasses={_clabel,*language.lexicon.classes(_clabel),
+                                   *[key(self.v.display(s.value))
+                                     for s in self.v.state('kind',_content)]}
+                        if _cclasses&_wants:
+                            yield from self.expand_event(
+                                op,resolved,'item/content',lesson=row.source,
+                                answer_shape='entity')
+                            break
             emitted=True
         return emitted
     def compile(self,q):

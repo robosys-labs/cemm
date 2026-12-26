@@ -45,6 +45,15 @@ second fixed role grammar. Incomplete rivals remain probabilistic; only the
 candidate whose typed graph accounts for every material cue may carry the
 proof certificate.
 
+## Architecture & contributing
+
+Start with [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — or open
+[`docs/architecture.html`](docs/architecture.html) in a browser for the
+interactive visual guide (clickable pipeline diagrams: ingestion,
+Situation build, native substrate, query pipeline, learning loop,
+conversation + live knowledge panel, evaluation/seal). Regenerate the
+HTML with `python -B docs/build_architecture.py`.
+
 ## Run
 
 Use Python 3.11 or newer. The core runs with the standard library. NumPy enables the existing trained source-span model and is needed to reproduce the measured results. Tests used Python 3.12.16 and NumPy 2.3.5. ONNX Runtime is only used by the separate N21 comparator.
