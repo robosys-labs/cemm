@@ -125,6 +125,25 @@ class SchemaProse(TestCase):
         self.assertEqual([p.word.form for p in parts],['v','london'])
         self.assertFalse(any(p.word.form=='london' and p.mods for p in parts))
 
+    def test_copula_subject_is_anchor_before_delimited_inserts(self):
+        # The copular subject is the anchor nominal preceding
+        # parenthetical/appositive inserts, never a nominal fused
+        # across the inserts or the nearest post-delimiter nominal.
+        child=Sapiens(learning=False).read(
+            'The Victoria and Albert Museum (often abbreviated as the '
+            'V&A), London, is a museum.',source='story')
+        labels=[child.current.display(x) for c in child.current.claims
+                for _,x in c.roles]
+        self.assertNotIn('V London',labels)
+        self.assertTrue(any('museum' in child.current.display(
+            dict(c.roles).get('actor','')).casefold()
+            for c in child.current.claims if c.op=='be'))
+        child=Sapiens(learning=False).read(
+            'In winter, in London, the museum is cold.',source='story')
+        self.assertTrue(any('museum' in child.current.display(
+            dict(c.roles).get('actor','')).casefold()
+            for c in child.current.claims if c.op=='be'))
+
     def test_ordinal_survives_as_scoped_identity_constraint(self):
         child = Sapiens(learning=False).read(
             'Gus bought six rolls. He gave the first roll to his aunt.', source='story')

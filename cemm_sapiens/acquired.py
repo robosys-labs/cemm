@@ -2079,11 +2079,40 @@ class AcquiredLanguageMemory:
                    or next((w for w in direct
                             if not w.known and not w.inflected and not w.proper),None))
             if not nominal and value is None:continue
-            subjects=self.lexicon.parts(tuple(
+            _span=tuple(
                 w for w in row[start:cop]
-                if not w.has('drop','time','time_hint','comma','clause_link') and
-                not w.role()))
+                if not w.has('drop','time','time_hint','clause_link') and
+                not w.role())
+            subjects=self.lexicon.parts(_span)
             if not subjects:continue
+            # Delimited inserts (appositives, parentheticals) inside
+            # the subject span describe the anchor nominal that
+            # precedes them; the copular subject is that anchor,
+            # not the nearest nominal after the last delimiter.
+            # A preposition-initial or temporal first segment is a
+            # fronted setting, so the full-span reading stands.
+            # The anchor segment precedes every delimited insert in
+            # the whole pre-copula span, including inserts that a
+            # conjunction inside a coordinated name would otherwise
+            # cut the span after.
+            _full_span=tuple(
+                w for w in row[:cop]
+                if not w.has('drop','time','time_hint','clause_link') and
+                not w.role())
+            _first_comma=next((i for i,w in enumerate(_full_span)
+                               if w.has('comma')),None)
+            if _first_comma is not None:
+                _pre=self.lexicon.parts(_full_span[:_first_comma])
+                _anchor=_pre[-1] if _pre else None
+                _initial=next((w for w in _full_span[:_first_comma]
+                               if not w.has('comma')),None)
+                if (_anchor and not _anchor.word.has('time','time_hint')
+                        and (_anchor.word.proper or _anchor.word.has(
+                            'person','animate','thing','place','container',
+                            'food','noun_like','placeholder','person_ref',
+                            'subject_ref'))
+                        and not (_initial is not None and _initial.role())):
+                    subjects=_pre
             # Preserve the exact copular token which licensed this proposal.
             # A sentence may contain several surface-identical copulas, so the
             # generic head finder deliberately cannot choose one afterwards.
