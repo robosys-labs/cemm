@@ -751,12 +751,22 @@ class AcquiredLanguageMemory:
         _joins=((self.lexicon.forms_with('conj') & self.lexicon.forms_with('together'))
                 - self.lexicon.forms_with('alternative')
                 - self.lexicon.forms_with('disjunction'))
-        if not words or any(w not in values and w not in scales and w not in _joins for w in words):
+        def _digit_value(w):
+            # A digit-initial token is a numeric literal (integer or
+            # decimal) in any orthography; parse it directly instead
+            # of requiring a taught scalar entry.
+            if not w[:1].isdigit():return None
+            try:return float(w)
+            except ValueError:return None
+        if not words or any(w not in values and w not in scales and w not in _joins
+                            and _digit_value(w) is None for w in words):
             return None
         total=partial=0
         for word in words:
             if word in _joins:continue
             if word in values:partial+=values[word];continue
+            _dv=_digit_value(word)
+            if _dv is not None:partial+=_dv;continue
             scale=scales[word]
             if scale==100:partial=(partial or 1)*scale
             else:total+=(partial or 1)*scale;partial=0

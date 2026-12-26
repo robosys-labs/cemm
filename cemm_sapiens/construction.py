@@ -352,7 +352,10 @@ class Lexicon:
         # plural ending is not evidence that a familiar noun became a verb.
         tags=set().union(*(self.forms.get(v,()) for v in self.variants(s)))
         tags.update(self.form_aspects.get(s,()))
-        if s.isnumeric():
+        if s.isnumeric() or (s and s[0].isdigit() and ''.join(
+                ch for ch in s if ch.isdigit())==s.translate(
+                {ord(c):None for kind in ('separators','pauses')
+                 for c in self.edges.get(kind,())})):
             tags.add('number')
         if (not proper and any(s.endswith(x) and len(s)>len(x)+2
                                for x in self.data['suffixes']['adverb'])):
@@ -403,7 +406,21 @@ class Lexicon:
             return tuple(out)
         seq=[]
         quoted=False
-        for tok in re.findall(r"\w+(?:['’\-]\w+)*|[^\s\w]",unicodedata.normalize("NFC",text)):
+        _raw_toks=re.findall(r"\w+(?:['’\-]\w+)*|[^\s\w]",unicodedata.normalize("NFC",text))
+        # A sentence separator between two digit groups is a decimal
+        # point, not a clause boundary ("4.5 million", "6.4 metres");
+        # which characters are separators is curriculum data, and
+        # digit adjacency is orthographic, never lexical.  Default
+        # pause punctuation (lists) is untouched.
+        _toks=[];_ti=0
+        while _ti<len(_raw_toks):
+            if (_ti+2<len(_raw_toks) and _raw_toks[_ti+1] in self.edges['separators']
+                    and _raw_toks[_ti].isdigit() and _raw_toks[_ti+2].isdigit()):
+                _toks.append(_raw_toks[_ti]+_raw_toks[_ti+1]+_raw_toks[_ti+2])
+                _ti+=3
+            else:
+                _toks.append(_raw_toks[_ti]);_ti+=1
+        for tok in _toks:
             raw=tok.casefold().replace("’","'")
             if tok in self.edges['quotes']:
                 quoted=not quoted

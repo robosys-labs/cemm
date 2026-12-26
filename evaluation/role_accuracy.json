@@ -52,5 +52,11 @@
               {"op": "buy", "role": "amount", "label": "3000000"}]},
   {"text": "Mia cut a rope 5 meters long.",
    "expect": [{"op": "cut", "role": "item", "label": "rope"},
-              {"op": "cut", "role": "amount", "label": "5"}]}
+              {"op": "cut", "role": "amount", "label": "5"}]},
+  {"text": "The museum houses a collection of over 4.5 million objects.",
+   "expect": [{"op": "houses", "role": "item", "label": "objects"},
+              {"op": "houses", "role": "amount", "label": "4500000"}]},
+  {"text": "Mia cut a rope 4.5 meters long.",
+   "expect": [{"op": "cut", "role": "item", "label": "rope"},
+              {"op": "cut", "role": "amount", "label": "4.5"}]}
 ]

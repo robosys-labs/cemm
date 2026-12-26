@@ -90,6 +90,19 @@ class SchemaProse(TestCase):
         self.assertEqual(child.current.display(roles['item']),'objects')
         self.assertEqual(child.current.display(roles['amount']),'4000000')
 
+    def test_decimal_amounts_join_digit_groups(self):
+        # A separator between digit groups is a decimal point, not a
+        # clause boundary: the composed amount decodes through the
+        # scale, and no bogus predicate is minted from the tail.
+        child=Sapiens(learning=False).read(
+            'The museum houses a collection of over 4.5 million objects.',
+            source='story')
+        claim=next(c for c in child.current.claims if c.op=='houses')
+        roles=dict(claim.roles)
+        self.assertEqual(child.current.display(roles['item']),'objects')
+        self.assertIn('4500000',child.current.display(roles['amount']))
+        self.assertFalse(any(c.op=='objects' for c in child.current.claims))
+
     def test_ordinal_survives_as_scoped_identity_constraint(self):
         child = Sapiens(learning=False).read(
             'Gus bought six rolls. He gave the first roll to his aunt.', source='story')
