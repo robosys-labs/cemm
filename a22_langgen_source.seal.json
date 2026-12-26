@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "c9aaf3059361cf51a9081250b067a371928f11058909f5fda93bc4673f8d5308",
+ "aggregate_sha256": "96b7e1777c8848b40e940d3d4f6ede25d0fa9f63da4ac492c6124def607417c4",
  "file_count": 66,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -38,12 +38,12 @@
   "learning.py": "e6dfea98afdc8adad201a7008db7b947fa074d0332e75affcf808930f2f993ae",
   "learning_gate.py": "f6123ff3cd0623fc7d2acb34d6bccab2848ab3314d92360fbd56260c7eff4708",
   "linkage.py": "cfbda7f5d30338d39e69f58d7a9070dc2287a75c8ee34f15d802606806c61831",
-  "logic.py": "6b51c8fd7cb75fee76d4e15460f0d3fed6a328210c5604b16329717fb26ce50e",
+  "logic.py": "ff747154d8a15dfbc771497c556aac6aa3b8a10f5076302b054d04599cec7a89",
   "meaning.py": "148b0642ed270c13ebb83f142bc54a0faa9386e6fbe93f5a9e791197986dfb6d",
   "memory_log.py": "91eb31f1351d4b74f7a5a8770a8c3dae6da6988dd147af5dcc9d92aaca120d67",
   "migration.py": "884df9043cf21c404c81d22c5f1ae6a0ce178baaa606f535894aafa85a741249",
   "nested.py": "f2efc1b8bdea1fd699c4aae64ead7f7ec63c698d62b497827d492fa48a5ccb40",
-  "nucleus.py": "94abfbcd97af71dca5eb68ad75952f9df3264d010929ccc941a52e705a0c8c05",
+  "nucleus.py": "442251f1732d98c73e4900e870deafe39fa200a03b3dfb4d82ba4240669ad47c",
   "obligations.py": "9f8fb450ef688e9dc5708917d717242187dd553fda44c3e4ab07f76c6427f89f",
   "open_model.py": "cc6ba74fac9d979e2ddf4e2580f1ee5b6925b086b86e193f081c5dd3d1bf6ad7",
   "perception.py": "f22379258bc716b6f26a562daaa9f6cb2226fd47e726b2a77612d127b04aa390",
@@ -70,5 +70,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "remainder/paraphrase/partitive/purpose round + situation.py hack audit: remainder ledger over witnessed claims (stock minus outflows, sub-population modifier selects stock claim, stay-occurrence grounding), declared-equivalence paraphrase grounding with audit alignment (travel in take group, send/reply group in curriculum data), partitive member selection (non-inflected head over verbal descriptor), mis-headed predicate actor drop, joint-unique actor tie-break in decision stability (posteriors untouched); audit fixes: casing branches replaced by chunker proper flags, quote/strip chars from curriculum edges, WORD_SPAN regex replaced by whitespace/edge spans, amount==1 via scalar(), denied suffix from polar_answers data, name_case declared in curriculum (chunker seeding), abbreviation terminator data-driven, English y-alternation removed from similarity; live knowledge panel + architecture guide retained; chat presents tentative span guesses (labeled, never supported) when the native reader abstains -- certification gates warrant, not availability; landmark-port KeyError guard from SQuAD probing; AGENTS flexible-by-default operational rules (degrade smallest dependency, abstention last resort, funnel measurement duty, replay is provenance not truth) with structural-surface degradation in nested/Draft compilation (proper/referential/particle/color surfaces still hard-block); 547 tests; sealed/blind 40/40, neutral 43/56/57 wrong=0, fables no flips; fresh prose 89 pass/0 wrong vs N12 66/14"
+ "note": "remainder/paraphrase/partitive/purpose round + situation.py hack audit: remainder ledger over witnessed claims (stock minus outflows, sub-population modifier selects stock claim, stay-occurrence grounding), declared-equivalence paraphrase grounding with audit alignment (travel in take group, send/reply group in curriculum data), partitive member selection (non-inflected head over verbal descriptor), mis-headed predicate actor drop, joint-unique actor tie-break in decision stability (posteriors untouched); audit fixes: casing branches replaced by chunker proper flags, quote/strip chars from curriculum edges, WORD_SPAN regex replaced by whitespace/edge spans, amount==1 via scalar(), denied suffix from polar_answers data, name_case declared in curriculum (chunker seeding), abbreviation terminator data-driven, English y-alternation removed from similarity; live knowledge panel + architecture guide retained; chat presents tentative span guesses (labeled, never supported) when the native reader abstains -- certification gates warrant, not availability; landmark-port KeyError guard from SQuAD probing; AGENTS flexible-by-default operational rules (degrade smallest dependency, abstention last resort, funnel measurement duty, replay is provenance not truth) with structural-surface degradation in nested/Draft compilation (proper/referential/particle/color surfaces still hard-block); Phase 0+1 defeasible QueryPlans: evaluation/funnel.py standing harness (seed-frozen SQuAD funnel + role_accuracy.json decode sample 19/19), QueryPlan.soft + QueryResult.coverage, logic.execute partial mode (three-valued soft role/state terms, contradicted-vs-unknown probe, hard terms never relaxed) behind BeliefKernel.solve_partial, precision-proof tests in checks/test_partial.py; 553 tests; sealed/blind 40/40, neutral 43/56/57 wrong=0, fables no flips; fresh prose 89 pass/0 wrong vs N12 66/14"
 }

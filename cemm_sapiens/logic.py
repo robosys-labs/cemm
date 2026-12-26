@@ -524,11 +524,20 @@ def _aggregate(operation, values):
     raise ValueError('unknown aggregation')
 
 
-def execute(kernel,plan):
-    """All joins operate on a single episode. Incompatible readings never coalesce."""
+def execute(kernel,plan,partial=False):
+    """All joins operate on a single episode. Incompatible readings never coalesce.
+
+    With ``partial=True``, the plan's soft terms are evaluated
+    three-valued after the hard join: no matching rows = 'unknown'
+    (penalty only, bindings untouched), rows incompatible with the
+    surviving bindings = 'violated' (contradiction, rows kept for
+    ranking), compatible rows = 'satisfied' (join applied).  Every
+    result carries the per-term coverage record.  Hard terms are
+    never relaxed in either mode."""
     if isinstance(plan,dict):
         plan=QueryPlan(tuple(plan.get('select',())),tuple(tuple(x) for x in plan.get('constraints',())),
-                       plan.get('aggregation'),plan.get('answer_shape','scalar'),plan.get('max_assignments',65536))
+                       plan.get('aggregation'),plan.get('answer_shape','scalar'),plan.get('max_assignments',65536),
+                       tuple(tuple(x) for x in plan.get('soft',())))
     if not isinstance(plan,QueryPlan) or not plan.constraints:return ()
     if not isinstance(plan.max_assignments,int) or plan.max_assignments<1:return ()
     if plan.aggregation and (not isinstance(plan.aggregation,(tuple,list)) or
@@ -544,6 +553,15 @@ def execute(kernel,plan):
             if _variable(token):
                 if len(token)==1:return ()
                 names.add(token)
+    for _term in getattr(plan,'soft',()):
+        if (not isinstance(_term,(tuple,list)) or len(_term)!=5
+                or _term[0]!='soft' or _term[1] not in ('role','state')
+                or any(isinstance(x,(tuple,list,dict,set)) for x in _term)):
+            return ()
+    if partial:
+        for _term in getattr(plan,'soft',()):
+            for _tok in _term[1:]:
+                if _variable(_tok) and len(_tok)>1:names.add(_tok)
     if any(_variable(x) and x not in names for x in plan.select):return ()
     incomplete=(QueryResult(None,'incomplete',0.,truncated=True),)
     def materialize(iterator):
@@ -584,6 +602,36 @@ def execute(kernel,plan):
         rows=materialize(_join(rows,parts.pop(i)))
         if rows is None:return incomplete
         if not rows:return ()
+    soft_coverage=()
+    if partial and getattr(plan,'soft',()):
+        _cov=[]
+        for _term in plan.soft:
+            _goal=tuple(_term[1:])
+            _group=materialize(_rows(kernel,_goal,phase,signed,
+                                     getattr(kernel,'identity_domains',None)))
+            if _group is None:return incomplete
+            if not _group:
+                # Distinguish contradicted from unknown: evidence for
+                # the same subject/event with a *different* value is a
+                # contradiction; no evidence at all is merely unknown.
+                _probe_goal=((_goal[0],_goal[1],_goal[2],'?softprobe')
+                             if _goal[0]=='state' else
+                             (_goal[0],_goal[1],_goal[2],'?softprobe'))
+                _probe=materialize(_rows(kernel,_probe_goal,phase,signed,
+                                         getattr(kernel,'identity_domains',None)))
+                _status='unknown'
+                if _probe:
+                    _joined_probe=materialize(_join(rows,_probe))
+                    if _joined_probe:
+                        _status='violated'
+                _cov.append((_term,_status));continue
+            _joined=materialize(_join(rows,_group))
+            if _joined is None:return incomplete
+            if not _joined:
+                _cov.append((_term,'violated'));continue
+            rows=_joined
+            _cov.append((_term,'satisfied'))
+        soft_coverage=tuple(_cov)
     # Scalar expressions are evaluated only over complete assignments.
     # Every operand keeps the proof of its source join.
     while equations:
@@ -711,5 +759,6 @@ def execute(kernel,plan):
                          for goal in plan.constraints))
     denominator=total if joint_condition else max(1.,total)
     return tuple(QueryResult(value,status,mass/denominator,env,
-                            tuple(dict.fromkeys(e for p in proofs for e in p)),proofs)
+                            tuple(dict.fromkeys(e for p in proofs for e in p)),proofs,
+                            coverage=soft_coverage)
                  for mass,value,env,proofs,status in sorted(out,key=lambda x:-x[0]))

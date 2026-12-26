@@ -87,6 +87,105 @@ class Connected(TestCase):
         self.assertTrue(complete)
         self.assertTrue(all(x['?a']!=x['?b'] for x in complete))
 
+class SoftPlans(TestCase):
+    """Defeasible soft terms: unknown degrades, contradicted demotes,
+    hard terms never relax (AGENTS 'Query plans are defeasible')."""
+    def _ids(self, m, label):
+        return next(i for i, x in m.current.names.items() if x == label)
+
+    def test_unknown_modifier_never_blocks(self):
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.nucleus import QueryPlan
+        m = Sapiens().read('Mia put a cup on the desk.')
+        cup = m.current.names['cup'][0]
+        plan = QueryPlan(('?answer',), (
+            ('event', '?event', 'put'),
+            ('role', '?event', 'actor', '?answer'),
+            ('role', '?event', 'item', cup),
+        ), soft=(('soft', 'state', 'color', cup, 'green'),))
+        rows = m.current.k.solve_partial(plan)
+        self.assertTrue(rows)
+        self.assertEqual(m.current.display(rows[0].value), 'Mia')
+        cov = dict(rows[0].coverage)
+        self.assertEqual(cov[plan.soft[0]], 'unknown')
+
+    def test_contradicted_modifier_is_violated_not_satisfied(self):
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.nucleus import QueryPlan
+        m = Sapiens().read('Mia put a cup on the green desk.')
+        desk = m.current.names['desk'][0]
+        cup = m.current.names['cup'][0]
+        plan = QueryPlan(('?answer',), (
+            ('event', '?event', 'put'),
+            ('role', '?event', 'actor', '?answer'),
+            ('role', '?event', 'item', cup),
+        ), soft=(('soft', 'state', 'color', desk, 'blue'),))
+        rows = m.current.k.solve_partial(plan)
+        self.assertTrue(rows)
+        cov = dict(rows[0].coverage)
+        self.assertEqual(cov[plan.soft[0]], 'violated')
+
+    def test_satisfied_modifier_reports_satisfied(self):
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.nucleus import QueryPlan
+        m = Sapiens().read('Mia put a cup on the green desk.')
+        desk = m.current.names['desk'][0]
+        cup = m.current.names['cup'][0]
+        green = m.current.names['green'][0]
+        plan = QueryPlan(('?answer',), (
+            ('event', '?event', 'put'),
+            ('role', '?event', 'actor', '?answer'),
+            ('role', '?event', 'item', cup),
+        ), soft=(('soft', 'state', 'color', desk, green),))
+        rows = m.current.k.solve_partial(plan)
+        self.assertTrue(rows)
+        cov = dict(rows[0].coverage)
+        self.assertEqual(cov[plan.soft[0]], 'satisfied')
+
+    def test_legacy_solve_ignores_soft_terms(self):
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.nucleus import QueryPlan
+        m = Sapiens().read('Mia put a cup on the desk.')
+        cup = m.current.names['cup'][0]
+        plan = QueryPlan(('?answer',), (
+            ('event', '?event', 'put'),
+            ('role', '?event', 'actor', '?answer'),
+            ('role', '?event', 'item', cup),
+        ), soft=(('soft', 'state', 'color', cup, 'green'),))
+        rows = m.current.k.solve(plan)
+        self.assertTrue(rows)
+        self.assertEqual(rows[0].coverage, ())
+
+    def test_hard_terms_still_never_relax(self):
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.nucleus import QueryPlan
+        m = Sapiens().read('Mia put a cup on the desk.')
+        plan = QueryPlan(('?answer',), (
+            ('event', '?event', 'put'),
+            ('role', '?event', 'actor', '?answer'),
+            ('role', '?event', 'item', '*absent*'),
+        ), soft=(('soft', 'state', 'color', '*absent*', 'green'),))
+        self.assertEqual(m.current.k.solve_partial(plan), ())
+
+    def test_degradable_surface_boundaries(self):
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.questions import Compiler
+        from cemm_sapiens.nested import degradable_surface
+        m = Sapiens().read('Erin Bailey carried a basket.')
+        comp = Compiler(m.current)
+        # Structural question vocabulary degrades.
+        self.assertTrue(degradable_surface(comp, 'name'))
+        self.assertTrue(degradable_surface(comp, 'year'))
+        # Proper referents (full and bare first name) never degrade.
+        self.assertFalse(degradable_surface(comp, 'Erin'))
+        self.assertFalse(degradable_surface(comp, 'Bailey'))
+        # Referential/particle/color surfaces never degrade.
+        self.assertFalse(degradable_surface(comp, 'her'))
+        self.assertFalse(degradable_surface(comp, 'on'))
+        self.assertFalse(degradable_surface(comp, 'blue'))
+        self.assertFalse(degradable_surface(comp, 'pears'))
+
+
 class ProjectionEvidence(TestCase):
     def test_condition_once_without_erasing_rival(self):
         from cemm_sapiens.open_model import execution_support

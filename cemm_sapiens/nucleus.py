@@ -246,12 +246,19 @@ class Interpretation:
 
 @dataclass(frozen=True, slots=True)
 class QueryPlan:
-    """Language-independent query over native entities, events and states."""
+    """Language-independent query over native entities, events and states.
+
+    ``constraints`` are hard kernel terms (never relaxed).  ``soft``
+    holds defeasible terms -- ('soft','role',event_var,role,value) and
+    ('soft','state',relation,subject,value) -- evaluated three-valued
+    (satisfied / contradicted / unknown) by partial execution; see
+    AGENTS.md 'Query plans are defeasible by construction'."""
     select: tuple[str,...]
     constraints: tuple[tuple,...]
     aggregation: tuple | None=None
     answer_shape: str='scalar'
     max_assignments: int=65536
+    soft: tuple=()
 
 
 @dataclass(frozen=True, slots=True)
@@ -263,6 +270,8 @@ class QueryResult:
     evidence: tuple[Evidence,...]=()
     proofs: tuple[tuple[Evidence,...],...]=()
     truncated: bool=False
+    # Per-soft-term coverage: ((term, 'satisfied'|'violated'|'unknown'), ...)
+    coverage: tuple=()
 
 
 @dataclass(frozen=True, slots=True)
@@ -2317,6 +2326,16 @@ class BeliefKernel:
         """Evaluate typed, episode-local conjunctions without beam-cutting facts."""
         from .logic import execute
         return execute(self,plan)
+
+    def solve_partial(self,plan):
+        """Evaluate hard terms, then soft terms three-valued with coverage.
+
+        Planning always succeeds when a hard-grounded reading exists;
+        soft terms report satisfied/violated/unknown instead of
+        emptying the result set.  Warrant (supported vs hypothesis)
+        is decided by consumers from the coverage record."""
+        from .logic import execute
+        return execute(self,plan,partial=True)
 
     def evaluate_claim(self,plan,expected):
         if isinstance(plan,dict):
