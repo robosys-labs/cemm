@@ -1067,7 +1067,22 @@ class Situation:
         _parts=self._coord_parts(label) if self.language else None
         if (role in ('actor','item') and _parts
                 and all(self._proper_surface(x) for x in _parts)):
-            self.collections[n]=tuple(self._entity(x,'member',proof) for x in _parts)
+            _members=tuple(self._entity(x,'member',proof) for x in _parts)
+            # Headed coordination: when exactly one conjunct's head
+            # carries a nominal class and the rest are proper-only
+            # modifiers, that conjunct heads the phrase (a named
+            # museum, not a group of museum + person), in whatever
+            # order the surface reconstruction presented them.
+            _nominal=('thing','place','container','food','person',
+                      'animate','substance','noun_like')
+            _heads=[key(p).split()[-1:] and key(p).split()[-1] for p in _parts]
+            _nominal_idx=[_i for _i,_h in enumerate(_heads)
+                          if _h and self.language.lexicon.word(_h).has(*_nominal)]
+            if len(_nominal_idx)==1 and _members[_nominal_idx[0]]:
+                _head_ident=_members[_nominal_idx[0]]
+                self.register(label,_head_ident)
+                return _head_ident
+            self.collections[n]=_members
         if not fresh and role in ('item','actor') and len(n.split())==1:
             candidates=self.resolve(label)
             # A definite head resumes a unique source-owned compound bearing
@@ -1134,6 +1149,29 @@ class Situation:
                     proof.extend(self.k.entities[candidates[0]].evidence)
                     self.register(label,candidates[0])
                     return candidates[0]
+        # A definite possessive description (``the world's museum``)
+        # resumes the unique earlier bearer of its head instead of
+        # minting a fragment: possessive modifiers describe the
+        # bearer, they do not distinguish a new one.  Color/attribute
+        # modifiers still distinguish (red box != blue box).
+        if definite and role in ('actor','item') and self.language:
+            _toks=key(label).split()
+            _lex=self.language.lexicon
+            if len(_toks)>1 and all(
+                    _lex.possessive_stem(t)[1] or _lex.word(t).has('poss_ref','possessive')
+                    for t in _toks[:-1]):
+                _cands=unique(
+                    ident for _lab,_ids in self.names.items()
+                    for ident in _ids
+                    if key(_lab).split()
+                    and singular(key(_lab).split()[-1],_lex)==singular(_toks[-1],_lex)
+                    and ident in self.k.entities
+                    and ident not in self.k.collections
+                    and 'event' not in self.k.entities[ident].types)
+                if len(_cands)==1:
+                    proof.extend(self.k.entities[_cands[0]].evidence)
+                    self.register(label,_cands[0])
+                    return _cands[0]
         if n in self.collections and all(self.collections[n]):
             ident=self.k.new_collection(self.collections[n],label=label,evidence=unique(proof))
         else:ident=self.k.new_entity(label,types=('person',)
@@ -1165,15 +1203,30 @@ class Situation:
         _actions=getattr(self.language.lexicon,'actions',{})
         _forms=getattr(self.language.lexicon,'forms',{})
         _dominated=set()
+        _scalars={**self.language.lexicon.data.get('scalar_values',{}),
+                  **self.language.lexicon.data.get('scalar_scales',{})}
         for _i,_row in enumerate(proposals):
             _op=str(_row.get('op',''))
             if not _op or _op in _actions:continue
+            _actor_surface=str(_row.get('actor',''))
+            _actor_toks_all=key(_actor_surface).split()
+            _known_competitor=any(
+                _j!=_i and str(_other.get('op','')) in _actions
+                for _j,_other in enumerate(proposals))
+            if not _known_competitor:continue
+            # Scalar-headed bogus claims: a quantity word parsed as
+            # the actor of an unknown predicate (``million objects``
+            # -> objects{million}) while known claims carry the
+            # record.  Legitimate unknown verbs keep grounded actors.
+            if any(_t in _scalars or self.language.lexicon.word(_t).has('number')
+                   for _t in _actor_toks_all):
+                _dominated.add(_i)
+                continue
             if 'actor' in str(_row.get('_proper_roles','')).split():
                 continue
-            _actor_toks=[t for t in key(str(_row.get('actor',''))).split()
-                         if t not in _forms]
+            _ungrounded=[t for t in _actor_toks_all if t not in _forms]
             _item=key(str(_row.get('item','')))
-            if not _item or not _actor_toks:continue
+            if not _item or not _ungrounded:continue
             if any(_j!=_i and str(_other.get('op','')) in _actions
                    and key(str(_other.get('actor','')))==_item
                    for _j,_other in enumerate(proposals)):
