@@ -66,5 +66,7 @@
   {"text": "Mia, the baker, made bread.",
    "expect": [{"op": "make", "role": "actor", "label": "Mia"}]},
   {"text": "The museum (London) houses a collection of objects.",
-   "expect": [{"op": "houses", "role": "actor", "label": "museum"}]}
+   "expect": [{"op": "houses", "role": "actor", "label": "museum"}]},
+  {"text": "The museum that houses objects is large.",
+   "expect": [{"op": "be", "role": "actor", "label": "museum"}]}
 ]

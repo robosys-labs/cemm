@@ -845,6 +845,27 @@ class Lexicon:
                             trimmed=tuple(t for t in subject_span if id(t) in pre)
                             if trimmed and self.parts(trimmed):
                                 subject_span=trimmed
+                if not fronted:
+                    # A finite predicate inside the subject span
+                    # (a comma-less relative clause) owns what
+                    # follows it; the matrix subject is the nominal
+                    # before that predicate.
+                    _pred=next((i for i,t in enumerate(subject_span)
+                                if i and subject_span[i-1].has('relative','defining')
+                                and not t.has('aux','cop','modal','drop')
+                                and (t.has('form:completed','form:ongoing')
+                                     or (t.known and t.has(
+                                         'verb_like','predicates','own_state',
+                                         'move_item','travel','take','give',
+                                         'pass','say','belief','communication',
+                                         'cause','locate','identify','stable'))
+                                     or self.lemma.get(t.form,t.form)
+                                     in self.actions
+                                     or t.inflected)),None)
+                    if _pred is not None:
+                        _trimmed=subject_span[:_pred]
+                        if _trimmed and self.parts(_trimmed):
+                            subject_span=_trimmed
                 sub=self.parts(subject_span)
                 if sub:
                     roles.append(('subject',sub[-1]))

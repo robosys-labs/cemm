@@ -144,6 +144,16 @@ class SchemaProse(TestCase):
             dict(c.roles).get('actor','')).casefold()
             for c in child.current.claims if c.op=='be'))
 
+    def test_relative_predicate_not_in_matrix_subject(self):
+        # A relative clause inside the subject span does not make
+        # the relative predicate or its object the matrix actor.
+        child=Sapiens(learning=False).read(
+            'The museum that houses objects is large.',source='story')
+        actors=[child.current.display(dict(c.roles).get('actor','')).casefold()
+                for c in child.current.claims if c.op=='be']
+        self.assertTrue(actors)
+        self.assertTrue(all(a=='museum' for a in actors),actors)
+
     def test_ordinal_survives_as_scoped_identity_constraint(self):
         child = Sapiens(learning=False).read(
             'Gus bought six rolls. He gave the first roll to his aunt.', source='story')

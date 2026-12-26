@@ -2081,8 +2081,25 @@ class AcquiredLanguageMemory:
             if not nominal and value is None:continue
             _span=tuple(
                 w for w in row[start:cop]
-                if not w.has('drop','time','time_hint','clause_link') and
-                not w.role())
+                if not w.has('time','time_hint','clause_link') and
+                not w.role() and
+                (not w.has('drop') or w.has('relative','defining')))
+            # A finite predicate inside the span (a comma-less
+            # relative clause) owns what follows it; the copular
+            # subject is the nominal before that predicate.
+            _pred=next((i for i,w in enumerate(_span)
+                        if i and _span[i-1].has('relative','defining')
+                        and not w.has('aux','cop','modal','drop')
+                        and (w.has('form:completed','form:ongoing')
+                             or (w.known and w.has(
+                                 'verb_like','predicates','own_state',
+                                 'move_item','travel','take','give',
+                                 'pass','say','belief','communication',
+                                 'cause','locate','identify','stable'))
+                             or self.lemma(w.form) in self.lexicon.actions
+                             or w.inflected)),None)
+            if _pred is not None and self.lexicon.parts(_span[:_pred]):
+                _span=_span[:_pred]
             subjects=self.lexicon.parts(_span)
             if not subjects:continue
             # Delimited inserts (appositives, parentheticals) inside
