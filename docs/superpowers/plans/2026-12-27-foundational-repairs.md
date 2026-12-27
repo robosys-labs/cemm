@@ -1,106 +1,70 @@
-# Foundational Repairs Implementation Plan
+# Foundational Repairs (v2, nucleus-native) Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Repair the four representation gaps behind the remaining funnel losses: occurrence-owned quantities/attributes, symmetric frame-template questions with joint binding, joint reconstruction before ranking, and one verification standard shared by decide and audit.
+**Goal:** Close the decode/operate disconnect at its native joints: occurrence-owned qualifier tuples from `_claims` through `Claim` into kernel frames/fluents, a single witness filter in `nested.arguments`, quantity ownership in the kernel join, and one shared coverage tier for decide and funnel.
 
-**Architecture:** Four independently measured phases (FDD-1..4), each ending in its own gate (targeted tests + funnel + panels) before the next begins. No phase proceeds on a negative measurement without reporting back.
+**Architecture:** Four independently measured phases. Each phase deletes or consolidates a re-derivation; none adds a translation table. Legacy flat fields remain as compatibility derivations of the typed tuples.
 
 **Tech Stack:** Python, unittest (`$env:PYTHONHASHSEED="42"; python -B -m unittest discover -s checks|tests|acceptance`), `evaluation/funnel.py`, panel runners under `C:\Users\Son\AppData\Local\Temp\opencode\`.
 
-**Spec:** `docs/superpowers/specs/2026-12-27-foundational-repairs-design.md`
+**Spec:** `docs/superpowers/specs/2026-12-27-foundational-repairs-design.md` (v2)
 
 ---
 
-### Task FDD-1: Occurrence-owned amounts/units in `_claims`
+### Task FDD-1R: Typed owned qualifier tuples
 
 **Files:**
-- Modify: `cemm_sapiens/acquired.py` (`_claims` mods loop, ~line 1445)
-- Modify: `cemm_sapiens/situation.py` (`_inventory` subject derivation, ~line 2267 and measured fallthrough branch)
-- Test: `checks/test_partial.py` (SoftPlans)
+- Modify: `cemm_sapiens/acquired.py` (`_claims`: emit `quantities`/`shades`/`attributes` tuples from `_part_desc` per part; keep flat fields derived first-wins)
+- Modify: `cemm_sapiens/situation.py` (`Claim` dataclass gains `quantities=()`, `shades=()`, `attributes=()`; `_read` populates from tuples or synthesizes from flat fields in one place; `_execute`/`_inventory` consume tuples deterministically, heuristic derivation only as legacy fallback)
+- Modify: `cemm_sapiens/nucleus.py` (`SemanticFrame` gains the tuple fields with defaults; `add_event`/`add_frame` pass through)
+- Test: `checks/test_partial.py` (SoftPlans), existing quantity tests in `tests/test_schema_prose.py`
 
-- [ ] **Step 1: Probe current claim shape** for two-quantity authored text and record roles:
+- [ ] **Step 1: Probe** current claim dicts for a two-quantity authored text and record flat-field collisions.
+- [ ] **Step 2: Write failing tests**: claim-level tuple ownership for the probed text; shade bearer from tuple without prior-claim scan (existing shade tests must stay green).
+- [ ] **Step 3: Run RED.**
+- [ ] **Step 4: Implement** tuples end-to-end as spec'd; delete tuple-backed heuristic paths in `_inventory` derivation and shade/attribute scans (keep legacy fallback when tuples empty).
+- [ ] **Step 5: Run targeted + full gate + funnel.** Report stage delta; commit phase (reseal) only if gate green. Zero-delta is reportable as representation-only.
 
-```powershell
-$env:PYTHONHASHSEED="42"; $env:PYTHONIOENCODING="utf-8"; python -B -c "import sys; sys.path.insert(0,'.'); from cemm_sapiens import Sapiens; s=Sapiens().read('Builders completed the building at 7 Lincoln Square in June 1979.'); v=s.current; [print(c.op,{r:v.labels.get(x,x) for r,x in c.roles}) for c in v.claims]"
-```
-
-- [ ] **Step 2: Write failing test** asserting the year amount is owned by the item participant (owner field naming the role whose part carried the number), e.g.:
-
-```python
-    def test_amount_owned_by_participant_part(self):
-        from cemm_sapiens import Sapiens
-        m = Sapiens().read('Builders completed the building at 7 Lincoln Square in June 1979.')
-        claims = [dict(c.roles) for c in m.current.claims if c.op == 'complete']
-        self.assertTrue(claims)
-        roles = claims[0]
-        self.assertEqual(m.current.display(roles.get('amount_owner', '')), 'item')
-```
-
-Adjust the authored text after Step 1 if decode shapes differ (keep the two-quantity shape).
-
-- [ ] **Step 3: Run test to verify RED**
-
-Run: `$env:PYTHONHASHSEED="42"; python -B -m unittest checks.test_partial.SoftPlans.test_amount_owned_by_participant_part`
-Expected: FAIL (no `amount_owner` role today).
-
-- [ ] **Step 4: Implement ownership fields**
-
-In `_claims`, where `_nums` are composed per part (~line 1468): record the owning native role of the first measured part as `common['amount_owner']` (only when that part's native role is a participant-bearing role like item/actor/possessor/location), and the owning role of the measure part emitting `unit` (Phase 4o site) as `common['unit_owner']`. Keep global `amount`/`unit` fields byte-identical for single-measured-part frames (compat).
-
-In `Situation._inventory`: when `amount_owner`/`unit_owner` present, derive the measured subject from `roles[amount_owner]` (falling back to current derivation), and the dimension from `roles[unit_owner]`'s filler unit surface when present. No dispatch-branch changes.
-
-- [ ] **Step 5: Run targeted + gate**
-
-Run: targeted test, then `$env:PYTHONHASHSEED="42"; python -B -m unittest discover -s checks; python -B -m unittest discover -s tests; python -B -m unittest discover -s acceptance`
-Expected: all OK. Then funnel; record stage delta. **Gate:** if funnel EM/F1/stages all unchanged and no authored item improved, report FDD-1 as representation-only and stop for direction before FDD-2.
-
-### Task FDD-2: Joint frame binding in `_chart_question`
+### Task FDD-2R: Witness filter in `nested.arguments`
 
 **Files:**
-- Modify: `cemm_sapiens/questions.py` (`_chart_question`)
-- Test: `checks/test_partial.py` (SoftPlans)
+- Modify: `cemm_sapiens/nested.py` (`arguments`: after `product(*_per_role)`, retain combos witnessed by a single claim; fallback to unfiltered product if filter empties it)
+- Test: `checks/test_partial.py`
 
-- [ ] **Step 1: Probe** one bound-miss shape end-to-end (question NP resolves to fragment entity while the claim frame filler differs) and record candidate entities per role from claims with the plan operator family (lemma/groups/morph — reuse the equivalence computation already in `_compile_stream`'s paraphrase block and `decision._relaxed`).
+- [ ] **Step 1: Probe** one bound-miss item: record per-role candidate idents from `descriptions()` and which single claim witnesses the gold combination.
+- [ ] **Step 2: Write failing test** for the probed shape (decide returns claim-frame filler, not fragment).
+- [ ] **Step 3: Run RED.**
+- [ ] **Step 4: Implement** filter reusing existing operator-family evidence (lemma/groups/morph as in `semantics.plans` compatibility). No `_chart_question` changes.
+- [ ] **Step 5: Run targeted + full gate + funnel + panels.** Gate: bound_miss census class must shrink; neutral wrong=0.
 
-- [ ] **Step 2: Write failing test** for the probed shape asserting decide returns the claim-frame filler (not the fragment).
-
-- [ ] **Step 3: Run RED.** Expected: FAIL (fragment answer or abstention).
-
-- [ ] **Step 4: Implement joint-first resolution** in `_chart_question`: for each declarative frame, find candidate claim events by operator family; resolve each bound part surface against that claim's same-role fillers (label/alias/descriptor-chain match via `v.labels` + claim roles) before falling back to `expand_event` surface resolution. Emit plans via `expand_event` with resolved entity ids as slot surfaces where joint binding succeeds (entity ids pass through `descriptions()` as exact matches). Gating unchanged (empty-reqs only, plus positional fallback from Phase 4u).
-
-- [ ] **Step 5: Run targeted + full gate + funnel + panels.** Gate: no_plan/no_execution must not regress; neutral wrong=0; fables/sealed/blind zero wrong flips. Report stage delta before FDD-3.
-
-### Task FDD-3: Joint consistency in ranking
+### Task FDD-3R: QuantityFluent owner + kernel join terms
 
 **Files:**
-- Modify: `cemm_sapiens/decision.py` (`execute` ranking: `value_complete`/`value_stable` computation)
-- Test: `checks/test_partial.py` (SoftPlans)
+- Modify: `cemm_sapiens/nucleus.py` (`QuantityFluent` gains `event`/`role` fields with defaults; `add_quantity*` pass through)
+- Modify: `cemm_sapiens/situation.py` (`_inventory` writes owner from FDD-1R tuples)
+- Modify: `cemm_sapiens/logic.py` (owner binding on quantity branches, or one `quantity_of` branch)
+- Test: `checks/test_partial.py`
 
-- [ ] **Step 1: Write failing test** — authored two-quantity/two-entity clause where the scalar belongs to the other participant; assert the jointly-consistent candidate outranks the mass leader (or the inconsistent candidate is demoted to unresolved with estimate retained).
+- [ ] **Step 1: Write failing test**: two-quantity clause where scalar belongs to other participant; quantity query binds only the owned (event, role).
+- [ ] **Step 2: Run RED.**
+- [ ] **Step 3: Implement** owner fields + kernel binding. No `decision.py` changes.
+- [ ] **Step 4: Run targeted + full gate + funnel + panels.**
 
-- [ ] **Step 2: Run RED.** Expected: FAIL (mass leader wins).
-
-- [ ] **Step 3: Implement** joint-consistency component in the ranking keys: a row is jointly consistent when every owned qualifier (FDD-1 owner fields) on its supporting claims agrees with the bound fillers of the plan (amount owner role filler == bound entity for that role). Inconsistent rows rank below consistent rows within the same completion class; surfacing tiers unchanged.
-
-- [ ] **Step 4: Run targeted + full gate + funnel + panels.** Gate as FDD-2.
-
-### Task FDD-4: Verification unification
+### Task FDD-4R: Shared coverage tier; funnel trusts decide
 
 **Files:**
-- Modify: `cemm_sapiens/proof.py` (`covers_question`)
-- Modify: `cemm_sapiens/decision.py` (`_soft_ok_row` delegates to the shared audit)
-- Modify: `evaluation/funnel.py` (audit classification uses the same audit)
-- Test: `checks/test_partial.py`, `checks/test_integration.py` (existing proof contracts)
+- Modify: `cemm_sapiens/logic.py` (named tier function over `QueryResult.coverage`)
+- Modify: `cemm_sapiens/decision.py` (`_soft_ok_row` delegates to it)
+- Modify: `evaluation/funnel.py` (covered tiers from `decide().status`; delete duplicate audit expression)
+- Modify: `cemm_sapiens/proof.py` only if a failing test proves chart-template hijack
+- Test: `checks/test_partial.py`, `checks/test_integration.py`
 
-- [ ] **Step 1: Write failing test** asserting decide/funnel agreement on the Korean-boxes shape (decide hypothesis ⟺ audit covered) and that chart-template plans pass `covers_question`.
-
-- [ ] **Step 2: Run RED.** Expected: FAIL (audit and decide diverge).
-
-- [ ] **Step 3: Implement** one coverage audit in `proof.py`: per-term satisfied/violated/unknown recomputed from rows with owning roles; tiers named supported/hypothesis/unresolved per spec. `covers_question` accepts chart frame templates (port completeness vs question frame parts). `decision._soft_ok_row` and funnel stage classification both call it. Existing 4v/4w rules become audit tiers, preserving green-desk/fan blocking.
-
-- [ ] **Step 4: Run targeted + full gate + funnel + panels.** Gate: audit_fails must reconcile with decide tiers (report both); no precision regressions (neutral/fresh wrong=0, panels zero wrong flips).
+- [ ] **Step 1: Write failing test**: decide/funnel agreement on Korean-boxes and blue-basket shapes.
+- [ ] **Step 2: Run RED.**
+- [ ] **Step 3: Implement** tier hoist + funnel simplification.
+- [ ] **Step 4: Run targeted + full gate + funnel + panels.** Gate: audit_fails reconciles with decide tiers; report both counts.
 
 ### Task FINAL: Reseal and commit per phase
 
-After each FDD phase passes its gate: update the seal note in `C:\Users\Son\AppData\Local\Temp\opencode\make_seal.py` (append phase sentence before the test-count phrase; **no apostrophes in note text** — they break the single-quoted string), run `make_seal.py`, copy the seal, commit with measured numbers, push. One commit per phase.
+After each phase gate: update seal note in `C:\Users\Son\AppData\Local\Temp\opencode\make_seal.py` (append phase sentence before test-count phrase; **no apostrophes**), run `make_seal.py`, copy seal over `a22_langgen_source.seal.json`, commit with measured numbers, push. One commit per phase.
