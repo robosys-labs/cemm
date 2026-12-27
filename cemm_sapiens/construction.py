@@ -846,6 +846,18 @@ class Lexicon:
                             if trimmed and self.parts(trimmed):
                                 subject_span=trimmed
                 if not fronted:
+                    # A have-auxiliary inside the span governs the
+                    # following nominal/infinitive from its own
+                    # subject (``a certain man had the good fortune
+                    # to possess``): the subject is before it.
+                    _aux=next((i for i,t in enumerate(subject_span)
+                               if i and t.has('aux','own_state')
+                               and not any(x.has('interrogative')
+                                           for x in subject_span[:i])),None)
+                    if head.known or head.has('form:completed','form:ongoing'):
+                        _aux=None
+                    if _aux is not None and self.parts(subject_span[:_aux]):
+                        subject_span=subject_span[:_aux]
                     # A finite predicate inside the subject span
                     # (a comma-less relative clause) owns what
                     # follows it; the matrix subject is the nominal
@@ -1060,7 +1072,19 @@ class Lexicon:
                     for p in pp:
                         rr=next((k for k in ('color','number','attribute','comparative') if p.word.has(k)),'object')
                         roles.append((rr,p))
-                elif role=='object' and head.has('pass','give','indirect','say') and len(pp)>=2:
+                elif role=='object' and len(pp)>=2 and (head.has('pass','give','indirect','say')
+                        or (not explicit_target
+                            and (pp[0].word.proper
+                                 or pp[0].word.has('person','person_ref',
+                                                   'subject_ref','object_ref','poss_ref'))
+                            and (pp[-1].word.proper
+                                 or pp[-1].word.has('thing','food','container',
+                                                    'place','person','animate',
+                                                    'noun_like')))):
+                    # Two unmarked objects of a finite head split
+                    # positionally (recipient first) unless an
+                    # explicit target already took that port;
+                    # coordination inside the span still groups.
                     roles.extend(self.transfer_roles(span,pp,explicit_target))
                 elif role=='object' and head.has('cause') and len(pp)>=2:
                     # Caused-change construction: patient plus resulting
