@@ -1742,7 +1742,16 @@ class Situation:
                     for surface in forms:
                         proof.extend(Evidence(s,'lesson') for s in
                                      sorted(self.knowledge.origins[surface,op]))
-                op=self.knowledge.lexicon.get(op,op)
+                _rewritten=self.knowledge.lexicon.get(op,op)
+                if _rewritten!=op:
+                    # A direct taught-form rewrite carries the same
+                    # lesson provenance as the morph-root branch below:
+                    # without it the proof cannot cite the gloss record
+                    # that licenses the operator, and subset replay of
+                    # the evidence records cannot reproduce the claim.
+                    proof.extend(Evidence(s,'lesson') for s in
+                                 sorted(self.knowledge.origins[op,_rewritten]))
+                    op=_rewritten
                 if op==str(data.get('op','')).casefold() and self.language:
                     # A taught citation form (``glorp``) is glossed in its
                     # base shape, while claim operators arrive lemmatized

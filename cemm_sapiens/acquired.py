@@ -59,7 +59,8 @@ class AcquiredLanguageMemory:
     def __init__(self,curriculum,*,source=None,lessons=None,selections=None,
                  exposures=None,operator_observations=None,
                  construction_observations=None,semantic_retractions=None,
-                 semantic_rule_observations=None,schema_memory=None):
+                 semantic_rule_observations=None,schema_memory=None,
+                 encountered_forms=None):
         if isinstance(curriculum,(str,Path)):
             path=Path(curriculum)
             blob=path.read_bytes()
@@ -81,6 +82,13 @@ class AcquiredLanguageMemory:
         self.schema_memory=(SchemaAlgebra.load(schema_memory) if isinstance(schema_memory,dict)
                             else SchemaAlgebra.load(schema_memory.export())
                             if isinstance(schema_memory,SchemaAlgebra) else SchemaAlgebra())
+        # Surface forms the learner has encountered in its own
+        # records, keyed by observing episode identity.  Encounter is
+        # discourse attestation for morphology, with the same
+        # provenance and retraction lifecycle as exposures.
+        self.encountered_forms={str(form):sorted({str(x) for x in ids})
+                                for form,ids in (encountered_forms or {}).items()
+                                if ids}
         self.operator_posteriors={}
         self.learned_effects={}
         # Bumped whenever derived language state that can change a
@@ -306,6 +314,13 @@ class AcquiredLanguageMemory:
             for key in tuple(store):
                 if key==source or str(key).startswith(source+'#'):
                     del store[key]; changed=True
+        for form in tuple(self.encountered_forms):
+            kept=[x for x in self.encountered_forms[form]
+                  if x!=source and not x.startswith(source+'#')]
+            if len(kept)!=len(self.encountered_forms[form]):
+                changed=True
+                if kept:self.encountered_forms[form]=kept
+                else:del self.encountered_forms[form]
         changed=self.schema_memory.retract(source) or changed
         for key,observation in tuple(self.semantic_rule_observations.items()):
             depended=(str(observation.get('source',''))==source or
@@ -328,6 +343,7 @@ class AcquiredLanguageMemory:
                     construction_observations=self.construction_observations,
                     semantic_retractions=sorted(self.semantic_retractions),
                     semantic_rule_observations=self.semantic_rule_observations,
+                    encountered_forms=self.encountered_forms,
                     schema_memory=self.schema_memory.export(),
                     fingerprint=self.fingerprint)
 
@@ -340,7 +356,8 @@ class AcquiredLanguageMemory:
                    construction_observations=data.get('construction_observations',{}),
                    semantic_retractions=data.get('semantic_retractions',()),
                    semantic_rule_observations=data.get('semantic_rule_observations',{}),
-                   schema_memory=data.get('schema_memory'))
+                    encountered_forms=data.get('encountered_forms'),
+                    schema_memory=data.get('schema_memory'))
         if data.get('fingerprint') and result.fingerprint!=data['fingerprint']:
             raise ValueError('language memory fingerprint mismatch')
         return result
@@ -562,12 +579,14 @@ class AcquiredLanguageMemory:
             # Morphological reversal is candidate generation, not a decision:
             # an untagged form admits several roots (``watered`` -> ``watere``
             # by undoing only ``d``, ``water`` by undoing ``ed``).  Prefer the
-            # first root that is an attested lexeme (known form or tagged);
-            # an unattested longer root must not win merely by length.
+            # first root that is an attested lexeme (known, tagged, or
+            # encountered in the learner's own records); an unattested
+            # longer root must not win merely by length.
             def attested(candidate):
                 seen=self.lexicon.word(candidate)
                 return bool(seen.known or seen.tags) or candidate in self.lexicon.lemma \
-                    or candidate in set(self.lexicon.lemma.values())
+                    or candidate in set(self.lexicon.lemma.values()) \
+                    or bool(self.encountered_forms.get(candidate))
             root=self.lexicon.morph.root(value)
             if root and attested(root):value=root
             elif not root:
@@ -909,9 +928,18 @@ class AcquiredLanguageMemory:
         return self
 
     def invalidate_records(self,hidden):
+        _doomed={oid for oid,exp in self.exposures.items()
+                 if set(exp.get('records',())) & set(hidden)}
+        _encounter_changed=False
+        for form in tuple(self.encountered_forms):
+            kept=[x for x in self.encountered_forms[form] if x not in _doomed]
+            if len(kept)!=len(self.encountered_forms[form]):
+                _encounter_changed=True
+                if kept:self.encountered_forms[form]=kept
+                else:del self.encountered_forms[form]
         stores=(self.operator_observations,self.semantic_rule_observations,
                 self.construction_observations,self.exposures)
-        changed=invalidated(stores,hidden)
+        changed=invalidated(stores,hidden) or _encounter_changed
         changed=self.schema_memory.invalidate(hidden) or changed
         if changed:
             self._rebuild()
@@ -1035,6 +1063,25 @@ class AcquiredLanguageMemory:
             'candidates':candidates,
             'repetitions':repetitions,
         }
+        # Discourse attestation: single-token surfaces in this
+        # episode's own records license morphology candidates in
+        # lemma(), under this episode's provenance.  New encounters
+        # invalidate lemma and parse caches so earlier claims can
+        # recanonicalize on the next view build.
+        _encounter_changed=False
+        for _text in texts:
+            for _row in self.lexicon.chunks(_text):
+                for _w in _row:
+                    if ' ' in _w.form or _w.has('comma','quote'):continue
+                    _ids=self.encountered_forms.setdefault(_w.form,[])
+                    if observation_id not in _ids:
+                        _ids.append(observation_id);_encounter_changed=True
+        if _encounter_changed:
+            for _form in self.encountered_forms:
+                self.encountered_forms[_form]=sorted(
+                    set(self.encountered_forms[_form]))
+            self._lemma_cache.clear()
+            self._syntax_cache.clear()
         # Retrospective corroboration: later independent claims
         # sharing a rival interpretation's operator and actor
         # raise that candidate's stored quality (recomputed from
@@ -1148,7 +1195,8 @@ class AcquiredLanguageMemory:
         before=(self.fingerprint,self.transfer_keys)
         if construction_changed:self._rebuild_constructions()
         changed=(shape_changed or before!=(self.fingerprint,self.transfer_keys)
-                 or bool(construction_changed and self.transfer_keys))
+                 or bool(construction_changed and self.transfer_keys)
+                 or _encounter_changed)
         if changed:self._syntax_cache.clear()
         return changed
 

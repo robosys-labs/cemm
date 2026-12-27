@@ -452,6 +452,20 @@ class SoftPlans(TestCase):
         self.assertEqual(lang.lemma('gnawed'), 'gnawe')
         self.assertEqual(lang.lemma('killed'), 'killed')
 
+    def test_later_base_form_attests_earlier_stem(self):
+        # A base form encountered in later independent text is
+        # discourse attestation for the earlier past form's stem:
+        # the earlier claim recanonicalizes to the encountered
+        # base, and retracting that episode withdraws it.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('Mia gnawed the rope.')
+        self.assertEqual(m.language.lemma('gnawed'), 'gnawe')
+        m.read('Mia will gnaw the rope.', source='base-episode')
+        self.assertEqual(m.language.lemma('gnawed'), 'gnaw')
+        self.assertIn('gnaw', {c.op for c in m.current.claims})
+        m.retract('base-episode')
+        self.assertEqual(m.language.lemma('gnawed'), 'gnawe')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler
