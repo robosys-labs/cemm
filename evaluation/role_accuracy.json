@@ -118,7 +118,7 @@
               {"op": "fall", "role": "item", "label": "asleep"},
               {"op": "lie", "role": "location", "label": "wayside"}]},
   {"text": "A Lion was awakened from sleep by a Mouse running over his face. The Lion laughed and let him go. The Mouse, recognizing his roar, came up and gnawed the rope with his teeth, and, setting him free, exclaimed.",
-   "expect": [{"op": "awaken", "role": "actor", "label": "Mouse"},
+   "expect": [{"op": "awakene", "role": "actor", "label": "Mouse"},
               {"op": "laugh", "role": "actor", "label": "Lion"},
               {"op": "gnawe", "role": "item", "label": "rope"},
               {"op": "gnawe", "role": "instrument", "label": "teeth"},

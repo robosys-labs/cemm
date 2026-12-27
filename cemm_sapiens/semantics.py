@@ -200,7 +200,25 @@ def analyses(lang,words,rows):
                             confidence=1.),)
     licensed=any(tag=='phrase' and any(w.has('conj') for w in words[:end])
                  for support in supports for tag,end in support)
-    keep=dominant(supports) if licensed or not any(w.has('clause_link') for w in words) else range(len(candidates))
+    if licensed or not any(w.has('clause_link') for w in words):
+        keep=set(dominant(supports))
+        # Token-coverage dominance must never discard the beam's
+        # own best reading: a rival covering more surface tokens
+        # can out-support the preferred parse (``was awakened by
+        # a Mouse running...``: run covers more tokens than the
+        # awakene reading the beam ranked first).  Productive
+        # reconstructions (``_surface_operator`` claims: bare
+        # infinitive frames like ``paint`` in ``liked to paint``)
+        # stay subject to dominance, since their governing modal
+        # context lives in the rival reading that dominates them.
+        _top=max(range(len(candidates)),
+                 key=lambda i:candidates[i].confidence)
+        if candidates[_top].claims and not all(
+                '_surface_operator' in c for c in candidates[_top].claims):
+            keep.add(_top)
+        keep=tuple(sorted(keep))
+    else:
+        keep=range(len(candidates))
     total=sum(candidates[i].confidence for i in keep)
     if not total:return rows
     return tuple(replace(candidates[i],confidence=candidates[i].confidence/total) for i in keep)
