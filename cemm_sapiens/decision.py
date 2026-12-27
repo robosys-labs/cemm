@@ -709,9 +709,12 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
     # a participant-role label (descriptor restrictions with no
     # evidence still block -- they identify the referent, so
     # unevidenced is unsupported, not degraded).
+    _ans_roles={_t[2] for _t in req.plan.constraints
+                if len(_t)==4 and _t[3]=='?answer'}
     def _soft_ok_row(x):
         cov=getattr(x,'coverage',())
         if not cov:return False
+        _satisfied_label=False;_violated_nonanswer=False
         for _t,_s in cov:
             # Possessor-chain label terms describe provenance
             # of a bound referent, not its identity; their
@@ -721,12 +724,29 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
                     and (_t[3]=='possessor'
                          or _t[3].startswith('possessor/'))):
                 continue
-            if _s=='violated':return False
+            if _s=='satisfied' and len(_t)==5 and _t[1]=='label_role':
+                _satisfied_label=True;continue
+            if _s=='violated':
+                # A violated label on a non-answer role does not
+                # block when another label term is satisfied: the
+                # event identity is pinned, the missed descriptor
+                # is provenance noise.  Violations on the answer
+                # role itself always block, as do color/attribute
+                # descriptors of a bound referent (the blue
+                # basket is not the plain basket).
+                if (len(_t)==5 and _t[1]=='label_role'
+                        and _t[3] not in _ans_roles):
+                    _tw=(v.language.lexicon.word(str(_t[4]))
+                         if getattr(v,'language',None) else None)
+                    if _tw is not None and _tw.has('color','attribute'):
+                        return False
+                    _violated_nonanswer=True;continue
+                return False
             if _s=='unknown' and len(_t)==5 and _t[1]=='label_role' \
                     and _t[3] not in ('actor','item','to','location',
                                       'origin','instrument','companion'):
                 return False
-        return True
+        return _satisfied_label or not _violated_nonanswer
     disputed=bool(conflicts or req.polar and pos and neg)
     if disputed:status,val='disputed',None
     elif projected_partial:
