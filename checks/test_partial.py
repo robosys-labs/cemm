@@ -314,6 +314,33 @@ class SoftPlans(TestCase):
         self.assertTrue(all(c.phase == 'hypothetical' for c in states2),
                         [(c.phase, dict(c.roles)) for c in states2])
 
+    def test_chart_question_in_situ_wh(self):
+        # Wh in situ compiles from the declarative chart frame:
+        # the wh part's role becomes the answer slot.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('The cat chased the mouse.')
+        d = m.decide('The cat chased what?')
+        self.assertEqual(d.value, 'mouse')
+        self.assertIn(d.status, ('supported', 'hypothesis'))
+        m2 = Sapiens().read('Greta kept coins in her right pocket.')
+        d2 = m2.decide('Greta kept coins in what?')
+        self.assertIn('pocket', str(d2.value))
+        self.assertIn(d2.status, ('supported', 'hypothesis'))
+
+    def test_chart_question_after_preposition(self):
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('Some boxes are inlaid with mother-of-pearl objects.')
+        d = m.decide('Some boxes are inlaid with what objects?')
+        self.assertEqual(d.value, 'mother-of-pearl objects')
+        self.assertIn(d.status, ('supported', 'hypothesis'))
+
+    def test_chart_question_by_agent(self):
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('The miniseries was based on a novel by Alex Haley.')
+        d = m.decide('The miniseries was based on a novel by what author?')
+        self.assertEqual(d.value, 'Alex Haley')
+        self.assertIn(d.status, ('supported', 'hypothesis'))
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

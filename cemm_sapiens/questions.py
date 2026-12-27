@@ -2735,6 +2735,8 @@ class Compiler:
                                       or len(_t)==5 and _t[0]=='boundary_state'
                                       and _t[1]=='location'
                                       for _t in _r.plan.constraints)]+_synth
+        if not _reqs:
+            _reqs=list(self._chart_question(q))
         # Modal questions (``What may protests serve as?``) ask
         # inside a hypothetical scope: witnessed modal claims
         # are hypothetical frames, invisible to plain event
@@ -2868,6 +2870,34 @@ class Compiler:
                             yield replace(request,plan=replace(request.plan,constraints=alt_terms),
                                           meaning=None)
                             break
+    def _chart_question(self,q):
+        """Fallback for wh forms no learned request construction
+        covers (in-situ wh, wh after a preposition, wh head noun):
+        parse the question with the declarative chart and invert
+        the wh-containing frame role into the answer slot through
+        the ordinary expand_event machinery."""
+        if not self.v.language:return
+        _slot_map={'subject':'actor','agent':'actor',
+                   'object':'item','target':'item'}
+        for chunk in self.v.language.lexicon.chunks(q):
+            if not any(w.has('interrogative') for w in chunk):continue
+            for frame in self.v.language.lexicon.parse(chunk,question=False):
+                slot=None;roles={}
+                for role,part in frame.roles:
+                    _wh=(part.word.has('interrogative')
+                         or any(m.has('interrogative') for m in part.mods))
+                    _native=(role[len('descriptor_'):]
+                             if role.startswith('descriptor_')
+                             else _slot_map.get(role,role))
+                    if _wh:
+                        if slot is None:slot=_native
+                        continue
+                    if _native not in roles:
+                        roles[_native]=' '.join(
+                            [m.form for m in part.mods]+[part.word.form])
+                if slot is None:continue
+                yield from self.expand_event(
+                    self.lex(frame.head.form),roles,slot)
     def _compile(self,q):
         # Every inverse route remains live.  A represented graph supplies a
         # particularly well constrained candidate, but it is not a parse
