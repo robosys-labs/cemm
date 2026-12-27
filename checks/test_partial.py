@@ -370,6 +370,29 @@ class SoftPlans(TestCase):
         self.assertEqual(d.value, 'mother-of-pearl objects')
         self.assertEqual(d.status, 'hypothesis')
 
+    def test_later_evidence_revalues_earlier_candidates(self):
+        # A later independent sentence corroborating one rival
+        # reading of an earlier ambiguous sentence raises that
+        # candidate's stored quality (and only that candidate's):
+        # uncertainty actively drives learning, retrospectively.
+        from cemm_sapiens import Sapiens
+        m = Sapiens()
+        m.read('A Lion was awakened from sleep by a Mouse running '
+               'over his face.')
+        def _quality(suffix):
+            for exp in m.language.exposures.values():
+                for cand in exp.get('candidates', []):
+                    if str(cand.get('interpretation', '')).endswith(suffix):
+                        return cand.get('quality', 0.)
+            return None
+        before = _quality(':h0')
+        self.assertIsNotNone(before)
+        self.assertIsNotNone(_quality(':h1'))
+        rival_before = _quality(':h1')
+        m.read('The Mouse awakened the Lion.')
+        self.assertGreater(_quality(':h0'), before)
+        self.assertEqual(_quality(':h1'), rival_before)
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

@@ -1021,7 +1021,46 @@ class AcquiredLanguageMemory:
             'candidates':candidates,
             'repetitions':repetitions,
         }
-        shape_changed=bool(candidates or (prior_exposure or {}).get('candidates'))
+        # Retrospective corroboration: later independent claims
+        # sharing a rival interpretation's operator and actor
+        # raise that candidate's stored quality (recomputed from
+        # its base each time, so repeated episodes revise rather
+        # than accrete).  Shape priors clear so later parses rank
+        # the corroborated shape higher.
+        _retro_changed=False
+        _order={r.key:i for i,r in enumerate(view.records)}
+        _texts={r.key:str(r.data.get('text','')).casefold().strip()
+                for r in view.records}
+        for _oid,_exp in list(self.exposures.items()):
+            if _oid==observation_id:continue
+            _recs=_exp.get('records') or ()
+            if not _recs or not set(_recs)<=set(_order):continue
+            _last=max(_order[r] for r in _recs)
+            _own_texts={_texts.get(r) for r in _recs}
+            _later=[c for c in view.claims
+                    if _order.get(c.uid.split('.')[0],-1)>_last
+                    and _texts.get(c.uid.split('.')[0]) not in _own_texts]
+            if not _later:continue
+            for _cand in _exp.get('candidates',[]):
+                _name=_cand.get('interpretation')
+                _mine=[c for c in view.claims if c.interpretation==_name]
+                if not _mine:continue
+                _hits=0
+                for _c in _mine:
+                    _actor=dict(_c.roles).get('actor')
+                    if _actor and any(_l.op==_c.op
+                                      and dict(_l.roles).get('actor')==_actor
+                                      for _l in _later):
+                        _hits+=1
+                if not _hits:continue
+                _base=_cand.get('base_quality')
+                if _base is None:
+                    _base=float(_cand.get('quality',0.))
+                    _cand['base_quality']=_base
+                _new=min(1.,_base+.3*(_hits/len(_mine)))
+                if _new!=_cand.get('quality'):
+                    _cand['quality']=_new;_retro_changed=True
+        shape_changed=bool(candidates or (prior_exposure or {}).get('candidates')) or _retro_changed
         if shape_changed:self._shape_priors.clear()
         construction_changed=False
         for record in view.records:
