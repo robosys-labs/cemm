@@ -400,8 +400,8 @@ class SoftPlans(TestCase):
         # without any lesson naming the verb.
         from cemm_sapiens import Sapiens
         m = Sapiens()
-        m.read('Mia gave the cup to Ana.')
-        m.read('Ana kept the cup.')
+        m.read('Mia gave the book to Ana.')
+        m.read('Ana kept the book.')
         m.read('Mia glipped the cup to Leo.')
         m.read('Leo kept the cup.')
         m.read('Ana glipped the cup to Mia.')
@@ -409,6 +409,10 @@ class SoftPlans(TestCase):
         meanings = dict(m.language.probable_operator_meanings('glipped'))
         self.assertIn('give', meanings)
         self.assertGreater(meanings['give'], meanings.get('glipped', 0.))
+        # The learned alignment is executable: the known verb
+        # addresses the novel verb's events in the kernel.
+        d = m.decide('Who gave the cup to Leo?')
+        self.assertEqual(d.value, 'Mia')
 
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens

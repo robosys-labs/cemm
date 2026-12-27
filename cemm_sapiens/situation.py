@@ -76,6 +76,12 @@ class Situation:
             # Execution-level label matching singularizes through the
             # language's declared alternation rules (data, not code).
             self.k.plural_rules=getattr(language.lexicon,'_plural_rules',())
+            # Learned operator alignments (graded posteriors from
+            # independent episodes) address execution directly:
+            # claim operators match plan operators through them.
+            for _form,_post in getattr(language,'operator_posteriors',{}).items():
+                self.k.lexicon[str(_form)]=tuple(
+                    (str(_name),float(_mass)) for _name,_mass in _post)
         self.knowledge=Knowledge(records)
         self.language=language
         self.labels={}
