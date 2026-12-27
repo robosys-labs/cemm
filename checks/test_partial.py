@@ -409,6 +409,42 @@ class SoftPlans(TestCase):
         self.assertEqual(frame.quantities, claim.quantities)
         self.assertEqual(frame.attributes, claim.attributes)
 
+    def test_two_quantities_write_owned_fluent(self):
+        # FDD-3R probe (see test_two_quantities_carry_owned_tuples):
+        # the one-claim text decodes both tuples but only one 'item'
+        # filler (rope; 'ribbon' never becomes an entity), and before
+        # FDD-3R only the first quantity reached the kernel.  The
+        # two-sentence form decodes both subjects distinctly, one
+        # tuple per claim.  Assert at kernel level, not decide tier.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('Mia cut a rope 5 meters long and a ribbon '
+                           '3 kilograms.')
+        claim = m.current.claims[0]
+        item = dict(claim.roles)['item']
+        fluents = {(q.dimension, q.unit, q.value): q
+                   for q in m.current.k.quantities}
+        self.assertEqual(set(fluents),
+                         {('meter', 'meter', 5.),
+                          ('kilogram', 'kilogram', 3.)})
+        for q in fluents.values():
+            self.assertEqual(q.subject, item)
+            self.assertEqual(q.event, claim.uid)
+            self.assertEqual(q.role, 'item')
+        m = Sapiens().read('Mia cut a rope 5 meters long. '
+                           'Mia cut a ribbon 3 kilograms.')
+        by_dim = {q.dimension: q for q in m.current.k.quantities}
+        self.assertEqual(set(by_dim), {'meter', 'kilogram'})
+        rope_q, ribbon_q = by_dim['meter'], by_dim['kilogram']
+        self.assertEqual(m.current.display(rope_q.subject), 'rope')
+        self.assertEqual((rope_q.unit, rope_q.value), ('meter', 5.))
+        self.assertEqual(m.current.display(ribbon_q.subject), 'ribbon')
+        self.assertEqual((ribbon_q.unit, ribbon_q.value), ('kilogram', 3.))
+        self.assertEqual((rope_q.event, rope_q.role),
+                         (m.current.claims[0].uid, 'item'))
+        self.assertEqual((ribbon_q.event, ribbon_q.role),
+                         (m.current.claims[1].uid, 'item'))
+        self.assertNotEqual(rope_q.event, ribbon_q.event)
+
     def test_shade_bearers_come_from_tuples(self):
         # FDD-1R probe: two shaded parts in one claim used to collapse
         # to the last shade (green/desk) only.  Each shade tuple must

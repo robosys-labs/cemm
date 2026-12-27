@@ -2364,12 +2364,14 @@ class Situation:
             if len(exact)==1:return exact[0].identity
             if len(viable)==1:return viable[0][0].identity
             return None
+        _owner_event,_owner_role=(c.uid,c.quantities[0][0]) if c.quantities else ('','')
         def change(subject,n,mode,domain=(),role='actor'):
             if not subject:return
             if len(domain)>1:
                 self.k.add_quantity_alternatives(domain,unit,n,unit=unit,
                     operation=mode,choice=f'{c.uid}:{role}',time=c.time,
-                    confidence=c.confidence,evidence=unique((*c.proof,*contextual)))
+                    confidence=c.confidence,evidence=unique((*c.proof,*contextual)),
+                    event=_owner_event,role=_owner_role)
                 return
             old=self.k.quantity(subject,unit,unit=unit,time=c.time)
             if mode!='set' and not known_stock(old,subject):
@@ -2386,17 +2388,19 @@ class Situation:
                     # gain a fluent they were never witnessed to hold).
                     self.k.add_quantity(subject,unit,n,unit=unit,operation='set',
                         time=c.time,exact=False,uncertainty=n,confidence=c.confidence,
-                        evidence=unique((*c.proof,*contextual)))
+                        evidence=unique((*c.proof,*contextual)),
+                        event=_owner_event,role=_owner_role)
                     return
                 self.k.add_quantity_delta(subject,unit,n,unit=unit,operation=mode,
                     time=c.time,confidence=c.confidence,
-                    evidence=unique((*c.proof,*contextual)))
+                    evidence=unique((*c.proof,*contextual)),
+                    event=_owner_event,role=_owner_role)
                 return
             if mode=='remove' and old[0][0].value<n:
                 self.blocked.append((c.uid,'negative inventory'))
                 return
             prior=old[0][0].evidence if old and mode!='set' else ()
-            self.k.add_quantity(subject,unit,n,unit=unit,operation=mode,time=c.time,evidence=unique((*c.proof,*prior,*contextual)))
+            self.k.add_quantity(subject,unit,n,unit=unit,operation=mode,time=c.time,evidence=unique((*c.proof,*prior,*contextual)),event=_owner_event,role=_owner_role)
         tags=self.language.tags(c.op) if self.language else set()
         if outgoing(tags,actor,item,to):
             origin=roles.get('origin')
@@ -2515,6 +2519,28 @@ class Situation:
             if _measured:
                 change(_measured,amount,'set',
                        options(_role,_measured),_role)
+            if c.quantities:
+                # Additional owned tuples beyond the primary were
+                # dropped at write time (only quantities[0] drove
+                # the fluent above).  Each writes its own 'set'
+                # fluent on its owning role's filler, with the
+                # tuple's unit surface (else that filler's surface)
+                # singularized through lexicon data, as at top.
+                for _arole,_aamount,_aunit in c.quantities[1:]:
+                    _asubject=roles.get(_arole)
+                    if not _asubject:continue
+                    _ascale=(self.language.scalar(str(_aamount))
+                             if self.language else None)
+                    try:_an=float(_ascale) if _ascale is not None else float(_aamount)
+                    except (TypeError,ValueError):continue
+                    _aus=(_aunit or (self.display(_asubject)
+                                     if _asubject else ''))
+                    _adim=singular(key(_aus),_lex) if _aus else ''
+                    if not _adim:continue
+                    self.k.add_quantity(_asubject,_adim,_an,unit=_adim,
+                        operation='set',time=c.time,confidence=c.confidence,
+                        evidence=unique((*c.proof,*contextual)),
+                        event=c.uid,role=_arole)
     @staticmethod
     def _key(c):
         return c.context,c.op,tuple((k,v) for k,v in c.roles if k not in ('cause','reason','manner','purpose'))

@@ -439,6 +439,8 @@ class QuantityFluent:
     episode: int
     dependencies: tuple[tuple[str,int],...]=()
     lineage: tuple=()
+    event: str=''
+    role: str=''
 
     def active(self,time):
         return self.start<=time and (self.end is None or time<=self.end)
@@ -464,6 +466,8 @@ class NumericTransition:
     materialized: bool=True
     dependencies: tuple[tuple[str,int],...]=()
     lineage: tuple=()
+    event: str=''
+    role: str=''
 
 
 @dataclass(frozen=True, slots=True)
@@ -1582,7 +1586,8 @@ class BeliefKernel:
         row=QuantityFluent(transition.qid,transition.subject,transition.dimension,after,
             after-spread,after+spread,transition.unit,transition.time,None,exact,
             transition.confidence,proof,transition.episode,
-            transition.dependencies,transition.lineage)
+            transition.dependencies,transition.lineage,
+            transition.event,transition.role)
         return row,transition
 
     def _quantities_from_deltas(self):
@@ -1621,7 +1626,7 @@ class BeliefKernel:
 
     def add_quantity(self,subject,dimension,amount,*,unit='count',operation='set',
                      time=None,exact=True,uncertainty=0.,confidence=1.,evidence=(),
-                     dependencies=(),lineage=()):
+                     dependencies=(),lineage=(),event='',role=''):
         if subject not in self.entities and subject not in self.bindings and subject not in self.collections:
             raise ValueError('quantity subject must be native identity')
         if operation not in {'set','add','remove','multiply','divide'} or not dimension:
@@ -1634,7 +1639,7 @@ class BeliefKernel:
         delta=NumericTransition(tid,operation,subject,str(dimension),amount,str(unit),
             None,amount,stamp,float(confidence),tuple(evidence),self._episode,qid,
             abs(float(uncertainty)),bool(exact),True,
-            tuple(dependencies),tuple(lineage))
+            tuple(dependencies),tuple(lineage),str(event),str(role))
         prior=next((x for x in reversed(self.quantities)
                     if x.subject==subject and x.dimension==str(dimension)
                     and x.unit==str(unit) and x.episode==self._episode),None)
@@ -1739,7 +1744,8 @@ class BeliefKernel:
         return row
 
     def add_quantity_delta(self,subject,dimension,amount,*,unit='count',operation='add',
-                           time=None,confidence=1.,evidence=(),dependencies=(),lineage=()):
+                           time=None,confidence=1.,evidence=(),dependencies=(),lineage=(),
+                           event='',role=''):
         """Record a numeric change while refusing to invent an unknown basis.
 
         A known prior is updated normally.  Without one, the executable delta
@@ -1753,7 +1759,7 @@ class BeliefKernel:
         if prior:
             return self.add_quantity(subject,dimension,amount,unit=unit,
                 operation=operation,time=time,confidence=confidence,evidence=evidence,
-                dependencies=dependencies,lineage=lineage)[1]
+                dependencies=dependencies,lineage=lineage,event=event,role=role)[1]
         if subject not in self.entities and subject not in self.bindings and subject not in self.collections:
             raise ValueError('quantity subject must be native identity')
         amount=float(amount)
@@ -1763,13 +1769,13 @@ class BeliefKernel:
         row=NumericTransition(identity,operation,subject,str(dimension),amount,str(unit),
                               None,amount,stamp,float(confidence),tuple(evidence),
                               self._episode,None,0.,False,False,
-                              tuple(dependencies),tuple(lineage))
+                              tuple(dependencies),tuple(lineage),str(event),str(role))
         self.numeric_transitions.append(row)
         return row
 
     def add_quantity_alternatives(self,choices,dimension,amount,*,unit='count',
                                   operation='add',choice='identity',time=None,
-                                  confidence=1.,evidence=()):
+                                  confidence=1.,evidence=(),event='',role=''):
         """Execute a quantity change in every live identity world.
 
         ``choices`` is a probability distribution over the participant that
@@ -1805,12 +1811,13 @@ class BeliefKernel:
                     if operation=='set':
                         self.add_quantity(subject,dimension,amount,unit=unit,
                             operation='set',time=stamp,confidence=mass*float(confidence),
-                            evidence=evidence,dependencies=deps,lineage=lineage)
+                            evidence=evidence,dependencies=deps,lineage=lineage,
+                            event=event,role=role)
                     else:
                         self.add_quantity_delta(subject,dimension,amount,unit=unit,
                             operation=operation,time=stamp,
                             confidence=mass*float(confidence),evidence=evidence,
-                            dependencies=deps,lineage=lineage)
+                            dependencies=deps,lineage=lineage,event=event,role=role)
                 continue
             # The common case is a deterministic history followed by one open
             # reference.  Preserve all active prior worlds independently.
@@ -1827,7 +1834,8 @@ class BeliefKernel:
                     self.numeric_transitions.append(NumericTransition(
                         tid,op,subject,str(dimension),value,str(unit),None,value,
                         stamp,mass*float(confidence),tuple(evidence),self._episode,
-                        qid,0.,prior.exact,True,deps,tuple(lineage.items())))
+                        qid,0.,prior.exact,True,deps,tuple(lineage.items()),
+                        str(event),str(role)))
         self._quantities_from_deltas()
         return tuple(row for row in self.quantities if row.start==stamp and
                      row.dimension==str(dimension) and row.unit==str(unit) and
