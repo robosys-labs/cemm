@@ -518,6 +518,30 @@ class SoftPlans(TestCase):
         self.assertIsNone(
             opportunistic.decide('Who possessed the goose?').value)
 
+    def test_relative_reconstruction_keeps_coordinated_object(self):
+        # Reconstructing the matrix clause around a parenthetic
+        # relative must not re-segment the intact subject clause:
+        # a coordinated nominal object stays one object span with
+        # its possessor, instead of severing at the conjunction.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'A Hare one day ridiculed the short feet and slow pace '
+            'of the Tortoise, who replied, laughing.')
+        rid = [c for c in m.current.claims if c.op == 'ridicule']
+        self.assertTrue(rid)
+        v = m.current
+        self.assertTrue(any(
+            'pace' in v.labels.get(dict(c.roles).get('item'), '')
+            for c in rid))
+        self.assertTrue(any(
+            v.labels.get(x, '') == 'Tortoise'
+            for c in rid for r, x in c.roles
+            if 'possessor' in r))
+        # The possessor chain on the ridiculed attributes bears the
+        # label evidence for the ridiculed party in soft execution.
+        self.assertEqual(
+            m.decide('Who ridiculed the Tortoise?').value, 'Hare')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

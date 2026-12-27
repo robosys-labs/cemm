@@ -701,21 +701,23 @@ def execute(kernel,plan,partial=False):
                 def _label_matches(_row):
                     _ident=_row.bindings.get('?softprobe')
                     _cands=[_ident] if _ident else []
-                    if _role=='actor':
-                        # The actor's own nominal may realize the
-                        # description through its descriptor chain
-                        # (``harmlessness of protests toward ...
-                        # policy`` asks of the protests): descriptor
-                        # possessor fillers on the same event carry
-                        # that label evidence.
-                        _ev_id=str(_row.bindings.get(_evar,'')).removeprefix('frame:')
-                        _ev=(kernel._event_index.get(_ev_id)
-                             if _ev_id and hasattr(kernel,'_event_index') else None)
-                        if _ev is not None:
-                            for _rn,_rv in _ev.roles.items():
-                                if (_rn=='descriptor_possessor'
-                                        or _rn.startswith('descriptor_possessor/')):
-                                    _cands.append(_rv)
+                    # A role filler's nominal may realize the
+                    # description through its possessor chain
+                    # (``harmlessness of protests toward ...
+                    # policy`` asks of the protests; features ridiculed
+                    # of a party ask of that party): possessor and
+                    # descriptor-possessor fillers on the same event
+                    # carry that label evidence for the owned role.
+                    _ev_id=str(_row.bindings.get(_evar,'')).removeprefix('frame:')
+                    _ev=(kernel._event_index.get(_ev_id)
+                         if _ev_id and hasattr(kernel,'_event_index') else None)
+                    if _ev is not None:
+                        for _rn,_rv in _ev.roles.items():
+                            if (_rn=='possessor'
+                                    or _rn==_role+'/owner'
+                                    or _rn=='descriptor_possessor'
+                                    or _rn.startswith('descriptor_possessor/')):
+                                _cands.append(_rv)
                     for _cand in _cands:
                         _ent=kernel.entities.get(str(_cand)) if _cand else None
                         if _ent is None:continue

@@ -245,8 +245,19 @@ def relative_clauses(scene,row):
         embedded=(*subject,*row[opening+2:closing])
         matrix=(*subject,*tail)
         yield embedded,'relative',subject[-1]
-        for seg,link in scene.segment(matrix):
-            yield seg,link,subject[-1]
+        if any(t.inflected and not t.has('aux','cop','modal')
+               for t in subject):
+            # The subject already contains its finite predicate:
+            # yield it whole instead of re-segmenting subject+tail,
+            # which can sever a coordinated nominal span inside the
+            # intact clause at a later conjunction.  The tail after
+            # the parenthetic keeps its own segmentation.
+            yield subject,'',subject[-1]
+            for seg,link in scene.segment(tail):
+                yield seg,link or 'seq',subject[-1]
+        else:
+            for seg,link in scene.segment(matrix):
+                yield seg,link,subject[-1]
         return
     # A medial defining relative contains two predicates but one overt matrix
     # nominal ("the first that went off met a man"; "the key that the girl
