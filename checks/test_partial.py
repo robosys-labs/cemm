@@ -388,6 +388,41 @@ class SoftPlans(TestCase):
         self.assertFalse(degradable_surface(comp, 'blue'))
         self.assertFalse(degradable_surface(comp, 'pears'))
 
+    def test_two_quantities_carry_owned_tuples(self):
+        # FDD-1R probe: both measured parts decode in one claim.  Flat
+        # fields used to collide (last-wins amount '3' paired with
+        # first-wins unit 'meters'); tuples must retain each amount
+        # with its own unit and owning native role, in source order.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('Mia cut a rope 5 meters long and a ribbon '
+                           '3 kilograms.')
+        claim = m.current.claims[0]
+        self.assertEqual(claim.quantities,
+                         (('item', '5', 'meters'),
+                          ('item', '3', 'kilograms')))
+        self.assertEqual(claim.attributes, (('item', 'long'),))
+        roles = dict(claim.roles)
+        # Flat compatibility fields derive from the first quantity.
+        self.assertEqual(m.current.display(roles['amount']), '5')
+        self.assertEqual(m.current.display(roles['unit']), 'meters')
+        frame = m.current.k.frames['frame:' + claim.uid]
+        self.assertEqual(frame.quantities, claim.quantities)
+        self.assertEqual(frame.attributes, claim.attributes)
+
+    def test_shade_bearers_come_from_tuples(self):
+        # FDD-1R probe: two shaded parts in one claim used to collapse
+        # to the last shade (green/desk) only.  Each shade tuple must
+        # write its color onto its owning role's filler.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('Mia put the red cup beside the green desk.')
+        claim = m.current.claims[0]
+        self.assertEqual(claim.shades,
+                         (('item', 'red'), ('location', 'green')))
+        colors = {(m.current.display(s.subject), m.current.display(s.value))
+                  for s in m.current.k.states
+                  if s.relation.split('::')[-1] == 'color'}
+        self.assertEqual(colors, {('cup', 'red'), ('desk', 'green')})
+
 
 class ProjectionEvidence(TestCase):
     def test_condition_once_without_erasing_rival(self):

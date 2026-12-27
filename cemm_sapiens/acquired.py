@@ -1339,6 +1339,35 @@ class AcquiredLanguageMemory:
         _item_measured=False
         _role_heads=set()
         _part_desc={}
+        _owned_quantities=[];_owned_shades=[];_owned_attributes=[]
+        def _derive_owned(row):
+            # Flat compatibility fields derive from the owned tuples
+            # (first entry wins); tuples are the single source of truth.
+            quantities=tuple(row.get('_quantities',()) or ())
+            if quantities:
+                row['amount']=quantities[0][1]
+                if quantities[0][2] is not None:row['unit']=quantities[0][2]
+                else:row.pop('unit',None)
+            else:
+                row.pop('amount',None);row.pop('unit',None)
+            shades=tuple(row.get('_shades',()) or ())
+            if shades:
+                row['shade']=shades[0][1];row['_shade_role']=shades[0][0]
+            else:
+                row.pop('shade',None);row.pop('_shade_role',None)
+            for key in list(row):
+                if key.endswith('_attribute'):row.pop(key,None)
+            seen=set()
+            for role,attribute in tuple(row.get('_attributes',()) or ()):
+                if role not in seen:
+                    row[role+'_attribute']=attribute;seen.add(role)
+            return row
+        def _remap_owned(row,mapping):
+            for key in ('_quantities','_shades','_attributes'):
+                if key in row:
+                    row[key]=tuple(
+                        (mapping.get(t[0],t[0]),*t[1:]) if t else t
+                        for t in row[key])
         partitive=None
         for role,part in frame.roles:
             if role in ('subject','target','object') and part.word.has('placeholder','number'):
@@ -1446,13 +1475,12 @@ class AcquiredLanguageMemory:
             _nums=[]
             for mod in part.mods:
                 if mod.has('color'):
-                    common['shade']=mod.form
-                    common['_shade_role']=native
+                    _owned_shades.append((native,mod.form))
                     _part_desc.setdefault(value,{})['shade']=mod.form
                 elif mod.has('number'):
                     _nums.append(mod.form)
                 elif mod.has('attribute'):
-                    common[native+'_attribute']=mod.form
+                    _owned_attributes.append((native,mod.form))
                     _part_desc.setdefault(value,{})['attribute']=mod.form
             if _nums:
                 # A numeral and its scale compose one amount
@@ -1466,15 +1494,14 @@ class AcquiredLanguageMemory:
                 if len(_nums)>1 and self.scalar(_amount) is None:
                     _dec=[_t for _t in _nums if self.scalar(_t) is not None]
                     if _dec:_amount=' '.join(_dec)
-                common['amount']=_amount
                 _part_desc.setdefault(value,{})['amount']=_amount
                 if native=='item':_item_measured=True
                 # A postposed measure nominal (``rope 5 meters``,
                 # ``filaments about 5 nanometers``) is not a second
                 # filler of the head's role: its head noun is the
                 # unit the amount measures in.
-                if native in _role_heads and 'unit' not in common:
-                    common['unit']=value
+                _owned_quantities.append((native,_amount,
+                    value if native in _role_heads else None))
             _role_heads.add(native)
         # A fronted demonstrative time segment (``That evening, …``)
         # is the event's time even though it precedes the subject.
@@ -1585,7 +1612,7 @@ class AcquiredLanguageMemory:
                 common['_partitive_of']=member_surface
             else:
                 values[native]=[(member_surface,member.word.proper)]
-                common['amount']=quantity.word.form
+                _owned_quantities.append((native,quantity.word.form,None))
         # Resultative properties are separate from the affected entity:
         # ``painted the fence blue`` changes the fence's colour; it does not
         # create an entity named "fence and blue".  The property category is
@@ -1594,7 +1621,8 @@ class AcquiredLanguageMemory:
         patients=[part for role,part in frame.roles if role=='object']
         if (len(patients)>=2 and patients[-1].word.has('color') and
                 values.get('item')):
-            common['shade']=self._surface(patients[-1])
+            _owned_shades.append((role_map.get('object','object'),
+                                  self._surface(patients[-1])))
             surface=self._surface(patients[-1])
             values['item']=[row for row in values['item'] if row[0]!=surface]
         # An infinitival complement is an embedded operation with its own
@@ -1651,6 +1679,10 @@ class AcquiredLanguageMemory:
                   or next((word for i,word in markers if i>head_at),None)
                   or (markers[-1][1] if markers else None))
         if relation is not None:common['relation']=relation.form
+        if _owned_quantities:common['_quantities']=tuple(_owned_quantities)
+        if _owned_shades:common['_shades']=tuple(_owned_shades)
+        if _owned_attributes:common['_attributes']=tuple(_owned_attributes)
+        _derive_owned(common)
         # The native event API currently has one filler per role.  A local
         # coordinated phrase is one plural participant, not several unrelated
         # occurrences.  Its members remain recoverable from the surface name.
@@ -1742,6 +1774,7 @@ class AcquiredLanguageMemory:
             if direction in order and row.get('possessor'):
                 native=order[direction]
                 row[native]=row.pop('possessor')
+                _remap_owned(row,{'possessor':native})
                 row.pop('item',None)
                 if 'possessor' in proper_roles:
                     proper_roles.discard('possessor')
@@ -1791,6 +1824,7 @@ class AcquiredLanguageMemory:
                                 'person','animate','thing','place','noun_like',
                                 'container','food','person_ref','subject_ref')))):
                     row['actor'],row['item']=row['item'],row['actor']
+                    _remap_owned(row,{'actor':'item','item':'actor'})
         if definite:
             for row in rows:row['_definite_roles']=' '.join(sorted(definite))
         if proper_roles:
@@ -1822,16 +1856,22 @@ class AcquiredLanguageMemory:
                 for (surface,_proper),_desc in zip(_group,_descs):
                     _member=dict(row)
                     _member.pop('_patient_group',None)
-                    _member.pop('shade',None)
-                    _member.pop('amount',None)
-                    _member.pop('item_attribute',None)
+                    for _key in ('_quantities','_shades','_attributes'):
+                        _member.pop(_key,None)
                     _member['item']=surface
                     if _desc.get('shade'):
-                        _member['shade']=_desc['shade']
-                        _member['_shade_role']='item'
-                    if _desc.get('amount'):_member['amount']=_desc['amount']
+                        _match=[t for t in row.get('_shades',())
+                                if t[0]=='item' and t[1]==_desc['shade']]
+                        _member['_shades']=tuple(_match[:1]) or (('item',_desc['shade']),)
+                    if _desc.get('amount'):
+                        _match=[t for t in row.get('_quantities',())
+                                if t[0]=='item' and t[1]==_desc['amount']]
+                        _member['_quantities']=tuple(_match[:1]) or (('item',_desc['amount'],None),)
                     if _desc.get('attribute'):
-                        _member['item_attribute']=_desc['attribute']
+                        _match=[t for t in row.get('_attributes',())
+                                if t[0]=='item' and t[1]==_desc['attribute']]
+                        _member['_attributes']=tuple(_match[:1]) or (('item',_desc['attribute']),)
+                    _derive_owned(_member)
                     _split.append(_member)
             rows=_split
         out=list(rows)

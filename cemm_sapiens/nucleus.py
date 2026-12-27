@@ -330,6 +330,9 @@ class SemanticFrame:
     missing_roles: tuple[str,...]=()
     tense: str=''
     aspect: tuple[str,...]=()
+    quantities: tuple[tuple[str,str,str|None],...]=()
+    shades: tuple[tuple[str,str],...]=()
+    attributes: tuple[tuple[str,str],...]=()
 
 
 @dataclass(frozen=True, slots=True)
@@ -1251,7 +1254,8 @@ class BeliefKernel:
 
     def add_event(self,operator,roles,*,time=None,end=None,epistemic=Epistemic.OBSERVED,
                   confidence=1.,evidence=(),identity=None,causes=(),interpretation=None,
-                  phase=None,parent=None,missing_roles=(),tense='',aspect=(),polarity=None,execute=True):
+                  phase=None,parent=None,missing_roles=(),tense='',aspect=(),polarity=None,execute=True,
+                  quantities=(),shades=(),attributes=()):
         if (not operator or not roles or any(v not in self.entities and v not in self.bindings
                                              for v in roles.values())):
             raise ValueError('invalid event')
@@ -1270,6 +1274,9 @@ class BeliefKernel:
                 and prior.confidence==confidence and tuple(causes)==prior.causes
                 and prior.missing_roles==tuple(dict.fromkeys(str(x) for x in missing_roles))
                 and prior.tense==str(tense) and prior.aspect==tuple(dict.fromkeys(str(x) for x in aspect))
+                and frame.quantities==tuple(tuple(x) for x in quantities)
+                and frame.shades==tuple(tuple(x) for x in shades)
+                and frame.attributes==tuple(tuple(x) for x in attributes)
                 and phase in (None,frame.phase) and frame.parent==parent):
                 return prior
             raise ValueError('occurrence identity reused for different event')
@@ -1293,7 +1300,8 @@ class BeliefKernel:
             polarity=polarity,
             confidence=confidence,evidence=evidence,identity='frame:'+identity,
             parent=parent,interpretation=interpretation,missing_roles=missing_roles,
-            tense=tense,aspect=aspect)
+            tense=tense,aspect=aspect,quantities=quantities,shades=shades,
+            attributes=attributes)
         if evidence:
             for cause in causes:
                 parent_id=('frame:'+cause if 'frame:'+cause in self.frames else cause)
@@ -1331,7 +1339,8 @@ class BeliefKernel:
     def add_frame(self,predicate,roles,*,time=None,end=None,phase='actual',
                   modality=Epistemic.OBSERVED,polarity=1,confidence=1.,
                   evidence=(),identity=None,parent=None,interpretation=None,
-                  missing_roles=(),tense='',aspect=()):
+                  missing_roles=(),tense='',aspect=(),quantities=(),shades=(),
+                  attributes=()):
         """Commit one typed proposition without conflating phase and truth source."""
         allowed=_PHASES
         if (not predicate or not roles or phase not in allowed or polarity not in (-1,1)
@@ -1347,7 +1356,10 @@ class BeliefKernel:
             Epistemic(modality),int(polarity),float(confidence),tuple(evidence),
             self._episode,parent,interpretation,
             tuple(dict.fromkeys(str(x) for x in missing_roles)),str(tense),
-            tuple(dict.fromkeys(str(x) for x in aspect)))
+            tuple(dict.fromkeys(str(x) for x in aspect)),
+            tuple(tuple(x) for x in quantities),
+            tuple(tuple(x) for x in shades),
+            tuple(tuple(x) for x in attributes))
         self.frames[identity]=row
         return row
 
@@ -2713,6 +2725,9 @@ class BeliefKernel:
             row['modality']=Epistemic(row.get('modality',Epistemic.REPORTED))
             row['missing_roles']=tuple(row.get('missing_roles',()))
             row.setdefault('tense',''); row['aspect']=tuple(row.get('aspect',()))
+            row['quantities']=tuple(tuple(x) for x in row.get('quantities',()))
+            row['shades']=tuple(tuple(x) for x in row.get('shades',()))
+            row['attributes']=tuple(tuple(x) for x in row.get('attributes',()))
             item=SemanticFrame(**row); model.frames[item.identity]=item
         # Reconstruct legacy untyped content only after frame identities exist.
         for index,(parent,child) in enumerate(legacy_content):

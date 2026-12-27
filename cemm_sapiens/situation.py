@@ -64,6 +64,9 @@ class Claim:
     tense:str=''
     aspect:tuple=()
     relation_policy:tuple=()
+    quantities:tuple=()
+    shades:tuple=()
+    attributes:tuple=()
 
 class Situation:
     def __init__(self,records,beam=32,language=None):
@@ -2157,9 +2160,51 @@ class Situation:
                 relation_policy=tuple((name,data['_relation_'+name]) for name in
                                       ('functional','persistent','symmetric','transitive')
                                       if '_relation_'+name in data)
+                # Owned qualifier tuples (FDD-1R): taken from the claim's
+                # underscore tuple keys when present; legacy flat-only
+                # claims synthesize single entries in this one place.
+                def _tuples(key_name,width):
+                    rows=[]
+                    for entry in data.get(key_name,()) or ():
+                        try:
+                            if len(entry)!=width:continue
+                        except TypeError:continue
+                        rows.append(tuple(entry))
+                    return tuple(rows)
+                quantities=tuple((str(r),str(a),str(u) if u is not None else None)
+                                 for r,a,u in _tuples('_quantities',3))
+                if not quantities and 'amount' in roles:
+                    # Synthesize only where the legacy dimension was
+                    # already deterministic: an explicit unit surface,
+                    # a present item filler, or a copular actor.  Other
+                    # flat-only shapes keep empty tuples so the legacy
+                    # ledger derivation in _inventory still applies.
+                    if data.get('unit'):
+                        _role=next((x for x in ('item','possessor')
+                                    if x in roles),None)
+                    elif 'item' in roles:
+                        _role='item'
+                    elif 'actor' in roles and self._has(op,'cop'):
+                        _role='actor'
+                    else:
+                        _role=None
+                    if _role:
+                        quantities=((_role,str(data.get('amount')),
+                                     str(data['unit']) if data.get('unit') else None),)
+                shades=tuple((str(r),str(s)) for r,s in _tuples('_shades',2))
+                if not shades and data.get('shade'):
+                    _srole=(shade_role or ('actor' if self._has(op,'naming')
+                                           else 'item' if 'item' in roles else 'actor'))
+                    shades=((_srole,str(data['shade'])),)
+                attributes=tuple((str(r),str(a)) for r,a in _tuples('_attributes',2))
+                if not attributes:
+                    attributes=tuple((k[:-len('_attribute')],str(v))
+                                     for k,v in data.items()
+                                     if k.endswith('_attribute')
+                                     and isinstance(v,(str,int,float)))
                 claim=Claim(claim_uid,op,tuple(sorted(roles.items())),r.valid,sign,phase,
                             context,unique(proof),r.kind,confidence,interpretation,missing_roles,
-                            tense,aspect,relation_policy)
+                            tense,aspect,relation_policy,quantities,shades,attributes)
                 if '_source_head' in data:
                     self.source_heads[claim.uid]=int(data['_source_head'])
                 node=str(data.get('_semantic_node',''))
@@ -2264,26 +2309,36 @@ class Situation:
         # A quantified subject denotes a measured collection even when the
         # clause has no patient (``five ducks were ...``).  The collection is
         # the ledger subject and its singular head is the dimension.
-        raw_unit=roles.get('unit') or item or (actor if self._has(c.op,'cop') else None)
         _lex=self.language.lexicon if self.language else None
-        unit=singular(key(self.display(raw_unit)),_lex) if raw_unit else ''
-        def _anaphoric(u,*tags):
-            # A measured kind is lexical; a pronoun/placeholder/direction
-            # word (ignoring declared preposition links) is an anaphor
-            # whose unit must be recovered from the live ledger.
-            ws=[w for w in u.split()
-                if not (self.language and self.language.lexicon.word(w).role())]
-            return bool(ws) and all(self._word_has(w,*tags) for w in ws)
         contextual=()
-        if not unit or _anaphoric(unit,'plural_ref','object_ref','pron_object',
-                                  'placeholder','number','quantity',
-                                  'demonstrative','poss_ref'):
-            units={q.unit for q in self.k.quantities if q.subject==actor and q.active(c.time)}
-            if len(units)==1:
-                unit=next(iter(units))
-                contextual=self.k.quantity(actor,unit,unit=unit,time=c.time)[0][0].evidence
-            else:return
-        if _anaphoric(unit,'plural_ref','object_ref','pron_object','placeholder') and item:unit=singular(key(self.display(item)),_lex)
+        if c.quantities:
+            # Tuple-backed: dimension is the owning quantity's unit
+            # surface, or the owning role filler's surface (as the
+            # legacy item derivation did).  No ledger heuristic.
+            _orole,_oamount,_ounit=c.quantities[0]
+            _ofiller=(roles.get(_orole) or item
+                      or (actor if self._has(c.op,'cop') else None))
+            _ous=(_ounit or (self.display(_ofiller) if _ofiller else ''))
+            unit=singular(key(_ous),_lex) if _ous else ''
+        else:
+            raw_unit=roles.get('unit') or item or (actor if self._has(c.op,'cop') else None)
+            unit=singular(key(self.display(raw_unit)),_lex) if raw_unit else ''
+            def _anaphoric(u,*tags):
+                # A measured kind is lexical; a pronoun/placeholder/direction
+                # word (ignoring declared preposition links) is an anaphor
+                # whose unit must be recovered from the live ledger.
+                ws=[w for w in u.split()
+                    if not (self.language and self.language.lexicon.word(w).role())]
+                return bool(ws) and all(self._word_has(w,*tags) for w in ws)
+            if not unit or _anaphoric(unit,'plural_ref','object_ref','pron_object',
+                                      'placeholder','number','quantity',
+                                      'demonstrative','poss_ref'):
+                units={q.unit for q in self.k.quantities if q.subject==actor and q.active(c.time)}
+                if len(units)==1:
+                    unit=next(iter(units))
+                    contextual=self.k.quantity(actor,unit,unit=unit,time=c.time)[0][0].evidence
+                else:return
+            if _anaphoric(unit,'plural_ref','object_ref','pron_object','placeholder') and item:unit=singular(key(self.display(item)),_lex)
         if not unit or c.sign<0 or c.context:return
         def ledger(*,container=None,holder=None,batch=None,create=False):
             rows=self.k.inventory(unit,container=container,holder=holder,time=c.time)
@@ -2450,9 +2505,14 @@ class Situation:
             # nanometers across``): the amount is a witnessed
             # measure of the measured entity, grounded as its
             # opening fluent in the unit's dimension.
-            _measured=item or roles.get('possessor')
-            if _measured:
+            if c.quantities:
+                # Tuple-backed: the measured entity is the filler of
+                # the owning quantity's role (no subject guess).
+                _role=c.quantities[0][0];_measured=roles.get(_role)
+            else:
+                _measured=item or roles.get('possessor')
                 _role='item' if item else 'possessor'
+            if _measured:
                 change(_measured,amount,'set',
                        options(_role,_measured),_role)
     @staticmethod
@@ -2497,7 +2557,9 @@ class Situation:
                              interpretation=c.interpretation or None,
                              missing_roles=c.missing_roles,tense=c.tense,aspect=c.aspect,
                              polarity=-1 if c.phase=='prevented' else c.sign,execute=allowed,
-                             parent=self.frame_parents.get(c.uid))
+                             parent=self.frame_parents.get(c.uid),
+                             quantities=c.quantities,shades=c.shades,
+                             attributes=c.attributes)
             if c.uid in self.alignments:
                 from .reconstruction import record
                 anchors,units,head=self.alignments[c.uid]
@@ -2575,15 +2637,35 @@ class Situation:
                 self._inventory(c,actor,item,to,roles)
                 if self._has(op,'give','transfer') and to and item and c.sign>0:
                     self._write('recipient',item,to,c,single=False)
-            if roles.get('shade') and item and c.sign>0:
+            if c.shades:
+                # Tuple-backed: the bearer is the owning role's filler.
+                for _index,(_role,_shade) in enumerate(c.shades):
+                    _bearer=roles.get(_role)
+                    if not _bearer or c.sign<=0:continue
+                    _value=(roles.get('shade')
+                            if _index==0 and roles.get('shade') else
+                            self._entity(_shade,'shade',list(c.proof)))
+                    self._write('color',_bearer,_value,c)
+            elif roles.get('shade') and item and c.sign>0:
                 bearer=(roles.get('shade_target') or
                         (actor if self._has(op,'naming') else item))
                 self._write('color',bearer,roles['shade'],c)
-            for port in ('actor','item','location','to'):
-                descriptor=roles.get(port+'_attribute')
-                bearer=roles.get(port)
-                if descriptor and bearer and c.sign>0:
-                    self._write('attribute',bearer,descriptor,c,single=False)
+            if c.attributes:
+                _seen=set()
+                for _role,_attribute in c.attributes:
+                    _bearer=roles.get(_role)
+                    if not _bearer or c.sign<=0:continue
+                    _value=(roles.get(_role+'_attribute')
+                            if _role not in _seen and roles.get(_role+'_attribute') else
+                            self._entity(_attribute,_role+'_attribute',list(c.proof)))
+                    _seen.add(_role)
+                    self._write('attribute',_bearer,_value,c,single=False)
+            else:
+                for port in ('actor','item','location','to'):
+                    descriptor=roles.get(port+'_attribute')
+                    bearer=roles.get(port)
+                    if descriptor and bearer and c.sign>0:
+                        self._write('attribute',bearer,descriptor,c,single=False)
             if (self._has(op,'owner')
                     and not self._has(op,'own_state','own') and to):
                 self._write('owner',actor,to,c)
