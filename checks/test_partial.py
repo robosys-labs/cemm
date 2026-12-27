@@ -496,6 +496,28 @@ class SoftPlans(TestCase):
                             for c in finds))
         self.assertEqual(m.decide('What did he find?').value, 'other goose')
 
+    def test_fortune_purpose_actualizes_without_opportunity(self):
+        # The fortune host actualizes its purpose complement in
+        # curriculum data (purpose_wrapper actualizers), so the
+        # possession is an actual event; an opportunity host does
+        # not, and the complement stays attempted.
+        from cemm_sapiens import Sapiens
+        lucky = Sapiens().read(
+            'A man had the good fortune to possess a Goose.')
+        possess = [c for c in lucky.current.claims if c.op == 'possess']
+        self.assertTrue(possess)
+        self.assertTrue(all(c.phase == 'actual' for c in possess))
+        self.assertEqual(lucky.decide('Who possessed the goose?').value,
+                         'man')
+        opportunistic = Sapiens().read(
+            'A man had the opportunity to possess a Goose.')
+        possess = [c for c in opportunistic.current.claims
+                   if c.op == 'possess']
+        self.assertTrue(possess)
+        self.assertTrue(all(c.phase == 'attempted' for c in possess))
+        self.assertIsNone(
+            opportunistic.decide('Who possessed the goose?').value)
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler
