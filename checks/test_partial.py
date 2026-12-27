@@ -481,6 +481,21 @@ class SoftPlans(TestCase):
         self.assertTrue(all('event' in v.k.entities[x].types
                             for x in actors if x in v.k.entities))
 
+    def test_embedded_modal_does_not_set_matrix_phase(self):
+        # A future/modal token inside an embedded predicative
+        # clause does not make the matrix event intended: the
+        # matrix finding is executed, so a direct question about
+        # what was found is answered.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'He killed the Goose, and cutting her open, found her '
+            'just what any other goose would be.')
+        finds = [c for c in m.current.claims if c.op == 'find']
+        self.assertTrue(finds)
+        self.assertTrue(all(c.phase not in ('intended', 'hypothetical')
+                            for c in finds))
+        self.assertEqual(m.decide('What did he find?').value, 'other goose')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

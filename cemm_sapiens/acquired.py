@@ -1458,9 +1458,17 @@ class AcquiredLanguageMemory:
         role_map={'subject':'actor','object':'item',
                   'target':'item' if frame.head.has('cause') else 'to','agent':'actor'}
         role_map.update(construction.get('role_map',{}) if construction else {})
+        # Matrix scope ends at an embedded-clause opener following
+        # the head (interrogative, relative or defining token):
+        # tense/modal evidence beyond it belongs to that clause.
+        _embedded_at=next((i for i,w in enumerate(frame.tokens)
+                           if i>head_index
+                           and w.has('interrogative','relative','defining')),
+                          len(frame.tokens))
+        _matrix_tokens=frame.tokens[:_embedded_at]
         features=set().union(*(w.tags for w in frame.tokens))
         tense=('future' if any(w.has('future') and not w.has('discourse','time_hint')
-                               for w in frame.tokens)
+                               for w in _matrix_tokens)
                else 'past' if 'tense:past' in features
                else 'present' if 'tense:present' in features else '')
         aspects=[]
@@ -1793,9 +1801,12 @@ class AcquiredLanguageMemory:
             excluded=next((w.form for w in frame.tokens if w.has('exclude','exclusion')),None)
             if excluded:values['item']=[(excluded,False)]
         # A temporal discourse cue such as "soon" locates an actual event;
-        # only a grammatical future/modal projects an intention.
-        if 'irrealis' in frame.flags:common['phase']='hypothetical'
-        elif any(w.has('future') and not w.has('discourse','time_hint') for w in frame.tokens):
+        # only a grammatical future/modal in matrix scope (bounded
+        # above) projects an intention.
+        if any(w.has('irrealis') for w in _matrix_tokens):
+            common['phase']='hypothetical'
+        elif any(w.has('future') and not w.has('discourse','time_hint')
+                 for w in _matrix_tokens):
             common['phase']='intended'
         elif construction and construction.get('phase'):
             common['phase']=construction['phase']

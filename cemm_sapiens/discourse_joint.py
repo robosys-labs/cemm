@@ -143,14 +143,24 @@ def _beneficiary(view,uid,role):
         return marker.has('prep:purpose') and not marker.has('prep:target')
     return False
 
-def _pool(view,exclude=''):
+def _pool(view,exclude='',head=None):
     people=[];seen=set();rank=-1;last=None
+    _heads=getattr(view,'source_heads',{})
+    if head is None and exclude:head=_heads.get(exclude)
+    _record=exclude.split('.')[0] if exclude else None
     live={c.uid for c in view.last[-16:]}
     scope=tuple(c for c in view.claims[-16:] if c.uid in live or
                 (c.phase not in ('actual','completed') and
                  any(accessible(view,c,p) for p,_ in c.roles)))
     for c in reversed(scope):
         if c.uid==exclude or c.context:continue
+        # Rival claims of the very predicate occurrence being built
+        # are alternative parses of one event, not prior discourse:
+        # their participants must not enter this claim's antecedent
+        # pool (same record, same source head).
+        if (head is not None and _record
+                and c.uid.partition('.')[0]==_record
+                and _heads.get(c.uid)==head):continue
         # A negated occurrence still introduces its participants as
         # discourse referents (the subject of a denied event can be
         # picked up again); only the event itself stays denied.
@@ -523,7 +533,7 @@ def bind(view,r,data,context,uid=None):
                 view.inherited_subjects[uid]=prev.uid
                 bindings['actor']=(actor,prev.proof);selectors.pop('actor',None)
     if selectors:
-        pool=_pool(view,uid)
+        pool=_pool(view,uid,head=data.get('_source_head'))
         domains={p:_role_domain(view,p,data,pool,selectors[p]) for p in selectors}
         if 'actor' not in selectors and 'actor' in forms:
             ids=view.resolve(forms['actor'],False)
