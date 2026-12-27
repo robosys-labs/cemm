@@ -2568,6 +2568,7 @@ class Situation:
                 if allowed:c,allowed=constraints.role_evidence(self,c)
                 if c!=original:constraints.replace_claims(self,{c.uid:c})
             roles=dict(c.roles)
+            _transitions_before=len(self.transitions)
             actor,item,to=(roles.get(s) for s in ('actor','item','to'))
             loc=roles.get('location')
             op=c.op
@@ -2814,6 +2815,27 @@ class Situation:
                             operator=self._entity(op,'operator',[])
                             meaning=self._entity(description,'description',[])
                             self._write(relation,operator,meaning,c,evidence,single=False)
+            if (len(self.transitions)==_transitions_before
+                    and c.sign>0 and not c.context
+                    and c.phase in ('actual','completed','result')
+                    and self.language is not None
+                    and not self._has(op,'communication','attitude','belief',
+                                      'report','say','perceive')):
+                # An operation that wrote no consequences through
+                # any dispatch branch realizes the generic shapes
+                # its roles already declare (custody transfer,
+                # location) so later independent episodes can align
+                # it with known operations from shared effects.
+                # Scoped/communication operations never write here:
+                # their content is not a world consequence.
+                if item and to:
+                    self._write('custody',item,to,c)
+                elif (item or actor) and loc:
+                    self._write('location',item or actor,loc,c)
+                elif item and actor and self._has(op,'own','possession',
+                                                  'locate','own_state','take',
+                                                  'receive','acquire'):
+                    self._write('custody',item,actor,c)
             for obj in (actor,item,loc,to):
                 if obj and c.sign>0 and not c.context:
                     phrase=key(self.display(obj)).split()

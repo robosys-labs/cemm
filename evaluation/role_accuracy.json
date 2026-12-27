@@ -164,5 +164,5 @@
               {"op": "lay", "role": "item", "label": "egg"},
               {"op": "lay", "role": "shade", "label": "golden"},
               {"op": "killed", "role": "actor", "label": "man"},
-              {"op": "find", "role": "item", "label": "goose"}]}
+              {"op": "find", "role": "actor", "label": "man"}]}
 ]

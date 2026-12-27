@@ -393,6 +393,23 @@ class SoftPlans(TestCase):
         self.assertGreater(_quality(':h0'), before)
         self.assertEqual(_quality(':h1'), rival_before)
 
+    def test_unknown_operator_accumulates_cross_episode_evidence(self):
+        # Two independent transfer episodes with a novel verb
+        # give it graded operator evidence: its posterior gains
+        # the known transfer meaning from shared consequences,
+        # without any lesson naming the verb.
+        from cemm_sapiens import Sapiens
+        m = Sapiens()
+        m.read('Mia gave the cup to Ana.')
+        m.read('Ana kept the cup.')
+        m.read('Mia glipped the cup to Leo.')
+        m.read('Leo kept the cup.')
+        m.read('Ana glipped the cup to Mia.')
+        m.read('Mia kept the cup.')
+        meanings = dict(m.language.probable_operator_meanings('glipped'))
+        self.assertIn('give', meanings)
+        self.assertGreater(meanings['give'], meanings.get('glipped', 0.))
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler
