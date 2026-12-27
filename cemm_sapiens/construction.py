@@ -952,6 +952,15 @@ class Lexicon:
                 firstrole='subject'
             elif head.has('cop','direct_state') and not roles and question and ask!='person':
                 firstrole='subject'
+            elif (before and (head.known or head.inflected)
+                    and head.has('motion','travel','move_item')
+                    and not any(r=='subject' for r,_ in roles)
+                    and not any(w.has('neg','negative','aux','modal')
+                                for w in before)):
+                # Postposed subject after a fronted directional
+                # (``down fell the Milk-pot``): the nominal after
+                # the finite head is the subject, not its object.
+                firstrole='subject'
             else:
                 firstrole='object'
             segments=[]

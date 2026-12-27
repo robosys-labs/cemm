@@ -53,7 +53,9 @@ class Integrated(unittest.TestCase):
         self.expect(c,'Why did the truck stop?','the goat was in the way')
         c=Sapiens().read('His train was late. It was almost dark when the train arrived.')
         self.expect(c,'Was the train late?',True)
-        self.assertTrue(any('setting or participant' in item for item in c.current.blocked))
+        # The when-clause factors into its own finite clause, so
+        # the ambient setting resolves instead of blocking.
+        self.assertTrue(any(x.op=='arrive' for x in c.current.claims))
     def test_selection(self):
         for agent,expected in [('stone',None),('girl','girl')]:
             c=Sapiens()

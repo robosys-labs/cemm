@@ -489,24 +489,70 @@ def segments(language,words,rows):
     Relative, modal, quoted and dependent clauses retain the original scope.
     """
     full=((0,len(words),rows),)
-    if any(w.has('quote','relative','modal','conditional','attitude','goal','communication')
-           for w in words):return full
+    def _governing(w):
+        # Scope-bearing tokens block factoring only when they
+        # govern a complement as finite verbs; a noun carrying an
+        # attitude class (``her thoughts``) governs nothing.
+        return (w.has('quote','modal','conditional','communication')
+                or (w.has('relative') and not w.has('clause_link'))
+                or (w.has('attitude','belief','report','goal')
+                    and (w.has('form:completed','form:ongoing')
+                         or (w.known and w.has('predicates','verb_like','say')))))
+    if any(_governing(w) for w in words):return full
     cuts=[i for i,w in enumerate(words) if w.has('conj') and not w.has('alternative')]
+    # A subjectless conjoined predicate (``and broke into pieces``)
+    # stays attached to the preceding span, whose subject it shares.
+    cuts=[i for i in cuts
+          if not (i+1<len(words) and words[i+1].known
+                  and words[i+1].has('form:completed','tense:past')
+                  and not words[i+1].has('aux','cop'))]
+    _subjectless=set()
+    for i,w in enumerate(words):
+        if w.has('conj') and i not in cuts:
+            _subjectless.add(i)
+    # A clause-link opener (``when down fell the Milk-pot``) also
+    # factors when a finite verb follows it inside this span.
+    # Reason/consequence openers (``because``) keep their scope:
+    # factoring them would detach the reason from its host.
+    for i,w in enumerate(words):
+        if not w.has('clause_link') or w.has('conj'):continue
+        if w.has('is_reason','is_consequence') or i in _subjectless:continue
+        _end=next((k for k in range(i+1,len(words))
+                   if words[k].has('conj')),len(words))
+        if any(words[k].known and words[k].has('form:completed','tense:past')
+               and not words[k].has('aux','cop') for k in range(i+1,_end)):
+            cuts.append(i)
+    cuts=sorted(set(cuts))
     if not cuts:return full
     spans=list(zip([0]+[i+1 for i in cuts],cuts+[len(words)]))
     heads=[]
     represented={c['op'] for row in rows for c in row.claims if c.get('op')}
     for lo,hi in spans:
         finite=[j for j in range(lo,hi) if words[j].known and
-                words[j].has('form:completed','tense:past') and not words[j].has('aux')]
+                words[j].has('form:completed','tense:past') and not words[j].has('aux')
+                and not (j>lo and words[j-1].has('conj'))]
         if not finite:
             finite=[j for j in range(lo,hi) if not words[j].has('aux') and
-                    language.lemma(words[j].form) in represented]
-        if len(finite)!=1 or finite[0]==lo:return full
+                    language.lemma(words[j].form) in represented
+                    and not (j>lo and words[j-1].has('conj'))]
+        if len(finite)!=1:return full
+        if finite[0]==lo:
+            # A subjectless conjoined span (``and broke into
+            # pieces``) inherits the previous span's subject in
+            # the situation graph; factor it, do not abandon all.
+            if not (lo>0 and words[lo-1].has('conj')):return full
+            heads.append(language.lemma(words[finite[0]].form));continue
         subject=words[lo:finite[0]]
+        _post=finite[0]+1
+        _postponed=(_post<hi and (words[_post].has('drop')
+                                  or words[_post].proper
+                                  or words[_post].has('person','animate',
+                                                      'subject_ref','thing',
+                                                      'noun_like','place')))
         if (any(w.has('clause_link','relative','negation','aux') or w.role() for w in subject)
-                or not any(w.proper or w.has('person','animate','subject_ref','thing')
-                           for w in subject)):return full
+                and not _postponed):return full
+        if (not any(w.proper or w.has('person','animate','subject_ref','thing')
+                    for w in subject) and not _postponed):return full
         heads.append(language.lemma(words[finite[0]].form))
     # Predicate counts do not prove that the arguments of each finite clause
     # stayed inside that clause.  A packed row can contain both heads while a
@@ -519,7 +565,10 @@ def segments(language,words,rows):
         phrase=' '.join(w.form.capitalize() if w.proper else w.form for w in words[lo:hi]
                         if not w.has('comma'))
         readings=language.statements(phrase)
-        if not readings or not any(c.get('actor') and c['op']==head for c in readings[0].claims):
+        _shared_subject=bool(lo>0 and words[lo-1].has('conj')
+                             and words[lo].has('form:completed','tense:past'))
+        if not readings or (not _shared_subject
+                and not any(c.get('actor') and c['op']==head for c in readings[0].claims)):
             return full
         factored.append((lo,hi,readings))
     return tuple(factored)
