@@ -414,6 +414,31 @@ class SoftPlans(TestCase):
         d = m.decide('Who gave the cup to Leo?')
         self.assertEqual(d.value, 'Mia')
 
+    def test_possessive_owner_span_stays_inside_nominal(self):
+        # A possessive pronoun keeps its owner span inside one
+        # nominal constituent: intervening clause material before
+        # an interrogative placeholder leaves it a standalone
+        # participant, while an intervening intensifier before a
+        # descriptive modifier stays inside the nominal.
+        from cemm_sapiens import Sapiens
+        lex = Sapiens().language.lexicon
+        def parts(text):
+            return lex.parts(lex.chunks(text)[0])
+        predicative = parts('her just what any other goose would be')
+        self.assertEqual(predicative[0].word.form, 'her')
+        self.assertIsNone(predicative[0].owner)
+        placeholder = next(p for p in predicative
+                           if p.word.has('interrogative'))
+        self.assertIsNone(placeholder.owner)
+        delimited = parts('her, golden goose')
+        self.assertEqual(delimited[0].word.form, 'her')
+        self.assertIsNone(delimited[0].owner)
+        possessed = parts('her very golden goose')
+        self.assertEqual(len(possessed), 1)
+        self.assertEqual(possessed[0].word.form, 'goose')
+        self.assertEqual([m.form for m in possessed[0].mods], ['golden'])
+        self.assertEqual(possessed[0].owner.form, 'her')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

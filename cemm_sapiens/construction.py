@@ -617,8 +617,42 @@ class Lexicon:
             standalone_ref=(t.has('person_ref','object_ref','subject_ref','singular_ref','plural_ref') and
                             (i+1==len(words) or words[i+1].known or words[i+1].inflected or
                              words[i+1].has('aux','cop','modal')))
-            if ((t.genitive and i+1<len(words)) or
-                    t.has('possessive') and i+1<len(words) and not words[i+1].role()):
+            # A possessive owner spans one nominal constituent.
+            # Skipped clause material may intervene only before a
+            # descriptive modifier; an interrogative placeholder is
+            # an open slot, never an owned head.  Otherwise the
+            # token stays a standalone participant below.
+            _owner_span=False
+            if t.genitive or t.has('possessive'):
+                _j=i+1
+                while _j<len(words):
+                    _w=words[_j]
+                    if _w.has('comma','quote'):
+                        break
+                    if _w.has('attribute','color','number','comparative',
+                              'ordinal','place','noun_like'):
+                        break
+                    if (self.skip(_w) or _w.has('clause_link','relative',
+                                                'expletive','link','alternative',
+                                                'aux','cop')):
+                        _j+=1;continue
+                    break
+                if _j<len(words):
+                    _eventual=words[_j]
+                    _later=words[_j+1] if _j+1<len(words) else None
+                    _prehead=bool(
+                        _eventual.has('attribute','color','number',
+                                      'comparative','ordinal')
+                        or (_later is not None and not _later.role()
+                            and not _later.has('interrogative')
+                            and (self.noun(_later) or _later.proper
+                                 or _later.has('attribute','color','number',
+                                               'comparative','ordinal'))))
+                    _owner_span=bool(
+                        not _eventual.role()
+                        and not _eventual.has('interrogative','comma','quote')
+                        and (_j==i+1 or _prehead))
+            if (t.genitive or t.has('possessive')) and _owner_span:
                 if mods:
                     owner=Word(' '.join((*[m.form for m in mods],t.form)),t.tags,t.proper,
                                t.known,t.inflected,t.genitive)
