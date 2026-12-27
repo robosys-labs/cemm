@@ -466,6 +466,21 @@ class SoftPlans(TestCase):
         m.retract('base-episode')
         self.assertEqual(m.language.lemma('gnawed'), 'gnawe')
 
+    def test_participial_actor_phrase_is_event_typed(self):
+        # A participial phrase used as an actor surface is an event
+        # description, not a discourse referent: its entity carries
+        # the event type so pronoun binding/focus skip it as a person.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'He killed the Goose, and cutting her open, found her '
+            'just what any other goose would be.')
+        v = m.current
+        actors = {x for c in v.claims if c.op == 'open'
+                  for r, x in c.roles if r == 'actor'}
+        self.assertTrue(actors)
+        self.assertTrue(all('event' in v.k.entities[x].types
+                            for x in actors if x in v.k.entities))
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

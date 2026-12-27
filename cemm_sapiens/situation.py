@@ -1183,10 +1183,21 @@ class Situation:
                     return _cands[0]
         if n in self.collections and all(self.collections[n]):
             ident=self.k.new_collection(self.collections[n],label=label,evidence=unique(proof))
-        else:ident=self.k.new_entity(label,types=('person',)
-                                     if proper and (role=='actor'
-                                                    or role.endswith('/owner'))
-                                     else (),evidence=unique(proof))
+        else:
+            _types=(('person',) if proper and (role=='actor'
+                                              or role.endswith('/owner'))
+                    else ())
+            _first=self.language.lexicon.word(n.split()[0]) \
+                if (self.language and len(n.split())>1) else None
+            if (not _types and _first is not None
+                    and (_first.has('form:ongoing')
+                         or (_first.inflected
+                             and not _first.has('form:completed','tense:past')))):
+                # A participial phrase surface is an event description,
+                # not a discourse referent: type it event so pronoun
+                # binding and focus never treat it as a person.
+                _types=('event',)
+            ident=self.k.new_entity(label,types=_types,evidence=unique(proof))
         self.labels[ident]=label
         self.register(label,ident)
         return ident
