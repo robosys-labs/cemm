@@ -439,6 +439,19 @@ class SoftPlans(TestCase):
         self.assertEqual([m.form for m in possessed[0].mods], ['golden'])
         self.assertEqual(possessed[0].owner.form, 'her')
 
+    def test_tied_root_prefers_attested_lead_relative(self):
+        # When morphology ties, the highest-ranked reversal is
+        # the lead: an attested lexeme prefix-related to it
+        # resolves the form even if other attested variants
+        # (plurals) exist.  Unattested ties keep current forms.
+        from cemm_sapiens import Sapiens
+        lang = Sapiens().language
+        self.assertEqual(lang.lemma('watering'), 'water')
+        self.assertEqual(lang.lemma('stamping'), 'stamp')
+        self.assertEqual(lang.lemma('walking'), 'walk')
+        self.assertEqual(lang.lemma('gnawed'), 'gnawe')
+        self.assertEqual(lang.lemma('killed'), 'killed')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

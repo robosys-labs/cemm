@@ -573,14 +573,28 @@ class AcquiredLanguageMemory:
             elif not root:
                 # Competing reversible edits can tie (``loveth`` -> ``lov``
                 # by undoing ``eth``, ``love`` by undoing ``eth`` after an
-                # e-final stem).  When exactly one licensed root is an
-                # attested lexeme, that unique candidate may reduce the
-                # form; tied attested roots stay unresolved.
+                # e-final stem).  A unique attested licensed root reduces
+                # the form; otherwise only a lead-relative attested
+                # lexeme may (below), and unrelated ties stay unresolved.
+                _ranked=self.lexicon.morph.lemmas(value)
                 attested_roots={candidate
-                                for candidate in self.lexicon.morph.lemmas(value)
+                                for candidate in _ranked
                                 if attested(candidate)
                                 and not self.lexicon.word(candidate).inflected}
                 if len(attested_roots)==1:value=next(iter(attested_roots))
+                elif _ranked:
+                    # The lead reversal carries the same truncation
+                    # guard as the rooted branch: the highest-ranked
+                    # attested lexeme prefix-related to it resolves
+                    # the tie, so unrelated attested variants lower
+                    # in the ranking cannot block it.
+                    _lead=_ranked[0]
+                    for candidate in _ranked:
+                        if (attested(candidate)
+                                and not self.lexicon.word(candidate).inflected
+                                and (candidate.startswith(_lead)
+                                     or _lead.startswith(candidate))):
+                            value=candidate;break
             elif root:
                 # Only a truncation of the leading root may override it
                 # (``watere`` -> ``water``): an arbitrary attested
