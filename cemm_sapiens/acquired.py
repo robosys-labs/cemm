@@ -1340,6 +1340,7 @@ class AcquiredLanguageMemory:
         _role_heads=set()
         _part_desc={}
         _owned_quantities=[];_owned_shades=[];_owned_attributes=[]
+        _reflexive_item=False
         def _derive_owned(row):
             # Flat compatibility fields derive from the owned tuples
             # (first entry wins); tuples are the single source of truth.
@@ -1433,13 +1434,16 @@ class AcquiredLanguageMemory:
                             'own_state','placeholder','thing','food','person','animate'))
                         for r,other in frame.roles)):
                 continue
+            if native=='item' and part.word.has('reflexive'):
+                _reflexive_item=True
             if (native=='item' and part.word.has('own_state') and
                     any(r=='object' and other is not part and
                         not other.word.has('motion','verb_like','predicates','own_state')
                         for r,other in frame.roles)):
                 continue
             if (native=='item' and part.word.has('reflexive') and
-                    any(r=='object' and other is not part for r,other in frame.roles)):
+                    (any(r=='object' and other is not part for r,other in frame.roles)
+                     or any(r=='possessor' for r,_ in frame.roles))):
                 continue
             value=self._surface(part)
             if not value:continue
@@ -1679,6 +1683,11 @@ class AcquiredLanguageMemory:
                   or next((word for i,word in markers if i>head_at),None)
                   or (markers[-1][1] if markers else None))
         if relation is not None:common['relation']=relation.form
+        if _reflexive_item and 'possessor' in values and 'item' not in values:
+            # ``possess himself of the flesh``: the reflexive
+            # object adds no referent; the of-phrase nominal is
+            # the theme, not a possessor.
+            values['item']=values.pop('possessor')
         if _owned_quantities:common['_quantities']=tuple(_owned_quantities)
         if _owned_shades:common['_shades']=tuple(_owned_shades)
         if _owned_attributes:common['_attributes']=tuple(_owned_attributes)
