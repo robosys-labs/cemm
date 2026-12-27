@@ -423,6 +423,38 @@ class SoftPlans(TestCase):
                   if s.relation.split('::')[-1] == 'color'}
         self.assertEqual(colors, {('cup', 'red'), ('desk', 'green')})
 
+    def test_arguments_filter_single_witness(self):
+        # FDD-2R: nested.arguments enumerates the product of per-role
+        # descriptions() candidates.  Two same-head cups (Mia's on the
+        # desk, Erin's on the table) make the cross combination
+        # (Erin's cup, desk) a candidate, but no single claim witnesses
+        # it in those roles.  Only jointly witnessed combinations are
+        # yielded; when no combination is witnessed the unfiltered
+        # product is the fallback (never worse than today).
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.questions import Compiler
+        from cemm_sapiens.nested import arguments
+        m = Sapiens().read('Mia put a cup on the desk. '
+                           'Erin put a cup on the table.')
+        mia_cup = dict(m.current.claims[0].roles)['item']
+        erin_cup = dict(m.current.claims[1].roles)['item']
+        self.assertNotEqual(mia_cup, erin_cup)
+        comp = Compiler(m.current)
+        combos = list(arguments(comp, 'put',
+                                {'actor': '?answer', 'item': 'cup',
+                                 'location': 'desk'}, '?event'))
+        items = {t[3] for _, terms in combos for t in terms
+                 if len(t) == 4 and t[2] == 'item'}
+        self.assertEqual(items, {mia_cup})
+        # No single claim witnesses Mia + any cup + table: the filter
+        # must fall back to the unfiltered product.
+        fallback = list(arguments(comp, 'put',
+                                  {'actor': 'Mia', 'item': 'cup',
+                                   'location': 'table'}, '?event'))
+        self.assertEqual(len(fallback), 2)
+        self.assertEqual(m.decide('Who put the cup on the desk?').value,
+                         'Mia')
+
 
 class ProjectionEvidence(TestCase):
     def test_condition_once_without_erasing_rival(self):

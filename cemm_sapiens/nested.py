@@ -161,6 +161,46 @@ def arguments(parser,op,slots,variable):
                 for _lab in getattr(parser.v,'labels',{}).values()))
             _vals=() if _proper_first else tuple(_fallback(r,s))
         _per_role.append(_vals)
+    # Single-witness filter: retain only candidate combinations that
+    # one claim in the operator family (lemma/groups/morph evidence,
+    # as in decision relaxation) witnesses with every bound ident in
+    # its corresponding role.  Identity-domain alternatives of a
+    # claim filler count as that filler, as in semantics.plans.
+    # Soft-only and answer ports (identifiers starting with ``?``)
+    # do not constrain.  An empty filtered product falls back to the
+    # unfiltered product below.
+    _view=getattr(parser,'v',None)
+    _claims=tuple(getattr(_view,'claims',()) or ())
+    _ops={str(op).casefold()}
+    if language is not None:
+        _root=language.lexicon.lemma.get(str(op),str(op))
+        _ops|={str(x).casefold() for x in language.lexicon.groups.get(_root,())}
+        _ops|={str(x).casefold() for x in language.lexicon.groups.get(str(op),())}
+        _morph=getattr(language.lexicon,'morph',None)
+        if _morph is not None:
+            _want={str(x).casefold() for x in _morph.lemmas(str(op))}
+            _ops|={str(c.op).casefold() for c in _claims
+                   if str(op).casefold() in _morph.lemmas(c.op)
+                   or str(c.op).casefold() in _want}
+    _witnesses=tuple((c,dict(c.roles)) for c in _claims
+                     if str(c.op).casefold() in _ops)
+    def _witnessed(bound):
+        if not bound:return True
+        _domains=getattr(_view,'identity_domains',{}) or {}
+        for _c,_roles in _witnesses:
+            _ok=True
+            for _r,_ident in bound:
+                if _r not in _roles:_ok=False;break
+                if _roles[_r]==_ident:continue
+                _options=_domains.get(_c.uid,{}).get(_r)
+                if not _options and _view is not None:
+                    _opts=getattr(getattr(_view,'k',None),'binding_options',None)
+                    _options=_opts(_roles[_r]) if _opts else None
+                if not _options:_options=((_roles[_r],1.),)
+                if _ident not in {x for x,_ in _options}:_ok=False;break
+            if _ok:return True
+        return False
+    _combos=[]
     for group in product(*_per_role):
         resolved=dict(zip(ordinary,group))
         prefix=list(term for _,fields in group for term in fields)
@@ -181,7 +221,12 @@ def arguments(parser,op,slots,variable):
             ident=f'?{stem}_{role}'
             prefix.append(('scalar',ident,amount))
             terms.append((participants(parser,op,role,ident),variable,role,ident))
-        yield tuple(prefix),tuple(terms)
+        _bound=tuple((r,ident) for r,(ident,_) in resolved.items()
+                     if isinstance(ident,str) and ident
+                     and not ident.startswith('?'))
+        _combos.append((tuple(prefix),tuple(terms),_bound))
+    _kept=[combo[:2] for combo in _combos if _witnessed(combo[2])]
+    yield from (_kept or [combo[:2] for combo in _combos])
 
 def marked_event(p,phrase,event='?marker'):
     """A phrase that explicitly names the occurrence needed for a time cut."""
