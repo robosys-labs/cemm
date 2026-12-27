@@ -36,6 +36,7 @@ def soft_coverage_ok(coverage, *, answer_roles=(), descriptor_token=None):
     cov = coverage or ()
     if not cov: return False
     _satisfied_label = False; _violated_nonanswer = False
+    _unknown_relation = False
     for _t, _s in cov:
         if (len(_t) == 5 and _t[1] == 'label_role'
                 and (_t[3] == 'possessor'
@@ -54,7 +55,13 @@ def soft_coverage_ok(coverage, *, answer_roles=(), descriptor_token=None):
         if _s == 'unknown' and len(_t) == 5 and _t[1] == 'label_role' \
                 and _t[3] not in ('actor', 'item', 'to', 'location',
                                   'origin', 'instrument', 'companion'):
+            if _t[3] == 'relation':
+                # A relation qualifier describes the provenanced
+                # spatial port; it blocks only when no other label
+                # evidence satisfied (checked after the full scan).
+                _unknown_relation = True; continue
             return False
+    if _unknown_relation and not _satisfied_label:return False
     return _satisfied_label or not _violated_nonanswer
 
 
@@ -647,7 +654,7 @@ def execute(kernel,plan,partial=False):
     soft_coverage=()
     if partial and getattr(plan,'soft',()):
         _cov=[]
-        for _term in plan.soft:
+        for _soft_index,_term in enumerate(plan.soft):
             if _term[1] in ('op','scalar'):
                 # Structural/scalar demotion: ('soft','op',evar,ops_csv)
                 # accepts any declared-equivalent operator present in
@@ -691,6 +698,7 @@ def execute(kernel,plan,partial=False):
                 # bears the token = violated; a compatible bearer
                 # joins as satisfied.
                 _evar,_role,_token=_term[2],_term[3],str(_term[4])
+                _pv=f'?softprobe{_soft_index}'
                 _rules=getattr(kernel,'plural_rules',()) or ()
                 def _sing(_t):
                     for _suf,_repl,_min,_excl in _rules:
@@ -699,7 +707,7 @@ def execute(kernel,plan,partial=False):
                             return _t[:-len(_suf)]+_repl
                     return _t
                 def _label_matches(_row):
-                    _ident=_row.bindings.get('?softprobe')
+                    _ident=_row.bindings.get(_pv)
                     _cands=[_ident] if _ident else []
                     # A role filler's nominal may realize the
                     # description through its possessor chain
@@ -721,15 +729,19 @@ def execute(kernel,plan,partial=False):
                     for _cand in _cands:
                         _ent=kernel.entities.get(str(_cand)) if _cand else None
                         if _ent is None:continue
-                        if any(_sing(_tok)==_sing(_token)
+                        if any(_sing(_tok.casefold())==_sing(_token.casefold())
                                for _alias in _ent.aliases
                                for _tok in str(_alias).split()):
                             return True
                     return False
-                _probe=materialize(_rows(
-                    kernel,('role',_evar,_role,'?softprobe'),phase,signed,
-                    getattr(kernel,'identity_domains',None)))
-                if _probe is None:return incomplete
+                _probe_roles=(_role,)
+                _probe=[]
+                for _pr in _probe_roles:
+                    _g=materialize(_rows(
+                        kernel,('role',_evar,_pr,_pv),phase,signed,
+                        getattr(kernel,'identity_domains',None)))
+                    if _g is None:return incomplete
+                    _probe.extend(_g)
                 if not _probe:
                     _cov.append((_term,'unknown'));continue
                 _matched=[_r for _r in _probe if _label_matches(_r)]

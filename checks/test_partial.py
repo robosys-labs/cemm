@@ -542,6 +542,22 @@ class SoftPlans(TestCase):
         self.assertEqual(
             m.decide('Who ridiculed the Tortoise?').value, 'Hare')
 
+    def test_inside_location_evidence_borne_by_target_port(self):
+        # A finding witnessed with the opened container on its
+        # target port satisfies soft location evidence for an
+        # "inside" question: the location label matches through
+        # the spatial port family, and the unevidenced relation
+        # qualifier does not block a satisfied location.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'A certain man had the good fortune to possess a Goose '
+            'that laid him a Golden Egg every day. But dissatisfied '
+            'with so slow an income, and thinking to seize the whole '
+            'treasure at once, he killed the Goose, and cutting her '
+            'open, found her just what any other goose would be.')
+        d = m.decide('What did the man find inside the goose?')
+        self.assertEqual(d.value, 'other goose')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler
