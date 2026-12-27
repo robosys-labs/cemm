@@ -1041,27 +1041,62 @@ class AcquiredLanguageMemory:
                     if _order.get(c.uid.split('.')[0],-1)>_last
                     and _texts.get(c.uid.split('.')[0]) not in _own_texts]
             if not _later:continue
+            _results=[];_exp_changed=False
             for _cand in _exp.get('candidates',[]):
                 _name=_cand.get('interpretation')
                 _mine=[c for c in view.claims if c.interpretation==_name]
                 if not _mine:continue
-                _hits=0
+                _hits=0;_hit_sources=set()
                 for _c in _mine:
                     _actor=dict(_c.roles).get('actor')
-                    if _actor and any(_l.op==_c.op
-                                      and dict(_l.roles).get('actor')==_actor
-                                      for _l in _later):
-                        _hits+=1
-                if not _hits:continue
-                _base=_cand.get('base_quality')
-                if _base is None:
-                    _base=float(_cand.get('quality',0.))
-                    _cand['base_quality']=_base
-                _new=min(1.,_base+.3*(_hits/len(_mine)))
-                if _new!=_cand.get('quality'):
-                    _cand['quality']=_new;_retro_changed=True
+                    for _l in _later:
+                        if _l.op==_c.op and dict(_l.roles).get('actor')==_actor:
+                            _hits+=1
+                            _rk=_l.uid.split('.')[0]
+                            _hit_sources.add(
+                                next((r.source for r in view.records
+                                      if r.key==_rk),None))
+                            break
+                _results.append((_cand,_mine,_hits,_hit_sources))
+            for _cand,_mine,_hits,_hit_sources in _results:
+                _changed=False
+                if _hits:
+                    _base=_cand.get('base_quality')
+                    if _base is None:
+                        _base=float(_cand.get('quality',0.))
+                        _cand['base_quality']=_base
+                    _new=min(1.,_base+.3*(_hits/len(_mine)))
+                    if _new!=_cand.get('quality'):
+                        _cand['quality']=_new;_retro_changed=True;_changed=True
+                        _exp_changed=True
+                # Signature-level selection evidence: corroborated
+                # candidates succeed, their rivals fail, keyed by
+                # the corroborating records' sources.  Recorded
+                # only when quality actually moved this pass, so
+                # unrelated later episodes never recount it.
+                if _changed and len(_mine)==1 and len(_cand.get('shapes') or ())==1:
+                    _shape=_cand['shapes'][0]
+                    _sig=(self.lemma(_mine[0].op),tuple(_shape[0]),_shape[1])
+                    for _src in sorted(s for s in _hit_sources if s):
+                        self.selections.setdefault(_src,[]).append((_sig,bool(_hits)))
+            if _exp_changed:
+                _allsrc=set()
+                for _cand,_mine,_hits,_hit_sources in _results:
+                    if _hits:_allsrc|={s for s in _hit_sources if s}
+                for _cand,_mine,_hits,_hit_sources in _results:
+                    if _hits or len(_mine)!=1 or len(_cand.get('shapes') or ())!=1:
+                        continue
+                    _shape=_cand['shapes'][0]
+                    _sig=(self.lemma(_mine[0].op),tuple(_shape[0]),_shape[1])
+                    for _src in sorted(_allsrc):
+                        self.selections.setdefault(_src,[]).append((_sig,False))
         shape_changed=bool(candidates or (prior_exposure or {}).get('candidates')) or _retro_changed
         if shape_changed:self._shape_priors.clear()
+        if _retro_changed:
+            # Cached parses were scored under the old priors:
+            # invalidate so corroborated shapes actually rerank.
+            self._syntax_cache.clear()
+            self._proposal_version=getattr(self,'_proposal_version',0)+1
         construction_changed=False
         for record in view.records:
             if record.key not in record_keys or record.kind!='text':continue
