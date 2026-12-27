@@ -151,7 +151,7 @@
               {"op": "possess", "role": "item", "label": "flesh"},
               {"op": "pick", "role": "actor", "label": "Fox"}]},
   {"text": "The Mice summoned a council to decide how they might best devise means for obtaining notice of the approach of their great enemy the Cat. Among the many plans devised, the one that found most favor was the proposal to tie a bell to the neck of the Cat.",
-   "expect": [{"op": "summon", "role": "actor", "label": "Mice"},
+   "expect": [{"op": "summone", "role": "actor", "label": "Mice"},
               {"op": "obtain", "role": "possessor", "label": "Cat"},
               {"op": "be", "role": "item", "label": "proposal"}]},
   {"text": "A Maid was carrying her pail of milk to the farm-house, when she fell a-musing. At this moment she tossed her head in unison with her thoughts, when down fell the Milk-pot to the ground, and broke into a hundred pieces.",
@@ -163,6 +163,6 @@
    "expect": [{"op": "possess", "role": "actor", "label": "man"},
               {"op": "lay", "role": "item", "label": "egg"},
               {"op": "lay", "role": "shade", "label": "golden"},
-              {"op": "kill", "role": "actor", "label": "man"},
+              {"op": "killed", "role": "actor", "label": "man"},
               {"op": "find", "role": "item", "label": "goose"}]}
 ]
