@@ -2895,6 +2895,40 @@ class Compiler:
                     if _native not in roles:
                         roles[_native]=' '.join(
                             [m.form for m in part.mods]+[part.word.form])
+                if slot is None:
+                    # The wh token's own part may have been trimmed
+                    # from the retained frame roles (subject-span
+                    # trimming drops the wh-modifier part); assign
+                    # the slot positionally to the first retained
+                    # part at or after the wh token.  A wh token
+                    # governing a quantity asks an amount.
+                    _wi=next((i for i,w in enumerate(frame.tokens)
+                              if w.has('interrogative')),None)
+                    if _wi is not None:
+                        _next=(frame.tokens[_wi+1]
+                               if _wi+1<len(frame.tokens) else None)
+                        if _next is not None and _next.has('quantity','number'):
+                            slot='amount';roles.pop('amount',None)
+                        else:
+                            _heads=[]
+                            for role,part in frame.roles:
+                                _hi=next((i for i,w in enumerate(frame.tokens)
+                                          if w is part.word),None)
+                                if _hi is not None:_heads.append((_hi,role))
+                            for _hi,_role in sorted(_heads):
+                                if _hi>=_wi:
+                                    if any(_w.has('aux','modal','cop')
+                                           for _w in frame.tokens[_wi+1:_hi]):
+                                        # Inverted fronted wh: the
+                                        # wh phrase fronts the slot
+                                        # the finite verb governs,
+                                        # not the following subject.
+                                        break
+                                    slot=(_role[len('descriptor_'):]
+                                          if _role.startswith('descriptor_')
+                                          else _slot_map.get(_role,_role))
+                                    roles.pop(slot,None)
+                                    break
                 if slot is None:continue
                 yield from self.expand_event(
                     self.lex(frame.head.form),roles,slot)

@@ -341,6 +341,22 @@ class SoftPlans(TestCase):
         self.assertEqual(d.value, 'Alex Haley')
         self.assertIn(d.status, ('supported', 'hypothesis'))
 
+    def test_chart_question_wh_outside_retained_parts(self):
+        # The wh phrase head may be trimmed from the frame's
+        # retained parts (subject-span trimming drops the
+        # wh-modifier part); the slot falls back to the first
+        # retained part at or after the wh token.
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.questions import Compiler
+        m = Sapiens().read('The halftime performer headlined the Super Bowl.')
+        comp = Compiler(m.current)
+        plans = list(comp._chart_question(
+            'What halftime performer previously headlined Super Bowl?'))
+        self.assertTrue(plans)
+        self.assertTrue(any(
+            len(t) == 4 and t[2] == 'actor' and t[3] == '?answer'
+            for r in plans for t in r.plan.constraints))
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler
