@@ -19,6 +19,45 @@ def _variable(term):
     return isinstance(term, str) and term.startswith('?')
 
 
+def soft_coverage_ok(coverage, *, answer_roles=(), descriptor_token=None):
+    """Shared defeasible-surfacing tier over a row's soft coverage.
+
+    A row surfaces its value as a hypothesis iff no term is violated
+    and every unknown term is a participant-role label (descriptor
+    restrictions with no evidence still block: they identify the
+    referent, so unevidenced is unsupported, not degraded).
+    Possessor-chain label terms describe provenance of a bound
+    referent, not its identity, so they never block.  A violated
+    label on the answer role always blocks; on a non-answer role it
+    blocks only when no other label term is satisfied, unless the
+    violated token is a color/attribute descriptor (per the caller's
+    ``descriptor_token`` predicate), which always blocks.
+    """
+    cov = coverage or ()
+    if not cov: return False
+    _satisfied_label = False; _violated_nonanswer = False
+    for _t, _s in cov:
+        if (len(_t) == 5 and _t[1] == 'label_role'
+                and (_t[3] == 'possessor'
+                     or _t[3].startswith('possessor/'))):
+            continue
+        if _s == 'satisfied' and len(_t) == 5 and _t[1] == 'label_role':
+            _satisfied_label = True; continue
+        if _s == 'violated':
+            if (len(_t) == 5 and _t[1] == 'label_role'
+                    and _t[3] not in answer_roles):
+                if (descriptor_token is not None
+                        and descriptor_token(str(_t[4]))):
+                    return False
+                _violated_nonanswer = True; continue
+            return False
+        if _s == 'unknown' and len(_t) == 5 and _t[1] == 'label_role' \
+                and _t[3] not in ('actor', 'item', 'to', 'location',
+                                  'origin', 'instrument', 'companion'):
+            return False
+    return _satisfied_label or not _violated_nonanswer
+
+
 @dataclass(slots=True)
 class _Row:
     bindings: dict

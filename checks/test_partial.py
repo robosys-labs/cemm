@@ -491,6 +491,38 @@ class SoftPlans(TestCase):
         self.assertEqual(m.decide('Who put the cup on the desk?').value,
                          'Mia')
 
+    def test_soft_coverage_tier_shared(self):
+        # FDD-4R: one coverage tier shared by decide surfacing and
+        # the funnel audit.  Synthetic coverage rows replicate the
+        # former decision._soft_ok_row outcomes:
+        # (1) satisfied + violated non-answer label -> ok;
+        # (2) violated-only label -> not ok;
+        # (3) unknown descriptor on a non-participant role -> not ok;
+        # (4) possessor-chain label violated-only -> ok (never blocks).
+        from types import SimpleNamespace
+        from cemm_sapiens.logic import soft_coverage_ok
+        def L(role, token):
+            return ('soft', 'label_role', '?event', role, token)
+        def cov(*pairs):
+            return SimpleNamespace(coverage=tuple(pairs)).coverage
+        self.assertTrue(soft_coverage_ok(cov(
+            (L('item', 'basket'), 'satisfied'),
+            (L('location', 'shelf'), 'violated'))))
+        self.assertFalse(soft_coverage_ok(cov(
+            (L('item', 'basket'), 'violated'))))
+        self.assertFalse(soft_coverage_ok(cov(
+            (L('location_attribute', 'green'), 'unknown'))))
+        self.assertTrue(soft_coverage_ok(cov(
+            (L('possessor', 'collection'), 'violated'))))
+        self.assertFalse(soft_coverage_ok(()))
+        # A descriptor-tagged violated token blocks even beside a
+        # satisfied label (the blue-basket case) when the caller
+        # supplies the descriptor predicate.
+        self.assertFalse(soft_coverage_ok(cov(
+            (L('item', 'basket'), 'satisfied'),
+            (L('item', 'blue'), 'violated')),
+            descriptor_token=lambda t: t == 'blue'))
+
 
 class ProjectionEvidence(TestCase):
     def test_condition_once_without_erasing_rival(self):

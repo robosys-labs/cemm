@@ -18,6 +18,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from cemm_sapiens import Sapiens
 from cemm_sapiens.questions import Compiler
 from cemm_sapiens.proof import covers_question
+from cemm_sapiens.logic import soft_coverage_ok
 
 HERE = pathlib.Path(__file__).resolve().parent
 URL = 'https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json'
@@ -58,6 +59,26 @@ def load_sample(n):
     return items[:n]
 
 
+def _covered(v, question, r):
+    """Funnel audit tier: executable plan that covers the question
+    and (for soft plans) has a row passing the same defeasible
+    surfacing tier decide() uses (logic.soft_coverage_ok)."""
+    if not covers_question(v, question, (r.plan.constraints,)):
+        return False
+    if not getattr(r.plan, 'soft', ()):
+        return True
+    ans_roles = {_t[2] for _t in r.plan.constraints
+                 if len(_t) == 4 and _t[3] == '?answer'}
+    def is_descriptor(token):
+        if getattr(v, 'language', None) is None:
+            return False
+        w = v.language.lexicon.word(token)
+        return w is not None and w.has('color', 'attribute')
+    return any(soft_coverage_ok(row.coverage, answer_roles=ans_roles,
+                                descriptor_token=is_descriptor)
+               for row in v.k.solve_partial(r.plan))
+
+
 def funnel(n=240):
     sample = load_sample(n)
     stages = collections.Counter()
@@ -80,10 +101,7 @@ def funnel(n=240):
             if not executable:
                 stages['plan_no_execution'] += 1
             elif not [r for r in executable
-                      if covers_question(v, it['question'], (r.plan.constraints,))
-                      and (not getattr(r.plan, 'soft', ())
-                           or any(all(x == 'satisfied' for _, x in row.coverage)
-                                  for row in v.k.solve_partial(r.plan)))]:
+                      if _covered(v, it['question'], r)]:
                 stages['executed_but_audit_fails'] += 1
             else:
                 stages[f"covered_decide_{s.decide(it['question']).status}"] += 1
