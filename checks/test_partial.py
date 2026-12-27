@@ -357,6 +357,19 @@ class SoftPlans(TestCase):
             len(t) == 4 and t[2] == 'actor' and t[3] == '?answer'
             for r in plans for t in r.plan.constraints))
 
+    def test_possessor_chain_labels_do_not_block_hypothesis(self):
+        # Possessor-chain label terms describe provenance of the
+        # bound referent (the museum collection behind the
+        # boxes); their violation or absence does not block a
+        # hypothesis whose hard core executed.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read('Some museum boxes are inlaid with '
+                           'mother-of-pearl objects.')
+        d = m.decide("Some of the museum's collection of Korean boxes "
+                     "are inlaid with what objects?")
+        self.assertEqual(d.value, 'mother-of-pearl objects')
+        self.assertEqual(d.status, 'hypothesis')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

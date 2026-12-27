@@ -713,6 +713,14 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
         cov=getattr(x,'coverage',())
         if not cov:return False
         for _t,_s in cov:
+            # Possessor-chain label terms describe provenance
+            # of a bound referent, not its identity; their
+            # violation/absence does not block a hypothesis
+            # whose hard core executed.
+            if (len(_t)==5 and _t[1]=='label_role'
+                    and (_t[3]=='possessor'
+                         or _t[3].startswith('possessor/'))):
+                continue
             if _s=='violated':return False
             if _s=='unknown' and len(_t)==5 and _t[1]=='label_role' \
                     and _t[3] not in ('actor','item','to','location',
