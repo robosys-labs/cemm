@@ -2773,6 +2773,26 @@ class AcquiredLanguageMemory:
                                 role={'target':'to'}.get(tokens_[marker].role(),
                                                            tokens_[marker].role())
                                 child[role]=value
+                    else:
+                        # Controlled infinitive: the child event's
+                        # patient remains a role of the child
+                        # (``wanted to carry a silver bell`` ->
+                        # want{purpose: carry, item: bell}), mirroring
+                        # the purpose shape _claims extracts from
+                        # chart frames.
+                        _inf=link+1
+                        if (_inf<end and not tokens_[_inf].has(
+                                'aux','cop','modal','drop')):
+                            child['purpose']=self.lemma(tokens_[_inf].form)
+                            _marker=next((i for i in range(_inf+1,end)
+                                          if tokens_[i].role()),None)
+                            _oend=_marker if _marker is not None else end
+                            _objects=self.lexicon.parts(tuple(
+                                w for w in tokens_[_inf+1:_oend]
+                                if not w.role()
+                                and not w.has('drop','comma','clause_link')))
+                            _value=surface(_objects)
+                            if _value:child['item']=_value
                     append_once(parent);append_once(child)
                     parent_rows[finite]=child
                     last_content_subject=subject
