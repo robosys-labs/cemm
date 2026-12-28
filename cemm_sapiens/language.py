@@ -183,8 +183,13 @@ class Language:
         Anchors map surface spans to native template leaves (operators, values,
         holes). Slot categories are derived from tree positions by the chart;
         no lexical tag lists are required. Unanchored tokens stay literal.
+        Sentence-final punctuation is orthography, not grammar: it is stripped
+        here exactly as parse_template strips it.
         """
-        return self.teach(text,template,anchors,source,weight,goal=goal,keep_names=False)
+        _text=str(text).strip()
+        while _text and _text[-1] in '.?!':
+            _text=_text[:-1].rstrip()
+        return self.teach(_text,template,anchors,source,weight,goal=goal,keep_names=False)
 
     def parse_template(self,text,goal='T',limit=8,max_span_tokens=6):
         """Parse text into native template trees (complete coverings only)."""
@@ -205,7 +210,9 @@ class Language:
                         continue
                     if any(not any(ch.isalnum() for ch in tok) for tok in span):
                         continue
-                    self.add('E',span,' '.join(span),.04,temporary)
+                    # Per-token penalty: literal-anchored parses (fewer slotted
+                    # tokens) outrank all-slot parses covering the same tokens.
+                    self.add('E',span,' '.join(span),.04**len(span),temporary)
             parses=self.chart.parse(tokens,goal=goal,limit=limit)
         finally:
             self.chart.retract(temporary)
@@ -213,7 +220,9 @@ class Language:
             if isinstance(tree,tuple):
                 return sum(_specificity(x) for x in tree)
             return 1 if isinstance(tree,str) and tree else 0
-        return tuple(sorted((p.meaning for p in parses),key=_specificity,reverse=True))
+        # Chart score first (literal-heavier productions beat all-slot ones);
+        # specificity breaks score ties (e.g. intended/future vs plain).
+        return tuple(p.meaning for p in sorted(parses,key=lambda p:(-p.score,-_specificity(p.meaning))))
 
     def infer_leaf(self,text,tree,source,weight=1.):
         """Fill a missing lexical item through inverse execution of known rules."""

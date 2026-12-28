@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "842d6e7ab5936b3f777fd5bd14ef9fcf8ea5d70f8f226413f09f145dac6b76f8",
+ "aggregate_sha256": "ade864bd51c5989e132610e1cfef8a3b18e519e2f47392c17af5c1dbc131d9eb",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -25,7 +25,7 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "1f2d3874bb8e052b6543cdcdbddbbb27a6148821997e8eb15b1c4394c8ba29b1",
+  "facade.py": "414f404de3f467a13006410b8dedf7e741233c57874b5f2b936c5ef129dee442",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
   "frontier.py": "e3e45a2d9a5b515c660d1e2f35a714f37ef29b7dde088dcfd37a788b5f0bb08a",
@@ -37,7 +37,7 @@
   "joint.py": "5967aef0a7dabc4e2e2f20649ee94f21743c54c791470848df3df53106a66a7f",
   "journal.py": "694abc3aa9177e87a4f11a5509d23d02994eb343eb6918561702714f26f553a0",
   "knowledge.py": "72dda05af29df8cf71c531d8029b96a7e7767de11999115891f0ef811ba8d77b",
-  "language.py": "665f117628fcfadfb5fb37af68ad2ac06fc7bc35d9cb1a3274030ff09c6a3cdf",
+  "language.py": "88cc488d742d9b55e026986fd42dc3d768714b94e849f375b0f0848f48b535eb",
   "learning.py": "e6dfea98afdc8adad201a7008db7b947fa074d0332e75affcf808930f2f993ae",
   "learning_gate.py": "f6123ff3cd0623fc7d2acb34d6bccab2848ab3314d92360fbd56260c7eff4708",
   "lexical_space.py": "107a1443310bddeef470f96050f3ff2d0e4ca0502c07c80c92e3a86589ae6951",
@@ -67,7 +67,7 @@
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
   "situation.py": "1b5d40910634586aad5382b0b83a8cdce62f80a4dcfd1e6932e3095842db90a2",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
-  "templates.py": "d135cfe196c268f708338c9fe4a4a303cba8a07b9babb03ef47fa816141fdd31",
+  "templates.py": "02645f4caf17febb365c95d78c84878d62aee42a8b7db69655521d95ac70f08e",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
   "proposals\\alignment.py": "b9248787920815b686907468192281c78478ac15b392c8eb6cc3e0ef71e11795",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 8: legacy frame quantity surfaces preserved in starter bridge (numeric port parity), generic Compiler-plan-to-template rescue eligibility under unified precedence, predicate-hole cause rendering reconstructed from native frame roles. Gate checks 355/tests 283/acceptance 58 OK. Dev (U5 guard, 0.62 NOT met, holdout untouched): unified M_any 39.33% M_port 23.0% (parity with legacy 69/300) M_op 10.0% vs legacy 10.33%; fourway unified scene 60/60 both splits; unified prose holdout answerable 22/160 overall 18.0% state 0.025 foil_supported 0."
+ "note": "Step 9: basic school-grammar seeding as tag-free template lessons (curricula/school_grammar.json, 22 constructions across statements/questions/polar/purpose/future/passive/negation), opt-in Sapiens.apply_school_grammar, t:query envelope unwrap, teach punctuation stripping, per-token slot-penalty parse ranking with specificity tiebreak, all-trees unified comprehension. Gate checks 356/tests 283/acceptance 58 OK. Frozen probe (novel words): unified 8/8 vs baseline 0 parsed, legacy 6/8. Unified story with seed: dev 9/48 overall 18.33%, holdout 22/160 overall 18.0% literal 0.122 (was 0.0976), foil_supported 0. 0.62 dev gate NOT met, holdout untouched."
 }

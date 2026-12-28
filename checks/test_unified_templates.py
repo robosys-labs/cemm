@@ -137,6 +137,19 @@ class UnifiedTemplateTests(unittest.TestCase):
         self.assertIsNotNone(d.value)
         self.assertIn('hot', str(d.value).lower(), (d.status, d.value, d.missing))
 
+    def test_school_grammar_seed_generalizes_to_novel_words(self):
+        # Seed lessons are data (curricula/school_grammar.json) applied on
+        # unified init; probes use novel names/verbs/objects.
+        s = Sapiens(unified=True).apply_school_grammar()
+        self.assertTrue(getattr(s.language, '_school_grammar_applied', False))
+        s.read('Mina carried kettle to Tomas.')
+        d = s.comprehend('What did Mina carry to Tomas?')
+        self.assertIn('kettle', str(d.value).lower(), (d.status, d.value, d.route))
+        s2 = Sapiens(unified=True).apply_school_grammar()
+        s2.read('plant is green.')
+        d2 = s2.comprehend('What color is plant?')
+        self.assertIn('green', str(d2.value).lower(), (d2.status, d2.value, d2.route))
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

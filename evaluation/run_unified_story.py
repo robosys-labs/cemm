@@ -17,6 +17,7 @@ def main(argv=None):
     ap.add_argument('--panel', required=True, type=Path)
     ap.add_argument('--language-json', required=True)
     ap.add_argument('--out', required=True, type=Path)
+    ap.add_argument('--apply-school-grammar', action='store_true')
     args = ap.parse_args(argv)
 
     import frontier_eval as fe
@@ -31,6 +32,8 @@ def main(argv=None):
     with forbid_u5_weights():
         for st in data['stories']:
             s = Sapiens(language=lang, frontier=True, unified=True, learning=False)
+            if args.apply_school_grammar:
+                s.apply_school_grammar()
             try:
                 s.read(st['story'])
             except Exception as exc:

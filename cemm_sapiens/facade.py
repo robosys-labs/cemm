@@ -49,6 +49,29 @@ class Sapiens(LegacyTraining):
         super().__init__(beam=beam,learning=learning,tracker=tracker)
         self._initializing=False
         self._activate()
+
+    def apply_school_grammar(self):
+        """Seed starter-English school grammar lessons (opt-in, data only)."""
+        self._apply_school_grammar()
+        return self
+
+    def _apply_school_grammar(self):
+        """Load basic school-grammar template lessons (data only) once per language."""
+        if getattr(self.language,'_school_grammar_applied',False):
+            return
+        try:
+            from .templates import tuplify
+            _path=Path(__file__).resolve().parent.parent/'curricula'/'school_grammar.json'
+            if not _path.is_file():
+                return
+            _data=json.loads(_path.read_text(encoding='utf8'))
+            for _ex in _data.get('examples',()):
+                self.language.teach_template(
+                    str(_ex['text']), tuplify(_ex['template']), dict(_ex.get('anchors',{}) or {}),
+                    'curriculum:school-grammar', goal=str(_ex.get('goal','T')))
+            self.language._school_grammar_applied=True
+        except Exception:
+            pass
     @property
     def revision(self):return self.journal.revision
     def view(self,*,as_of=None,branch=None,source=None,document=None,at=None,frontier=None):
@@ -313,14 +336,15 @@ class Sapiens(LegacyTraining):
                 trees=()
             if trees:
                 from .templates import execute_template
-                d=execute_template(self._unified_situation(),trees[0],
-                                   select_holes=('h0',),mode='bind',
-                                   question=question,
-                                   config=getattr(self,'_frontier_config',None))
-                if d.status=='supported':
-                    return d
-                if d.status!='unknown' and d.value is not None:
-                    _unified_candidate=d
+                for _tree in trees:
+                    d=execute_template(self._unified_situation(),_tree,
+                                       select_holes=('h0',),mode='bind',
+                                       question=question,
+                                       config=getattr(self,'_frontier_config',None))
+                    if d.status=='supported':
+                        return d
+                    if d.status!='unknown' and d.value is not None and _unified_candidate is None:
+                        _unified_candidate=d
             # Starter bridge: Compiler causal/state/boundary plans as templates.
             # Uncertified unified candidates rescue legacy abstentions only;
             # they never displace a legacy graded value.

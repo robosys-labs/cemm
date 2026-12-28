@@ -96,6 +96,19 @@ def ordinal(subject, index, scope, role, event=None):
     return (ORDINAL, _s(subject), str(int(index)), str(scope), str(role), _s(event))
 
 
+QUERY = 't:query'
+
+
+def query(tree, holes=('h0',), mode='bind'):
+    return (QUERY, str(mode), ','.join(holes), tree)
+
+
+def tuplify(value):
+    if isinstance(value, list):
+        return tuple(tuplify(x) for x in value)
+    return value
+
+
 def validate_tree(tree):
     if not isinstance(tree, tuple) or not tree or not isinstance(tree[0], str):
         raise ValueError('template node must be a tagged tuple')
@@ -134,6 +147,10 @@ def validate_tree(tree):
     elif tag == ORDINAL:
         if len(tree) != 6:
             raise ValueError('ordinal node arity')
+    elif tag == QUERY:
+        if len(tree) != 4:
+            raise ValueError('query node arity')
+        validate_tree(tree[3])
     else:
         raise ValueError(f'unknown template tag {tag!r}')
     return tree
@@ -884,6 +901,10 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
     from .frontier import FrontierConfig, _render_value, _coverage_key, _certify_strict
     from .journal import digest
     from .logic import obligations_covered
+    if isinstance(tree, tuple) and tree and tree[0] == QUERY:
+        mode = str(tree[1])
+        select_holes = tuple(tree[2].split(',')) if tree[2] else ('h0',)
+        tree = tree[3]
     cfg = config or FrontierConfig()
     fp, holes = lower_query(view, tree, select_holes, mode, aggregation, span_table)
     semantic_hash = getattr(view, 'semantic_hash', '')
@@ -932,7 +953,7 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                             _parts.append(str(view.display(_actor)))
                         if _pred_name:
                             _parts.append(str(_pred_name))
-                        for _port in ('item', 'to', 'location', 'origin', 'result', 'value'):
+                        for _port in ('item', 'to', 'location', 'origin', 'result', 'value', 'attribute', 'color'):
                             if _roles.get(_port):
                                 _parts.append(str(view.display(_roles[_port])))
                         if _parts:

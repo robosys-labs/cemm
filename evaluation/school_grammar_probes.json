@@ -1,0 +1,13 @@
+{
+  "description": "Frozen school-grammar probes with novel names/verbs/objects disjoint from teaching examples where possible.",
+  "cases": [
+    {"id": "participants-item", "purpose": "participants", "passage": "Mina carried kettle to Tomas.", "question": "What did Mina carry to Tomas?", "expected": "kettle"},
+    {"id": "participants-actor", "purpose": "participants", "passage": "Mina carried kettle to Tomas.", "question": "Who carried kettle to Tomas?", "expected": "mina"},
+    {"id": "description-color", "purpose": "description", "passage": "plant is green.", "question": "What color is plant?", "expected": "green"},
+    {"id": "state-to", "purpose": "state", "passage": "kettle was blue. kettle became red.", "question": "What did kettle become?", "expected": "red"},
+    {"id": "cause-why", "purpose": "cause", "passage": "Tomas opened door because kitchen was cold.", "question": "Why did Tomas open door?", "expected": "cold"},
+    {"id": "outcome-future", "purpose": "outcome", "passage": "Mina will water plant.", "question": "What will Mina water?", "expected": "plant"},
+    {"id": "passive-actor", "purpose": "participants", "passage": "kettle was carried by Mina.", "question": "Who carried kettle?", "expected": "mina"},
+    {"id": "polar-true", "purpose": "participants", "passage": "Mina carried kettle to Tomas.", "question": "Did Mina carry kettle?", "expected": "__true__"}
+  ]
+}
