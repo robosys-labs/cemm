@@ -843,6 +843,117 @@ class AcquiredLanguageMemory:
             self._proposal_version=getattr(self,'_proposal_version',0)+1
         self.operator_posteriors=posteriors
         self.learned_effects=learned_effects
+        self._reconstruct_shared_events()
+
+    def _reconstruct_shared_events(self):
+        """Reconstruct shared executable event structures from schema trials.
+
+        Schema trials are source-owned observations recorded without
+        whole-record admission (see reconcile_effects): a record whose
+        predicate is unknown can never be 'transferable', so the licensed
+        path alone can never align that predicate, however many episodes
+        repeat it.  This reconstruction therefore works from the trials
+        themselves: one representative per independent binding, the
+        signed effect patterns common to all of them, and alignment to
+        known operators whose own trials share those patterns for
+        compatible role sets.  With at least four episodes, promotion
+        additionally requires pairwise-distinct role filler signatures
+        (identifiability): indistinguishable signatures keep the
+        structure at projection level only, with no guessed correspondence.
+        Promotions merge into the same learned_effects /
+        operator_posteriors the licensed path fills; licensed values and
+        existing entries are never overwritten, and retraction of a
+        supporting source removes the trials, hence the promotion, on the
+        next rebuild.
+        """
+        memory=getattr(self,'schema_memory',None)
+        trials=getattr(memory,'trials',()) if memory is not None else ()
+        if not trials:return False
+        def _known(op):
+            word=self.lexicon.word(op)
+            return bool(word.known or op in self.lexicon.lemma)
+        def _patterns(trial):
+            out=set()
+            for atom in trial.atoms:
+                if atom.predicate.kind!='literal' or len(atom.arguments)!=2:continue
+                if any(a.kind!='port' for a in atom.arguments):continue
+                rel=str(atom.predicate.value)
+                if atom.polarity<0:rel='not:'+rel
+                out.add((rel,str(atom.arguments[0].value),str(atom.arguments[1].value)))
+            return frozenset(out)
+        grouped={}
+        for trial in trials:
+            grouped.setdefault(str(trial.operator),[]).append(trial)
+        # A record holding both a known-operator trial and an unknown-operator
+        # rival trial is an aligned reading, not an independent demonstration
+        # of the known operator: once a posterior rewrites the unknown form
+        # to the known one, its trials would otherwise become prototype
+        # evidence for their own promotion.  Exclude such trials from
+        # prototypes; the unknown rival trials remain the honest evidence.
+        record_unknown={}
+        for trial in trials:
+            rid=str(trial.occurrence).split('.')[0]
+            if not _known(str(trial.operator)):
+                record_unknown.setdefault(rid,set()).add(str(trial.operator))
+        prototypes={}
+        for op,rows in grouped.items():
+            if not _known(op):continue
+            examples=[]
+            for trial in rows:
+                if str(trial.occurrence).split('.')[0] in record_unknown:continue
+                pats=_patterns(trial)
+                if pats:examples.append((pats,tuple(trial.roles)))
+            if examples:prototypes[op]=examples
+        changed=False;posteriors_changed=False
+        for op in sorted(grouped):
+            if _known(op) or op in self.operator_posteriors:continue
+            reps={}
+            for trial in grouped[op]:
+                if not trial.binding:continue
+                key=tuple(sorted((str(k),str(v).casefold()) for k,v in trial.binding))
+                cur=reps.get(key)
+                if cur is None or (trial.probability,trial.occurrence)>(cur.probability,cur.occurrence):
+                    reps[key]=trial
+            episodes=list(reps.values())
+            if len(episodes)<2:continue
+            patterns=[_patterns(t) for t in episodes]
+            if any(not p for p in patterns):continue
+            common=set(patterns[0])
+            for pats in patterns[1:]:common&=pats
+            if not common:continue
+            if len(episodes)>=4:
+                from .identifiability import role_signatures_identifiable
+                sig_eps=[dict(key) for key in reps]
+                if not role_signatures_identifiable(sig_eps,min_episodes=4):continue
+            support=tuple(sorted({s for t in episodes for s in (t.supports or (t.source,))}))
+            if op not in self.learned_effects:
+                occurrences=len(episodes)
+                self.learned_effects[op]=(tuple(sorted(common)),
+                                          occurrences/(occurrences+1.),support)
+                changed=True
+            scores={op:0.}
+            for candidate,examples in prototypes.items():
+                if candidate==op:continue
+                likelihood=0.
+                for pats,roles in zip(patterns,(tuple(t.roles) for t in episodes)):
+                    for known_pats,known_roles in examples:
+                        if not set(known_roles)<=set(roles) and not set(roles)<=set(known_roles):continue
+                        if pats and pats<=known_pats:likelihood=1.
+                        else:
+                            union=pats|known_pats
+                            if union:likelihood=max(likelihood,len(pats&known_pats)/len(union))
+                if likelihood:scores[candidate]=likelihood
+            if len(scores)<=1:continue
+            raw={name:(.18 if name==op else max(.01,value)**len(episodes))
+                 for name,value in scores.items()}
+            total=fsum(raw.values())
+            self.operator_posteriors[op]=tuple(sorted(
+                ((name,value/total) for name,value in raw.items()),
+                key=lambda x:(-x[1],x[0])))
+            changed=True;posteriors_changed=True
+        if posteriors_changed:
+            self._proposal_version=getattr(self,'_proposal_version',0)+1
+        return changed
 
     def effects(self,form):
         raw=str(form).casefold()
@@ -1088,11 +1199,17 @@ class AcquiredLanguageMemory:
                    if not any(row['record'].split('.')[0] in live for row in rows)}
         if admission is None:admission=self.learning_evidence(view)
         remaining.update(licensed_effects(view,observations(view,self),admission))
-        if remaining==self.operator_observations:return schema_changed
-        self.operator_observations=remaining
-        before=(self.operator_posteriors,self.learned_effects)
-        self._rebuild_operator_posteriors()
-        changed=before!=(self.operator_posteriors,self.learned_effects)
+        changed=False
+        if remaining!=self.operator_observations:
+            self.operator_observations=remaining
+            before=(self.operator_posteriors,self.learned_effects)
+            self._rebuild_operator_posteriors()
+            changed=before!=(self.operator_posteriors,self.learned_effects)
+        # Shared-structure reconstruction runs even when no newly licensed
+        # observation arrived: schema trials from this view may complete
+        # an independently supported pattern on their own.
+        reconstructed=self._reconstruct_shared_events()
+        changed=changed or reconstructed
         if changed:self._syntax_cache.clear()
         return changed or schema_changed
 

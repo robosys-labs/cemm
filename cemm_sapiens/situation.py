@@ -47,6 +47,24 @@ def words_and_roles(text,lexicon=None):
 
 def unique(xs):return tuple(dict.fromkeys(xs))
 
+def _source_names(values):
+    """Flatten provenance collections to individual source strings.
+
+    Contrast-teaching chart rules carry tuple provenance (the pair of
+    demonstrations that licensed a rule), so a reading's sources may nest
+    one level.  Evidence sources are single strings; flatten here, at the
+    claim boundary, preserving order and duplicates removal by caller.
+    """
+    if values is None:return ()
+    if isinstance(values,str):return tuple(values.split())
+    out=[]
+    for item in values:
+        if isinstance(item,(tuple,list)):
+            out.extend(_source_names(item))
+        elif item:
+            out.append(str(item))
+    return tuple(out)
+
 @dataclass(frozen=True)
 class Claim:
     uid:str
@@ -1417,7 +1435,7 @@ class Situation:
                             for a,sig in zip(row.claims,signatures[rank]):
                                 shared=sig in common and len(readings)>1
                                 if shared and rank:continue
-                                local.append({**a,'_sources':row.sources,'_segment':lo,
+                                local.append({**a,'_sources':_source_names(row.sources),'_segment':lo,
                                    '_confidence':min(1. if shared else row.confidence,
                                                      float(a.get('_semantic_confidence',1.))),
                                    '_interpretation':'' if shared else interpretation,'_rank':rank})
@@ -1455,8 +1473,7 @@ class Situation:
                     for field in ('_sources','_semantic_sources','_semantic_supports'):
                         values=[]
                         for raw_values in (old.get(field,()),proposal.get(field,())):
-                            values.extend(raw_values if isinstance(raw_values,(tuple,list))
-                                          else str(raw_values).split())
+                            values.extend(_source_names(raw_values))
                         if values:old[field]=tuple(dict.fromkeys(values))
                 proposals=[merged[key] for key in order]
                 # Interpretations remain probabilistic, but their events must
@@ -1772,7 +1789,7 @@ class Situation:
                 seen_proposals.add(semantic)
                 proof=[Evidence(r.source,'perception' if r.kind=='perception' else 'report',1.,(r.key,i,d.get('offset',0),len(raw),r.branch))]
                 if '_source' in data:proof.append(Evidence(data['_source'],'lesson'))
-                proof.extend(Evidence(s,'lesson') for s in data.get('_sources',()))
+                proof.extend(Evidence(s,'lesson') for s in _source_names(data.get('_sources',())))
                 semantic_sources=data.get('_semantic_sources',())
                 if not isinstance(semantic_sources,(tuple,list)):
                     semantic_sources=str(semantic_sources).split()

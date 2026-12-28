@@ -1,0 +1,62 @@
+{
+ "config": {
+  "max_candidates": 12,
+  "max_plans": 48,
+  "wh_ports_per_cand": 3,
+  "ops_per_plan": 12,
+  "lexical_min_similarity": 0.15,
+  "lexical_floor_mass": 0.25,
+  "fallback_min_score": 0.25,
+  "fallback_enabled": true,
+  "prefer_structural_unknown": false
+ },
+ "dev_manifest_squad_dev_sha256": "93c7a6bfb03ab398d06c36b9244483d5ee87d5737c0c1813a483dc7ce0e0b792",
+ "trials": [
+  {
+   "field": "base",
+   "value": null,
+   "foil_supported": 0,
+   "subsample_f1": 0.087
+  },
+  {
+   "field": "fallback_enabled",
+   "value": true,
+   "foil_supported": 0,
+   "subsample_f1": 0.1343
+  },
+  {
+   "field": "prefer_structural_unknown",
+   "value": false,
+   "foil_supported": 0,
+   "subsample_f1": 0.1413
+  },
+  {
+   "field": "fallback_min_score",
+   "value": 0.2,
+   "foil_supported": 0,
+   "subsample_f1": 0.1413
+  },
+  {
+   "field": "fallback_min_score",
+   "value": 0.3,
+   "foil_supported": 0,
+   "subsample_f1": 0.1413
+  },
+  {
+   "field": "lexical_min_similarity",
+   "value": 0.25,
+   "foil_supported": 0,
+   "subsample_f1": 0.1413
+  },
+  {
+   "field": "lexical_floor_mass",
+   "value": 0.4,
+   "foil_supported": 0,
+   "subsample_f1": 0.1413
+  }
+ ],
+ "subsample_n": 120,
+ "subsample_f1": 0.1413,
+ "dev_f1": null,
+ "seconds": 146.94
+}

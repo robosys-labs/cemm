@@ -9,6 +9,7 @@ route coverage (state/path/content topologies that convert cleanly) is
 retained rather than replaced.
 """
 import json
+import math
 from dataclasses import dataclass, asdict, fields
 from pathlib import Path
 
@@ -41,7 +42,7 @@ class FrontierConfig:
 def load_frontier_config(path=None):
     if path is None:
         return FrontierConfig()
-    data = json.loads(Path(path).read_text(encoding='utf8'))
+    data = json.loads(Path(path).read_text(encoding='utf-8-sig'))
     fields_d = data.get('config', data)
     allowed = {f.name for f in fields(FrontierConfig)}
     clean = {k: v for k, v in fields_d.items() if k in allowed}
@@ -322,6 +323,315 @@ def _render_value(view, row, fp):
     return str(label)
 
 
+def _content_lemma(language, word):
+    return str(language.lemma(word.form))
+
+
+def _is_question_content(language, word):
+    lex = language.lexicon
+    return not (
+        word.has('interrogative', 'placeholder') or lex.skip(word)
+        or word.has('aux', 'cop', 'modal', 'drop', 'link', 'clause_link',
+                    'quantifier', 'relative', 'expletive', 'discourse',
+                    'pron_person', 'pron_object', 'person_ref', 'object_ref',
+                    'subject_ref', 'singular_ref', 'plural_ref',
+                    'unknown_person', 'unknown_object'))
+
+
+def lexical_alignment_candidates(view, question, config=None):
+    """Graded span candidates from raw source text aligned to the question.
+
+    Sentence relevance is the mean, over distinct content question lemmas,
+    of the best exact/distributional match inside the record, weighted by
+    inverse record frequency within the passage itself. Spans are nominal
+    parts and short token windows that do not merely echo question terms,
+    are not interrogative-headed, and do not come from records whose claims
+    are all denied or scoped. Ranking is lexicographic: expected span type
+    (from curriculum-declared request kinds), record relevance, operator
+    side, proximity to a matched question term, nominal-part preference,
+    then shorter spans. Returns ``(relevance, surface, record_key)`` tuples.
+    This is never proof; callers must label it tentative.
+    """
+    language = getattr(view, 'language', None)
+    if language is None:
+        return ()
+    lex = language.lexicon
+    ls = getattr(language, 'lexical_space', None)
+    counts = getattr(ls, 'counts', None) or {}
+    sim_cache = {}
+
+    def lemma(form):
+        try:
+            return str(language.lemma(form))
+        except Exception:
+            return str(form).casefold()
+
+    def sim(a, b):
+        if a == b:
+            return 1.0
+        key = (a, b) if a <= b else (b, a)
+        if key in sim_cache:
+            return sim_cache[key]
+        value = 0.0
+        if counts and (a in counts or b in counts):
+            try:
+                value = max(0.0, float(ls.similarity(a, b)))
+            except Exception:
+                value = 0.0
+        sim_cache[key] = value
+        return value
+
+    chunks = lex.chunks(question)
+    qwords = chunks[0] if chunks else ()
+    qterms = []
+    for w in qwords:
+        if _is_question_content(language, w):
+            lem = lemma(w.form)
+            if lem and lem not in qterms:
+                qterms.append(lem)
+    if not qterms:
+        return ()
+    qset = set(qterms)
+
+    ask_kinds = set()
+    primary_ports = []
+    op_lemmas = set()
+    q_cands = []
+    try:
+        q_cands.extend(from_question_proposals(
+            language, tuple(language.questions(question)), limit=4))
+    except Exception:
+        pass
+    try:
+        if qwords:
+            q_cands.extend(from_constructions(language, qwords, question=True, limit=4))
+    except Exception:
+        pass
+    for cand in q_cands:
+        if cand.ask_kind:
+            ask_kinds.add(str(cand.ask_kind))
+        for name, _mass in cand.operators:
+            lem = lemma(str(name))
+            if lem:
+                op_lemmas.add(lem)
+        try:
+            ports = wh_port_candidates(language, cand.ask_kind,
+                                       {p for p, _ in cand.roles})
+        except Exception:
+            ports = ()
+        if ports:
+            primary_ports.append(ports[0])
+    if not op_lemmas:
+        for w in qwords:
+            lem = lemma(w.form)
+            if lem in getattr(lex, 'actions', ()) or w.known or w.has('verb_like'):
+                op_lemmas.add(lem)
+
+    expect = None
+    if ask_kinds & {'time', 'number', 'age'}:
+        expect = 'numeric'
+    elif ask_kinds & {'location'}:
+        expect = 'place'
+    elif ask_kinds & {'person'}:
+        expect = 'person'
+    elif ask_kinds & {'color'}:
+        expect = 'color'
+    side_actor = 'person' in ask_kinds
+
+    by_record = {}
+    for c in getattr(view, 'claims', ()):
+        by_record.setdefault(str(c.uid).split('.')[0], []).append(c)
+
+    eligible = []
+    for r in view.records:
+        if r.kind != 'text':
+            continue
+        cs = by_record.get(r.key, ())
+        if cs and all(int(c.sign) < 0 or c.context for c in cs):
+            continue
+        words = tuple(w for ch in lex.chunks(str(r.data.get('text', ''))) for w in ch)
+        if not words:
+            continue
+        if any(w.has('neg') for w in words) and not any(
+                int(c.sign) > 0 and not c.context for c in cs):
+            continue
+        eligible.append((r, words))
+    if not eligible:
+        return ()
+
+    record_lemmas = [[lemma(w.form) for w in words] for _r, words in eligible]
+    total_records = len(eligible)
+    weights = {}
+    for q in qterms:
+        df = sum(1 for lems in record_lemmas if q in set(lems))
+        weights[q] = 1.0 + math.log((total_records + 1) / (df + 1))
+    weight_sum = sum(weights.values()) or 1.0
+
+    best_by_key = {}
+
+    def consider(record, words, lems, surface, start, end, is_part, rel,
+                 matched_positions, op_positions):
+        surface = ' '.join(str(surface).split()).strip()
+        if not surface or end <= start or start < 0 or end > len(words):
+            return
+        span_words = words[start:end]
+        span_lems = lems[start:end]
+        head = span_words[-1]
+        if head.has('interrogative', 'placeholder', 'pron_person', 'pron_object',
+                    'person_ref', 'object_ref', 'subject_ref', 'singular_ref',
+                    'plural_ref'):
+            return
+        if lex.skip(head):
+            return
+        content = [(lem, w) for lem, w in zip(span_lems, span_words)
+                   if not lex.skip(w)]
+        if not content:
+            return
+        if all(lem in qset for lem, _w in content):
+            return
+        if len(content) > 1 and (
+                sum(1 for lem, _w in content if lem in qset) / len(content) >= 0.75):
+            return
+        if matched_positions:
+            dist = min(0 if start <= p < end else min(abs(start - p), abs((end - 1) - p))
+                       for p in matched_positions)
+            prox = 1.0 / (1.0 + dist)
+        else:
+            prox = 0.0
+        side = 0
+        if op_positions:
+            nearest = min(op_positions, key=lambda p: abs(p - start))
+            if side_actor:
+                side = 1 if (end - 1) < nearest else 0
+            else:
+                side = 1 if start > nearest else 0
+        # Distributional agreement between the span head and question terms:
+        # answers often end in the expected-type noun the question names
+        # (its modifier carries the new information), so a head that matches
+        # a question term exactly or distributionally is evidence, while a
+        # purely echoing span was already excluded above.
+        head_lemma = span_lems[-1]
+        head_sim = 0.0
+        for q in qterms:
+            v = sim(head_lemma, q)
+            if v > head_sim:
+                head_sim = v
+        type_match = 0
+        if expect == 'numeric':
+            type_match = 1 if any(w.has('number', 'time_hint', 'ordinal')
+                                  for w in span_words) else 0
+            if not type_match:
+                try:
+                    type_match = 1 if language.scalar(surface) is not None else 0
+                except Exception:
+                    type_match = 0
+        elif expect == 'place':
+            type_match = 1 if any(w.has('place') or w.proper for w in span_words) else 0
+        elif expect == 'person':
+            type_match = 1 if any(w.proper or w.has('person', 'animate')
+                                  for w in span_words) else 0
+        elif expect == 'color':
+            type_match = 1 if any(w.has('color') for w in span_words) else 0
+        rank = (type_match, float(rel), side, prox, float(head_sim),
+                1 if is_part else 0, -(end - start))
+        key = (record.key, surface.casefold())
+        cur = best_by_key.get(key)
+        if cur is None or rank > cur[0]:
+            best_by_key[key] = (rank, float(rel), surface, record.key)
+
+    for (record, words), lems in zip(eligible, record_lemmas):
+        matched_positions = set()
+        rel = 0.0
+        for q in qterms:
+            best = 0.0
+            for idx, lem in enumerate(lems):
+                v = sim(q, lem)
+                if v > best:
+                    best = v
+                if v >= 0.5:
+                    matched_positions.add(idx)
+            rel += weights[q] * best
+        rel /= weight_sum
+        op_positions = {
+            idx for idx, lem in enumerate(lems)
+            if any(sim(op, lem) >= 0.5 for op in op_lemmas)
+        } if op_lemmas else set()
+
+        pos_of = {}
+        for idx, w in enumerate(words):
+            pos_of.setdefault(id(w), idx)
+        try:
+            parts = lex.parts(words)
+        except Exception:
+            parts = ()
+        for part in parts:
+            positions = [pos_of.get(id(m)) for m in part.mods]
+            positions.append(pos_of.get(id(part.word)))
+            positions = [p for p in positions if p is not None]
+            if not positions:
+                continue
+            start, end = min(positions), max(positions) + 1
+            surface = str(language._surface(part) or '')
+            extra = [m.form for m in part.mods if m.has('color', 'attribute', 'number')]
+            if extra:
+                surface = ' '.join((*extra, part.word.form))
+            consider(record, words, lems, surface, start, end, True, rel,
+                     matched_positions, op_positions)
+
+        # Claim-role fillers from this record's positive claims, located by
+        # their rendered label's lemma sequence inside the record text.
+        for claim in by_record.get(record.key, ()):
+            if int(claim.sign) < 0 or claim.context:
+                continue
+            for _role, value in claim.roles:
+                if not (isinstance(value, str) and value in view.k.entities):
+                    continue
+                try:
+                    surface = str(view.display(value) or '')
+                except Exception:
+                    continue
+                surf_words = tuple(
+                    w for ch in lex.chunks(surface) for w in ch)
+                if not surf_words:
+                    continue
+                surf_lems = [lemma(w.form) for w in surf_words]
+                width = len(surf_lems)
+                start = None
+                for i in range(len(lems) - width + 1):
+                    if lems[i:i + width] == surf_lems:
+                        start = i
+                        break
+                if start is None:
+                    continue
+                consider(record, words, lems, surface, start, start + width,
+                         True, rel, matched_positions, op_positions)
+
+        bad = ('comma', 'quote', 'interrogative', 'neg')
+        for i in range(len(words)):
+            if words[i].has(*bad) or lex.skip(words[i]):
+                continue
+            for length in range(1, 6):
+                j = i + length
+                if j > len(words):
+                    break
+                window = words[i:j]
+                if any(w.has(*bad) for w in window):
+                    break
+                last = window[-1]
+                if lex.skip(last) or last.has(
+                        'drop', 'link', 'clause_link', 'aux', 'cop', 'modal',
+                        'quantifier', 'relative', 'expletive', 'discourse'):
+                    continue
+                surface = ' '.join(w.form for w in window)
+                consider(record, words, lems, surface, i, j, False, rel,
+                         matched_positions, op_positions)
+
+    ranked = sorted(best_by_key.values(), key=lambda item: item[2].casefold())
+    ranked.sort(key=lambda item: item[0], reverse=True)
+    return tuple((rel, surface, record_key)
+                 for _rank, rel, surface, record_key in ranked[:8])
+
+
 def _committed(view, ev_id):
     if not isinstance(ev_id, str):
         return False
@@ -336,6 +646,35 @@ def execute_frontier(view, question, graded=False, config=None):
     cfg = config or FrontierConfig()
     plans = compile_frontier(view, question, cfg)
     program_all = tuple(p.plan.constraints for p in plans[:1])
+
+    # Graded-only lexical alignment: computed only on the comprehend path,
+    # never consulted by strict decide (graded=False).
+    lexical = ()
+    if graded and cfg.fallback_enabled:
+        try:
+            lexical = lexical_alignment_candidates(view, question, cfg)
+        except Exception:
+            lexical = ()
+    lexical_ok = bool(lexical) and lexical[0][0] >= float(cfg.fallback_min_score)
+    plan_hash_all = digest([(p.plan.constraints, p.plan.soft) for p in plans])
+
+    def _lexical_decision(extra_alternatives=()):
+        _score, surface, record_key = lexical[0]
+        sources = []
+        for r in view.records:
+            if r.key == record_key and r.source not in sources:
+                sources.append(r.source)
+        alts = []
+        for alt in (*extra_alternatives,
+                    *(s for _sc, s, _rk in lexical[1:4])):
+            if alt != surface and alt not in alts:
+                alts.append(alt)
+        return Decision('tentative', surface, evidence=tuple(sources),
+                          alternatives=tuple(alts),
+                          missing=('lexical alignment',),
+                          semantic_hash=view.semantic_hash, program=program_all,
+                          plan_hash=plan_hash_all,
+                          route='frontier:lexical_alignment')
 
     # Collect candidate records; deduplicate by (value, frame) keeping the
     # best coverage tier, and aggregate mass per value by MAX (never summed
@@ -375,9 +714,11 @@ def execute_frontier(view, question, graded=False, config=None):
                 slot[dedup_key] = rec
 
     if not by_value:
+        if lexical_ok:
+            return _lexical_decision()
         return Decision('unknown', None, missing=('no native frontier candidate',),
                         semantic_hash=view.semantic_hash, program=program_all,
-                        plan_hash=digest([(p.plan.constraints, p.plan.soft) for p in plans]))
+                        plan_hash=plan_hash_all)
 
     ranked = []
     for value, slot in by_value.items():
@@ -399,12 +740,16 @@ def execute_frontier(view, question, graded=False, config=None):
 
     if best[0] > 0:
         # Every candidate is contradicted: never present a contradicted value.
+        if lexical_ok:
+            return _lexical_decision(tuple(r[4] for r in ranked[:4]))
         return Decision('unresolved', None, alternatives=tuple(r[4] for r in ranked[:4]),
                         missing=('contradicted frontier candidate',),
                         semantic_hash=view.semantic_hash, program=program_all,
-                        plan_hash=digest([(p.plan.constraints, p.plan.soft) for p in plans]))
+                        plan_hash=plan_hash_all)
 
-    alternatives = tuple(r[4] for r in ranked[1:5])
+    alternatives = tuple(dict.fromkeys((
+        *(r[4] for r in ranked[1:5]),
+        *(s for _sc, s, _rk in lexical[:4] if s != best_value))))
     unknown_ports = []
     for term, status in best_cov:
         if status != 'unknown':
@@ -458,6 +803,9 @@ def execute_frontier(view, question, graded=False, config=None):
                         program=(best_fp.plan.constraints,),
                         plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]))
 
+    if lexical_ok and not cfg.prefer_structural_unknown \
+            and lexical[0][1] != best_value:
+        return _lexical_decision((best_value, *alternatives))
     return Decision('hypothesis', best_value, alternatives=alternatives,
                     missing=tuple(dict.fromkeys(unknown_ports)) or ('unresolved dependency',),
                     semantic_hash=view.semantic_hash,
