@@ -11,6 +11,7 @@ and descriptors decomposed into shade, attribute and quantity soft terms.
 """
 import json
 import math
+import re
 from dataclasses import dataclass, asdict, fields
 from itertools import product as _cartesian
 from pathlib import Path
@@ -65,6 +66,7 @@ class FrontierPlan:
     negate: bool = False
     ordinal_index: int | None = None
     opposite_constraints: tuple | None = None
+    primary_wh: bool = True
 
 
 def _is_var(token):
@@ -287,7 +289,7 @@ def candidate_plans_for(view, cand, passage_text, cfg):
     op_soft, op_names = _candidate_op_soft(language, view, cand, cfg)
     out = []
     max_branches = max(1, int(cfg.max_candidates))
-    for wh_port in wh_ports[:cfg.wh_ports_per_cand]:
+    for wh_index, wh_port in enumerate(wh_ports[:cfg.wh_ports_per_cand]):
         choices = []
         for port, sp in _non_wh_ports(cand, wh_port):
             choices.append(_port_branch_options(
@@ -307,7 +309,8 @@ def candidate_plans_for(view, cand, passage_text, cfg):
             plan = QueryPlan(('?answer',), constraints, soft=soft, answer_shape=(
                 'entity' if cand.ask_kind in ('object', 'person') else 'scalar'))
             out.append(FrontierPlan(plan, cand.ask_kind, wh_port, soft, cand.phase,
-                                    cand.identity, blocked, ev_var='?ev'))
+                                    cand.identity, blocked, ev_var='?ev',
+                                    primary_wh=(wh_index == 0)))
     return tuple(out)
 
 
@@ -612,35 +615,182 @@ def _render_value(view, row, fp):
     frame = (view.k.frames.get('frame:' + ev_uid) if ev_uid else None) or (
         view.k.frames.get(str(ev_ref)) if isinstance(ev_ref, str) else None)
 
+    if val in view.k.scalars and wh_port == 'amount':
+        return str(view.display(view.k.scalars[val]))
+    if wh_port == 'amount' and isinstance(val, str):
+        try:
+            num = view.language.scalar(val)
+        except Exception:
+            num = None
+        if num is not None:
+            return str(view.display(num))
+
     label = str(view.display(val)) if val is not None else ''
+    if val in view.k.entities:
+        label = _native_nominal_span_label(view, event, ev_uid, val, wh_port, label)
+        # If no contiguous source slice carried the quantity, retain the native
+        # SemanticFrame quantity data for that port (data, never invented words).
+        if wh_port and wh_port != 'amount':
+            fr = view.k.frames.get('frame:' + str(ev_uid)) if ev_uid else None
+            if fr is not None:
+                from .situation import key as _key
+                for q_role, amount, unit in (fr.quantities or ()):
+                    if q_role == wh_port and amount and not _key(label).startswith(_key(str(amount))):
+                        label = f'{amount} {unit} {label}'.strip() if unit else f'{amount} {label}'
+                        break
     if event is not None and label:
         try:
             from .dependencies import qualify
             label = str(qualify(view, event, wh_port, label))
         except Exception:
             pass
-    roles = dict(frame.roles) if frame is not None else (
-        dict(event.roles) if event is not None else {})
-    quantities = tuple(frame.quantities) if frame is not None else ()
-    if roles and (frame is not None or event is not None):
-        try:
-            from .situation import key as _key
-            for q_role, amount, unit in quantities:
-                if q_role == wh_port and amount and not _key(label).startswith(_key(str(amount))):
-                    label = f'{amount} {unit} {label}'.strip() if unit else f'{amount} {label}'
-            shade = roles.get('shade')
-            if shade and roles.get('shade_target') == val:
-                desc = str(view.display(shade))
-                if desc and not _key(label).startswith(_key(desc)):
-                    label = f'{desc} {label}'
-            attr = roles.get(str(wh_port) + '_attribute') if wh_port else None
-            if attr and val in view.k.entities:
-                desc = str(view.display(attr))
-                if desc and not _key(label).startswith(_key(desc)):
-                    label = f'{desc} {label}'
-        except Exception:
-            pass
     return str(label)
+
+
+def _record_slice_bounds(view, rid):
+    for r in view.records:
+        if r.key == rid:
+            base = int(r.data.get('offset', 0) or 0)
+            text = str(r.data.get('text', ''))
+            return text, base, len(text)
+    return None
+
+
+def _phrase_span_before(text, phrase, before, window_chars=48):
+    target = str(phrase or '').strip()
+    if not target:
+        return None
+    pat = r'(?<!\w)' + re.escape(target) + r'(?!\w)'
+    hits = list(re.finditer(pat, text[:max(0, before)], flags=re.IGNORECASE))
+    if not hits:
+        return None
+    m = hits[-1]
+    if before - m.end() > window_chars:
+        return None
+    return (m.start(), m.end())
+
+
+def _native_nominal_span_label(view, event, ev_uid, val, wh_port, base_label):
+    """Realize an entity answer from contiguous source tokens and native fluents.
+
+    Modifier spans come only from native event roles, native fluents active on
+    the entity, and native quantity data. The result is a single contiguous
+    slice of the source sentence (so language-specific modifier order and
+    inflection are preserved), validated to contain no intervening content
+    words outside selected spans and curriculum ``drop`` tokens.
+    """
+    if event is None or not ev_uid:
+        return base_label
+    rid = str(ev_uid).split('.')[0]
+    located = _record_slice_bounds(view, rid)
+    if located is None:
+        return base_label
+    text, base_off, rec_len = located
+    lex = getattr(view.language, 'lexicon', None)
+
+    def entity_spans(eid):
+        out = []
+        for rk, o, l in view.spans.get(eid, ()):
+            if rk != rid or not isinstance(o, int) or not isinstance(l, int):
+                continue
+            s, e = o - base_off, l - base_off
+            if 0 <= s < e <= rec_len:
+                out.append((s, e))
+        return out
+
+    head_spans = entity_spans(val)
+    if not head_spans:
+        return base_label
+    hs, he = head_spans[0]
+    roles = dict(event.roles)
+    frame = view.k.frames.get('frame:' + str(ev_uid)) or view.k.frames.get(
+        'frame:' + str(event.identity))
+    mod_spans = []
+    quantity_phrase = None
+
+    # Quantity span for the answer port (native SemanticFrame quantity source
+    # phrase first, then native amount entity span).
+    if wh_port and wh_port != 'amount':
+        if frame is not None:
+            for q_role, amount, _unit in (frame.quantities or ()):
+                if q_role == wh_port and amount:
+                    quantity_phrase = str(amount)
+                    break
+        q_span = None
+        if quantity_phrase:
+            q_span = _phrase_span_before(text, quantity_phrase, hs)
+        if q_span is None:
+            amt_ent = roles.get('amount')
+            if amt_ent in view.k.entities:
+                q_spans = [sp for sp in entity_spans(amt_ent) if sp[1] <= hs]
+                if q_spans:
+                    q_span = max(q_spans, key=lambda sp: sp[1])
+        if q_span is not None and hs - q_span[1] <= 40:
+            mod_spans.append(q_span)
+
+    # Native descriptor roles on this occurrence (shade and <port>_attribute)
+    # plus active color/attribute fluents for homonym disambiguation, all sliced
+    # from contiguous source positions (never joined word strings).
+    from .situation import key as _key
+    try:
+        base_k = _key(str(view.display(val)) or '')
+        homonyms = sum(1 for eid in view.k.entities
+                       if _key(str(view.display(eid)) or '') == base_k) if base_k else 0
+    except Exception:
+        homonyms = 0
+    mod_ids = set()
+    shade = roles.get('shade')
+    if shade and roles.get('shade_target') == val:
+        mod_ids.add(shade)
+    if wh_port:
+        attr_role = roles.get(str(wh_port) + '_attribute')
+        if attr_role:
+            mod_ids.add(attr_role)
+    if homonyms > 1:
+        tick = getattr(event, 'start', None)
+        for st in view.k.states:
+            if st.subject != val or st.polarity < 1 or st.value not in view.k.entities:
+                continue
+            if str(st.relation).split('::')[-1] not in ('color', 'attribute'):
+                continue
+            if tick is not None and hasattr(st, 'active') and not st.active(tick):
+                continue
+            mod_ids.add(st.value)
+    for mid in mod_ids:
+        cands = [sp for sp in entity_spans(mid) if abs(sp[1] - hs) <= 32]
+        if cands:
+            best_sp = min(cands, key=lambda sp: abs(sp[1] - hs))
+            mod_spans.append(best_sp)
+
+    if not mod_spans:
+        return base_label
+    chosen = sorted(set(mod_spans) | {(hs, he)})
+    wstart = min(s for s, _e in chosen)
+    wend = max(e for _s, e in chosen)
+    window = text[wstart:wend]
+    if not window.strip():
+        return base_label
+    base_tokens = set(_key(base_label).split())
+    if base_tokens and not base_tokens.issubset(set(_key(window).split())):
+        return base_label
+    # Every non-drop token in the window must lie inside a selected native span.
+    edges = getattr(lex, 'edges', {}) if lex is not None else {}
+    punct = set()
+    for kind in ('separators', 'pauses', 'quotes'):
+        punct.update(str(x) for x in (edges.get(kind, ()) or ()))
+    for m in re.finditer(r'\S+', window):
+        ts, te = wstart + m.start(), wstart + m.end()
+        tok = m.group(0)
+        if tok in punct or all(ch in punct for ch in tok):
+            continue
+        if any(s <= ts and te <= e for s, e in chosen):
+            continue
+        clean = tok.strip(''.join(punct)) if punct else tok
+        w = lex.word(clean.casefold()) if lex is not None and clean else None
+        if w is not None and w.has('drop', 'number', 'ordinal', 'color', 'attribute'):
+            continue
+        return base_label
+    return window
 
 
 def _content_lemma(language, word):
@@ -1004,12 +1154,215 @@ def _committed_for_rec(view, rec):
             if _committed(view, val):
                 return True
     if not fields and not isinstance(rec['value'], bool):
-        # Aggregated/ordinal projections carry source evidence rather than bindings.
         return True
     return False
 
 
-def execute_frontier(view, question, graded=False, config=None):
+def _promoted_hard_plan(view, fp, row):
+    """Specialize satisfied soft terms into a hard QueryPlan for replay.
+
+    Variables are NEVER replaced by concrete IDs inside promoted terms (that
+    would break shared join variables such as ``?event``). Row bindings are used
+    only to look up an event's concrete operator predicate for hard ``event``/
+    ``frame`` terms; role/state/phase/scalar variables stay intact so hard joins
+    still correlate all ports on the same occurrence. Soft-only label terms stay
+    in ``soft`` and must also replay satisfied.
+    """
+    bindings = dict(row.bindings or ())
+    hard = list(fp.plan.constraints)
+    residual_soft = []
+    cov_map = {t: s for t, s in (row.coverage or ())}
+    serial = 0
+    for term in fp.plan.soft:
+        if term in cov_map and cov_map[term] != 'satisfied':
+            continue
+        kind = term[1]
+        args = list(term[2:])
+        if kind in ('role', 'participant', 'frame_role', 'state') and len(args) == 3:
+            hard.append((kind, *args))
+        elif kind == 'frame_phase' and len(args) == 2:
+            hard.append(('phase', *args))
+        elif kind in ('op', 'frame_op') and len(args) == 2:
+            ev_ref = args[0]
+            ev_id = bindings.get(ev_ref, ev_ref) if isinstance(ev_ref, str) else ev_ref
+            pred = None
+            if isinstance(ev_id, str):
+                uid = ev_id.removeprefix('frame:')
+                occ = view.k._event_index.get(uid)
+                if occ is not None:
+                    pred = occ.operator
+                else:
+                    fr = view.k.frames.get(ev_id if ev_id.startswith('frame:') else 'frame:' + uid)
+                    if fr is not None:
+                        pred = fr.predicate
+            if pred is not None:
+                hard.append(('event' if kind == 'op' else 'frame', ev_ref, pred))
+            else:
+                residual_soft.append(term)
+        elif kind == 'scalar' and len(args) == 2:
+            try:
+                fnum = float(args[1])
+            except (TypeError, ValueError):
+                residual_soft.append(term)
+                continue
+            pv = f'?prom_amount_{serial}'
+            serial += 1
+            hard.append(('role', args[0], 'amount', pv))
+            hard.append(('scalar', pv, fnum))
+        else:
+            residual_soft.append(term)
+    return QueryPlan(fp.plan.select, tuple(dict.fromkeys(hard)),
+                     aggregation=fp.plan.aggregation, answer_shape=fp.plan.answer_shape,
+                     soft=tuple(dict.fromkeys(residual_soft)))
+
+
+def _identity_stable(view, fp, row):
+    bindings = dict(row.bindings or ())
+    for t in fp.plan.constraints:
+        if len(t) == 4 and t[0] in ('role', 'participant', 'frame_role') and t[3] == '?answer':
+            ev_ref = bindings.get(t[1], t[1])
+            uid = str(ev_ref).removeprefix('frame:')
+            domain = (getattr(view.k, 'identity_domains', {}) or {}).get(uid, {}).get(t[2], ())
+            if not domain or len(domain) <= 1:
+                return True
+            sel = bindings.get('?answer', row.value)
+            sel_mass = max((p for v, p in domain if v == sel), default=0.)
+            rival = max((p for v, p in domain if v != sel), default=0.)
+            return sel_mass > rival
+    return True
+
+
+def _committed_strict(view, rec):
+    if not rec.get('non_wh'):
+        return False
+    if not _committed_for_rec(view, rec):
+        return False
+    ev_id = rec.get('ev_id')
+    uid = str(ev_id).removeprefix('frame:') if isinstance(ev_id, str) else None
+    uids = set()
+    if uid:
+        uids.add(uid)
+    row = rec['row']
+    for e in (getattr(row, 'evidence', ()) or ()):
+        d = e.detail
+        if isinstance(d, tuple) and len(d) == 5 and isinstance(d[1], int):
+            uids.add(f'{d[0]}.{d[1]}')
+    matched = [c for c in view.claims if c.uid in uids]
+    if not matched:
+        return bool(ev_id is not None and _committed(view, ev_id))
+    return any(c.sign > 0 and not c.interpretation for c in matched)
+
+
+def _promoted_replays(view, fp, row, expected_raw):
+    """Promoted hard plan must denote *only* the certified value, not a loose superset."""
+    hp = _promoted_hard_plan(view, fp, row)
+    try:
+        if not hp.soft:
+            rows = [r for r in view.k.solve(QueryPlan(
+                hp.select, hp.constraints, hp.aggregation, hp.answer_shape)) if not r.truncated]
+        else:
+            prows = [r for r in view.k.solve_partial(hp) if not r.truncated]
+            rows = [r for r in prows if all(s == 'satisfied' for _t, s in (r.coverage or ()))]
+        values = {r.value for r in rows}
+        return bool(values) and values == {expected_raw}
+    except Exception:
+        return False
+
+
+def _certify_strict(view, question, best_rec, cfg, clean_values, _replaying=False):
+    """Strict frontier certification on one full-coverage candidate record.
+
+    Requires: non-empty non-wh obligations all satisfied and zero unknown on
+    every soft term; unique clean value across the frontier (stability);
+    committed positive source (no rival interpretation); leading identity
+    domain; soft-promoted-to-hard execution yielding the answer; native proof
+    validation with positive source leaves; and subset replay through the
+    frontier executor itself.
+    """
+    best_value = best_rec.get('value')
+    if best_value is None or isinstance(best_value, bool):
+        return None
+    if len(clean_values) != 1 or best_value not in clean_values:
+        return None
+    best_fp = best_rec['plan']
+    best_row = best_rec['row']
+    if not getattr(best_fp, 'primary_wh', True):
+        return None
+    bmap = dict(best_row.bindings or ())
+    raw_ans = bmap.get('?answer', best_row.value)
+    if not (raw_ans in view.k.entities or raw_ans in (getattr(view.k, 'scalars', {}) or {})
+            or (isinstance(raw_ans, (int, float)) and not isinstance(raw_ans, bool))):
+        return None
+    ask_kind = getattr(best_fp, 'ask_kind', '')
+    if ask_kind == 'person':
+        ent = view.k.entities.get(raw_ans)
+        types = getattr(ent, 'types', {}) or {} if ent is not None else {}
+        if 'person' not in types and 'person' not in (getattr(view, 'kind', {}).get(raw_ans, ()) or ()):
+            return None
+    best_cov = tuple(best_rec.get('cov') or ())
+    if not best_cov or not all(s == 'satisfied' for _t, s in best_cov):
+        return None
+    if not best_rec.get('non_wh') or not obligations_covered(best_cov, best_rec['non_wh']):
+        return None
+    if not _committed_strict(view, best_rec) or not _identity_stable(view, best_fp, best_row):
+        return None
+    if not _promoted_replays(view, best_fp, best_row, best_row.value):
+        return None
+
+    from .decision import Decision
+    from .journal import digest
+    from .proof import validate, covers_frontier_question
+    try:
+        if not covers_frontier_question(view, question, best_fp, best_row):
+            return None
+    except Exception:
+        return None
+    proof_tuples = tuple(
+        (e.source, e.channel, e.detail) for e in (best_row.evidence or ()))
+    if not proof_tuples:
+        return None
+    proofs = ((best_row.value, proof_tuples),)
+    program = (best_fp.plan.constraints,)
+    plan_hash = digest([(best_fp.plan.constraints, best_fp.plan.soft)])
+    evidence = tuple(dict.fromkeys(e.source for e in (best_row.evidence or ())))
+    probe = Decision(
+        'supported', best_value, evidence=evidence,
+        positive=evidence, negative=(),
+        program=program, proofs=proofs,
+        semantic_hash=view.semantic_hash,
+        plan_hash=plan_hash,
+        proof_hash=digest([plan_hash, proofs, best_value, 'supported', program]),
+        term_coverage=best_cov)
+    lang_sources = set()
+    try:
+        lang_sources = set(view.language.provenance_sources)
+    except Exception:
+        lang_sources = set()
+    allowed_sources = {r.source for r in view.records} | lang_sources
+    if not set(evidence) or not set(evidence) <= allowed_sources:
+        return None
+    try:
+        if not validate(view, probe):
+            return None
+    except Exception:
+        return None
+
+    if not _replaying:
+        sub_records = tuple(r for r in view.records if r.source in set(evidence))
+        if sub_records and len(sub_records) < len(view.records):
+            try:
+                from .situation import Situation
+                witness_view = Situation(sub_records, getattr(view.k, 'beam', 32), view.language, frontier=True)
+                w = execute_frontier(witness_view, question, graded=False,
+                                     config=cfg, _replaying=True)
+            except Exception:
+                return None
+            if w.status != 'supported' or w.value != best_value:
+                return None
+    return probe
+
+
+def execute_frontier(view, question, graded=False, config=None, _replaying=False):
     from .decision import Decision
     from .journal import digest
     cfg = config or FrontierConfig()
@@ -1046,6 +1399,7 @@ def execute_frontier(view, question, graded=False, config=None):
                           route='frontier:lexical_alignment')
 
     by_value = {}
+    clean_values = {}
     saw_truncated = False
     for fp in plans:
         if fp.blocked:
@@ -1112,6 +1466,9 @@ def execute_frontier(view, question, graded=False, config=None):
             cur = slot.get(dedup_key)
             if cur is None or (rec['key'], -rec['mass']) < (cur['key'], -cur['mass']):
                 slot[dedup_key] = rec
+            if (cov and all(st == 'satisfied' for _t, st in cov)
+                    and fp.non_wh_terms and obligations_covered(cov, fp.non_wh_terms)):
+                clean_values.setdefault(rendered, {})[dedup_key] = rec
 
     if not by_value:
         if lexical_ok:
@@ -1147,40 +1504,21 @@ def execute_frontier(view, question, graded=False, config=None):
         *(r[5]['value'] for r in ranked[1:5] if r[5]['value'] is not None),
         *(s for _sc, s, _rk in lexical[:4] if s != best_value))))
 
-    # Strict certification: zero contradictions, zero unknown soft terms,
-    # non-empty non-wh obligation coverage, committed (non-rival) source and
-    # native proof validation. Step 3 tightens promotion/replay further.
-    strict_ok = False
     strict_decision = None
-    if best[0] == 0 and best[2] == 0 \
-            and obligations_covered(best_cov, best_rec['non_wh']) \
-            and _committed_for_rec(view, best_rec):
-        try:
-            from .proof import validate
-            proof_tuples = tuple(
-                (e.source, e.channel, e.detail) for e in (best_row.evidence or ()))
-            proofs = ((best_row.value, proof_tuples),)
-            program = (best_fp.plan.constraints,)
-            plan_hash = digest([(best_fp.plan.constraints, best_fp.plan.soft)])
-            evidence = tuple(dict.fromkeys(e.source for e in (best_row.evidence or ())))
-            probe = Decision(
-                'supported', best_value, evidence=evidence,
-                program=program, proofs=proofs,
-                semantic_hash=view.semantic_hash,
-                plan_hash=plan_hash,
-                proof_hash=digest([plan_hash, proofs, best_value, 'supported', program]),
-                term_coverage=best_cov)
-            lang_sources = set()
-            try:
-                lang_sources = set(view.language.provenance_sources)
-            except Exception:
-                lang_sources = set()
-            if validate(view, probe) and set(evidence) <= (
-                    {r.source for r in view.records} | lang_sources):
-                strict_ok = True
-                strict_decision = probe
-        except Exception:
-            strict_ok = False
+    if not is_polar_result and best_value in clean_values and len(clean_values) == 1:
+        pool_recs = list(clean_values[best_value].values()) \
+            if isinstance(clean_values[best_value], dict) else list(clean_values[best_value])
+        pool_recs.sort(key=lambda r: (
+            not (getattr(r['plan'], 'primary_wh', True) and r['plan'].source_id == 'compiler'),
+            r['key'], -r['mass'], repr(r['plan'].plan.constraints), repr(r['plan'].plan.soft)))
+        for cand_rec in pool_recs[:8]:
+            cand_rec = {**cand_rec, 'value': best_value}
+            strict_decision = _certify_strict(
+                view, question, cand_rec, cfg, clean_values, _replaying=_replaying)
+            if strict_decision is not None:
+                best_rec = cand_rec
+                break
+    strict_ok = strict_decision is not None
 
     # Strict channel: never surface a hypothesis or value without certification.
     if not graded:

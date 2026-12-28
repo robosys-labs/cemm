@@ -127,6 +127,111 @@ def validate(view, d):
                 if not view.k.reconstruct(uid,units)['complete']:return False
     return set(d.positive+d.negative)==seen and (d.status!='disputed' or (bool(d.positive) and bool(d.negative)))
 
+def covers_frontier_question(view,question,fp,row):
+    """Non-vacuous frontier question-obligation audit for strict certification.
+
+    Unlike legacy ``covers_question`` (which skips most non-action request kinds
+    and returns ``all({})``), this requires an independently parsed curriculum
+    question proposal, checks the certified answer slot against the declared
+    ``request_ports`` for the proposal's requested kind, and verifies that the
+    winning occurrence's operator and proposal-grounded non-wh roles match that
+    proposal. Purely structural/native algebra and curriculum data; no surface
+    spellings.
+    """
+    if not getattr(view,'language',None) or fp is None or row is None:return False
+    language=view.language
+    lex=language.lexicon
+    request_ports=lex.data.get('request_ports',{}) or {}
+    try:rows=list(language.questions(question) or ())
+    except Exception:return False
+    if not rows:return False
+
+    slot='';is_causal=False;owner_var=None
+    for t in fp.plan.constraints:
+        if len(t)==4 and t[0] in ('role','participant','frame_role') and t[3]=='?answer':
+            slot=str(t[2]);owner_var=t[1];break
+        if t[0] in ('state','qualified','historical_state','boundary_state') and len(t)>=4 and t[3]=='?answer':
+            rel=str(t[1]).split('::')[-1]
+            slot='relation' if rel=='kind' else rel;break
+    if not slot:
+        for t in fp.plan.constraints:
+            if t[0]=='content_predicate' and '?answer' in t[1:]:
+                slot='predicate'
+            elif t[0]=='causal_link' and len(t)>1 and t[1]=='?answer':
+                is_causal=True;slot='relation'
+            elif t[0]=='path' and len(t)>=6 and t[3]=='?answer':
+                stage=t[4]
+                slot={'destination':'to','origin':'origin','waypoint':'location'}.get(stage,'location')
+                owner_var=t[1]
+            elif t[0]=='compute' and len(t)==5 and t[4]=='?answer':
+                slot='amount'
+
+    bindings=dict(getattr(row,'bindings',()) or ())
+    owner_ref=bindings.get(owner_var) if owner_var else None
+    if owner_ref is None and isinstance(owner_var,str) and not owner_var.startswith('?'):
+        owner_ref=owner_var
+    if owner_ref is None:
+        owner_ref=bindings.get(getattr(fp,'ev_var','?ev'))
+    if owner_ref is None:
+        owner_ref=next((v for _k,v in bindings.items() if isinstance(v,str)
+                        and (v.removeprefix('frame:') in view.k._event_index or v in view.k.frames)),None)
+    occ_op=None;occ_roles={}
+    if isinstance(owner_ref,str):
+        uid=owner_ref.removeprefix('frame:')
+        occ=view.k._event_index.get(uid)
+        fr=view.k.frames.get(owner_ref) or view.k.frames.get('frame:'+uid)
+        if occ is not None:
+            occ_op=occ.operator;occ_roles=dict(occ.roles)
+        if fr is not None and not occ_roles:
+            occ_op=occ_op or fr.predicate;occ_roles=dict(fr.roles)
+
+    from .grounding import semantic_operator
+    for prop in rows:
+        req_kind=str(getattr(prop,'requested','') or '')
+        if not req_kind:continue
+        allowed_ports=request_ports.get(req_kind,())
+        if not ((slot and slot in allowed_ports) or (is_causal and req_kind=='reason')):continue
+        fields=dict(getattr(prop,'roles',()) or ())
+        op_raw=str(getattr(prop,'operator','') or '')
+        if op_raw and occ_op and not lex.word(op_raw).has('cop','aux'):
+            allowed={op_raw,str(occ_op)}
+            try:canon=semantic_operator(view,op_raw)
+            except Exception:canon=op_raw
+            for base in (op_raw,canon):
+                if not base:continue
+                allowed.add(str(base))
+                allowed.update(str(x) for x in (lex.groups.get(str(base),()) or ()))
+            occ_names={str(occ_op)}|{str(c) for c,_ in (view.k.operator_meanings(occ_op) or ())}
+            if not (occ_names & allowed):
+                continue
+        ok=True
+        for port,surf in fields.items():
+            if port in ('phase','sign','relation','speaker','context') or not surf:continue
+            ids=set(view.resolve(str(surf),False))
+            if not ids:continue
+            rv=occ_roles.get(port)
+            if rv is None:
+                ok=False;break
+            opts={rv}
+            try:opts.update(x for x,_ in (view.k.binding_options(rv) or ()))
+            except Exception:pass
+            if not (opts & ids):
+                nums={view.k.scalars.get(x) for x in opts}
+                id_nums={view.k.scalars.get(x) for x in ids}
+                nums.discard(None);id_nums.discard(None)
+                if not (nums & id_nums):
+                    ok=False;break
+        if not ok:continue
+        if req_kind=='person':
+            raw_ans=bindings.get('?answer',row.value)
+            ent=view.k.entities.get(raw_ans)
+            types=getattr(ent,'types',{}) or {} if ent is not None else {}
+            kinds=getattr(view,'kind',{}) or {}
+            if 'person' not in types and 'person' not in (kinds.get(raw_ans,()) or ()):continue
+        return True
+    return False
+
+
 def covers_question(view,question,program):
     """Audit salient roles against the original inverse proposals, before
     any compiler-specific lowering. Require a single occurrence with all of

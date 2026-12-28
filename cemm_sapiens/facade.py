@@ -204,7 +204,7 @@ class Sapiens(LegacyTraining):
         from .frontier import execute_frontier
         witness_view=Situation(sub,self.beam,self.language,frontier=True)
         w=execute_frontier(witness_view,question,graded=False,
-                             config=getattr(self,'_frontier_config',None))
+                             config=getattr(self,'_frontier_config',None),_replaying=True)
         return (w.value,w.status)==(d.value,d.status)
     def comprehend(self,question,**cut):
         """Graded native comprehension: best candidate with honest status.
