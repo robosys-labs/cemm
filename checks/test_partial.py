@@ -596,6 +596,8 @@ class SoftPlans(TestCase):
             'What did the fox long to possess?')
         self.assertTrue(proposals)
         self.assertEqual(dict(proposals[0].roles).get('actor'), 'fox')
+        self.assertEqual(
+            m.decide('What did the fox long to possess?').value, 'flesh')
 
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens

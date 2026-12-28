@@ -1169,6 +1169,35 @@ class Compiler:
                         if extra in ports:continue
                         if any(extra in dict(f.roles) for f in self.v.k.frames.values()
                                if f.predicate==eop):ports.append(extra)
+                    # The parent operator is the wanting predicate
+                    # before the goal link, not the embedded verb the
+                    # shallow proposal promoted to head.  When no
+                    # claim stores that parent with a purpose port,
+                    # the flattened shape uses the wrapper operator
+                    # curriculum data declares for goal attempts.
+                    _parent_op=op
+                    if goal_at>0:
+                        _pt=learned_tokens[goal_at-1]
+                        if (not _pt.has('aux','cop','modal','drop',
+                                        'interrogative')
+                                and not _pt.has(
+                                    'person','animate','thing','place',
+                                    'noun_like','container','food',
+                                    'person_ref','subject_ref',
+                                    'object_ref')):
+                            _cand=language.lemma(_pt.form)
+                            if _cand and _cand!=eop:_parent_op=_cand
+                    _flat_op=_parent_op
+                    if not any(c.op==_parent_op
+                               and 'purpose' in dict(c.roles)
+                               for c in self.v.claims):
+                        _wrap=(language.scene.lex.data.get(
+                            'semantic_compositions',{}).get(
+                            'purpose_wrapper',{}).get('operator',''))
+                        if (_wrap and any(
+                                c.op==_wrap and 'purpose' in dict(c.roles)
+                                for c in self.v.claims)):
+                            _flat_op=_wrap
                     emitted_content=False
                     for holder in self.ids(str(roles['actor'])):
                         constraints=[]
@@ -1183,7 +1212,7 @@ class Compiler:
                             # mode (attempted/intended) so frame matching
                             # admits the content frame instead of requiring
                             # an actualized occurrence.
-                            terms=[('event','?parent',op),('role','?parent','actor',holder),
+                            terms=[('event','?parent',_parent_op),('role','?parent','actor',holder),
                                    ('content','?parent','?child'),('frame','?child',eop),
                                    ('phase','?child','?phase'),
                                    *constraints,*extra,('frame_role','?child',port,'?answer')]
@@ -1193,7 +1222,7 @@ class Compiler:
                         # no child frame or content link) is the other
                         # stored form; compete with the flat reading too.
                         for purpose_id in self.ids(embedded.form):
-                            flat=[('event','?event',op),('role','?event','actor',holder),
+                            flat=[('event','?event',_flat_op),('role','?event','actor',holder),
                                   ('role','?event','purpose',purpose_id),
                                   ('role','?event',first_port,'?answer')]
                             yield Request(QueryPlan(('?answer',),tuple(flat)),lesson=row.source)
