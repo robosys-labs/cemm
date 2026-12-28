@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "35feb14eb796f7183b4a2b1fa838cef27dee73723e4ea4405b4cd131163ad072",
+ "aggregate_sha256": "834df27be1ad640e44412499b69e6acee215b7878285dec2f9bd8b1d990e1588",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -25,10 +25,10 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "ddbc99b0e0b17beb8950dd795edaaad0fb2fd88c9a0f44df3fd263ff54d98011",
+  "facade.py": "2a6944b8613faa9b98064564f21c6c615ad5cc41751b6e405b42ac46c5559b32",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
-  "frontier.py": "46a2c5466f59032683a7bc1b168078e7855fccf4292d8443e1bb5e7e04ca907d",
+  "frontier.py": "e3e45a2d9a5b515c660d1e2f35a714f37ef29b7dde088dcfd37a788b5f0bb08a",
   "grounding.py": "6a94674c261f84673078d0735cfb386e1bde4e5082f18775e6486e90986d8378",
   "identifiability.py": "aeb54e5fb341dba5dbb865d26472a7e9023e00662f5ecbcb2885d8f9d0d2f95b",
   "incidence.py": "6351d954aae11f3541a9ad99d3361ee0eed4f2090c22e2c12954990b38883ffc",
@@ -67,7 +67,7 @@
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
   "situation.py": "1b5d40910634586aad5382b0b83a8cdce62f80a4dcfd1e6932e3095842db90a2",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
-  "templates.py": "48189e979afa344749977d3037f1d9bfb80dd416782668f8a18028595f71994e",
+  "templates.py": "d3d1eceb3621e2663bb3fde063a64475a31f2a0e10e6411d898945673950d1cd",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
   "proposals\\alignment.py": "b9248787920815b686907468192281c78478ac15b392c8eb6cc3e0ef71e11795",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 5: starter claim-to-template bridge (subset-variant collapse, become-to-transition with prior value, resultative dedup, surface leaves, contextual skip), compatible-refinement merge_templates union in unified ingest (+read_batch), view-persistent materialization counter fixing frame-id overwrite, and frozen evaluation/hconstructed.py harness (M_gold_any/port/op_match legacy vs unified, lexical-only ceiling, fourway reference). Gate checks 354/tests 283/acceptance 58 OK. Dev baseline (U5 guard, 0.62 gate NOT met, holdout untouched): M_any legacy 39.33% unified 39.0%; M_port 23.0% vs 19.0%; M_op 10.33% vs 7.0%; lexical-only F1 0.1722. Next: raise unified M_port/M_op and fourway scene via passage construction."
+ "note": "Step 6: bridge occurrence parity (all claim roles preserved on frames; be/state also materialize frames; become frames carry dimension role), LexicalSpace sense bridging in soft operator candidates gated to unified views (ungated measured harmful on default path and reverted to Step 5 identical dev summaries), unified scene diagnostic in hconstructed harness. Gate checks 354/tests 283/acceptance 58 OK. Dev (U5 guard, 0.62 NOT met, holdout untouched): unified M_any 39.33% parity with legacy, M_port 20.33% vs 23.0%, M_op 8.67% vs 10.33%; fourway unified scene dev 60/60 holdout 60/60 (legacy scene holdout 0/60); default SQuAD structural F1 0.0983 fallback 0.1794 MC160 14/240 foil_supported 0."
 }

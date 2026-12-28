@@ -1,0 +1,3606 @@
+{
+ "summary": {
+  "suite": "dev",
+  "channel": "graded",
+  "n": 300,
+  "em": 0.07,
+  "f1": 0.1794,
+  "supported_count": 11,
+  "supported_em": 3.0,
+  "read_errors": 0,
+  "by_origin": {
+   "lexical_alignment": {
+    "count": 251,
+    "f1": 0.1578
+   },
+   "structural_or_certified": {
+    "count": 49,
+    "f1": 0.29
+   }
+  },
+  "guard": "forbid_u5_weights",
+  "language_path": "C:\\Users\\Son\\AppData\\Local\\Temp\\opencode\\lexical_language_v1.json",
+  "config_path": "C:\\Users\\Son\\AppData\\Local\\Temp\\opencode\\cfg_fallback_lex.json",
+  "seconds": 139.63
+ },
+ "rows": [
+  {
+   "question": "What do closed rivers serve as after they close?",
+   "value": "channels",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What changed the Rhine's Delta?",
+   "value": "construction",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.4
+  },
+  {
+   "question": "What is the term for closing off rivers that are no longer connected?",
+   "value": "channels for",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the construction that changed the Rhine's Delta?",
+   "value": "second half",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715
+  },
+  {
+   "question": "What is the average age of people who live in Newcastle?",
+   "value": "chinese and jewish and eastern european and polish and czech roma and populations",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Scottish or Irish describe the type of what people in Newcastle have?",
+   "value": "the average age of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of surnames is their a strong presence of?",
+   "value": "hall",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the smallest number of Bolivians it's estimated live in Newcastle?",
+   "value": "000 bolivians",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What percentage of Newcastle's population is it believed the Bolivians account for?",
+   "value": "000 bolivians",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When forces are from the presence of differnet objects, what law gives symmetry?",
+   "value": "third law",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "What law staes that forces are interactions between bodies?",
+   "value": "a force",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of force does not exist under Newton's third law?",
+   "value": "a result of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the equality of forces between two objects exerting force on each other??",
+   "value": "different objects",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the most frequent musical contributor to Doctor Who in the first 15 years of the show?",
+   "value": "the most frequent",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the episode name of Simpson's first Doctor Who score?",
+   "value": "horns of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.4
+  },
+  {
+   "question": "In what decades was Dudley Simpson most active in contributing to Doctor Who?",
+   "value": "was dudley",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the last Doctor Who episode that Dudley Simpson wrote music for?",
+   "value": "adventures",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what episode did Dudley Simpson play a music conductor?",
+   "value": "incidental music",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The frequent availability of what substance allowed land-based steam engines to exhaust a great deal of steam?",
+   "value": "available",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "People of what nationality invented the steam turbine?",
+   "value": "british invention steam",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "What was an example of a type of warship that required high speed?",
+   "value": "was required",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Other than warships, what ships typically required high speeds?",
+   "value": "was required",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what year was HMS Dreadnought launched?",
+   "value": "1905 major",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Along with non-governmental and nonstate schools, what is another name for private schools?",
+   "value": "administered by",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Along with sport and art, what is a type of talent scholarship?",
+   "value": "a scholarship",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Rather than taxation, what are private schools largely funded by?",
+   "value": "mandatory taxation",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What right do private schools have that public schools don't?",
+   "value": "nonstate schools",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What modern-day country was Tesla born in?",
+   "value": "the village",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the occupation of Tesla's father?",
+   "value": "đuka tesla",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was special about Tesla's memory?",
+   "value": "đuka tesla",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did Tesla credit for his abilities?",
+   "value": "đuka tesla",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Tesla's fathers occupation?",
+   "value": "serbian orthodox priest",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What was Tesla's father's name?",
+   "value": "10 Tesla's Mother",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Tesla's mother's name?",
+   "value": "orthodox priest",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What were Tesla's mother's special abilities?",
+   "value": "to his mother",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.125
+  },
+  {
+   "question": "Where did Tesla believe his talents came from?",
+   "value": "đuka tesla",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does LGM stands for?",
+   "value": "that there have been significant",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the analysis from the sediment deposits indicate? ",
+   "value": "amazon fan indicate",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are some of scientists arguments? ",
+   "value": "debate",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How has this debate been proven?",
+   "value": "practical limitations of working",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How are the explanations supported?",
+   "value": "center",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "There have been major changes in Amazon rainforest vegetation over the last how many years?",
+   "value": "000 years",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What caused changes in the Amazon rainforest vegetation?",
+   "value": "the amazon",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What has been analyzed to compare Amazon rainfall in the past and present?",
+   "value": "moist tropical vegetation cover",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What has the lower rainfall in the Amazon during the LGM been attributed to?",
+   "value": "basin during",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.22222222222222224
+  },
+  {
+   "question": "Many changes in the vegetation of the amazon rainforest took place since the  Last Glacial Maximum, which was how many years ago?",
+   "value": "000 years",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Analysis of what kind of deposits from the Amazon Fan indicates a change in rainfall in the Amazon basin?",
+   "value": "the amazon",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Changes in rainfall reduced what kind of vegetation cover in the Amazon basin?",
+   "value": "the amazon",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Scientists disagree with how the Amazon rainforest changed over time with some arguing that it was reduced to isolated refugia seperated by what?",
+   "value": "separated by",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why is it difficult to resolve disagreements about the changes in the Amazon rainforest?",
+   "value": "proved difficult",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The Hawaiian Islands are made up almost entirely of what?",
+   "value": "layered basaltic lava flows",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What is the oldest known rock in the world?",
+   "value": "the world",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of rock is found at the Grand Canyon?",
+   "value": "rock",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The rocks at the Grand Canyon have been in place since when?",
+   "value": "sedimentary rocks",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where is the oldest known rock in the world located?",
+   "value": "visible example",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of needlework was used in the creation of the Bayeux Tapestry?",
+   "value": "a tapestry",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Norman art's most well known piece?",
+   "value": "of norman",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who commissioned the Tapestry?",
+   "value": "it was commissioned",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did the United States plan to subdue imperialistic tendencies? ",
+   "value": "expressed its opposition to",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of Theodore Roosevelt’s policy of imperialism?",
+   "value": "such as theodore",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What caused the US public to condemn the occupation of the philippines?",
+   "value": "deaths of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country besides the Cuba did the United states try to annex in 1898?",
+   "value": "philippines and cuba",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "What did Smedley Butler call US foreign Policy?",
+   "value": "general",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which sized cars were the least demanded cars in the crisis?",
+   "value": "large cars",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Which country's cars became more highly sought after as they were more fuel efficient?",
+   "value": "than the typical american",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of engines does the American car typically have?",
+   "value": "than the typical american",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country's imports became the de facto mass market leaders?",
+   "value": "mass-market leaders",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many Kenyans are non-religious?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What percent of the Muslim population lives in Kenya's Coastal Region?",
+   "value": "Sixty percent",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What religion is the western region mostly?",
+   "value": "Christian",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "How much of the population is Hindu?",
+   "value": "50 of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What had Luther's community done to Jews years earlier?",
+   "value": "ninety years",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did Luther write about, but seldom met?",
+   "value": "jews throughout",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What did Luther's area and tradition believe Jews to be guilty of?",
+   "value": "cultural tradition",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Jews refuse to accept that caused Luther to call them blasphemers and liars?",
+   "value": "the jews",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther try to do for the Jews?",
+   "value": "aimed to",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.3333333333333333
+  },
+  {
+   "question": "In which year did the V&A's Word and Image Department began a large scale digitization project?",
+   "value": "2007 department",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What was the digitization project called?",
+   "value": "factory project",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "The title of the digitization project was a reference to which artist?",
+   "value": "list",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Approximately how many images were digitized during the first year of the digitization project?",
+   "value": "computer",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the second phase of the digitization project?",
+   "value": "computer",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the program that provides contracting work to local companies?",
+   "value": "that provides",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much money has been raised by the host committee?",
+   "value": "million through sponsors including",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.3333333333333333
+  },
+  {
+   "question": "What health company was a Super Bowl sponsor?",
+   "value": "bowl 50 host",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What clothing company was a Super Bowl sponsor?",
+   "value": "the super",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What petroleum company was a Super Bowl sponsor?",
+   "value": "bowl 50 host",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which committee made an effort to invite companies owned by people, who are transgender or gay, to take part in contract business associated with Super Bowl 50.",
+   "value": "that provides local companies",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much money did the committee raise?",
+   "value": "40",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "How did the committee raise the money?",
+   "value": "dignity health",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the Super Bowl program called that gives local companies business opportunities for the Super Bowl?",
+   "value": "contracting opportunities",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the service that gets local businesses contract chances with the Super Bowl?",
+   "value": "the super",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "According to the text, how much money did the Host Committee raise?",
+   "value": "the super bowl 50 host",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the conventional method to measure the Rhine? ",
+   "value": "more difficult measure",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the scale to measure the Rhine introduced? ",
+   "value": "measured",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine river's measurement begin?",
+   "value": "the rhine",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "Where does the Rhine river's measurement end?",
+   "value": "alpine rhine",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What has shortened the Rhine river? ",
+   "value": "alpine rhine",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the conventional measurement of the Rhine? ",
+   "value": "the rhine",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the measurement of the Rhine introduced? ",
+   "value": "1939 runs",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Where does the Rhine begin? ",
+   "value": "the rhine",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "Why has the Rhine been shortened?",
+   "value": "alpine rhine",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine end?",
+   "value": "of the rhine",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What proportion did detached homes rise in 2010?",
+   "value": "of detached",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the proportion of shared and converted houses in 2011 put this dwelling type in the color-coded brackets?",
+   "value": "homes rise in the 2010",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of markets is the dwelling type below?",
+   "value": "one of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Harrogate market is in the local what?",
+   "value": "the local",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What market other than Harrogate, Cheltenham, Bath, inner London, Hastings and Brighton is overinflated?",
+   "value": "proportion",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What can be used to model tension forces?",
+   "value": "a set-up that uses",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.25
+  },
+  {
+   "question": "What do you use to let idea strings switch direction?",
+   "value": "ideal strings",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "In what way do idea strings transmit tesion forces?",
+   "value": "accompanied by a force",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the final effect of adding more and more idea strings to a load?",
+   "value": "second",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What can increase the tension force on a load?",
+   "value": "corresponding increase",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who played Doctor Who on stage in the 70's?",
+   "value": "terry nation",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of the Doctor Who play from the 1980's?",
+   "value": "the doctor",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.33333333333333337
+  },
+  {
+   "question": "What Doctor Who was written without Doctor Who in it?",
+   "value": "the doctor",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of the play performed in the 1970's?",
+   "value": "of a play",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which actor was a replacement for Doctor Who due to the illness of the main actor?",
+   "value": "the doctor",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the first true engine that was commercially successful?",
+   "value": "transmit it to a machine",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the inventor of the atmospheric engine?",
+   "value": "the first commercially successful",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "About what year was the atmospheric engine invented?",
+   "value": "the atmospheric",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was invented by Savery?",
+   "value": "piston as proposed by",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who conceptualized the piston?",
+   "value": "savery steam pump",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is a term for schools that receive government assistance?",
+   "value": "such schools",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How are 'un-aided' schools different from 'aided' schools?",
+   "value": "by",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.33333333333333337
+  },
+  {
+   "question": "Where is Galaxy Public School located?",
+   "value": "galaxy public school",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In Nepalese private schools, what is the primary language of instruction?",
+   "value": "as private",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In addition to English, what language is also often taught in Nepalese private schools?",
+   "value": "as private",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did Tesla work in 1888?",
+   "value": "of tesla",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Tesla work on in 1888?",
+   "value": "of tesla",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What cycle AC current system did Tesla propose?",
+   "value": "60-cycle ac",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What motor did they end up using instead of the one Tesla wanted? ",
+   "value": "frequency of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Tesla's AC system used for in Pittsburgh?",
+   "value": "60-cycle ac",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What ended up being used for the streetcars in the place of Tesla's system?",
+   "value": "the city streetcars",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the book written by Archeologist Betty Meggers?",
+   "value": "her book",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the maximum square miles did Betty Meggers claim that can be sustained in the rainforest? ",
+   "value": "impossible",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What would be needed to host a larger population?",
+   "value": "a larger",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which findings suggested that the region was densely populated? ",
+   "value": "findings",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many people may have lived in the Amazon region during AD 1500?",
+   "value": "5000000",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What feature of the Amazon made people believe it couldn't have many inhabitants?",
+   "value": "the amazon",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What well-known archeologist believed the Amazon didn't have many inhabitants?",
+   "value": "idea",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many inhabitants did Betty Meggers believe could occupy each square kilometre of the Amazon?",
+   "value": "0.2 inhabitants",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "In what book did Betty Meggers describe the idea of the Amazon being sparsely populated?",
+   "value": "her book",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which archaeologist proposed the idea that the Amazon rainforest couldn't sustain large populations? ",
+   "value": "the amazon",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which book discussed the theory about low populations in the Amazon rainforest?",
+   "value": "large population",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the theorized maximum population density per square kilometre for the Amazon rainforest?",
+   "value": "inhabitants per",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715
+  },
+  {
+   "question": "In 1500 AD how many people were believed to have lived in the Amazon region?",
+   "value": "the amazon",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In the 1980s what was the population of the amazon region?",
+   "value": "the amazon",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "This causes the rock unit as a whole to become longer and thinner. ",
+   "value": "a whole to",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Stretched rocks that pinch into lenses are known by what word? ",
+   "value": "after the french word",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where can the entire sedimentary sequence of the Grand Canyon be seen in less than the length of a meter?",
+   "value": "length",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Rocks that are a depth where they are ductilely stretched are also often what?",
+   "value": "metamorphose",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What causes rock extension?",
+   "value": "Extension",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where are Jersey and Guernsey",
+   "value": "systems of jersey",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many customaries does Norman customary law have?",
+   "value": "two judges",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Trotsky thought what was needed for a true Russian revolution.",
+   "value": "the revolution",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Who wrote that imperialism is the highest stage of capitalism?",
+   "value": "lenin",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Who argued that the USSR had itself become an imperialist power?",
+   "value": "nation",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the leader of Russia in the 1960's?",
+   "value": "speech on the un conference in 1960",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What policy did Stalin implement shortly after Lenin's Death?",
+   "value": "Joseph Stalin",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country was thinking about going to war to forcibly take Middle Eastern oil fields?",
+   "value": "Schlesinger",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country was worried that the US would invade the Middle East?",
+   "value": "seize middle",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How long would the invasion of the Middle East have to last in order to develop renewable resources?",
+   "value": "10 years as the west",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Who would the occupation alienate?",
+   "value": "american occupation",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How long has the African Great Lakes region been inhabited?",
+   "value": "2010 adoption",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Bantu expansion reach the area from West-Central Africa?",
+   "value": "the first millennium",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "Where is 97% of the population located?",
+   "value": "nation's residents",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the exploration of the interior begin?",
+   "value": "1920 gave way",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did Kenya obtain independence?",
+   "value": "1963",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "In what type of work was Luther prolific?",
+   "value": "is our god",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What art forms did Luther use to connect his hymns?",
+   "value": "above to",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther use to celebrate worship?",
+   "value": "music",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther use as accompaniment to his hymns?",
+   "value": "above to",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What instrument became a national instrument in Germany?",
+   "value": "waldzither",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Which three famous British potters are represented the the V&A ceramics collection?",
+   "value": "the collection",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "From which countries were the V&A's collection of Delftware produced?",
+   "value": "includes",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are the largest objects in the V&A ceramics and glass collection?",
+   "value": "the collection",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The largest objects in the V&A ceramics and glass collection were produced during which time period?",
+   "value": "the collection",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The largest objects in the V&A ceramics and glass collection were produced in which countries?",
+   "value": "the collection",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the NFL Commissioner in early 2012?",
+   "value": "goodell",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Which Super Bowl did Roger Goodell speak about?",
+   "value": "50th super",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "In what year did Roger Goodell call Super Bowl 50 'an important game for us as a league'?",
+   "value": "early 2012",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Who is the Commissioner of the National Football League?",
+   "value": "goodell",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "When did he make the quoted remarks about Super Bowl 50?",
+   "value": "early 2012",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Who was the commissioner of the NFL in 2012? ",
+   "value": "goodell",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Who if the commissioner of the NFL?",
+   "value": "nfl commissioner roger goodell stated",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715
+  },
+  {
+   "question": "Who is the commissioner of the NFL?",
+   "value": "goodell",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "In early 2012, Goodell said that Super Bowl 50 would be what?",
+   "value": "Nfl Commissioner Roger Goodell",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What one word did the NFL commissioner use to describe what Super Bowl 50 was intended to be?",
+   "value": "50th super",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What year did Roger Goodell announce that Super Bowl 50 would be \"important\"?",
+   "value": "early 2012",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Where do the branches Waal and Nederrijn-Lek discharge to?",
+   "value": "North Sea",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What do the Waal and the Nederrijn-Lek discharge throguh?",
+   "value": "branches waal",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Ijssel branch flow?",
+   "value": "enters the ijsselmeer",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What did the Zuider Zee brackish lagoon change into?",
+   "value": "the zuider",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many branches does the Rhine branch into?",
+   "value": "9 of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is an annual two-day multicultural event held in Newcastle in late August?",
+   "value": "an annual",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where will the 2009 International Arts Fair be held?",
+   "value": "annual international",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What festival is held in October in Newcastle?",
+   "value": "august",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What cultural festival is the SAMA festival?",
+   "value": "public",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who holds an annual International Arts Fair in Newcastle?",
+   "value": "newcastlegateshead",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "How many interactions are all of the universal forces based on?",
+   "value": "four fundamental interactions",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "What nuclear forces only act at short distances?",
+   "value": "nuclear and forces",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715
+  },
+  {
+   "question": "What force acts between electric charges?",
+   "value": "electromagnetic",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What do gravitational forces act between?",
+   "value": "masses",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What prohibits atoms from passing through each other?",
+   "value": "example",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What countries are the Doctor Who DVDs available to purchase?",
+   "value": "kingdom",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.25
+  },
+  {
+   "question": "What shows were released on Laserdisc?",
+   "value": "Vcd",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the only episode released on VCD?",
+   "value": "Doctor",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What Doctor Who story from 1970 is available on Blu-ray?",
+   "value": "Dvd",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What series years are available on Blu-ray?",
+   "value": "Dvd",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is a main advantage of the Rankine cycle?",
+   "value": "the rankine",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "During the compression stage of the Rankine cycle, what state is the working fluid in?",
+   "value": "that during",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much turbine power is consumed by the pump while the work fluid is condensed?",
+   "value": "consumes only 1 to",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715
+  },
+  {
+   "question": "What is the approximate turbine entry temperature of a gas turbine?",
+   "value": "temperatures",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What article of the Grundgesetz grants the right to make private schools?",
+   "value": "state of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The prospect of what event compelled the protection of German private schools?",
+   "value": "similar event",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What percentage of German students attended private schools in 2008?",
+   "value": "such schools",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the percentage of Germans attending private high schools in 2008?",
+   "value": "percent of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In 1992, what percentage of East German students attended private schools?",
+   "value": "between 1992",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Tesla write?",
+   "value": "number",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.33333333333333337
+  },
+  {
+   "question": "Who published Tesla's writings?",
+   "value": "tesla wrote",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who edited Tesla's autobiography?",
+   "value": "nikola tesla",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are environmentalists concerned about losing in the Amazon forest?",
+   "value": "the forest",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The loss of biodiversity may be the result of what, according to environmentalists?",
+   "value": "about loss",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are environmentalists concerned about having released from the Amazon region?",
+   "value": "result from",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What amount of the worlds carbon is stored in the Amazon forest?",
+   "value": "the carbon",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.4
+  },
+  {
+   "question": "How many metric tons of carbon are believed to be stored in the Amazon forest?",
+   "value": "1.1 1011 metric",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.7499999999999999
+  },
+  {
+   "question": "When was the ability to use radioactive isotopes to date rock formations developed?",
+   "value": "datable material converting old relative ages",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of correlation was used previously to help date rock formations?",
+   "value": "sections of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "It is now possible to convert old relative ages into what type of ages using isotopic dating?",
+   "value": "absolute ages",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Previous to isotopic dating sections of rocks had to be dated using fossils and stratigraphic correlation relative to what? ",
+   "value": "rock relative",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When dating rocks, what is the absolute isotopic date applied to?",
+   "value": "ages to",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Venetians take total control of Cyprus?",
+   "value": "1489 venetians",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What group bought Cyprus after the Norman conquest?",
+   "value": "Knights Templar and It",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Where were the Germanic tribes originally located?",
+   "value": "europe in the middle period",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.25
+  },
+  {
+   "question": "What was the only region in Europe not conquered by the Germanic tribes?",
+   "value": "northern europe",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Germanic tribes claim territory in north and west Europe?",
+   "value": "1000 ce",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "By when did the Germanic tribes conquer the Celtic peoples?",
+   "value": "by 1000 ce",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Germany referred to which area more so than an actual country?",
+   "value": "amorphous area",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715
+  },
+  {
+   "question": "How much did Saudi Arabia spend on spreading Wahhabism?",
+   "value": "100 billion",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "Which group benefited from the funds distributed by the religious charity, al-Haramain Foundation?",
+   "value": "throughout",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Some of the income went to the purchase of arms which exacerbated political tension especially in which area?",
+   "value": "exacerbated",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is one of the reason that underdeveloped nations received aid from the oil income?",
+   "value": "other nations",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is a fundamentalist interpretation of Islam called?",
+   "value": "its fundamentalist",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Kenya's literacy rate?",
+   "value": "the kenya",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Preschool targest what age children?",
+   "value": "Preschool",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is preschool required for?",
+   "value": "integral component",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does the KCPE determine?",
+   "value": "to",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.19999999999999998
+  },
+  {
+   "question": "What is the exam at the end of Form Four?",
+   "value": "a national examination at the end of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.20000000000000004
+  },
+  {
+   "question": "How do some scholars view the Nazi use of Luther's work?",
+   "value": "of his work",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Martin Brecht call Luther's stand on the Jews?",
+   "value": "a world of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did this agitation provide later generations material for?",
+   "value": "of anti-semitism and thus provided",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.25
+  },
+  {
+   "question": "When was Luther's writings about the Jews ignored, according to Johannes Wallmann?",
+   "value": "anachronistic",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Roland Bainton say about Luther's position on Jews?",
+   "value": "that luther",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Approximately how many works of art are included in the Far Eastern collections?",
+   "value": "the countries of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which countries are represented in the Far Eastern collections?",
+   "value": "art from the countries",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the gallery devoted to Chinese art?",
+   "value": "bc to",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In which year did the gallery devoted to Chinese art open?",
+   "value": "v 16",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Most of the Chinese works of art in the Far Eastern collections date from which two dynasties?",
+   "value": "qing",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "What was Peyton Manning's passer rating for the season?",
+   "value": "throwing for",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many picks did Peyton Manning throw in the season?",
+   "value": "career-low 67.9 passer rating",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who registered the most receptions on the Broncos?",
+   "value": "Owen Daniels",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who had the most rushing yards on the Broncos?",
+   "value": "106 yards",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many touchdowns did Brock Osweiler throw in the season?",
+   "value": "of 86.4",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the passer rating for Peyton Manning that he finished out with for the season? ",
+   "value": "career-low 67.9 passer",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "How may yards did Peyton Manning throw?",
+   "value": "249 yards",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the number of 17 interceptions that Peyton Manning had by end of the year?",
+   "value": "finished the year",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who had the most receptions out of all players for the year?",
+   "value": "tight end owen",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What position does Demaryius Thomas play?",
+   "value": "yards and six scores",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Manning's passer rating at the end of the season?",
+   "value": "a career-low 67.9 passer",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "How many times was Manning intercepted during the 2015 season?",
+   "value": "a career-low 67.9 passer rating",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who led the Broncos with 105 receptions?",
+   "value": "emmanuel sanders caught",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many touchdowns did Ronnie Hillman make?",
+   "value": "720",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Manning's passer rating for the 2015 season?",
+   "value": "throwing for",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many interceptions did manning have in 2015?",
+   "value": "17 interceptions",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What Denver player caught the ball 76 times in the 2015 season?",
+   "value": "six",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the Broncos' leading rusher for the 2015 season?",
+   "value": "anderson was the team",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "What was Ronnie Hillman's average yards per carry in 2015?",
+   "value": "720 yards",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What flood impacted the Meuse?",
+   "value": "st elizabeth flood",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What year did the flood that impacted the Meuse take place?",
+   "value": "1421",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Where did the Meuse flow before the flood? ",
+   "value": "North Sea",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "When did the Meuse and Waal merge?",
+   "value": "1421",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "What did the Merwede-Oude Maas form with Waal and Lek?",
+   "value": "estuary with",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "Who did the North declare for during the English civil war?",
+   "value": "the english",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was Cromwell's allies?",
+   "value": "Scots",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What was roaring as Newcastle was stormed?",
+   "value": "was eventually stormed",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does Fortiter Defendit Triumphans mean?",
+   "value": "bestowed the motto",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was imprisoned in Newcastle by the Scots in 1646 through 1647?",
+   "value": "the scots",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was dificult to reconcile the photoelectric effect and the missing ultraviolet catastrophe?",
+   "value": "the ultraviolet",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was used to create a new electromagnetic theory to reconcile the troubles with electromagnetic theory as it used to stand?",
+   "value": "a new",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did electromagnetic theory  finally lead to?",
+   "value": "describes all electromagnetic",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are the wave-particles called that mediate all electromagnetic phenomena?",
+   "value": "phenomena as being mediated",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is QED short for?",
+   "value": "electromagnetism including",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who is the producer of Doctor Who?",
+   "value": "accompanied by",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What year did Doctor Who first show on TV?",
+   "value": "1963 bbc",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What is Doctor Who's space ship called?",
+   "value": "time-travelling space",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does the outside of the Tardis resemble?",
+   "value": "his tardis",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type/genre of TV show is Doctor Who?",
+   "value": "british science-fiction television programme produced",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.33333333333333337
+  },
+  {
+   "question": "What is another term for rotors?",
+   "value": "one more rotors",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In a steam turbine, what are rotors mounted on?",
+   "value": "drive",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What is another way of referring to stators?",
+   "value": "consists of",
+   "status": "tentative",
+   "route": "frontier:lexical_alignment",
+   "missing": [
+    "lexical alignment"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  }
+ ]
+}

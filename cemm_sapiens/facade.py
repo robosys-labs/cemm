@@ -147,6 +147,7 @@ class Sapiens(LegacyTraining):
     def _unified_situation(self):
         if self._unified_view is None:
             self._unified_view=Situation((),self.beam,self.language,frontier=True)
+            self._unified_view._unified=True
         return self._unified_view
 
     def _unified_ingest(self,story):

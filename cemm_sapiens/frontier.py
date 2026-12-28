@@ -111,6 +111,10 @@ def _scalar_id(view, amount_surface, language):
     return None
 
 
+class _SkipLexical(Exception):
+    pass
+
+
 def _operator_names(view, op_name, limit, extra=()):
     """Operator candidate list from the operator itself and curriculum groups.
 
@@ -142,9 +146,69 @@ def _operator_names(view, op_name, limit, extra=()):
                         eqs.add(str(cand))
             except Exception:
                 pass
-    # (Morphological neighbour expansion was tried and reverted: it pollutes
-    # soft operator lists with unattested stems. Learned operator posteriors
-    # above are the principled bridge for surface handles.)
+    # LexicalSpace sense factors (Step 6): graded distributional posteriors
+    # from the language's own lexical space, plus kernel-attested operators
+    # whose posteriors point back to the queried operator. Soft-only bridges;
+    # never hard aliases. (Morphological neighbour expansion was tried and
+    # reverted: it pollutes soft lists with unattested stems.)
+    ordered_extra = []
+    try:
+        # Lexical bridging is opt-in via unified views: on the default frontier
+        # path its diffuse posteriors measurably demote correct explanations.
+        if not getattr(view, '_unified', False):
+            raise _SkipLexical
+        language = getattr(view, 'language', None)
+        _priors = getattr(language, 'lexical_operator_priors', None)
+        if _priors is not None:
+            for base in (text, root):
+                try:
+                    _post = _priors([str(base)], limit=12, min_similarity=0.15, floor_mass=0.25) or {}
+                except TypeError:
+                    _post = _priors([str(base)]) or {}
+                for _form, _cands in _post.items():
+                    for _cand, _mass in (_cands or ()):
+                        if _cand and str(_cand) not in ordered_extra:
+                            ordered_extra.append(str(_cand))
+            if kernel is not None:
+                _ops = tuple(sorted({str(e.operator) for e in getattr(kernel, 'events', ())}
+                                    | {str(f.predicate) for f in getattr(kernel, 'frames', {}).values()}))
+                _cache = getattr(language, '_lex_bridge_cache', None)
+                if _cache is None:
+                    _cache = {}
+                    try:
+                        language._lex_bridge_cache = _cache
+                    except Exception:
+                        _cache = None
+                _key = (root, _ops)
+                _hit = _cache.get(_key) if _cache is not None else None
+                if _hit is None:
+                    _hit = []
+                    if _ops:
+                        try:
+                            _all = _priors(list(_ops), limit=12, min_similarity=0.15, floor_mass=0.25) or {}
+                        except TypeError:
+                            _all = {}
+                        for _kop, _cands in _all.items():
+                            if any(str(c) == root for c, _m in (_cands or ())):
+                                _hit.append(str(_kop))
+                    if _cache is not None:
+                        _cache[_key] = tuple(_hit)
+                for _kop in _hit:
+                    if _kop not in ordered_extra:
+                        ordered_extra.append(_kop)
+    except Exception:
+        ordered_extra = []
+    for _cand in ordered_extra:
+        if _cand and _cand not in names and '::' not in _cand:
+            names.append(f'{ctx}::{_cand}' if ctx else _cand)
+    for eq in sorted(eqs):
+        if not eq or (ctx and '::' in eq):
+            continue
+        full = f'{ctx}::{eq}' if ctx else eq
+        if full not in names:
+            names.append(full)
+    cap = max(1, int(limit or 1))
+    return ','.join(names[:cap])
     for name in extra:
         eqs.add(str(name))
     for eq in sorted(eqs):

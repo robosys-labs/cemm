@@ -1,0 +1,3709 @@
+{
+ "summary": {
+  "suite": "dev",
+  "channel": "graded",
+  "n": 300,
+  "em": 0.0567,
+  "f1": 0.0983,
+  "supported_count": 11,
+  "supported_em": 3.0,
+  "read_errors": 0,
+  "by_origin": {
+   "structural_or_certified": {
+    "count": 300,
+    "f1": 0.0983
+   }
+  },
+  "guard": "forbid_u5_weights",
+  "language_path": "C:\\Users\\Son\\AppData\\Local\\Temp\\opencode\\lexical_language_v1.json",
+  "config_path": null,
+  "seconds": 97.21
+ },
+ "rows": [
+  {
+   "question": "What do closed rivers serve as after they close?",
+   "value": "rivers",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What changed the Rhine's Delta?",
+   "value": "construction",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.4
+  },
+  {
+   "question": "What is the term for closing off rivers that are no longer connected?",
+   "value": "rivers",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the construction that changed the Rhine's Delta?",
+   "value": "second half",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715
+  },
+  {
+   "question": "What is the average age of people who live in Newcastle?",
+   "value": "chinese and jewish and eastern european and polish and czech roma and populations",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Scottish or Irish describe the type of what people in Newcastle have?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of surnames is their a strong presence of?",
+   "value": "in",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the smallest number of Bolivians it's estimated live in Newcastle?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What percentage of Newcastle's population is it believed the Bolivians account for?",
+   "value": "chinese and jewish and eastern european and polish and czech roma and populations",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When forces are from the presence of differnet objects, what law gives symmetry?",
+   "value": "1",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "owner",
+    "origin"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What law staes that forces are interactions between bodies?",
+   "value": "bodies",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of force does not exist under Newton's third law?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the equality of forces between two objects exerting force on each other??",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the most frequent musical contributor to Doctor Who in the first 15 years of the show?",
+   "value": "1964 Dudley Simpson",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "to",
+    "location",
+    "amount"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "What was the episode name of Simpson's first Doctor Who score?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what decades was Dudley Simpson most active in contributing to Doctor Who?",
+   "value": "known",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the last Doctor Who episode that Dudley Simpson wrote music for?",
+   "value": "adventures",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what episode did Dudley Simpson play a music conductor?",
+   "value": "music",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The frequent availability of what substance allowed land-based steam engines to exhaust a great deal of steam?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "People of what nationality invented the steam turbine?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was an example of a type of warship that required high speed?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Other than warships, what ships typically required high speeds?",
+   "value": "superseded",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what year was HMS Dreadnought launched?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Along with non-governmental and nonstate schools, what is another name for private schools?",
+   "value": "non-governmental",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "descriptor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Along with sport and art, what is a type of talent scholarship?",
+   "value": "able",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "descriptor",
+    "possessor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Rather than taxation, what are private schools largely funded by?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What right do private schools have that public schools don't?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What modern-day country was Tesla born in?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the occupation of Tesla's father?",
+   "value": "10 Tesla's Mother",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "possessor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was special about Tesla's memory?",
+   "value": "tesla's progenitors",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did Tesla credit for his abilities?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Tesla's fathers occupation?",
+   "value": "serbian orthodox priest",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What was Tesla's father's name?",
+   "value": "10 Tesla's Mother",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Tesla's mother's name?",
+   "value": "orthodox priest",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What were Tesla's mother's special abilities?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did Tesla believe his talents came from?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does LGM stands for?",
+   "value": "than",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the analysis from the sediment deposits indicate? ",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are some of scientists arguments? ",
+   "value": "debate",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How has this debate been proven?",
+   "value": "scientists",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How are the explanations supported?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "There have been major changes in Amazon rainforest vegetation over the last how many years?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What caused changes in the Amazon rainforest vegetation?",
+   "value": "debate",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What has been analyzed to compare Amazon rainfall in the past and present?",
+   "value": "south and east",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What has the lower rainfall in the Amazon during the LGM been attributed to?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Many changes in the vegetation of the amazon rainforest took place since the  Last Glacial Maximum, which was how many years ago?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Analysis of what kind of deposits from the Amazon Fan indicates a change in rainfall in the Amazon basin?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Changes in rainfall reduced what kind of vegetation cover in the Amazon basin?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Scientists disagree with how the Amazon rainforest changed over time with some arguing that it was reduced to isolated refugia seperated by what?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why is it difficult to resolve disagreements about the changes in the Amazon rainforest?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The Hawaiian Islands are made up almost entirely of what?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the oldest known rock in the world?",
+   "value": "oldest",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of rock is found at the Grand Canyon?",
+   "value": "sequences and sedimentary",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "The rocks at the Grand Canyon have been in place since when?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where is the oldest known rock in the world located?",
+   "value": "visible example",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of needlework was used in the creation of the Bayeux Tapestry?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Norman art's most well known piece?",
+   "value": "famous",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who commissioned the Tapestry?",
+   "value": "famous",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did the United States plan to subdue imperialistic tendencies? ",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of Theodore Roosevelt’s policy of imperialism?",
+   "value": "Smedley Butler",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "possessor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What caused the US public to condemn the occupation of the philippines?",
+   "value": "war",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "owner"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Which country besides the Cuba did the United states try to annex in 1898?",
+   "value": "theodore roosevelt's interventionism",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor",
+    "to",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Smedley Butler call US foreign Policy?",
+   "value": "hints",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which sized cars were the least demanded cars in the crisis?",
+   "value": "Engines",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country's cars became more highly sought after as they were more fuel efficient?",
+   "value": "japanese imports",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "attribute"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What type of engines does the American car typically have?",
+   "value": "six cylinder",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Which country's imports became the de facto mass market leaders?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many Kenyans are non-religious?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What percent of the Muslim population lives in Kenya's Coastal Region?",
+   "value": "Sixty percent",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What religion is the western region mostly?",
+   "value": "Christian",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "How much of the population is Hindu?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What had Luther's community done to Jews years earlier?",
+   "value": "Luther",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did Luther write about, but seldom met?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther's area and tradition believe Jews to be guilty of?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Jews refuse to accept that caused Luther to call them blasphemers and liars?",
+   "value": "kindness",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther try to do for the Jews?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In which year did the V&A's Word and Image Department began a large scale digitization project?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the digitization project called?",
+   "value": "project",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "The title of the digitization project was a reference to which artist?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Approximately how many images were digitized during the first year of the digitization project?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the second phase of the digitization project?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the program that provides contracting work to local companies?",
+   "value": "opportunities",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much money has been raised by the host committee?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What health company was a Super Bowl sponsor?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What clothing company was a Super Bowl sponsor?",
+   "value": "committee",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What petroleum company was a Super Bowl sponsor?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which committee made an effort to invite companies owned by people, who are transgender or gay, to take part in contract business associated with Super Bowl 50.",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much money did the committee raise?",
+   "value": "40",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "How did the committee raise the money?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the Super Bowl program called that gives local companies business opportunities for the Super Bowl?",
+   "value": "transgender-owned",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the service that gets local businesses contract chances with the Super Bowl?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "According to the text, how much money did the Host Committee raise?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the conventional method to measure the Rhine? ",
+   "value": "7 note",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the scale to measure the Rhine introduced? ",
+   "value": "measured",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine river's measurement begin?",
+   "value": "Rhine-kilometers",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine river's measurement end?",
+   "value": "Rhine-kilometers",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What has shortened the Rhine river? ",
+   "value": "Length",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the conventional measurement of the Rhine? ",
+   "value": "7 note",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "possessor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the measurement of the Rhine introduced? ",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine begin? ",
+   "value": "Rhine-kilometers",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why has the Rhine been shortened?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine end?",
+   "value": "1036.20 km Hoek Van and Holland and Km",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5454545454545454
+  },
+  {
+   "question": "What proportion did detached homes rise in 2010?",
+   "value": "proportion",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the proportion of shared and converted houses in 2011 put this dwelling type in the color-coded brackets?",
+   "value": "houses",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of markets is the dwelling type below?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Harrogate market is in the local what?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What market other than Harrogate, Cheltenham, Bath, inner London, Hastings and Brighton is overinflated?",
+   "value": "proportion",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What can be used to model tension forces?",
+   "value": "movable",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What do you use to let idea strings switch direction?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what way do idea strings transmit tesion forces?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the final effect of adding more and more idea strings to a load?",
+   "value": "same string multiple times",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What can increase the tension force on a load?",
+   "value": "modeled",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "particle"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who played Doctor Who on stage in the 70's?",
+   "value": "better",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of the Doctor Who play from the 1980's?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What Doctor Who was written without Doctor Who in it?",
+   "value": "better",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "phase",
+    "relation",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of the play performed in the 1970's?",
+   "value": "play",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "phase",
+    "item",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which actor was a replacement for Doctor Who due to the illness of the main actor?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the first true engine that was commercially successful?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the inventor of the atmospheric engine?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "About what year was the atmospheric engine invented?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was invented by Savery?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who conceptualized the piston?",
+   "value": "machine",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is a term for schools that receive government assistance?",
+   "value": "education",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How are 'un-aided' schools different from 'aided' schools?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where is Galaxy Public School located?",
+   "value": "Kathmandu",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "In Nepalese private schools, what is the primary language of instruction?",
+   "value": "city",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "possessor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In addition to English, what language is also often taught in Nepalese private schools?",
+   "value": "english and compulsory and subject and nepali",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.25
+  },
+  {
+   "question": "Where did Tesla work in 1888?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Tesla work on in 1888?",
+   "value": "Pittsburgh",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What cycle AC current system did Tesla propose?",
+   "value": "Pittsburgh",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What motor did they end up using instead of the one Tesla wanted? ",
+   "value": "dc traction",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "descriptor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "What was Tesla's AC system used for in Pittsburgh?",
+   "value": "Tesla",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What ended up being used for the streetcars in the place of Tesla's system?",
+   "value": "power city's streetcars",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "location",
+    "possessor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the book written by Archeologist Betty Meggers?",
+   "value": "less",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the maximum square miles did Betty Meggers claim that can be sustained in the rainforest? ",
+   "value": "impossible",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What would be needed to host a larger population?",
+   "value": "population",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which findings suggested that the region was densely populated? ",
+   "value": "findings",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many people may have lived in the Amazon region during AD 1500?",
+   "value": "5000000",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What feature of the Amazon made people believe it couldn't have many inhabitants?",
+   "value": "Archeologist Betty Meggers",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What well-known archeologist believed the Amazon didn't have many inhabitants?",
+   "value": "Archeologist Betty Meggers",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "How many inhabitants did Betty Meggers believe could occupy each square kilometre of the Amazon?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what book did Betty Meggers describe the idea of the Amazon being sparsely populated?",
+   "value": "Book",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "possessor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which archaeologist proposed the idea that the Amazon rainforest couldn't sustain large populations? ",
+   "value": "thought amazon rainforest was only ever sparsely populated",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "item_attribute"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which book discussed the theory about low populations in the Amazon rainforest?",
+   "value": "Archeologist Betty Meggers",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the theorized maximum population density per square kilometre for the Amazon rainforest?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In 1500 AD how many people were believed to have lived in the Amazon region?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In the 1980s what was the population of the amazon region?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "This causes the rock unit as a whole to become longer and thinner. ",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Stretched rocks that pinch into lenses are known by what word? ",
+   "value": "Thrust Belt",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor",
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where can the entire sedimentary sequence of the Grand Canyon be seen in less than the length of a meter?",
+   "value": "length",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Rocks that are a depth where they are ductilely stretched are also often what?",
+   "value": "rocks pinch",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What causes rock extension?",
+   "value": "Extension",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where are Jersey and Guernsey",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many customaries does Norman customary law have?",
+   "value": "très ancien coutumier very ancient customary authored",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Trotsky thought what was needed for a true Russian revolution.",
+   "value": "americans of client state",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who wrote that imperialism is the highest stage of capitalism?",
+   "value": "scholars",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who argued that the USSR had itself become an imperialist power?",
+   "value": "nation",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the leader of Russia in the 1960's?",
+   "value": "nation",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "owner",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What policy did Stalin implement shortly after Lenin's Death?",
+   "value": "matter",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country was thinking about going to war to forcibly take Middle Eastern oil fields?",
+   "value": "Schlesinger",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country was worried that the US would invade the Middle East?",
+   "value": "British Prime Minister Edward Heath",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to",
+    "item"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "How long would the invasion of the Middle East have to last in order to develop renewable resources?",
+   "value": "2004",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who would the occupation alienate?",
+   "value": "occupation",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How long has the African Great Lakes region been inhabited?",
+   "value": "47",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Bantu expansion reach the area from West-Central Africa?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where is 97% of the population located?",
+   "value": "nation's residents",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the exploration of the interior begin?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did Kenya obtain independence?",
+   "value": "1963",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "In what type of work was Luther prolific?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What art forms did Luther use to connect his hymns?",
+   "value": "lute",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther use to celebrate worship?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther use as accompaniment to his hymns?",
+   "value": "prolific hymn-writer authoring hymns",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What instrument became a national instrument in Germany?",
+   "value": "waldzither",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Which three famous British potters are represented the the V&A ceramics collection?",
+   "value": "collection",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "From which countries were the V&A's collection of Delftware produced?",
+   "value": "unrivalled",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are the largest objects in the V&A ceramics and glass collection?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The largest objects in the V&A ceramics and glass collection were produced during which time period?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The largest objects in the V&A ceramics and glass collection were produced in which countries?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the NFL Commissioner in early 2012?",
+   "value": "league",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "location",
+    "location_attribute"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which Super Bowl did Roger Goodell speak about?",
+   "value": "make",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what year did Roger Goodell call Super Bowl 50 'an important game for us as a league'?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who is the Commissioner of the National Football League?",
+   "value": "league",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "owner"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did he make the quoted remarks about Super Bowl 50?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the commissioner of the NFL in 2012? ",
+   "value": "league",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "owner",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who if the commissioner of the NFL?",
+   "value": "league",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "phase",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who is the commissioner of the NFL?",
+   "value": "league",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "owner"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In early 2012, Goodell said that Super Bowl 50 would be what?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What one word did the NFL commissioner use to describe what Super Bowl 50 was intended to be?",
+   "value": "important game",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What year did Roger Goodell announce that Super Bowl 50 would be \"important\"?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where do the branches Waal and Nederrijn-Lek discharge to?",
+   "value": "North Sea",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What do the Waal and the Nederrijn-Lek discharge throguh?",
+   "value": "discharge",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Ijssel branch flow?",
+   "value": "North Sea",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the Zuider Zee brackish lagoon change into?",
+   "value": "North Sea",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor",
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many branches does the Rhine branch into?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is an annual two-day multicultural event held in Newcastle in late August?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where will the 2009 International Arts Fair be held?",
+   "value": "august bank holiday weekend",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "amount"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What festival is held in October in Newcastle?",
+   "value": "Festival",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "What cultural festival is the SAMA festival?",
+   "value": "public",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who holds an annual International Arts Fair in Newcastle?",
+   "value": "Newcastlegateshead",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "relation",
+    "location"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "How many interactions are all of the universal forces based on?",
+   "value": "4",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "owner"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What nuclear forces only act at short distances?",
+   "value": "nuclear and forces",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715
+  },
+  {
+   "question": "What force acts between electric charges?",
+   "value": "electromagnetic",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What do gravitational forces act between?",
+   "value": "masses",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What prohibits atoms from passing through each other?",
+   "value": "example",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What countries are the Doctor Who DVDs available to purchase?",
+   "value": "2005 series",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What shows were released on Laserdisc?",
+   "value": "Vcd",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the only episode released on VCD?",
+   "value": "Doctor",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What Doctor Who story from 1970 is available on Blu-ray?",
+   "value": "Dvd",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What series years are available on Blu-ray?",
+   "value": "Dvd",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is a main advantage of the Rankine cycle?",
+   "value": "benefit",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "possessor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "During the compression stage of the Rankine cycle, what state is the working fluid in?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much turbine power is consumed by the pump while the work fluid is condensed?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the approximate turbine entry temperature of a gas turbine?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What article of the Grundgesetz grants the right to make private schools?",
+   "value": "It",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "purpose",
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The prospect of what event compelled the protection of German private schools?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What percentage of German students attended private schools in 2008?",
+   "value": "protection",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the percentage of Germans attending private high schools in 2008?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In 1992, what percentage of East German students attended private schools?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Tesla write?",
+   "value": "number",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.33333333333333337
+  },
+  {
+   "question": "Who published Tesla's writings?",
+   "value": "magazines",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "Who edited Tesla's autobiography?",
+   "value": "Fantastic Inventions",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are environmentalists concerned about losing in the Amazon forest?",
+   "value": "loss",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "The loss of biodiversity may be the result of what, according to environmentalists?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are environmentalists concerned about having released from the Amazon region?",
+   "value": "loss",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What amount of the worlds carbon is stored in the Amazon forest?",
+   "value": "amazonian evergreen forests",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many metric tons of carbon are believed to be stored in the Amazon forest?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the ability to use radioactive isotopes to date rock formations developed?",
+   "value": "datable material converting old relative ages",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of correlation was used previously to help date rock formations?",
+   "value": "datable material converting old relative ages",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "It is now possible to convert old relative ages into what type of ages using isotopic dating?",
+   "value": "sequences",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "target",
+    "operator",
+    "actor",
+    "instrument"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Previous to isotopic dating sections of rocks had to be dated using fossils and stratigraphic correlation relative to what? ",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When dating rocks, what is the absolute isotopic date applied to?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Venetians take total control of Cyprus?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What group bought Cyprus after the Norman conquest?",
+   "value": "Knights Templar and It",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Where were the Germanic tribes originally located?",
+   "value": "Original",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the only region in Europe not conquered by the Germanic tribes?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Germanic tribes claim territory in north and west Europe?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "By when did the Germanic tribes conquer the Celtic peoples?",
+   "value": "1000",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Germany referred to which area more so than an actual country?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much did Saudi Arabia spend on spreading Wahhabism?",
+   "value": "100",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "Which group benefited from the funds distributed by the religious charity, al-Haramain Foundation?",
+   "value": "religious",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Some of the income went to the purchase of arms which exacerbated political tension especially in which area?",
+   "value": "exacerbated",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is one of the reason that underdeveloped nations received aid from the oil income?",
+   "value": "caught",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "origin",
+    "owner"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.11764705882352941
+  },
+  {
+   "question": "What is a fundamentalist interpretation of Islam called?",
+   "value": "caught",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "owner"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Kenya's literacy rate?",
+   "value": "proceed",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Preschool targest what age children?",
+   "value": "Preschool",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is preschool required for?",
+   "value": "integral component",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does the KCPE determine?",
+   "value": "examination",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the exam at the end of Form Four?",
+   "value": "proceed",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How do some scholars view the Nazi use of Luther's work?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Martin Brecht call Luther's stand on the Jews?",
+   "value": "written",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did this agitation provide later generations material for?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was Luther's writings about the Jews ignored, according to Johannes Wallmann?",
+   "value": "anachronistic",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Roland Bainton say about Luther's position on Jews?",
+   "value": "one wish church historian and luther biographer and wrote",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location",
+    "relation"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.13333333333333333
+  },
+  {
+   "question": "Approximately how many works of art are included in the Far Eastern collections?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which countries are represented in the Far Eastern collections?",
+   "value": "unique",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the gallery devoted to Chinese art?",
+   "value": "opened",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In which year did the gallery devoted to Chinese art open?",
+   "value": "1991",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Most of the Chinese works of art in the Far Eastern collections date from which two dynasties?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Peyton Manning's passer rating for the season?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many picks did Peyton Manning throw in the season?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who registered the most receptions on the Broncos?",
+   "value": "Demaryius Thomas",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "relation",
+    "location",
+    "operator"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Who had the most rushing yards on the Broncos?",
+   "value": "106 yards",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many touchdowns did Brock Osweiler throw in the season?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the passer rating for Peyton Manning that he finished out with for the season? ",
+   "value": "Manning",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "purpose",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How may yards did Peyton Manning throw?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the number of 17 interceptions that Peyton Manning had by end of the year?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who had the most receptions out of all players for the year?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What position does Demaryius Thomas play?",
+   "value": "receptions",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Manning's passer rating at the end of the season?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many times was Manning intercepted during the 2015 season?",
+   "value": "67.9",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who led the Broncos with 105 receptions?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many touchdowns did Ronnie Hillman make?",
+   "value": "720",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Manning's passer rating for the 2015 season?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many interceptions did manning have in 2015?",
+   "value": "355",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What Denver player caught the ball 76 times in the 2015 season?",
+   "value": "Osweiler",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "amount",
+    "item",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the Broncos' leading rusher for the 2015 season?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Ronnie Hillman's average yards per carry in 2015?",
+   "value": "average",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What flood impacted the Meuse?",
+   "value": "hard",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What year did the flood that impacted the Meuse take place?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did the Meuse flow before the flood? ",
+   "value": "North Sea",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "When did the Meuse and Waal merge?",
+   "value": "1421",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "What did the Merwede-Oude Maas form with Waal and Lek?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did the North declare for during the English civil war?",
+   "value": "King",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Who was Cromwell's allies?",
+   "value": "Scots",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What was roaring as Newcastle was stormed?",
+   "value": "sacked",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does Fortiter Defendit Triumphans mean?",
+   "value": "town",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was imprisoned in Newcastle by the Scots in 1646 through 1647?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was dificult to reconcile the photoelectric effect and the missing ultraviolet catastrophe?",
+   "value": "final modification",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was used to create a new electromagnetic theory to reconcile the troubles with electromagnetic theory as it used to stand?",
+   "value": "developed",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did electromagnetic theory  finally lead to?",
+   "value": "troublesome",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are the wave-particles called that mediate all electromagnetic phenomena?",
+   "value": "developed",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is QED short for?",
+   "value": "new theory",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who is the producer of Doctor Who?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What year did Doctor Who first show on TV?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Doctor Who's space ship called?",
+   "value": "common sight",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does the outside of the Tardis resemble?",
+   "value": "Doctor",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type/genre of TV show is Doctor Who?",
+   "value": "british science-fiction television programme produced",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.33333333333333337
+  },
+  {
+   "question": "What is another term for rotors?",
+   "value": "Turbines",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In a steam turbine, what are rotors mounted on?",
+   "value": "drive",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What is another way of referring to stators?",
+   "value": "Steam",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0
+  }
+ ]
+}

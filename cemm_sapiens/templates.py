@@ -296,6 +296,8 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
             except Exception:
                 pass
             roles = {'actor': b_id, 'result': t_id}
+            if srel.split('::')[-1] in ('color', 'attribute', 'kind'):
+                roles[srel.split('::')[-1]] = t_id
             fr = k.add_frame('become', roles, phase='actual', modality=Epistemic.REPORTED,
                              polarity=int(sign), evidence=ev, identity=next_fid())
             return {'states': tuple(created), 'frame': fr.identity}
@@ -469,6 +471,7 @@ def templates_from_claims(view, claims=None):
             if c.op == 'state' and 'relation' in roles and 'value' in roles and 'actor' in roles:
                 rel_name = str(view.display(roles['relation'])).split('::')[-1]
                 out.append(fluent(rel_name, roles['actor'], roles['value'], sign=sign))
+                out.append(frame('state', dict(roles), sign=sign))
                 continue
             if c.op == 'become' and 'result' in roles:
                 rel_name = 'color' if 'color' in roles else 'attribute' if 'attribute' in roles else None
@@ -496,6 +499,8 @@ def templates_from_claims(view, claims=None):
             if c.op == 'be' and ('color' in roles or 'attribute' in roles):
                 rel_name = 'color' if 'color' in roles else 'attribute'
                 out.append(fluent(rel_name, roles.get('actor', ''), roles[rel_name], sign=sign))
+                out.append(frame('be', dict(roles), sign=sign,
+                                 phase=(c.phase if getattr(c, 'phase', 'actual') not in ('actual', '') else '')))
                 continue
             if c.op.casefold() in result_ops and len(roles) == 1 and 'actor' in roles:
                 continue

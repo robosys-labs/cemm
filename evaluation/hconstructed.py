@@ -189,6 +189,36 @@ def main(argv=None):
         summary['fourway_holdout60'] = fourway.run_fourway('holdout', 60)['modes']
     except Exception as exc:
         summary['fourway_error'] = f'{type(exc).__name__}: {exc}'
+
+    # Unified scene diagnostic: raw passage (unified kernel) + gold template.
+    def _unified_scene(split):
+        from cemm_sapiens import templates as T
+        ok = 0
+        cases = fourway.cases(split)[:60]
+        with forbid_u5_weights():
+            for case in cases:
+                s = Sapiens(language=lang, frontier=True, unified=True, learning=False)
+                s.read(case['story'])
+                uv = s._unified_situation()
+                roles = dict(case['gold_q_ports'])
+                roles[case['wh_port']] = T.hole('h0')
+                tree = T.frame(case['gold_q_op'], roles)
+                fp, _holes = T.lower_query(uv, tree)
+                found = False
+                for row in uv.k.solve_partial(fp.plan):
+                    if row.truncated:
+                        continue
+                    if funnel.normalize(str(uv.display(row.value))) == funnel.normalize(case['expected_label']):
+                        found = True
+                        break
+                ok += 1 if found else 0
+        return {'count': ok, 'total': len(cases), 'rate': round(ok / max(1, len(cases)), 4)}
+
+    try:
+        summary['fourway_unified_scene_dev60'] = _unified_scene('dev')
+        summary['fourway_unified_scene_holdout60'] = _unified_scene('holdout')
+    except Exception as exc:
+        summary['fourway_unified_scene_error'] = f'{type(exc).__name__}: {exc}'
     payload = {'summary': summary, 'rows': rows}
     Path(args.out).write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding='utf8')
     print(json.dumps(summary, indent=1))
