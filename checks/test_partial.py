@@ -636,6 +636,31 @@ class SoftPlans(TestCase):
             v.labels.get(dict(c.roles).get('actor'), '') == 'money'
             for c in buys))
 
+    def test_quote_records_link_to_speech_parent(self):
+        # Quoted records following a speech claim link as its
+        # content children, so the quoted consideration frame is
+        # addressable through the speaker's content edge.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'A Crow, having stolen a bit of flesh, perched in a '
+            'tree, and held it in her beak. A Fox, seeing her, '
+            'longed to possess himself of the flesh. "How handsome '
+            'is the Crow," he exclaimed, "in the beauty of her '
+            'shape! Oh, if her voice were only equal to her '
+            'beauty, she would deservedly be considered the Queen '
+            'of Birds!"')
+        v = m.current
+        links = [(l.parent, l.child)
+                 for l in getattr(v.k, 'content_links', ())]
+        self.assertTrue(links)
+        preds = {(v.k._event_index.get(p.removeprefix('frame:')).operator,
+                  v.k._event_index.get(c.removeprefix('frame:')).operator)
+                 for p, c in links
+                 if v.k._event_index.get(p.removeprefix('frame:'))
+                 and v.k._event_index.get(c.removeprefix('frame:'))}
+        self.assertTrue(any(child == 'considere'
+                            for _, child in preds))
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

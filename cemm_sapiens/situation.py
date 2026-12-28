@@ -1285,6 +1285,7 @@ class Situation:
     def _read(self,records):
         scenario=''
         pending_quote=None
+        _quote_parent=None;_in_quote=False;_prev_record_key=None
         for r in records:
             semantic_nodes={}
             d=r.data
@@ -1299,6 +1300,17 @@ class Situation:
             raw=d.get('text','')
             quote_marks=(self.language.lexicon.edges.get('quotes',()) if self.language else ())
             quoted=bool(raw.lstrip()[:1] in quote_marks)
+            if quoted and not _in_quote and self.language:
+                # A quoted record following a speech/attitude claim
+                # in the immediately preceding record is that
+                # claim's content across the record boundary.
+                for _cand in reversed(self.claims):
+                    if _cand.uid.split('.')[0]!=_prev_record_key:break
+                    if (_cand.phase in ('actual','completed')
+                            and self.language.lexicon.word(_cand.op).has(
+                                'attitude','belief','report','communication',
+                                'say','goal','objective','aspectual')):
+                        _quote_parent=_cand.uid;_in_quote=True;break
             if quoted and self.last:
                 prior=self.last[-1]
                 addressee=dict(prior.roles).get('actor')
@@ -2268,6 +2280,29 @@ class Situation:
                     self.last.append(claim)
                 if self._has(op,'naming','rename') and 'item' in roles and 'actor' in roles and sign>0 and phase=='actual':
                     self.titles[roles['actor']]=roles['item']
+            if _in_quote and _quote_parent:
+                _local_parent=_quote_parent
+                for _claim in self.claims:
+                    if _claim.uid.split('.')[0]!=r.key:continue
+                    if (_claim.phase in ('actual','completed')
+                            and self.language
+                            and self.language.lexicon.word(_claim.op).has(
+                                'attitude','belief','report','communication',
+                                'say','goal','objective','aspectual')):
+                        # An in-record speech claim parents later
+                        # claims of this and following quoted records.
+                        _local_parent=_claim.uid;_quote_parent=_claim.uid
+                        continue
+                    if _claim.uid in self.frame_parents:continue
+                    self.frame_parents[_claim.uid]='frame:'+_local_parent
+                    self.content_specs.append(dict(
+                        parent=_local_parent,child=_claim.uid,
+                        owner_role='actor',mode='content',
+                        factuality='unresolved',world='',control='',
+                        temporal='',surface='',aspect=''))
+                if raw.rstrip()[-1:] in quote_marks:
+                    _in_quote=False;_quote_parent=None
+            _prev_record_key=r.key
             self._unit_speech=None
             if used_attribution:pending_quote=None
     def _relation(self,rel,ctx):
