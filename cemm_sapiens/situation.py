@@ -134,6 +134,28 @@ class Situation:
             self.guarded.add(op)
         self._read(records)
         self._finish(records)
+        if self.frontier and self.language is not None:
+            self._seed_lexical_priors()
+    def _seed_lexical_priors(self):
+        lang=self.language
+        ls=getattr(lang,'lexical_space',None)
+        if ls is None or not getattr(ls,'counts',None):
+            return
+        forms=sorted({c.op for c in self.claims if not c.context})
+        if not forms:
+            return
+        priors=lang.lexical_operator_priors(forms)
+        for form,post in priors.items():
+            existing=self.k.lexicon.get(form)
+            if not existing:
+                self.k.lexicon[form]=post
+                continue
+            merged={}
+            for name,mass in (*existing,*post):
+                merged[name]=max(merged.get(name,0.),float(mass))
+            total=sum(merged.values()) or 1.
+            self.k.lexicon[form]=tuple(sorted(
+                ((k,v/total) for k,v in merged.items()),key=lambda kv:(-kv[1],kv[0])))
     def _finish(self,records):
         discourse_joint.revisit(self)
         constraints.reconsider(self)

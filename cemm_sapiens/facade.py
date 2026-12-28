@@ -116,6 +116,9 @@ class Sapiens(LegacyTraining):
                     for r in rows:by_source.setdefault(r.source,[]).append(r.key)
                     for source,keys in by_source.items():
                         changed=self.language.observe_episode(view,keys,source,admission=admission) or changed
+                    for _rec in rows:
+                        if _rec.kind=='text':
+                            changed=self.language.learn_text(_rec.key,_rec.data.get('text','')) or changed
                 if changed:self._activate()
             self._recall=None
         except Exception:

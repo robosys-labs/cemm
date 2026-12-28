@@ -1,11 +1,11 @@
 {
- "aggregate_sha256": "fd6a754da4e89f8ad87ec9db3896845a0e804df61428108fa57329751fe29384",
- "file_count": 68,
+ "aggregate_sha256": "dd4edd0b1f99dbe127769e7e460d84a1d6a0066cd40d1e15180ab7e8f014596b",
+ "file_count": 69,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
   "_training.py": "e1c802871122ef3f9d3bfdcf9646cfc3ebc5bcbcbecabafdbd4c4a73d83031d1",
   "accounting.py": "9e855b7a920810aa758aa3d36ad954a886785453b4f8347c85635fb89e97dd5e",
-  "acquired.py": "2c11164ef7b4b63e5d7b20948c2fe0c072100d321313038e044c3715a66df0b5",
+  "acquired.py": "5323a559f7f02a7c68f9ac5880fb98c78230d1a26f99e342df5611d914c07115",
   "associations.py": "10b7e2faab7b51c698d98ca2643e5d4b9f9c8b59dc577dd7b3db4e921aeae7c4",
   "associative_memory.py": "2eecae1a2370423e6a0d586d9491f106036955294bd7613236da3e241a9f821b",
   "binding.py": "1fd240039c87fae28571f4bcfde1c74e6d45554b2a2fe97a579d0dfc9a0c008f",
@@ -25,7 +25,7 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "5a5c1b7cbc711663d99be3d628d98011ef7adaea91f8001412782a26432c0750",
+  "facade.py": "43943dcf2f2bb989f55e71634ae861abf4158ecf65bb331de734ef660e4fe6da",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
   "frontier.py": "cb71b99be318f34eb96d7c1c36bbfe26d990302cce30b80a91c9acb87a02d604",
@@ -39,6 +39,7 @@
   "language.py": "e523064c902ca7f4525baa002a3cf9952d96ff36f72130ab6f8eb30d66123bed",
   "learning.py": "e6dfea98afdc8adad201a7008db7b947fa074d0332e75affcf808930f2f993ae",
   "learning_gate.py": "f6123ff3cd0623fc7d2acb34d6bccab2848ab3314d92360fbd56260c7eff4708",
+  "lexical_space.py": "107a1443310bddeef470f96050f3ff2d0e4ca0502c07c80c92e3a86589ae6951",
   "linkage.py": "7225128443f31b0a1d9bbf16c7265e6fde7d74bfad5717301e33e265aa62e5e9",
   "logic.py": "17786501dac5c31f70a2b4c83ba8d91f3f92d0a4427441aa74fbc82a9ab1de7e",
   "meaning.py": "01921350283286db7447dd1c00ef35efc816f8f703a2151ba8c1dd504d4f40d7",
@@ -63,7 +64,7 @@
   "schema_execution.py": "e8104b2d1052ff310e8c815966b451953343af6378dda404ba3c2e787f52d839",
   "semantic_query.py": "c3f7b56e84053eb80a1bb40f626bf4c328ce4ee36471fa43dd134b61b907b700",
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
-  "situation.py": "fa31057a02c95487e45fa49d9b6090f2b74225bebd6c7e00be482c616a430418",
+  "situation.py": "00f22cc076324dec7176ad862a3806c77f4095614897c0cfa005837740c92b92",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
@@ -72,5 +73,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "M3 frontier execution (opt-in, default off): Situation retains rival readings in frontier mode without proposal-cache poisoning; symmetric frontier compiler over proposal/construction candidates plus converted legacy Compiler plans; frame-namespace soft execution already in kernel; graded comprehend() returns hypothesis candidates with open dependencies named while strict frontier decide requires full coverage, a committed non-rival frame, native proof validation and subset replay with the frontier executor, falling back to legacy routes for state/time/path topologies; ranking follows project doctrine (contradictions, satisfied, penalty, mass) with per-value dedup by max mass; gate checks 292 + tests 280 + acceptance 58 OK; SQuAD-dev graded F1 0.107 with U5 forbidden (below the 0.20 milestone gate - recorded as an honest miss, next lever is M4 lexical grounding); legacy funnel/panels unchanged by default-off design."
+ "note": "M4 lexical grounding: retractable pure-Python LexicalSpace random indexing (lemma-keyed counts, exact integer retraction, JSON-safe export/load) wired into AcquiredLanguageMemory learn_text on committed records with record-key retraction via retract/invalidate_records, canonical operator priors with per-language caching, and frontier Situation kernel seeding merged with episode posteriors; unlabeled pretraining on SQuAD train contexts only (qas never read, zero dev paragraph overlap asserted, single corpus source, 122.7MB artifact in temp with receipt); load-once shared frozen language in frontier_eval (learning=False) cuts graded dev run 419s->93s; SQuAD-dev graded F1 0.1067 unchanged vs M3 (paraphrase operators already canonicalized by curriculum paradigms; lexical priors add no measurable gain yet); gate checks 298 + tests 280 + acceptance 58 OK."
 }

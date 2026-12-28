@@ -21,6 +21,7 @@ from math import exp,fsum
 from ast import literal_eval
 
 from .construction import Lexicon, Part
+from .lexical_space import LexicalSpace
 from .memory_log import canonical_bytes
 from .scene import Scene
 from .linkage import relative_clauses
@@ -60,7 +61,7 @@ class AcquiredLanguageMemory:
                  exposures=None,operator_observations=None,
                  construction_observations=None,semantic_retractions=None,
                  semantic_rule_observations=None,schema_memory=None,
-                 encountered_forms=None):
+                 encountered_forms=None,lexical_space=None):
         if isinstance(curriculum,(str,Path)):
             path=Path(curriculum)
             blob=path.read_bytes()
@@ -89,6 +90,8 @@ class AcquiredLanguageMemory:
         self.encountered_forms={str(form):sorted({str(x) for x in ids})
                                 for form,ids in (encountered_forms or {}).items()
                                 if ids}
+        self.lexical_space=lexical_space if lexical_space is not None else LexicalSpace()
+        self._lexical_prior_cache={}
         self.operator_posteriors={}
         self.learned_effects={}
         # Bumped whenever derived language state that can change a
@@ -305,6 +308,10 @@ class AcquiredLanguageMemory:
 
     def retract(self,source):
         changed=self.lessons.pop(source,None) is not None
+        _ls=getattr(self,'lexical_space',None)
+        if _ls is not None and _ls.retract(str(source)):
+            changed=True
+            self._lexical_prior_cache.clear()
         for lesson_source,lesson in tuple(self.lessons.items()):
             if source in {str(x) for x in lesson.get('requires_sources',())}:
                 del self.lessons[lesson_source];changed=True
@@ -336,8 +343,8 @@ class AcquiredLanguageMemory:
         if changed:self._rebuild()
         return changed
 
-    def export(self):
-        return dict(revision=self.revision,base=self.base,base_source=self.base_source,
+    def export(self,include_lexical=False):
+        payload=dict(revision=self.revision,base=self.base,base_source=self.base_source,
                     lessons=self.lessons,selections=self.selections,exposures=self.exposures,
                     operator_observations=self.operator_observations,
                     construction_observations=self.construction_observations,
@@ -346,6 +353,66 @@ class AcquiredLanguageMemory:
                     encountered_forms=self.encountered_forms,
                     schema_memory=self.schema_memory.export(),
                     fingerprint=self.fingerprint)
+        if include_lexical:
+            payload['lexical_space']=self.lexical_space.export()
+        return payload
+
+    def learn_text(self,source,text,replace=True):
+        """Learn distributional contexts for one source-owned text (lemmatized)."""
+        if not text:
+            return False
+        clauses=[]
+        for clause in re.split(r'[.\n;!?]+', str(text)):
+            toks=[self.lemma(w.casefold()) for w in re.findall(r'\w+', clause)]
+            if toks:
+                clauses.append(' '.join(toks))
+        if not clauses:
+            return False
+        self.lexical_space.learn(str(source), '. '.join(clauses) + '.', replace=replace)
+        self._lexical_prior_cache.clear()
+        return True
+
+    def lexical_operator_priors(self,forms,candidate_ops=None,limit=4,
+                                  min_similarity=0.15,floor_mass=0.25):
+        """Graded canonical-operator posteriors from distributional evidence."""
+        if candidate_ops is None:
+            pool=sorted({self.lemma(f) for f in getattr(self.lexicon,'actions',())})
+        else:
+            pool=sorted({self.lemma(c) for c in candidate_ops})
+        ls=getattr(self,'lexical_space',None)
+        out={}
+        cache=getattr(self,'_lexical_prior_cache',None)
+        if cache is None:
+            cache=self._lexical_prior_cache={}
+        for form in forms:
+            cache_key=(str(form),tuple(candidate_ops) if candidate_ops is not None else None,
+                       int(limit),float(min_similarity),float(floor_mass))
+            if cache_key in cache:
+                out[str(form)]=cache[cache_key]
+                continue
+            canon=self.lemma(str(form))
+            if ls is None or not getattr(ls,'counts',None):
+                out[str(form)]=((canon,1.0),)
+                cache[cache_key]=out[str(form)]
+                continue
+            sims=[]
+            for cand in pool:
+                if cand==canon:
+                    continue
+                sim=ls.similarity(canon,cand)
+                if sim>=min_similarity:
+                    sims.append((cand,float(sim)))
+            sims.sort(key=lambda kv:(-kv[1],kv[0]))
+            sims=sims[:limit]
+            top=sims[0][1] if sims else 0.0
+            weights={canon:max(top,0.0)+float(floor_mass)}
+            for cand,sim in sims:
+                weights[cand]=max(weights.get(cand,0.0),sim)
+            total=sum(weights.values()) or 1.0
+            out[str(form)]=tuple(sorted(
+                ((k,v/total) for k,v in weights.items()),key=lambda kv:(-kv[1],kv[0])))
+            cache[cache_key]=out[str(form)]
+        return out
 
     @classmethod
     def load(cls,data):
@@ -360,6 +427,8 @@ class AcquiredLanguageMemory:
                     schema_memory=data.get('schema_memory'))
         if data.get('fingerprint') and result.fingerprint!=data['fingerprint']:
             raise ValueError('language memory fingerprint mismatch')
+        if data.get('lexical_space') is not None:
+            result.lexical_space=LexicalSpace.load(data['lexical_space'])
         return result
 
     @property
@@ -940,6 +1009,12 @@ class AcquiredLanguageMemory:
         stores=(self.operator_observations,self.semantic_rule_observations,
                 self.construction_observations,self.exposures)
         changed=invalidated(stores,hidden) or _encounter_changed
+        _ls=getattr(self,'lexical_space',None)
+        if _ls is not None:
+            for _rk in hidden:
+                if _ls.retract(str(_rk)):
+                    changed=True
+                    self._lexical_prior_cache.clear()
         changed=self.schema_memory.invalidate(hidden) or changed
         if changed:
             self._rebuild()
