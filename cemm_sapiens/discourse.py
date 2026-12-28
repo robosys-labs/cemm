@@ -131,7 +131,8 @@ def compose(v):
         target=next((c for c in v.claims
                      if c.op==key(str(v.display(purpose)))
                      and c.uid.split('.')[0]==claim.uid.split('.')[0]
-                     and dict(c.roles).get('actor')==roles.get('actor')),None)
+                     and (dict(c.roles).get('actor')==roles.get('actor')
+                          or c.phase=='attempted')),None)
         if target is None:continue
         t_item=dict(target.roles).get('item')
         label=str(v.display(purpose))+(

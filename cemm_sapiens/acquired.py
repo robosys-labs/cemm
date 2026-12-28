@@ -3475,13 +3475,24 @@ class AcquiredLanguageMemory:
                         'motion','action','verb_like','predicates','remain','stable')):
                     subjectless_actions.add(self.lemma(frame.head.form))
         beam=[((),'',0.,())]
-        _pending_purpose=None
+        _pending_purpose=None;_prev_piece=None
         for piece,link,_ in pieces:
             # An adjectival infinitive adjunct piece ("anxious to
             # refute ...") with no finite predicate before its goal
             # link attaches as the purpose of the next same-actor
             # claim instead of standing as an unrelated event.
             _adjunct_op=None
+            if link=='purpose' and piece and _prev_piece is not None:
+                # A split purpose piece whose prefix carried no
+                # finite predicate ("thinking" + to-seize) is an
+                # adjunct: its head attaches to the next claim.
+                if not any(((w.known or w.inflected) and w.has(
+                        'form:completed','tense:past','verb_like',
+                        'predicates','motion','travel')
+                        and not w.has('aux','cop','modal','form:ongoing'))
+                        or w.has('own_state')
+                        for w in _prev_piece):
+                    _adjunct_op=self.lemma(piece[0].form)
             _goal_at=next((i for i,w in enumerate(piece)
                            if w.has('goal_link')),None)
             if _goal_at is not None and link!='purpose':
@@ -3494,7 +3505,7 @@ class AcquiredLanguageMemory:
                     (w.known or w.inflected) and w.has(
                         'form:completed','tense:past','verb_like',
                         'predicates','motion','travel')
-                    and not w.has('aux','cop','modal')
+                    and not w.has('aux','cop','modal','form:ongoing')
                     for w in piece[:_goal_at])
                 if _head is not None and not _finite_before:
                     _adjunct_op=self.lemma(_head.form)
@@ -3568,9 +3579,12 @@ class AcquiredLanguageMemory:
                                 claim['actor']=_matrix
                         if claim.get('actor') and not dependent:next_carry=claim['actor']
                         if (_pending_purpose
-                                and claim.get('actor')==_pending_purpose[1]
                                 and claim.get('op')!=_pending_purpose[0]
                                 and 'purpose' not in claim):
+                            # A subjectless adjunct shares the matrix
+                            # subject by construction; sequence, not the
+                            # (possibly garbled) carried actor surface,
+                            # licenses the attachment.
                             claim['purpose']=_pending_purpose[0]
                         if claim.get('op') and len(claim)>1:local.append(claim)
                         if link=='purpose' and claim.get('op'):
@@ -3605,6 +3619,7 @@ class AcquiredLanguageMemory:
                         _adj=_claims[-1] if _claims[-1].get('actor') else None
                     if _adj:
                         _pending_purpose=(_adjunct_op,_adj['actor']);break
+            _prev_piece=piece
             distinct={}
             for row in sorted(expanded,key=lambda x:-x[2]):
                 key=json.dumps(row[0],sort_keys=True,separators=(',',':'))

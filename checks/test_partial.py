@@ -696,6 +696,22 @@ class SoftPlans(TestCase):
             m.decide('Why did the crow set up a loud caw?').value,
             'refute voice')
 
+    def test_thinking_adjunct_attaches_as_purpose(self):
+        # A participle infinitive adjunct ("thinking to seize...")
+        # before the matrix predicate attaches as its purpose even
+        # when the adjunct's carried actor surface garbles, so the
+        # why-question resolves through purpose_of.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'A certain man had the good fortune to possess a Goose '
+            'that laid him a Golden Egg every day. But '
+            'dissatisfied with so slow an income, and thinking to '
+            'seize the whole treasure at once, he killed the '
+            'Goose.')
+        self.assertEqual(
+            m.decide('Why did the man kill the goose?').value,
+            'seize treasure')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

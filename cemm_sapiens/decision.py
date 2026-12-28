@@ -784,8 +784,20 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
     elif vals:
         val=next(iter(vals))
         _soft_ok=any(_soft_ok_row(x) for x in pos if rendered.get(id(x))==val)
+        # A unique derived explanation answer (purpose_of state or
+        # causal link witnessed from its purpose claim) surfaces as
+        # a hypothesis even when identity stability withholds the
+        # certificate: the edge itself is evidence-backed.
+        _derived_ok=any(
+            any(t[0] in ('causal_link',) or
+                (t[0]=='state' and len(t)>1 and t[1]=='purpose_of')
+                for t in request.plan.constraints)
+            and any(getattr(x,'evidence',())
+                    for x in rows if rendered.get(id(x))==val)
+            for request,rows,_neg in solutions)
         if value_stable.get(val,0.):status='supported'
-        elif value_complete.get(val,0.) or _soft_ok:status='hypothesis'
+        elif value_complete.get(val,0.) or _soft_ok or _derived_ok:
+            status='hypothesis'
         else:status,val='unresolved',None
     else:status,val='unknown',None
     if status=='supported':
