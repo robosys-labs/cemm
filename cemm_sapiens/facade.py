@@ -32,12 +32,15 @@ def segment(text):
 
 class Sapiens(LegacyTraining):
     def __init__(self,*,beam=32,learning=True,tracker=None,language=None,
-                 frontier=False,frontier_config=None):
+                 frontier=False,frontier_config=None,unified=False):
         self.journal=Journal()
         self.document='d1'
         self._doc_no=1
         self._recall=None
         self._branch=''
+        self._unified=bool(unified)
+        self._unified_view=None
+        self._unified_serial=0
         self._frontier=bool(frontier)
         self._frontier_config=frontier_config
         self._views={}
@@ -136,6 +139,30 @@ class Sapiens(LegacyTraining):
         self.document=name or f'd{self._doc_no}'
         self._activate()
         return self
+    def teach_template(self,text,template,anchors,source,weight=1.,goal='T'):
+        """Teach one tag-free native template construction from a correspondence."""
+        self.language.teach_template(text,template,anchors,str(source),weight,goal=goal)
+        return self
+
+    def _unified_situation(self):
+        if self._unified_view is None:
+            self._unified_view=Situation((),self.beam,self.language,frontier=True)
+        return self._unified_view
+
+    def _unified_ingest(self,story):
+        from .templates import materialize
+        view=self._unified_situation()
+        for sentence,_off in self.language.segment(story):
+            trees=self.language.parse_template(sentence,goal='T',limit=8)
+            if not trees:
+                continue
+            self._unified_serial+=1
+            try:
+                materialize(view,trees[0],source_uid=f'u{self._unified_serial}')
+            except Exception:
+                continue
+        return self
+
     def read(self,story,*,source=None,delivery=None,at=None,document=None):
         if not isinstance(story,str):raise TypeError('text expected')
         origin=source or delivery
@@ -143,7 +170,10 @@ class Sapiens(LegacyTraining):
         batch=[(origin or f'r{self.revision+i+1}',doc,'text',dict(text=sentence,offset=offset),at,
                 f'{delivery}/{i}' if delivery else '',self._branch)
                for i,(sentence,offset) in enumerate(self.language.segment(story))]
-        return self._commit(batch)
+        result=self._commit(batch)
+        if getattr(self,'_unified',False):
+            self._unified_ingest(story)
+        return result
     def read_batch(self,reports,*,document=None):
         """Commit (source,text) records together, keeping per-source retraction.
         Learning and projection occur at the end of the transaction.
@@ -213,6 +243,19 @@ class Sapiens(LegacyTraining):
         dependencies named; 'supported' still requires full soft coverage,
         a committed (non-rival) frame, proof validation, and subset replay.
         """
+        if getattr(self,'_unified',False) and not cut:
+            try:
+                trees=self.language.parse_template(question,goal='Q',limit=8)
+            except Exception:
+                trees=()
+            if trees:
+                from .templates import execute_template
+                d=execute_template(self._unified_situation(),trees[0],
+                                   select_holes=('h0',),mode='bind',
+                                   question=question,
+                                   config=getattr(self,'_frontier_config',None))
+                if d.status!='unknown':
+                    return d
         from .frontier import execute_frontier
         v=self._frontier_view(cut)
         return execute_frontier(v,question,graded=True,

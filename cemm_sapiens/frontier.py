@@ -133,6 +133,18 @@ def _operator_names(view, op_name, limit, extra=()):
         lemma_root = str(getattr(lex, 'lemma', {}).get(root, root))
         if lemma_root != root:
             eqs.update(str(x) for x in (groups.get(lemma_root, ()) or ()))
+    kernel = getattr(view, 'k', None)
+    if kernel is not None:
+        for base in (text, root):
+            try:
+                for cand, _mass in (kernel.operator_meanings(str(base)) or ()):
+                    if cand and str(cand) != str(base):
+                        eqs.add(str(cand))
+            except Exception:
+                pass
+    # (Morphological neighbour expansion was tried and reverted: it pollutes
+    # soft operator lists with unattested stems. Learned operator posteriors
+    # above are the principled bridge for surface handles.)
     for name in extra:
         eqs.add(str(name))
     for eq in sorted(eqs):
@@ -314,7 +326,7 @@ def candidate_plans_for(view, cand, passage_text, cfg):
     return tuple(out)
 
 
-def compiler_request_plan(view, req, config=None):
+def compiler_request_plan(view, req, config=None, blocked_unknown=False, blocked_surfaces=()):
     """Convert one native Compiler Request into a frontier FrontierPlan.
 
     Hard kernel terms: sign/polarity, scope (in operator/relation strings and
@@ -424,11 +436,10 @@ def compiler_request_plan(view, req, config=None):
             elif _is_var(x):
                 found.add(x)
         for t in terms:
-            if t and t[0] != 'compute':
-                visit(t)
+            visit(t)
         return found
 
-    hard_bound_vars = _hard_vars(hard)
+    hard_bound_vars = _hard_vars(hard) | compute_outputs
 
     def _add_binder(ref):
         namespaces = ns_map.get(ref, set())
@@ -444,9 +455,11 @@ def compiler_request_plan(view, req, config=None):
         if _is_var(ref) and ref not in hard_bound_vars:
             _add_binder(ref)
 
-    # Every selected variable not already bound by the hard join gets a domain binder.
+    # Every selected variable not already bound by the hard join or by a compute
+    # equation gets a domain binder. Compute outputs are arithmetic values, never
+    # event/frame identities, so they must never receive an event binder.
     for var in sorted(select_vars):
-        if var not in hard_bound_vars:
+        if var not in hard_bound_vars and var not in compute_outputs:
             _add_binder(var)
 
     hard_tuple = tuple(dict.fromkeys(hard))
@@ -493,19 +506,58 @@ def compiler_request_plan(view, req, config=None):
 
     qplan = QueryPlan(select, hard_tuple, aggregation=plan.aggregation,
                       answer_shape=plan.answer_shape, soft=soft_tuple)
+    blocked = bool(blocked_unknown)
+    if blocked_surfaces and not blocked:
+        _surfs = {str(x).casefold() for x in blocked_surfaces}
+        try:
+            from .logic import _entity_has_label, _soft_singularizer
+            _sing = _soft_singularizer(view.k)
+            def _label_domain(label):
+                return any(_entity_has_label(view.k, eid, label, _sing)
+                           for eid in view.k.entities)
+        except Exception:
+            _label_domain = lambda label: True
+        for _t in soft_tuple:
+            if _t[1] == 'label_role' and str(_t[4]).casefold() in _surfs \
+                    and not _label_domain(str(_t[4])):
+                blocked = True
+                break
+        if req.polar and _surfs and any(
+                str(_t[4]).casefold() in _surfs for _t in soft_tuple if _t[1] == 'label_role'
+                and not _label_domain(str(_t[4]))):
+            blocked = True
     return FrontierPlan(
         qplan, 'truth' if req.polar else str(plan.answer_shape or ''),
         wh_port, non_wh_tuple, phase_expected, 'compiler',
-        False, ev_var or '?ev', bool(req.polar), bool(req.negate),
+        blocked, ev_var or '?ev', bool(req.polar), bool(req.negate),
         req.ordinal, opp_constraints)
 
 
 def _compiler_frontier_plans(view, question, cfg):
     try:
         from .questions import Compiler
-        reqs = list(Compiler(view).compile(question))
+        comp = Compiler(view)
+        reqs = list(comp.compile(question))
+        unknown = set(getattr(comp, 'unknown', ()) or ())
     except Exception:
         return ()
+    # Unresolvable proper referents have an empty domain by identity: block the
+    # whole Compiler family (AGENTS proper-name exception). Common unresolved
+    # surfaces degrade softly and do not block.
+    blocked_surfaces = set()
+    if unknown:
+        try:
+            qwords = [w for ch in view.language.lexicon.chunks(question) for w in ch]
+            for u in unknown:
+                if str(u).casefold() in ('what', 'why', 'who', 'when', 'where', 'how'):
+                    continue
+                toks = str(u).split()
+                if toks and all(
+                        any(w.form.casefold() == tok and w.proper for w in qwords)
+                        for tok in toks):
+                    blocked_surfaces.add(str(u).casefold())
+        except Exception:
+            blocked_surfaces = set()
     out = []
     seen_req = set()
     for req in reqs:
@@ -516,7 +568,7 @@ def _compiler_frontier_plans(view, question, cfg):
         if sig in seen_req:
             continue
         seen_req.add(sig)
-        fp = compiler_request_plan(view, req, cfg)
+        fp = compiler_request_plan(view, req, cfg, blocked_surfaces=blocked_surfaces)
         if fp is not None:
             out.append(fp)
     return tuple(out)
@@ -543,8 +595,7 @@ def compile_frontier(view, question, config=None):
         seen.add(sig)
         out.append(fp)
 
-    for fp in _compiler_frontier_plans(view, question, cfg):
-        _add(fp)
+    compiler_fps = list(_compiler_frontier_plans(view, question, cfg))
 
     chunks = language.lexicon.chunks(question)
     words = chunks[0] if chunks else ()
@@ -552,11 +603,19 @@ def compile_frontier(view, question, config=None):
     if words:
         cands.extend(from_constructions(language, words, question=True, limit=12))
 
+    candidate_fps = []
     for cand in cands[:cfg.max_candidates]:
-        for fp in candidate_plans_for(view, cand, passage_text, cfg):
-            _add(fp)
-            if len(out) >= cfg.max_plans:
-                return tuple(out)
+        candidate_fps.extend(candidate_plans_for(view, cand, passage_text, cfg))
+
+    # Compiler plans first (measured: they do not fill max_plans on dev, so
+    # candidates are not starved in practice; interleaving candidates earlier
+    # measurably displaced stronger Compiler explanations on dev/prose).
+    for fp in compiler_fps:
+        _add(fp)
+    for fp in candidate_fps:
+        _add(fp)
+        if len(out) >= cfg.max_plans:
+            break
     return tuple(out)
 
 
@@ -656,7 +715,7 @@ def _record_slice_bounds(view, rid):
     return None
 
 
-def _phrase_span_before(text, phrase, before, window_chars=48):
+def _phrase_span_before(text, phrase, before, max_gap_tokens=10):
     target = str(phrase or '').strip()
     if not target:
         return None
@@ -665,7 +724,7 @@ def _phrase_span_before(text, phrase, before, window_chars=48):
     if not hits:
         return None
     m = hits[-1]
-    if before - m.end() > window_chars:
+    if len(text[m.end():before].split()) > max_gap_tokens:
         return None
     return (m.start(), m.end())
 
@@ -757,9 +816,15 @@ def _native_nominal_span_label(view, event, ev_uid, val, wh_port, base_label):
                 continue
             mod_ids.add(st.value)
     for mid in mod_ids:
-        cands = [sp for sp in entity_spans(mid) if abs(sp[1] - hs) <= 32]
+        def _tok_gap(sp):
+            if sp[1] <= hs:
+                return len(text[sp[1]:hs].split())
+            if hs <= sp[0]:
+                return len(text[hs:sp[0]].split())
+            return 0
+        cands = [sp for sp in entity_spans(mid) if _tok_gap(sp) <= 8]
         if cands:
-            best_sp = min(cands, key=lambda sp: abs(sp[1] - hs))
+            best_sp = min(cands, key=_tok_gap)
             mod_spans.append(best_sp)
 
     if not mod_spans:
@@ -1218,14 +1283,15 @@ def _promoted_hard_plan(view, fp, row):
 
 def _identity_stable(view, fp, row):
     bindings = dict(row.bindings or ())
+    holes = {x for x in (fp.plan.select or ()) if _is_var(x)} | {'?answer'}
     for t in fp.plan.constraints:
-        if len(t) == 4 and t[0] in ('role', 'participant', 'frame_role') and t[3] == '?answer':
+        if len(t) == 4 and t[0] in ('role', 'participant', 'frame_role') and t[3] in holes:
             ev_ref = bindings.get(t[1], t[1])
             uid = str(ev_ref).removeprefix('frame:')
             domain = (getattr(view.k, 'identity_domains', {}) or {}).get(uid, {}).get(t[2], ())
             if not domain or len(domain) <= 1:
                 return True
-            sel = bindings.get('?answer', row.value)
+            sel = bindings.get(t[3], row.value)
             sel_mass = max((p for v, p in domain if v == sel), default=0.)
             rival = max((p for v, p in domain if v != sel), default=0.)
             return sel_mass > rival
@@ -1401,6 +1467,14 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
     by_value = {}
     clean_values = {}
     saw_truncated = False
+    has_polar = False
+
+    def _with_trunc(missing):
+        base = tuple(missing or ())
+        if saw_truncated and 'incomplete exploration' not in base:
+            return base + ('incomplete exploration',)
+        return base
+
     for fp in plans:
         if fp.blocked:
             continue
@@ -1410,9 +1484,10 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
             saw_truncated = saw_truncated or len(rows) != len(raw_rows)
         except Exception:
             continue
-        if not rows:
-            continue
         if fp.polar:
+            # Polar propositions evaluate BOTH channels even when the positive
+            # plan yields no rows (denied witness may still refute the proposition).
+            has_polar = True
             pos_rows = [r for r in rows if not any(s == 'violated' for _t, s in (r.coverage or ()))]
             neg_rows = []
             if fp.opposite_constraints:
@@ -1426,16 +1501,22 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
             for flag, rlist, is_pos in ((True, pos_rows, True), (False, neg_rows, False)):
                 for row in rlist:
                     cov = tuple(getattr(row, 'coverage', ()) or ()) if is_pos else ()
-                    key = _coverage_key(cov)
+                    key = _coverage_key(cov) if is_pos else (0, 0, 1)
+                    _b = dict(row.bindings or ())
+                    ev_id = _b.get(fp.ev_var) or _b.get('?event') or _b.get('?plan') or next(
+                        (v for v in _b.values() if isinstance(v, str)
+                         and (v.removeprefix('frame:') in view.k._event_index or v in view.k.frames)), None)
                     rec = {
                         'key': key, 'mass': float(getattr(row, 'probability', 0.) or 0.),
                         'plan': fp, 'row': row, 'cov': cov, 'non_wh': fp.non_wh_terms if is_pos else (),
-                        'ev_id': dict(row.bindings or ()).get(fp.ev_var), 'value': flag,
+                        'ev_id': ev_id, 'value': flag,
                     }
                     slot = by_value.setdefault(flag, {})
                     cur = slot.get(flag)
                     if cur is None or (rec['key'], -rec['mass']) < (cur['key'], -cur['mass']):
                         slot[flag] = rec
+            continue
+        if not rows:
             continue
 
         ordinal_selected = False
@@ -1467,8 +1548,12 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
             if cur is None or (rec['key'], -rec['mass']) < (cur['key'], -cur['mass']):
                 slot[dedup_key] = rec
             if (cov and all(st == 'satisfied' for _t, st in cov)
+                    and getattr(fp, 'primary_wh', True)
                     and fp.non_wh_terms and obligations_covered(cov, fp.non_wh_terms)):
                 clean_values.setdefault(rendered, {})[dedup_key] = rec
+
+    if has_polar and any(isinstance(k, bool) for k in by_value):
+        by_value = {k: v for k, v in by_value.items() if isinstance(k, bool)}
 
     if not by_value:
         if lexical_ok:
@@ -1505,7 +1590,7 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
         *(s for _sc, s, _rk in lexical[:4] if s != best_value))))
 
     strict_decision = None
-    if not is_polar_result and best_value in clean_values and len(clean_values) == 1:
+    if not saw_truncated and not is_polar_result and best_value in clean_values and len(clean_values) == 1:
         pool_recs = list(clean_values[best_value].values()) \
             if isinstance(clean_values[best_value], dict) else list(clean_values[best_value])
         pool_recs.sort(key=lambda r: (
@@ -1528,19 +1613,17 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
             'unresolved', None,
             alternatives=tuple(r[5]['value'] for r in ranked[:4]
                                if isinstance(r[5]['value'], str)),
-            missing=('uncertified frontier candidate',) if best[0] == 0
-            else ('contradicted frontier candidate',),
+            missing=_with_trunc(('uncertified frontier candidate',) if best[0] == 0
+            else ('contradicted frontier candidate',)),
             semantic_hash=view.semantic_hash, program=(best_fp.plan.constraints,),
             plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+            truncated=saw_truncated,
             term_coverage=best_cov)
 
     if strict_ok:
         return strict_decision
 
     if best[0] > 0:
-        # Contradicted candidates never count as support. On graded comprehension
-        # keep the best ranked candidate visible under an honest unresolved status
-        # (abstention is the last resort, not the default).
         if lexical_ok:
             return _lexical_decision(tuple(
                 r[5]['value'] for r in ranked[:4] if isinstance(r[5]['value'], str)))
@@ -1548,17 +1631,21 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
             'unresolved', None,
             alternatives=tuple(r[5]['value'] for r in ranked[:4]
                                if isinstance(r[5]['value'], str)),
-            missing=('contradicted frontier candidate',),
+            missing=_with_trunc(('contradicted frontier candidate',)),
             semantic_hash=view.semantic_hash, program=(best_fp.plan.constraints,),
             plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+            truncated=saw_truncated,
             term_coverage=best_cov)
 
     if is_polar_result:
+        _pmiss = ('uncommitted candidate',) if not _committed_for_rec(view, best_rec) \
+            else (('polar proposition',) if best[2] > 0 else ('proof incomplete',))
         return Decision(
             'hypothesis', best_value, alternatives=(not best_value,),
-            missing=('polar proposition',) if best[2] else ('uncommitted candidate',),
+            missing=_with_trunc(_pmiss),
             semantic_hash=view.semantic_hash, program=(best_fp.plan.constraints,),
             plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+            truncated=saw_truncated,
             term_coverage=best_cov)
 
     unknown_ports = []
@@ -1578,17 +1665,19 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
         missing = ('uncommitted candidate',) if not _committed_for_rec(view, best_rec) \
             else ('proof incomplete',)
         return Decision('hypothesis', best_value, alternatives=alternatives,
-                        missing=missing, semantic_hash=view.semantic_hash,
+                        missing=_with_trunc(missing), semantic_hash=view.semantic_hash,
                         program=(best_fp.plan.constraints,),
                         plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+                        truncated=saw_truncated,
                         term_coverage=best_cov)
 
     if lexical_ok and not cfg.prefer_structural_unknown \
             and lexical[0][1] != best_value:
         return _lexical_decision((best_value, *alternatives))
     return Decision('hypothesis', best_value, alternatives=alternatives,
-                    missing=tuple(dict.fromkeys(unknown_ports)) or ('unresolved dependency',),
+                    missing=_with_trunc(tuple(dict.fromkeys(unknown_ports)) or ('unresolved dependency',)),
                     semantic_hash=view.semantic_hash,
                     program=(best_fp.plan.constraints,),
                     plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+                    truncated=saw_truncated,
                     term_coverage=best_cov)

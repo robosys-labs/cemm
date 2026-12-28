@@ -156,7 +156,9 @@ def covers_frontier_question(view,question,fp,row):
     if not slot:
         for t in fp.plan.constraints:
             if t[0]=='content_predicate' and '?answer' in t[1:]:
-                slot='predicate'
+                # Content-predicate answers occupy the requested item/value port
+                # of the embedding proposal, not a synthetic 'predicate' port.
+                slot='item'
             elif t[0]=='causal_link' and len(t)>1 and t[1]=='?answer':
                 is_causal=True;slot='relation'
             elif t[0]=='path' and len(t)>=6 and t[3]=='?answer':

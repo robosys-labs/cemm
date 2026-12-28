@@ -1,0 +1,675 @@
+"""Unified open-slot native templates for statements and questions.
+
+One native tree algebra describes both passage propositions and question
+requests. Trees are plain tuples/strings (chart-compatible). Holes are
+first-class leaves ``'?h:<name>'`` that lower to kernel variables (``h0``
+canonicalises to ``'?answer'``); they never become witness entities.
+"""
+from .nucleus import Epistemic, QueryPlan
+
+FRAME = 't:frame'
+ROLE = 't:role'
+DESC = 't:desc'
+FLUENT = 't:fluent'
+TRANS = 't:trans'
+EDGE = 't:edge'
+CONTENT = 't:content'
+COMPUTE = 't:compute'
+WINDOW = 't:window'
+ORDINAL = 't:ordinal'
+
+_CAUSE_KINDS = frozenset(('physical', 'enable', 'prevent', 'motivate', 'purpose', 'evidence', 'result'))
+_ACTUAL_PHASES = frozenset(('actual', 'completed', 'ongoing', 'result', 'habitual'))
+
+
+def hole(name='h0'):
+    return f'?h:{name}'
+
+
+def is_hole(value):
+    return isinstance(value, str) and value.startswith('?h:')
+
+
+def hole_var(name):
+    return '?answer' if name == 'h0' else f'?h:{name}'
+
+
+def var_name(value):
+    if is_hole(value):
+        return value[3:]
+    return None
+
+
+def _s(value):
+    return '' if value is None else str(value)
+
+
+def _opt_int(value):
+    if value is None or value == '':
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def frame(pred, roles=None, phase='', sign=1, scope='', tense='', time=None,
+          shades=(), attributes=(), quantities=()):
+    role_nodes = tuple((ROLE, str(p), _s(v)) for p, v in dict(roles or {}).items())
+    desc_nodes = []
+    for port, val in shades:
+        desc_nodes.append((DESC, 'shade', str(port), _s(val)))
+    for port, val in attributes:
+        desc_nodes.append((DESC, 'attribute', str(port), _s(val)))
+    for port, amount, unit in quantities:
+        desc_nodes.append((DESC, 'quantity', str(port), (_s(amount), _s(unit))))
+    return (FRAME, _s(pred), str(scope or ''), str(phase or ''), str(int(sign)), str(tense or ''), _s(time),
+            role_nodes, tuple(desc_nodes))
+
+
+def fluent(rel, subj, val, scope='', sign=1, bounded=False, start=None, end=None):
+    return (FLUENT, str(rel), _s(subj), _s(val), str(scope or ''), str(int(sign)),
+            '1' if bounded else '0', _s(start), _s(end))
+
+
+def trans(rel, bearer, from_val, to_val, after_start=None, scope='', sign=1):
+    return (TRANS, str(rel), _s(bearer), _s(from_val), _s(to_val), str(scope or ''), str(int(sign)), _s(after_start))
+
+
+def edge(kind, cause, effect, direction=1):
+    return (EDGE, str(kind), cause, effect, str(int(direction)))
+
+
+def content(parent, child, mode='content', factuality='unresolved'):
+    return (CONTENT, parent, child, str(mode), str(factuality))
+
+
+def compute(op, lhs, rhs, out):
+    return (COMPUTE, str(op), lhs, rhs, out)
+
+
+def window(rel, subj, val, start, stop, scope=''):
+    return (WINDOW, str(rel), subj, val, start, stop, str(scope or ''))
+
+
+def ordinal(subject, index, scope, role, event=None):
+    return (ORDINAL, _s(subject), str(int(index)), str(scope), str(role), _s(event))
+
+
+def validate_tree(tree):
+    if not isinstance(tree, tuple) or not tree or not isinstance(tree[0], str):
+        raise ValueError('template node must be a tagged tuple')
+    tag = tree[0]
+    if tag == FRAME:
+        if len(tree) != 9:
+            raise ValueError('frame node arity')
+        for node in tree[7] + tree[8]:
+            validate_tree(node)
+    elif tag == ROLE:
+        if len(tree) != 3:
+            raise ValueError('role node arity')
+    elif tag == DESC:
+        if len(tree) != 4:
+            raise ValueError('desc node arity')
+    elif tag == FLUENT:
+        if len(tree) != 9:
+            raise ValueError('fluent node arity')
+    elif tag == TRANS:
+        if len(tree) != 8:
+            raise ValueError('transition node arity')
+    elif tag == EDGE:
+        if len(tree) != 5:
+            raise ValueError('edge node arity')
+        validate_tree(tree[2]); validate_tree(tree[3])
+    elif tag == CONTENT:
+        if len(tree) != 5:
+            raise ValueError('content node arity')
+        validate_tree(tree[1]); validate_tree(tree[2])
+    elif tag == COMPUTE:
+        if len(tree) != 5:
+            raise ValueError('compute node arity')
+    elif tag == WINDOW:
+        if len(tree) != 7:
+            raise ValueError('window node arity')
+    elif tag == ORDINAL:
+        if len(tree) != 6:
+            raise ValueError('ordinal node arity')
+    else:
+        raise ValueError(f'unknown template tag {tag!r}')
+    return tree
+
+
+def _pred_of(tree):
+    return tree[1] if tree and tree[0] == FRAME else None
+
+
+# ---------------------------------------------------------------- materialize
+
+def _evidence(source_uid, evidence=()):
+    if evidence:
+        return tuple(evidence)
+    from .nucleus import Evidence
+    return (Evidence(source=str(source_uid or 'unified'), channel='report', reliability=1.0, detail=()),)
+
+
+def resolve_entity(view, leaf, span_table=None, create=False):
+    if is_hole(leaf) or leaf is None:
+        return None
+    if isinstance(leaf, str) and leaf.startswith('@span:') and span_table:
+        leaf = span_table.get(leaf, leaf)
+    if isinstance(leaf, (int, float)) and not isinstance(leaf, bool):
+        return leaf
+    text = str(leaf)
+    if text in view.k.entities:
+        return text
+    try:
+        ids = tuple(view.resolve(text, False) or ())
+    except Exception:
+        ids = ()
+    if ids:
+        return ids[0]
+    if create:
+        eid = view.k.new_entity(text)
+        try:
+            view.labels[eid] = text
+        except Exception:
+            pass
+        try:
+            view.register(text, eid)
+        except Exception:
+            pass
+        return eid
+    return text
+
+
+def _op_surface(view, leaf, span_table=None):
+    if is_hole(leaf):
+        return leaf
+    if isinstance(leaf, str) and leaf.startswith('@span:') and span_table:
+        leaf = span_table.get(leaf, leaf)
+    text = str(leaf)
+    if text.startswith('op:'):
+        return text[3:]
+    try:
+        return str(view.language.lemma(text)) if getattr(view, 'language', None) else text
+    except Exception:
+        return text
+
+
+def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _counter=None):
+    """Materialize a native template tree into the view kernel.
+
+    Returns a dict describing created refs. Holes become ``missing_roles``
+    (frames) or omitted fluent sides; known siblings always materialize.
+    One frame identity per source clause occurrence (``frame:<uid>.<n>``).
+    """
+    validate_tree(tree)
+    counter = _counter if _counter is not None else [0]
+    ev = _evidence(source_uid, evidence)
+    k = view.k
+    tag = tree[0]
+
+    def next_fid():
+        counter[0] += 1
+        return f'frame:{source_uid}.{counter[0]}'
+
+    if tag == FRAME:
+        pred_leaf, scope, phase, sign, tense = tree[1], tree[2], tree[3], int(tree[4]), tree[5]
+        time_ref = tree[6] or None
+        if is_hole(pred_leaf):
+            return {'missing': [('operator', pred_leaf)], 'frame': None}
+        pred = _op_surface(view, pred_leaf, span_table)
+        if scope:
+            pred = f'{scope}::{pred}'
+        roles = {}
+        missing = []
+        for _t, port, val in tree[7]:
+            if is_hole(val):
+                missing.append(port)
+                continue
+            roles[port] = resolve_entity(view, val, span_table, create=True)
+        quantities = []
+        shades = []
+        attributes = []
+        for _t, kind, port, val in tree[8]:
+            if kind == 'quantity':
+                amount, unit = val
+                quantities.append((port, str(amount), str(unit) if unit else None))
+            elif kind == 'shade':
+                shades.append((port, str(val)))
+            elif kind == 'attribute':
+                attributes.append((port, str(val)))
+        if time_ref is not None and not is_hole(time_ref):
+            roles.setdefault('time', resolve_entity(view, time_ref, span_table, create=True))
+        elif is_hole(time_ref):
+            missing.append('time')
+        if not roles:
+            row = k.add_partial((pred,), source=str(source_uid), tokens=())
+            return {'partial': row.identity, 'missing_roles': tuple(missing), 'frame': None}
+        modality = Epistemic.PREDICTED if (phase in ('intended', 'hypothetical', 'prevented')
+                                           or tense == 'future') else Epistemic.REPORTED
+        fr = k.add_frame(pred, roles, phase=(phase or 'actual'), modality=modality,
+                         polarity=int(sign), evidence=ev, identity=next_fid(),
+                         missing_roles=tuple(missing), tense=tense,
+                         quantities=tuple(quantities), shades=tuple(shades),
+                         attributes=tuple(attributes))
+        return {'frame': fr.identity, 'missing_roles': tuple(missing), 'roles': dict(roles)}
+
+    if tag == FLUENT:
+        _t, rel, subj, val, scope, sign, bounded, start, end = tree
+        srel = f'{scope}::{rel}' if scope else rel
+        if is_hole(subj) or is_hole(val):
+            return {'missing': [('fluent', rel)], 'frame': None}
+        s_id = resolve_entity(view, subj, span_table, create=True)
+        v_id = resolve_entity(view, val, span_table, create=True)
+        st = k.add_state(srel, s_id, v_id, time=_opt_int(start),
+                         end=_opt_int(end),
+                         epistemic=Epistemic.REPORTED, evidence=ev, polarity=int(sign))
+        return {'state': st, 'frame': None}
+
+    if tag == TRANS:
+        _t, rel, bearer, from_val, to_val, scope, sign, after_start = tree
+        srel = f'{scope}::{rel}' if scope else rel
+        b_id = resolve_entity(view, bearer, span_table, create=True) if not is_hole(bearer) else None
+        after = _opt_int(after_start)
+        if after is None:
+            after = max(1, int(getattr(k, 'now', 1) or 1))
+        created = []
+        if b_id is not None and not is_hole(from_val):
+            f_id = resolve_entity(view, from_val, span_table, create=True)
+            created.append(k.add_state(srel, b_id, f_id, time=max(0, after - 1), end=after - 1,
+                                       epistemic=Epistemic.REPORTED, evidence=ev, polarity=int(sign)))
+        if b_id is not None and not is_hole(to_val):
+            t_id = resolve_entity(view, to_val, span_table, create=True)
+            created.append(k.add_state(srel, b_id, t_id, time=after, end=None,
+                                       epistemic=Epistemic.REPORTED, evidence=ev, polarity=int(sign)))
+            try:
+                k._clock=max(getattr(k,'_clock',0),after)
+            except Exception:
+                pass
+            roles = {'actor': b_id, 'result': t_id}
+            fr = k.add_frame('become', roles, phase='actual', modality=Epistemic.REPORTED,
+                             polarity=int(sign), evidence=ev, identity=next_fid())
+            return {'states': tuple(created), 'frame': fr.identity}
+        return {'states': tuple(created), 'frame': None}
+
+    if tag == EDGE:
+        _t, kind, cause_t, effect_t, direction = tree
+        direction = int(direction)
+        c = materialize(view, cause_t, ev, source_uid, span_table, counter)
+        e = materialize(view, effect_t, ev, source_uid, span_table, counter)
+        out = {'cause': c, 'effect': e, 'frame': e.get('frame')}
+        if c.get('frame') and e.get('frame'):
+            try:
+                link = k.add_cause(c['frame'], e['frame'],
+                                   kind=kind if kind in _CAUSE_KINDS else 'purpose',
+                                   direction=int(direction), evidence=ev)
+                out['link'] = link.identity
+            except Exception:
+                out['link'] = None
+        return out
+
+    if tag == CONTENT:
+        _t, parent_t, child_t, mode, factuality = tree
+        p = materialize(view, parent_t, ev, source_uid, span_table, counter)
+        c = materialize(view, child_t, ev, source_uid, span_table, counter)
+        out = {'parent': p, 'child': c, 'frame': p.get('frame')}
+        if p.get('frame') and c.get('frame'):
+            try:
+                link = k.add_content(p['frame'], c['frame'], mode=mode,
+                                     factuality=factuality if factuality in ('actual', 'scoped', 'nonactual', 'unresolved') else 'unresolved',
+                                     evidence=ev)
+                out['link'] = link.identity
+            except Exception:
+                out['link'] = None
+        return out
+
+    if tag == WINDOW:
+        _t, rel, subj, val, start, stop, scope = tree
+        start_i, stop_i = _opt_int(start), _opt_int(stop)
+        if is_hole(subj) or is_hole(val) or start_i is None or stop_i is None:
+            return {'missing': [('window', rel)], 'frame': None}
+        srel = f'{scope}::{rel}' if scope else rel
+        st = k.add_state(srel, resolve_entity(view, subj, span_table, create=True),
+                         resolve_entity(view, val, span_table, create=True),
+                         time=start_i, end=stop_i - 1, epistemic=Epistemic.REPORTED,
+                         evidence=ev, polarity=1)
+        return {'state': st, 'frame': None}
+
+    if tag == ORDINAL:
+        _t, subject, index, scope, role, event_ref = tree
+        if is_hole(subject):
+            return {'missing': [('ordinal', scope)], 'frame': None}
+        row = k.add_ordinal(resolve_entity(view, subject, span_table, create=True),
+                            int(index), str(scope), str(role),
+                            event=str(event_ref or ''), evidence=ev)
+        return {'ordinal': row.identity, 'frame': None}
+
+    if tag == COMPUTE:
+        return {'missing': [('compute', tree[1])], 'frame': None}
+
+    raise ValueError(f'cannot materialize {tag!r}')
+
+
+# ------------------------------------------------------------------- lowering
+
+class _Lowerer:
+    def __init__(self, view, span_table=None):
+        self.view = view
+        self.span_table = span_table or {}
+        self.hard = []
+        self.soft = []
+        self.non_wh = []
+        self.holes = {}
+        self.serial = 0
+
+    def fresh(self, prefix='?ev'):
+        self.serial += 1
+        return prefix if self.serial == 1 and prefix == '?ev' else f'{prefix}{self.serial}'
+
+    def ref(self, leaf, port, ev_var):
+        """Return kernel ref for a leaf; register hole info."""
+        if is_hole(leaf):
+            var = hole_var(var_name(leaf))
+            self.holes[var_name(leaf)] = (var, port, ev_var)
+            return var
+        if isinstance(leaf, str) and leaf.startswith('@span:'):
+            leaf = self.span_table.get(leaf, leaf)
+        return leaf
+
+    def grounded(self, leaf):
+        resolved = resolve_entity(self.view, leaf, self.span_table, create=False)
+        return resolved
+
+    def walk(self, tree):
+        validate_tree(tree)
+        tag = tree[0]
+        if tag == FRAME:
+            return self._frame(tree)
+        if tag == FLUENT:
+            return self._fluent(tree)
+        if tag == TRANS:
+            return self._trans(tree)
+        if tag == EDGE:
+            return self._edge(tree)
+        if tag == CONTENT:
+            return self._content(tree)
+        if tag == COMPUTE:
+            _t, op, lhs, rhs, out = tree
+            def cref(x):
+                return hole_var(var_name(x)) if is_hole(x) else x
+            self.hard.append(('compute', str(op), cref(lhs), cref(rhs), cref(out)))
+            if is_hole(out):
+                self.holes[var_name(out)] = (hole_var(var_name(out)), 'compute', None)
+            return cref(out)
+        if tag == WINDOW:
+            _t, rel, subj, val, start_s, stop_s, scope = tree
+            start, stop = _opt_int(start_s), _opt_int(stop_s)
+            srel = f'{scope}::{rel}' if scope else rel
+            sref = self.ref(subj, rel, None)
+            vref = self.ref(val, rel, None)
+            self.hard.append(('state_window', srel, sref, vref, start if start is not None else '?start', stop if stop is not None else '?stop'))
+            return vref
+        if tag == ORDINAL:
+            _t, subject, index, scope, role, event_ref = tree
+            sref = self.ref(subject, role, event_ref)
+            self.hard.append(('ordinal', sref, int(index), scope, str(role)))
+            return sref
+        raise ValueError(f'cannot lower {tag!r}')
+
+    def _frame(self, tree):
+        _t, pred_leaf, scope, phase, sign_s, tense, time_s, role_nodes, desc_nodes = tree
+        sign, time_ref = int(sign_s), (time_s or None)
+        ev = self.fresh('?ev')
+        ph = phase if (phase and not is_hole(phase)) else f'?ph{self.serial}'
+        self.hard.append(('phase', ev, ph))
+        self.hard.append(('polarity', ev, int(sign)))
+        if is_hole(pred_leaf):
+            pvar = hole_var(var_name(pred_leaf))
+            self.holes[var_name(pred_leaf)] = (pvar, 'predicate', ev)
+            self.hard.append(('frame', ev, pvar))
+        else:
+            from .frontier import _operator_names
+            pred = _op_surface(self.view, pred_leaf, self.span_table)
+            if scope:
+                pred = f'{scope}::{pred}'
+            term = ('soft', 'frame_op', ev, _operator_names(self.view, pred, 12))
+            self.soft.append(term); self.non_wh.append(term)
+        if time_ref is not None:
+            tref = self.ref(time_ref, 'time', ev)
+            if is_hole(time_ref):
+                self.hard.append(('frame_role', ev, 'time', tref))
+            else:
+                term = ('soft', 'frame_role', ev, 'time', self.grounded(time_ref))
+                self.soft.append(term); self.non_wh.append(term)
+        for _rt, port, val in role_nodes:
+            rref = self.ref(val, port, ev)
+            if is_hole(val):
+                self.hard.append(('frame_role', ev, port, rref))
+            else:
+                term = ('soft', 'frame_role', ev, port, self.grounded(val))
+                self.soft.append(term); self.non_wh.append(term)
+        for _dt, kind, port, val in desc_nodes:
+            if kind == 'shade':
+                tgt = self.grounded(val)
+                term = ('soft', 'frame_role', ev, 'shade', tgt)
+                self.soft.append(term); self.non_wh.append(term)
+            elif kind == 'attribute':
+                term = ('soft', 'frame_role', ev, f'{port}_attribute', self.grounded(val))
+                self.soft.append(term); self.non_wh.append(term)
+            elif kind == 'quantity':
+                amount, _unit = val
+                from .frontier import _scalar_id
+                sid = _scalar_id(self.view, str(amount), self.view.language)
+                if sid is not None:
+                    term = ('soft', 'frame_role', ev, 'amount', sid)
+                    self.soft.append(term); self.non_wh.append(term)
+                else:
+                    try:
+                        fnum = float(self.view.language.scalar(str(amount)))
+                    except Exception:
+                        continue
+                    term = ('soft', 'scalar', ev, str(fnum))
+                    self.soft.append(term); self.non_wh.append(term)
+        return ev
+
+    def _fluent(self, tree):
+        _t, rel, subj, val, scope, sign_s, bounded_s, start_s, end_s = tree
+        sign, bounded = int(sign_s), bounded_s == '1'
+        start, end = _opt_int(start_s), _opt_int(end_s)
+        srel = f'{scope}::{rel}' if scope else rel
+        sref = self.ref(subj, 'subject', None)
+        vref = self.ref(val, 'value', None)
+        if bounded or start is not None or end is not None:
+            sref2 = sref if (is_hole(subj) or not isinstance(sref, str) or sref.startswith('?')) else self.grounded(subj)
+            vref2 = vref if (is_hole(val) or not isinstance(vref, str) or vref.startswith('?')) else self.grounded(val)
+            self.hard.append(('state_window', srel, sref2, vref2,
+                              start if start is not None else '?start', end if end is not None else '?stop'))
+            if sign < 0:
+                self.hard.append(('not', ('state', srel, sref2, vref2)))
+            return vref if is_hole(val) else sref
+        if is_hole(subj) or is_hole(val):
+            if not is_hole(subj):
+                sref = self.grounded(subj)
+            if not is_hole(val):
+                vref = self.grounded(val)
+            self.hard.append(('state', srel, sref, vref))
+            if sign < 0:
+                self.hard.append(('not', ('state', srel, sref, vref)))
+        else:
+            term = ('soft', 'state', srel, self.grounded(subj), self.grounded(val))
+            self.soft.append(term); self.non_wh.append(term)
+        return vref if is_hole(val) else sref
+
+    def _trans(self, tree):
+        _t, rel, bearer, from_val, to_val, scope, _sign_s, _after = tree
+        srel = f'{scope}::{rel}' if scope else rel
+        bref = self.ref(bearer, 'subject', None)
+        if not is_hole(bearer):
+            bref = self.grounded(bearer)
+        fref = self.ref(from_val, 'from', None)
+        if not is_hole(from_val):
+            fref = self.grounded(from_val)
+        tref = self.ref(to_val, 'to', None)
+        if not is_hole(to_val):
+            tref = self.grounded(to_val)
+        self.hard.append(('boundary_state', srel, bref, fref, 'initial'))
+        self.hard.append(('boundary_state', srel, bref, tref, 'final'))
+        return tref
+
+    def _edge(self, tree):
+        _t, kind, cause_t, effect_t, direction = tree
+        cref = self.walk(cause_t)
+        eref = self.walk(effect_t)
+        if is_hole(kind):
+            kvar = hole_var(var_name(kind))
+            self.holes[var_name(kind)] = (kvar, 'relation', eref)
+            kref = kvar
+        else:
+            kref = str(kind)
+        self.hard.append(('causal_link', cref, eref, kref, int(direction)))
+        return cref
+
+    def _content(self, tree):
+        _t, parent_t, child_t, _mode, _fact = tree
+        pref = self.walk(parent_t)
+        cref = self.walk(child_t)
+        self.hard.append(('content_frame', pref, cref))
+        return pref
+
+
+def lower_query(view, tree, select_holes=('h0',), mode='bind', aggregation=None, span_table=None):
+    """Lower a template tree + envelope to (FrontierPlan, holes_map)."""
+    from .frontier import FrontierPlan
+    lw = _Lowerer(view, span_table)
+    root_ref = lw.walk(tree)
+    select_vars = tuple(hole_var(h) for h in select_holes)
+    if mode == 'polar':
+        select_vars = (root_ref,) if isinstance(root_ref, str) and root_ref.startswith('?') else ('?answer',)
+    phase_expected = ''
+    for t in lw.hard:
+        if len(t) == 3 and t[0] == 'phase' and isinstance(t[2], str) and not t[2].startswith('?'):
+            phase_expected = t[2]
+            break
+    wh_port = 'value'
+    primary = lw.holes.get(select_holes[0]) if select_holes else None
+    if primary:
+        wh_port = primary[1]
+    plan = QueryPlan(select_vars, tuple(dict.fromkeys(lw.hard)),
+                     aggregation=aggregation,
+                     answer_shape='entity_set' if len(select_vars) > 1 else 'scalar',
+                     soft=tuple(dict.fromkeys(lw.soft)))
+    fp = FrontierPlan(plan, 'truth' if mode == 'polar' else 'object', wh_port,
+                      tuple(dict.fromkeys(lw.non_wh)), phase_expected, 'unified-template',
+                      False, root_ref if isinstance(root_ref, str) else '?ev',
+                      mode == 'polar', False, None, None, True)
+    return fp, lw.holes
+
+
+def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=None,
+                     question='', span_table=None, config=None):
+    """Execute a unified template against a view kernel (graded + strict attempt)."""
+    from .decision import Decision
+    from .frontier import FrontierConfig, _render_value, _coverage_key, _certify_strict
+    from .journal import digest
+    from .logic import obligations_covered
+    cfg = config or FrontierConfig()
+    fp, holes = lower_query(view, tree, select_holes, mode, aggregation, span_table)
+    semantic_hash = getattr(view, 'semantic_hash', '')
+    program = (fp.plan.constraints,)
+    plan_hash = digest([(fp.plan.constraints, fp.plan.soft)])
+
+    if mode == 'polar':
+        rows = [r for r in view.k.solve_partial(fp.plan) if not r.truncated]
+        pos = [r for r in rows if not any(s == 'violated' for _t, s in (r.coverage or ()))]
+        if pos:
+            return Decision('hypothesis', True, alternatives=(False,),
+                            missing=('proof incomplete',), semantic_hash=semantic_hash,
+                            program=program, plan_hash=plan_hash, route='unified-template',
+                            term_coverage=tuple(pos[0].coverage or ()))
+        return Decision('unknown', None, missing=('no native witness',),
+                        semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
+                        route='unified-template')
+
+    try:
+        raw = view.k.solve_partial(fp.plan)
+    except Exception:
+        raw = ()
+    rows = [r for r in raw if not r.truncated]
+    if not rows:
+        return Decision('unknown', None, missing=('no native candidate',),
+                        semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
+                        route='unified-template')
+
+    def render_row(row):
+        if len(select_holes) == 1:
+            return _render_value(view, row, fp)
+        parts = []
+        b = dict(row.bindings or ())
+        for h in select_holes:
+            var = hole_var(h)
+            val = b.get(var, row.value)
+            parts.append(str(view.display(val)) if val is not None else '')
+        conj = ''
+        try:
+            conj = view.language.lexicon.joiner_form('conj', exclude=('alternative', 'contrast', 'consequence'))
+        except Exception:
+            pass
+        joined = (parts[0] + ' ' + conj + ' ' + parts[1]) if len(parts) == 2 and conj else ', '.join(parts)
+        return joined
+
+    by_value = {}
+    clean_values = {}
+    for row in rows:
+        cov = tuple(row.coverage or ())
+        key = _coverage_key(cov)
+        rendered = render_row(row)
+        if not rendered:
+            continue
+        rec = {'key': key, 'mass': float(row.probability or 0.), 'plan': fp, 'row': row,
+               'cov': cov, 'non_wh': fp.non_wh_terms,
+               'ev_id': dict(row.bindings or ()).get(fp.ev_var), 'value': rendered}
+        slot = by_value.setdefault(rendered, {})
+        dk = tuple(sorted(dict(row.bindings or ()).items(), key=lambda kv: str(kv[0])))
+        if dk not in slot or (rec['key'], -rec['mass']) < (slot[dk]['key'], -slot[dk]['mass']):
+            slot[dk] = rec
+        if cov and all(s == 'satisfied' for _t, s in cov) and fp.non_wh_terms \
+                and obligations_covered(cov, fp.non_wh_terms):
+            clean_values.setdefault(rendered, {})[dk] = rec
+
+    ranked = []
+    for value, slot in by_value.items():
+        recs = list(slot.values())
+        bt = min(r['key'] for r in recs)
+        tr = [r for r in recs if r['key'] == bt]
+        mass = max(r['mass'] for r in tr)
+        br = max(tr, key=lambda r: r['mass'])
+        ranked.append((bt[0], bt[1], bt[2], -mass, str(value), {**br, 'value': value}))
+    if not ranked:
+        return Decision('unknown', None, missing=('no native candidate',),
+                        semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
+                        route='unified-template')
+    ranked.sort(key=lambda x: (x[0], x[1], x[2], x[3], x[4]))
+    best = ranked[0]
+    best_rec = best[5]
+    if best[0] > 0:
+        return Decision('unresolved', None,
+                        alternatives=tuple(r[5]['value'] for r in ranked[:4]),
+                        missing=('contradicted candidate',), semantic_hash=semantic_hash,
+                        program=program, plan_hash=plan_hash, route='unified-template',
+                        term_coverage=best_rec['cov'])
+    if len(clean_values) == 1 and best_rec['value'] in clean_values:
+        cert = _certify_strict(view, question, best_rec, cfg, clean_values)
+        if cert is not None:
+            return cert
+    unknown_ports = []
+    for term, status in best_rec['cov']:
+        if status == 'unknown' and len(term) >= 4:
+            unknown_ports.append(str(term[3]) if term[1] in ('frame_role', 'role') else str(term[1]))
+    missing = tuple(dict.fromkeys(unknown_ports)) or (
+        ('proof incomplete',) if best[2] == 0 else ('unresolved dependency',))
+    return Decision('hypothesis', best_rec['value'],
+                    alternatives=tuple(r[5]['value'] for r in ranked[1:5]),
+                    missing=missing, semantic_hash=semantic_hash,
+                    program=program, plan_hash=plan_hash, route='unified-template',
+                    term_coverage=best_rec['cov'])

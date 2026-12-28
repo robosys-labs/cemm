@@ -1,0 +1,116 @@
+import unittest
+
+from cemm_sapiens import Sapiens
+from cemm_sapiens import templates as T
+from cemm_sapiens.situation import Situation
+
+
+def _custom():
+    """Invented language taught ONLY by (text, template, anchors) correspondences.
+
+    No cues/forms/tags are declared for custom tokens.
+    """
+    s = Sapiens(unified=True)
+    src = 'teacher:custom-unified'
+    teach = s.teach_template
+    # P1 participants: frame statements + questions
+    teach('pika va mova sok', T.frame('mova', {'actor': 'pika', 'item': 'sok'}),
+          {'pika': 'pika', 'mova': 'mova', 'sok': 'sok'}, src, goal='T')
+    teach('tulo va vela nib', T.frame('vela', {'actor': 'tulo', 'item': 'nib'}),
+          {'tulo': 'tulo', 'vela': 'vela', 'nib': 'nib'}, src, goal='T')
+    teach('kem va mova sok', T.frame('mova', {'actor': T.hole('h0'), 'item': 'sok'}),
+          {'mova': 'mova', 'sok': 'sok'}, src, goal='Q')
+    teach('pika va mova kem', T.frame('mova', {'actor': 'pika', 'item': T.hole('h0')}),
+          {'pika': 'pika', 'mova': 'mova'}, src, goal='Q')
+    # P4 descriptions: fluent + question
+    teach('sok la rudu', T.fluent('color', 'sok', 'rudu'),
+          {'sok': 'sok', 'rudu': 'rudu'}, src, goal='T')
+    teach('kem la sok', T.fluent('color', 'sok', T.hole('h0')),
+          {'sok': 'sok'}, src, goal='Q')
+    # P2 state changes: transition + to-question (from-question tested programmatically)
+    teach('sok bini luma rudu', T.trans('color', 'sok', 'luma', 'rudu', after_start=5),
+          {'sok': 'sok', 'luma': 'luma', 'rudu': 'rudu'}, src, goal='T')
+    teach('sok bini luma kem', T.trans('color', 'sok', 'luma', T.hole('h0'), after_start=5),
+          {'sok': 'sok', 'luma': 'luma'}, src, goal='Q')
+    # P3 objectives/causal: edge statement + purpose question
+    teach('pika va mova sok zik tulo va vela nib',
+          T.edge('purpose',
+                 T.frame('vela', {'actor': 'tulo', 'item': 'nib'}),
+                 T.frame('mova', {'actor': 'pika', 'item': 'sok'})),
+          {'pika': 'pika', 'mova': 'mova', 'sok': 'sok', 'tulo': 'tulo', 'vela': 'vela', 'nib': 'nib'},
+          src, goal='T')
+    teach('kem zik pika va mova sok',
+          T.edge('purpose',
+                 T.frame(T.hole('h0'), {}),
+                 T.frame('mova', {'actor': 'pika', 'item': 'sok'})),
+          {'pika': 'pika', 'mova': 'mova', 'sok': 'sok'}, src, goal='Q')
+    # P5 outcomes: future/intended frame + question
+    teach('pika va mova sok ori',
+          T.frame('mova', {'actor': 'pika', 'item': 'sok'}, phase='intended', tense='future'),
+          {'pika': 'pika', 'mova': 'mova', 'sok': 'sok'}, src, goal='T')
+    teach('pika va mova kem ori',
+          T.frame('mova', {'actor': 'pika', 'item': T.hole('h0')}, phase='intended', tense='future'),
+          {'pika': 'pika', 'mova': 'mova'}, src, goal='Q')
+    return s
+
+
+class UnifiedTemplateTests(unittest.TestCase):
+    def test_tag_free_custom_language_all_five_purposes(self):
+        s = _custom()
+        for tok in ('pika', 'mova', 'sok', 'kem', 'va', 'zik', 'ori'):
+            self.assertEqual(set(s.language.lexicon.word(tok).tags), set(), tok)
+        s.read('pika va mova sok. sok bini luma rudu. '
+               'pika va mova sok zik tulo va vela nib. pika va mova sok ori.')
+        view = s._unified_situation()
+        # Requirement 1: native structures exist BEFORE any question.
+        preds = {f.predicate for f in view.k.frames.values()}
+        self.assertIn('mova', preds)
+        self.assertTrue(any(f.phase == 'intended' for f in view.k.frames.values()))
+        self.assertTrue(view.k.causes)
+
+        d = s.comprehend('kem va mova sok')
+        self.assertIn('pika', str(d.value), (d.status, d.value, d.missing))
+        d = s.comprehend('pika va mova kem')
+        self.assertIn('sok', str(d.value))
+        d = s.comprehend('kem la sok')
+        self.assertIn('rudu', str(d.value))
+        d = s.comprehend('sok bini luma kem')
+        self.assertIn('rudu', str(d.value), (d.status, d.value))
+        # From-hole programmatically (surface form is ambiguous; lowering is the mechanism).
+        d = T.execute_template(view, T.trans('color', 'sok', T.hole('h0'), 'rudu', after_start=5))
+        self.assertIn('luma', str(d.value), (d.status, d.value, d.missing))
+        d = s.comprehend('kem zik pika va mova sok')
+        self.assertIn('vela', str(d.value), (d.status, d.value, d.missing))
+        d = s.comprehend('pika va mova kem ori')
+        self.assertIn('sok', str(d.value), (d.status, d.value))
+
+    def test_multi_hole_and_transition_endpoints_distinct(self):
+        s = _custom()
+        s.read('pika va mova sok. sok bini luma rudu.')
+        view = s._unified_situation()
+        d = T.execute_template(
+            view, T.frame('mova', {'actor': T.hole('who'), 'item': T.hole('what')}),
+            select_holes=('who', 'what'))
+        self.assertIn('pika', str(d.value))
+        self.assertIn('sok', str(d.value))
+        d_to = T.execute_template(view, T.trans('color', 'sok', 'luma', T.hole('h0'), after_start=5))
+        d_from = T.execute_template(view, T.trans('color', 'sok', T.hole('h0'), 'rudu', after_start=5))
+        self.assertIn('rudu', str(d_to.value))
+        self.assertIn('luma', str(d_from.value))
+        self.assertNotEqual(str(d_to.value), str(d_from.value))
+
+    def test_retraction_revokes_template_grammar(self):
+        s = _custom()
+        s.language.retract('teacher:custom-unified')
+        self.assertEqual(s.language.parse_template('pika va mova sok', goal='T'), ())
+
+    def test_partial_template_keeps_grounded_siblings(self):
+        s = Sapiens()
+        view = Situation((), 32, s.language, frontier=True)
+        out = T.materialize(view, T.frame('mova', {'actor': 'pika', 'item': T.hole('h0')}))
+        self.assertIsNotNone(out.get('frame'))
+        self.assertIn('item', out.get('missing_roles', ()))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -148,11 +148,17 @@ class PerRowSoftCoverageTests(unittest.TestCase):
         self.assertEqual(dict(rows[items[0]].coverage)[plan.soft[0]], 'violated')
 
     def test_soft_branch_budget_reports_incomplete_instead_of_dropping(self):
+        # Budget counts uncertain (latent) branches, mirroring hard-join
+        # materialization: certain branches never consume ambiguity budget.
+        # (Step 1 test counted every deterministic branch; replaced per C11.)
         k = BeliefKernel()
         actor = k.new_entity('actor')
+        x = k.new_entity('x')
+        y = k.new_entity('y')
+        mid = k.mention('ref', 'thing', options=((x, .6), (y, .4)))
         for index in range(4):
             item = k.new_entity(f'item{index}')
-            k.add_event('carry', {'actor': actor, 'item': item},
+            k.add_event('carry', {'actor': mid, 'item': item},
                         phase='actual', epistemic=Epistemic.REPORTED,
                         execute=False, identity=f'ev{index}')
         plan = QueryPlan(
@@ -160,7 +166,7 @@ class PerRowSoftCoverageTests(unittest.TestCase):
             (('phase', '?ev', '?ph'), ('polarity', '?ev', 1),
              ('frame_role', '?ev', 'item', '?answer')),
             max_assignments=2,
-            soft=(('soft', 'frame_op', '?ev', 'carry'),))
+            soft=(('soft', 'frame_role', '?ev', 'actor', x),))
         rows = k.solve_partial(plan)
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0].status, 'incomplete')

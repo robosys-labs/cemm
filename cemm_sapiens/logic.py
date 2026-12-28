@@ -135,13 +135,14 @@ def _rows(k, goal, explicit_phase, signed, domains=None):
                 return
             raw=values[i]; term=args[i]
             m=('mention',raw)
-            variants=k.binding_options(raw) if i in refs else ()
+            _mention_const=(not _variable(term) and term==raw and raw in getattr(k,'bindings',{}))
+            variants=k.binding_options(raw) if (i in refs or _mention_const) else ()
             if variants and raw in k.mentions:ev=ev+k.mentions[raw].evidence
             for actual,probability in variants or ((raw,1.),):
                 if variants and m in latent and latent[m]!=actual:continue
                 if _variable(term):
                     if term in env and env[term]!=actual:continue
-                elif term not in ('*',None) and actual!=term:continue
+                elif term not in ('*',None) and actual!=term and not (variants and _mention_const):continue
                 new=_variable(term) and term not in env
                 uncertain=bool(variants) and m not in latent and (len(variants)>1 or probability!=1.)
                 if new:env[term]=actual
@@ -752,7 +753,9 @@ def _soft_probe_rows(kernel,goal,phase,signed,domains,materialize):
     seen=set();out=[]
     for row in collected:
         sig=(repr(sorted(row.bindings.items(),key=lambda kv:str(kv[0]))),
-             repr(sorted(row.latent.items(),key=lambda kv:repr(kv[0]))))
+             repr(sorted(row.latent.items(),key=lambda kv:repr(kv[0]))),
+             repr(sorted(row.factors.items(),key=lambda kv:repr(kv[0]))),
+             repr(tuple((e.source,e.channel,repr(e.detail)) for e in row.evidence)))
         if sig in seen:continue
         seen.add(sig);out.append(row)
     return out
@@ -990,7 +993,11 @@ def execute(kernel,plan,partial=False):
             for _current,_coverage in states:
                 for _branch,_status in _apply_prepared_soft(_prepared,_current):
                     _next.append((_branch,_coverage+((_term,_status),)))
-                    if len(_next)>plan.max_assignments:return incomplete
+            # Certain (latent-free) branches never consume the ambiguity budget,
+            # mirroring hard-join materialization; only uncertain branches count.
+            # An absolute guard still prevents unbounded expansion.
+            if sum(1 for _r,_c in _next if _r.latent)>plan.max_assignments:return incomplete
+            if len(_next)>max(plan.max_assignments*64,65536):return incomplete
             states=_next
     # Scalar expressions are evaluated only over complete assignments.
     # Every operand keeps the proof of its source join.

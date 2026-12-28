@@ -98,6 +98,8 @@ class AcquiredLanguageMemory:
         # statement proposal is rebuilt; caches keyed on it are exact.
         self._proposal_version=0
         self.constructions=Language()
+        self.template_language=Language()
+        self._template_lessons=[]
         self.active_construction_keys=frozenset()
         self._lemma_cache={}
         self._rebuild()
@@ -306,8 +308,27 @@ class AcquiredLanguageMemory:
         self._rebuild()
         return self
 
+    def teach_template(self,text,template,anchors,source,weight=1.,goal='T'):
+        """Teach one native template construction (tag-free correspondence)."""
+        if not source:
+            raise ValueError('template source required')
+        self.template_language.teach_template(text,template,anchors,str(source),weight,goal=goal)
+        self._template_lessons.append((str(source),str(text),goal))
+        self._lemma_cache.clear()
+        return self
+
+    def parse_template(self,text,goal='T',limit=8,max_span_tokens=6):
+        return self.template_language.parse_template(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens)
+
     def retract(self,source):
         changed=self.lessons.pop(source,None) is not None
+        _tl=getattr(self,'template_language',None)
+        if _tl is not None:
+            try:_tl.retract(str(source))
+            except Exception:pass
+        _before=len(getattr(self,'_template_lessons',()) or ())
+        self._template_lessons=[x for x in (self._template_lessons or ()) if x[0]!=str(source)]
+        changed=changed or len(self._template_lessons)!=_before
         _ls=getattr(self,'lexical_space',None)
         if _ls is not None and _ls.retract(str(source)):
             changed=True
@@ -674,6 +695,7 @@ class AcquiredLanguageMemory:
                 seen=self.lexicon.word(candidate)
                 return bool(seen.known or seen.tags) or candidate in self.lexicon.lemma \
                     or candidate in set(self.lexicon.lemma.values()) \
+                    or candidate in self.operator_posteriors \
                     or bool(self.encountered_forms.get(candidate))
             root=self.lexicon.morph.root(value)
             if root and attested(root):value=root

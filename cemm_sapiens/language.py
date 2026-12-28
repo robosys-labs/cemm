@@ -177,6 +177,44 @@ class Language:
                         self.add(kind,pattern,replace(semantic,symbol,f'${at}'),w,
                                  tuple(dict.fromkeys((*pair,producer))))
 
+    def teach_template(self,text,template,anchors,source,weight=1.,goal='T'):
+        """Teach a native template construction from an utterance correspondence.
+
+        Anchors map surface spans to native template leaves (operators, values,
+        holes). Slot categories are derived from tree positions by the chart;
+        no lexical tag lists are required. Unanchored tokens stay literal.
+        """
+        return self.teach(text,template,anchors,source,weight,goal=goal,keep_names=False)
+
+    def parse_template(self,text,goal='T',limit=8,max_span_tokens=6):
+        """Parse text into native template trees (complete coverings only)."""
+        tokens=self.tokens(text)
+        while tokens and not any(ch.isalnum() for ch in tokens[0]):
+            tokens=tokens[1:]
+        while tokens and not any(ch.isalnum() for ch in tokens[-1]):
+            tokens=tokens[:-1]
+        if not tokens:
+            return ()
+        temporary='@surface:'+sha256(text.encode()).hexdigest()[:16]
+        closed=set(self.ignore)|set(self.breaks)
+        try:
+            for start in range(len(tokens)):
+                for stop in range(start+1,min(len(tokens),start+max_span_tokens)+1):
+                    span=tokens[start:stop]
+                    if any(x in closed for x in span):
+                        continue
+                    if any(not any(ch.isalnum() for ch in tok) for tok in span):
+                        continue
+                    self.add('E',span,' '.join(span),.04,temporary)
+            parses=self.chart.parse(tokens,goal=goal,limit=limit)
+        finally:
+            self.chart.retract(temporary)
+        def _specificity(tree):
+            if isinstance(tree,tuple):
+                return sum(_specificity(x) for x in tree)
+            return 1 if isinstance(tree,str) and tree else 0
+        return tuple(sorted((p.meaning for p in parses),key=_specificity,reverse=True))
+
     def infer_leaf(self,text,tree,source,weight=1.):
         """Fill a missing lexical item through inverse execution of known rules."""
         tokens=self.tokens(text)
