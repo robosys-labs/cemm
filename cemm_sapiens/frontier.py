@@ -14,7 +14,7 @@ from dataclasses import dataclass, asdict, fields
 from pathlib import Path
 
 from .nucleus import QueryPlan
-from .logic import coverage_by_value, obligations_covered
+from .logic import obligations_covered
 from .frames import from_constructions, from_question_proposals, wh_port_candidates
 
 WH_KNOWN_PORTS = ('actor', 'item', 'to', 'location', 'origin', 'time', 'amount', 'value')
@@ -690,7 +690,7 @@ def execute_frontier(view, question, graded=False, config=None):
         for row in rows:
             if not getattr(row, 'bindings', None):
                 continue
-            cov = coverage_by_value(view.k, fp.non_wh_terms, row)
+            cov = tuple(getattr(row, 'coverage', ()) or ())
             statuses = [s for _, s in cov]
             viol = statuses.count('violated')
             unk = statuses.count('unknown')

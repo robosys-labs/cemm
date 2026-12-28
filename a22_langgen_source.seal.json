@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "4100f43a1444ce2e77a4e7ce9380b8d90e04d9646e9569020a01da315d7c8356",
+ "aggregate_sha256": "8089d5c7df406f411436e767b66a09a98ed3ebf3fd49ac624adc9ad84f1159ab",
  "file_count": 70,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -25,10 +25,10 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "43943dcf2f2bb989f55e71634ae861abf4158ecf65bb331de734ef660e4fe6da",
+  "facade.py": "3e8cb5b535e982912f41abc1cacea2784c716b32314b7ebc822148ed1247d8a7",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
-  "frontier.py": "21945c199045664295a47f488e5706aca1595a145a3300634e73310e989f82d5",
+  "frontier.py": "2e419d32d3d3bda12600855e2409675a000a0722e51ea59184f482500acf2d5b",
   "grounding.py": "6a94674c261f84673078d0735cfb386e1bde4e5082f18775e6486e90986d8378",
   "identifiability.py": "aeb54e5fb341dba5dbb865d26472a7e9023e00662f5ecbcb2885d8f9d0d2f95b",
   "incidence.py": "6351d954aae11f3541a9ad99d3361ee0eed4f2090c22e2c12954990b38883ffc",
@@ -42,7 +42,7 @@
   "learning_gate.py": "f6123ff3cd0623fc7d2acb34d6bccab2848ab3314d92360fbd56260c7eff4708",
   "lexical_space.py": "107a1443310bddeef470f96050f3ff2d0e4ca0502c07c80c92e3a86589ae6951",
   "linkage.py": "7225128443f31b0a1d9bbf16c7265e6fde7d74bfad5717301e33e265aa62e5e9",
-  "logic.py": "17786501dac5c31f70a2b4c83ba8d91f3f92d0a4427441aa74fbc82a9ab1de7e",
+  "logic.py": "999597f8f7cbbbef7d767817915635603f4007057c53e61cd997c20c83c53547",
   "meaning.py": "01921350283286db7447dd1c00ef35efc816f8f703a2151ba8c1dd504d4f40d7",
   "memory_log.py": "91eb31f1351d4b74f7a5a8770a8c3dae6da6988dd147af5dcc9d92aaca120d67",
   "migration.py": "884df9043cf21c404c81d22c5f1ae6a0ce178baaa606f535894aafa85a741249",
@@ -74,5 +74,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "M5 lexical-alignment fallback plus autonomous shared-event reconstruction: graded-only tentative span alignment from source text (lexicographic ranking by request-type match, passage-IDF-weighted record relevance, operator side, proximity, head similarity; denied/scoped records excluded via claim sign/context; interrogative and question-echo spans excluded by tag/lemma checks; never consulted in strict decide, never supported) lifts SQuAD-dev graded F1 from 0.107 to 0.189 with U5 forbidden (calibration on dev prefix 120: base 0.087, fallback 0.134, lexical-preferred 0.141, foil supported 0 in all trials; config in evaluation/frontier_calibration_v1.json). _reconstruct_shared_events in AcquiredLanguageMemory promotes shared executable event structures from schema trials without whole-record transferable admission: one representative per independent binding, common signed effect patterns, prototype alignment over known-operator trials, identifiability guard at four or more episodes, aligned-rival trials excluded from prototypes so a hypothesis cannot authenticate itself, merging into learned_effects/operator_posteriors with exact retraction. Controlled demonstration: invented glorped aligns to give at 0.85 across four varied transfer episodes and executes in a new episode (Who gave -> supported Nia, Who owned -> supported Omar); prototype retraction revokes the correspondence, episode retraction removes effects, indistinguishable-signature foil blocks promotion, single binding never promotes; reconstruction also works from injected trials with invented fillers. Latent tuple-provenance Evidence crash exposed by aligned readings is fixed by flattening nested source tuples at claim construction. Ordinary-prose accumulation over 120 dev passages in one learning instance measured F1 0.154 with zero promotions: single-passage QA rarely repeats shared effect structures, so the remaining ceiling is candidate generation. M5 gate report (evaluation/M5_GATE_REPORT.md) records honestly that the pre-registered >0.62 dev gate and >0.60 benchmark gates are NOT met (MC160 graded baseline 12/240, prose dev answerable 0.1875, summary dev content-unit F1 0.5428); locked holdout not run. Gate: checks 313 + tests 283 + acceptance 58 OK. Default frontier=False legacy behavior unchanged apart from the evidence-flattening repair."
+ "note": "Step 1 per-row three-valued soft execution: logic.execute(partial=True) prepares each soft term once (external-key indexed probe, no beam*32 silent truncation, explicit incomplete on max_assignments exhaustion) and evaluates every surviving hard row independently so satisfied rows expand and unknown/violated rows are retained with local-domain coverage; per-value coverage comes from the best explanation row under (violated, -satisfied, unknown); coverage_by_value uses the same evaluator; frontier.py consumes row.coverage instead of recomputing, and strict decide() falls through uncertified frontier hypotheses to legacy certification while graded comprehend() keeps honest hypothesis values. Whole-phrase multi-token label matching with taught plural rules only (custom-language test). Gate: checks 321 + tests 283 + acceptance 58 OK. Panels unchanged vs pre-Step-1 HEAD: sealed 40/40, blind 40/40, fables 17 pass/13 miss/0 wrong (one diagnostic status unknown->unresolved), fresh 50/50 and 39/39 identical, neutral 158 pass/0 wrong/30 miss identical. SQuAD-dev graded F1 0.1889 with U5 guard and frozen lexical language (structural 0.1074), unchanged vs M5; funnel stages and role accuracy 123/123 unchanged; MC160 11/240, prose dev answerable 0.1875, holdout answerable 0.1062, foil supported 0. Locked holdout not run (dev gate 0.62 not met)."
 }

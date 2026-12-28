@@ -576,107 +576,270 @@ def _aggregate(operation, values):
     raise ValueError('unknown aggregation')
 
 
-def _soft_rows(kernel,goal,phase,signed):
-    out=[]
-    for row in _rows(kernel,goal,phase,signed,getattr(kernel,'identity_domains',None)):
+_INTERNAL_SOFT_VAR='?__soft_probe_'
+
+
+def _materialize_rows(iterator,limit):
+    """Collect rows, charging only uncertain (latent) rows to the ambiguity budget."""
+    out=[];uncertain=0
+    for row in iterator:
+        if row.latent:
+            uncertain+=1
+            if uncertain>limit:return None
         out.append(row)
-        if len(out)>=kernel.beam*32:
-            break
     return out
 
 
-def _join_rows(left,right):
-    return list(_join(left,right)) if left and right else []
-
-
-def _frame_label_probe(kernel,evar,port,token,phase,signed,pv='?flp'):
+def _soft_singularizer(kernel):
     rules=getattr(kernel,'plural_rules',()) or ()
-    def _sing(t):
-        for suf,repl,m,excl in rules:
-            if len(t)>=m and t.endswith(suf) and not any(t.endswith(x) for x in excl):
-                return t[:-len(suf)]+repl
-        return t
-    probe=_soft_rows(kernel,('frame_role',evar,port,pv),phase,signed)
-    want=_sing(str(token).casefold())
-    keep=[]
-    for row in probe:
-        ident=row.bindings.get(pv)
-        ent=kernel.entities.get(str(ident)) if ident else None
-        if ent is None:continue
-        if any(_sing(tok.casefold())==want for alias in ent.aliases for tok in str(alias).split()):
-            keep.append(row)
-    return keep
+    def singular(token):
+        text=str(token).casefold()
+        for suffix,repl,minimum,exclude in rules:
+            if (len(text)>=minimum and text.endswith(suffix)
+                    and not any(text.endswith(x) for x in exclude)):
+                return text[:-len(suffix)]+repl
+        return text
+    return singular
 
 
-def _eval_frontier_soft(kernel,term,rows,phase,signed):
-    """Evaluate one frame-namespace soft term three-valued on surviving rows.
+def _label_tokens(text,singular):
+    return tuple(singular(tok) for tok in str(text).casefold().split() if tok)
 
-    'satisfied' joins and narrows rows; 'unknown' (no evidence anywhere for
-    the queried predicate/phase/port) and 'violated' (evidence exists but is
-    incompatible with every surviving row) both keep rows for ranking, with
-    violated ranking below unknown by consumers.
+
+def _label_phrase_matches(alias,label,singular):
+    """Whole normalized alias phrase; a one-token label matches its head token."""
+    want=_label_tokens(label,singular)
+    if not want:return False
+    have=_label_tokens(alias,singular)
+    if len(want)>1:return have==want
+    return want[0] in have
+
+
+def _entity_has_label(kernel,identity,label,singular):
+    ent=kernel.entities.get(str(identity)) if identity else None
+    if ent is None:return False
+    return any(_label_phrase_matches(alias,label,singular)
+               for alias in (getattr(ent,'aliases',()) or ()))
+
+
+def _bound_or_constant(bindings,token):
+    if isinstance(token,str) and token.startswith('?'):
+        return bindings.get(token)
+    return token
+
+
+def _event_label_matches(kernel,evar,role,pv,label,singular,probe_row):
+    bindings=probe_row.bindings
+    ident=bindings.get(pv)
+    candidates=[ident] if ident else []
+    event_id=_bound_or_constant(bindings,evar)
+    event_id=str(event_id or '').removeprefix('frame:')
+    event=(kernel._event_index.get(event_id)
+           if event_id and hasattr(kernel,'_event_index') else None)
+    role_name=_bound_or_constant(bindings,role)
+    if event is not None:
+        for name,value in event.roles.items():
+            if (name=='possessor' or name==str(role_name)+'/owner'
+                    or name=='descriptor_possessor'
+                    or name.startswith('descriptor_possessor/')):
+                candidates.append(value)
+    return any(_entity_has_label(kernel,cand,label,singular)
+               for cand in candidates)
+
+
+def _strip_internal_bindings(row):
+    internal=[k for k in row.bindings
+              if isinstance(k,str) and k.startswith(_INTERNAL_SOFT_VAR)]
+    if not internal:return row
+    clean={k:v for k,v in row.bindings.items() if k not in internal}
+    return _Row(clean,row.latent,row.factors,row.evidence,row.disputed)
+
+
+def _external_binding_keys(bindings):
+    return tuple(sorted(k for k in bindings
+                        if not (isinstance(k,str)
+                                and k.startswith(_INTERNAL_SOFT_VAR))))
+
+
+def _make_probe_matcher(probe_rows):
+    """Per-row join against a fixed probe relation, indexed when keys are uniform.
+
+    Probe-local internal variables are excluded from the join keys; they carry
+    only the witness of this soft term and never participate in later terms.
+    """
+    if not probe_rows:
+        return lambda row: []
+    key_sets={_external_binding_keys(p.bindings) for p in probe_rows}
+    if len(key_sets)==1:
+        keys=next(iter(key_sets))
+        index=None
+        try:
+            index=defaultdict(list)
+            for p in probe_rows:
+                index[tuple(p.bindings[k] for k in keys)].append(p)
+        except TypeError:
+            index=None
+        if index is not None:
+            def match(row):
+                if not keys:
+                    candidates=probe_rows
+                elif all(k in row.bindings for k in keys):
+                    candidates=index.get(
+                        tuple(row.bindings[k] for k in keys),())
+                else:
+                    shared=tuple(k for k in keys if k in row.bindings)
+                    if not shared:
+                        candidates=probe_rows
+                    else:
+                        candidates=[p for p in probe_rows
+                                    if all(row.bindings[k]==p.bindings[k]
+                                           for k in shared)]
+                out=[]
+                for probe in candidates:
+                    merged=row.merge(probe)
+                    if merged is not None:out.append(merged)
+                return out
+            return match
+    def match(row):
+        out=[]
+        for probe in probe_rows:
+            shared=row.bindings.keys() & probe.bindings.keys()
+            if all(row.bindings[k]==probe.bindings[k] for k in shared):
+                merged=row.merge(probe)
+                if merged is not None:out.append(merged)
+        return out
+    return match
+
+
+def _prepare_soft_term(kernel,term,phase,signed,domains,materialize,serial):
+    """Precompute the probe relation and local-domain check for one soft term.
+
+    Returns ``None`` when probe materialization exhausts the ambiguity budget,
+    otherwise a matcher description consumed per row by ``_apply_prepared_soft``.
     """
     kind=term[1]
-    if kind in ('frame_op','frame_phase'):
-        evar,csv=term[2],str(term[3])
-        goal_name='frame' if kind=='frame_op' else 'phase'
-        probe=[]
-        for name in csv.split(','):
-            if name:
-                probe.extend(_soft_rows(kernel,(goal_name,evar,name),phase,signed))
-        if not probe:return rows,'unknown'
-        joined=_join_rows(rows,probe)
-        if not joined:return rows,'violated'
-        return joined,'satisfied'
-    if kind=='frame_role':
-        evar,port,val=term[2],term[3],term[4]
-        group=_soft_rows(kernel,('frame_role',evar,port,val),phase,signed)
-        if not group:
-            probe=_soft_rows(kernel,('frame_role',evar,port,'?softprobe_cov'),phase,signed)
-            status='unknown'
-            if probe and _join_rows(rows,probe):status='violated'
-            return rows,status
-        joined=_join_rows(rows,group)
-        if not joined:return rows,'violated'
-        return joined,'satisfied'
+    fresh=f'{_INTERNAL_SOFT_VAR}{serial}'
+    if kind in ('frame_op','op'):
+        goal_name='frame' if kind=='frame_op' else 'event'
+        probe_rows=[]
+        for name in str(term[3]).split(','):
+            if not name:continue
+            group=materialize(_rows(kernel,(goal_name,term[2],name),
+                                    phase,signed,domains))
+            if group is None:return None
+            probe_rows.extend(group)
+        return {'probe':_make_probe_matcher(probe_rows),
+                'domain':None,
+                'on_miss':'violated' if probe_rows else 'unknown'}
+    if kind=='frame_phase':
+        probe_rows=materialize(_rows(kernel,('phase',term[2],term[3]),
+                                     phase,signed,domains))
+        if probe_rows is None:return None
+        return {'probe':_make_probe_matcher(probe_rows),
+                'domain':None,
+                'on_miss':'violated' if probe_rows else 'unknown'}
+    if kind in ('frame_role','role','state'):
+        goal=tuple(term[1:])
+        probe_rows=materialize(_rows(kernel,goal,phase,signed,domains))
+        if probe_rows is None:return None
+        domain_goal=goal[:-1]+(fresh,)
+        domain_rows=materialize(_rows(kernel,domain_goal,phase,signed,domains))
+        if domain_rows is None:return None
+        return {'probe':_make_probe_matcher(probe_rows),
+                'domain':_make_probe_matcher(domain_rows),
+                'on_miss':'unknown'}
     if kind=='frame_label':
-        evar,port,token=term[2],term[3],term[4]
-        probe=_frame_label_probe(kernel,evar,port,token,phase,signed)
-        if not probe:
-            group=_soft_rows(kernel,('frame_role',evar,port,'?softprobe_cov'),phase,signed)
-            status='unknown'
-            if group and _join_rows(rows,group):status='violated'
-            return rows,status
-        joined=_join_rows(rows,probe)
-        if not joined:return rows,'violated'
-        return joined,'satisfied'
-    raise ValueError('not a frontier soft kind: '+str(kind))
+        pv=fresh+'v'
+        base_rows=materialize(_rows(kernel,('frame_role',term[2],term[3],pv),
+                                    phase,signed,domains))
+        if base_rows is None:return None
+        singular=_soft_singularizer(kernel)
+        probe_rows=[r for r in base_rows
+                    if _entity_has_label(kernel,r.bindings.get(pv),
+                                         term[4],singular)]
+        return {'probe':_make_probe_matcher(probe_rows),
+                'domain':_make_probe_matcher(base_rows),
+                'on_miss':'unknown'}
+    if kind=='label_role':
+        pv=fresh+'v'
+        base_rows=materialize(_rows(kernel,('role',term[2],term[3],pv),
+                                    phase,signed,domains))
+        if base_rows is None:return None
+        singular=_soft_singularizer(kernel)
+        probe_rows=[r for r in base_rows
+                    if _event_label_matches(kernel,term[2],term[3],pv,
+                                            term[4],singular,r)]
+        return {'probe':_make_probe_matcher(probe_rows),
+                'domain':_make_probe_matcher(base_rows),
+                'on_miss':'unknown'}
+    if kind=='scalar':
+        try:want=float(term[3])
+        except (TypeError,ValueError):
+            return {'probe':lambda row:[],'domain':None,'on_miss':'unknown'}
+        pv=fresh+'v'
+        base_rows=materialize(_rows(kernel,('role',term[2],'amount',pv),
+                                    phase,signed,domains))
+        if base_rows is None:return None
+        scalars=getattr(kernel,'scalars',{}) or {}
+        probe_rows=[r for r in base_rows
+                    if scalars.get(str(r.bindings.get(pv)))==want]
+        return {'probe':_make_probe_matcher(probe_rows),
+                'domain':_make_probe_matcher(base_rows),
+                'on_miss':'unknown'}
+    raise ValueError('not a soft term kind: '+str(kind))
+
+
+def _apply_prepared_soft(prepared,row):
+    """Evaluate one prepared soft term against one row.
+
+    Satisfied terms expand the row with matching probe bindings; unknown and
+    violated terms keep the row untouched with their own status, so competing
+    explanations are never deleted before ranking.
+    """
+    matched=prepared['probe'](row)
+    if matched:
+        return [(_strip_internal_bindings(m),'satisfied') for m in matched]
+    domain=prepared.get('domain')
+    if domain is not None:
+        status='violated' if domain(row) else 'unknown'
+    else:
+        status=prepared.get('on_miss','unknown')
+    return [(row,status)]
+
+
+def _coverage_tier(coverage):
+    violated=satisfied=unknown=0
+    for _term,status in (coverage or ()):
+        if status=='violated':violated+=1
+        elif status=='satisfied':satisfied+=1
+        else:unknown+=1
+    return (violated,-satisfied,unknown)
 
 
 def coverage_by_value(kernel,soft_terms,row):
-    """Exact three-valued soft coverage for one specific surviving result row.
+    """Three-valued soft coverage for one specific result row.
 
-    frame_op/frame_phase are probed with the variable event var and joined
-    against the row, so a known-but-different operator/phase on this row's
-    frame is 'violated' (never flattened to 'unknown' by concrete probing).
-    frame_role/frame_label substitute the row's concrete frame id.
+    Uses the same per-row evaluation as partial execution so diagnostics and
+    execution never disagree about satisfied/contradicted/unknown terms.
     """
-    b=dict(row.bindings)
-    single=_Row(dict(b),{},{},tuple(getattr(row,'evidence',()) or ()))
-    out=[]
-    for term in soft_terms:
-        if term[1] in ('frame_op','frame_phase'):
-            bound=tuple(term)
-        else:
-            bound=tuple(b[x] if (i>=2 and isinstance(x,str) and x.startswith('?')
-                                 and x in b) else x
-                        for i,x in enumerate(term))
-        eff_phase={t[2] for t in soft_terms if len(t)>2 and isinstance(t[2],str)}
-        eff_phase.update(v for v in b.values() if isinstance(v,str))
-        eff_phase.update(k for k in b if isinstance(k,str))
-        _,status=_eval_frontier_soft(kernel,bound,[single],eff_phase,set())
-        out.append((term,status))
-    return tuple(out)
+    bindings=dict(getattr(row,'bindings',()) or ())
+    base=_Row(bindings,{},{},tuple(getattr(row,'evidence',()) or ()))
+    phase={t[2] for t in soft_terms
+           if len(t)>2 and isinstance(t[2],str)}
+    domains=getattr(kernel,'identity_domains',None)
+    states=[(base,())]
+    for index,term in enumerate(soft_terms):
+        prepared=_prepare_soft_term(
+            kernel,term,phase,set(),domains,
+            lambda iterator:_materialize_rows(iterator,65536),index)
+        if prepared is None:raise RuntimeError('soft probe budget exhausted')
+        next_states=[]
+        for current,coverage in states:
+            for new_row,status in _apply_prepared_soft(prepared,current):
+                next_states.append((new_row,coverage+((term,status),)))
+        states=next_states
+    if not states:return ()
+    return min(states,key=lambda pair:_coverage_tier(pair[1]))[1]
 
 
 def obligations_covered(coverage,required_terms):
@@ -734,13 +897,7 @@ def execute(kernel,plan,partial=False):
     incomplete=(QueryResult(None,'incomplete',0.,truncated=True),)
     def materialize(iterator):
         # Certain facts never consume the ambiguity budget.
-        rows=[];uncertain=0
-        for row in iterator:
-            if row.latent:
-                uncertain+=1
-                if uncertain>plan.max_assignments:return None
-            rows.append(row)
-        return rows
+        return _materialize_rows(iterator,plan.max_assignments)
     phase={c[1] for c in plan.constraints if len(c)==3 and c[0]=='phase'}
     signed={c[1][1] for c in plan.constraints if len(c)==2 and c[0]=='not' and
             len(c[1])==3 and c[1][0] in ('event','frame')}
@@ -770,151 +927,32 @@ def execute(kernel,plan,partial=False):
         rows=materialize(_join(rows,parts.pop(i)))
         if rows is None:return incomplete
         if not rows:return ()
-    soft_coverage=()
+    # Partial execution evaluates each soft term independently against every
+    # surviving hard row.  A satisfied term expands matching witnesses on that
+    # row; unknown and contradicted terms retain the row with their own status.
+    # Competing explanations are therefore never deleted before ranking.
+    states=[(row,()) for row in rows]
     if partial and getattr(plan,'soft',()):
-        _cov=[]
+        domains=getattr(kernel,'identity_domains',None)
         for _soft_index,_term in enumerate(plan.soft):
-            if _term[1] in ('frame_op','frame_phase','frame_role','frame_label'):
-                _res,_status=_eval_frontier_soft(kernel,_term,rows,phase,signed)
-                _cov.append((_term,_status))
-                if _status=='satisfied':
-                    rows=_res
-                    if not rows:return ()
-                continue
-            if _term[1] in ('op','scalar'):
-                # Structural/scalar demotion: ('soft','op',evar,ops_csv)
-                # accepts any declared-equivalent operator present in
-                # the claims; ('soft','scalar',evar,amount) checks the
-                # bound event's amount against the scalar ledger.
-                if _term[1]=='op':
-                    _probe=[]
-                    for _opname in str(_term[3]).split(','):
-                        if not _opname:continue
-                        _g=materialize(_rows(kernel,('event',_term[2],_opname),
-                                             phase,signed,
-                                             getattr(kernel,'identity_domains',None)))
-                        if _g is None:return incomplete
-                        _probe.extend(_g)
-                else:
-                    _probe=[] if True else []
-                    _g=materialize(_rows(kernel,('role',_term[2],'amount','?softprobe'),
-                                         phase,signed,
-                                         getattr(kernel,'identity_domains',None)))
-                    if _g is None:return incomplete
-                    try:_want=float(_term[3])
-                    except (TypeError,ValueError):_want=None
-                    _probe=[_r for _r in _g
-                            if kernel.scalars.get(str(_r.bindings.get('?softprobe'))) == _want] \
-                        if _want is not None else []
-                    if not _probe and _g:
-                        _cov.append((_term,'violated'));continue
-                if not _probe:
-                    _cov.append((_term,'unknown'));continue
-                _joined=materialize(_join(rows,_probe))
-                if _joined is None:return incomplete
-                if not _joined:
-                    _cov.append((_term,'violated'));continue
-                rows=_joined
-                _cov.append((_term,'satisfied'))
-                continue
-            if _term[1]=='label_role':
-                # Referential evidence by entity label: the role's
-                # filler must bear the token among its aliases.
-                # No filler rows = unknown; fillers exist but none
-                # bears the token = violated; a compatible bearer
-                # joins as satisfied.
-                _evar,_role,_token=_term[2],_term[3],str(_term[4])
-                _pv=f'?softprobe{_soft_index}'
-                _rules=getattr(kernel,'plural_rules',()) or ()
-                def _sing(_t):
-                    for _suf,_repl,_min,_excl in _rules:
-                        if len(_t)>=_min and _t.endswith(_suf) \
-                                and not any(_t.endswith(x) for x in _excl):
-                            return _t[:-len(_suf)]+_repl
-                    return _t
-                def _label_matches(_row):
-                    _ident=_row.bindings.get(_pv)
-                    _cands=[_ident] if _ident else []
-                    # A role filler's nominal may realize the
-                    # description through its possessor chain
-                    # (``harmlessness of protests toward ...
-                    # policy`` asks of the protests; features ridiculed
-                    # of a party ask of that party): possessor and
-                    # descriptor-possessor fillers on the same event
-                    # carry that label evidence for the owned role.
-                    _ev_id=str(_row.bindings.get(_evar,'')).removeprefix('frame:')
-                    _ev=(kernel._event_index.get(_ev_id)
-                         if _ev_id and hasattr(kernel,'_event_index') else None)
-                    if _ev is not None:
-                        for _rn,_rv in _ev.roles.items():
-                            if (_rn=='possessor'
-                                    or _rn==_role+'/owner'
-                                    or _rn=='descriptor_possessor'
-                                    or _rn.startswith('descriptor_possessor/')):
-                                _cands.append(_rv)
-                    for _cand in _cands:
-                        _ent=kernel.entities.get(str(_cand)) if _cand else None
-                        if _ent is None:continue
-                        if any(_sing(_tok.casefold())==_sing(_token.casefold())
-                               for _alias in _ent.aliases
-                               for _tok in str(_alias).split()):
-                            return True
-                    return False
-                _probe_roles=(_role,)
-                _probe=[]
-                for _pr in _probe_roles:
-                    _g=materialize(_rows(
-                        kernel,('role',_evar,_pr,_pv),phase,signed,
-                        getattr(kernel,'identity_domains',None)))
-                    if _g is None:return incomplete
-                    _probe.extend(_g)
-                if not _probe:
-                    _cov.append((_term,'unknown'));continue
-                _matched=[_r for _r in _probe if _label_matches(_r)]
-                if not _matched:
-                    _cov.append((_term,'violated'));continue
-                _joined=materialize(_join(rows,_matched))
-                if _joined is None:return incomplete
-                if not _joined:
-                    _cov.append((_term,'violated'));continue
-                rows=_joined
-                _cov.append((_term,'satisfied'))
-                continue
-            _goal=tuple(_term[1:])
-            _group=materialize(_rows(kernel,_goal,phase,signed,
-                                     getattr(kernel,'identity_domains',None)))
-            if _group is None:return incomplete
-            if not _group:
-                # Distinguish contradicted from unknown: evidence for
-                # the same subject/event with a *different* value is a
-                # contradiction; no evidence at all is merely unknown.
-                _probe_goal=((_goal[0],_goal[1],_goal[2],'?softprobe')
-                             if _goal[0]=='state' else
-                             (_goal[0],_goal[1],_goal[2],'?softprobe'))
-                _probe=materialize(_rows(kernel,_probe_goal,phase,signed,
-                                         getattr(kernel,'identity_domains',None)))
-                _status='unknown'
-                if _probe:
-                    _joined_probe=materialize(_join(rows,_probe))
-                    if _joined_probe:
-                        _status='violated'
-                _cov.append((_term,_status));continue
-            _joined=materialize(_join(rows,_group))
-            if _joined is None:return incomplete
-            if not _joined:
-                _cov.append((_term,'violated'));continue
-            rows=_joined
-            _cov.append((_term,'satisfied'))
-        soft_coverage=tuple(_cov)
+            _prepared=_prepare_soft_term(kernel,_term,phase,signed,domains,
+                                         materialize,_soft_index)
+            if _prepared is None:return incomplete
+            _next=[]
+            for _current,_coverage in states:
+                for _branch,_status in _apply_prepared_soft(_prepared,_current):
+                    _next.append((_branch,_coverage+((_term,_status),)))
+                    if len(_next)>plan.max_assignments:return incomplete
+            states=_next
     # Scalar expressions are evaluated only over complete assignments.
     # Every operand keeps the proof of its source join.
     while equations:
-        ready=next((g for g in equations if all(not _variable(x) or x in rows[0].bindings for x in g[2:4])),None)
+        ready=next((g for g in equations if all(not _variable(x) or x in states[0][0].bindings for x in g[2:4])),None)
         if ready is None:return ()
         equations.remove(ready)
         _,op,lhs,rhs,output=ready
         accepted=[]
-        for row in rows:
+        for row,coverage in states:
             env=row.bindings
             a,b=env.get(lhs,lhs),env.get(rhs,rhs)
             if op in ('equal','unequal'):
@@ -930,30 +968,30 @@ def execute(kernel,plan,partial=False):
                 if op=='ge':result=a>=b
             if _variable(output) and output not in env:env[output]=result
             elif env.get(output,output)!=result:continue
-            accepted.append(row)
-        rows=accepted
-        if not rows:return ()
-    if any(_variable(x) and x not in rows[0].bindings for x in plan.select):return ()
+            accepted.append((row,coverage))
+        states=accepted
+        if not states:return ()
+    if any(_variable(x) and x not in states[0][0].bindings for x in plan.select):return ()
     grouped=defaultdict(list)
     if plan.aggregation:
         op,*fields=plan.aggregation
         key=fields[0] if fields else plan.select[0] if plan.select else None
-        if key not in rows[0].bindings:return ()
+        if key not in states[0][0].bindings:return ()
         # Aggregate each consistent assignment independently. Never count a union
         # of mutually exclusive worlds as a single factual quantity.
         alternatives=defaultdict(set)
-        for r in rows:
+        for r,_cov in states:
             for k,v in r.latent.items():alternatives[k].add(v)
         if prod(len(v) for v in alternatives.values())>plan.max_assignments:return incomplete
         def partitions(current, pending):
             if not pending:yield current;return
             k,*rest=pending
             for v in sorted(alternatives[k],key=str):
-                part=[r for r in current if r.latent.get(k,v)==v]
+                part=[item for item in current if item[0].latent.get(k,v)==v]
                 if part:yield from partitions(part,rest)
-        for bucket in partitions(rows,[k for k,v in alternatives.items() if len(v)>1]):
+        for bucket in partitions(states,[k for k,v in alternatives.items() if len(v)>1]):
             worlds={};factors={};proof=[];seen=set();values=[]
-            for r in bucket:
+            for r,_cov in bucket:
                 marker=tuple(sorted(r.bindings.items()))
                 if marker not in seen:
                     values.append(r.bindings[key]);seen.add(marker)
@@ -961,22 +999,25 @@ def execute(kernel,plan,partial=False):
                 for factor,weight in r.factors.items():
                     factors[factor]=min(factors.get(factor,1.),weight)
                 proof.extend(r.evidence)
+            bucket_cov=min((cov for _r,cov in bucket),key=_coverage_tier,default=())
             if op=='occurrences':
                 from .cardinality import frequency
                 val=frequency(values,kernel._event_index,getattr(kernel,'scalars',{}))
                 if val is None:return ()
-                grouped[val].append(_Row({},worlds,factors,tuple(dict.fromkeys(proof)),
-                                          any(r.disputed for r in bucket)))
+                grouped[val].append((_Row({},worlds,factors,tuple(dict.fromkeys(proof)),
+                                          any(r.disputed for r,_cov in bucket)),
+                                     bucket_cov))
                 continue
             try:val=_aggregate(op,values)
             except (TypeError,ValueError,OverflowError):return ()
-            grouped[val].append(_Row({},worlds,factors,tuple(dict.fromkeys(proof)),
-                                     any(r.disputed for r in bucket)))
+            grouped[val].append((_Row({},worlds,factors,tuple(dict.fromkeys(proof)),
+                                      any(r.disputed for r,_cov in bucket)),
+                                 bucket_cov))
     else:
-        for row in rows:
+        for row,coverage in states:
             values=tuple(row.bindings.get(x,x) for x in plan.select)
             val=values[0] if len(values)==1 else values
-            grouped[val].append(row)
+            grouped[val].append((row,coverage))
     def conditional_factors(row):
         """Identity choices named by the query are conditions, not answers.
 
@@ -1011,15 +1052,19 @@ def execute(kernel,plan,partial=False):
     out=[]
     for value,group in grouped.items():
         masses={}
-        for r in group:
+        for r,_cov in group:
             interpretation=frozenset(r.latent.items())
             masses[interpretation]=max(masses.get(interpretation,0.),row_mass(r))
         mass=fsum(masses.values())
         proofs=tuple(dict.fromkeys(tuple(sorted(r.evidence,key=lambda e:(e.source,e.channel,repr(e.detail))))
-                                   for r in group))
-        chosen=max(group,key=row_mass)
-        status='disputed' if all(r.disputed for r in group) else 'supported'
-        out.append((mass,value,tuple(sorted(chosen.bindings.items())),proofs,status))
+                                   for r,_cov in group))
+        chosen=max((r for r,_cov in group),key=row_mass)
+        # The value's coverage comes from its best explanation row under the
+        # same lexicographic tier used for ranking: contradictions, satisfied
+        # count, then unknown count.  No tuned constants.
+        best_cov=min((cov for _r,cov in group),key=_coverage_tier,default=())
+        status='disputed' if all(r.disputed for r,_cov in group) else 'supported'
+        out.append((mass,value,tuple(sorted(chosen.bindings.items())),proofs,status,best_cov))
     total=fsum(x[0] for x in out)
     if not total:return ()
     # A named participant conditions a *joint* identity world, but the
@@ -1027,12 +1072,12 @@ def execute(kernel,plan,partial=False):
     # actor can identify the world while its object is still uncertain).
     joint_condition=(any(any(isinstance(key,tuple) and
                              key[:1]==('identity_world',)
-                             for key in row.latent) for row in rows) and
+                             for key in row.latent) for row,_cov in states) and
                      any(goal[0] in ('role','participant','frame_role') and
                          len(goal)==4 and not _variable(goal[3])
                          for goal in plan.constraints))
     denominator=total if joint_condition else max(1.,total)
     return tuple(QueryResult(value,status,mass/denominator,env,
                             tuple(dict.fromkeys(e for p in proofs for e in p)),proofs,
-                            coverage=soft_coverage)
-                 for mass,value,env,proofs,status in sorted(out,key=lambda x:-x[0]))
+                            coverage=cov)
+                 for mass,value,env,proofs,status,cov in sorted(out,key=lambda x:-x[0]))

@@ -226,12 +226,13 @@ class Sapiens(LegacyTraining):
             from .frontier import execute_frontier
             frontier_d=execute_frontier(v,question,graded=False,
                                           config=getattr(self,'_frontier_config',None))
-            if frontier_d.value is not None:
-                if frontier_d.status=='supported' and not self._frontier_replays(v,question,frontier_d):
+            if frontier_d.status=='supported':
+                if not self._frontier_replays(v,question,frontier_d):
                     return replace(frontier_d,status='unresolved',value=None,proof_hash='',missing=('source replay failed',))
                 return frontier_d
-            # Frontier plans do not cover state/time/path topologies yet:
-            # fall through to the legacy compiler for those question kinds.
+            # An uncertified frontier hypothesis is graded comprehension only;
+            # strict decide() falls through to legacy certification, and
+            # uncovered topologies also use the legacy compiler.
         d=answer(v,question)
         if d.status in ('supported','contradicted','assumed','disputed') and not self._replays(v,question,d):
             return replace(d,status='unresolved',value=None,proof_hash='',missing=('source replay failed',))
