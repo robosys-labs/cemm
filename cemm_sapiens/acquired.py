@@ -3475,7 +3475,29 @@ class AcquiredLanguageMemory:
                         'motion','action','verb_like','predicates','remain','stable')):
                     subjectless_actions.add(self.lemma(frame.head.form))
         beam=[((),'',0.,())]
+        _pending_purpose=None
         for piece,link,_ in pieces:
+            # An adjectival infinitive adjunct piece ("anxious to
+            # refute ...") with no finite predicate before its goal
+            # link attaches as the purpose of the next same-actor
+            # claim instead of standing as an unrelated event.
+            _adjunct_op=None
+            _goal_at=next((i for i,w in enumerate(piece)
+                           if w.has('goal_link')),None)
+            if _goal_at is not None and link!='purpose':
+                _head=next((w for w in piece[_goal_at+1:]
+                            if not w.has('aux','cop','modal','drop',
+                                         'definite','indefinite',
+                                         'interrogative')
+                            and not self.lexicon.noun(w)),None)
+                _finite_before=any(
+                    (w.known or w.inflected) and w.has(
+                        'form:completed','tense:past','verb_like',
+                        'predicates','motion','travel')
+                    and not w.has('aux','cop','modal')
+                    for w in piece[:_goal_at])
+                if _head is not None and not _finite_before:
+                    _adjunct_op=self.lemma(_head.form)
             expanded=[]
             for claims,carry,score,signatures in beam:
                 frames=self.lexicon.parse(piece,carry=bool(carry))
@@ -3545,6 +3567,11 @@ class AcquiredLanguageMemory:
                                         'person_ref','subject_ref')):
                                 claim['actor']=_matrix
                         if claim.get('actor') and not dependent:next_carry=claim['actor']
+                        if (_pending_purpose
+                                and claim.get('actor')==_pending_purpose[1]
+                                and claim.get('op')!=_pending_purpose[0]
+                                and 'purpose' not in claim):
+                            claim['purpose']=_pending_purpose[0]
                         if claim.get('op') and len(claim)>1:local.append(claim)
                         if link=='purpose' and claim.get('op'):
                             wrapper=self.scene.lex.data.get('semantic_compositions',{}).get(
@@ -3565,6 +3592,19 @@ class AcquiredLanguageMemory:
                     if not local:structural-=1.
                     expanded.append((claims+tuple(local),next_carry,score+structural,
                                      signatures+(self._signature(frame),)))
+            _pending_purpose=None
+            if _adjunct_op:
+                for _claims,_carry,_score,_sigs in expanded:
+                    _adj=next((c for c in _claims
+                               if c.get('op')==_adjunct_op
+                               and c.get('actor')),None)
+                    if _adj is None and _claims:
+                        # The adjunct claim may only appear via a
+                        # later productive reconstruction; the piece's
+                        # last built claim still carries its actor.
+                        _adj=_claims[-1] if _claims[-1].get('actor') else None
+                    if _adj:
+                        _pending_purpose=(_adjunct_op,_adj['actor']);break
             distinct={}
             for row in sorted(expanded,key=lambda x:-x[2]):
                 key=json.dumps(row[0],sort_keys=True,separators=(',',':'))

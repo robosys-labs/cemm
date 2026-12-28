@@ -679,6 +679,23 @@ class SoftPlans(TestCase):
                      'her voice equaled her beauty?').value,
             'Queen of Birds')
 
+    def test_adjunct_infinitive_attaches_as_purpose(self):
+        # An adjectival infinitive adjunct ("anxious to refute...")
+        # before the matrix predicate attaches as that predicate's
+        # purpose, so a why-question resolves through purpose_of.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'A Crow, having stolen a bit of flesh, perched in a '
+            'tree, and held it in her beak. A Fox, seeing her, '
+            'longed to possess himself of the flesh. "How handsome '
+            'is the Crow," he exclaimed. But the Crow, all her '
+            'vanity aroused by the cunning flattery, and anxious '
+            'to refute the reflection cast upon her voice, set up '
+            'a loud caw, and dropped the flesh.')
+        self.assertEqual(
+            m.decide('Why did the crow set up a loud caw?').value,
+            'refute voice')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

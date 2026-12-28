@@ -122,6 +122,22 @@ def compose(v):
         label=child.op+(' '+str(v.display(item)) if item else '')
         value=v._entity(label,'explanation',[])
         v._write('purpose_of',v._entity('frame:'+parent.uid,'event',list(parent.proof)),value,parent,child.proof,single=False)
+    # An explicit purpose role writes the same purpose_of state
+    # when its purpose claim is witnessed in the same record with
+    # the same actor.
+    for claim in v.claims:
+        roles=dict(claim.roles);purpose=roles.get('purpose')
+        if not purpose or claim.sign<0:continue
+        target=next((c for c in v.claims
+                     if c.op==key(str(v.display(purpose)))
+                     and c.uid.split('.')[0]==claim.uid.split('.')[0]
+                     and dict(c.roles).get('actor')==roles.get('actor')),None)
+        if target is None:continue
+        t_item=dict(target.roles).get('item')
+        label=str(v.display(purpose))+(
+            ' '+str(v.display(t_item)) if t_item else '')
+        value=v._entity(label,'explanation',[])
+        v._write('purpose_of',v._entity('frame:'+claim.uid,'event',list(claim.proof)),value,claim,unique((*claim.proof,*target.proof)),single=False)
     # Join explicit causal subordinate clauses only when their source record and
     # predicate agree. A shared paragraph never licenses a causal edge.
     groups={}
