@@ -1,0 +1,3040 @@
+{
+ "summary": {
+  "suite": "mc160",
+  "channel": "certified",
+  "n": 240,
+  "pass_rate": 0.0333,
+  "pass_count": 8,
+  "read_crashes": 3,
+  "guard": "disabled_baseline_only",
+  "seconds": 49.92
+ },
+ "rows": [
+  {
+   "question": "How long was it before Todd made it to the rock?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "it to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.0"
+  },
+  {
+   "question": "What did Todd have to do so his dad would watch him every day?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "source replay failed"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.0"
+  },
+  {
+   "question": "What was Todd's favorite part of Lake Keet?",
+   "value": "rock",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "story": "mc160.test.0"
+  },
+  {
+   "question": "How did Todd's dad celebrate Todd's hard work?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.0"
+  },
+  {
+   "question": "What scared Mortamer?",
+   "value": "Big",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.1"
+  },
+  {
+   "question": "What was Mortamer doing when the sky turned black?",
+   "value": "Sky",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.1"
+  },
+  {
+   "question": "What happened to Mortamer's house?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.1"
+  },
+  {
+   "question": "What kind of animal was Mortamer?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.1"
+  },
+  {
+   "question": "Why did the airport finally let Jackson come?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no grounded construction"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.2"
+  },
+  {
+   "question": "Where does Hannah Harvey live?",
+   "value": "York",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "story": "mc160.test.2"
+  },
+  {
+   "question": "What is the name of Hannah's dog?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "name"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.2"
+  },
+  {
+   "question": "Why were Hannah's parents acting different when she got home from school?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "got home"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.2"
+  },
+  {
+   "question": "Which friend had a puppy?",
+   "value": "Joe",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.3"
+  },
+  {
+   "question": "What was the little boy's name who the story was about?",
+   "value": null,
+   "status": "unknown",
+   "route": "deferred",
+   "missing": [
+    "boy",
+    "boy's name who the story was about",
+    "little boy's name",
+    "name"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.3"
+  },
+  {
+   "question": "What was Jon's surprise from his dad the next day?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "jon's surprise",
+    "surprise"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.3"
+  },
+  {
+   "question": "Why did Jon go to the park?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.3"
+  },
+  {
+   "question": "What all did Sue and Jason buy for the new puppy?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.4"
+  },
+  {
+   "question": "What did Sue and Jason name their new puppy?",
+   "value": "dog",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.4"
+  },
+  {
+   "question": "How did their neighbor get the puppy?",
+   "value": "new",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.4"
+  },
+  {
+   "question": "What did the kids do to try to find their puppy?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "find",
+    "kids"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.4"
+  },
+  {
+   "question": "What did the puppy use for a bed?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.5"
+  },
+  {
+   "question": "How did Chad and the puppy get home?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.5"
+  },
+  {
+   "question": "Where did the puppy play fetch?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.5"
+  },
+  {
+   "question": "Where did Chad find the bowls to feed and water the dog?",
+   "value": "bowls",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.5"
+  },
+  {
+   "question": "What was different about the ice cream truck Lucy saw at the park?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "saw"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.6"
+  },
+  {
+   "question": "Why couldn't Lucy buy ice cream?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.6"
+  },
+  {
+   "question": "What made Lucy sad?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "sad"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.6"
+  },
+  {
+   "question": "What did Lucy's mom bring home for everyone?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "lucy's mom"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.6"
+  },
+  {
+   "question": "What time did they pick up Jim?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.7"
+  },
+  {
+   "question": "What was Paul's favorite thing?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "paul's thing",
+    "thing"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.7"
+  },
+  {
+   "question": "What was Paul's favorite ride?",
+   "value": "Hank",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.7"
+  },
+  {
+   "question": "Who was Paul's mother?",
+   "value": "Jim",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.7"
+  },
+  {
+   "question": "How did the girl hurt her knee?",
+   "value": "girl",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.8"
+  },
+  {
+   "question": "Why did the little girl smile?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.8"
+  },
+  {
+   "question": "Why didn't the little old lady say hello to anyone when she going to the store?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "hello",
+    "hello anyone she",
+    "not"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.8"
+  },
+  {
+   "question": "What did the old lady whisper to the girl's knee?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.8"
+  },
+  {
+   "question": "Why did Matthew smile?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "TypeError: unhashable type: 'list'",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.9"
+  },
+  {
+   "question": "What is the name of the boy in the story?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "TypeError: unhashable type: 'list'",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.9"
+  },
+  {
+   "question": "What did Matthew throw?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "TypeError: unhashable type: 'list'",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.9"
+  },
+  {
+   "question": "Who told the kids to come inside for dinner?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "TypeError: unhashable type: 'list'",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.9"
+  },
+  {
+   "question": "How does the family deal with Dillon's odd food liking?",
+   "value": "old",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.10"
+  },
+  {
+   "question": "What kind of food does Dillon like to eat that he shouldn't?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "source replay failed"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.10"
+  },
+  {
+   "question": "What kinds of food does Dillon get into that he shouldn't?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.10"
+  },
+  {
+   "question": "What color cat is Dillon?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.10"
+  },
+  {
+   "question": "What does Kacey do and what bad thing happens because of it?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "bad"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.11"
+  },
+  {
+   "question": "How many brothers does Kacey have?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "does",
+    "have",
+    "many"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.11"
+  },
+  {
+   "question": "What does the monster say he'll do if he does not get the jewels?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "-1"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.11"
+  },
+  {
+   "question": "Why does Kacey attack the monster?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no grounded construction"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.11"
+  },
+  {
+   "question": "How many friends did Susan call to invite to her party?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "call"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.12"
+  },
+  {
+   "question": "Why was Susan sad?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.12"
+  },
+  {
+   "question": "Why did Susan send out thank you cards to her friends?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "out",
+    "thank you cards"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.12"
+  },
+  {
+   "question": "Why did Susan want to throw a party?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "throw"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.12"
+  },
+  {
+   "question": "what was Sammy barking at?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.13"
+  },
+  {
+   "question": "what did Tommy and Sammy do for the day?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.13"
+  },
+  {
+   "question": "What was the first thing Tommy did in the morning?",
+   "value": "sun and shining",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.13"
+  },
+  {
+   "question": "What is Tommy's dogs name?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.13"
+  },
+  {
+   "question": "What do the children and chipmunk do for 90 days?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.14"
+  },
+  {
+   "question": "What does the chipmunk eat?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.14"
+  },
+  {
+   "question": "Who gathers pine cones?",
+   "value": "chipmunk",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.14"
+  },
+  {
+   "question": "What does the chipmunk use to roll the pine cones?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.14"
+  },
+  {
+   "question": "What happened to the boy?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.15"
+  },
+  {
+   "question": "Why did the boy pick an instrument?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.15"
+  },
+  {
+   "question": "Why did the boy not want to play the guitar?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.15"
+  },
+  {
+   "question": "Who talked the Mom into letting the boy get the drums?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "talked mom into letting",
+    "who talked mom into letting boy"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.15"
+  },
+  {
+   "question": "What are Abby and Emma doing outside at the beginning?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.16"
+  },
+  {
+   "question": "How many flowers does Emma have?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "does",
+    "have",
+    "many"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.16"
+  },
+  {
+   "question": "What is the pail that the girls use to get the mud?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "use"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.16"
+  },
+  {
+   "question": "Who's birthday is it in the story?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.16"
+  },
+  {
+   "question": "What color are our plates?",
+   "value": "blue",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.17"
+  },
+  {
+   "question": "Which food was not eaten at dinner?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "eaten"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.17"
+  },
+  {
+   "question": "In which way did I not help my mother?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.17"
+  },
+  {
+   "question": "How many words can Mary spell?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "can",
+    "many",
+    "spell"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.17"
+  },
+  {
+   "question": "What did the town leader ask the dad to do?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "town leader"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.18"
+  },
+  {
+   "question": "What does the dad do for work?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.18"
+  },
+  {
+   "question": "What happened to the town?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.18"
+  },
+  {
+   "question": "How many children does the family have?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "does",
+    "have",
+    "many"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.18"
+  },
+  {
+   "question": "What was the color of the toy car?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.19"
+  },
+  {
+   "question": "Where did the boys meet, and what did they play with?",
+   "value": "Toy Store",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.33333333333333337,
+   "story": "mc160.test.19"
+  },
+  {
+   "question": "What was the color of the toy truck?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.19"
+  },
+  {
+   "question": "What did the boys build and what did they call it?",
+   "value": "tree house",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715,
+   "story": "mc160.test.19"
+  },
+  {
+   "question": "Who did the boy ask to help him with his choice?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "IndexError: list index out of range",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.20"
+  },
+  {
+   "question": "What did the boy have for lunch before the story?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "IndexError: list index out of range",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.20"
+  },
+  {
+   "question": "Which food did the boy not find in the fridge?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "IndexError: list index out of range",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.20"
+  },
+  {
+   "question": "What did the boy end up picking to eat?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "IndexError: list index out of range",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.20"
+  },
+  {
+   "question": "Why did Phoebe start to cry after she spoke to the police?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "she and spoke",
+    "start"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.21"
+  },
+  {
+   "question": "Who was the first phone call that Phoebe made to after she found that her house had been broken into?",
+   "value": "scared Robbers Might Try",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.21"
+  },
+  {
+   "question": "What did Mary tell Phoebe to do?",
+   "value": "Change Front Door Lock Right Away",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.3333333333333333,
+   "story": "mc160.test.21"
+  },
+  {
+   "question": "What was missing from Phoebe's living room?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "phoebe's living room"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.21"
+  },
+  {
+   "question": "Who are Jim and Linda?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "source replay failed"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.22"
+  },
+  {
+   "question": "How many dogs and cats do we have?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "and",
+    "do",
+    "many"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.22"
+  },
+  {
+   "question": "What did Jim and Linda do when they dropped Reggie off?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.22"
+  },
+  {
+   "question": "What is the name of Jim and Linda's dog?",
+   "value": null,
+   "status": "unknown",
+   "route": "deferred",
+   "missing": [
+    "name"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.22"
+  },
+  {
+   "question": "This is a story of a girl and what kind of animal?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "this"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.23"
+  },
+  {
+   "question": "The girl and her dog went walking into what?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.23"
+  },
+  {
+   "question": "What kind of animal did the girl and dog meet, and what did the animal do?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "animal",
+    "what and animal"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.23"
+  },
+  {
+   "question": "What was it like in the woods, and what did the girl feel like?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "it like in woods and what did girl feel like",
+    "like"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.23"
+  },
+  {
+   "question": "Who did Jimmy please first by playing the piano loud?",
+   "value": "guitar",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.24"
+  },
+  {
+   "question": "Who did Jimmy please last when he played the piano in the middle volume?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.24"
+  },
+  {
+   "question": "What was the second instrument that Jimmy tried to play?",
+   "value": "great",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.24"
+  },
+  {
+   "question": "What was the instrument that Jimmy played first?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "played"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.24"
+  },
+  {
+   "question": "What month was it when the cat arrived?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.25"
+  },
+  {
+   "question": "Why did the kids go to the garage?",
+   "value": "visit",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.25"
+  },
+  {
+   "question": "What happened to the mother cat?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.25"
+  },
+  {
+   "question": "What did they name the mother cat?",
+   "value": "Cat Socks",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "story": "mc160.test.25"
+  },
+  {
+   "question": "Who had to let Shelly get a new puppy?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "TypeError: unhashable type: 'list'",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.26"
+  },
+  {
+   "question": "How did Shelly find the right puppy?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "TypeError: unhashable type: 'list'",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.26"
+  },
+  {
+   "question": "Who took Shelly to the dog pound to get her new puppy?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "TypeError: unhashable type: 'list'",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.26"
+  },
+  {
+   "question": "What did Shelly name her new puppy?",
+   "value": null,
+   "status": "read_error",
+   "route": "read_error",
+   "error": "TypeError: unhashable type: 'list'",
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.26"
+  },
+  {
+   "question": "How old was Josh turning?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.27"
+  },
+  {
+   "question": "What food did Josh and his mom get at the store?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.27"
+  },
+  {
+   "question": "Who was the first person to get to the party?",
+   "value": "plan it",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.27"
+  },
+  {
+   "question": "Why was there a pool party?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "there"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.27"
+  },
+  {
+   "question": "What animal couldn't Katie wait to see?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.28"
+  },
+  {
+   "question": "When were Jenny and Katie going to the circus?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "source replay failed"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.28"
+  },
+  {
+   "question": "Who is taking Jenny and Katie to the circus?",
+   "value": "see",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.28"
+  },
+  {
+   "question": "Why couldn't Katie and Jenny sleep?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "not katie"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.28"
+  },
+  {
+   "question": "Where did Lily eat dinner?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.29"
+  },
+  {
+   "question": "What games did Molly and Lily play?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.29"
+  },
+  {
+   "question": "What was Lily?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.29"
+  },
+  {
+   "question": "What was the name of Lily's friend?",
+   "value": "Lily",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.29"
+  },
+  {
+   "question": "How does John get home from school?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.30"
+  },
+  {
+   "question": "What grade is John in?",
+   "value": "grade",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.30"
+  },
+  {
+   "question": "Why did the other kids stop throwing snowballs at John?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.30"
+  },
+  {
+   "question": "How did John get better at math?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.30"
+  },
+  {
+   "question": "Where was Ashley going? Who was she going to meet?",
+   "value": "Oh",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.31"
+  },
+  {
+   "question": "What happened when Ethan saw Ashley?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.31"
+  },
+  {
+   "question": "What is the name of the little girl?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "little",
+    "little girl",
+    "name"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.31"
+  },
+  {
+   "question": "Did Ashley and Ethan catch any fish? If so how many?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.31"
+  },
+  {
+   "question": "What color was Jim?",
+   "value": "blue",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.32"
+  },
+  {
+   "question": "What was Bob's son's name?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.32"
+  },
+  {
+   "question": "Who did Frank apologize to?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "source replay failed"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.32"
+  },
+  {
+   "question": "What was John's dog's name?",
+   "value": null,
+   "status": "unknown",
+   "route": "deferred",
+   "missing": [
+    "name"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.32"
+  },
+  {
+   "question": "What type of animal did Emily and Evelyn visit first at the zoo?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.33"
+  },
+  {
+   "question": "Who enjoyed feeding crackers to the giraffes?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.33"
+  },
+  {
+   "question": "What did Emily feed to the birds?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.33"
+  },
+  {
+   "question": "What type of ice cream did Evelyn eat?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.33"
+  },
+  {
+   "question": "What is Tom's favorite part of school?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "tom's part"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.34"
+  },
+  {
+   "question": "What did Tom brush when he woke up?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.34"
+  },
+  {
+   "question": "Who did Tom ask for a pencil?",
+   "value": "Bethany",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5,
+   "story": "mc160.test.34"
+  },
+  {
+   "question": "Who is Tom's best friend?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.34"
+  },
+  {
+   "question": "When did Joe's mom take him to the mall?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.35"
+  },
+  {
+   "question": "What did Joe want his mom to give him?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "give"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.35"
+  },
+  {
+   "question": "Why did Joe become sad?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no grounded construction"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.35"
+  },
+  {
+   "question": "How many of the toy Joe wanted was at the store?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "source replay failed"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.35"
+  },
+  {
+   "question": "Did June have a book in her backpack?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.36"
+  },
+  {
+   "question": "Why was June giggling?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.36"
+  },
+  {
+   "question": "Were Mary and June friends?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.36"
+  },
+  {
+   "question": "Why did Mary think the rain was mean?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.36"
+  },
+  {
+   "question": "Jimmy wasn't playing hide and seek with which of his friends?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.37"
+  },
+  {
+   "question": "Jimmy likes all of the following desserts except.",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no grounded construction"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.37"
+  },
+  {
+   "question": "What did Jimmy really want to do the most?",
+   "value": "play hide",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.37"
+  },
+  {
+   "question": "What meal did Jimmy not eat?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.37"
+  },
+  {
+   "question": "What does Spike like to roll in?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.38"
+  },
+  {
+   "question": "When do Oliver and Spike watch the rain through the window?",
+   "value": "rain window",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.38"
+  },
+  {
+   "question": "What do Oliver and Spike chase in the backyard?",
+   "value": "bugs",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.38"
+  },
+  {
+   "question": "What color is Spike's nose?",
+   "value": "pink",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.38"
+  },
+  {
+   "question": "What was the dog's name?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.39"
+  },
+  {
+   "question": "Why did Julia not get her allowance?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.39"
+  },
+  {
+   "question": "What was Julia's big chore in the story?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "julia's chore",
+    "story"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.39"
+  },
+  {
+   "question": "Why did Julia want her allowance?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.39"
+  },
+  {
+   "question": "What does Ellie like to eat?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "like"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.40"
+  },
+  {
+   "question": "Why was Ava crying?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.40"
+  },
+  {
+   "question": "Where does Ellie live?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.40"
+  },
+  {
+   "question": "Why did Ava dig for a bag of peanuts?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no grounded construction"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.40"
+  },
+  {
+   "question": "What color was Cotton's fur?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.41"
+  },
+  {
+   "question": "What made Cotton sad?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.41"
+  },
+  {
+   "question": "What did Cotton do to herself that made her mommy and sisters laugh?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "laugh",
+    "sisters and laugh"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.41"
+  },
+  {
+   "question": "Who also lived in the barn with Cotton and her family?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.41"
+  },
+  {
+   "question": "What did Daddy Rover bring with them for the day?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.42"
+  },
+  {
+   "question": "Who did the Rovers meet during the day?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.42"
+  },
+  {
+   "question": "What does the Rover family bring home at the end of the day?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.42"
+  },
+  {
+   "question": "Where does the Rover family go for the day?",
+   "value": "park and picnic",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.3333333333333333,
+   "story": "mc160.test.42"
+  },
+  {
+   "question": "What is the purple dragon's name?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "purple dragon's name"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.43"
+  },
+  {
+   "question": "What's the king's name?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.43"
+  },
+  {
+   "question": "Why did the men go to the village?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.43"
+  },
+  {
+   "question": "Why did the villagers pack their things?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no grounded construction"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.43"
+  },
+  {
+   "question": "Who did Justin talk to when he went downstairs?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.44"
+  },
+  {
+   "question": "Why was Justin excited to wake up?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "wake"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.44"
+  },
+  {
+   "question": "What was one of the games Justin played with his Friends?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.44"
+  },
+  {
+   "question": "What was one of the presents Justin got?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.44"
+  },
+  {
+   "question": "What color is the ball?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.45"
+  },
+  {
+   "question": "Who is Oscar?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.45"
+  },
+  {
+   "question": "What games does Tommy like to play?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.45"
+  },
+  {
+   "question": "Where does Snow meet me?",
+   "value": "door",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.45"
+  },
+  {
+   "question": "Who invited Scoop to the party?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.46"
+  },
+  {
+   "question": "What kind of animal was Scoop?",
+   "value": "little",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.46"
+  },
+  {
+   "question": "Did Scoop go to the party?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.46"
+  },
+  {
+   "question": "Why was Scoop embarrassed to go the the party?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "go"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.46"
+  },
+  {
+   "question": "What is Rex looking forward to about going home?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "forward"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.47"
+  },
+  {
+   "question": "Why does Rex stop running after he escapes?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "he and escapes",
+    "stop"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.47"
+  },
+  {
+   "question": "Who does Rex live with?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.47"
+  },
+  {
+   "question": "How does Rex escape the yard?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.47"
+  },
+  {
+   "question": "What kind of exercises did Sophie do?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.48"
+  },
+  {
+   "question": "What did Sophie have for breakfast?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.48"
+  },
+  {
+   "question": "What was the first thing Sophie did after she got dressed?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "first",
+    "thing"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.48"
+  },
+  {
+   "question": "Why did Sophie feel strange that morning?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.48"
+  },
+  {
+   "question": "What did they eat at the party and what was the best part?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "at"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.49"
+  },
+  {
+   "question": "How many friends were invited to the party?",
+   "value": 20,
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "story": "mc160.test.49"
+  },
+  {
+   "question": "Who was having the party?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.49"
+  },
+  {
+   "question": "What was the last thing to do after the party, and what did the kids look forward too?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "last",
+    "thing",
+    "too"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.49"
+  },
+  {
+   "question": "How many catfish did David catch last Saturday?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "did",
+    "many"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.50"
+  },
+  {
+   "question": "What is blue and green in color?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "blue and"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.50"
+  },
+  {
+   "question": "Who takes David to fish at the river?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.50"
+  },
+  {
+   "question": "Why can't David sleep tonight?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "sleep"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.50"
+  },
+  {
+   "question": "Who went to kiss dad good night?",
+   "value": "chicken",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.51"
+  },
+  {
+   "question": "What did dad put on chicken breast?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.51"
+  },
+  {
+   "question": "Who cooked chicken breast?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.51"
+  },
+  {
+   "question": "What did dad say to mom when she apologized?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.51"
+  },
+  {
+   "question": "Why did Cindy leave her phone with Tony?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.52"
+  },
+  {
+   "question": "Which kids were riding their bikes at the empty lot when Tony and Cindy got there?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.52"
+  },
+  {
+   "question": "When Tony saw Cindy riding her bike, she was most likely",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "bike and she"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.52"
+  },
+  {
+   "question": "Will Cindy's mom let her ride her bike at the empty lot?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "cindy's mom",
+    "ride her"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.52"
+  },
+  {
+   "question": "What did Mommy think of Jamal's birthday card?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.53"
+  },
+  {
+   "question": "Why did Jamal ask his daddy to get ice cream after school?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.53"
+  },
+  {
+   "question": "What did Jamal's Mommy always want to have?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "source replay failed"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.53"
+  },
+  {
+   "question": "Why would Mommy smile at Daddy for putting the plant in the pot that he chose?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "chose",
+    "putting"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.53"
+  },
+  {
+   "question": "Where did Mandy and her family live?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "family"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.54"
+  },
+  {
+   "question": "What berry did they like to eat?",
+   "value": "They",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.54"
+  },
+  {
+   "question": "What kind of animal is their friend Rocky?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "animal",
+    "rocky"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.54"
+  },
+  {
+   "question": "What kind of birds were their friends?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.54"
+  },
+  {
+   "question": "When did Grandma promise to make apple pie?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.55"
+  },
+  {
+   "question": "Where did Tasha and Hassan for two days?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.55"
+  },
+  {
+   "question": "What did Tasha use to put the fresh milk in from the cow?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.55"
+  },
+  {
+   "question": "What happened to the sugar cookies and hot cocoa?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.55"
+  },
+  {
+   "question": "What games does Anna like to play during recess?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.56"
+  },
+  {
+   "question": "What are Anna's favorite class time activities?",
+   "value": "math",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.4,
+   "story": "mc160.test.56"
+  },
+  {
+   "question": "What are Anna's favorite kind of books to read?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "actor",
+    "anna's kind"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.56"
+  },
+  {
+   "question": "Why doesn't Anna like to read comic books in class?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.56"
+  },
+  {
+   "question": "What is the name of Mrs. Flower's  new puppy?",
+   "value": null,
+   "status": "unknown",
+   "route": "deferred",
+   "missing": [
+    "name"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.57"
+  },
+  {
+   "question": "What did Penelope do before going to Mrs. Flower's house for breakfast?",
+   "value": null,
+   "status": "unknown",
+   "route": "deferred",
+   "missing": [
+    "mrs flower's house"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.57"
+  },
+  {
+   "question": "What did Thomas and Cookie do in the backyard?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "in"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.57"
+  },
+  {
+   "question": "What did Penelope have with her banana pancakes at breakfast?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.57"
+  },
+  {
+   "question": "What did Henry's mommy NOT do when he asked if he could play?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "source replay failed"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.58"
+  },
+  {
+   "question": "Where did Henry not have to go?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.58"
+  },
+  {
+   "question": "What did Henry's mom tell him the white stuff was?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.58"
+  },
+  {
+   "question": "What did Henry's mom NOT teach him to do?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.58"
+  },
+  {
+   "question": "What color ball did Logan hide from his sister?",
+   "value": "pink",
+   "status": "supported",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.59"
+  },
+  {
+   "question": "Why was Logan's favorite toys his race cars?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.59"
+  },
+  {
+   "question": "What was Logan's favorite toys?",
+   "value": "race cars",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.59"
+  },
+  {
+   "question": "What could Logan's robots do in his imagination?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no supported binding"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.59"
+  }
+ ]
+}

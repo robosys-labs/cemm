@@ -8,6 +8,25 @@
 
 **Tech Stack:** Python 3.13 standard library (`math`, `hashlib`, `json`, `re`, `dataclasses`, `unittest`); existing `cemm_sapiens` modules (`nucleus.py`, `logic.py`, `situation.py`, `acquired.py`, `construction.py`, `open_model.py`, `proof.py`, `decision.py`, `facade.py`, `retelling.py`, `dependencies.py`). NumPy must never be required by any frontier or lexical-space code path, and `numpy.load` must never load `proposals/joint.npz` during native evaluation.
 
+## Review corrections (2026-12-28) — these supersede conflicting task text below
+
+An adversarial review verified the following defects in the original draft. Implementers must follow these corrections, not the superseded blocks:
+
+- **C1 (seal):** `scripts/update_seal.py` `update()` must add every `cemm_sapiens/*.py` and `cemm_sapiens/proposals/*.py` relpath to `CONTENTS.sha256` rels (the seal `files` dict keys), not only pre-existing manifest entries. The Task 0.1 test fixture (fresh temp root) must pass.
+- **C2 (manifests):** `pick_qas` must round-robin paragraphs across **all** articles in the split (dev had only 2 contributing articles, holdout only 5 as drafted). Summary sources must total **40 passages** drawn round-robin from the 16 articles disjoint from QA dev/holdout (12 dev + 28 holdout), not 32.
+- **C3 (guard sequencing):** M0 baseline receipts are recorded **before** U5 removal, so `frontier_eval` gains `--no-guard` for M0 baselines only (labeled contaminated baseline). The guard becomes default-on in Task 1.2 when U5 leaves native reasoning. `model_guard` must also clear `proposals.decoder.model` cache on entry/exit and must not require NumPy to enter (patch `proposals.span_evidence` unconditionally; patch `numpy.load` only if NumPy imports).
+- **C4 (fourway):** set `wh_port` for every family (`give`/`see` included), and implement `question` mode on a **real** `Situation` built from structured gold claims (`Sapiens.assert_event(...)`), never a `SimpleNamespace` fake view (verified `AttributeError: 'SimpleNamespace' object has no attribute 'knowledge'`).
+- **C5 (ingestion crashes):** fix the root cause — never store a list in `self.labels[...]`: at `situation.py:774` (and any other site assigning a list `label`) store `' '.join(label)` strings; make `display()` defensively join list/tuple labels after fetching `label`; guard `discourse.py:59` with `tokens = key(...).split(); if not tokens: continue`. Regression tests use the three crashing MC160 stories (`mc160.test.9`, `.20`, `.26`) plus a synthetic list-label mention — no broader duplicate crash tests.
+- **C6 (proof):** Task 1.3 begins with characterization of each `covers_question` early-skip branch (`proof.py:564,568,589,596`); the global `bool(requirements)` change ships only if the full gate stays green, otherwise it is narrowed to branches proven vacuous. Frontier strict certification must be taught its own obligations (see C8) rather than reusing vacuous legacy coverage.
+- **C7 (soft coverage):** in `coverage_by_value`, probe `frame_op`/`frame_phase` with the **variable** event var and join (never substitute the concrete frame ID first), so a wrong operator/phase on a known frame is `violated`, not `unknown`. Add exact tests for both.
+- **C8 (frontier compiler/ranking):** frontier candidates must **include legacy `Compiler` plans converted to soft frame terms** alongside proposal/construction candidates. Ranking aggregates mass per value by **max across plans** (legacy `decision` semantics), deduplicated by `(frame_id, latent world, value)` — never summed across overlapping plans. Obligations are derived from the question candidate independent of term count. `FrameCandidate` must carry descriptor/amount/definiteness metadata (shades/attributes/quantities from part mods and tuples) and the compiler must emit descriptor/label soft terms for them. Define a preferred-branch commitment step: summary eligibility and strict support use the preferred interpretation per group (or consensus across live branches), never a blanket ban on interpreted frames.
+- **C9 (lexical space):** include the complete `LexicalSpace` implementation in Task 4.1 (no reference to an untracked prototype). Counts keyed by **lemmas**; candidate pool defaults to canonical lemmas (`{language.lemma(f) for f in lexicon.actions}`), not surface forms. Pretraining uses **one corpus-level source id** (no per-paragraph contributions); evaluation loads the language **once per run** with `learning=False` and a frozen lexical space (never per-item JSON reloads). Specify the runtime `learn_text` hook with **record-key** contributions and retraction via `invalidate_records`. Fix pretraining script imports (`sys.path` insert) and download the dev cache first so overlap assertions are never vacuous.
+- **C10 (incomplete tasks):** Tasks 3.1 (supplemental conversion), 3.2 (`execute_frontier`), 5.2 (fallback), 6.1 (identifiability), 6.2 (state branch + prose runner), 7.2 (frontier summary), 7.3 (`summary_eval.py`), and 8.1 (custom-language test) require complete code before execution. Task 7.1's test block must use the corrected signature `content_unit_scores(summary, units, source_word_count, cap_ratio)` with the exact hand-computed cases in its note. Add `prefer_structural_unknown` to `FrontierConfig` in Task 4.2 if Task 5.2 uses it.
+- **C11 (test hygiene):** do not retain redundant tests. When U5 removal or proof fixes change obsolete expectations, **replace** the assertion in the existing test (documenting why in the commit message) instead of adding a parallel duplicate. New tests are added only for new behavior (frontier terms, lexical space, manifest integrity, crash regressions).
+- **C12 (feasibility):** before Milestone 5 calibration, run a dev-only ceiling spike (universe-soft execution over existing claims + lexical-alignment-only F1 on `squad_dev`). If the measured ceiling is below 0.62, stop and revise gates/mechanisms on dev data; never tune on locked holdouts. MC160 open-answer receipts must additionally report the verbatim-gold subset (only 127/240 golds occur verbatim in text) so exact-match difficulty is visible.
+
+
+
 ---
 
 ## 0. Baseline Facts (measured 2026-12-28 on commit `081880d9`)
@@ -18,7 +37,7 @@ These numbers are the starting point; none may be quietly replaced by contaminat
 - **SQuAD funnel-240** (`evaluation/funnel.py`): `decide` EM = 3.33%, F1 = 4.22%. `no_plan` = 26, `plan_no_execution` = 166, `executed_but_audit_fails` = 12, covered = 36 (21 `supported`, only 5 EM; 16/21 `supported` wrong yet pass `validate` + `covers_question`). `?answer` gold partial-binding recall across all plans = **4.58%**. Oracle F1 over `binding`-only options in `reasoning.distribution` = **23.5%**.
 - **U5 model contamination:** `open_model.interpret()` imports `proposals.span_evidence` which runs `proposals/joint.npz` (pre-trained U5 tree weights). `Decision.estimate` (`decision.py:30–33`) returns `reasoning.distribution.leader.value` which includes those U5 span options (156/240 leaders). Hence the apparent `estimate` F1 (36.8%) is mostly U5 model output. Pure top `binding`-only F1 is **9.9%–10.2%**.
 - **SQuAD paragraph-disjoint 200** (paragraphs not in `funnel.load_sample(240)`): `decide` EM = **1.5%**, F1 = **2.86%** (`supported` = 16, of which 3 EM).
-- **MC160 test open-answer** (60 stories / 240 questions, options hidden): pass = **8/240 (3.33%)**; **9/60 stories crash `read()`** with `TypeError: unhashable type: 'list'` at `Situation.display` (`situation.py:322`).
+- **MC160 test open-answer** (60 stories / 240 questions, options hidden): pass = **8/240 (3.33%)**; **3/60 stories crash `read()`** (9 questions lost): `mc160.test.9` and `mc160.test.26` raise `TypeError: unhashable type: 'list'` (`Situation.display`, `situation.py:322`; root cause is list-valued `self.labels[mention]` stored at `situation.py:774`), and `mc160.test.20` raises `IndexError` at `discourse.py:59` on an empty purpose display.
 
 ## 1. Pre-Registered >60% Benchmark Gates and Anti-Gaming Rules
 
@@ -178,7 +197,11 @@ def update(root, note):
         for line in manifest_path.read_text(encoding='utf8').splitlines():
             if line.strip():
                 rels.append(line.split(None, 1)[1].strip())
-    for folder in ('evaluation', 'checks', 'scripts'):
+    for key in files:
+        rel = ('cemm_sapiens/proposals/' + key.split('/', 1)[1]
+               if key.startswith('proposals/') else 'cemm_sapiens/' + key)
+        rels.append(rel)
+    for folder in ('evaluation', 'checks', 'tests', 'scripts'):
         pkg_dir = root / folder
         if pkg_dir.is_dir():
             for py in sorted(pkg_dir.glob('*.py')):
@@ -359,9 +382,20 @@ def build():
         by_article[title].sort(key=lambda p: _h('para:' + p['context']))
 
     def pick_qas(article_list, limit):
+        # Round-robin paragraphs across ALL articles so every listed article contributes.
         out = []
-        for title in article_list:
-            for p in by_article.get(title, ()):
+        cursors = {t: 0 for t in article_list}
+        progress = True
+        while len(out) < limit and progress:
+            progress = False
+            for title in article_list:
+                paras = by_article.get(title, ())
+                i = cursors[title]
+                if i >= len(paras):
+                    continue
+                cursors[title] = i + 1
+                progress = True
+                p = paras[i]
                 for qa in p['qas']:
                     out.append({
                         'qa_id': qa['id'],
@@ -376,7 +410,7 @@ def build():
 
     dev_arts = articles[:16]
     hold_arts = articles[16:32]
-    sum_arts = articles[32:40]
+    sum_arts = articles[32:48]
     squad_dev = pick_qas(dev_arts, 300)
     squad_hold = pick_qas(hold_arts, 600)
     assert len(squad_dev) == 300, len(squad_dev)
@@ -405,10 +439,24 @@ def build():
         'stories': mc_stories,
     }, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
+    # Round-robin first paragraphs across all 16 summary articles -> exactly 40 passages.
     summary_paras = []
-    for title in sum_arts:
-        for p in by_article.get(title, ())[:4]:
-            summary_paras.append({'article': title, 'context_sha256': _h(p['context'])})
+    _cursors = {t: 0 for t in sum_arts}
+    while len(summary_paras) < 40:
+        _progress = False
+        for title in sum_arts:
+            paras = by_article.get(title, ())
+            i = _cursors[title]
+            if i >= len(paras):
+                continue
+            _cursors[title] = i + 1
+            _progress = True
+            summary_paras.append({'article': title, 'context_sha256': _h(paras[i]['context'])})
+            if len(summary_paras) >= 40:
+                break
+        if not _progress:
+            break
+    assert len(summary_paras) == 40, len(summary_paras)
     sum_dev_src = summary_paras[:12]
     sum_hold_src = summary_paras[12:40]
     SUMMARY_SOURCES_PATH.write_text(json.dumps({
@@ -1011,12 +1059,14 @@ def _make_case(idx, split):
         gold_q_op = op
     elif fam_key == 'give':
         roles = {'actor': a.lower(), 'item': o.lower(), 'to': b.lower()}
+        wh_port = 'item'
         q = f'What did {a} give to {b}?' if split == 'dev' else f'What did {a} hand over to {b}?'
         expected_label = o
         gold_q_ports = {'actor': a.lower(), 'to': b.lower()}
         gold_q_op = op
     else:
         roles = {'actor': a.lower(), 'item': b.lower(), 'location': p.lower()}
+        wh_port = 'item'
         q = f'Who did {a} see near the {p}?' if split == 'dev' else f'Who did {a} spot beside the {p}?'
         expected_label = b
         gold_q_ports = {'actor': a.lower(), 'location': p.lower()}
@@ -3029,24 +3079,22 @@ UNITS = [
 
 class SummaryScoreTests(unittest.TestCase):
     def test_partial_salient_precision_recall(self):
-        r = content_unit_scores('red cup on table', UNITS, 1.0)
+        r = content_unit_scores('red cup on table', UNITS, 10, cap_ratio=1.0)
         self.assertAlmostEqual(r['precision'], 1.0, places=6)
         self.assertAlmostEqual(r['recall'], 0.5, places=6)
         self.assertAlmostEqual(r['f1'], 2.0 / 3.0, places=6)
+        self.assertTrue(r['within_cap'])
 
     def test_non_salient_inclusion_lowers_precision(self):
-        r = content_unit_scores('red cup on table blue door hinges', UNITS, 1.0)
+        r = content_unit_scores('red cup on table blue door hinges', UNITS, 20, cap_ratio=1.0)
         self.assertAlmostEqual(r['precision'], 0.5, places=6)
         self.assertAlmostEqual(r['recall'], 0.5, places=6)
         self.assertAlmostEqual(r['f1'], 0.5, places=6)
 
     def test_compression_cap_violation_scores_zero(self):
-        r = content_unit_scores('red cup on table dog slept outside blue door hinges', UNITS, 0.5)
+        r = content_unit_scores('red cup on table dog slept outside blue door hinges', UNITS, 10, cap_ratio=0.5)
         self.assertEqual(r['f1'], 0.0)
         self.assertFalse(r['within_cap'])
-        r_ok = content_unit_scores('red cup on table dog slept outside blue door hinges', UNITS, 1.0)
-        self.assertTrue(r_ok['within_cap'])
-        self.assertGreater(r_ok['f1'], 0.0)
 
 
 if __name__ == '__main__':
@@ -3227,7 +3275,7 @@ Write `evaluation/FRONTIER_RELEASE_REPORT.md` containing:
 
 - [ ] **Step 1: Ensure `CONTENTS.sha256` includes new files and regenerate seal**
 
-In `scripts/update_seal.py` `update()`, also include `.py` files in `tests/` by adding `('evaluation', 'checks', 'tests', 'scripts')` to the folder tuple already written in Task 0.1, and update its test expectation accordingly. Write the note file containing actual measured test counts and actual locked-holdout metrics copied from `evaluation/FRONTIER_RELEASE_REPORT.md` (never type placeholder numbers) and run:
+Verify `scripts/update_seal.py` from Task 0.1 (as corrected by C1) lists every new `.py` deliverable in `CONTENTS.sha256`. It already includes `('evaluation', 'checks', 'tests', 'scripts')` folder globs plus all seal-covered `cemm_sapiens` files. Write the note file containing actual measured test counts and actual locked-holdout metrics copied from `evaluation/FRONTIER_RELEASE_REPORT.md` (never type placeholder numbers) and run:
 
 ```powershell
 python -B scripts/update_seal.py --root C:\dev\cemm --note-file C:\Users\Son\AppData\Local\Temp\opencode\seal_note.txt

@@ -1,0 +1,165 @@
+{
+ "notice": "Passages for content-unit summarization rubric; articles disjoint from QA dev/holdout.",
+ "passages": [
+  {
+   "article": "French_and_Indian_War",
+   "context_sha256": "1ace3a4bb317ab9f101e7d2a71bc4fda5a5d07685b9f2adbb37eda80a377af4f"
+  },
+  {
+   "article": "Teacher",
+   "context_sha256": "6f79f72b309db29982e7ed0fa1c6f9ab89aab5acfee515ec414b3798811c06aa"
+  },
+  {
+   "article": "Victoria_(Australia)",
+   "context_sha256": "634104c8914c74e0e747d9d336204833ccb84ac3ecb39557bf5d44d07efc6ed6"
+  },
+  {
+   "article": "Genghis_Khan",
+   "context_sha256": "772c6c830feb4de88e358e17f610cddeb590f0b84a2c25b15a48f9c2edeb2e55"
+  },
+  {
+   "article": "Huguenot",
+   "context_sha256": "291631d73d5dcdb57b0941017d7b1ab7a9501e869a33f4c995211b70c5487c88"
+  },
+  {
+   "article": "Packet_switching",
+   "context_sha256": "8d580236fd76ded81ee333dc09963839e4d30f9d6bcacfa3220cdacf79b49a24"
+  },
+  {
+   "article": "Jacksonville,_Florida",
+   "context_sha256": "2271df8c8c1b2d712c122939c9c53f699509a751bc040f6c45e9660ceb9c2177"
+  },
+  {
+   "article": "Civil_disobedience",
+   "context_sha256": "6ceedf167e6d0db93383ee792e5c7e9aef725362d1eae0cb3ce70d741ffc043d"
+  },
+  {
+   "article": "Fresno,_California",
+   "context_sha256": "6740991a42bdf84c8cdf4e82a485806a299304b992b7b57dfa26d34e0d97ab8f"
+  },
+  {
+   "article": "Islamism",
+   "context_sha256": "1d4e08e4500d4e7d4178927e436870a00d446eaa35f333647be4a3c5e47d153e"
+  },
+  {
+   "article": "Sky_(United_Kingdom)",
+   "context_sha256": "799035149f60a2a0f827c9467bd687e0d62791091aaa7c6f9e5381d13307bd29"
+  },
+  {
+   "article": "Ctenophora",
+   "context_sha256": "936d1474d94981a1e1610f5e29a490816e40c53f6d62829fb5d7ed61491d28b6"
+  },
+  {
+   "article": "Harvard_University",
+   "context_sha256": "2d3fc7ca497bbbc2dbcd1b6cdda8ad72ab350d972900ce1725419106f82bdad6"
+  },
+  {
+   "article": "Economic_inequality",
+   "context_sha256": "c510ffd948b62d2e66c69cbbad6f3aaf252b777869459bb4bd91bd314d3c61c9"
+  },
+  {
+   "article": "Pharmacy",
+   "context_sha256": "48ac719ba3d1968c2d1b7c8c8c71906d06af7e5edeb9f373fa41f4e0690cb488"
+  },
+  {
+   "article": "American_Broadcasting_Company",
+   "context_sha256": "2a758d03971d50c5d85d0efb63eeda41139a8269729743db3b7d7b66e89f92db"
+  },
+  {
+   "article": "French_and_Indian_War",
+   "context_sha256": "046e69fc2e3832debebd63f0302a7b549b843ea6c086e13ee2f397347e3b527e"
+  },
+  {
+   "article": "Teacher",
+   "context_sha256": "370701c2552aa54bb29d261451b6eadb97c0059cea2dd12f392fec0534fa86f0"
+  },
+  {
+   "article": "Victoria_(Australia)",
+   "context_sha256": "3655da224fa6e564876c355abd0b1207caca32ca4b67b3fa6aa41fa709a2c652"
+  },
+  {
+   "article": "Genghis_Khan",
+   "context_sha256": "5aa1dd3b637153ce2637f7d4bde2c8697435f8c55788d526b63d85c64ddea531"
+  },
+  {
+   "article": "Huguenot",
+   "context_sha256": "faa7e1060dbb7bdc9423952f8889298be2400a4609de6472948393026c30c3f6"
+  },
+  {
+   "article": "Packet_switching",
+   "context_sha256": "4de28cbc201cea5346f39f7dca7b0ba2e34ba42603f55f94d2eb3ee8e023793f"
+  },
+  {
+   "article": "Jacksonville,_Florida",
+   "context_sha256": "e1d77a1f9e7bd0b456cab2dbd3c49e298456069561cff9836fe9efbb7e0de51b"
+  },
+  {
+   "article": "Civil_disobedience",
+   "context_sha256": "56342ec864f7c99a6400cb1b743d2de657d247bc5557e34b707c510c768abb1c"
+  },
+  {
+   "article": "Fresno,_California",
+   "context_sha256": "1e7dacb29402442c93e3c2f418a257081737db545af49703fbf284e8616f229c"
+  },
+  {
+   "article": "Islamism",
+   "context_sha256": "80a90cffe2844e64f980557e6dcea7aa0941bd898ec4710286e8187b5caa1fb2"
+  },
+  {
+   "article": "Sky_(United_Kingdom)",
+   "context_sha256": "f31033c00bbf282887f5519cd513845f5fcc2323fa573d88ab2ae8db2369c47b"
+  },
+  {
+   "article": "Ctenophora",
+   "context_sha256": "411996e4acd466c356dbf728b0c0e5a574dd85d6b64ed23507e56eccac9ccb4e"
+  },
+  {
+   "article": "Harvard_University",
+   "context_sha256": "99176151d772b474b85caf9f32312add048f95ea6a74bf0fdc5d1e6eb84a0dda"
+  },
+  {
+   "article": "Economic_inequality",
+   "context_sha256": "b38835b0da15953f81e7fa39f6745a69d2e09f953b85ebc4995b8b8252bb8940"
+  },
+  {
+   "article": "Pharmacy",
+   "context_sha256": "c6305dffc303d36cae10d75429cc053dc20ae8d1309eaab950d2703ef073570e"
+  },
+  {
+   "article": "American_Broadcasting_Company",
+   "context_sha256": "936218112b224c4bcbe77214bcece438049d4124a712835126a26b300fdc3ca8"
+  },
+  {
+   "article": "French_and_Indian_War",
+   "context_sha256": "8390cff73f62c80823b3b17768d83f7ebde3afbf065a93bf7b338250bd3b3770"
+  },
+  {
+   "article": "Teacher",
+   "context_sha256": "d04e559dd1ae7c99a81ecaf4972c742bf8ca2d37b90ca6312080f4f9f2ce18fe"
+  },
+  {
+   "article": "Victoria_(Australia)",
+   "context_sha256": "f7e1321f7259ee2bca9b0347de06ef86a74981b20a2b48975253aa242d09bb09"
+  },
+  {
+   "article": "Genghis_Khan",
+   "context_sha256": "f3e4932b3020516139949885044d6f1e50418d2fc398a516e5e5efd84c31bca6"
+  },
+  {
+   "article": "Huguenot",
+   "context_sha256": "1b05d25302149995ccf924cfe9d3dd6cbf03a0cc7e58f7a1dc97784ba0be55dc"
+  },
+  {
+   "article": "Packet_switching",
+   "context_sha256": "8680c2d1511073dfa6129eaab02ad788c74a59c1cb87f2123d2a4768527f9002"
+  },
+  {
+   "article": "Jacksonville,_Florida",
+   "context_sha256": "125135dd9d38f51af002ba49b99121835c8d0843192c33251f5a9c21d5b1e374"
+  },
+  {
+   "article": "Civil_disobedience",
+   "context_sha256": "670c1660953af3287fb138d4ede5ac2f2ee89641d53c09280d41c03ecb38bb8f"
+  }
+ ]
+}

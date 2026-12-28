@@ -1,0 +1,3384 @@
+{
+  "passages": [
+    {
+      "context_sha256": "1ace3a4bb317ab9f101e7d2a71bc4fda5a5d07685b9f2adbb37eda80a377af4f",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Native peoples badly disposed toward French",
+            "Ohio Country natives devoted to English",
+            "Natives entirely devoted to English cause"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Reports reached London and Paris",
+            "Both capitals proposed taking action",
+            "London and Paris received situation reports"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Governor Shirley warned British colonists",
+            "Shirley said colonists unsafe with French",
+            "British colonists unsafe while French present"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Decades of colonial raiding conflicts",
+            "Raiding parties included Indian allies",
+            "Brisk trade in colonial captives"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Report admitted natives could not return",
+            "Bringing natives back seemed impossible then",
+            "No way known to bring back"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Before his return to Montreal",
+            "Reports arrived before Montreal return",
+            "News traveled before he returned Montreal"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Extensively detailed report on Ohio",
+            "Province of Massachusetts Bay governor",
+            "Expansionist governor of Massachusetts Bay"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "6f79f72b309db29982e7ed0fa1c6f9ab89aab5acfee515ec414b3798811c06aa",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Friendly supportive teachers build stronger relations",
+            "Students relate strongly to friendly teachers",
+            "Supportive teachers foster stronger student relationships"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Students show more interest in courses",
+            "Supportive teachers increase student course interest",
+            "Interest rises for friendly teachers courses"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "More direct interaction perceived as supportive",
+            "Time working directly signals effective teaching",
+            "Direct student interaction signals teaching effectiveness"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Effective teachers invite student participation decision",
+            "Teachers invite participation and classroom decision making",
+            "Effective teachers encourage student participation decisions"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Effective teachers allow humor and play",
+            "Teachers allow humor in classroom lessons",
+            "Willingness to play marks effective teachers"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Allowing humor into their classroom",
+            "Classroom humor allowed by effective teachers",
+            "Teachers permit humor during lessons"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Demonstrate willingness to play with students",
+            "Playful willingness shown by effective teachers",
+            "Willingness to engage playfully in class"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Spend more time interacting directly students",
+            "Working directly with students over time",
+            "More time together perceived more supportive"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "634104c8914c74e0e747d9d336204833ccb84ac3ecb39557bf5d44d07efc6ed6",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "1854 Ballarat miners armed rebellion",
+            "Miners rebelled protesting mining taxes Ballarat",
+            "Armed rebellion against Victorian government miners"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "British troops crushed Eureka rebellion",
+            "Rebellion crushed by British troops",
+            "Eureka Stockade rebellion was crushed"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Authorities reformed administration after discontent",
+            "Reforms reduced hated mining licence fees",
+            "Franchise extended after Eureka discontents"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Imperial Parliament granted responsible government 1855",
+            "Colony of Victoria Act granted responsible government",
+            "Victoria gained responsible government in 1855"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Rebellion leaders became Victorian parliament members",
+            "Some Eureka leaders joined Victorian Parliament",
+            "Former rebellion leaders entered Victorian Parliament"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Eureka Stockade name in quotes",
+            "Rebellion known as Eureka Stockade",
+            "Stockade label for Ballarat rebellion"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Within a short time after rebellion",
+            "Licence fees described as hated",
+            "Hated mining licence fees reduced"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Discontent prompted colonial authority reforms",
+            "Colonial authorities responded to miner discontent",
+            "Reforms followed crushed miner rebellion"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "772c6c830feb4de88e358e17f610cddeb590f0b84a2c25b15a48f9c2edeb2e55",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Genghis Khan title spelled many ways",
+            "Name spelled variously across different languages",
+            "Title varies across many languages spellings"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Mongolian form Chinggis Khaan given",
+            "English variants Chinghiz Chinghis Chingiz listed",
+            "Mongolian and English spellings of name"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Chinese characters and pinyin Chengjisi Han",
+            "Chinese rendering given with pinyin transcription",
+            "Chinese name Chengjisi Han included"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Temujin written in Chinese characters",
+            "Temujin Chinese forms simplified traditional pinyin",
+            "Birth name Temujin Chinese spellings given"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Turkic variants Cengiz Han listed",
+            "Many Turkic spellings of Khan name",
+            "Turkic forms including Jenghis Khan"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Russian spellings Chingiskhan Chingiz-khan given",
+            "Russian transliterations of Genghis name listed",
+            "Cyrillic Russian forms of name"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Pinyin tones for Chinese names",
+            "Tiěmùzhēn pinyin for Temujin",
+            "Detailed pinyin with tone marks"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "291631d73d5dcdb57b0941017d7b1ab7a9501e869a33f4c995211b70c5487c88",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Louis XIV gained throne in 1643",
+            "Louis XIV acted aggressively forcing Huguenot conversion",
+            "King increasingly forced Huguenots to convert"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Missionaries sent with rewards for converts",
+            "Fund financially rewarded Catholic converts initially",
+            "Missionaries backed by conversion reward fund"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Penalties imposed schools closed professions excluded",
+            "Huguenot schools closed followers penalized",
+            "Excluded from favored professions under penalties"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Dragonnades occupied looted Huguenot homes militarily",
+            "Military troops occupied Huguenot homes looting",
+            "Dragonnades forcibly converted Huguenots through troops"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "1685 Edict Fontainebleau revoked Nantes",
+            "Edict declared Protestantism illegal in 1685",
+            "Revoked Edict of Nantes declaring Protestantism illegal"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Citation needed bracket after claim",
+            "Unsupported claim marked citation needed",
+            "Citation needed note in passage"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Financial reward fund for converts",
+            "Money fund rewarded Catholic converts",
+            "Reward fund for converting Huguenots"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Excluded from favored professions specifically",
+            "Closed Huguenot schools and professions",
+            "Profession exclusion among penalties imposed"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "8d580236fd76ded81ee333dc09963839e4d30f9d6bcacfa3220cdacf79b49a24",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "X.25 and Frame Relay both connection-oriented",
+            "Both provide connection-oriented communication operations",
+            "Connection-oriented services from both protocols"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "X.25 network layer required pre-transmission handshake",
+            "Frame Relay data link layer no handshake",
+            "X.25 handshakes before packets transmitted"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "X.25 only user network interface defined",
+            "Provider free inside X.25 network operations",
+            "X.25 leaves internal procedures provider free"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Frame Relay layer two modified ISDN",
+            "Frame Relay integrity only between link nodes",
+            "Higher layers retransmit beyond Frame Relay links"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Frame Relay simpler faster more efficient",
+            "Simplicity makes Frame Relay faster efficient",
+            "Frame Relay avoids X.25 layer three encumbrances"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Both supplanted by IP ATM MPLS",
+            "IP over ATM MPLS typical configuration",
+            "Internet Protocol replaced both network protocols"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Bibliography citations Uyless Black books",
+            "Black books dated 1991 1998 2001",
+            "Book citations list publishers years"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "DLCI address field beyond link protocol",
+            "Data Link Connection ID address field",
+            "DLCI used at network layer minimally"
+          ]
+        },
+        {
+          "id": "u9",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "SABM HDLC LAPD protocol specifics",
+            "Asynchronous Balanced Mode connection details",
+            "HDLC LAPD LAPB protocol names"
+          ]
+        },
+        {
+          "id": "u10",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Limited X.25 traffic without handshake feature",
+            "X.25 allowed limited traffic pre-connection",
+            "Handshake-free limited traffic feature X.25"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "2271df8c8c1b2d712c122939c9c53f699509a751bc040f6c45e9660ceb9c2177",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "1967 consolidation referendum voters approved plan",
+            "Voters approved consolidation in 1967 referendum",
+            "Consolidation plan approved by voters 1967"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "October 1968 governments merged creating Consolidated City",
+            "Consolidated City Jacksonville created October 1968",
+            "City county governments merged October 1968"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Many city services combined under new government",
+            "Fire police health recreation services combined",
+            "Departments combined under consolidated new government"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Better Jacksonville Plan approved 2000 voters",
+            "Half-penny sales tax authorized 2000 plan",
+            "Better Jacksonville blueprint approved by voters"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "2.25 billion package major projects funded",
+            "Sales tax revenue funded major projects",
+            "Projects included roads environment development facilities"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Mayor Tanzler posed with Lee Meredith",
+            "Actress Lee Meredith photo occasion sign",
+            "Tanzler posed behind Bold New City sign"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Sign at Florida 13 Julington Creek",
+            "Border sign marking Florida route creek",
+            "New border sign at Julington Creek"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Housing urban development department listed among combined",
+            "Public works housing departments combined listing",
+            "Combined departments list includes housing development"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "6ceedf167e6d0db93383ee792e5c7e9aef725362d1eae0cb3ce70d741ffc043d",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Some disobedience makes system function difficult",
+            "Illegal boycotts tax refusals obstruct system function",
+            "Disobedient acts hinder system functioning considerably"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Such acts might be considered coercive",
+            "Forms may be considered coercive tactics",
+            "Coercion may characterize disruptive disobedience forms"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Brownlee: conscientious dialogue limits coercion use",
+            "Moral dialogue aim constrains coercive use",
+            "Limited coercion needed get issue table"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Plowshares temporarily closed GCSB Waihopai",
+            "Padlocking gates closed Waihopai temporarily",
+            "Plowshares shut satellite station gates"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Examples boycotts draft dodging sit-ins listed",
+            "Distributed denial service attacks listed examples",
+            "Draft dodging and sit-ins enumerated"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Sickles deflated large satellite domes",
+            "Domes covering satellite dishes deflated",
+            "Large domes deflated using sickles protests"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Padlocking gates temporarily closed facility",
+            "Gates padlocked by Plowshares activists",
+            "Padlocked gates at Waihopai station"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "6740991a42bdf84c8cdf4e82a485806a299304b992b7b57dfa26d34e0d97ab8f",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "1872 Central Pacific Railroad station established",
+            "Railroad station near Easterby wheat farm",
+            "Station built for Southern Pacific line"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Store around station grew Fresno town",
+            "Fresno Station later called Fresno grew",
+            "Town grew around railroad station store"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Millerton residents moved to Fresno community",
+            "Residents moved for railroad convenience flooding",
+            "Millerton people relocated to new community"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Fresno incorporated city in 1885",
+            "City incorporated in 1885 finally",
+            "Incorporation as city occurred 1885"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Easterby hugely productive wheat farm nearby",
+            "Station near productive Easterby wheat farm",
+            "Wheat farm called hugely productive nearby"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "47 streetcars over 49 miles track 1931",
+            "Fresno Traction operated 47 streetcars",
+            "Streetcar network 49 miles track 1931"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Flooding worries drew Millerton residents",
+            "Convenience and flooding prompted relocation",
+            "Railroad convenience attracted Millerton residents"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "1d4e08e4500d4e7d4178927e436870a00d446eaa35f333647be4a3c5e47d153e",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Egyptian al-Gama'a al-Islamiyya used violence",
+            "Islamic Group employed violence Islamic order",
+            "Egyptian group violently sought Islamic order"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "1990s campaign victims included officials tourists police",
+            "Victims included counterterrorism head parliamentary speaker",
+            "Campaign killed tourists bystanders police officers"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Overthrow government campaign ultimately unsuccessful",
+            "Attempt overthrow Egyptian government failed ultimately",
+            "Campaign to overthrow government unsuccessful effort"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Jamaa Islamiya renounced violence in 2003",
+            "Major jihadi group renounced violence 2003",
+            "Group abandoned violence in 2003"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Major General Raouf Khayrat named victim",
+            "Parliamentary speaker Rifaat al-Mahgoub killed",
+            "Named officials among campaign victims"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Over 100 Egyptian police killed",
+            "Dozens European tourists killed campaign",
+            "Many Egyptian police victims reported"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Lesser groups assassinations arson takeover attempts",
+            "Islamic Liberation Party Salvation Hell groups",
+            "Takfir wal-Hijra attempted assassinations arson"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "799035149f60a2a0f827c9467bd687e0d62791091aaa7c6f9e5381d13307bd29",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "BSkyB service available ten million homes 2010",
+            "Direct-to-home service reached 10 million homes",
+            "Ten million homes by 2010 milestone"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Europe first pay-TV platform reaching milestone",
+            "First European pay platform ten million",
+            "Europe's first pay-TV ten-million achievement"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Reached 36 percent UK households audience",
+            "36% households representing 25m people",
+            "Over 25 million people audience reach"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Target announced August 2004 since subscribers added",
+            "Additional 2.4 million customers since 2004",
+            "Growth since 2004 target announcement"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Broadcaster confirmed reaching its target",
+            "BSkyB confirming target achievement announcement",
+            "Company confirming it reached target"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "European subscriber growth flattening elsewhere",
+            "Growth elsewhere in Europe flattening debated",
+            "Commentators debated reaching figure amid flattening"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Additional 2.4m customers subscribed since announcement",
+            "2.4 million new subscribers after 2004",
+            "Subscriber increase numbers since August 2004"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "936d1474d94981a1e1610f5e29a490816e40c53f6d62829fb5d7ed61491d28b6",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Cestida ribbon-shaped planktonic belt animals",
+            "Belt animals ribbon shaped plankton creatures",
+            "Cestids are ribbon-shaped planktonic animals"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Mouth aboral organ opposite ribbon edges middle",
+            "Mouth aligned middle opposite edges ribbon",
+            "Aboral organ centered opposite edge mouth"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Comb-rows along edges tentilla oral groove",
+            "Pair comb-rows each aboral edge",
+            "Tentilla emerging groove along oral edge"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Swim undulating bodies beating comb-rows",
+            "Undulation and comb beating enable swimming",
+            "Cestids swim by body undulation comb-rows"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Two species worldwide warm temperate waters",
+            "Two known species warm waters distributed",
+            "Species distributed worldwide warm temperate zones"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Cestum veneris Venus girdle largest",
+            "Venus girdle up to 1.5 meters",
+            "Largest ctenophore length 1.5 meters"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Velamen parallelum under 20 centimeters darting",
+            "Velamen typically less than 20 centimeters",
+            "Smaller species darting motion described"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Wing-like body surface tentilla stream back",
+            "Tentilla stream across wing-like body surface",
+            "Oral edge tentilla sweep body surface"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "2d3fc7ca497bbbc2dbcd1b6cdda8ad72ab350d972900ce1725419106f82bdad6",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Harvard largest university endowment worldwide",
+            "World largest university endowment held Harvard",
+            "Endowment largest among world universities"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Endowment suffered heavy 2008 recession losses",
+            "About 30% loss 2008-09 suffered",
+            "Recession losses cut endowment sharply"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Worth 32 billion 2011 recovering values",
+            "32 billion 2011 up from 2010",
+            "Recovered nearly to 28 billion prior"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Losses necessitated budget cuts construction halted",
+            "Budget cuts halted Allston Science Complex",
+            "1.2 billion construction project halted protests"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Financial aid reserves 159 million 2012",
+            "Pell Grant reserve 4.093 million available",
+            "Aid reserve for students 2012 reported"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "22% loss July October 2008 announced",
+            "Approximately 8 billion lost months",
+            "Initial reported loss 22 percent endowment"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Forbes estimated 12 billion loss",
+            "March 2009 Forbes loss estimate range",
+            "12 billion estimated loss by Forbes"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Allston complex scheduled complete 2011 protests",
+            "Local residents protested construction halt",
+            "Construction halt sparked local resident protests"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "c510ffd948b62d2e66c69cbbad6f3aaf252b777869459bb4bd91bd314d3c61c9",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Firms substitute capital equipment for labor",
+            "Capitalist firms replace workers with equipment",
+            "Competitive pressure drives capital for labor substitution"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Trend increases organic composition capital long-term",
+            "Long-term capital labor proportion rises steadily",
+            "Less workers required proportionally to capital"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Unemployment reserve army labor increases",
+            "Reserve army labour grows from substitution",
+            "Joblessness increases as workers displaced"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Downward pressure wages productivity stagnant",
+            "Wages pressured down despite productivity rises",
+            "Mechanization raises productivity stagnating worker wages"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Property income rises for capitalist class",
+            "Capitalist class property income rising levels",
+            "Workers stagnant wages amid rising property income"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Maximize profits reduce costs motive firms",
+            "Firms seek profit cost reduction competition",
+            "Competitive cost cutting motivates substitution"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Mechanization automation raise worker productivity",
+            "Automation increases each worker productivity output",
+            "Productivity rises for remaining workers mechanization"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Relative stagnant wages working class situation",
+            "Working class wages relatively stagnant described",
+            "Stagnation despite rising productivity levels"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "48ac719ba3d1968c2d1b7c8c8c71906d06af7e5edeb9f373fa41f4e0690cb488",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Mortar pestle and Rx common pharmacy symbols",
+            "Most common symbols mortar pestle recipere",
+            "English countries associate mortar pestle Rx"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Rx character typed form recipere symbol",
+            "Recipere written Rx typed text character",
+            "Written as Rx in typed text"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Show globe used until early twentieth century",
+            "Show globe also used formerly pharmacy",
+            "Globe symbol usage ended early 1900s"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Organizations use Bowl Hygieia other symbols",
+            "Pharmacy organizations use other logo symbols",
+            "Hygieia bowl conical measures caduceuses logos"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Green cross common many countries pharmacy",
+            "Red A Germany Austria Apotheke origin",
+            "Country symbols include green cross red A"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Netherlands Bowl Hygieia conical measures caduceus",
+            "Dutch organizations use Hygieia bowl symbol",
+            "Caduceuses conical measures organization logos"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Green Greek cross country list long",
+            "France Argentina UK Belgium Ireland cross",
+            "Green cross countries enumerated at length"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Rare Gaper Netherlands symbol mentioned",
+            "Gaper increasingly rare Netherlands symbol",
+            "Netherlands rare Gaper symbol noted"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "2a758d03971d50c5d85d0efb63eeda41139a8269729743db3b7d7b66e89f92db",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Murphy proposed merger December 1984 Goldenson",
+            "Capital Cities CEO contacted Goldenson merged companies",
+            "Merger proposal initiated December 1984"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "March 1985 ABC accepted Capital Cities purchase",
+            "Capital Cities purchasing ABC announced March 1985",
+            "ABC executive committee accepted merger offer"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Purchase 3.5 billion 121 per share total",
+            "121 dollars per ABC share guaranteed",
+            "$3.5 billion purchase price ABC properties"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Financing borrowed bank loans asset sales Buffett",
+            "Borrowed 2.1 billion bank consortium financing",
+            "Warren Buffett loaned remaining purchase funds"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "FCC same-market ban forced station sales Scripps",
+            "Sold WXYZ WFTS due FCC ownership rules",
+            "Stations sold E.W. Scripps Company compliance"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "118 per share plus guarantee details",
+            "$118 each share plus $3 guarantee",
+            "Per share price components itemized closely"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "900 million assets sold cable systems Washington Post",
+            "Cable systems sold forming Cable One",
+            "Asset sales combined 900 million dollars"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Berkshire Hathaway purchase shares 172.50 apiece",
+            "Buffett company buying $3 million shares",
+            "Share price 172.50 apiece Berkshire purchase"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "046e69fc2e3832debebd63f0302a7b549b843ea6c086e13ee2f397347e3b527e",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Newcastle replaced commander January 1756 Loudoun",
+            "Lord Loudoun replaced him January 1756",
+            "Newcastle appointed Loudoun Abercrombie second command"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "British commanders lacked campaign experience French trio",
+            "Abercrombie Loudoun less experienced than French officers",
+            "French officers trio more campaign experienced"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "French reinforcements arrived New France May 1756",
+            "Montcalm veterans arrived May 1756 reinforcements",
+            "War Austrian Succession veterans reinforced France"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "England declared war France May 1756 Europe",
+            "May 18 1756 England formally declared war",
+            "Declaration expanded war into Europe subsequently"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Expanded conflict later Seven Years War",
+            "War later known Seven Years War",
+            "European expansion became Seven Years War"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Major General James Abercrombie second in command",
+            "Abercrombie served as Loudoun second",
+            "Second command appointment Abercrombie named"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Montcalm Levis Bourlamaque led reinforcements names",
+            "Chevalier de Levis Colonel Bourlamaque seconded",
+            "Named French commanders accompanying Montcalm"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Newcastle replacement timing January 1756 detail",
+            "Replacement occurred January 1756 specifically",
+            "January 1756 command change timing"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "370701c2552aa54bb29d261451b6eadb97c0059cea2dd12f392fec0534fa86f0",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Objective accomplished informal formal learning approaches",
+            "Teaching uses informal formal learning approaches",
+            "Learning objective approached formally informally typically"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Course study lesson plan teaches skills knowledge",
+            "Lesson plan teaches knowledge thinking skills",
+            "Curriculum course teaches skills knowledge thinking"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Different teaching ways called pedagogy",
+            "Teaching methods referred to as pedagogy",
+            "Pedagogy means different ways teaching"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Teachers consider background environment goals curricula",
+            "Method choice considers student background knowledge",
+            "Teachers weigh goals standardized curricula authorities"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Technology internet shaping classroom teacher roles",
+            "Internet rise reshaped teachers classroom roles",
+            "Technology increasingly shapes teaching approaches recently"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Field trips assist learning outside classroom",
+            "Teachers accompany students field trips outside",
+            "Outside classroom learning via field trips"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Standardized curricula determined relevant authority detail",
+            "Curricula set by relevant authority standards",
+            "Authority determined standardized curriculum consideration"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Past decade internet rise described",
+            "Internet rise over past decade noted",
+            "Technology change past decade emphasized"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "3655da224fa6e564876c355abd0b1207caca32ca4b67b3fa6aa41fa709a2c652",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Victorian schools publicly privately funded systems",
+            "Schools either public or privately funded Victoria",
+            "Funding split public private Victorian schools"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Public state schools government funded run Education Department",
+            "Government schools funded run Department Education",
+            "Public schools no tuition some extra costs"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Private schools Catholic parish independent Protestant affiliated",
+            "Private fee-paying parish independent schools exist",
+            "Roman Catholic parish schools private sector"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Private schools receive some public funding too",
+            "All schools comply government curriculum standards",
+            "Government-set curriculum standards all schools follow"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Four selective schools academic test admission exclusively",
+            "Selective entry test admits students exclusively",
+            "Government selective schools based academic testing"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Jewish Islamic private primary secondary schools several",
+            "Private Jewish Islamic schools also present",
+            "Several private Jewish Islamic schools Victoria"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Melbourne High boys MacRobertson Girls names",
+            "Named selective schools for boys girls listed",
+            "Selective schools names and gender types"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "John Monash Nossal Suzanne Cory coeducational names",
+            "Coeducational selective schools named specifically",
+            "Science school names listed selective institutions"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "5aa1dd3b637153ce2637f7d4bde2c8697435f8c55788d526b63d85c64ddea531",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Mongols attacked Samarkand human shields enemies",
+            "Captured enemies used body shields attack",
+            "Samarkand attacked using captive shields"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Few loyal Shah soldiers held citadel days",
+            "Remaining soldiers held out citadel fortress",
+            "Citadel defenders loyal Shah supporters few"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Fortress fell Genghis executed armed soldiers",
+            "Genghis executed every soldier arms Samarkand",
+            "Surrender terms reneged executed defenders supposedly"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "People evacuated assembled plain outside city killed",
+            "Samarkand people ordered evacuate plain killed",
+            "Evacuated populace assembled outside then slain"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Pyramids severed heads symbol victory raised",
+            "Severed heads pyramids raised symbol victory",
+            "Victory symbol pyramids severed heads erected"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Termez people driven plain divided slain quote",
+            "Juvayni wrote Termez people all slain",
+            "Oxus Termez massacre described Juvayni"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Ata-Malik Juvayni high official Mongol empire",
+            "Juvayni official service Mongol empire writer",
+            "High Mongol official authored Termez account"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Supposedly reneged surrender terms wording",
+            "Supposedly executed soldiers after surrender terms",
+            "Alleged reneging qualified as supposedly reported"
+          ]
+        },
+        {
+          "id": "u9",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Customary division of people before slaying Termez",
+            "Divided according usual custom then killed",
+            "Usual custom division quote Termez victims"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "faa7e1060dbb7bdc9423952f8889298be2400a4609de6472948393026c30c3f6",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Name could suggest superstitious worship derogatory inference",
+            "Huguenot name suggested derogatory superstitious worship inference",
+            "Name possibly implied superstitious worship derogatorily"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Popular fancy haunted gate King Hugo ghost",
+            "Gate King Hugo haunted ghost spirits",
+            "Hugo gate haunted by spirits fancy"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Ghost le roi Huguet scoundrel Catholics regarded",
+            "Huguet regarded infamous scoundrel Roman Catholics",
+            "Spirits returned harm living night instead Purgatory"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Pretendus reformes gathered Tours night political prayer psalms",
+            "Reformed gathered Tours night prayer singing",
+            "Night gatherings Tours political religious purposes"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Explanations traced Reguier de la Plancha contemporary",
+            "Reguier de la Plancha origin account traced",
+            "Contemporary source offered name origin explanation"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Died 1560 date Reguier given",
+            "Reguier lived until 1560 noted",
+            "1560 death date included author"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "De l'Estat de France cited Cape Monthly",
+            "Account cited by Cape Monthly magazine",
+            "Source citation Cape Monthly included passage"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Spirits harm living at night belief",
+            "Ghosts came back harm living nightly",
+            "Night spirits harming living popular belief"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "4de28cbc201cea5346f39f7dca7b0ba2e34ba42603f55f94d2eb3ee8e023793f",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "NSFNET NSF sponsored program beginning 1985",
+            "National Science Foundation sponsored NSFNET 1985",
+            "Coordinated projects promoting research networking education"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Promoted advanced research education networking United States",
+            "Advanced networking research education nationwide goal",
+            "Program support networking initiatives 1985-1995"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Backbone networks speeds 56k T1 T3 constructed",
+            "56 kbit/s 1.5 Mbit/s 45 Mbit/s backbones",
+            "Nationwide backbone speeds T1 T3 listed"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Initially linked researchers supercomputing centers",
+            "Created link researchers NSF supercomputing centers",
+            "Purpose connect researchers national supercomputing facilities"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Developed major Internet backbone public private partnerships",
+            "Became major Internet backbone through partnerships",
+            "Public funding private partnerships expanded backbone"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Coordinated evolving projects description wording",
+            "Program coordinated evolving projects phrase",
+            "Evolving projects sponsored NSF description"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Speeds listed kbit Mbit units detail",
+            "56 kbit/s 45 Mbit/s exact speeds",
+            "Exact backbone speed figures listed"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "1985-1995 construction timeframe initiatives",
+            "Backbones constructed supporting initiatives 1985-1995",
+            "Decade timeframe network construction specified"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "e1d77a1f9e7bd0b456cab2dbd3c49e298456069561cff9836fe9efbb7e0de51b",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Humid subtropical climate Koppen Cfa Jacksonville",
+            "Jacksonville humid subtropical Koppen Cfa climate",
+            "Climate classified humid subtropical Cfa"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Mild winters hot humid summers weather",
+            "Winters mild summers hot humid generally",
+            "Mild sunny winters hot wet summers"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Rainfall concentrated May September warmest months",
+            "Seasonal rainfall warmest months May-September concentrated",
+            "Warm months wettest driest November April"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Very little cold weather low latitude coastal",
+            "Low latitude coastal location little cold",
+            "Coastal location limits cold weather winters"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Summer thunderstorms torrential brief downpours common",
+            "Brief torrential summer thunderstorms frequent occur",
+            "Common summer thunderstorms short heavy downpours"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Koppen Cfa classification code detail",
+            "Cfa code classification climate system",
+            "Koppen Cfa classification label given"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "May through September rainfall months enumerated",
+            "Rainfall concentrated May September months",
+            "Driest November April months listed"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Torrential brief downpours in summer storms",
+            "Torrential brief downpours summer thunderstorms",
+            "Brief downpour characterization summer storms"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "56342ec864f7c99a6400cb1b743d2de657d247bc5557e34b707c510c768abb1c",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Civil disobedients debate whether plead guilty",
+            "Important decision pleading guilty debated disobedients",
+            "Guilty plea choice major debated decision"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Some duty submit prescribed legal punishment",
+            "Duty accept punishment prescribed by law believed",
+            "Others defend court change unjust law possibility"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Either choice compatible spirit civil disobedience argued",
+            "Both choices argued compatible movement spirit",
+            "Argument either plea fits disobedience spirit"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "ACT-UP handbook guilty plea proud right violation",
+            "Guilty plea signals pride right thing violating law",
+            "Not guilty signals no wrongdoing message handbook"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "No contest sometimes compromise between pleas",
+            "Creative plea interpreted usually not guilty plea",
+            "Beauty plea example creative plea not guilty"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Defendant illegally protesting nuclear power example",
+            "Nuclear power protest defendant creative plea",
+            "Accused illegally protesting nuclear power defendant"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Quoted plea beauty surrounds us statement",
+            "Plead for beauty surrounds us quote",
+            "Creative plea wording beauty surrounding statement"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Handbook quoted messages lengthy verbatim statements",
+            "ACT-UP handbook statements quoted at length",
+            "Verbatim plea messages from handbook"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "1e7dacb29402442c93e3c2f418a257081737db545af49703fbf284e8616f229c",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "2010 Census Fresno population 494665 reported",
+            "Population 494,665 in 2010 census",
+            "Fresno population density 4404.5 square mile"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Racial makeup nearly half White population",
+            "White 49.6% African American 8.3% Asian",
+            "Diverse racial composition census percentages"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Hispanic Latino 46.9% total population persons",
+            "232055 Hispanic Latino persons 46.9 percent",
+            "Hispanic population almost half total"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Mexican origin 42.7% total population Hispanic subgroup",
+            "Mexican largest Hispanic subgroup percentage total",
+            "Salvadoran Puerto Rican small Hispanic subgroups"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Non-Hispanic Whites 30% down from 72.6% 1970",
+            "Non-Hispanic White share declined since 1970",
+            "White non-Hispanic population fell dramatically decades"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Asian subgroups Hmong Indian Filipino percentages detailed",
+            "Hmong 3.6% Indian 1.7% Filipino enumeration",
+            "Many Asian subgroup percentages listed individually"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Pacific Islander 0.2% Native American 1.7%",
+            "Other races 22.6% two races 5.0%",
+            "Small percentage groups census breakdown"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Density figures per square mile kilometre units",
+            "Population density 1700.6 per km2",
+            "Density expressed square mile kilometre conversions"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "80a90cffe2844e64f980557e6dcea7aa0941bd898ec4710286e8187b5caa1fb2",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Salafi guardians versus Brotherhood reform vanguard",
+            "Graham Fuller described fundamentalist guardians tradition Salafis",
+            "Salafi Wahhabi versus Muslim Brotherhood division"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Roy said Salafi eclipsed Brotherhood movement",
+            "Olivier Roy argued Sunni pan-Islamism shifted",
+            "Salafi movement eclipsed Brotherhood focus institutions"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Following Arab Spring Islamism interdependent democracy Roy described",
+            "Islamism increasingly interdependent with democracy after Arab Spring",
+            "Neither Islamism nor democracy survive without other"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Islamists need democratic elections maintain legitimacy despite culture",
+            "Democratic elections needed Islamists maintain legitimacy regularly",
+            "Islamist popularity excludes no democratic government mainstream groups"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Graham E Fuller scholar name attribution",
+            "Fuller described guardians vanguard terminology",
+            "Scholar Graham Fuller attribution division"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Sunni pan-Islamism quote wording Roy",
+            "Remarkable shift quotation Roy pan-Islamism",
+            "Second half twentieth century shift quote"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Rejection Shia Islam Salafi emphasis detail",
+            "Salafi rejection Shia Islam mentioned specifically",
+            "Shia rejection among Salafi emphases"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "f31033c00bbf282887f5519cd513845f5fcc2323fa573d88ab2ae8db2369c47b",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "High Court found SkyDrive infringed Sky trademark",
+            "English High Court found SkyDrive infringed Sky right",
+            "Microsoft use term infringed Sky trademark right"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "July 31 2013 settlement announced BSkyB Microsoft",
+            "BSkyB Microsoft announced settlement July 2013",
+            "Microsoft would not appeal ruling settlement"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Microsoft rename SkyDrive after reasonable transition period",
+            "Rename cloud service allow orderly transition",
+            "Unspecified reasonable period rename service brand"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "January 2014 SkyDrive becomes OneDrive announced",
+            "27 January 2014 OneDrive announcement Microsoft",
+            "SkyDrive Pro becomes OneDrive for Business"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Financial confidential terms settlement details undisclosed",
+            "Financial other terms details confidential settlement",
+            "Confidential settlement terms not disclosed publicly"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Unspecified reasonable period transition phrase wording",
+            "Reasonable period orderly transition new brand",
+            "Transition wording unspecified period quoted"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "SkyDrive Pro becomes OneDrive Business name",
+            "Pro version renamed OneDrive Business",
+            "Business variant rename announced January 2014"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "411996e4acd466c356dbf728b0c0e5a574dd85d6b64ed23507e56eccac9ccb4e",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Lobata pair muscular cuplike lobes beyond mouth",
+            "Pair lobes project beyond mouth muscular",
+            "Cuplike muscular extensions lobes lobates"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Tentacles origin mouth corners grooves lobes inner surface",
+            "Inconspicuous tentacles corners mouth grooves running",
+            "Tentacles spread inner lobe surface not trailing"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Four auricles between lobes mouth sides many species",
+            "Many lobates four auricles either side mouth",
+            "Gelatinous ciliated projections edged cilia auricles"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Auricles produce currents direct microscopic prey mouth",
+            "Water currents help direct planktonic prey mouth",
+            "Cilia currents guide microscopic prey ingestion"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Combination enables continuous feeding suspended planktonic prey",
+            "Lobates feed continuously suspended plankton prey",
+            "Structures allow continuous plankton feeding lobates"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Compared trailing behind as Cydippida",
+            "Rather than trailing like Cydippida tentacles",
+            "Contrast Cydippida trailing tentacles style"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Convoluted grooves tentacles running description",
+            "Tentacles running convoluted grooves mouth corners",
+            "Groove path tentacles convoluted description"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Many species auricles qualifier wording",
+            "Many species have four auricles",
+            "Species qualifier many lobates auricles"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "99176151d772b474b85caf9f32312add048f95ea6a74bf0fdc5d1e6eb84a0dda",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "209-acre main campus centered Harvard Yard Cambridge",
+            "Main campus 209 acres Harvard Yard centered",
+            "Campus centered Yard Cambridge Massachusetts location"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Yard contains administration libraries academic freshman dormitories",
+            "Central offices libraries buildings freshman dorms Yard",
+            "Harvard Yard central administrative main library complex"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Upperclassmen live twelve residential Houses",
+            "Sophomore junior senior twelve residential Houses",
+            "Undergraduates reside twelve Houses campus system"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Nine river Houses three northwest Quad",
+            "Nine along river three Quad northwest neighborhood",
+            "River houses versus Quad houses distribution"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Radcliffe merged residential system Harvard formerly Quad",
+            "Quad formerly housed Radcliffe College students",
+            "Radcliffe residential merger Harvard system formerly"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Edward Harkness gift made facilities possible",
+            "Yale alumnus Edward Harkness funded facilities",
+            "Harkness gift enabled residential house facilities"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Sever Hall University Hall Memorial Church named buildings",
+            "Academic buildings named Sever University Hall",
+            "Memorial Church Yard building named"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "3 miles west-northwest downtown Boston State House distance",
+            "About miles west-northwest State House Boston",
+            "Distance Boston downtown specified campus"
+          ]
+        },
+        {
+          "id": "u9",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "House masters tutors dining hall library",
+            "Each house masters tutors dining library rooms",
+            "House facilities tutors dining hall library details"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "b38835b0da15953f81e7fa39f6745a69d2e09f953b85ebc4995b8b8252bb8940",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "High supply low demand workers low wage job",
+            "Many workers competing few jobs wage low",
+            "Worker competition drives wages down jobs"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Low supply high demand workers high wage",
+            "Few workers large need positions wages high",
+            "Employer competition drives wages up shortage"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Examples dishwashing service versus skilled rare risky jobs",
+            "Highly developed skills rare abilities high wages",
+            "Dishwashing customer service low wage examples"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Competition workers down employers up wages mechanism",
+            "Expendable workers versus scarce worker nature explained",
+            "Relative shortage workers job nature wage"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Organizations limit supply resulting higher member incomes",
+            "Professional labor organizations limit worker supply",
+            "Members higher demand greater incomes organizations"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Collective bargaining political influence corruption higher wages members",
+            "Higher wages via collective bargaining political influence corruption",
+            "Members receive wages through bargaining influence"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Expendable nature worker relation job phrase",
+            "Worker expendable relative particular job described",
+            "Expendability explanation wage competition workers"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Risky jobs examples high wage category",
+            "High risk jobs require rare abilities",
+            "Risk level example high demand jobs"
+          ]
+        },
+        {
+          "id": "u9",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Corruption as wage mechanism listed",
+            "Corruption mentioned among organization wage methods",
+            "Political influence corruption wage sources listed"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "c6305dffc303d36cae10d75429cc053dc20ae8d1309eaab950d2703ef073570e",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Internet pharmacies growing since about 2000 worldwide",
+            "Growing number internet pharmacies established worldwide",
+            "Online pharmacies emerged around year 2000"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Many operated brick-and-mortar community pharmacies online",
+            "Many similar community pharmacies walk-in online",
+            "Traditional pharmacies operate them serve both"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Difference method medications requested received online",
+            "Primary difference requesting receiving medications method",
+            "Online ordering delivery distinguishes internet pharmacies"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "More convenient private than traveling drugstore overheard",
+            "Customers consider convenient private avoiding overhearing",
+            "Privacy convenience versus community drugstore encounters"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Physicians recommend online pharmacies homebound patients some",
+            "Homebound patients recommended by physicians sometimes",
+            "Doctors recommend internet pharmacies homebound cases"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Also known as online pharmacies synonym",
+            "Internet pharmacies also known online pharmacies",
+            "Online pharmacies alternative name given"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Another customer might overhear drugs conversation risk",
+            "Other customer overhear medication discussion drugstore",
+            "Overhearing risk privacy motivation customers"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Consumers online walk-in door both served",
+            "Serve online consumers walk-in customers both",
+            "Both channels served by operators pharmacies"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "936218112b224c4bcbe77214bcece438049d4124a712835126a26b300fdc3ca8",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Weekend afternoon sports programming college football Saturday nights",
+            "Sports weekend afternoons college football prime time",
+            "Saturday Night Football package college season"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "ESPN took over ABC sports division 2006 inconsistency",
+            "Erratic scheduling since ESPN takeover 2006 responsibilities",
+            "ESPN Sports Saturday block Saturday late afternoons"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Sundays encores films skating gymnastics alternatives",
+            "Sunday programming varies documentaries encores films specials",
+            "No sports telecasts Sunday fillers air"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Summer Open Wimbledon highlight compilations ESPN produced",
+            "ESPN highlight programs golf tennis summer tournaments presence",
+            "American broadcast television summer golf tennis"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "ABC airs NBA Sundays Christmas playoffs Finals exclusive",
+            "NBA Sunday Showcase January regular season games",
+            "Exclusive NBA Finals weekend playoff broadcasts"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Weekend times noon six Eastern nine Pacific",
+            "12:00 to 6:00 Eastern time scheduling",
+            "Pacific time conversion sports window listed"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "X Games weekend events not ESPN broadcast",
+            "X Games events ABC carries weekend",
+            "Various X Games not broadcast ESPN"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Disson Skating supplied figure skating gymnastics specials",
+            "Figure skating gymnastics specials supplied Disson Skating",
+            "Disson supplier Sunday specials named"
+          ]
+        },
+        {
+          "id": "u9",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Films acquired early mid-2000s no primetime slot",
+            "Theatrical films acquired networks 2000s no slot",
+            "Old films air Sundays without primetime slot"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "8390cff73f62c80823b3b17768d83f7ebde3afbf065a93bf7b338250bd3b3770",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Dinwiddie sent Trent forty men fort",
+            "Company 40 men William Trent sent point",
+            "Early 1754 small stockaded fort construction began"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Governor Duquesne sent Contrecoeur additional French forces relief",
+            "Claude-Pierre Contrecoeur sent relieve Saint-Pierre forces",
+            "French forces under Contrecoeur sent south"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Contrecoeur led 500 men south April",
+            "500 men south Fort Venango April expedition",
+            "April 5 1754 Contrecoeur led men"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Arrived April 16 allowed Trent company withdraw generously",
+            "Trent small company allowed withdraw April 16",
+            "French arrival permitted British withdrawal voluntarily"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Purchased construction tools continued building Fort Duquesne",
+            "Bought tools continue building Fort Duquesne",
+            "Fort Duquesne built continuing Trent construction"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Claude-Pierre Pecaudy de Contrecoeur full name",
+            "Full name Contrecoeur French commander given",
+            "Contrecoeur full name lengthy designation"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Saint-Pierre relieved during same period detail",
+            "Relieve Saint-Pierre during same period forces",
+            "Saint-Pierre relief objective additional forces"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Washington return timing before Dinwiddie sent",
+            "Even before Washington returned Dinwiddie sent",
+            "Timeline before Washington return dispatch"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "d04e559dd1ae7c99a81ecaf4972c742bf8ca2d37b90ca6312080f4f9f2ce18fe",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Official corporal punishment remains commonplace schools some countries",
+            "Corporal punishment commonplace schools in some countries",
+            "Official punishment remains common in schools"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Often punishment inflicted by caning methods",
+            "Punishment often by caning specifically",
+            "Caning used often corporal punishment schools"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Common some Asian African Caribbean countries",
+            "Asian African Caribbean countries school punishment commonplace",
+            "Schools in those regions commonly punish corporally"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Individual country details elsewhere cross reference",
+            "Details individual countries see separate article",
+            "Country specifics referred separate School corporal punishment entry"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Cross reference see School corporal punishment wording",
+            "See School corporal punishment pointer given",
+            "Separate entry details individual countries pointer"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Asian countries listed first regional grouping",
+            "Some Asian countries mentioned punishment commonplace",
+            "Asian region included caning countries list"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "African Caribbean countries grouped together",
+            "African and Caribbean countries also listed",
+            "Caribbean schools mentioned official punishment context"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "f7e1321f7259ee2bca9b0347de06ef86a74981b20a2b48975253aa242d09bb09",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "26000 square kilometres farmland sown grain west",
+            "Over 26000 km2 farmland grain sown west mostly",
+            "Grain area mostly western Victoria state"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "50% wheat 33% barley 7% oats sown area",
+            "Wheat barley oats percentages grain area",
+            "More half wheat third barley oats"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "6000 square kilometres further sown hay additional",
+            "Further 6000 km2 sown hay area",
+            "Hay covers additional farmland area considerable"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "2003-04 over 3m tonnes wheat 2m barley produced",
+            "Victorian farmers produced millions tonnes grain 2003-04",
+            "Wheat barley production tonnes reported season"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "90% Australian pears third apples Victorian farms produce",
+            "Nearly 90% Australian pears third apples Victoria",
+            "Leader stone fruit production Victorian farms"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Vegetable crops asparagus broccoli carrots potatoes tomatoes main",
+            "Main vegetables include listed crop types",
+            "121200 tonnes pears 270000 tomatoes produced last year"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "121,200 tonnes pears production figure last year",
+            "Pears tonnage 121200 reported last year",
+            "Exact pear tonnes figure given passage"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "270,000 tonnes tomatoes exact production figure",
+            "Tomatoes 270000 tonnes produced Victorian",
+            "Exact tomato tonnage last year reported"
+          ]
+        },
+        {
+          "id": "u9",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Stone fruit leader status Victorian production",
+            "Leader in stone fruit production stated",
+            "Stone fruit leadership claim Victoria farms"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "f3e4932b3020516139949885044d6f1e50418d2fc398a516e5e5efd84c31bca6",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Genghis Khan died August 1227 Yinchuan fall",
+            "Died during fall Yinchuan Western Xia capital",
+            "August 1227 death Genghis Khan occurred"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Exact cause death remains mystery unknown",
+            "Cause remains mystery variously attributed theories",
+            "Exact death cause unknown disputed accounts"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Theories killed battle illness horse fall hunting wounds",
+            "Attributed illness horse fall wounds hunting battle",
+            "Various causes proposed death Genghis Khan"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Secret History says fell horse hunting injury died",
+            "Secret History Mongols horse hunting fall injury",
+            "Chronicle allegation killed Western Xia battle Galician"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Marco Polo arrow wound infection final campaign death",
+            "Marco Polo wrote died arrow wound infection",
+            "Final campaign arrow infection account Polo"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Princess dagger legend doubted as Oirads invention",
+            "Western Xia princess war booty dagger stabbing legend",
+            "Early 17th century princess dagger legend doubted"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Galician-Volhynian Chronicle alleges battle killing",
+            "Chronicle alleges Western Xia killed him battle",
+            "Galician Volhynian source battle death allegation"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Old tired journeys contributing condition death",
+            "Already old tired from journeys death context",
+            "Age exhaustion noted Genghis death accounts"
+          ]
+        },
+        {
+          "id": "u9",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Rival Oirads invention suspected princess version",
+            "Suspected invention by rival Oirads authors",
+            "Oirads invention suspicion Mongol authors version"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "1b05d25302149995ccf924cfe9d3dd6cbf03a0cc7e58f7a1dc97784ba0be55dc",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Bible vernacular availability important Protestant movement spread France",
+            "Vernacular Bible helped spread Protestant Reformation France",
+            "Availability translated Bible important Reformed church development"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "France long struggles papacy before Reformation arrival",
+            "Country long history struggles papacy before Protestant",
+            "Struggles papacy preceded Reformation finally arriving"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Around 1294 French Scriptures prepared Guyard de Moulin",
+            "French version prepared Roman Catholic priest Guyard",
+            "1294 Guyard de Moulin French Scriptures preparation"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Two-volume illustrated folio paraphrase Jean Rely",
+            "Jean de Rely paraphrase printed Paris 1487",
+            "1487 Paris printed illustrated folio paraphrase"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Roman Catholic priest Guyard identity detail",
+            "Guyard Roman Catholic priest prepared version",
+            "Priest author French Scriptures 1294"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Two-volume illustrated folio format paraphrase version",
+            "Illustrated folio two volumes based manuscript",
+            "Volume format illustrated paraphrase publication detail"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "1487 Paris printing location date specific",
+            "Printed Paris in 1487 specifically",
+            "Paris publication year 1487 given"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "8680c2d1511073dfa6129eaab02ad788c74a59c1cb87f2123d2a4768527f9002",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Merit Network formed 1966 Michigan universities governed nonprofit",
+            "Independent nonprofit 501c3 governed Michigan public universities",
+            "Merit formed 1966 Michigan Educational Research Triad"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Explore computer networking three Michigan public universities development",
+            "Purpose explore networking between three universities",
+            "State educational economic development networking means exploration"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Packet network demonstrated December 1971 initially",
+            "December 1971 interactive host connection Ann Arbor Detroit",
+            "IBM mainframes Michigan Wayne State first demonstration"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "October 1972 CDC Michigan State completed triad connections",
+            "Michigan State East Lansing completed triad October 1972",
+            "Third university connection completed network triad"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Network added terminal batch gateways TCP/IP connections",
+            "Added terminal host batch file transfer gateways",
+            "Public universities joined Merit network subsequent years"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Set stage Merit role NSFNET mid-1980s project",
+            "Merit role NSFNET starting mid-1980s later",
+            "Foundation for NSFNET participation Merit network"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Michigan Educational Research Information Triad original full name",
+            "Original triad full name Merit formation",
+            "Triad expansion name Michigan educational research"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "IBM CDC mainframe specific computer systems named",
+            "Mainframe IBM Michigan Wayne CDC Michigan State",
+            "Specific mainframe institutions connections 1971 1972"
+          ]
+        },
+        {
+          "id": "u9",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Tymnet Telenet X.25 gateways public networks detail",
+            "Gateways Tymnet Telenet public data networks",
+            "Gateway names public networks Merit enhancements"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "125135dd9d38f51af002ba49b99121835c8d0843192c33251f5a9c21d5b1e374",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Harbor improvements made Jacksonville major deep-water port",
+            "Late 19th century improvements major port",
+            "Major military civilian deep-water port Jacksonville"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Riverine location facilitates Navy bases Port Jacksonville",
+            "Two Navy bases Port Jacksonville river location",
+            "Facilitates third largest Florida seaport Port"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Bases third largest military presence United States combined",
+            "Blount Island Kings Bay third largest presence",
+            "Two bases form large military presence"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Local economy services banking insurance healthcare logistics significant",
+            "Banking insurance healthcare logistics significant local economy",
+            "Service industries significant Jacksonville local economy"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Tourism important particularly golf related Florida travel",
+            "Tourism particularly golf important Jacksonville area",
+            "Golf related tourism significant Florida city like"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Blount Island and Kings Bay bases",
+            "Named Navy bases Blount Island Kings Bay",
+            "Nearby submarine base Kings Bay name"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Florida third largest seaport Port Jacksonville ranking",
+            "Port third largest Florida seaport ranking",
+            "Seaport ranking third Florida port Jacksonville"
+          ]
+        },
+        {
+          "id": "u8",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "People called Jacksonvillians Jaxsons Jaxons demonyms",
+            "Residents may be called Jacksonvillians or Jaxsons",
+            "Jaxons spelling demonym people Jacksonville"
+          ]
+        }
+      ]
+    },
+    {
+      "context_sha256": "670c1660953af3287fb138d4ede5ac2f2ee89641d53c09280d41c03ecb38bb8f",
+      "units": [
+        {
+          "id": "u1",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Some accept punishment belief social contract validity",
+            "Incumbent accept punishment social contract belief validity",
+            "Belief contract binds obey legitimate government laws"
+          ]
+        },
+        {
+          "id": "u2",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Contract binds obey legitimate government laws penalties",
+            "Obey laws government meeting legitimacy standards required",
+            "Penalties suffer violating legitimate established laws contract"
+          ]
+        },
+        {
+          "id": "u3",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Others reject particular government law legitimacy",
+            "Some disobedients don't believe particular government law legitimacy",
+            "Favor government still reject law particular enacted"
+          ]
+        },
+        {
+          "id": "u4",
+          "salient": true,
+          "threshold": 0.6,
+          "anchors": [
+            "Anarchists reject any government legitimacy punishment need",
+            "Anarchists see no legitimacy any government therefore",
+            "No punishment needed rights-respecting violations anarchists"
+          ]
+        },
+        {
+          "id": "u5",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Social contract held to bind all wording",
+            "Contract held bind all obey laws",
+            "Binding all citizens social contract theory"
+          ]
+        },
+        {
+          "id": "u6",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Particular law enacted legitimacy distinction others",
+            "Don't believe legitimacy particular law enacted disobedients",
+            "Particular law legitimacy rejected some disobedients"
+          ]
+        },
+        {
+          "id": "u7",
+          "salient": false,
+          "threshold": 0.65,
+          "anchors": [
+            "Rights infringement exception criminal law violations anarchist view",
+            "Violation does not infringe rights others exception",
+            "Rights others not infringed violation criterion anarchists"
+          ]
+        }
+      ]
+    }
+  ]
+}

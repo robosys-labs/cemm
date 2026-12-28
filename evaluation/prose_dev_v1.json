@@ -1,0 +1,436 @@
+{
+  "stories": [
+    {
+      "id": "D01",
+      "story": "Lena promised her neighbor Mrs. Alvarez that she would water the tomato plants while the older woman visited her son. On Tuesday, Lena arrived early, soaked the dry soil, and left the empty watering can by the gate. The next morning, rain filled every pot, so she collected the fallen tomatoes instead and placed them in a basket on the porch. When Mrs. Alvarez returned Friday, she found the basket, hugged Lena, and offered her a warm slice of pie.",
+      "questions": [
+        {
+          "question": "What did Lena place on the porch in a basket?",
+          "answers": ["the fallen tomatoes", "a basket of fallen tomatoes", "fallen tomatoes"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "How had the pots changed by the next morning?",
+          "answers": ["rain had filled every pot", "every pot was full of rain"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did Lena collect the fallen tomatoes the next morning?",
+          "answers": ["because rain had already filled every pot", "rain filled the pots, so watering was not needed"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who was the older woman who visited her son and later found the basket?",
+          "answers": ["Mrs. Alvarez", "Lena's neighbor Mrs. Alvarez"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What did Mrs. Alvarez cook for her son during her visit?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "story": "Tomás borrowed a library book about volcanoes, but his younger brother Nico accidentally packed it in his own backpack for the show-and-tell day. When the librarian, Ms. Reed, asked Tomás for the overdue book, he searched his empty bag and panicked. That evening, Nico discovered the book while unpacking his snacks and told their mother, who drove both boys back to school. Ms. Reed stamped the return slip, smiled, and removed the fine because the delay was explained.",
+      "questions": [
+        {
+          "question": "What was Tomás's library book about?",
+          "answers": ["volcanoes", "a book about volcanoes"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "What happened to the overdue fine when Ms. Reed received the book back?",
+          "answers": ["Ms. Reed removed the fine", "the fine was removed"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why was the fine removed?",
+          "answers": ["because the delay was explained", "because Ms. Reed understood why the book was late"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who accidentally packed the book in a backpack for show-and-tell day?",
+          "answers": ["Nico", "Tomás's younger brother Nico"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What did Ms. Reed write on the return slip?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "story": "Every Saturday, Priya fed the ducks at Willow Pond with stale bread from her bakery job. One cold morning, a park ranger named Ellis stopped her and explained that bread made the young ducklings sick. Priya felt embarrassed, apologized, and asked what food was safe instead. Ellis pointed to a sign listing cracked corn and oats, which she bought that afternoon. The following week, she returned with a paper bag of oats, and the ducks gathered eagerly around her boots.",
+      "questions": [
+        {
+          "question": "Where did Priya feed the ducks every Saturday?",
+          "answers": ["at Willow Pond", "Willow Pond"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "How did Priya's duck feeding change the following week?",
+          "answers": ["she brought oats instead of bread", "she returned with oats instead of bread"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did Ellis stop Priya?",
+          "answers": ["bread made the young ducklings sick", "because bread made ducklings sick"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who pointed to the sign listing safe food?",
+          "answers": ["Ellis", "the park ranger Ellis"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What color were Priya's boots at Willow Pond?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "story": "Daniel repaired bicycles in a small shop beside the station, and customers often left their phones on the workbench. One afternoon, Sofia collected a repaired bike for her daughter, but she accidentally took a customer's phone with her. Daniel noticed the missing phone an hour later and called the number from the landline. Sofia heard it ringing inside her tote bag at the bus stop, felt relieved, and drove straight back. She apologized, returned the phone, and Daniel waved as she finally cycled away.",
+      "questions": [
+        {
+          "question": "Where was Daniel's bicycle shop?",
+          "answers": ["beside the station", "next to the station"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "Where was the customer's phone when Sofia heard it ringing at the bus stop?",
+          "answers": ["inside her tote bag", "ringing inside her tote bag"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did Sofia drive back to the shop?",
+          "answers": ["she heard the customer's phone ringing in her tote bag", "Daniel called the missing phone and she found it ringing"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who noticed the missing phone an hour later?",
+          "answers": ["Daniel", "Daniel the bicycle repairer"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What color was Sofia's daughter's bicycle?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "story": "Grandma Rose knitted matching red scarves for her twin grandsons, Leo and Max, but the boys kept swapping them at school on purpose. Their mother, Ana, finally sewed a small blue star on Max's scarf and a green moon on Leo's, so the teachers could tell them apart. One rainy Thursday, both scarves were soaked and draped over the radiator by the front door. When Rose visited for tea, she laughed, pointed at the moon, and said Leo must be the one who had forgotten his homework.",
+      "questions": [
+        {
+          "question": "What color were Grandma Rose's knitted scarves?",
+          "answers": ["red", "matching red"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "How could teachers tell Leo and Max apart after Ana sewed the symbols?",
+          "answers": ["Leo had a green moon and Max had a blue star", "Max's scarf had a blue star and Leo's had a green moon"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did Ana sew a star and a moon on the scarves?",
+          "answers": ["so teachers could tell the twins apart", "to tell Leo and Max apart"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who pointed at the moon and said Leo had forgotten his homework?",
+          "answers": ["Grandma Rose", "Rose, the twins' grandmother"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "Which school subject was Leo's forgotten homework for?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "story": "For the science fair, Maya promised her teacher, Mr. Chen, that she would build a model volcano using clay, vinegar, and red food coloring. The night before, she realized the clay had dried out and cracked beyond use in the garage. Her older sister June suggested making a poster with photographs instead, which Mr. Chen accepted after Maya explained the problem. Maya worked until midnight arranging the pictures neatly. At the fair, visitors praised her volcano photographs, and she won a ribbon for clearest explanations.",
+      "questions": [
+        {
+          "question": "What materials did Maya plan to use for the model volcano?",
+          "answers": ["clay, vinegar, and red food coloring", "clay, vinegar and red food coloring"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "How had the clay changed by the night before the fair?",
+          "answers": ["it had dried out and cracked beyond use", "the clay dried out and cracked"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did Maya make a poster instead of a model?",
+          "answers": ["the clay had dried out and cracked beyond use", "because the clay was unusable"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who suggested making a poster with photographs?",
+          "answers": ["June", "Maya's older sister June"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What color was Maya's ribbon for clearest explanations?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "story": "Ben and his cousin Rosa built a treehouse in the oak behind Rosa's house during the summer holidays. They promised Ben's father that they would never use nails that could harm the tree, so they tied the planks with thick rope instead. In September, a strong wind loosened the rope ladder, and Rosa's mother forbade them to climb until Ben's uncle checked every knot. The next weekend, his uncle replaced the worn rope, tested each board carefully, and finally allowed them back up to finish painting the roof blue.",
+      "questions": [
+        {
+          "question": "What did Ben and Rosa promise Ben's father not to use?",
+          "answers": ["nails that could harm the tree", "nails"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "What happened to the rope ladder in September?",
+          "answers": ["the wind loosened it", "a strong wind loosened the rope ladder"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did they tie the planks with thick rope instead of nails?",
+          "answers": ["they promised not to use nails that could harm the tree", "because nails could harm the tree"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who replaced the worn rope and tested each board?",
+          "answers": ["Ben's uncle", "his uncle, Ben's uncle"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "How many planks did Ben and Rosa use to build the treehouse?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "story": "Harper ordered a chocolate birthday cake for her coworker Sam from the bakery next door, asking them to write 'Happy Birthday Sam' in white icing. The baker, Mr. Ortiz, was hard of hearing and misread the note as 'Happy Birthday Pam.' Harper discovered the mistake only when she carried the cake into the office and her colleagues burst out laughing. Sam, who loved jokes, photographed the cake for the team chat. Mr. Ortiz apologized the next day and delivered a second, correctly labeled cake free of charge.",
+      "questions": [
+        {
+          "question": "What flavor birthday cake did Harper order for Sam?",
+          "answers": ["chocolate", "a chocolate birthday cake"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "How did the second cake differ from the first?",
+          "answers": ["it correctly said Happy Birthday Sam instead of Pam", "the second cake was correctly labeled for Sam"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did the baker write Pam instead of Sam?",
+          "answers": ["he was hard of hearing and misread the note", "Mr. Ortiz misread the note because he was hard of hearing"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who photographed the mislabeled cake for the team chat?",
+          "answers": ["Sam", "Harper's coworker Sam"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What did Harper's colleagues sing after laughing at the cake?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "story": "While the Patel family traveled to a wedding, their neighbor Grace agreed to feed their elderly dog, Bruno, twice a day. Grace collected the spare key from under the flowerpot, but on Wednesday the lock had jammed after rain. She called Mr. Patel, who remembered that his sister-in-law Anita across the street held a duplicate key. Anita unlocked the door that evening, and Grace resumed feeding Bruno and watering the houseplants. Before leaving town, the Patels thanked both women with a box of sweets they had brought back.",
+      "questions": [
+        {
+          "question": "What did Grace agree to do while the Patel family traveled?",
+          "answers": ["feed their elderly dog Bruno twice a day", "feed Bruno twice daily"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "How did Grace's access to the house change on Wednesday evening?",
+          "answers": ["Anita unlocked the door with a duplicate key", "Anita unlocked it after the lock jammed"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did Grace call Mr. Patel on Wednesday?",
+          "answers": ["because the lock had jammed after rain", "the lock had jammed"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who held a duplicate key across the street?",
+          "answers": ["Anita", "Mr. Patel's sister-in-law Anita"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What flavor were the sweets the Patels brought back?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "story": "On the first snowy morning of term, eighth-grader Zoe raced for the school bus and left her new gloves on the kitchen counter. Her father Marcus found them when he poured his coffee, but the bus had already turned the corner. He put the gloves in his coat pocket and drove to her school during his lunch break. Zoe, who had been searching her locker in tears, hugged him in the hallway. Teachers who saw the reunion smiled, and Marcus promised to check her bag again before she left home.",
+      "questions": [
+        {
+          "question": "Where did Zoe leave her new gloves?",
+          "answers": ["on the kitchen counter", "the kitchen counter"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "Where were the gloves when Marcus drove to school at lunch?",
+          "answers": ["in his coat pocket", "in Marcus's coat pocket"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why couldn't Marcus hand the gloves to Zoe at home that morning?",
+          "answers": ["the bus had already turned the corner", "because the bus had already gone"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who found the gloves when he poured his coffee?",
+          "answers": ["Marcus", "Zoe's father Marcus"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What color were Zoe's new gloves?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "story": "Tom kept bees in wooden hives at the bottom of his cottage garden, where foxgloves grew tall beside the fence. His neighbor Ingrid asked him to move the hives after her grandson was stung while picking strawberries nearby. Tom apologized, explained that the bees rarely stung, but agreed to relocate them to his brother's orchard the following weekend. With his brother's help, he carried each hive carefully at dusk. By Monday, Ingrid's garden was quiet again, and her grandson safely picked strawberries without watching the fence nervously.",
+      "questions": [
+        {
+          "question": "Where did Tom keep bees?",
+          "answers": ["in wooden hives at the bottom of his cottage garden", "at the bottom of his cottage garden"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "Where were the hives by Monday after the following weekend?",
+          "answers": ["in his brother's orchard", "his brother's orchard"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did Ingrid ask Tom to move the hives?",
+          "answers": ["her grandson was stung while picking strawberries nearby", "because her grandson had been stung"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who helped Tom carry each hive at dusk?",
+          "answers": ["Tom's brother", "his brother"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What was Ingrid's grandson's name?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "story": "Clara lent her blue umbrella to her coworker Dev after his was blown inside out on the platform during a storm. Dev promised to return it to her desk the next morning, but he caught the wrong train and ended up across the city. That evening, Clara watched the rain from the office window and borrowed a colleague's coat to walk home. Dev arrived at eight with the dripping umbrella, apologized, bought Clara a hot drink, and she laughed as he finally returned it to her desk.",
+      "questions": [
+        {
+          "question": "What color was Clara's umbrella that she lent to Dev?",
+          "answers": ["blue", "a blue umbrella"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "literal"
+        },
+        {
+          "question": "How did Dev's journey change from what he had promised?",
+          "answers": ["he caught the wrong train and ended up across the city", "he took the wrong train across the city instead of returning it next morning"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "state"
+        },
+        {
+          "question": "Why did Clara borrow a colleague's coat to walk home?",
+          "answers": ["Dev had not returned her umbrella and it was raining", "she had lent her umbrella to Dev"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "cause"
+        },
+        {
+          "question": "Who promised to return the umbrella to Clara's desk the next morning?",
+          "answers": ["Dev", "her coworker Dev"],
+          "expected_statuses": ["supported", "hypothesis"],
+          "skill": "reference"
+        },
+        {
+          "question": "What hot drink did Dev buy for Clara?",
+          "answers": [],
+          "expected_statuses": ["unknown", "unresolved"],
+          "skill": "foil"
+        }
+      ]
+    }
+  ]
+}

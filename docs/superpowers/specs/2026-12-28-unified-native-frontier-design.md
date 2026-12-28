@@ -1,7 +1,7 @@
 # Unified native frontier — design v2 (grounded comprehension and learnable semantics)
 
 Date: 2026-12-28
-Status: v2 supersedes the 2026-12-28 v1 draft (uncommitted draft); written after the Ultra identifiability review and in-memory kernel verification. Awaiting review alongside the implementation plan.
+Status: v2 (review-corrected 2026-12-28) supersedes the 2026-12-28 v1 draft (uncommitted draft); written after the Ultra identifiability review and in-memory kernel verification. Awaiting review alongside the implementation plan.
 
 ## Context
 
@@ -30,9 +30,12 @@ actually sits:
   U5 model output, not native reasoning. Top `binding`-only option F1
   is 9.9%–10.2%. `retrieve()` likewise uses `joint.npz` (26.7% EM /
   34.6% F1 on the same 240 items).
-- MC160 open-answer baseline on current `main` is 8/240 (3.33%) passes,
-  with 9 of 60 stories raising `TypeError: unhashable type: 'list'` in
-  `Situation.display` (`situation.py:322`).
+- MC160 open-answer baseline on current `main` is 8/240 (3.33%) passes;
+  3 of 60 stories raise during `read()` (9 questions lost): two raise
+  `TypeError: unhashable type: 'list'` via list-valued mention labels in
+  `Situation.display` (`situation.py:322`, root at `situation.py:774`),
+  one raises `IndexError` on an empty purpose display in
+  `discourse.compose` (`discourse.py:59`).
 - Simple authored diagnostics already exceed 60% on current `main`:
   Age-5 parallel Forms A and B each score 50/50 (100%), sealed/blind
   panels score 40/40. Exceeding 60% on *an* easy benchmark is therefore

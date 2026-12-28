@@ -1,0 +1,54 @@
+{
+ "dev": {
+  "split": "dev",
+  "n": 60,
+  "modes": {
+   "given": {
+    "count": 60,
+    "total": 60,
+    "rate": 1.0
+   },
+   "scene": {
+    "count": 60,
+    "total": 60,
+    "rate": 1.0
+   },
+   "question": {
+    "count": 58,
+    "total": 60,
+    "rate": 0.9667
+   },
+   "both": {
+    "count": 58,
+    "total": 60,
+    "rate": 0.9667
+   }
+  }
+ },
+ "holdout": {
+  "split": "holdout",
+  "n": 60,
+  "modes": {
+   "given": {
+    "count": 60,
+    "total": 60,
+    "rate": 1.0
+   },
+   "scene": {
+    "count": 0,
+    "total": 60,
+    "rate": 0.0
+   },
+   "question": {
+    "count": 20,
+    "total": 60,
+    "rate": 0.3333
+   },
+   "both": {
+    "count": 56,
+    "total": 60,
+    "rate": 0.9333
+   }
+  }
+ }
+}
