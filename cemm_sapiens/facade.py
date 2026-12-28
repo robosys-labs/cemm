@@ -31,12 +31,15 @@ def segment(text):
 
 
 class Sapiens(LegacyTraining):
-    def __init__(self,*,beam=32,learning=True,tracker=None,language=None):
+    def __init__(self,*,beam=32,learning=True,tracker=None,language=None,
+                 frontier=False,frontier_config=None):
         self.journal=Journal()
         self.document='d1'
         self._doc_no=1
         self._recall=None
         self._branch=''
+        self._frontier=bool(frontier)
+        self._frontier_config=frontier_config
         self._views={}
         self._initializing=True
         self.language=language or AcquiredLanguageMemory.default()
@@ -45,13 +48,22 @@ class Sapiens(LegacyTraining):
         self._activate()
     @property
     def revision(self):return self.journal.revision
-    def view(self,*,as_of=None,branch=None,source=None,document=None,at=None):
-        key=(document or self.document,self.revision if as_of is None else as_of,
+    def view(self,*,as_of=None,branch=None,source=None,document=None,at=None,frontier=None):
+        active_key=(document or self.document,self.revision if as_of is None else as_of,
              self._branch if branch is None else branch,source,at)
+        resolved_frontier=self._frontier if frontier is None else bool(frontier)
+        key=active_key+(resolved_frontier,)
         if key not in self._views:
             if len(self._views)>=12:self._views.pop(next(iter(self._views)))
-            self._views[key]=Situation(self.journal.active(*key),self.beam,self.language)
+            self._views[key]=Situation(self.journal.active(*active_key),self.beam,
+                                        self.language,frontier=resolved_frontier)
         return self._views[key]
+    def _frontier_view(self,cut):
+        cut=dict(cut or {})
+        cut.pop('frontier',None)
+        if self._recall and not cut:
+            return self.view(document=self._recall,frontier=True)
+        return self.view(frontier=True,**cut)
     def _activate(self):
         self._views.clear()
         self.current=self.view()
@@ -180,11 +192,43 @@ class Sapiens(LegacyTraining):
     def verify_summary(self,report,**cut):
         from .retelling import verify
         return verify(self._query_view(cut),report)
+    def _frontier_replays(self,v,question,d):
+        records=v.records
+        language_sources=self.language.provenance_sources
+        if not set(d.evidence)<={r.source for r in records}|language_sources:return False
+        sub=tuple(r for r in records if r.source in d.evidence)
+        if len(sub)==len(records):return True
+        from .frontier import execute_frontier
+        witness_view=Situation(sub,self.beam,self.language,frontier=True)
+        w=execute_frontier(witness_view,question,graded=False,
+                             config=getattr(self,'_frontier_config',None))
+        return (w.value,w.status)==(d.value,d.status)
+    def comprehend(self,question,**cut):
+        """Graded native comprehension: best candidate with honest status.
+
+        Unlike decide(), a hypothesis value may be returned with its open
+        dependencies named; 'supported' still requires full soft coverage,
+        a committed (non-rival) frame, proof validation, and subset replay.
+        """
+        from .frontier import execute_frontier
+        v=self._frontier_view(cut)
+        return execute_frontier(v,question,graded=True,
+                                  config=getattr(self,'_frontier_config',None))
     def decide(self,question,**cut):
         from .retelling import decision
         v=self._query_view(cut)
         narrative=decision(v,question)
         if narrative is not None:return narrative
+        if getattr(self,'_frontier',False):
+            from .frontier import execute_frontier
+            frontier_d=execute_frontier(v,question,graded=False,
+                                          config=getattr(self,'_frontier_config',None))
+            if frontier_d.value is not None:
+                if frontier_d.status=='supported' and not self._frontier_replays(v,question,frontier_d):
+                    return replace(frontier_d,status='unresolved',value=None,proof_hash='',missing=('source replay failed',))
+                return frontier_d
+            # Frontier plans do not cover state/time/path topologies yet:
+            # fall through to the legacy compiler for those question kinds.
         d=answer(v,question)
         if d.status in ('supported','contradicted','assumed','disputed') and not self._replays(v,question,d):
             return replace(d,status='unresolved',value=None,proof_hash='',missing=('source replay failed',))

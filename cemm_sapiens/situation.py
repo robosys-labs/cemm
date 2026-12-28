@@ -69,7 +69,8 @@ class Claim:
     attributes:tuple=()
 
 class Situation:
-    def __init__(self,records,beam=32,language=None):
+    def __init__(self,records,beam=32,language=None,frontier=False):
+        self.frontier=bool(frontier)
         self.records=records
         self.k=BeliefKernel(beam=beam)
         if language is not None:
@@ -1225,7 +1226,7 @@ class Situation:
         unrelated recent object. Keep the executable event and discard only
         the dominated structural claims.
         """
-        if not self.language:return proposals
+        if not self.language or self.frontier:return proposals
         # Unknown-head dominance (appositive signature): a claim
         # whose operator the lexicon does not know, whose actor is a
         # surface the language data does not contain at all (a
@@ -1355,7 +1356,7 @@ class Situation:
                 # by record, text and a rebuild version that bumps
                 # whenever derived language state changes.
                 _pcache=None;_ckey=None;_hit=None;_registrations=[]
-                if not learned and self.language:
+                if not learned and self.language and not self.frontier:
                     _pcache=getattr(self.language,'_proposal_cache',None)
                     if _pcache is None:_pcache=self.language._proposal_cache={}
                     _ckey=(getattr(self.language,'_proposal_version',0),r.key,raw)
