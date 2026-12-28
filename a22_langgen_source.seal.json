@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "3e7fa38b05ab788997daf1da371bc5a30e6b6b78e60328e1ca8a297401231bb6",
+ "aggregate_sha256": "980b9b963059aea087b12ca943bc378f0f9ed8e41bdd0cb9bcd0961f5e444d1f",
  "file_count": 66,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -21,7 +21,7 @@
   "continuity.py": "db9b21fa262275535d3abcbbab78742edea60d22c379d76be0b1042f7bf2264b",
   "decision.py": "119a11511e8ae9f4a1ae6029d7f36b1b7c2c37cb619d22f88c313533354b1684",
   "dependencies.py": "e1a49fdb86c0e6fed5eacbc6acd0f44e896a32c7f9db8249ade1ff674b0b7066",
-  "discourse.py": "711ab5afa595adaf22dec1fa6c2e866c4c3937a817b2a3ee071d7a4d847e9c88",
+  "discourse.py": "0f24025a65f1a5ce80461c7e3fca03a1825b303e5b6279662cd7e6ca4d105f05",
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
@@ -45,7 +45,7 @@
   "nested.py": "baf267c559af86d382d634e3a46834c969a6d7f496715b4d512555047e32ea83",
   "nucleus.py": "09f834ac523ba8ead3f71a4e86ce83021bae0e0e6577dddf38d614d091f2a8bc",
   "obligations.py": "9f8fb450ef688e9dc5708917d717242187dd553fda44c3e4ab07f76c6427f89f",
-  "open_model.py": "e402b7df83da7e9814558aac914b195bb649be7e591aeda3e478d75dcd1bf3bd",
+  "open_model.py": "7e5e2ea2d56f5320f7d9fbdbdc1618c312072467ab61e3b50b75098669903f4a",
   "perception.py": "f22379258bc716b6f26a562daaa9f6cb2226fd47e726b2a77612d127b04aa390",
   "projection.py": "a6a6ed732640bcc08391f2efeece75584a90e4e8a345d412de46747bcc4a417a",
   "proof.py": "5c96304aa32e6b32ffbcbc1d1468427b2a278a4255cef50fb1e87db016bba539",
@@ -61,14 +61,14 @@
   "schema_execution.py": "e8104b2d1052ff310e8c815966b451953343af6378dda404ba3c2e787f52d839",
   "semantic_query.py": "c3f7b56e84053eb80a1bb40f626bf4c328ce4ee36471fa43dd134b61b907b700",
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
-  "situation.py": "46e3aa1a0b72dc541026af8301e2ddca8d18ddaac36ba4ba9a22c64efe5a7ef5",
+  "situation.py": "ed91410bba8382bc6dc3f643fb78b7160029ba070101e30fb6556367efd4167f",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
-  "proposals\\__init__.py": "934a076981b0217176b9540a74d7368abb72e13c27f993bf1698248ef22ee033",
+  "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
   "proposals\\alignment.py": "b9248787920815b686907468192281c78478ac15b392c8eb6cc3e0ef71e11795",
   "proposals\\decoder.py": "43590335685b786c0ec0306f818ba09c9f56276d38bae2dc1087936ce1114c15",
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "M0 evaluation foundation plus review corrections C1-C12: tracked seal updater including seal-covered modules, frozen article-disjoint SQuAD dev/holdout and MC160 open-answer manifests with round-robin article selection, isolated authored fresh-prose and summary content-unit fixtures hash-locked before behavior work, U5 model guard with cache clearing and --no-guard contaminated-baseline sequencing, corrected four-way decomposition harness (wh_port for all families, real Situation question mode); baselines recorded: SQuAD-dev certified EM 2.0% F1 3.52% (contaminated pre-U5-removal), MC160 open-answer 8/240 with 3 read-crash stories, fourway dev given/scene/question/both 1.0/1.0/0.9667/0.9667 and holdout 1.0/0.0/0.3333/0.9333."
+ "note": "M1 integrity slice: fix list-valued mention labels (string join at mention creation and defensive display join) and guard discourse purpose composition against empty purpose displays so all 60 MC160 stories and all SQuAD-dev unique passages ingest without exceptions (MC160 read crashes 3->0, pass 10/240; SQuAD-dev read_errors 5->0); guard Situation.register against non-entity mention heads (Doctor Who coordination crash); remove pre-trained U5 joint.npz span scoring from native open_model interpret/estimate/reasoning (span options now binding/execution only) with lazy presentation-only projections retained inside proposals predict/retrieve; legacy proof.py unchanged (blanket non-vacuous coverage measured to break 83 legacy tests and deferred per plan correction C6); gate checks 282 + tests 280 + acceptance 58 OK; funnel EM 3.33% F1 4.22% unchanged; roles 123/123; sealed/blind 40/40; fables 17 pass zero flips; fresh identical; neutral wrong=0."
 }

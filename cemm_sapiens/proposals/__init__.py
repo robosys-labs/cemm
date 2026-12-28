@@ -153,6 +153,31 @@ def propose(view,question,decision):
     """Show an excerpt only where suitable for a direct tentative reply."""
     return _excerpt(view,question,decision,_eligible,'ranked')
 
+def _excerpt_projections(view,question,decision):
+    """Lazy presentation-only span projections for predict/retrieve.
+
+    Native decide/estimate/reasoning never call this: it is reachable only
+    through the explicitly opt-in proposals endpoints, which label results
+    tentative/retrieval rather than supported.
+    """
+    from ..situation import key
+    spans,_=span_evidence(view,question)
+    if not spans:return ()
+    qterms={view._lemma(key(w)) for w in question.split() if key(w)}
+    cover=float(getattr(decision,'coverage',0.) or 0.)
+    projected=[]
+    for value,src,(rid,start,end),likelihood in spans:
+        vocab=view.source_vocabulary.get(rid,set())
+        common=len(qterms&vocab)/max(1,len(qterms)) if qterms else 0.
+        contexts=view.open_scope.get(rid,())
+        if contexts and all(x!='actual' for x in contexts):
+            continue
+        weight=likelihood*common*(1.+cover)/2.
+        if weight>0:
+            projected.append((value,rid,start,end,likelihood,weight))
+    return tuple(projected)
+
+
 def _excerpt(view,question,decision,presentation,route):
     # These are output policies over the same stored lattice. Neither can
     # recompile a question, discard a hypothesis or change comprehension.
@@ -166,12 +191,12 @@ def _excerpt(view,question,decision,presentation,route):
         return decision
     sources={r.key:r.source for r,_ in presentation(view,question.strip(),decision)}
     if not sources:return decision
+    projections=_excerpt_projections(view,question.strip(),decision)
     # A bare year is insufficient to explain a requested relation.
-    if route=='ranked' and decision.reasoning.projections and str(
-            decision.reasoning.projections[0][0]).isdigit() and not decision.program:
+    if route=='ranked' and projections and str(projections[0][0]).isdigit() and not decision.program:
         return decision
     seen={}
-    for value,rid,start,end,likelihood,weight in decision.reasoning.projections:
+    for value,rid,start,end,likelihood,weight in projections:
         if rid not in sources or weight<=0:continue
         seen.setdefault(value.casefold(),(value,sources[rid],(rid,start,end),weight))
     ranked=sorted(seen.values(),key=lambda c:-c[-1])

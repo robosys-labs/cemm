@@ -56,7 +56,9 @@ def compose(v):
             goal,item=goals[actor]
             if 0<c.time-goal.time<=3:
                 # A goal explains an instrumental action only defeasibly.
-                activity=v._lemma(key(v.display(role['purpose'])).split()[0])
+                _purpose_tokens=key(v.display(role['purpose'])).split()
+                if not _purpose_tokens:continue
+                activity=v._lemma(_purpose_tokens[0])
                 verb=_lex.past_form(goal.op) if _lex else goal.op
                 _link=_lex.joiner_form('goal_link') if _lex else ''
                 value=v._entity(verb+(' '+_link+' ' if _link else ' ')+str(v.display(item)),'explanation',[])

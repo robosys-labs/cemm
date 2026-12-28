@@ -176,7 +176,6 @@ def alternatives(view,question,program):
 def interpret(view,question,plans,warrant,complete=None):
     from dataclasses import replace
     from .accounting import query
-    from .proposals import span_evidence
     from .decision import Decision
     from .dependencies import qualify
     from .situation import key
@@ -322,20 +321,8 @@ def interpret(view,question,plans,warrant,complete=None):
     relevant=[c for op in addressed for c in by_op.get(op,())]
     unrealized=bool(relevant) and not any(c.sign>0 and not c.context and c.tense!='future'
                and c.phase in ('actual','completed','result','ongoing','habitual') for c in relevant)
-    spans,cut=span_evidence(view,question)
-    projected=[]
-    for value,src,(rid,start,end),likelihood in spans:
-        hit,total=local.get(rid,(0,0))
-        common=overlap.get(rid,0.)
-        semantic=scores.get(rid,0.)
-        grounding=(hit+linked)/max(1,total+n)
-        weight=likelihood*max(common,semantic)*(1+grounding)/2
-        # Scope disagreement is preserved explicitly as counterevidence.
-        contexts=view.open_scope.get(rid,())
-        weight*=remaining
-        if opposed or unrealized or contexts and all(x!='actual' for x in contexts):weight=0.
-        projected.append((value,rid,start,end,likelihood,weight))
-        items.append(Option(value,0.,weight,'span',(src,),((rid,start,end),)))
+    projected=()
+    cut=False
     distribution=distribute(items)
     reading=Reading(units,tuple(local.items()),tuple(attempts),distribution,
                    min(1.,coverage),tuple(projected),tuple(view.open_scope.items()),tuple(conflicts),

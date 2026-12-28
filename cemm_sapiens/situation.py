@@ -318,7 +318,11 @@ class Situation:
                     if particles:surface+=' '+' '.join(particles)
                 if actor is None:return event.op
                 return f'{actor} {surface}{tail}{denied}'.strip()
+        if isinstance(x,(tuple,list,set)):
+            return ' '.join(str(self.display(i)) for i in x if self.display(i) is not None)
         label=self.labels.get(x,x)
+        if isinstance(label,(tuple,list,set)):
+            label=' '.join(str(i) for i in label)
         return self.knowledge.labels.get(key(label),label)
     def _lemma(self,word):
         return self.language.lemma(word) if self.language else key(word)
@@ -381,7 +385,8 @@ class Situation:
         n=key(s)
         if n and ident not in self.names[n]:
             self.names[n].append(ident)
-            self.k.alias(ident,n)
+            if ident in self.k.entities:
+                self.k.alias(ident,n)
     def resolve(self,s,loose=True):
         n=key(s)
         if n in self.names:return tuple(self.names[n])
@@ -769,9 +774,9 @@ class Situation:
                 if len(maximal)>1:
                     witnesses=[prev for group,prev in group_rows if group in maximal]
                     for prev in witnesses:proof.extend(prev.proof)
-                    mention=self.k.mention(address,label,((x,1.) for x in maximal),
+                    mention=self.k.mention(address,' '.join(label),((x,1.) for x in maximal),
                                            evidence=unique(proof))
-                    self.labels[mention]=label
+                    self.labels[mention]=' '.join(label)
                     return mention
                 for field in ('actor','to','item','location'):
                     for prev in reversed(self.last[-12:]):
