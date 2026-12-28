@@ -511,7 +511,11 @@ def templates_from_claims(view, claims=None):
             shade = roles.get('shade')
             attrs = []
             quantities = []
-            if roles.get('amount') in getattr(view.k, 'scalars', {}):
+            _legacy_frame = view.k.frames.get('frame:' + str(c.uid))
+            if _legacy_frame is not None and getattr(_legacy_frame, 'quantities', ()):
+                quantities.extend((str(qr), str(qamt), qunit)
+                                  for qr, qamt, qunit in _legacy_frame.quantities)
+            elif roles.get('amount') in getattr(view.k, 'scalars', {}):
                 port = 'item' if 'item' in roles else 'actor'
                 quantities.append((port, str(view.display(roles['amount'])), None))
             opname = str(c.op)
@@ -919,6 +923,20 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                     _disp = str(view.display(_frame_ref))
                     if _disp and _disp != _frame_ref and not _disp.startswith('frame:'):
                         return _disp
+                    _fr = view.k.frames.get(_frame_ref)
+                    if _fr is not None:
+                        _roles = dict(_fr.roles)
+                        _parts = []
+                        _actor = _roles.get('actor')
+                        if _actor:
+                            _parts.append(str(view.display(_actor)))
+                        if _pred_name:
+                            _parts.append(str(_pred_name))
+                        for _port in ('item', 'to', 'location', 'origin', 'result', 'value'):
+                            if _roles.get(_port):
+                                _parts.append(str(view.display(_roles[_port])))
+                        if _parts:
+                            return ' '.join(_parts)
                 return str(_pred_name) if _pred_name is not None else _render_value(view, row, fp)
             return _render_value(view, row, fp)
         parts = []

@@ -331,7 +331,7 @@ class Sapiens(LegacyTraining):
                 _lv=self._frontier_view(cut)
                 for _req in _Compiler(_lv).compile(question):
                     _tree=template_from_plan(_lv,_req.plan)
-                    if _tree is None or _tree[0] not in ('t:edge','t:trans','t:fluent','t:window'):
+                    if _tree is None:
                         continue
                     _d=execute_template(_uv,_tree,select_holes=('h0',),mode='bind',
                                          question=question,
