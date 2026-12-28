@@ -712,6 +712,23 @@ class SoftPlans(TestCase):
             m.decide('Why did the man kill the goose?').value,
             'seize treasure')
 
+    def test_following_purpose_clause_attaches_backwards(self):
+        # A following purpose clause ("that mice, being warned ...,
+        # might run away") attaches its head as the purpose of the
+        # preceding matrix claim, surviving productive joins.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'The Mice summoned a council to decide how they might '
+            'best devise means for obtaining notice of the '
+            'approach of their great enemy the Cat. Among the many '
+            'plans devised, the one that found most favor was the '
+            'proposal to tie a bell to the neck of the Cat, that '
+            'the mice, being warned by the sound of the tinkling, '
+            'might run away and hide themselves in their holes.')
+        self.assertEqual(
+            m.decide('Why did the mice want to tie a bell to the '
+                     'cat?').value, 'run away')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

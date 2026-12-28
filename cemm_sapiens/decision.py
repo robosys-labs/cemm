@@ -736,6 +736,18 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
         return soft_coverage_ok(getattr(x,'coverage',()),
                                 answer_roles=_ans_roles,
                                 descriptor_token=_is_descriptor)
+    # Derived explanation answers (purpose_of/causal_link edges
+    # witnessed from their purpose claim) surface as hypotheses
+    # even when identity stability withholds the certificate.
+    _derived_vals=set()
+    for _request,_rows,_neg in solutions:
+        if not any(t[0]=='causal_link' or
+                   (t[0]=='state' and len(t)>1 and t[1]=='purpose_of')
+                   for t in _request.plan.constraints):
+            continue
+        for _x in _rows:
+            if getattr(_x,'evidence',()):
+                _derived_vals.add(rendered.get(id(_x)))
     disputed=bool(conflicts or req.polar and pos and neg)
     if disputed:status,val='disputed',None
     elif projected_partial:
@@ -774,6 +786,8 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
         # contaminating that certificate or being threshold-pruned.
         if value_stable.get(head,0.) and not rival_warrant:
             status,val='supported',head
+        elif head in _derived_vals:
+            status,val='hypothesis',head
         elif ((value_complete.get(head,0.)
                or any(_soft_ok_row(x)
                       for x in pos if rendered.get(id(x))==head)) and

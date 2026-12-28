@@ -19,11 +19,18 @@ class Proposition:
 
     def covered(self,terms):
         # Inspect the graph independently of the order or lowering method.
-        edges = {(g[2],g[3]) for g in terms if len(g)==4 and
+        def _norm(g):
+            if len(g)>1 and isinstance(g[1],str) \
+                    and g[1].startswith('frame:'):
+                kind={'frame':'event','frame_role':'role'}.get(g[0],g[0])
+                return (kind,g[1][6:],*g[2:])
+            return g
+        _terms={_norm(g) for g in terms}
+        edges = {(g[2],g[3]) for g in _terms if len(g)==4 and
                  g[0] in ('role','participant') and g[1]==self.event}
-        return (('event',self.event,self.name()) in terms and
+        return (('event',self.event,self.name()) in _terms and
                 all(port in edges for port in self.ports) and
-                all(g in terms for g in self.restrictions))
+                all(_norm(g) in _terms for g in self.restrictions))
 
     def plan(self,output,*extra):
         return QueryPlan((output,),self.lower()+extra)

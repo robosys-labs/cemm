@@ -606,19 +606,52 @@ class Compiler:
         # occurrence, even if another event has the same verb and actor.
         fields={k:str(v) for k,v in roles.items() if k not in
                 ('phase','sign','relation','speaker','context')}
-        for claim in self.v.claims:
-            if claim.op!=op or claim.context or claim.sign<0:continue
+        _candidates=[c for c in self.v.claims
+                     if c.op==op and not c.context and c.sign>=0]
+        _embedded=False
+        if not _candidates and roles.get('purpose'):
+            # A wanting question ("why did X want to VERB?") binds
+            # the embedded occurrence when the wanting verb itself
+            # has no witnessed claim.
+            _pop=self.v.language.lemma(str(roles['purpose']))
+            _candidates=[c for c in self.v.claims
+                         if c.op==_pop and not c.context and c.sign>=0]
+            _embedded=bool(_candidates)
+        for claim in _candidates:
+            _mop=claim.op if _embedded else op
             bound=dict(claim.roles)
             slots=dict(fields)
+            if _embedded:
+                # The embedded claim's actor is often a garbled
+                # inherited surface; only its patient constrains.
+                slots={k:v for k,v in slots.items() if k=='item'}
             if 'to' in slots and 'to' not in bound and 'location' in bound:
                 slots['location']=slots.pop('to')
             if roles.get('relation') and roles.get('location'):
                 slots['relation']=str(roles['relation'])
-            for prefix,terms in nested.arguments(self,op,slots,claim.uid):
-                meaning=Proposition(op,tuple(t[2:] for t in terms),event=claim.uid,restrictions=prefix)
+            for prefix,terms in nested.arguments(self,_mop,slots,claim.uid):
+                # An attempted/intended bound occurrence executes
+                # under its own phase, not the default actual filter.
+                _restrictions=prefix
+                if claim.phase in ('attempted','intended','hypothetical',
+                                   'prevented'):
+                    _restrictions=(*prefix,
+                                     ('phase',claim.uid,claim.phase))
+                meaning=Proposition(_mop,tuple(t[2:] for t in terms),event=claim.uid,restrictions=_restrictions)
                 for edge in (('causal_link','?answer','frame:'+claim.uid,'?kind','?direction'),
                              ('state','purpose_of',self.v.event_refs.get('frame:'+claim.uid,'!absent'),'?answer')):
-                    yield Request(meaning.plan('?answer',edge),lesson=row.source,meaning=meaning)
+                    _plan=meaning.plan('?answer',edge)
+                    if claim.phase in ('attempted','intended',
+                                       'hypothetical','prevented'):
+                        _fid='frame:'+claim.uid
+                        _plan=replace(_plan,constraints=tuple(
+                            (('frame',_fid,t[2]) if t[0]=='event'
+                             else (('frame_role' if t[0] in (
+                                 'role','participant') else t[0]),
+                                 _fid,*t[2:])
+                             if len(t)>1 and t[1]==claim.uid else t)
+                            for t in _plan.constraints))
+                    yield Request(_plan,lesson=row.source,meaning=meaning)
 
     def _ordinal_request(self,index,op,tags,request,roles,words,lesson):
         """Join an ordinal noun phrase to the exact source event it scoped."""

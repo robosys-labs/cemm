@@ -139,6 +139,23 @@ def compose(v):
             ' '+str(v.display(t_item)) if t_item else '')
         value=v._entity(label,'explanation',[])
         v._write('purpose_of',v._entity('frame:'+claim.uid,'event',list(claim.proof)),value,claim,unique((*claim.proof,*target.proof)),single=False)
+    # A following purpose clause after an attempted matrix claim,
+    # separated by one participial absolute claim ("tie ..., being
+    # warned ..., might run away"), writes purpose_of on the matrix
+    # frame from the purpose claim's own label.
+    for i,child in enumerate(v.claims):
+        if child.phase!='hypothetical' or child.sign<0 or i<2:continue
+        middle=v.claims[i-1];parent=v.claims[i-2]
+        if (parent.phase!='attempted' or parent.sign<0
+                or middle.phase not in ('completed','actual')
+                or parent.uid.split('.')[0]!=child.uid.split('.')[0]
+                or middle.uid.split('.')[0]!=child.uid.split('.')[0]):
+            continue
+        cr=dict(child.roles)
+        label=child.op+(' '+str(v.display(cr.get('particle') or cr.get('item')))
+                        if (cr.get('particle') or cr.get('item')) else '')
+        value=v._entity(label,'explanation',[])
+        v._write('purpose_of',v._entity('frame:'+parent.uid,'event',list(parent.proof)),value,middle,unique((*parent.proof,*middle.proof,*child.proof)),single=False)
     # Join explicit causal subordinate clauses only when their source record and
     # predicate agree. A shared paragraph never licenses a causal edge.
     groups={}
