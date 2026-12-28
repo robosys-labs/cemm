@@ -951,6 +951,22 @@ class Lexicon:
                                 continue
                             subject_span=subject_span[:_i]
                             break
+                    # A relative clause inside the subject span
+                    # carries its own finite predicate: the matrix
+                    # subject is the nominal before the relative
+                    # opener, not a part inside the relative clause.
+                    _rel=next((i for i,t in enumerate(subject_span)
+                               if i and t.has('relative','defining')),None)
+                    if (_rel is not None and any(
+                            (tok.inflected or (tok.known and tok.has(
+                                'form:completed','tense:past','verb_like',
+                                'predicates')))
+                            and not tok.has('aux','cop','modal')
+                            for tok in subject_span[_rel+1:])):
+                        _pre=self.parts(subject_span[:_rel])
+                        if _pre and (self.noun(_pre[-1].word)
+                                     or _pre[-1].word.proper):
+                            subject_span=subject_span[:_rel]
                     # A wanting verb before a goal-link infinitive
                     # inside the span ("the fox long to possess") is
                     # a predicate, not the subject head: when that

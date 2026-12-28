@@ -620,6 +620,21 @@ class SoftPlans(TestCase):
                      and t[2] == 'item']
             self.assertLessEqual(len(items), 1, r.plan.constraints)
 
+    def test_relative_clause_does_not_steal_matrix_subject(self):
+        # The subject span of the matrix predicate contains a
+        # relative clause with its own finite predicate: the
+        # matrix subject is the nominal before the relative
+        # clause, not the relative predicate token.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'The man who stole the horse will buy a saddle.')
+        buys = [c for c in m.current.claims if c.op == 'buy']
+        self.assertTrue(buys)
+        v = m.current
+        self.assertTrue(any(
+            v.labels.get(dict(c.roles).get('actor'), '') == 'man'
+            for c in buys))
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler
