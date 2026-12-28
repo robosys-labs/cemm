@@ -700,6 +700,13 @@ class Compiler:
         if order and endpoint<len(learned_tokens):
             self.ordinal=0 if order=='initial' else -1
             learned_tokens=learned_tokens[:endpoint]
+            # The cut can strand the boundary's own preposition and
+            # determiner ("in the end" cut before the temporal head):
+            # they belong to the stripped boundary phrase, not to a
+            # stranded particle/preposition port of the matrix clause.
+            while learned_tokens and (learned_tokens[-1].role()
+                                      or learned_tokens[-1].has('drop')):
+                learned_tokens=learned_tokens[:-1]
             def rendered(word):
                 surface=word.form.capitalize() if word.proper else word.form
                 return surface+"'s" if word.genitive else surface

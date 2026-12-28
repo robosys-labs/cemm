@@ -558,6 +558,23 @@ class SoftPlans(TestCase):
         d = m.decide('What did the man find inside the goose?')
         self.assertEqual(d.value, 'other goose')
 
+    def test_temporal_pp_is_not_a_particle_port(self):
+        # A verb-particle-shaped marker governing a temporal nominal
+        # ("in the end") is a temporal adjunct, not a phrasal
+        # particle: no particle term blocks the witnessed picking.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'A Crow, having stolen a bit of flesh, perched in a '
+            'tree, and held it in her beak. A Fox, seeing her, '
+            'longed to possess himself of the flesh, and by a wily '
+            'stratagem succeeded. This he said deceitfully. But '
+            'the Crow, all her vanity aroused by the cunning '
+            'flattery, and anxious to refute the reflection cast '
+            'upon her voice, set up a loud caw, and dropped the '
+            'flesh. The Fox quickly picked it up.')
+        self.assertEqual(
+            m.decide('Who got the flesh in the end?').value, 'Fox')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

@@ -80,6 +80,10 @@ def orient(language,words,op,roles,request=''):
     obj=rest[-1] if rest else None
     classes=language.lexicon.classes(obj.form) if obj else set()
     land=bool(obj and (obj.has('place','container','location_ref') or 'furniture' in classes))
+    if obj and obj.has('time','time_hint','latest','sequence','end'):
+        # A particle-shaped marker governing a temporal nominal is
+        # a temporal adjunct, not a phrasal particle port.
+        return
     physical=bool(obj and ('clothing' in classes or obj.has('thing','object_ref','animate','plural_ref')
                             or verb.has('direct_state') and obj.has('noun_like')))
     # An explicitly bounded nominal can realize the affected object of a

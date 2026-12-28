@@ -232,6 +232,20 @@ def execute(v,requests,unknown=(),completion=None,complete=None):
                         _ops|={str(c).casefold() for c in _claim_ops
                                if str(_t[2]).casefold() in _morph.lemmas(str(c))
                                or str(c).casefold() in _want}
+                    # Shared acquisition classes are equivalence
+                    # evidence of the same standing as a declared
+                    # group: an absent acquisition operator whose
+                    # acquisition tags (acquire/receive/take) overlap
+                    # a witnessed operator in at least two may demote
+                    # to it.  Other paraphrase families (motion,
+                    # transfer, possession) keep the declared-
+                    # equivalence discipline and abstain.
+                    _acq={'acquire','receive','take'}
+                    _ptags=_acq & _lang.lexicon.word(str(_t[2])).tags
+                    if len(_ptags)>=2:
+                        for _c in _claim_ops:
+                            _ctags=_acq & _lang.lexicon.word(str(_c)).tags
+                            if len(_ptags&_ctags)>=2:_ops.add(str(_c).casefold())
                 _ops={o for o in _ops if o in _claim_ops}
                 if _ops:
                     _soft.append(('soft','op',_t[1],','.join(sorted(_ops))))
