@@ -204,7 +204,15 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
     One frame identity per source clause occurrence (``frame:<uid>.<n>``).
     """
     validate_tree(tree)
-    counter = _counter if _counter is not None else [0]
+    if _counter is None:
+        _counter = getattr(view, '_unified_counter', None)
+        if _counter is None:
+            _counter = [0]
+            try:
+                view._unified_counter = _counter
+            except Exception:
+                pass
+    counter = _counter
     ev = _evidence(source_uid, evidence)
     k = view.k
     tag = tree[0]
@@ -349,6 +357,175 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
         return {'missing': [('compute', tree[1])], 'frame': None}
 
     raise ValueError(f'cannot materialize {tag!r}')
+
+
+def _compat(a, b):
+    if a == b:
+        return a
+    if is_hole(a) or a in ('', None):
+        return b
+    if is_hole(b) or b in ('', None):
+        return a
+    return None
+
+
+def merge_templates(a, b):
+    """Compatible-refinement union of two parses of one clause, or None.
+
+    Roles present in only one parse are kept; conflicting grounded values for
+    the same position make the parses incompatible (separate worlds), never
+    a merged frame.
+    """
+    try:
+        validate_tree(a); validate_tree(b)
+    except Exception:
+        return None
+    if a == b:
+        return a
+    if a[0] != b[0]:
+        return None
+    tag = a[0]
+    if tag == FRAME:
+        pred = _compat(a[1], b[1])
+        scope = _compat(a[2], b[2])
+        phase = _compat(a[3], b[3])
+        if pred is None or scope is None or phase is None or a[4] != b[4]:
+            return None
+        tense = _compat(a[5], b[5])
+        if tense is None:
+            return None
+        time_ref = _compat(a[6], b[6])
+        if time_ref is None:
+            return None
+        roles = {}
+        for node in a[7] + b[7]:
+            _t, port, val = node
+            if port in roles:
+                merged = _compat(roles[port], val)
+                if merged is None:
+                    return None
+                roles[port] = merged
+            else:
+                roles[port] = val
+        descs = tuple(dict.fromkeys(a[8] + b[8]))
+        return frame(pred, roles, phase=phase, sign=int(a[4]), scope=scope,
+                     tense=tense, time=time_ref or None,
+                     shades=tuple((d[2], d[3]) for d in descs if d[1] == 'shade'),
+                     attributes=tuple((d[2], d[3]) for d in descs if d[1] == 'attribute'),
+                     quantities=tuple((d[2], d[3][0], d[3][1] or None) for d in descs if d[1] == 'quantity'))
+    if tag == FLUENT:
+        rel = _compat(a[1], b[1]); subj = _compat(a[2], b[2]); val = _compat(a[3], b[3])
+        scope = _compat(a[4], b[4])
+        if None in (rel, subj, val, scope) or a[5] != b[5]:
+            return None
+        return fluent(rel, subj, val, scope=scope, sign=int(a[5]),
+                      bounded=(a[6] == '1' or b[6] == '1'),
+                      start=_compat(a[7], b[7]), end=_compat(a[8], b[8]))
+    if tag == TRANS:
+        rel = _compat(a[1], b[1]); bearer = _compat(a[2], b[2])
+        frm = _compat(a[3], b[3]); to = _compat(a[4], b[4]); scope = _compat(a[5], b[5])
+        if None in (rel, bearer, frm, to, scope) or a[6] != b[6]:
+            return None
+        return trans(rel, bearer, frm, to, after_start=_opt_int(a[7]) if _opt_int(a[7]) is not None else _opt_int(b[7]),
+                     scope=scope, sign=int(a[6]))
+    return None
+
+
+def templates_from_claims(view, claims=None):
+    """Bridge committed legacy claims to native templates (starter reading).
+
+    Subset claims from one clause (completeness variants) collapse to the
+    maximal claim; resultative duplicate predicate claims are dropped;
+    contextual/attributed claims are skipped (never unwrapped into facts).
+    """
+    claims = list(claims if claims is not None else getattr(view, 'claims', ()) or ())
+    groups = {}
+    for c in claims:
+        groups.setdefault(str(c.uid).split('.')[0], []).append(c)
+    out = []
+    for _rid, group in groups.items():
+        # Drop subset duplicates (same op/phase/sign, roles subset of a kept claim).
+        kept = []
+        for c in sorted(group, key=lambda c: -len(c.roles)):
+            roles = dict(c.roles)
+            if any(k.op == c.op and k.phase == c.phase and k.sign == c.sign
+                   and all(dict(k.roles).get(p) == v for p, v in roles.items())
+                   for k in kept):
+                continue
+            kept.append(c)
+        result_ops = set()
+        for c in kept:
+            r = dict(c.roles)
+            if c.op == 'become' and r.get('result') in view.k.entities:
+                result_ops.add(str(view.display(r['result'])).casefold())
+        for c in kept:
+            if getattr(c, 'context', ''):
+                continue
+            # Bridge leaves are surface displays, not legacy entity ids (the
+            # unified kernel owns its own entity identities).
+            roles = {p: (str(view.display(v)) if v in view.k.entities else v)
+                     for p, v in dict(c.roles).items()}
+            sign = int(getattr(c, 'sign', 1) or 1)
+            if c.op == 'state' and 'relation' in roles and 'value' in roles and 'actor' in roles:
+                rel_name = str(view.display(roles['relation'])).split('::')[-1]
+                out.append(fluent(rel_name, roles['actor'], roles['value'], sign=sign))
+                continue
+            if c.op == 'become' and 'result' in roles:
+                rel_name = 'color' if 'color' in roles else 'attribute' if 'attribute' in roles else None
+                prior = None
+                _raw_actor = dict(c.roles).get('actor')
+                _raw_result = dict(c.roles).get('result')
+                for st in view.k.states:
+                    if st.subject != _raw_actor or st.polarity < 1:
+                        continue
+                    if st.value == _raw_result:
+                        continue
+                    if rel_name and str(st.relation).split('::')[-1] != rel_name:
+                        continue
+                    if getattr(c, 'time', None) is not None and st.start > c.time:
+                        continue
+                    if prior is None or st.start > prior.start:
+                        prior = st
+                if rel_name is None and prior is not None:
+                    rel_name = str(prior.relation).split('::')[-1]
+                if rel_name:
+                    out.append(trans(rel_name, roles.get('actor', ''),
+                                     str(view.display(prior.value)) if prior else hole('missing_from'),
+                                     roles['result'], after_start=getattr(c, 'time', None), sign=sign))
+                    continue
+            if c.op == 'be' and ('color' in roles or 'attribute' in roles):
+                rel_name = 'color' if 'color' in roles else 'attribute'
+                out.append(fluent(rel_name, roles.get('actor', ''), roles[rel_name], sign=sign))
+                continue
+            if c.op.casefold() in result_ops and len(roles) == 1 and 'actor' in roles:
+                continue
+            # Preserve every claim role verbatim on the frame (including
+            # shade/attribute/descriptor roles): occurrence participation is
+            # the coverage signal, descriptor tuples alone would hide values.
+            shade_target = roles.get('shade_target')
+            shade = roles.get('shade')
+            attrs = []
+            quantities = []
+            if roles.get('amount') in getattr(view.k, 'scalars', {}):
+                port = 'item' if 'item' in roles else 'actor'
+                quantities.append((port, str(view.display(roles['amount'])), None))
+            opname = str(c.op)
+            scope = ''
+            if '::' in opname:
+                scope, opname = opname.split('::', 1)
+            phase = c.phase if getattr(c, 'phase', 'actual') not in ('actual', '') else ''
+            out.append(frame(opname, roles, phase=phase, sign=sign, scope=scope,
+                             tense=getattr(c, 'tense', '') or '',
+                             shades=[(shade_target, shade)] if shade and shade_target else [],
+                             attributes=tuple(attrs), quantities=tuple(quantities)))
+    seen = set()
+    deduped = []
+    for t in out:
+        if t in seen:
+            continue
+        seen.add(t)
+        deduped.append(t)
+    return tuple(deduped)
 
 
 # ------------------------------------------------------------------- lowering

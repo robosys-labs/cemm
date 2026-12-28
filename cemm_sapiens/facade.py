@@ -150,17 +150,41 @@ class Sapiens(LegacyTraining):
         return self._unified_view
 
     def _unified_ingest(self,story):
-        from .templates import materialize
+        from .templates import materialize, merge_templates, templates_from_claims
         view=self._unified_situation()
-        for sentence,_off in self.language.segment(story):
+        records=[r for r in self.current.records if r.kind=='text']
+        sentences=[str(r.data.get('text','')) for r in records] or [s for s,_o in self.language.segment(story)]
+        for index,sentence in enumerate(sentences):
+            rid=records[index].key if index < len(records) else f'u{index+1}'
             trees=self.language.parse_template(sentence,goal='T',limit=8)
-            if not trees:
+            if trees:
+                merged=trees[0]
+                for other in trees[1:]:
+                    combined=merge_templates(merged,other)
+                    if combined is not None:
+                        merged=combined
+                try:
+                    materialize(view,merged,source_uid=rid)
+                except Exception:
+                    continue
                 continue
-            self._unified_serial+=1
+            # Starter bridge: committed legacy claims for this record.
             try:
-                materialize(view,trees[0],source_uid=f'u{self._unified_serial}')
+                bridge=templates_from_claims(self.current)
             except Exception:
                 continue
+            rec_claims=[c for c in self.current.claims if str(c.uid).split('.')[0]==rid]
+            wanted={t for t in bridge}
+            # Materialize only this record's bridges by re-deriving per record.
+            try:
+                local=templates_from_claims(self.current, claims=rec_claims)
+            except Exception:
+                local=()
+            for tree in local:
+                try:
+                    materialize(view,tree,source_uid=rid)
+                except Exception:
+                    continue
         return self
 
     def read(self,story,*,source=None,delivery=None,at=None,document=None):
@@ -184,7 +208,10 @@ class Sapiens(LegacyTraining):
             if not source or not isinstance(text,str):raise ValueError('expected source and text')
             batch.extend((source,doc,'text',dict(text=sentence,offset=offset),None,'',self._branch)
                          for sentence,offset in self.language.segment(text))
-        return self._commit(batch) if batch else self
+        result=self._commit(batch) if batch else self
+        if batch and getattr(self,'_unified',False):
+            self._unified_ingest(' '.join(text for _s,text in reports))
+        return result
     def assert_events(self,claims,*,source=None,at=None,delivery=''):
         """Atomically admit all proposals belonging to one source occurrence."""
         if not claims or any(not c.get("op") for c in claims):raise ValueError("empty or incomplete proposal set")

@@ -104,6 +104,27 @@ class UnifiedTemplateTests(unittest.TestCase):
         s.language.retract('teacher:custom-unified')
         self.assertEqual(s.language.parse_template('pika va mova sok', goal='T'), ())
 
+    def test_starter_bridge_merges_future_variants_and_transition(self):
+        s = Sapiens(unified=True)
+        s.read('Lena will water the plants on Tuesday. The blue cup became red.')
+        view = s._unified_situation()
+        waters = [f for f in view.k.frames.values() if f.predicate == 'water']
+        self.assertEqual(len(waters), 1, [(f.predicate, f.phase, dict(f.roles)) for f in waters])
+        self.assertEqual(waters[0].phase, 'intended')
+        self.assertIn('time', dict(waters[0].roles))
+        d_from = T.execute_template(view, T.trans('color', 'cup', T.hole('h0'), 'red'))
+        d_to = T.execute_template(view, T.trans('color', 'cup', 'blue', T.hole('h0')))
+        self.assertIn('blue', str(d_from.value), (d_from.status, d_from.value))
+        self.assertIn('red', str(d_to.value), (d_to.status, d_to.value))
+        # Compatible refinement union; conflicting values stay separate.
+        a = T.frame('mova', {'actor': 'pika'})
+        b = T.frame('mova', {'actor': 'pika', 'item': 'sok'})
+        merged = T.merge_templates(a, b)
+        self.assertIsNotNone(merged)
+        self.assertEqual(dict(merged[7])['t:item'] if False else {n[1]: n[2] for n in merged[7]}['item'], 'sok')
+        conflict = T.frame('mova', {'actor': 'pika', 'item': 'nib'})
+        self.assertIsNone(T.merge_templates(b, conflict))
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

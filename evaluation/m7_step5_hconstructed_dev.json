@@ -1,0 +1,4581 @@
+{
+ "summary": {
+  "n": 300,
+  "legacy": {
+   "has_proposal": 0.86,
+   "M_gold_any": 0.3933,
+   "M_gold_port": 0.23,
+   "M_op_match": 0.1033
+  },
+  "unified": {
+   "has_proposal": 0.86,
+   "M_gold_any": 0.39,
+   "M_gold_port": 0.19,
+   "M_op_match": 0.07
+  },
+  "legacy_counts": {
+   "has_proposal": 258,
+   "M_gold_any": 118,
+   "M_gold_port": 69,
+   "M_op_match": 31
+  },
+  "unified_counts": {
+   "has_proposal": 258,
+   "M_gold_any": 117,
+   "M_gold_port": 57,
+   "M_op_match": 21
+  },
+  "lexical_only": {
+   "em": 0.0467,
+   "f1": 0.1722
+  },
+  "seconds": 137.4,
+  "guard": "forbid_u5_weights",
+  "fourway_dev60": {
+   "given": {
+    "count": 60,
+    "total": 60,
+    "rate": 1.0
+   },
+   "scene": {
+    "count": 60,
+    "total": 60,
+    "rate": 1.0
+   },
+   "question": {
+    "count": 58,
+    "total": 60,
+    "rate": 0.9667
+   },
+   "both": {
+    "count": 58,
+    "total": 60,
+    "rate": 0.9667
+   }
+  },
+  "fourway_holdout60": {
+   "given": {
+    "count": 60,
+    "total": 60,
+    "rate": 1.0
+   },
+   "scene": {
+    "count": 0,
+    "total": 60,
+    "rate": 0.0
+   },
+   "question": {
+    "count": 20,
+    "total": 60,
+    "rate": 0.3333
+   },
+   "both": {
+    "count": 56,
+    "total": 60,
+    "rate": 0.9333
+   }
+  }
+ },
+ "rows": [
+  {
+   "question": "What do closed rivers serve as after they close?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What changed the Rhine's Delta?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the term for closing off rivers that are no longer connected?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When was the construction that changed the Rhine's Delta?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the average age of people who live in Newcastle?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Scottish or Irish describe the type of what people in Newcastle have?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What type of surnames is their a strong presence of?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the smallest number of Bolivians it's estimated live in Newcastle?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What percentage of Newcastle's population is it believed the Bolivians account for?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When forces are from the presence of differnet objects, what law gives symmetry?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What law staes that forces are interactions between bodies?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What kind of force does not exist under Newton's third law?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the equality of forces between two objects exerting force on each other??",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who was the most frequent musical contributor to Doctor Who in the first 15 years of the show?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the episode name of Simpson's first Doctor Who score?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In what decades was Dudley Simpson most active in contributing to Doctor Who?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the last Doctor Who episode that Dudley Simpson wrote music for?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In what episode did Dudley Simpson play a music conductor?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "The frequent availability of what substance allowed land-based steam engines to exhaust a great deal of steam?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "People of what nationality invented the steam turbine?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What was an example of a type of warship that required high speed?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Other than warships, what ships typically required high speeds?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "In what year was HMS Dreadnought launched?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Along with non-governmental and nonstate schools, what is another name for private schools?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Along with sport and art, what is a type of talent scholarship?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Rather than taxation, what are private schools largely funded by?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What right do private schools have that public schools don't?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What modern-day country was Tesla born in?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the occupation of Tesla's father?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was special about Tesla's memory?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who did Tesla credit for his abilities?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was Tesla's fathers occupation?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was Tesla's father's name?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was Tesla's mother's name?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What were Tesla's mother's special abilities?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where did Tesla believe his talents came from?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What does LGM stands for?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did the analysis from the sediment deposits indicate? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What are some of scientists arguments? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How has this debate been proven?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How are the explanations supported?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "There have been major changes in Amazon rainforest vegetation over the last how many years?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What caused changes in the Amazon rainforest vegetation?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What has been analyzed to compare Amazon rainfall in the past and present?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What has the lower rainfall in the Amazon during the LGM been attributed to?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Many changes in the vegetation of the amazon rainforest took place since the  Last Glacial Maximum, which was how many years ago?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Analysis of what kind of deposits from the Amazon Fan indicates a change in rainfall in the Amazon basin?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Changes in rainfall reduced what kind of vegetation cover in the Amazon basin?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Scientists disagree with how the Amazon rainforest changed over time with some arguing that it was reduced to isolated refugia seperated by what?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Why is it difficult to resolve disagreements about the changes in the Amazon rainforest?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "The Hawaiian Islands are made up almost entirely of what?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What is the oldest known rock in the world?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What type of rock is found at the Grand Canyon?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "The rocks at the Grand Canyon have been in place since when?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Where is the oldest known rock in the world located?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What kind of needlework was used in the creation of the Bayeux Tapestry?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is Norman art's most well known piece?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who commissioned the Tapestry?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How did the United States plan to subdue imperialistic tendencies? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the name of Theodore Roosevelt’s policy of imperialism?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What caused the US public to condemn the occupation of the philippines?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which country besides the Cuba did the United states try to annex in 1898?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did Smedley Butler call US foreign Policy?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which sized cars were the least demanded cars in the crisis?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which country's cars became more highly sought after as they were more fuel efficient?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What type of engines does the American car typically have?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which country's imports became the de facto mass market leaders?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many Kenyans are non-religious?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What percent of the Muslim population lives in Kenya's Coastal Region?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What religion is the western region mostly?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How much of the population is Hindu?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What had Luther's community done to Jews years earlier?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who did Luther write about, but seldom met?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did Luther's area and tradition believe Jews to be guilty of?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did Jews refuse to accept that caused Luther to call them blasphemers and liars?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did Luther try to do for the Jews?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In which year did the V&A's Word and Image Department began a large scale digitization project?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the digitization project called?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "The title of the digitization project was a reference to which artist?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Approximately how many images were digitized during the first year of the digitization project?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What is the second phase of the digitization project?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the name of the program that provides contracting work to local companies?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How much money has been raised by the host committee?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What health company was a Super Bowl sponsor?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What clothing company was a Super Bowl sponsor?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What petroleum company was a Super Bowl sponsor?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which committee made an effort to invite companies owned by people, who are transgender or gay, to take part in contract business associated with Super Bowl 50.",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How much money did the committee raise?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How did the committee raise the money?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the Super Bowl program called that gives local companies business opportunities for the Super Bowl?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the name of the service that gets local businesses contract chances with the Super Bowl?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "According to the text, how much money did the Host Committee raise?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What is the conventional method to measure the Rhine? ",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When was the scale to measure the Rhine introduced? ",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where does the Rhine river's measurement begin?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where does the Rhine river's measurement end?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What has shortened the Rhine river? ",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the conventional measurement of the Rhine? ",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When was the measurement of the Rhine introduced? ",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where does the Rhine begin? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Why has the Rhine been shortened?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where does the Rhine end?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What proportion did detached homes rise in 2010?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where does the proportion of shared and converted houses in 2011 put this dwelling type in the color-coded brackets?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What type of markets is the dwelling type below?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Harrogate market is in the local what?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What market other than Harrogate, Cheltenham, Bath, inner London, Hastings and Brighton is overinflated?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What can be used to model tension forces?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What do you use to let idea strings switch direction?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In what way do idea strings transmit tesion forces?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the final effect of adding more and more idea strings to a load?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What can increase the tension force on a load?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who played Doctor Who on stage in the 70's?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the name of the Doctor Who play from the 1980's?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What Doctor Who was written without Doctor Who in it?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the name of the play performed in the 1970's?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which actor was a replacement for Doctor Who due to the illness of the main actor?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the first true engine that was commercially successful?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who was the inventor of the atmospheric engine?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "About what year was the atmospheric engine invented?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What was invented by Savery?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who conceptualized the piston?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is a term for schools that receive government assistance?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How are 'un-aided' schools different from 'aided' schools?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where is Galaxy Public School located?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In Nepalese private schools, what is the primary language of instruction?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "In addition to English, what language is also often taught in Nepalese private schools?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Where did Tesla work in 1888?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did Tesla work on in 1888?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What cycle AC current system did Tesla propose?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What motor did they end up using instead of the one Tesla wanted? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was Tesla's AC system used for in Pittsburgh?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What ended up being used for the streetcars in the place of Tesla's system?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the name of the book written by Archeologist Betty Meggers?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the maximum square miles did Betty Meggers claim that can be sustained in the rainforest? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What would be needed to host a larger population?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which findings suggested that the region was densely populated? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many people may have lived in the Amazon region during AD 1500?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What feature of the Amazon made people believe it couldn't have many inhabitants?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What well-known archeologist believed the Amazon didn't have many inhabitants?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many inhabitants did Betty Meggers believe could occupy each square kilometre of the Amazon?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In what book did Betty Meggers describe the idea of the Amazon being sparsely populated?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which archaeologist proposed the idea that the Amazon rainforest couldn't sustain large populations? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which book discussed the theory about low populations in the Amazon rainforest?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the theorized maximum population density per square kilometre for the Amazon rainforest?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In 1500 AD how many people were believed to have lived in the Amazon region?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "In the 1980s what was the population of the amazon region?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "This causes the rock unit as a whole to become longer and thinner. ",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Stretched rocks that pinch into lenses are known by what word? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Where can the entire sedimentary sequence of the Grand Canyon be seen in less than the length of a meter?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Rocks that are a depth where they are ductilely stretched are also often what?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What causes rock extension?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where are Jersey and Guernsey",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many customaries does Norman customary law have?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Trotsky thought what was needed for a true Russian revolution.",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Who wrote that imperialism is the highest stage of capitalism?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who argued that the USSR had itself become an imperialist power?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who was the leader of Russia in the 1960's?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What policy did Stalin implement shortly after Lenin's Death?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which country was thinking about going to war to forcibly take Middle Eastern oil fields?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which country was worried that the US would invade the Middle East?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How long would the invasion of the Middle East have to last in order to develop renewable resources?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who would the occupation alienate?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How long has the African Great Lakes region been inhabited?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When did the Bantu expansion reach the area from West-Central Africa?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where is 97% of the population located?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When did the exploration of the interior begin?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When did Kenya obtain independence?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In what type of work was Luther prolific?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What art forms did Luther use to connect his hymns?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did Luther use to celebrate worship?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did Luther use as accompaniment to his hymns?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What instrument became a national instrument in Germany?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which three famous British potters are represented the the V&A ceramics collection?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "From which countries were the V&A's collection of Delftware produced?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What are the largest objects in the V&A ceramics and glass collection?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "The largest objects in the V&A ceramics and glass collection were produced during which time period?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "The largest objects in the V&A ceramics and glass collection were produced in which countries?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Who was the NFL Commissioner in early 2012?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which Super Bowl did Roger Goodell speak about?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In what year did Roger Goodell call Super Bowl 50 'an important game for us as a league'?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who is the Commissioner of the National Football League?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When did he make the quoted remarks about Super Bowl 50?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who was the commissioner of the NFL in 2012? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who if the commissioner of the NFL?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who is the commissioner of the NFL?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In early 2012, Goodell said that Super Bowl 50 would be what?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What one word did the NFL commissioner use to describe what Super Bowl 50 was intended to be?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What year did Roger Goodell announce that Super Bowl 50 would be \"important\"?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where do the branches Waal and Nederrijn-Lek discharge to?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What do the Waal and the Nederrijn-Lek discharge throguh?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where does the Ijssel branch flow?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did the Zuider Zee brackish lagoon change into?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many branches does the Rhine branch into?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is an annual two-day multicultural event held in Newcastle in late August?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where will the 2009 International Arts Fair be held?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What festival is held in October in Newcastle?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What cultural festival is the SAMA festival?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who holds an annual International Arts Fair in Newcastle?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many interactions are all of the universal forces based on?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What nuclear forces only act at short distances?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What force acts between electric charges?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What do gravitational forces act between?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What prohibits atoms from passing through each other?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What countries are the Doctor Who DVDs available to purchase?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What shows were released on Laserdisc?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the only episode released on VCD?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What Doctor Who story from 1970 is available on Blu-ray?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What series years are available on Blu-ray?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is a main advantage of the Rankine cycle?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "During the compression stage of the Rankine cycle, what state is the working fluid in?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "How much turbine power is consumed by the pump while the work fluid is condensed?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the approximate turbine entry temperature of a gas turbine?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What article of the Grundgesetz grants the right to make private schools?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "The prospect of what event compelled the protection of German private schools?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What percentage of German students attended private schools in 2008?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the percentage of Germans attending private high schools in 2008?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In 1992, what percentage of East German students attended private schools?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What did Tesla write?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who published Tesla's writings?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who edited Tesla's autobiography?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What are environmentalists concerned about losing in the Amazon forest?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "The loss of biodiversity may be the result of what, according to environmentalists?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What are environmentalists concerned about having released from the Amazon region?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What amount of the worlds carbon is stored in the Amazon forest?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many metric tons of carbon are believed to be stored in the Amazon forest?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When was the ability to use radioactive isotopes to date rock formations developed?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What type of correlation was used previously to help date rock formations?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "It is now possible to convert old relative ages into what type of ages using isotopic dating?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Previous to isotopic dating sections of rocks had to be dated using fossils and stratigraphic correlation relative to what? ",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "When dating rocks, what is the absolute isotopic date applied to?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When did the Venetians take total control of Cyprus?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What group bought Cyprus after the Norman conquest?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where were the Germanic tribes originally located?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the only region in Europe not conquered by the Germanic tribes?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When did the Germanic tribes claim territory in north and west Europe?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "By when did the Germanic tribes conquer the Celtic peoples?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Germany referred to which area more so than an actual country?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "How much did Saudi Arabia spend on spreading Wahhabism?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Which group benefited from the funds distributed by the religious charity, al-Haramain Foundation?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Some of the income went to the purchase of arms which exacerbated political tension especially in which area?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What is one of the reason that underdeveloped nations received aid from the oil income?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is a fundamentalist interpretation of Islam called?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is Kenya's literacy rate?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Preschool targest what age children?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What is preschool required for?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What does the KCPE determine?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the exam at the end of Form Four?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How do some scholars view the Nazi use of Luther's work?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did Martin Brecht call Luther's stand on the Jews?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did this agitation provide later generations material for?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When was Luther's writings about the Jews ignored, according to Johannes Wallmann?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did Roland Bainton say about Luther's position on Jews?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Approximately how many works of art are included in the Far Eastern collections?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "Which countries are represented in the Far Eastern collections?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is the name of the gallery devoted to Chinese art?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In which year did the gallery devoted to Chinese art open?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Most of the Chinese works of art in the Far Eastern collections date from which two dynasties?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What was Peyton Manning's passer rating for the season?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many picks did Peyton Manning throw in the season?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who registered the most receptions on the Broncos?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who had the most rushing yards on the Broncos?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many touchdowns did Brock Osweiler throw in the season?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the passer rating for Peyton Manning that he finished out with for the season? ",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How may yards did Peyton Manning throw?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was the number of 17 interceptions that Peyton Manning had by end of the year?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who had the most receptions out of all players for the year?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What position does Demaryius Thomas play?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was Manning's passer rating at the end of the season?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many times was Manning intercepted during the 2015 season?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who led the Broncos with 105 receptions?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many touchdowns did Ronnie Hillman make?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was Manning's passer rating for the 2015 season?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "How many interceptions did manning have in 2015?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What Denver player caught the ball 76 times in the 2015 season?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who was the Broncos' leading rusher for the 2015 season?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was Ronnie Hillman's average yards per carry in 2015?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What flood impacted the Meuse?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What year did the flood that impacted the Meuse take place?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Where did the Meuse flow before the flood? ",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "When did the Meuse and Waal merge?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did the Merwede-Oude Maas form with Waal and Lek?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who did the North declare for during the English civil war?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who was Cromwell's allies?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was roaring as Newcastle was stormed?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": true,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What does Fortiter Defendit Triumphans mean?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who was imprisoned in Newcastle by the Scots in 1646 through 1647?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was dificult to reconcile the photoelectric effect and the missing ultraviolet catastrophe?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What was used to create a new electromagnetic theory to reconcile the troubles with electromagnetic theory as it used to stand?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What did electromagnetic theory  finally lead to?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What are the wave-particles called that mediate all electromagnetic phenomena?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is QED short for?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "Who is the producer of Doctor Who?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What year did Doctor Who first show on TV?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": true,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is Doctor Who's space ship called?",
+   "legacy": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": true,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What does the outside of the Tardis resemble?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What type/genre of TV show is Doctor Who?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "What is another term for rotors?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  },
+  {
+   "question": "In a steam turbine, what are rotors mounted on?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": false
+   }
+  },
+  {
+   "question": "What is another way of referring to stators?",
+   "legacy": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   },
+   "unified": {
+    "M_gold_any": false,
+    "M_gold_port": false,
+    "M_op_match": false,
+    "has_proposal": true
+   }
+  }
+ ]
+}
