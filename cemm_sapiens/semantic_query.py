@@ -874,9 +874,14 @@ def compile_graph(parser,text):
 
     def represented(index):
         operator=language.lemma(words[index].form)
+        _attitude={'attitude','belief','report','communication','say',
+                   'goal','objective','aspectual','speaker'}
+        _mine=_attitude & language.lexicon.word(operator).tags
         for link in getattr(view.k,'content_links',()):
             parent=view.k._event_index.get(link.parent.removeprefix('frame:'))
-            if parent and parent.operator==operator:return True
+            if parent and (parent.operator==operator
+                           or (_mine and _attitude & language.lexicon.word(
+                               parent.operator).tags)):return True
         return False
 
     matrix=None if content_chain_emitted else next((i for i,word in enumerate(words)
@@ -884,6 +889,15 @@ def compile_graph(parser,text):
                      word.has('aspectual') and controlled(i))),None)
     if matrix is not None and represented(matrix):
         parent_op=language.lemma(words[matrix].form)
+        _attitude={'attitude','belief','report','communication','say',
+                   'goal','objective','aspectual','speaker'}
+        _mine=_attitude & language.lexicon.word(parent_op).tags
+        _linked={parent.operator for link in getattr(view.k,'content_links',())
+                 if (parent:=view.k._event_index.get(
+                     link.parent.removeprefix('frame:')))
+                 and (_mine and _attitude & language.lexicon.word(
+                     parent.operator).tags)}
+        if len(_linked)==1:parent_op=next(iter(_linked))
         matched=next((proposal for proposal in proposals
                       if language.lemma(proposal.operator)==parent_op),None)
         row=matched or (proposals[0] if proposals else None)
@@ -937,6 +951,37 @@ def compile_graph(parser,text):
                                  select='?parent')
                     if request:yield request
                 continue
+            _copular_nominal=(cop is not None
+                              and not any(w.has('form:ongoing')
+                                          for w in words[cop+1:cop+3]))
+            if not embedded_op and request_kind=='object' and _copular_nominal:
+                # A copular embedded question ("what would X be?")
+                # asks for the predicate nominal inside the content
+                # frame, not for a child predicate name: open the
+                # child item port per linked child predicate, with
+                # conditional questions matching intended/hypothetical
+                # realizations rather than actual occurrences.
+                _conditional=any(w.has('modal','conditional')
+                                 for w in words[matrix+1:])
+                _child_preds=sorted({
+                    child.operator
+                    for link in getattr(view.k,'content_links',())
+                    if (parent:=view.k._event_index.get(
+                        link.parent.removeprefix('frame:')))
+                    and parent.operator==parent_op
+                    and (child:=view.k._event_index.get(
+                        link.child.removeprefix('frame:')))})
+                _copular_emitted=False
+                for _pred in _child_preds:
+                    request=emit((*base,('frame','?content',_pred),
+                                  ('phase','?content',
+                                   'intended' if _conditional
+                                   else '?content_phase'),
+                                  ('frame_role','?content','item','?answer')),
+                                 lesson=row.source if row else '')
+                    if request:
+                        yield request;_copular_emitted=True
+                if _copular_emitted:continue
             if not embedded_op:
                 request=emit((*base,('content_predicate','?parent','?content','?answer')),
                              lesson=row.source if row else '')

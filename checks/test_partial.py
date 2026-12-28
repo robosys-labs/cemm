@@ -661,6 +661,24 @@ class SoftPlans(TestCase):
         self.assertTrue(any(child == 'considere'
                             for _, child in preds))
 
+    def test_copular_content_question_answers_child_item(self):
+        # "What would the crow be?" over a speech parent asks for
+        # the predicate nominal inside the quoted content frame,
+        # not for a child predicate name.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'A Crow, having stolen a bit of flesh, perched in a '
+            'tree, and held it in her beak. A Fox, seeing her, '
+            'longed to possess himself of the flesh. "How handsome '
+            'is the Crow," he exclaimed, "in the beauty of her '
+            'shape! Oh, if her voice were only equal to her '
+            'beauty, she would deservedly be considered the Queen '
+            'of Birds!"')
+        self.assertEqual(
+            m.decide('What did the fox say the crow would be if '
+                     'her voice equaled her beauty?').value,
+            'Queen of Birds')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler
