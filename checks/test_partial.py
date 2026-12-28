@@ -729,6 +729,32 @@ class SoftPlans(TestCase):
             m.decide('Why did the mice want to tie a bell to the '
                      'cat?').value, 'run away')
 
+    def test_musing_quote_answers_think_question(self):
+        # "fell a-musing" keeps its subject (the maid, not the
+        # finite fall verb), the quoted buying links under it as
+        # content, and the think question resolves through it.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'A Maid was carrying her pail of milk to the '
+            'farm-house, when she fell a-musing. "The money for '
+            'which this milk will be sold will buy at least three '
+            'hundred eggs. The eggs, allowing for all mishaps, '
+            'will produce two hundred and fifty chickens."')
+        musings = [c for c in m.current.claims
+                   if c.op in ('a-musing', 'fall')]
+        self.assertTrue(musings)
+        v = m.current
+        self.assertTrue(any(
+            v.labels.get(dict(c.roles).get('actor'), '') == 'Maid'
+            for c in musings))
+        self.assertEqual(
+            m.decide('What did the maid think the money from the '
+                     'milk would buy?').value,
+            'eggs')
+        self.assertEqual(
+            m.decide('What did the maid think the eggs would '
+                     'produce?').value, 'chickens')
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

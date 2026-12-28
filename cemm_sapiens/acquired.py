@@ -1551,6 +1551,16 @@ class AcquiredLanguageMemory:
                         and part.word.has('thing','noun_like','food','substance')):
                     values['item/modifier']=values.pop('item')
                     native='item'
+                elif (not values.get('item')
+                        and not any(r=='object' for r,_ in frame.roles)
+                        and not part.word.has('number','time','time_hint')
+                        and any(mod.has('number') for mod in part.mods)
+                        and part.word.has('thing','noun_like','food','substance')):
+                    # No object segment governs this measured concrete
+                    # nominal (an approximator marker opened a governing
+                    # segment instead): the nominal is the theme its
+                    # amount measures, not a temporal setting.
+                    native='item'
                 else:
                     native='time'
             # (No place-object remapping here: whether a motion verb's

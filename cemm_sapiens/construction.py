@@ -967,6 +967,35 @@ class Lexicon:
                         if _pre and (self.noun(_pre[-1].word)
                                      or _pre[-1].word.proper):
                             subject_span=subject_span[:_rel]
+                    # A finite predicate inside the subject span is
+                    # not the subject head: the subject is the nominal
+                    # before it.
+                    for _i in range(1,len(subject_span)):
+                        _t=subject_span[_i]
+                        if _t.has('aux','cop','modal','drop',
+                                  'form:ongoing'):
+                            continue
+                        # Finite-verb evidence only: plural and proper
+                        # nominals are inflected too, and a nominal head
+                        # inside the span is the subject, not a predicate.
+                        if _t.proper or _t.has(
+                                'thing','food','person','animate','place',
+                                'container','noun_like','substance','time',
+                                'time_hint','number','color','attribute',
+                                'comparative','pron_person','subject_ref',
+                                'naming','rename','equal','label'):
+                            continue
+                        if subject_span[_i-1].has('number'):
+                            continue
+                        if not _t.has('form:completed','tense:past',
+                                      'verb_like'):
+                            continue
+                        _pre=self.parts(subject_span[:_i])
+                        if not _pre:continue
+                        _hw=_pre[-1].word
+                        if not (self.noun(_hw) or _hw.proper):continue
+                        subject_span=subject_span[:_i]
+                        break
                     # A wanting verb before a goal-link infinitive
                     # inside the span ("the fox long to possess") is
                     # a predicate, not the subject head: when that

@@ -213,6 +213,15 @@ class Situation:
             if not parent or not child:continue
             owner=dict(parent.roles).get(spec.get('owner_role','actor'),'')
             proof=unique((*parent.proof,*child.proof))
+            _quote_open=spec.get('quote_open')
+            if _quote_open and child.uid.split('.')[0]!=_quote_open:
+                # A quoted continuation record links under the parent
+                # only because an earlier record opened the quotation:
+                # that record is a dependency of the link and of any
+                # proof replayed from the link alone.
+                _opener=next((c for c in self.claims
+                              if c.uid.split('.')[0]==_quote_open),None)
+                if _opener:proof=unique((*proof,*_opener.proof))
             world=spec.get('world','')
             if not world or str(world).startswith('content:'):world='frame:'+parent.uid
             edge=self.k.add_content(parent.uid,child.uid,owner=owner,
@@ -1286,6 +1295,7 @@ class Situation:
         scenario=''
         pending_quote=None
         _quote_parent=None;_in_quote=False;_prev_record_key=None
+        _quote_open_key=None
         for r in records:
             semantic_nodes={}
             d=r.data
@@ -1306,11 +1316,19 @@ class Situation:
                 # claim's content across the record boundary.
                 for _cand in reversed(self.claims):
                     if _cand.uid.split('.')[0]!=_prev_record_key:break
-                    if (_cand.phase in ('actual','completed')
-                            and self.language.lexicon.word(_cand.op).has(
-                                'attitude','belief','report','communication',
-                                'say','goal','objective','aspectual')):
-                        _quote_parent=_cand.uid;_in_quote=True;break
+                    if _cand.phase not in ('actual','completed'):continue
+                    _opw=self.language.lexicon.word(_cand.op)
+                    _item_w=self.language.lexicon.word(str(
+                        self.display(dict(_cand.roles).get('item') or '')))
+                    if (_opw.has('attitude','belief','report',
+                                 'communication','say','goal','objective',
+                                 'aspectual')
+                            or (_opw.inflected
+                                and not self.language.lexicon.noun(_opw))
+                            or (_item_w.inflected
+                                and not self.language.lexicon.noun(_item_w))):
+                        _quote_parent=_cand.uid;_in_quote=True
+                        _quote_open_key=r.key;break
             if quoted and self.last:
                 prior=self.last[-1]
                 addressee=dict(prior.roles).get('actor')
@@ -2272,7 +2290,7 @@ class Situation:
                 self.claims.append(claim)
                 if r.kind=='text':self.inputs[r.key].append((claim,{port:data.get(port) for port in roles}))
                 if ((not context or scenario and context==scenario) and
-                        phase in ('actual','completed') and int(data.get('_rank',0))==0):
+                        phase in ('actual','completed','ongoing') and int(data.get('_rank',0))==0):
                     # Discourse focus tracks referents, not polarity:
                     # participants of a denied occurrence remain
                     # available to later pronouns (their sign still
@@ -2292,6 +2310,7 @@ class Situation:
                         # An in-record speech claim parents later
                         # claims of this and following quoted records.
                         _local_parent=_claim.uid;_quote_parent=_claim.uid
+                        _quote_open_key=r.key
                         continue
                     if _claim.uid in self.frame_parents:continue
                     self.frame_parents[_claim.uid]='frame:'+_local_parent
@@ -2299,9 +2318,10 @@ class Situation:
                         parent=_local_parent,child=_claim.uid,
                         owner_role='actor',mode='content',
                         factuality='unresolved',world='',control='',
-                        temporal='',surface='',aspect=''))
+                        temporal='',surface='',aspect='',
+                        quote_open=_quote_open_key))
                 if raw.rstrip()[-1:] in quote_marks:
-                    _in_quote=False;_quote_parent=None
+                    _in_quote=False;_quote_parent=None;_quote_open_key=None
             _prev_record_key=r.key
             self._unit_speech=None
             if used_attribution:pending_quote=None

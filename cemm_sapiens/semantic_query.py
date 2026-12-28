@@ -881,7 +881,9 @@ def compile_graph(parser,text):
             parent=view.k._event_index.get(link.parent.removeprefix('frame:'))
             if parent and (parent.operator==operator
                            or (_mine and _attitude & language.lexicon.word(
-                               parent.operator).tags)):return True
+                               parent.operator).tags)
+                           or not language.lexicon.word(
+                               parent.operator).tags):return True
         return False
 
     matrix=None if content_chain_emitted else next((i for i,word in enumerate(words)
@@ -895,8 +897,9 @@ def compile_graph(parser,text):
         _linked={parent.operator for link in getattr(view.k,'content_links',())
                  if (parent:=view.k._event_index.get(
                      link.parent.removeprefix('frame:')))
-                 and (_mine and _attitude & language.lexicon.word(
-                     parent.operator).tags)}
+                 and ((_mine and _attitude & language.lexicon.word(
+                     parent.operator).tags)
+                      or not language.lexicon.word(parent.operator).tags)}
         if len(_linked)==1:parent_op=next(iter(_linked))
         matched=next((proposal for proposal in proposals
                       if language.lemma(proposal.operator)==parent_op),None)
@@ -910,13 +913,50 @@ def compile_graph(parser,text):
             actor_surface=_surface(language,words[aux+1:matrix])
         actors=parser.ids(actor_surface) if actor_surface else ()
         cop=next((i for i in range(matrix+1,len(words)) if words[i].has('cop')),None)
-        subject_surface=(_surface(language,words[matrix+1:cop]) if cop is not None else '')
-        subjects=parser.ids(subject_surface) if subject_surface else ()
         embedded=next((i for i in range(matrix+1,len(words))
                        if (words[i].known or words[i].inflected) and
                        not words[i].has('aux','cop','modal','interrogative','aspectual') and
                        (words[i].has('form:ongoing','predicates','motion','travel','remain','state')
                         or language.lemma(words[i].form) in parser.operations)),None)
+        if embedded is None:
+            # A tagless predicate after an embedded nominal subject
+            # is still the embedded operator: novel verbs carry no
+            # tags, but the nominal span before them resolves in the
+            # current world.  The scan stops at a copula, whose
+            # complement is a predicate nominal, not a predicate.
+            _stop=cop if cop is not None else len(words)
+            for _i in range(matrix+1,_stop):
+                _w=words[_i]
+                if _w.has('aux','modal','cop','drop','comma','clause_link',
+                          'conditional','neg','negative','interrogative',
+                          'relative','defining','link','context_link'):
+                    continue
+                if _w.known or _w.inflected or _w.proper or _w.role() or _w.tags:
+                    continue
+                _span=[x for x in words[matrix+1:_i]
+                       if not x.has('aux','modal','cop')]
+                _cut=next((j for j,x in enumerate(_span) if x.role()),
+                          len(_span))
+                _span=_span[:_cut]
+                if not _span:continue
+                _surf=_surface(language,_span)
+                if _surf and parser.ids(_surf):
+                    embedded=_i;break
+        if cop is not None and (embedded is None or cop<embedded):
+            subject_surface=_surface(language,words[matrix+1:cop])
+        elif embedded is not None:
+            # The non-copular embedded subject is the nominal before
+            # the embedded predicate, truncated at its first governing
+            # marker (a from-phrase qualifies the subject, it is not
+            # the subject head).
+            _span=[x for x in words[matrix+1:embedded]
+                   if not x.has('aux','modal','cop')]
+            _cut=next((j for j,x in enumerate(_span) if x.role()),
+                      len(_span))
+            subject_surface=_surface(language,_span[:_cut])
+        else:
+            subject_surface=''
+        subjects=parser.ids(subject_surface) if subject_surface else ()
         embedded_op=language.lemma(words[embedded].form) if embedded is not None else ''
         request_kind=row.requested if row else ''
         for actor in actors:
