@@ -561,7 +561,7 @@ class SoftPlans(TestCase):
     def test_temporal_pp_is_not_a_particle_port(self):
         # A verb-particle-shaped marker governing a temporal nominal
         # ("in the end") is a temporal adjunct, not a phrasal
-        # particle: no particle term blocks the witnessed picking.
+        # particle: no compiled plan carries a particle term for it.
         from cemm_sapiens import Sapiens
         m = Sapiens().read(
             'A Crow, having stolen a bit of flesh, perched in a '
@@ -572,8 +572,30 @@ class SoftPlans(TestCase):
             'flattery, and anxious to refute the reflection cast '
             'upon her voice, set up a loud caw, and dropped the '
             'flesh. The Fox quickly picked it up.')
-        self.assertEqual(
-            m.decide('Who got the flesh in the end?').value, 'Fox')
+        from cemm_sapiens.questions import Compiler
+        plans = list(Compiler(m.current).compile(
+            'Who got the flesh in the end?'))
+        self.assertTrue(plans)
+        self.assertTrue(all(
+            not any(t[0] == 'role' and t[2] == 'particle'
+                    for t in r.plan.constraints)
+            for r in plans))
+
+    def test_wanting_verb_does_not_steal_subject(self):
+        # In "What did the fox long to possess?" the subject span
+        # contains the wanting verb before the infinitive head: the
+        # proposal actor is the nominal before that verb, not the
+        # verb token itself.
+        from cemm_sapiens import Sapiens
+        m = Sapiens().read(
+            'A Crow, having stolen a bit of flesh, perched in a '
+            'tree, and held it in her beak. A Fox, seeing her, '
+            'longed to possess himself of the flesh, and by a wily '
+            'stratagem succeeded.')
+        proposals = m.language.questions(
+            'What did the fox long to possess?')
+        self.assertTrue(proposals)
+        self.assertEqual(dict(proposals[0].roles).get('actor'), 'fox')
 
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens

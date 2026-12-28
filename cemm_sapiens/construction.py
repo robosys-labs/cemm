@@ -951,6 +951,35 @@ class Lexicon:
                                 continue
                             subject_span=subject_span[:_i]
                             break
+                    # A wanting verb before a goal-link infinitive
+                    # inside the span ("the fox long to possess") is
+                    # a predicate, not the subject head: when that
+                    # token carries no nominal evidence and the span
+                    # before it yields a nominal part, the subject
+                    # is that nominal.
+                    for _i in range(1,len(subject_span)):
+                        _t=subject_span[_i]
+                        _bpos={id(x):j for j,x in enumerate(before)}
+                        _bj=_bpos.get(id(_t),-1)
+                        _next=(before[_bj+1] if 0<=_bj+1<len(before)
+                               else None)
+                        if not ((_next is not None
+                                 and _next.has('goal_link'))
+                                or (_i+1<len(subject_span)
+                                    and subject_span[_i+1].has('goal_link'))):
+                            continue
+                        if _t.has('person','animate','thing','place',
+                                  'noun_like','container','food',
+                                  'person_ref','subject_ref','object_ref'):
+                            continue
+                        if _t.known and not _t.has('goal','objective'):
+                            continue
+                        _pre=self.parts(subject_span[:_i])
+                        if not _pre:continue
+                        _hw=_pre[-1].word
+                        if not (self.noun(_hw) or _hw.proper):continue
+                        subject_span=subject_span[:_i]
+                        break
                 sub=self.parts(subject_span)
                 if sub:
                     roles.append(('subject',sub[-1]))
