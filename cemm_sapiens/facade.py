@@ -151,8 +151,9 @@ class Sapiens(LegacyTraining):
         return self._unified_view
 
     def _unified_ingest(self,story):
-        from .templates import materialize, merge_templates, templates_from_claims
+        from .templates import materialize, merge_templates, templates_from_claims, templates_from_states, templates_from_causes
         view=self._unified_situation()
+        _trans_keys=set()
         records=[r for r in self.current.records if r.kind=='text']
         sentences=[str(r.data.get('text','')) for r in records] or [s for s,_o in self.language.segment(story)]
         for index,sentence in enumerate(sentences):
@@ -182,10 +183,43 @@ class Sapiens(LegacyTraining):
             except Exception:
                 local=()
             for tree in local:
+                if tree[0]=='t:trans':
+                    _trans_keys.add((str(tree[1]),str(tree[2])))
                 try:
                     materialize(view,tree,source_uid=rid)
                 except Exception:
                     continue
+        # Derived kernel fluents and causal links (consequences, not claims).
+        try:
+            _seen_states={(str(st.relation),str(view.display(st.subject)),str(view.display(st.value)),st.start,st.end)
+                          for st in view.k.states}
+            for tree in templates_from_states(self.current, exclude=_trans_keys):
+                _rel=str(tree[1]); _subj=str(tree[2]); _val=str(tree[3])
+                _key=(_rel,_subj,_val,tree[7],tree[8])
+                _norm_key=((_rel.split('::')[-1] if '::' not in _rel else _rel),_subj,_val,tree[7],tree[8])
+                if _norm_key in _seen_states or _key in _seen_states:
+                    continue
+                try:
+                    materialize(view,tree,source_uid='derived')
+                except Exception:
+                    continue
+                _seen_states.add(_norm_key)
+        except Exception:
+            pass
+        try:
+            _sigs=getattr(view,'_unified_cause_sigs',None)
+            if _sigs is None:
+                _sigs=set(); view._unified_cause_sigs=_sigs
+            for tree in templates_from_causes(self.current):
+                if tree in _sigs:
+                    continue
+                _sigs.add(tree)
+                try:
+                    materialize(view,tree,source_uid='cause')
+                except Exception:
+                    continue
+        except Exception:
+            pass
         return self
 
     def read(self,story,*,source=None,delivery=None,at=None,document=None):
@@ -271,6 +305,7 @@ class Sapiens(LegacyTraining):
         dependencies named; 'supported' still requires full soft coverage,
         a committed (non-rival) frame, proof validation, and subset replay.
         """
+        _unified_candidate=None
         if getattr(self,'_unified',False) and not cut:
             try:
                 trees=self.language.parse_template(question,goal='Q',limit=8)
@@ -282,12 +317,41 @@ class Sapiens(LegacyTraining):
                                    select_holes=('h0',),mode='bind',
                                    question=question,
                                    config=getattr(self,'_frontier_config',None))
-                if d.status!='unknown':
+                if d.status=='supported':
                     return d
+                if d.status!='unknown' and d.value is not None:
+                    _unified_candidate=d
+            # Starter bridge: Compiler causal/state/boundary plans as templates.
+            # Uncertified unified candidates rescue legacy abstentions only;
+            # they never displace a legacy graded value.
+            try:
+                from .templates import execute_template, template_from_plan
+                from .questions import Compiler as _Compiler
+                _uv=self._unified_situation()
+                _lv=self._frontier_view(cut)
+                for _req in _Compiler(_lv).compile(question):
+                    _tree=template_from_plan(_lv,_req.plan)
+                    if _tree is None or _tree[0] not in ('t:edge','t:trans','t:fluent','t:window'):
+                        continue
+                    _d=execute_template(_uv,_tree,select_holes=('h0',),mode='bind',
+                                         question=question,
+                                         config=getattr(self,'_frontier_config',None))
+                    if _d.status=='supported':
+                        return _d
+                    if _d.value is not None and _unified_candidate is None:
+                        _unified_candidate=_d
+                        break
+            except Exception:
+                pass
         from .frontier import execute_frontier
         v=self._frontier_view(cut)
-        return execute_frontier(v,question,graded=True,
+        _legacy=execute_frontier(v,question,graded=True,
                                   config=getattr(self,'_frontier_config',None))
+        if _legacy.value is not None:
+            return _legacy
+        if _unified_candidate is not None:
+            return _unified_candidate
+        return _legacy
     def decide(self,question,**cut):
         from .retelling import decision
         v=self._query_view(cut)

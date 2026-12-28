@@ -125,6 +125,18 @@ class UnifiedTemplateTests(unittest.TestCase):
         conflict = T.frame('mova', {'actor': 'pika', 'item': 'nib'})
         self.assertIsNone(T.merge_templates(b, conflict))
 
+    def test_derived_states_and_causes_bridge_into_unified_kernel(self):
+        s = Sapiens(unified=True)
+        s.read('Lena opened the window because the room was hot. The blue cup became red.')
+        uv = s._unified_situation()
+        self.assertTrue(any(st.relation == 'color' for st in uv.k.states), list(uv.k.states))
+        colours = {str(uv.display(st.value)) for st in uv.k.states if st.relation == 'color'}
+        self.assertTrue({'blue', 'red'} <= colours, colours)
+        self.assertTrue(uv.k.causes, 'derived causal link bridged')
+        d = s.comprehend('Why did Lena open the window?')
+        self.assertIsNotNone(d.value)
+        self.assertIn('hot', str(d.value).lower(), (d.status, d.value, d.missing))
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

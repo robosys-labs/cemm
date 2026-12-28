@@ -533,6 +533,131 @@ def templates_from_claims(view, claims=None):
     return tuple(deduped)
 
 
+def templates_from_states(view, exclude=()):
+    """Derived kernel fluents as fluent templates (owner/custody/location/...).
+
+    ``exclude`` holds (relation, subject_display) pairs already covered by a
+    bridged transition, whose legacy open intervals must not be re-imported.
+    """
+    out = []
+    seen = set()
+    exclude = set(exclude or ())
+    for st in getattr(view.k, 'states', ()) or ():
+        if getattr(st, 'polarity', 1) < 1:
+            continue
+        rel = str(st.relation).split('::')[-1]
+        if (rel, str(view.display(st.subject))) in exclude:
+            continue
+        tree = fluent(rel, str(view.display(st.subject)), str(view.display(st.value)),
+                      scope=str(st.relation).split('::')[0] if '::' in str(st.relation) else '',
+                      sign=int(st.polarity), bounded=st.end is not None,
+                      start=st.start, end=st.end)
+        if tree in seen:
+            continue
+        seen.add(tree)
+        out.append(tree)
+    return tuple(out)
+
+
+def _claim_frame_template(view, claim):
+    trees = templates_from_claims(view, claims=(claim,))
+    for t in trees:
+        if t[0] == FRAME:
+            return t
+    return trees[0] if trees else None
+
+
+def templates_from_causes(view):
+    """Kernel causal links as edge templates between claim-derived frames."""
+    out = []
+    by_uid = {c.uid: c for c in getattr(view, 'claims', ()) or ()}
+    for link in getattr(view.k, 'causes', {}).values():
+        cause_claim = by_uid.get(str(link.cause).removeprefix('frame:'))
+        effect_claim = by_uid.get(str(link.effect).removeprefix('frame:'))
+        if cause_claim is None or effect_claim is None:
+            continue
+        cause_t = _claim_frame_template(view, cause_claim)
+        effect_t = _claim_frame_template(view, effect_claim)
+        if cause_t is None or effect_t is None:
+            continue
+        out.append(edge(str(link.kind), cause_t, effect_t, direction=int(link.direction)))
+    seen = set()
+    deduped = []
+    for t in out:
+        if t in seen:
+            continue
+        seen.add(t)
+        deduped.append(t)
+    return tuple(deduped)
+
+
+def template_from_plan(view, plan):
+    """Convert a Compiler QueryPlan (causal/state/boundary shapes) to a template."""
+    cons = list(plan.constraints or ())
+    select_vars = {x for x in (plan.select or ()) if isinstance(x, str)}
+
+    def grounded(tok):
+        if isinstance(tok, str) and tok in view.k.entities:
+            return str(view.display(tok))
+        return tok
+
+    def frame_for(ev_ref):
+        pred = None
+        scope = ''
+        roles = {}
+        _want = str(ev_ref).removeprefix('frame:')
+        for t in cons:
+            if len(t) == 3 and t[0] in ('event', 'frame') and str(t[1]).removeprefix('frame:') == _want and not (isinstance(t[2], str) and t[2].startswith('?')):
+                pred = str(t[2]).split('::')[-1]
+                scope = str(t[2]).split('::')[0] if '::' in str(t[2]) else ''
+            elif len(t) == 4 and t[0] in ('role', 'participant', 'frame_role') and str(t[1]).removeprefix('frame:') == _want:
+                roles[str(t[2])] = hole('h0') if t[3] in select_vars else grounded(t[3])
+        if pred is None:
+            return None
+        return frame(pred, roles, scope=scope)
+
+    for t in cons:
+        if t and t[0] == 'causal_link' and len(t) == 5 and t[1] in select_vars:
+            effect = frame_for(t[2])
+            if effect is None:
+                continue
+            kind = t[3] if not (isinstance(t[3], str) and t[3].startswith('?')) else hole('kind')
+            return edge(str(kind), frame(hole('h0'), {}), effect,
+                        direction=int(t[4]) if isinstance(t[4], int) else 1)
+    for t in cons:
+        if t and t[0] == 'boundary_state' and len(t) == 5 and t[3] in select_vars:
+            rel = str(t[1]).split('::')[-1]
+            scope = str(t[1]).split('::')[0] if '::' in str(t[1]) else ''
+            if t[4] == 'initial':
+                return trans(rel, grounded(t[2]), hole('h0'), hole('to'), scope=scope)
+            return trans(rel, grounded(t[2]), hole('from'), hole('h0'), scope=scope)
+    for t in cons:
+        if t and t[0] == 'state_window' and len(t) == 6 and (t[2] in select_vars or t[3] in select_vars):
+            rel = str(t[1]).split('::')[-1]
+            subj = hole('h0') if t[2] in select_vars else grounded(t[2])
+            val = hole('h0') if t[3] in select_vars else grounded(t[3])
+            return window(rel, subj, val, t[4], t[5])
+    for t in cons:
+        if t and t[0] == 'state' and len(t) == 4 and str(t[1]).split('::')[-1] == 'purpose_of':
+            continue
+        if t and t[0] == 'state' and len(t) == 4 and (t[2] in select_vars or t[3] in select_vars):
+            rel = str(t[1]).split('::')[-1]
+            scope = str(t[1]).split('::')[0] if '::' in str(t[1]) else ''
+            subj = hole('h0') if t[2] in select_vars else grounded(t[2])
+            val = hole('h0') if t[3] in select_vars else grounded(t[3])
+            return fluent(rel, subj, val, scope=scope)
+    # Generic single-event frame plan -> frame template.
+    ev_terms = [t for t in cons if t and len(t) == 3 and t[0] in ('event', 'frame')
+                and not (isinstance(t[2], str) and t[2].startswith('?'))]
+    if len(ev_terms) == 1:
+        ev_ref = ev_terms[0][1]
+        if any(len(t) == 4 and t[0] in ('role', 'participant', 'frame_role')
+               and str(t[1]).removeprefix('frame:') == str(ev_ref).removeprefix('frame:')
+               and t[3] in select_vars for t in cons):
+            return frame_for(ev_ref)
+    return None
+
+
 # ------------------------------------------------------------------- lowering
 
 class _Lowerer:
@@ -785,6 +910,16 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
 
     def render_row(row):
         if len(select_holes) == 1:
+            _primary = holes.get(select_holes[0])
+            if _primary and _primary[1] == 'predicate':
+                _b = dict(row.bindings or ())
+                _frame_ref = _b.get(_primary[2])
+                _pred_name = _b.get('?answer')
+                if isinstance(_frame_ref, str):
+                    _disp = str(view.display(_frame_ref))
+                    if _disp and _disp != _frame_ref and not _disp.startswith('frame:'):
+                        return _disp
+                return str(_pred_name) if _pred_name is not None else _render_value(view, row, fp)
             return _render_value(view, row, fp)
         parts = []
         b = dict(row.bindings or ())
