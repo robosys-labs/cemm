@@ -1,0 +1,252 @@
+{
+ "summary": {
+  "split": "dev",
+  "n": 12,
+  "cap_ratio": 0.45,
+  "mean_f1": 0.5428,
+  "mean_precision": 0.8165,
+  "mean_recall": 0.4444,
+  "within_cap_count": 12,
+  "verified_count": 12,
+  "seconds": 15.61
+ },
+ "rows": [
+  {
+   "context_sha256": "1ace3a4bb317ab9f101e7d2a71bc4fda5a5d07685b9f2adbb37eda80a377af4f",
+   "limit": 1,
+   "verified": true,
+   "summary": "In his extensively detailed report, Céloron wrote, \"All I can say is that the Natives of these localities are very badly disposed towards the French, and are entirely devoted to the English.",
+   "precision": 1.0,
+   "recall": 0.25,
+   "f1": 0.4,
+   "within_cap": true,
+   "matched_salient": 1,
+   "matched_total": 1,
+   "total_salient": 4,
+   "summary_words": 32,
+   "source_words": 130,
+   "matched_ids": [
+    "u1"
+   ]
+  },
+  {
+   "context_sha256": "6f79f72b309db29982e7ed0fa1c6f9ab89aab5acfee515ec414b3798811c06aa",
+   "limit": 1,
+   "verified": true,
+   "summary": "Effective teachers have been shown to invite student participation and decision making, allow humor into their classroom, and demonstrate a willingness to play.",
+   "precision": 0.5,
+   "recall": 0.4,
+   "f1": 0.4444,
+   "within_cap": true,
+   "matched_salient": 2,
+   "matched_total": 4,
+   "total_salient": 5,
+   "summary_words": 23,
+   "source_words": 66,
+   "matched_ids": [
+    "u4",
+    "u5",
+    "u6",
+    "u7"
+   ]
+  },
+  {
+   "context_sha256": "634104c8914c74e0e747d9d336204833ccb84ac3ecb39557bf5d44d07efc6ed6",
+   "limit": 1,
+   "verified": true,
+   "summary": "In 1854 at Ballarat there was an armed rebellion against the government of Victoria by miners protesting against mining taxes (the \"Eureka Stockade\").",
+   "precision": 1.0,
+   "recall": 0.4,
+   "f1": 0.5714,
+   "within_cap": true,
+   "matched_salient": 2,
+   "matched_total": 2,
+   "total_salient": 5,
+   "summary_words": 23,
+   "source_words": 88,
+   "matched_ids": [
+    "u1",
+    "u2"
+   ]
+  },
+  {
+   "context_sha256": "772c6c830feb4de88e358e17f610cddeb590f0b84a2c25b15a48f9c2edeb2e55",
+   "limit": 2,
+   "verified": true,
+   "summary": "Temüjin is written in Chinese as simplified Chinese: 铁木真; pinyin: Tiěmùzhēn.",
+   "precision": 1.0,
+   "recall": 0.25,
+   "f1": 0.4,
+   "within_cap": true,
+   "matched_salient": 1,
+   "matched_total": 1,
+   "total_salient": 4,
+   "summary_words": 11,
+   "source_words": 73,
+   "matched_ids": [
+    "u4"
+   ]
+  },
+  {
+   "context_sha256": "291631d73d5dcdb57b0941017d7b1ab7a9501e869a33f4c995211b70c5487c88",
+   "limit": 1,
+   "verified": true,
+   "summary": "Escalating, he instituted dragonnades, which included the occupation and looting of Huguenot homes by military troops, in an effort to forcibly convert them.",
+   "precision": 1.0,
+   "recall": 0.2,
+   "f1": 0.3333,
+   "within_cap": true,
+   "matched_salient": 1,
+   "matched_total": 1,
+   "total_salient": 5,
+   "summary_words": 23,
+   "source_words": 86,
+   "matched_ids": [
+    "u4"
+   ]
+  },
+  {
+   "context_sha256": "8d580236fd76ded81ee333dc09963839e4d30f9d6bcacfa3220cdacf79b49a24",
+   "limit": 6,
+   "verified": true,
+   "summary": "Another major difference between X.25 and Frame Relay is that X.25 requires a handshake between the communicating parties before any user packets are transmitted. X.25 does specify some limited re-transmission procedures at the UNI, and its link layer protocol (LAPB) provides conventional HDLC-type link management procedures. Frame relay operates principally at layer two of the OSI Model. However, its address field (the Data Link Connection ID, or DLCI) can be used at the OSI network layer, with a minimum set of procedures. Frame Relay, by virtue of having no network layer procedures is connection-oriented at layer two, by using the HDLC/LAPD/LAPB Set Asynchronous Balanced Mode (SABM). However, X.25 and well as Frame Relay have been supplanted by the Internet Protocol (IP) at the network layer, and the Asynchronous Transfer Mode (ATM) and or versions of Multi-Protocol Label Switching (MPLS) at layer two.",
+   "precision": 0.7143,
+   "recall": 0.8333,
+   "f1": 0.7692,
+   "within_cap": true,
+   "matched_salient": 5,
+   "matched_total": 7,
+   "total_salient": 6,
+   "summary_words": 142,
+   "source_words": 508,
+   "matched_ids": [
+    "u1",
+    "u2",
+    "u4",
+    "u5",
+    "u6",
+    "u8",
+    "u9"
+   ]
+  },
+  {
+   "context_sha256": "2271df8c8c1b2d712c122939c9c53f699509a751bc040f6c45e9660ceb9c2177",
+   "limit": 2,
+   "verified": true,
+   "summary": "Fire, police, health & welfare, recreation, public works, and housing & urban development were all combined under the new government. The Better Jacksonville Plan, promoted as a blueprint for Jacksonville's future and approved by Jacksonville voters in 2000, authorized a half-penny sales tax.",
+   "precision": 0.75,
+   "recall": 0.6,
+   "f1": 0.6667,
+   "within_cap": true,
+   "matched_salient": 3,
+   "matched_total": 4,
+   "total_salient": 5,
+   "summary_words": 43,
+   "source_words": 136,
+   "matched_ids": [
+    "u1",
+    "u3",
+    "u4",
+    "u8"
+   ]
+  },
+  {
+   "context_sha256": "6ceedf167e6d0db93383ee792e5c7e9aef725362d1eae0cb3ce70d741ffc043d",
+   "limit": 2,
+   "verified": true,
+   "summary": "Some forms of civil disobedience, such as illegal boycotts, refusals to pay taxes, draft dodging, distributed denial-of-service attacks, and sit-ins, make it more difficult for a system to function. In this way, they might be considered coercive.",
+   "precision": 0.6667,
+   "recall": 0.5,
+   "f1": 0.5714,
+   "within_cap": true,
+   "matched_salient": 2,
+   "matched_total": 3,
+   "total_salient": 4,
+   "summary_words": 37,
+   "source_words": 103,
+   "matched_ids": [
+    "u1",
+    "u2",
+    "u5"
+   ]
+  },
+  {
+   "context_sha256": "6740991a42bdf84c8cdf4e82a485806a299304b992b7b57dfa26d34e0d97ab8f",
+   "limit": 2,
+   "verified": true,
+   "summary": "Soon there was a store around the station and the store grew the town of Fresno Station, later called Fresno. Fresno became an incorporated city in 1885.",
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.6667,
+   "within_cap": true,
+   "matched_salient": 2,
+   "matched_total": 2,
+   "total_salient": 4,
+   "summary_words": 27,
+   "source_words": 82,
+   "matched_ids": [
+    "u2",
+    "u4"
+   ]
+  },
+  {
+   "context_sha256": "1d4e08e4500d4e7d4178927e436870a00d446eaa35f333647be4a3c5e47d153e",
+   "limit": 2,
+   "verified": true,
+   "summary": "Another of the Egyptian groups which employed violence in their struggle for Islamic order was al-Gama'a al-Islamiyya (Islamic Group). Ultimately the campaign to overthrow the government was unsuccessful, and the major jihadi group, Jamaa Islamiya (or al-Gama'a al-Islamiyya), renounced violence in 2003.",
+   "precision": 1.0,
+   "recall": 0.75,
+   "f1": 0.8571,
+   "within_cap": true,
+   "matched_salient": 3,
+   "matched_total": 3,
+   "total_salient": 4,
+   "summary_words": 42,
+   "source_words": 122,
+   "matched_ids": [
+    "u1",
+    "u3",
+    "u4"
+   ]
+  },
+  {
+   "context_sha256": "799035149f60a2a0f827c9467bd687e0d62791091aaa7c6f9e5381d13307bd29",
+   "limit": 1,
+   "verified": true,
+   "summary": "The target was first announced in August 2004, since then an additional 2.4m customers had subscribed to BSkyB's direct-to-home service.",
+   "precision": 0.5,
+   "recall": 0.25,
+   "f1": 0.3333,
+   "within_cap": true,
+   "matched_salient": 1,
+   "matched_total": 2,
+   "total_salient": 4,
+   "summary_words": 20,
+   "source_words": 87,
+   "matched_ids": [
+    "u4",
+    "u7"
+   ]
+  },
+  {
+   "context_sha256": "936d1474d94981a1e1610f5e29a490816e40c53f6d62829fb5d7ed61491d28b6",
+   "limit": 2,
+   "verified": true,
+   "summary": "The Cestida (\"belt animals\") are ribbon-shaped planktonic animals, with the mouth and aboral organ aligned in the middle of opposite edges of the ribbon. Velamen parallelum, which is typically less than 20 centimeters (0.66 ft) long, can move much faster in what has been described as a \"darting motion\".",
+   "precision": 0.6667,
+   "recall": 0.4,
+   "f1": 0.5,
+   "within_cap": true,
+   "matched_salient": 2,
+   "matched_total": 3,
+   "total_salient": 5,
+   "summary_words": 49,
+   "source_words": 133,
+   "matched_ids": [
+    "u1",
+    "u2",
+    "u7"
+   ]
+  }
+ ]
+}

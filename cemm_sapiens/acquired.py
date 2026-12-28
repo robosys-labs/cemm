@@ -553,6 +553,25 @@ class AcquiredLanguageMemory:
         self.transfer_keys=frozenset(key for key in active if independent(
             (r['source'],tuple(sorted(v.casefold() for v in r['anchors'])))
             for r in groups[key])>=2)
+        # Identifiability guard: with at least four episodes, roles whose
+        # observed filler sets are indistinguishable cannot license a
+        # unique permutation; demote such correspondences to rehearsal.
+        from .identifiability import role_signatures_identifiable
+        def _episodes(rows):
+            eps=[]
+            for row in rows:
+                ep={}
+                for claim in row.get('claims') or ():
+                    if isinstance(claim,dict):
+                        for role,value in claim.items():
+                            if role!='op' and role not in ep:
+                                ep[role]=str(value).casefold()
+                eps.append(ep)
+            return eps
+        self.transfer_keys=frozenset(
+            key for key in self.transfer_keys
+            if len(groups[key])<4
+            or role_signatures_identifiable(_episodes(groups[key]),min_episodes=4))
         executable=Language()
         executable.ignore.update(punctuation)
         for key in sorted(active):
