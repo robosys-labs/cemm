@@ -161,7 +161,13 @@ def _rows(k, goal, explicit_phase, signed, domains=None):
                 relation,row.subject,time=stamp,epistemic=FACT))
         return tuple(dict.fromkeys(values))
 
-    if op=='scalar' and len(args)==2:
+    if op=='polarity' and len(args)==2:
+        for r in k.frames.values():
+            if r.episode!=episode:continue
+            if _variable(args[0]) or args[0] in (None,'*') or args[0]==r.identity:
+                if _variable(args[1]) or args[1] in (None,'*') or args[1]==r.polarity:
+                    yield from match((r.identity,r.polarity),r)
+    elif op=='scalar' and len(args)==2:
         for ident,number in getattr(k,'scalars',{}).items():
             if ident in k.entities:
                 # The joined event supplies the evidence for the amount.
@@ -570,6 +576,117 @@ def _aggregate(operation, values):
     raise ValueError('unknown aggregation')
 
 
+def _soft_rows(kernel,goal,phase,signed):
+    out=[]
+    for row in _rows(kernel,goal,phase,signed,getattr(kernel,'identity_domains',None)):
+        out.append(row)
+        if len(out)>=kernel.beam*32:
+            break
+    return out
+
+
+def _join_rows(left,right):
+    return list(_join(left,right)) if left and right else []
+
+
+def _frame_label_probe(kernel,evar,port,token,phase,signed,pv='?flp'):
+    rules=getattr(kernel,'plural_rules',()) or ()
+    def _sing(t):
+        for suf,repl,m,excl in rules:
+            if len(t)>=m and t.endswith(suf) and not any(t.endswith(x) for x in excl):
+                return t[:-len(suf)]+repl
+        return t
+    probe=_soft_rows(kernel,('frame_role',evar,port,pv),phase,signed)
+    want=_sing(str(token).casefold())
+    keep=[]
+    for row in probe:
+        ident=row.bindings.get(pv)
+        ent=kernel.entities.get(str(ident)) if ident else None
+        if ent is None:continue
+        if any(_sing(tok.casefold())==want for alias in ent.aliases for tok in str(alias).split()):
+            keep.append(row)
+    return keep
+
+
+def _eval_frontier_soft(kernel,term,rows,phase,signed):
+    """Evaluate one frame-namespace soft term three-valued on surviving rows.
+
+    'satisfied' joins and narrows rows; 'unknown' (no evidence anywhere for
+    the queried predicate/phase/port) and 'violated' (evidence exists but is
+    incompatible with every surviving row) both keep rows for ranking, with
+    violated ranking below unknown by consumers.
+    """
+    kind=term[1]
+    if kind in ('frame_op','frame_phase'):
+        evar,csv=term[2],str(term[3])
+        goal_name='frame' if kind=='frame_op' else 'phase'
+        probe=[]
+        for name in csv.split(','):
+            if name:
+                probe.extend(_soft_rows(kernel,(goal_name,evar,name),phase,signed))
+        if not probe:return rows,'unknown'
+        joined=_join_rows(rows,probe)
+        if not joined:return rows,'violated'
+        return joined,'satisfied'
+    if kind=='frame_role':
+        evar,port,val=term[2],term[3],term[4]
+        group=_soft_rows(kernel,('frame_role',evar,port,val),phase,signed)
+        if not group:
+            probe=_soft_rows(kernel,('frame_role',evar,port,'?softprobe_cov'),phase,signed)
+            status='unknown'
+            if probe and _join_rows(rows,probe):status='violated'
+            return rows,status
+        joined=_join_rows(rows,group)
+        if not joined:return rows,'violated'
+        return joined,'satisfied'
+    if kind=='frame_label':
+        evar,port,token=term[2],term[3],term[4]
+        probe=_frame_label_probe(kernel,evar,port,token,phase,signed)
+        if not probe:
+            group=_soft_rows(kernel,('frame_role',evar,port,'?softprobe_cov'),phase,signed)
+            status='unknown'
+            if group and _join_rows(rows,group):status='violated'
+            return rows,status
+        joined=_join_rows(rows,probe)
+        if not joined:return rows,'violated'
+        return joined,'satisfied'
+    raise ValueError('not a frontier soft kind: '+str(kind))
+
+
+def coverage_by_value(kernel,soft_terms,row):
+    """Exact three-valued soft coverage for one specific surviving result row.
+
+    frame_op/frame_phase are probed with the variable event var and joined
+    against the row, so a known-but-different operator/phase on this row's
+    frame is 'violated' (never flattened to 'unknown' by concrete probing).
+    frame_role/frame_label substitute the row's concrete frame id.
+    """
+    b=dict(row.bindings)
+    single=_Row(dict(b),{},{},tuple(getattr(row,'evidence',()) or ()))
+    out=[]
+    for term in soft_terms:
+        if term[1] in ('frame_op','frame_phase'):
+            bound=tuple(term)
+        else:
+            bound=tuple(b[x] if (i>=2 and isinstance(x,str) and x.startswith('?')
+                                 and x in b) else x
+                        for i,x in enumerate(term))
+        eff_phase={t[2] for t in soft_terms if len(t)>2 and isinstance(t[2],str)}
+        eff_phase.update(v for v in b.values() if isinstance(v,str))
+        eff_phase.update(k for k in b if isinstance(k,str))
+        _,status=_eval_frontier_soft(kernel,bound,[single],eff_phase,set())
+        out.append((term,status))
+    return tuple(out)
+
+
+def obligations_covered(coverage,required_terms):
+    """True iff required_terms is non-empty and every required term is satisfied."""
+    req=tuple(required_terms)
+    if not req:return False
+    cov={t:s for t,s in (coverage or ())}
+    return all(cov.get(t)=='satisfied' for t in req)
+
+
 def execute(kernel,plan,partial=False):
     """All joins operate on a single episode. Incompatible readings never coalesce.
 
@@ -602,9 +719,11 @@ def execute(kernel,plan,partial=False):
     for _term in getattr(plan,'soft',()):
         if (not isinstance(_term,(tuple,list))
                 or _term[0]!='soft'
-                or (_term[1] in ('role','state','label_role') and len(_term)!=5)
-                or (_term[1] in ('op','scalar') and len(_term)!=4)
-                or _term[1] not in ('role','state','label_role','op','scalar')
+                or (_term[1] in ('role','state','label_role',
+                                 'frame_role','frame_label') and len(_term)!=5)
+                or (_term[1] in ('op','scalar','frame_op','frame_phase') and len(_term)!=4)
+                or _term[1] not in ('role','state','label_role','op','scalar',
+                                    'frame_role','frame_label','frame_op','frame_phase')
                 or any(isinstance(x,(tuple,list,dict,set)) for x in _term)):
             return ()
     if partial:
@@ -655,6 +774,13 @@ def execute(kernel,plan,partial=False):
     if partial and getattr(plan,'soft',()):
         _cov=[]
         for _soft_index,_term in enumerate(plan.soft):
+            if _term[1] in ('frame_op','frame_phase','frame_role','frame_label'):
+                _res,_status=_eval_frontier_soft(kernel,_term,rows,phase,signed)
+                _cov.append((_term,_status))
+                if _status=='satisfied':
+                    rows=_res
+                    if not rows:return ()
+                continue
             if _term[1] in ('op','scalar'):
                 # Structural/scalar demotion: ('soft','op',evar,ops_csv)
                 # accepts any declared-equivalent operator present in
