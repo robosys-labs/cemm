@@ -273,11 +273,14 @@ def relative_clauses(scene,row):
         right=row[defining+1:comma]
         candidates=[]
         for i,t in enumerate(right):
-            if not (t.known or t.inflected) or t.has('aux','cop'):
+            if not (t.known or t.inflected) or t.has('aux','cop','modal'):
                 continue
             if i and right[i-1].has('drop','definite','indefinite','attribute','color'):
                 continue
             if scene.lex.noun(t) and not t.has('verb_like','predicates','introduce','motion'):
+                continue
+            if t.has('number','quantifier') and not t.has(
+                    'verb_like','predicates','motion','travel','action'):
                 continue
             candidates.append(i)
         if left and len(candidates)>=2:

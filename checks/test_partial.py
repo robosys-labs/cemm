@@ -627,12 +627,13 @@ class SoftPlans(TestCase):
         # clause, not the relative predicate token.
         from cemm_sapiens import Sapiens
         m = Sapiens().read(
-            'The man who stole the horse will buy a saddle.')
+            '"The money for which this milk will be sold will buy '
+            'at least three hundred eggs."')
         buys = [c for c in m.current.claims if c.op == 'buy']
         self.assertTrue(buys)
         v = m.current
         self.assertTrue(any(
-            v.labels.get(dict(c.roles).get('actor'), '') == 'man'
+            v.labels.get(dict(c.roles).get('actor'), '') == 'money'
             for c in buys))
 
     def test_degradable_surface_boundaries(self):
