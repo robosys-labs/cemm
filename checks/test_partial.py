@@ -599,6 +599,27 @@ class SoftPlans(TestCase):
         self.assertEqual(
             m.decide('What did the fox long to possess?').value, 'flesh')
 
+    def test_think_frame_plan_has_no_duplicate_item_port(self):
+        # An attitude frame's overt item is its embedded content,
+        # not an entity filler: the intended-frame plan must not
+        # bind the item port to both the overt embedded subject
+        # and the answer.
+        from cemm_sapiens import Sapiens
+        from cemm_sapiens.questions import Compiler
+        m = Sapiens().read(
+            'A Maid was carrying her pail of milk to the '
+            'farm-house, when she fell a-musing. "The money for '
+            'which this milk will be sold will buy at least three '
+            'hundred eggs."')
+        plans = list(Compiler(m.current).compile(
+            'What did the maid think the money from the milk '
+            'would buy?'))
+        for r in plans:
+            items = [t[3] for t in r.plan.constraints
+                     if len(t) == 4 and t[0] == 'frame_role'
+                     and t[2] == 'item']
+            self.assertLessEqual(len(items), 1, r.plan.constraints)
+
     def test_degradable_surface_boundaries(self):
         from cemm_sapiens import Sapiens
         from cemm_sapiens.questions import Compiler

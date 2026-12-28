@@ -2223,6 +2223,14 @@ class Compiler:
                 slot='actor' if request=='person' else 'item' if request=='object' else ''
                 terms=[('frame','?plan',op),('phase','?plan',phase)]
                 for role,value in roles.items():
+                    # An attitude frame's overt item is its embedded
+                    # subject/content, not an entity filler: binding
+                    # it to the answer port would duplicate the port
+                    # (overt entity plus ?answer) and empty the join.
+                    if (role==slot and language.lexicon.word(op).has(
+                            'attitude','belief','report','communication',
+                            'goal','objective')):
+                        continue
                     ids=self.ids(str(value))
                     if not ids:continue
                     terms.append(('frame_role','?plan',role,ids[0]))
