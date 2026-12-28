@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "8089d5c7df406f411436e767b66a09a98ed3ebf3fd49ac624adc9ad84f1159ab",
+ "aggregate_sha256": "bdd6a3fdeff3b447e0fb8317b6bb3347a7d2797b2896c0bae0e5dff12dbabb15",
  "file_count": 70,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -19,16 +19,16 @@
   "constraints.py": "8430a67cf36a29e0153b3fb71d89c62fafbda0943fcf59c10368080d50c2f1af",
   "construction.py": "988cd847c94cf52e6cee75e632195a201b6226af4c38fb9d3d4a7e4e980795eb",
   "continuity.py": "db9b21fa262275535d3abcbbab78742edea60d22c379d76be0b1042f7bf2264b",
-  "decision.py": "119a11511e8ae9f4a1ae6029d7f36b1b7c2c37cb619d22f88c313533354b1684",
+  "decision.py": "2169a343641425369ff789ac9c4c1d9f0c2c0d63b45c01282a62cc5baaf2d41d",
   "dependencies.py": "e1a49fdb86c0e6fed5eacbc6acd0f44e896a32c7f9db8249ade1ff674b0b7066",
   "discourse.py": "0f24025a65f1a5ce80461c7e3fca03a1825b303e5b6279662cd7e6ca4d105f05",
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "3e8cb5b535e982912f41abc1cacea2784c716b32314b7ebc822148ed1247d8a7",
+  "facade.py": "f0d54f66ed55d497d8a4f553a452621b930368d57de010efb71f66b52e4d55d1",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
-  "frontier.py": "2e419d32d3d3bda12600855e2409675a000a0722e51ea59184f482500acf2d5b",
+  "frontier.py": "b8a62dd1813988772a27219b326f9a2208fc1d066dcb541e88c671cb80016d93",
   "grounding.py": "6a94674c261f84673078d0735cfb386e1bde4e5082f18775e6486e90986d8378",
   "identifiability.py": "aeb54e5fb341dba5dbb865d26472a7e9023e00662f5ecbcb2885d8f9d0d2f95b",
   "incidence.py": "6351d954aae11f3541a9ad99d3361ee0eed4f2090c22e2c12954990b38883ffc",
@@ -42,7 +42,7 @@
   "learning_gate.py": "f6123ff3cd0623fc7d2acb34d6bccab2848ab3314d92360fbd56260c7eff4708",
   "lexical_space.py": "107a1443310bddeef470f96050f3ff2d0e4ca0502c07c80c92e3a86589ae6951",
   "linkage.py": "7225128443f31b0a1d9bbf16c7265e6fde7d74bfad5717301e33e265aa62e5e9",
-  "logic.py": "999597f8f7cbbbef7d767817915635603f4007057c53e61cd997c20c83c53547",
+  "logic.py": "4950352926ce761eee75a3edcd9998ded2c4b182e93f3b29e5eee116dd1d6770",
   "meaning.py": "01921350283286db7447dd1c00ef35efc816f8f703a2151ba8c1dd504d4f40d7",
   "memory_log.py": "91eb31f1351d4b74f7a5a8770a8c3dae6da6988dd147af5dcc9d92aaca120d67",
   "migration.py": "884df9043cf21c404c81d22c5f1ae6a0ce178baaa606f535894aafa85a741249",
@@ -74,5 +74,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 1 per-row three-valued soft execution: logic.execute(partial=True) prepares each soft term once (external-key indexed probe, no beam*32 silent truncation, explicit incomplete on max_assignments exhaustion) and evaluates every surviving hard row independently so satisfied rows expand and unknown/violated rows are retained with local-domain coverage; per-value coverage comes from the best explanation row under (violated, -satisfied, unknown); coverage_by_value uses the same evaluator; frontier.py consumes row.coverage instead of recomputing, and strict decide() falls through uncertified frontier hypotheses to legacy certification while graded comprehend() keeps honest hypothesis values. Whole-phrase multi-token label matching with taught plural rules only (custom-language test). Gate: checks 321 + tests 283 + acceptance 58 OK. Panels unchanged vs pre-Step-1 HEAD: sealed 40/40, blind 40/40, fables 17 pass/13 miss/0 wrong (one diagnostic status unknown->unresolved), fresh 50/50 and 39/39 identical, neutral 158 pass/0 wrong/30 miss identical. SQuAD-dev graded F1 0.1889 with U5 guard and frozen lexical language (structural 0.1074), unchanged vs M5; funnel stages and role accuracy 123/123 unchanged; MC160 11/240, prose dev answerable 0.1875, holdout answerable 0.1062, foil supported 0. Locked holdout not run (dev gate 0.62 not met)."
+ "note": "Step 2: compile questions to native multi-operator frontier QueryPlans from Compiler Requests (hard polarity/scope/exact answer slot/compute/state/content/causal topologies; soft op/frame_op with curriculum equivalences and soft role/participant/frame_role/state/scalar non-answer terms; namespace-safe binders; select, aggregation, answer_shape, polar/negate/ordinal preserved; ambiguous candidate spans branch per retained referent; separate shade/attribute/quantity descriptor soft terms; soft participant and soft mention-filler expansion in partial logic; strict frontier decide never returns hypothesis values and reports term_coverage). Gate checks 336/tests 283/acceptance 58 OK; chat 12 OK; sealed/blind/fables/fresh1/fresh2/neutral 0 row diffs vs Step 1. U5-guard dev measurements (gate 0.62 NOT met, holdout not run): SQuAD-dev graded fallback EM 0.0733 F1 0.1855 (Step 1 F1 0.1889), structural EM 0.0567 F1 0.1013 (Step 1 F1 0.1074), MC160 15/240 vs 11/240, prose_dev overall 21.67% (same), prose_holdout_v1 answerable 21/160 vs 17/160 and overall 18.0% vs 14.5%, foil_supported 0."
 }

@@ -1,0 +1,878 @@
+{
+ "summary": {
+  "n": 60,
+  "crashes": 0,
+  "answerable_pass": 0.1875,
+  "answerable_count": "9/48",
+  "overall_pass": 0.2167,
+  "foil_pass": 0.3333,
+  "foil_supported": 0,
+  "skills": {
+   "cause": 0.0,
+   "foil": 0.3333,
+   "literal": 0.25,
+   "reference": 0.5,
+   "state": 0.0
+  },
+  "status_counts": {
+   "hypothesis": 36,
+   "unresolved": 20,
+   "unknown": 4
+  }
+ },
+ "rows": [
+  {
+   "question": "What did Lena place on the porch in a basket?",
+   "value": "tomatoes",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "How had the pots changed by the next morning?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did Lena collect the fallen tomatoes the next morning?",
+   "value": "next filled pot",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.4,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who was the older woman who visited her son and later found the basket?",
+   "value": "Lena",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What did Mrs. Alvarez cook for her son during her visit?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": true,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "What was Tom\u00e1s's library book about?",
+   "value": "Nico",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "What happened to the overdue fine when Ms. Reed received the book back?",
+   "value": "Nico",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why was the fine removed?",
+   "value": "Ms Reed explained delay",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who accidentally packed the book in a backpack for show-and-tell day?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What did Ms. Reed write on the return slip?",
+   "value": "delay",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "Where did Priya feed the ducks every Saturday?",
+   "value": "Willow Pond",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "How did Priya's duck feeding change the following week?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did Ellis stop Priya?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who pointed to the sign listing safe food?",
+   "value": "oats",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What color were Priya's boots at Willow Pond?",
+   "value": "ducks",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "Where was Daniel's bicycle shop?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "Where was the customer's phone when Sofia heard it ringing at the bus stop?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did Sofia drive back to the shop?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who noticed the missing phone an hour later?",
+   "value": "Daniel",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What color was Sofia's daughter's bicycle?",
+   "value": "one Sofia",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "What color were Grandma Rose's knitted scarves?",
+   "value": "Grandma Rose",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "How could teachers tell Leo and Max apart after Ana sewed the symbols?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did Ana sew a star and a moon on the scarves?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who pointed at the moon and said Leo had forgotten his homework?",
+   "value": "Grandma Rose",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "Which school subject was Leo's forgotten homework for?",
+   "value": "Leo",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "What materials did Maya plan to use for the model volcano?",
+   "value": "clay",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "to",
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.2857142857142857,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "How had the clay changed by the night before the fair?",
+   "value": "volcano",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did Maya make a poster instead of a model?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who suggested making a poster with photographs?",
+   "value": "June",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What color was Maya's ribbon for clearest explanations?",
+   "value": "red vinegar and food",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "What did Ben and Rosa promise Ben's father not to use?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "What happened to the rope ladder in September?",
+   "value": "ladder",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.33333333333333337,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did they tie the planks with thick rope instead of nails?",
+   "value": "ben and cousin rosa promised",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "possessor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.13333333333333333,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who replaced the worn rope and tested each board?",
+   "value": "uncle",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "How many planks did Ben and Rosa use to build the treehouse?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": true,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "What flavor birthday cake did Harper order for Sam?",
+   "value": "chocolate",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "How did the second cake differ from the first?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did the baker write Pam instead of Sam?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who photographed the mislabeled cake for the team chat?",
+   "value": "Sam",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What did Harper's colleagues sing after laughing at the cake?",
+   "value": "chocolate",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "What did Grace agree to do while the Patel family traveled?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "How did Grace's access to the house change on Wednesday evening?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did Grace call Mr. Patel on Wednesday?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who held a duplicate key across the street?",
+   "value": "Anita",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "location"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What flavor were the sweets the Patels brought back?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": true,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "Where did Zoe leave her new gloves?",
+   "value": "kitchen counter",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "Where were the gloves when Marcus drove to school at lunch?",
+   "value": "school",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why couldn't Marcus hand the gloves to Zoe at home that morning?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who found the gloves when he poured his coffee?",
+   "value": "Marcus",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What color were Zoe's new gloves?",
+   "value": "Teachers",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "Where did Tom keep bees?",
+   "value": "wooden hives",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.3636363636363636,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "Where were the hives by Monday after the following weekend?",
+   "value": "cottage garden",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did Ingrid ask Tom to move the hives?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who helped Tom carry each hive at dusk?",
+   "value": "Ingrid",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What was Ingrid's grandson's name?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": true,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  },
+  {
+   "question": "What color was Clara's umbrella that she lent to Dev?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "literal",
+   "has_gold": true
+  },
+  {
+   "question": "How did Dev's journey change from what he had promised?",
+   "value": "office window",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor",
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "state",
+   "has_gold": true
+  },
+  {
+   "question": "Why did Clara borrow a colleague's coat to walk home?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "cause",
+   "has_gold": true
+  },
+  {
+   "question": "Who promised to return the umbrella to Clara's desk the next morning?",
+   "value": "Coworker and Dev",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "purpose",
+    "to",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "skill": "reference",
+   "has_gold": true
+  },
+  {
+   "question": "What hot drink did Dev buy for Clara?",
+   "value": "hot She Laughed As He Returned It Desk",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "skill": "foil",
+   "has_gold": false
+  }
+ ]
+}

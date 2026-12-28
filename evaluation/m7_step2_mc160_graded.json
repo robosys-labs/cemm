@@ -1,0 +1,3182 @@
+{
+ "summary": {
+  "suite": "mc160",
+  "channel": "graded",
+  "n": 240,
+  "pass_rate": 0.0625,
+  "pass_count": 15,
+  "read_crashes": 0,
+  "guard": "forbid_u5_weights",
+  "language_path": "C:\\Users\\Son\\AppData\\Local\\Temp\\opencode\\lexical_language_v1.json",
+  "config_path": null,
+  "seconds": 87.4
+ },
+ "rows": [
+  {
+   "question": "How long was it before Todd made it to the rock?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.0"
+  },
+  {
+   "question": "What did Todd have to do so his dad would watch him every day?",
+   "value": "Lake Keet",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "purpose",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.0"
+  },
+  {
+   "question": "What was Todd's favorite part of Lake Keet?",
+   "value": "rock",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "owner"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "story": "mc160.test.0"
+  },
+  {
+   "question": "How did Todd's dad celebrate Todd's hard work?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.0"
+  },
+  {
+   "question": "What scared Mortamer?",
+   "value": "Big",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.1"
+  },
+  {
+   "question": "What was Mortamer doing when the sky turned black?",
+   "value": "Sky",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.1"
+  },
+  {
+   "question": "What happened to Mortamer's house?",
+   "value": "wind",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.2222222222222222,
+   "story": "mc160.test.1"
+  },
+  {
+   "question": "What kind of animal was Mortamer?",
+   "value": "tree monkey who lived",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.4,
+   "story": "mc160.test.1"
+  },
+  {
+   "question": "Why did the airport finally let Jackson come?",
+   "value": "identity",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.2"
+  },
+  {
+   "question": "Where does Hannah Harvey live?",
+   "value": "new York",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.2"
+  },
+  {
+   "question": "What is the name of Hannah's dog?",
+   "value": "home",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.2"
+  },
+  {
+   "question": "Why were Hannah's parents acting different when she got home from school?",
+   "value": "from",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.2"
+  },
+  {
+   "question": "Which friend had a puppy?",
+   "value": "Joe",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.3"
+  },
+  {
+   "question": "What was the little boy's name who the story was about?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.3"
+  },
+  {
+   "question": "What was Jon's surprise from his dad the next day?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.3"
+  },
+  {
+   "question": "Why did Jon go to the park?",
+   "value": "to",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5,
+   "story": "mc160.test.3"
+  },
+  {
+   "question": "What all did Sue and Jason buy for the new puppy?",
+   "value": "puppy",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.18181818181818182,
+   "story": "mc160.test.4"
+  },
+  {
+   "question": "What did Sue and Jason name their new puppy?",
+   "value": "snuggled",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.4"
+  },
+  {
+   "question": "How did their neighbor get the puppy?",
+   "value": "new",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.4"
+  },
+  {
+   "question": "What did the kids do to try to find their puppy?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.4"
+  },
+  {
+   "question": "What did the puppy use for a bed?",
+   "value": "true",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.5"
+  },
+  {
+   "question": "How did Chad and the puppy get home?",
+   "value": "tired",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.5"
+  },
+  {
+   "question": "Where did the puppy play fetch?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.5"
+  },
+  {
+   "question": "Where did Chad find the bowls to feed and water the dog?",
+   "value": "ball",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.5"
+  },
+  {
+   "question": "What was different about the ice cream truck Lucy saw at the park?",
+   "value": "newlineit",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.6"
+  },
+  {
+   "question": "Why couldn't Lucy buy ice cream?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.6"
+  },
+  {
+   "question": "What made Lucy sad?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.6"
+  },
+  {
+   "question": "What did Lucy's mom bring home for everyone?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.6"
+  },
+  {
+   "question": "What time did they pick up Jim?",
+   "value": "11",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.7"
+  },
+  {
+   "question": "What was Paul's favorite thing?",
+   "value": "same Hank",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.7"
+  },
+  {
+   "question": "What was Paul's favorite ride?",
+   "value": "same Hank",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.7"
+  },
+  {
+   "question": "Who was Paul's mother?",
+   "value": "Paul",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.7"
+  },
+  {
+   "question": "How did the girl hurt her knee?",
+   "value": "girl",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.8"
+  },
+  {
+   "question": "Why did the little girl smile?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.8"
+  },
+  {
+   "question": "Why didn't the little old lady say hello to anyone when she going to the store?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.8"
+  },
+  {
+   "question": "What did the old lady whisper to the girl's knee?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.8"
+  },
+  {
+   "question": "Why did Matthew smile?",
+   "value": "at",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.9"
+  },
+  {
+   "question": "What is the name of the boy in the story?",
+   "value": "Bo",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "possessor",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.9"
+  },
+  {
+   "question": "What did Matthew throw?",
+   "value": "ball",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.9"
+  },
+  {
+   "question": "Who told the kids to come inside for dinner?",
+   "value": "Emily",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.9"
+  },
+  {
+   "question": "How does the family deal with Dillon's odd food liking?",
+   "value": "old",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "instrument"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.10"
+  },
+  {
+   "question": "What kind of food does Dillon like to eat that he shouldn't?",
+   "value": "smell",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.10"
+  },
+  {
+   "question": "What kinds of food does Dillon get into that he shouldn't?",
+   "value": "Cute Black Kitty Named Dillon",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "possessor",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.10"
+  },
+  {
+   "question": "What color cat is Dillon?",
+   "value": "old",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.10"
+  },
+  {
+   "question": "What does Kacey do and what bad thing happens because of it?",
+   "value": "princess living",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.11"
+  },
+  {
+   "question": "How many brothers does Kacey have?",
+   "value": "princess living",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.11"
+  },
+  {
+   "question": "What does the monster say he'll do if he does not get the jewels?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.11"
+  },
+  {
+   "question": "Why does Kacey attack the monster?",
+   "value": "behind",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.11"
+  },
+  {
+   "question": "How many friends did Susan call to invite to her party?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.12"
+  },
+  {
+   "question": "Why was Susan sad?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.12"
+  },
+  {
+   "question": "Why did Susan send out thank you cards to her friends?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.12"
+  },
+  {
+   "question": "Why did Susan want to throw a party?",
+   "value": "attribute",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.12"
+  },
+  {
+   "question": "what was Sammy barking at?",
+   "value": "interested",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.13"
+  },
+  {
+   "question": "what did Tommy and Sammy do for the day?",
+   "value": "pole and worms and little",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.13"
+  },
+  {
+   "question": "What was the first thing Tommy did in the morning?",
+   "value": "sun and shining",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.13"
+  },
+  {
+   "question": "What is Tommy's dogs name?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.13"
+  },
+  {
+   "question": "What do the children and chipmunk do for 90 days?",
+   "value": "90",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.14"
+  },
+  {
+   "question": "What does the chipmunk eat?",
+   "value": "summer",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.14"
+  },
+  {
+   "question": "Who gathers pine cones?",
+   "value": "chipmunk",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.14"
+  },
+  {
+   "question": "What does the chipmunk use to roll the pine cones?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.14"
+  },
+  {
+   "question": "What happened to the boy?",
+   "value": "worker",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.15"
+  },
+  {
+   "question": "Why did the boy pick an instrument?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.15"
+  },
+  {
+   "question": "Why did the boy not want to play the guitar?",
+   "value": "boy and trying",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.15"
+  },
+  {
+   "question": "Who talked the Mom into letting the boy get the drums?",
+   "value": "boy",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.15"
+  },
+  {
+   "question": "What are Abby and Emma doing outside at the beginning?",
+   "value": "sister",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.16"
+  },
+  {
+   "question": "How many flowers does Emma have?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.16"
+  },
+  {
+   "question": "What is the pail that the girls use to get the mud?",
+   "value": "four flowers sure she",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "purpose",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.16"
+  },
+  {
+   "question": "Who's birthday is it in the story?",
+   "value": "house",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.16"
+  },
+  {
+   "question": "What color are our plates?",
+   "value": "blue",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.17"
+  },
+  {
+   "question": "Which food was not eaten at dinner?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.17"
+  },
+  {
+   "question": "In which way did I not help my mother?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.17"
+  },
+  {
+   "question": "How many words can Mary spell?",
+   "value": "10",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.17"
+  },
+  {
+   "question": "What did the town leader ask the dad to do?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.18"
+  },
+  {
+   "question": "What does the dad do for work?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.18"
+  },
+  {
+   "question": "What happened to the town?",
+   "value": "day",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "relation",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.18"
+  },
+  {
+   "question": "How many children does the family have?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.18"
+  },
+  {
+   "question": "What was the color of the toy car?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.19"
+  },
+  {
+   "question": "Where did the boys meet, and what did they play with?",
+   "value": "Toy Store",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.33333333333333337,
+   "story": "mc160.test.19"
+  },
+  {
+   "question": "What was the color of the toy truck?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.19"
+  },
+  {
+   "question": "What did the boys build and what did they call it?",
+   "value": "tree house",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5714285714285715,
+   "story": "mc160.test.19"
+  },
+  {
+   "question": "Who did the boy ask to help him with his choice?",
+   "value": "mom",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.20"
+  },
+  {
+   "question": "What did the boy have for lunch before the story?",
+   "value": "They",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.20"
+  },
+  {
+   "question": "Which food did the boy not find in the fridge?",
+   "value": "tired",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location",
+    "relation"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.20"
+  },
+  {
+   "question": "What did the boy end up picking to eat?",
+   "value": "eating cookies",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.20"
+  },
+  {
+   "question": "Why did Phoebe start to cry after she spoke to the police?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.21"
+  },
+  {
+   "question": "Who was the first phone call that Phoebe made to after she found that her house had been broken into?",
+   "value": "house",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.21"
+  },
+  {
+   "question": "What did Mary tell Phoebe to do?",
+   "value": "Change Front Door Lock Right Away",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.3333333333333333,
+   "story": "mc160.test.21"
+  },
+  {
+   "question": "What was missing from Phoebe's living room?",
+   "value": "stereo and television set",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "relation",
+    "origin"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 1.0,
+   "story": "mc160.test.21"
+  },
+  {
+   "question": "Who are Jim and Linda?",
+   "value": "old Jim and Linda",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.22"
+  },
+  {
+   "question": "How many dogs and cats do we have?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.22"
+  },
+  {
+   "question": "What did Jim and Linda do when they dropped Reggie off?",
+   "value": "other 3 dogs",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.22"
+  },
+  {
+   "question": "What is the name of Jim and Linda's dog?",
+   "value": "i",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.22"
+  },
+  {
+   "question": "This is a story of a girl and what kind of animal?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.23"
+  },
+  {
+   "question": "The girl and her dog went walking into what?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.23"
+  },
+  {
+   "question": "What kind of animal did the girl and dog meet, and what did the animal do?",
+   "value": "girl's dog",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "possessor",
+    "item",
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.23"
+  },
+  {
+   "question": "What was it like in the woods, and what did the girl feel like?",
+   "value": "girl",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.23"
+  },
+  {
+   "question": "Who did Jimmy please first by playing the piano loud?",
+   "value": "Jimmy",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.24"
+  },
+  {
+   "question": "Who did Jimmy please last when he played the piano in the middle volume?",
+   "value": "Jimmy",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.2857142857142857,
+   "story": "mc160.test.24"
+  },
+  {
+   "question": "What was the second instrument that Jimmy tried to play?",
+   "value": "music",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.24"
+  },
+  {
+   "question": "What was the instrument that Jimmy played first?",
+   "value": "piano",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.24"
+  },
+  {
+   "question": "What month was it when the cat arrived?",
+   "value": "April",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.25"
+  },
+  {
+   "question": "Why did the kids go to the garage?",
+   "value": "visit",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.25"
+  },
+  {
+   "question": "What happened to the mother cat?",
+   "value": "April",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.25"
+  },
+  {
+   "question": "What did they name the mother cat?",
+   "value": "Cat Socks",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "story": "mc160.test.25"
+  },
+  {
+   "question": "Who had to let Shelly get a new puppy?",
+   "value": "mommy and daddy",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.8571428571428571,
+   "story": "mc160.test.26"
+  },
+  {
+   "question": "How did Shelly find the right puppy?",
+   "value": "new",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.26"
+  },
+  {
+   "question": "Who took Shelly to the dog pound to get her new puppy?",
+   "value": "newlineher mommy",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "relation",
+    "to",
+    "purpose"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5,
+   "story": "mc160.test.26"
+  },
+  {
+   "question": "What did Shelly name her new puppy?",
+   "value": "new friend",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.26"
+  },
+  {
+   "question": "How old was Josh turning?",
+   "value": "time",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.27"
+  },
+  {
+   "question": "What food did Josh and his mom get at the store?",
+   "value": "suits",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.27"
+  },
+  {
+   "question": "Who was the first person to get to the party?",
+   "value": "suits",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.27"
+  },
+  {
+   "question": "Why was there a pool party?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.27"
+  },
+  {
+   "question": "What animal couldn't Katie wait to see?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.28"
+  },
+  {
+   "question": "When were Jenny and Katie going to the circus?",
+   "value": "lions",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.28"
+  },
+  {
+   "question": "Who is taking Jenny and Katie to the circus?",
+   "value": "see",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.28"
+  },
+  {
+   "question": "Why couldn't Katie and Jenny sleep?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.28"
+  },
+  {
+   "question": "Where did Lily eat dinner?",
+   "value": "tree",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.29"
+  },
+  {
+   "question": "What games did Molly and Lily play?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.29"
+  },
+  {
+   "question": "What was Lily?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.29"
+  },
+  {
+   "question": "What was the name of Lily's friend?",
+   "value": "Lily",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.29"
+  },
+  {
+   "question": "How does John get home from school?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.30"
+  },
+  {
+   "question": "What grade is John in?",
+   "value": "girl",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.30"
+  },
+  {
+   "question": "Why did the other kids stop throwing snowballs at John?",
+   "value": "containment",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "item",
+    "actor_attribute",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.30"
+  },
+  {
+   "question": "How did John get better at math?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.30"
+  },
+  {
+   "question": "Where was Ashley going? Who was she going to meet?",
+   "value": "newline",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.31"
+  },
+  {
+   "question": "What happened when Ethan saw Ashley?",
+   "value": "i",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.31"
+  },
+  {
+   "question": "What is the name of the little girl?",
+   "value": "Ashley",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "possessor"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.31"
+  },
+  {
+   "question": "Did Ashley and Ethan catch any fish? If so how many?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.31"
+  },
+  {
+   "question": "What color was Jim?",
+   "value": "blue",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.32"
+  },
+  {
+   "question": "What was Bob's son's name?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.32"
+  },
+  {
+   "question": "Who did Frank apologize to?",
+   "value": "Bob's Wife",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.32"
+  },
+  {
+   "question": "What was John's dog's name?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.32"
+  },
+  {
+   "question": "What type of animal did Emily and Evelyn visit first at the zoo?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.33"
+  },
+  {
+   "question": "Who enjoyed feeding crackers to the giraffes?",
+   "value": "emily and evelyn",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5,
+   "story": "mc160.test.33"
+  },
+  {
+   "question": "What did Emily feed to the birds?",
+   "value": "giraffes",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor",
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.33"
+  },
+  {
+   "question": "What type of ice cream did Evelyn eat?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.33"
+  },
+  {
+   "question": "What is Tom's favorite part of school?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.34"
+  },
+  {
+   "question": "What did Tom brush when he woke up?",
+   "value": "pencil",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.34"
+  },
+  {
+   "question": "Who did Tom ask for a pencil?",
+   "value": "Bethany",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.5,
+   "story": "mc160.test.34"
+  },
+  {
+   "question": "Who is Tom's best friend?",
+   "value": "Jim",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.34"
+  },
+  {
+   "question": "When did Joe's mom take him to the mall?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.35"
+  },
+  {
+   "question": "What did Joe want his mom to give him?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.35"
+  },
+  {
+   "question": "Why did Joe become sad?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.35"
+  },
+  {
+   "question": "How many of the toy Joe wanted was at the store?",
+   "value": "go to mall right away to get toy there was only one left in store",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.125,
+   "story": "mc160.test.35"
+  },
+  {
+   "question": "Did June have a book in her backpack?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.36"
+  },
+  {
+   "question": "Why was June giggling?",
+   "value": "play",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.36"
+  },
+  {
+   "question": "Were Mary and June friends?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.36"
+  },
+  {
+   "question": "Why did Mary think the rain was mean?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.36"
+  },
+  {
+   "question": "Jimmy wasn't playing hide and seek with which of his friends?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.37"
+  },
+  {
+   "question": "Jimmy likes all of the following desserts except.",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.37"
+  },
+  {
+   "question": "What did Jimmy really want to do the most?",
+   "value": "play hide",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.37"
+  },
+  {
+   "question": "What meal did Jimmy not eat?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.37"
+  },
+  {
+   "question": "What does Spike like to roll in?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.38"
+  },
+  {
+   "question": "When do Oliver and Spike watch the rain through the window?",
+   "value": "rain window",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.38"
+  },
+  {
+   "question": "What do Oliver and Spike chase in the backyard?",
+   "value": "bugs",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.38"
+  },
+  {
+   "question": "What color is Spike's nose?",
+   "value": "pink",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.38"
+  },
+  {
+   "question": "What was the dog's name?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.39"
+  },
+  {
+   "question": "Why did Julia not get her allowance?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.39"
+  },
+  {
+   "question": "What was Julia's big chore in the story?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.39"
+  },
+  {
+   "question": "Why did Julia want her allowance?",
+   "value": null,
+   "status": "unknown",
+   "route": "native",
+   "missing": [
+    "no native frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.39"
+  },
+  {
+   "question": "What does Ellie like to eat?",
+   "value": "newlineellie",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.40"
+  },
+  {
+   "question": "Why was Ava crying?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.40"
+  },
+  {
+   "question": "Where does Ellie live?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.40"
+  },
+  {
+   "question": "Why did Ava dig for a bag of peanuts?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.40"
+  },
+  {
+   "question": "What color was Cotton's fur?",
+   "value": "all",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.41"
+  },
+  {
+   "question": "What made Cotton sad?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.41"
+  },
+  {
+   "question": "What did Cotton do to herself that made her mommy and sisters laugh?",
+   "value": "mind",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.41"
+  },
+  {
+   "question": "Who also lived in the barn with Cotton and her family?",
+   "value": "high",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.41"
+  },
+  {
+   "question": "What did Daddy Rover bring with them for the day?",
+   "value": "old dog toys",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "instrument",
+    "time"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.42"
+  },
+  {
+   "question": "Who did the Rovers meet during the day?",
+   "value": "dogs",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.42"
+  },
+  {
+   "question": "What does the Rover family bring home at the end of the day?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.42"
+  },
+  {
+   "question": "Where does the Rover family go for the day?",
+   "value": "park and picnic",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.3333333333333333,
+   "story": "mc160.test.42"
+  },
+  {
+   "question": "What is the purple dragon's name?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.43"
+  },
+  {
+   "question": "What's the king's name?",
+   "value": "Men",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.43"
+  },
+  {
+   "question": "Why did the men go to the village?",
+   "value": "to",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.43"
+  },
+  {
+   "question": "Why did the villagers pack their things?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.43"
+  },
+  {
+   "question": "Who did Justin talk to when he went downstairs?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.44"
+  },
+  {
+   "question": "Why was Justin excited to wake up?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.44"
+  },
+  {
+   "question": "What was one of the games Justin played with his Friends?",
+   "value": "friends",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "phase",
+    "relation",
+    "instrument"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.44"
+  },
+  {
+   "question": "What was one of the presents Justin got?",
+   "value": "one Justin",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.44"
+  },
+  {
+   "question": "What color is the ball?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.45"
+  },
+  {
+   "question": "Who is Oscar?",
+   "value": "Snow",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.45"
+  },
+  {
+   "question": "What games does Tommy like to play?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.45"
+  },
+  {
+   "question": "Where does Snow meet me?",
+   "value": "door",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.45"
+  },
+  {
+   "question": "Who invited Scoop to the party?",
+   "value": "daddy",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.46"
+  },
+  {
+   "question": "What kind of animal was Scoop?",
+   "value": "cute",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.46"
+  },
+  {
+   "question": "Did Scoop go to the party?",
+   "value": true,
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "polar proposition"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.46"
+  },
+  {
+   "question": "Why was Scoop embarrassed to go the the party?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.46"
+  },
+  {
+   "question": "What is Rex looking forward to about going home?",
+   "value": "Rex",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "attribute"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.47"
+  },
+  {
+   "question": "Why does Rex stop running after he escapes?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.47"
+  },
+  {
+   "question": "Who does Rex live with?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.47"
+  },
+  {
+   "question": "How does Rex escape the yard?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.47"
+  },
+  {
+   "question": "What kind of exercises did Sophie do?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.48"
+  },
+  {
+   "question": "What did Sophie have for breakfast?",
+   "value": "time",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.48"
+  },
+  {
+   "question": "What was the first thing Sophie did after she got dressed?",
+   "value": "Sophie",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.48"
+  },
+  {
+   "question": "Why did Sophie feel strange that morning?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.48"
+  },
+  {
+   "question": "What did they eat at the party and what was the best part?",
+   "value": "party",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "relation",
+    "operator",
+    "location",
+    "location/landmark/landmark"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.49"
+  },
+  {
+   "question": "How many friends were invited to the party?",
+   "value": "20",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "story": "mc160.test.49"
+  },
+  {
+   "question": "Who was having the party?",
+   "value": "brother and girl",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.8571428571428571,
+   "story": "mc160.test.49"
+  },
+  {
+   "question": "What was the last thing to do after the party, and what did the kids look forward too?",
+   "value": "party",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "actor_attribute"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.2857142857142857,
+   "story": "mc160.test.49"
+  },
+  {
+   "question": "How many catfish did David catch last Saturday?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.50"
+  },
+  {
+   "question": "What is blue and green in color?",
+   "value": "It",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "item"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.50"
+  },
+  {
+   "question": "Who takes David to fish at the river?",
+   "value": "someone",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.50"
+  },
+  {
+   "question": "Why can't David sleep tonight?",
+   "value": "It",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.50"
+  },
+  {
+   "question": "Who went to kiss dad good night?",
+   "value": "chicken",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.51"
+  },
+  {
+   "question": "What did dad put on chicken breast?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.51"
+  },
+  {
+   "question": "Who cooked chicken breast?",
+   "value": "What I",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.51"
+  },
+  {
+   "question": "What did dad say to mom when she apologized?",
+   "value": "dad",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.51"
+  },
+  {
+   "question": "Why did Cindy leave her phone with Tony?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.52"
+  },
+  {
+   "question": "Which kids were riding their bikes at the empty lot when Tony and Cindy got there?",
+   "value": "bike",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.52"
+  },
+  {
+   "question": "When Tony saw Cindy riding her bike, she was most likely",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.52"
+  },
+  {
+   "question": "Will Cindy's mom let her ride her bike at the empty lot?",
+   "value": "Newlinecindy watch",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "relation",
+    "location_attribute",
+    "actor/owner"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.52"
+  },
+  {
+   "question": "What did Mommy think of Jamal's birthday card?",
+   "value": "wanted to have lily plant",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.53"
+  },
+  {
+   "question": "Why did Jamal ask his daddy to get ice cream after school?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.53"
+  },
+  {
+   "question": "What did Jamal's Mommy always want to have?",
+   "value": "plan",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.53"
+  },
+  {
+   "question": "Why would Mommy smile at Daddy for putting the plant in the pot that he chose?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.53"
+  },
+  {
+   "question": "Where did Mandy and her family live?",
+   "value": "small forest",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.54"
+  },
+  {
+   "question": "What berry did they like to eat?",
+   "value": "They",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.54"
+  },
+  {
+   "question": "What kind of animal is their friend Rocky?",
+   "value": "birds",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.54"
+  },
+  {
+   "question": "What kind of birds were their friends?",
+   "value": "birds",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.54"
+  },
+  {
+   "question": "When did Grandma promise to make apple pie?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.55"
+  },
+  {
+   "question": "Where did Tasha and Hassan for two days?",
+   "value": "grandma's house",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "purpose"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.55"
+  },
+  {
+   "question": "What did Tasha use to put the fresh milk in from the cow?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.55"
+  },
+  {
+   "question": "What happened to the sugar cookies and hot cocoa?",
+   "value": "Hassan",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.55"
+  },
+  {
+   "question": "What games does Anna like to play during recess?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.56"
+  },
+  {
+   "question": "What are Anna's favorite class time activities?",
+   "value": "math",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "proof incomplete"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.4,
+   "story": "mc160.test.56"
+  },
+  {
+   "question": "What are Anna's favorite kind of books to read?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.56"
+  },
+  {
+   "question": "Why doesn't Anna like to read comic books in class?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.56"
+  },
+  {
+   "question": "What is the name of Mrs. Flower's  new puppy?",
+   "value": "Penelope",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.57"
+  },
+  {
+   "question": "What did Penelope do before going to Mrs. Flower's house for breakfast?",
+   "value": "new Mrs Flower's Puppy",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "to"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.57"
+  },
+  {
+   "question": "What did Thomas and Cookie do in the backyard?",
+   "value": "ball",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "location"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.16666666666666669,
+   "story": "mc160.test.57"
+  },
+  {
+   "question": "What did Penelope have with her banana pancakes at breakfast?",
+   "value": "Mrs Flower",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "e8",
+    "operator",
+    "descriptor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.57"
+  },
+  {
+   "question": "What did Henry's mommy NOT do when he asked if he could play?",
+   "value": "snow",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.58"
+  },
+  {
+   "question": "Where did Henry not have to go?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.58"
+  },
+  {
+   "question": "What did Henry's mom tell him the white stuff was?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.58"
+  },
+  {
+   "question": "What did Henry's mom NOT teach him to do?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.58"
+  },
+  {
+   "question": "What color ball did Logan hide from his sister?",
+   "value": "pink",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.59"
+  },
+  {
+   "question": "Why was Logan's favorite toys his race cars?",
+   "value": null,
+   "status": "unresolved",
+   "route": "native",
+   "missing": [
+    "contradicted frontier candidate"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.0,
+   "story": "mc160.test.59"
+  },
+  {
+   "question": "What was Logan's favorite toys?",
+   "value": "race cars",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "uncommitted candidate"
+   ],
+   "pass": true,
+   "em": 1.0,
+   "f1": 1.0,
+   "story": "mc160.test.59"
+  },
+  {
+   "question": "What could Logan's robots do in his imagination?",
+   "value": "world",
+   "status": "hypothesis",
+   "route": "native",
+   "missing": [
+    "operator",
+    "actor"
+   ],
+   "pass": false,
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "story": "mc160.test.59"
+  }
+ ]
+}

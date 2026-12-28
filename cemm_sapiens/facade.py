@@ -220,9 +220,13 @@ class Sapiens(LegacyTraining):
     def decide(self,question,**cut):
         from .retelling import decision
         v=self._query_view(cut)
+        is_frontier=getattr(self,'_frontier',False)
         narrative=decision(v,question)
-        if narrative is not None:return narrative
-        if getattr(self,'_frontier',False):
+        if narrative is not None:
+            if is_frontier and narrative.status=='hypothesis':
+                return replace(narrative,status='unresolved',value=None,proof_hash='')
+            return narrative
+        if is_frontier:
             from .frontier import execute_frontier
             frontier_d=execute_frontier(v,question,graded=False,
                                           config=getattr(self,'_frontier_config',None))
@@ -236,6 +240,8 @@ class Sapiens(LegacyTraining):
         d=answer(v,question)
         if d.status in ('supported','contradicted','assumed','disputed') and not self._replays(v,question,d):
             return replace(d,status='unresolved',value=None,proof_hash='',missing=('source replay failed',))
+        if is_frontier and d.status=='hypothesis':
+            return replace(d,status='unresolved',value=None,proof_hash='')
         return d
     def diagnose(self,question,**cut):
         from .draft import diagnose

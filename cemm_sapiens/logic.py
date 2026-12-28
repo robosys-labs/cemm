@@ -711,6 +711,53 @@ def _make_probe_matcher(probe_rows):
     return match
 
 
+def _soft_probe_rows(kernel,goal,phase,signed,domains,materialize):
+    """Materialize probe rows for a soft role/state goal, expanding mention fillers.
+
+    A constant mention identity in a query filler denotes one of its retained
+    referent options, never the mention token itself.  ``_rows`` expands mention
+    options only when matching values already carry the referent, so for soft
+    probes we enumerate the mention's binding options and union the resulting
+    witness rows (each retaining its own latent mention factor and evidence).
+    This is used exclusively by partial/soft evaluation; hard joins are unchanged.
+    """
+    op=goal[0]
+    pos_mentions=()
+    if op in ('role','participant','frame_role') and len(goal)==4:
+        pos_mentions=(3,)
+    elif op=='state' and len(goal)==4:
+        pos_mentions=(2,3)
+    bindings=getattr(kernel,'bindings',{}) or {}
+    options=[]
+    for pos in pos_mentions:
+        tok=goal[pos]
+        if isinstance(tok,str) and not _variable(tok) and tok in bindings:
+            opts=tuple(dict.fromkeys(v for v,_ in (kernel.binding_options(tok) or ())))
+            if opts:
+                options.append((pos,opts))
+    collected=[]
+    def expand(acc,index):
+        if index==len(options):
+            rows=materialize(_rows(kernel,tuple(acc),phase,signed,domains))
+            if rows is None:return False
+            collected.extend(rows)
+            return True
+        pos,vals=options[index]
+        for val in vals:
+            nxt=list(acc)
+            nxt[pos]=val
+            if not expand(nxt,index+1):return False
+        return True
+    if not expand(list(goal),0):return None
+    seen=set();out=[]
+    for row in collected:
+        sig=(repr(sorted(row.bindings.items(),key=lambda kv:str(kv[0]))),
+             repr(sorted(row.latent.items(),key=lambda kv:repr(kv[0]))))
+        if sig in seen:continue
+        seen.add(sig);out.append(row)
+    return out
+
+
 def _prepare_soft_term(kernel,term,phase,signed,domains,materialize,serial):
     """Precompute the probe relation and local-domain check for one soft term.
 
@@ -738,12 +785,12 @@ def _prepare_soft_term(kernel,term,phase,signed,domains,materialize,serial):
         return {'probe':_make_probe_matcher(probe_rows),
                 'domain':None,
                 'on_miss':'violated' if probe_rows else 'unknown'}
-    if kind in ('frame_role','role','state'):
+    if kind in ('frame_role','role','participant','state'):
         goal=tuple(term[1:])
-        probe_rows=materialize(_rows(kernel,goal,phase,signed,domains))
+        probe_rows=_soft_probe_rows(kernel,goal,phase,signed,domains,materialize)
         if probe_rows is None:return None
         domain_goal=goal[:-1]+(fresh,)
-        domain_rows=materialize(_rows(kernel,domain_goal,phase,signed,domains))
+        domain_rows=_soft_probe_rows(kernel,domain_goal,phase,signed,domains,materialize)
         if domain_rows is None:return None
         return {'probe':_make_probe_matcher(probe_rows),
                 'domain':_make_probe_matcher(domain_rows),
@@ -883,10 +930,11 @@ def execute(kernel,plan,partial=False):
         if (not isinstance(_term,(tuple,list))
                 or _term[0]!='soft'
                 or (_term[1] in ('role','state','label_role',
-                                 'frame_role','frame_label') and len(_term)!=5)
+                                 'frame_role','frame_label','participant') and len(_term)!=5)
                 or (_term[1] in ('op','scalar','frame_op','frame_phase') and len(_term)!=4)
                 or _term[1] not in ('role','state','label_role','op','scalar',
-                                    'frame_role','frame_label','frame_op','frame_phase')
+                                    'frame_role','frame_label','frame_op','frame_phase',
+                                    'participant')
                 or any(isinstance(x,(tuple,list,dict,set)) for x in _term)):
             return ()
     if partial:

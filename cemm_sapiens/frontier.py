@@ -1,16 +1,18 @@
-"""Symmetric frontier compilation and graded execution over native frames.
+"""Symmetric frontier compilation and graded execution over native meanings.
 
-Questions and passages share the canonical native port vocabulary from
-frames.py. Operator and referential constraints are three-valued soft
-terms over SemanticFrame identities; sign, phase namespace and the wh
-slot are hard kernel terms. Legacy Compiler plans are converted into
-frontier candidates alongside proposal/construction candidates so their
-route coverage (state/path/content topologies that convert cleanly) is
-retained rather than replaced.
+Questions compile to native multi-operator QueryPlans. Polarity, scope and the
+exact answer slot stay hard kernel terms; operator identity and non-answer role
+fillers are three-valued soft terms over native events and frames. Compiler
+multi-event, state, causal, temporal, content, path, compute, ordinal and
+aggregation topologies are retained rather than filtered to flat single-event
+plans. Symmetric proposal/construction candidates compete alongside them,
+with ambiguous referents expanded into one candidate per retained referent
+and descriptors decomposed into shade, attribute and quantity soft terms.
 """
 import json
 import math
 from dataclasses import dataclass, asdict, fields
+from itertools import product as _cartesian
 from pathlib import Path
 
 from .nucleus import QueryPlan
@@ -20,7 +22,6 @@ from .frames import from_constructions, from_question_proposals, wh_port_candida
 WH_KNOWN_PORTS = ('actor', 'item', 'to', 'location', 'origin', 'time', 'amount', 'value')
 _EXTENDED_PORTS = ('instrument', 'purpose', 'manner', 'companion', 'owner',
                    'before', 'after', 'relation', 'attribute', 'color', 'modifier')
-_CONVERTIBLE = ('event', 'role', 'participant', 'frame', 'frame_role', 'phase')
 
 
 @dataclass(frozen=True)
@@ -34,6 +35,7 @@ class FrontierConfig:
     fallback_min_score: float = 0.25
     fallback_enabled: bool = False
     prefer_structural_unknown: bool = True
+    max_referent_options: int = 4
 
     def to_dict(self):
         return asdict(self)
@@ -58,6 +60,27 @@ class FrontierPlan:
     phase_expected: str = ''
     source_id: str = ''
     blocked: bool = False
+    ev_var: str = '?ev'
+    polar: bool = False
+    negate: bool = False
+    ordinal_index: int | None = None
+    opposite_constraints: tuple | None = None
+
+
+def _is_var(token):
+    return isinstance(token, str) and token.startswith('?')
+
+
+def _coverage_key(coverage):
+    viol = sat = unk = 0
+    for _t, status in (coverage or ()):
+        if status == 'violated':
+            viol += 1
+        elif status == 'satisfied':
+            sat += 1
+        else:
+            unk += 1
+    return (viol, -sat, unk)
 
 
 def _question_sign(cand):
@@ -86,31 +109,152 @@ def _scalar_id(view, amount_surface, language):
     return None
 
 
-def _role_terms_for_candidate(language, view, cand, wh_port, passage_text, cfg):
-    soft = []
-    non_wh = []
-    blocked = False
+def _operator_names(view, op_name, limit, extra=()):
+    """Operator candidate list from the operator itself and curriculum groups.
+
+    Scoped native operators (``context::op``) keep their exact scope prefix on
+    every declared equivalence so scope never relaxes when operator identity
+    becomes a soft term.
+    """
+    lex = getattr(getattr(view, 'language', None), 'lexicon', None)
+    text = str(op_name)
+    ctx = ''
+    root = text
+    if '::' in text:
+        ctx, root = text.split('::', 1)
+    names = [text]
+    eqs = set()
+    if lex is not None:
+        groups = getattr(lex, 'groups', {}) or {}
+        eqs.update(str(x) for x in (groups.get(root, ()) or ()))
+        eqs.update(str(x) for x in (groups.get(text, ()) or ()))
+        lemma_root = str(getattr(lex, 'lemma', {}).get(root, root))
+        if lemma_root != root:
+            eqs.update(str(x) for x in (groups.get(lemma_root, ()) or ()))
+    for name in extra:
+        eqs.add(str(name))
+    for eq in sorted(eqs):
+        if not eq or (ctx and '::' in eq):
+            continue
+        full = f'{ctx}::{eq}' if ctx else eq
+        if full not in names:
+            names.append(full)
+    cap = max(1, int(limit or 1))
+    return ','.join(names[:cap])
+
+
+def _pos_ns(term, explicit_phase):
+    """Position -> event-ID ('ev') or frame-ID ('fr') namespace for a kernel term."""
+    if not term:
+        return {}
+    kind = term[0]
+    if kind == 'not' and len(term) == 2 and term[1]:
+        return _pos_ns(term[1], explicit_phase)
+    if kind in ('event', 'role', 'participant'):
+        return {1: 'ev'}
+    if kind in ('frame', 'frame_role', 'phase', 'polarity'):
+        return {1: 'fr'}
+    if kind == 'content':
+        return {1: 'ev', 2: 'fr'}
+    if kind == 'content_frame':
+        return {1: 'fr', 2: 'fr'}
+    if kind in ('content_predicate', 'content_link'):
+        return {1: 'ev', 2: 'fr'}
+    if kind in ('stamp', 'path', 'path_qualifier', 'ordinal_event', 'aspect'):
+        return {1: 'ev'}
+    if kind == 'peer':
+        return {1: 'fr' if (len(term) > 1 and term[1] in explicit_phase) else 'ev'}
+    if kind == 'causal_link':
+        return {1: 'fr', 2: 'fr'}
+    if kind == 'cause':
+        return {1: 'ev', 2: 'ev'}
+    return {}
+
+
+def _var_ns_map(terms, soft):
+    explicit_phase = {t[1] for t in terms if len(t) == 3 and t[0] == 'phase'}
+    out = {}
+    for t in terms:
+        for pos, ns in _pos_ns(t, explicit_phase).items():
+            if pos < len(t) and _is_var(t[pos]):
+                out.setdefault(t[pos], set()).add(ns)
+    for s in soft:
+        if len(s) < 3 or s[0] != 'soft':
+            continue
+        if s[1] in ('op', 'role', 'label_role') and _is_var(s[2]):
+            out.setdefault(s[2], set()).add('ev')
+        elif s[1] in ('frame_op', 'frame_role', 'frame_label', 'frame_phase') and _is_var(s[2]):
+            out.setdefault(s[2], set()).add('fr')
+    return out
+
+
+def _descriptor_terms(language, view, ev_var, sp, port, filler_id=None, role_kind='frame_role'):
+    """Separate soft shade, attribute and quantity terms from native roles."""
+    out = []
+    for shade in sp.shades:
+        shade_ids = _resolve_one(view, shade)
+        if len(shade_ids) == 1:
+            out.append(('soft', role_kind, ev_var, 'shade', shade_ids[0]))
+            if filler_id is not None:
+                out.append(('soft', role_kind, ev_var, 'shade_target', filler_id))
+    for attr in sp.attributes:
+        attr_ids = _resolve_one(view, attr)
+        if len(attr_ids) == 1:
+            out.append(('soft', role_kind, ev_var, port + '_attribute', attr_ids[0]))
+    for amount_surface, _unit in sp.quantities:
+        amount_id = _scalar_id(view, amount_surface, language)
+        if amount_id is not None:
+            out.append(('soft', role_kind, ev_var, 'amount', amount_id))
+    return tuple(out)
+
+
+def _candidate_op_soft(language, view, cand, cfg):
     op_names = []
     for lemma, _ in cand.operators[:4]:
         name = str(lemma or '').strip()
         if not name:
             continue
-        if name not in op_names:
-            op_names.append(name)
-        for eq in sorted(language.lexicon.groups.get(name, ()) or ()):
-            eqs = str(eq)
-            if eqs and eqs not in op_names:
-                op_names.append(eqs)
+        for full in _operator_names(view, name, cfg.ops_per_plan).split(','):
+            if full and full not in op_names:
+                op_names.append(full)
+    op_names = op_names[:max(1, cfg.ops_per_plan)]
+    soft = []
     if op_names:
-        term = ('soft', 'frame_op', '?ev', ','.join(op_names[:cfg.ops_per_plan]))
-        soft.append(term)
-        non_wh.append(term)
-
+        soft.append(('soft', 'frame_op', '?ev', ','.join(op_names)))
     if cand.phase:
-        pterm = ('soft', 'frame_phase', '?ev', cand.phase)
-        soft.append(pterm)
-        non_wh.append(pterm)
+        soft.append(('soft', 'frame_phase', '?ev', cand.phase))
+    return tuple(soft), tuple(op_names)
 
+
+def _port_branch_options(language, view, sp, port, op_names, passage_text, cfg):
+    """One option tuple (branch_soft_terms, blocked) per retained referent/branch.
+
+    Ambiguous surfaces branch one option per retained referent entity and never
+    fall back to a bare-head label. Unresolved common nouns degrade to a soft
+    label penalty while retaining their decomposed descriptor terms; unseen
+    proper referents block the candidate.
+    """
+    desc_for = lambda fid: _descriptor_terms(
+        language, view, '?ev', sp, port, filler_id=fid, role_kind='frame_role')
+    if sp.head_lemma in op_names and len(sp.surface.split()) <= 1 and port not in ('actor', 'item'):
+        return (((), False),)
+    ids = _resolve_one(view, sp.surface)
+    if not ids and sp.head_lemma and sp.head_lemma != sp.surface:
+        ids2 = _resolve_one(view, sp.head_lemma)
+        if len(ids2) == 1:
+            ids = ids2
+    if len(ids) >= 1:
+        keep = ids[:max(1, cfg.max_referent_options)]
+        return tuple(
+            ((('soft', 'frame_role', '?ev', port, rid),) + desc_for(rid), False)
+            for rid in keep)
+    blocked = bool(sp.proper and sp.surface.casefold() not in passage_text)
+    label = sp.head_lemma if sp.head_lemma else sp.surface
+    terms = (('soft', 'frame_label', '?ev', port, label),) + desc_for(None)
+    return ((terms, blocked),)
+
+
+def _non_wh_ports(cand, wh_port):
     for port, spans in cand.roles:
         if port == wh_port:
             continue
@@ -118,109 +262,260 @@ def _role_terms_for_candidate(language, view, cand, wh_port, passage_text, cfg):
             continue
         if not spans:
             continue
-        sp = spans[0]
-        if sp.head_lemma in op_names and len(sp.surface.split()) <= 1 and port not in ('actor', 'item'):
+        yield port, spans[0]
+
+
+def _role_terms_for_candidate(language, view, cand, wh_port, passage_text, cfg):
+    op_soft, op_names = _candidate_op_soft(language, view, cand, cfg)
+    sel_soft = list(op_soft)
+    blocked = False
+    for port, sp in _non_wh_ports(cand, wh_port):
+        options = _port_branch_options(
+            language, view, sp, port, op_names, passage_text, cfg)
+        terms, is_blocked = options[0]
+        sel_soft.extend(terms)
+        blocked = blocked or is_blocked
+    soft = tuple(dict.fromkeys(sel_soft))
+    return soft, soft, blocked
+
+
+def candidate_plans_for(view, cand, passage_text, cfg):
+    """Frontier plans for one FrameCandidate with per-referent branching."""
+    language = view.language
+    occupied = {p for p, _ in cand.roles}
+    wh_ports = wh_port_candidates(language, cand.ask_kind, occupied)
+    op_soft, op_names = _candidate_op_soft(language, view, cand, cfg)
+    out = []
+    max_branches = max(1, int(cfg.max_candidates))
+    for wh_port in wh_ports[:cfg.wh_ports_per_cand]:
+        choices = []
+        for port, sp in _non_wh_ports(cand, wh_port):
+            choices.append(_port_branch_options(
+                language, view, sp, port, op_names, passage_text, cfg))
+        combos = _cartesian(*choices) if choices else ((),)
+        for index, combo in enumerate(combos):
+            if index >= max_branches:
+                break
+            sel_soft = [t for terms, _b in combo for t in terms]
+            blocked = any(b for _terms, b in combo)
+            soft = tuple(dict.fromkeys((*op_soft, *sel_soft)))
+            constraints = (
+                ('phase', '?ev', '?ph'),
+                ('polarity', '?ev', _question_sign(cand)),
+                ('frame_role', '?ev', wh_port, '?answer'),
+            )
+            plan = QueryPlan(('?answer',), constraints, soft=soft, answer_shape=(
+                'entity' if cand.ask_kind in ('object', 'person') else 'scalar'))
+            out.append(FrontierPlan(plan, cand.ask_kind, wh_port, soft, cand.phase,
+                                    cand.identity, blocked, ev_var='?ev'))
+    return tuple(out)
+
+
+def compiler_request_plan(view, req, config=None):
+    """Convert one native Compiler Request into a frontier FrontierPlan.
+
+    Hard kernel terms: sign/polarity, scope (in operator/relation strings and
+    ``not`` constraints), chronology/state/qualified/path/content/causal and
+    compute constraints, and the exact answer slot. Soft terms: operator
+    identity (``soft op`` in event space, ``soft frame_op`` in frame space, with
+    curriculum equivalences) and non-answer role fillers (``soft role``,
+    ``soft participant``, ``soft frame_role``). Non-answer scalar-bound amount
+    pairs decompose into soft ``scalar`` quantity checks. Variable event/frame
+    references are always hard-bound in their own ID namespace so no hard join
+    mixes event IDs with ``frame:`` IDs.
+    """
+    cfg = config or FrontierConfig()
+    plan = req.plan
+    select = tuple(plan.select)
+    select_vars = {x for x in select if _is_var(x)}
+    compute_inputs = set()
+    compute_outputs = set()
+    for t in plan.constraints:
+        if t and t[0] == 'compute' and len(t) == 5:
+            for x in t[2:4]:
+                if _is_var(x):
+                    compute_inputs.add(x)
+            if _is_var(t[4]):
+                compute_outputs.add(t[4])
+    required_hard_vars = select_vars | (compute_inputs - compute_outputs)
+
+    def _token_count(var):
+        def walk(x):
+            if isinstance(x, (tuple, list)):
+                return sum(walk(y) for y in x)
+            return 1 if x == var else 0
+        return sum(walk(t) for t in plan.constraints)
+
+    hard = []
+    # Preserve Compiler's own native soft terms (e.g. label_role) alongside
+    # the converted operator/role/descriptor soft terms below; they are
+    # three-valued evidence in the same partial executor, never hard joins.
+    soft = [t for t in plan.soft if t and t[0] == 'soft']
+    non_wh = list(soft)
+    softened_refs = set()
+    consumed = set()
+    ns_map = _var_ns_map(plan.constraints, plan.soft)
+
+    for idx, t in enumerate(plan.constraints):
+        if idx in consumed or not t:
             continue
-        ids = _resolve_one(view, sp.surface)
-        if len(ids) != 1:
-            ids2 = _resolve_one(view, sp.head_lemma)
-            if len(ids2) == 1:
-                ids = ids2
-        if len(ids) == 1:
-            t = ('soft', 'frame_role', '?ev', port, ids[0])
-            soft.append(t)
-            non_wh.append(t)
-            # Descriptor evidence tied to this filler, when resolvable.
-            for shade in sp.shades:
-                shade_ids = _resolve_one(view, shade)
-                if len(shade_ids) == 1:
-                    for dt in (('soft', 'frame_role', '?ev', 'shade', shade_ids[0]),
-                               ('soft', 'frame_role', '?ev', 'shade_target', ids[0])):
-                        soft.append(dt)
-                        non_wh.append(dt)
-            for attr in sp.attributes:
-                attr_ids = _resolve_one(view, attr)
-                if len(attr_ids) == 1:
-                    dt = ('soft', 'frame_role', '?ev', port + '_attribute', attr_ids[0])
-                    soft.append(dt)
-                    non_wh.append(dt)
-            for amount_surface, _unit in sp.quantities:
-                amount_id = _scalar_id(view, amount_surface, language)
-                if amount_id is not None:
-                    dt = ('soft', 'frame_role', '?ev', 'amount', amount_id)
-                    soft.append(dt)
-                    non_wh.append(dt)
+        kind = t[0]
+        if kind == 'scalar' and len(t) == 3 and _is_var(t[1]) and t[1] not in compute_inputs:
+            var = t[1]
+            pair_idx = next((
+                j for j, u in enumerate(plan.constraints)
+                if j != idx and u and len(u) == 4
+                and u[0] in ('role', 'participant')
+                and u[2] == 'amount' and u[3] == var), None)
+            if (pair_idx is not None and _token_count(var) == 2
+                    and isinstance(t[2], (int, float)) and not isinstance(t[2], bool)):
+                r = plan.constraints[pair_idx]
+                ev_ref = r[1]
+                term = ('soft', 'scalar', ev_ref, str(t[2]))
+                soft.append(term)
+                non_wh.append(term)
+                consumed.update((idx, pair_idx))
+                continue
+            hard.append(t)
+            continue
+
+        if kind in ('event', 'frame') and len(t) == 3 and not _is_var(t[2]) and t[2] != '*':
+            ref, op_name = t[1], str(t[2])
+            skind = 'op' if kind == 'event' else 'frame_op'
+            term = ('soft', skind, ref, _operator_names(view, op_name, cfg.ops_per_plan))
+            soft.append(term)
+            non_wh.append(term)
+            softened_refs.add(ref)
+            continue
+
+        if kind in ('role', 'participant', 'frame_role') and len(t) == 4:
+            ev_ref, port, filler = t[1], t[2], t[3]
+            if filler in required_hard_vars or filler == '?answer':
+                hard.append(t)
+            else:
+                skind = 'role' if kind == 'role' else kind
+                term = ('soft', skind, ev_ref, port, filler)
+                soft.append(term)
+                non_wh.append(term)
+                softened_refs.add(ev_ref)
+            continue
+
+        if kind == 'state' and len(t) == 4:
+            rel, sub, val = t[1], t[2], t[3]
+            if (not _is_var(sub)) and sub not in required_hard_vars and val not in required_hard_vars:
+                term = ('soft', 'state', rel, sub, val)
+                soft.append(term)
+                non_wh.append(term)
+                continue
+            hard.append(t)
+            continue
+
+        hard.append(t)
+
+    def _hard_vars(terms):
+        found = set()
+        def visit(x):
+            if isinstance(x, (tuple, list)):
+                for y in x:
+                    visit(y)
+            elif _is_var(x):
+                found.add(x)
+        for t in terms:
+            if t and t[0] != 'compute':
+                visit(t)
+        return found
+
+    hard_bound_vars = _hard_vars(hard)
+
+    def _add_binder(ref):
+        namespaces = ns_map.get(ref, set())
+        ns = 'fr' if namespaces == {'fr'} else 'ev'
+        if ns == 'ev':
+            hard.append(('event', ref, '*'))
         else:
-            if sp.proper and sp.surface.casefold() not in passage_text:
-                blocked = True
-            label = sp.head_lemma if sp.head_lemma else sp.surface
-            t = ('soft', 'frame_label', '?ev', port, label)
-            soft.append(t)
-            non_wh.append(t)
-    return tuple(soft), tuple(non_wh), blocked
+            hard.append(('polarity', ref, -1 if req.negate else 1))
+            hard.append(('phase', ref, f'?ph_frontier_{len(hard)}'))
+        hard_bound_vars.add(ref)
+
+    for ref in sorted(softened_refs, key=str):
+        if _is_var(ref) and ref not in hard_bound_vars:
+            _add_binder(ref)
+
+    # Every selected variable not already bound by the hard join gets a domain binder.
+    for var in sorted(select_vars):
+        if var not in hard_bound_vars:
+            _add_binder(var)
+
+    hard_tuple = tuple(dict.fromkeys(hard))
+    soft_tuple = tuple(dict.fromkeys(soft))
+    non_wh_tuple = tuple(dict.fromkeys(non_wh))
+    if not hard_tuple:
+        return None
+
+    wh_port = ''
+    ev_var = ''
+    for t in hard_tuple:
+        if len(t) == 4 and t[0] in ('role', 'participant', 'frame_role') and t[3] in select_vars:
+            wh_port = str(t[2])
+            ev_var = str(t[1])
+            break
+    if not ev_var:
+        for t in plan.constraints:
+            if len(t) >= 4 and t[0] in ('state', 'historical_state', 'boundary_state', 'qualified') \
+                    and '?answer' in t[1:] and t[1] != '?answer':
+                wh_port = str(t[1]).split('::')[-1]
+                break
+    if not ev_var:
+        for ref in sorted(softened_refs, key=str):
+            if _is_var(ref):
+                ev_var = str(ref)
+                break
+    if not ev_var:
+        for var in sorted(select_vars):
+            ev_var = str(var)
+            break
+
+    phase_expected = next((
+        str(t[2]) for t in hard_tuple
+        if len(t) == 3 and t[0] == 'phase' and t[1] == ev_var and not _is_var(t[2])), '')
+
+    opp_constraints = None
+    if req.polar:
+        try:
+            opp = req.opposite()
+            if opp is not None:
+                opp_constraints = tuple(opp.constraints)
+        except Exception:
+            opp_constraints = None
+
+    qplan = QueryPlan(select, hard_tuple, aggregation=plan.aggregation,
+                      answer_shape=plan.answer_shape, soft=soft_tuple)
+    return FrontierPlan(
+        qplan, 'truth' if req.polar else str(plan.answer_shape or ''),
+        wh_port, non_wh_tuple, phase_expected, 'compiler',
+        False, ev_var or '?ev', bool(req.polar), bool(req.negate),
+        req.ordinal, opp_constraints)
 
 
-def _converted_legacy_plans(view, question, cfg):
-    """Convert convertible legacy Compiler plans to frontier soft plans."""
+def _compiler_frontier_plans(view, question, cfg):
     try:
         from .questions import Compiler
         reqs = list(Compiler(view).compile(question))
     except Exception:
         return ()
     out = []
+    seen_req = set()
     for req in reqs:
         plan = req.plan
-        wh_terms = [t for t in plan.constraints
-                    if len(t) == 4 and t[0] in ('role', 'participant', 'frame_role')
-                    and t[3] == '?answer']
-        if len(wh_terms) != 1:
+        sig = (tuple(plan.select), tuple(plan.constraints), plan.aggregation,
+               plan.answer_shape, tuple(plan.soft), bool(req.polar),
+               bool(req.negate), req.ordinal)
+        if sig in seen_req:
             continue
-        if any((not t) or t[0] not in _CONVERTIBLE for t in plan.constraints):
-            continue
-        wh = wh_terms[0]
-        wh_port = wh[2]
-        ev_var = wh[1]
-        op_names = []
-        soft = []
-        non_wh = []
-        phase_term = None
-        ok = True
-        for t in plan.constraints:
-            if t is wh:
-                continue
-            if t[0] in ('event', 'frame'):
-                name = str(t[2])
-                if name not in op_names:
-                    op_names.append(name)
-                for eq in sorted(view.language.lexicon.groups.get(name, ()) or ()):
-                    if str(eq) not in op_names:
-                        op_names.append(str(eq))
-            elif t[0] == 'phase':
-                phase_term = t
-            elif t[0] in ('role', 'participant', 'frame_role'):
-                if isinstance(t[3], str) and t[3].startswith('?'):
-                    ok = False
-                    break
-                term = ('soft', 'frame_role', ev_var, t[2], t[3])
-                soft.append(term)
-                non_wh.append(term)
-        if not ok:
-            continue
-        if op_names:
-            term = ('soft', 'frame_op', ev_var, ','.join(op_names[:cfg.ops_per_plan]))
-            soft.insert(0, term)
-            non_wh.insert(0, term)
-        if not soft and not op_names:
-            continue
-        constraints = (
-            phase_term if phase_term is not None else ('phase', ev_var, '?ph'),
-            ('polarity', ev_var, 1),
-            ('frame_role', ev_var, wh_port, '?answer'),
-        )
-        out.append(FrontierPlan(
-            QueryPlan(('?answer',), constraints, soft=tuple(soft),
-                      answer_shape=plan.answer_shape),
-            '', wh_port, tuple(non_wh), '', 'legacy'))
+        seen_req.add(sig)
+        fp = compiler_request_plan(view, req, cfg)
+        if fp is not None:
+            out.append(fp)
     return tuple(out)
 
 
@@ -229,91 +524,116 @@ def compile_frontier(view, question, config=None):
     language = view.language
     passage_text = ' '.join(
         str(r.data.get('text', '')) for r in view.records if r.kind == 'text').casefold()
+
+    out = []
+    seen = set()
+
+    def _sig(fp):
+        return (fp.plan.select, fp.plan.constraints, fp.plan.aggregation,
+                fp.plan.answer_shape, fp.plan.soft, fp.polar, fp.negate,
+                fp.ordinal_index, fp.opposite_constraints)
+
+    def _add(fp):
+        sig = _sig(fp)
+        if sig in seen or len(out) >= cfg.max_plans:
+            return
+        seen.add(sig)
+        out.append(fp)
+
+    for fp in _compiler_frontier_plans(view, question, cfg):
+        _add(fp)
+
     chunks = language.lexicon.chunks(question)
     words = chunks[0] if chunks else ()
     cands = list(from_question_proposals(language, tuple(language.questions(question)), limit=12))
     if words:
         cands.extend(from_constructions(language, words, question=True, limit=12))
 
-    out = []
-    seen = set()
-
-    def _add(fp):
-        sig = (fp.plan.constraints, fp.plan.soft)
-        if sig in seen:
-            return
-        seen.add(sig)
-        out.append(fp)
-
     for cand in cands[:cfg.max_candidates]:
-        occupied = {p for p, _ in cand.roles}
-        wh_ports = wh_port_candidates(language, cand.ask_kind, occupied)
-        for wh_port in wh_ports[:cfg.wh_ports_per_cand]:
-            soft, non_wh, blocked = _role_terms_for_candidate(
-                language, view, cand, wh_port, passage_text, cfg)
-            constraints = (
-                ('phase', '?ev', '?ph'),
-                ('polarity', '?ev', _question_sign(cand)),
-                ('frame_role', '?ev', wh_port, '?answer'),
-            )
-            plan = QueryPlan(('?answer',), constraints, soft=tuple(soft), answer_shape=(
-                'entity' if cand.ask_kind in ('object', 'person') else 'scalar'))
-            _add(FrontierPlan(plan, cand.ask_kind, wh_port, non_wh, cand.phase,
-                              cand.identity, blocked))
+        for fp in candidate_plans_for(view, cand, passage_text, cfg):
+            _add(fp)
             if len(out) >= cfg.max_plans:
                 return tuple(out)
-
-    for fp in _converted_legacy_plans(view, question, cfg):
-        # Legacy event vars differ from '?ev'; normalize by renaming the ev var.
-        plan = fp.plan
-        ev_var = next((t[1] for t in plan.constraints
-                       if len(t) == 4 and t[0] == 'frame_role' and t[3] == '?answer'), '?ev')
-        if ev_var != '?ev':
-            def _rn(x):
-                return '?ev' if x == ev_var else x
-            plan = QueryPlan(
-                plan.select,
-                tuple(tuple(_rn(x) for x in t) for t in plan.constraints),
-                aggregation=plan.aggregation, answer_shape=plan.answer_shape,
-                soft=tuple(tuple(_rn(x) for x in t) for t in plan.soft))
-            fp = FrontierPlan(plan, fp.ask_kind, fp.wh_port,
-                              tuple(tuple(_rn(x) for x in t) for t in fp.non_wh_terms),
-                              fp.phase_expected, fp.source_id, fp.blocked)
-        _add(fp)
-        if len(out) >= cfg.max_plans:
-            break
     return tuple(out)
 
 
 def _render_value(view, row, fp):
     val = row.value
-    bindings = dict(row.bindings)
-    ev_id = bindings.get('?ev')
-    frame = view.k.frames.get(ev_id) if isinstance(ev_id, str) else None
-    event = view.k._event_index.get(str(ev_id).removeprefix('frame:')) if ev_id else None
-    if isinstance(val, str) and val in view.k.entities:
-        label = str(view.display(val))
-    else:
-        label = str(val)
-    if event is not None:
+    bindings = dict(row.bindings or ())
+    if not fp.plan.aggregation:
+        if '?answer' in bindings:
+            val = bindings['?answer']
+        elif len(fp.plan.select) == 1 and _is_var(fp.plan.select[0]):
+            val = bindings.get(fp.plan.select[0], val)
+
+    if fp.plan.answer_shape == 'entity_set' and isinstance(val, tuple):
+        members = [str(view.display(m)) for m in val]
+        conj = ''
+        try:
+            conj = view.language.lexicon.joiner_form(
+                'conj', exclude=('alternative', 'contrast', 'consequence'))
+        except Exception:
+            conj = ''
+        if len(members) >= 2 and conj:
+            if len(members) == 2:
+                return f'{members[0]} {conj} {members[1]}'
+            return ', '.join(members[:-1]) + f' {conj} ' + members[-1]
+        return ' '.join(members)
+
+    if isinstance(val, bool):
+        return 'True' if val else 'False'
+    if isinstance(val, (int, float)):
+        if isinstance(val, float) and val.is_integer():
+            return str(int(val))
+        return str(val)
+    if isinstance(val, str) and val.startswith('frame:'):
+        return str(view.display(val))
+
+    owner_var = fp.ev_var
+    wh_port = fp.wh_port
+    for t in fp.plan.constraints:
+        if len(t) == 4 and t[0] in ('role', 'participant', 'frame_role') and t[3] == '?answer':
+            owner_var = t[1]
+            wh_port = t[2]
+            break
+
+    ev_ref = bindings.get(owner_var, bindings.get(fp.ev_var))
+    if not isinstance(ev_ref, str) or not (
+            ev_ref.removeprefix('frame:') in view.k._event_index
+            or ('frame:' + ev_ref.removeprefix('frame:')) in view.k.frames):
+        ev_ref = next((
+            v for _k, v in sorted(bindings.items(), key=lambda kv: str(kv[0]))
+            if isinstance(v, str) and (
+                v.removeprefix('frame:') in view.k._event_index
+                or ('frame:' + v.removeprefix('frame:')) in view.k.frames)), ev_ref)
+
+    ev_uid = str(ev_ref).removeprefix('frame:') if ev_ref is not None else ''
+    event = view.k._event_index.get(ev_uid) if ev_uid else None
+    frame = (view.k.frames.get('frame:' + ev_uid) if ev_uid else None) or (
+        view.k.frames.get(str(ev_ref)) if isinstance(ev_ref, str) else None)
+
+    label = str(view.display(val)) if val is not None else ''
+    if event is not None and label:
         try:
             from .dependencies import qualify
-            label = str(qualify(view, event, fp.wh_port, label))
+            label = str(qualify(view, event, wh_port, label))
         except Exception:
             pass
-    if frame is not None:
+    roles = dict(frame.roles) if frame is not None else (
+        dict(event.roles) if event is not None else {})
+    quantities = tuple(frame.quantities) if frame is not None else ()
+    if roles and (frame is not None or event is not None):
         try:
             from .situation import key as _key
-            roles = dict(frame.roles)
-            for q_role, amount, unit in frame.quantities:
-                if q_role == fp.wh_port and amount and not _key(label).startswith(_key(str(amount))):
+            for q_role, amount, unit in quantities:
+                if q_role == wh_port and amount and not _key(label).startswith(_key(str(amount))):
                     label = f'{amount} {unit} {label}'.strip() if unit else f'{amount} {label}'
             shade = roles.get('shade')
             if shade and roles.get('shade_target') == val:
                 desc = str(view.display(shade))
                 if desc and not _key(label).startswith(_key(desc)):
                     label = f'{desc} {label}'
-            attr = roles.get(fp.wh_port + '_attribute')
+            attr = roles.get(str(wh_port) + '_attribute') if wh_port else None
             if attr and val in view.k.entities:
                 desc = str(view.display(attr))
                 if desc and not _key(label).startswith(_key(desc)):
@@ -640,6 +960,55 @@ def _committed(view, ev_id):
     return claim is not None and not claim.interpretation
 
 
+def _chronology_key(view, row, order):
+    fields = dict(row.bindings or ())
+    occurrence = None
+    ev_val = fields.get('?event')
+    if isinstance(ev_val, str):
+        occurrence = view.k._event_index.get(ev_val.removeprefix('frame:'))
+    if occurrence is None:
+        for val in fields.values():
+            if isinstance(val, str):
+                occ = view.k._event_index.get(val.removeprefix('frame:'))
+                if occ is not None:
+                    occurrence = occ
+                    break
+    tick = fields.get('?tick', fields.get('?stamp'))
+    if not isinstance(tick, int):
+        tick = occurrence.start if occurrence is not None else max(
+            (order.get(e.source, 0) for e in (row.evidence or ())), default=0)
+    seq_index = view.sequence.get(occurrence.identity, 0) if occurrence is not None else 0
+    return (tick, seq_index)
+
+
+def _chronological_slice(view, rows, index):
+    if index is None or not rows:
+        return tuple(rows)
+    if len(rows) <= 1:
+        return tuple(rows)
+    order = {r.source: r.valid for r in view.records}
+    seq = sorted(rows, key=lambda row: _chronology_key(view, row, order))
+    if index >= len(seq) or index < -len(seq):
+        return ()
+    return (seq[index],)
+
+
+def _committed_for_rec(view, rec):
+    ev_id = rec.get('ev_id')
+    if _committed(view, ev_id):
+        return True
+    row = rec['row']
+    fields = dict(getattr(row, 'bindings', ()) or ())
+    for val in fields.values():
+        if isinstance(val, str) and (val in view.k.frames or ('frame:' + val) in view.k.frames):
+            if _committed(view, val):
+                return True
+    if not fields and not isinstance(rec['value'], bool):
+        # Aggregated/ordinal projections carry source evidence rather than bindings.
+        return True
+    return False
+
+
 def execute_frontier(view, question, graded=False, config=None):
     from .decision import Decision
     from .journal import digest
@@ -676,39 +1045,70 @@ def execute_frontier(view, question, graded=False, config=None):
                           plan_hash=plan_hash_all,
                           route='frontier:lexical_alignment')
 
-    # Collect candidate records; deduplicate by (value, frame) keeping the
-    # best coverage tier, and aggregate mass per value by MAX (never summed
-    # across overlapping plans, which would double-count shared evidence).
     by_value = {}
+    saw_truncated = False
     for fp in plans:
         if fp.blocked:
             continue
         try:
-            rows = view.k.solve_partial(fp.plan)
+            raw_rows = view.k.solve_partial(fp.plan)
+            rows = tuple(r for r in raw_rows if not r.truncated)
+            saw_truncated = saw_truncated or len(rows) != len(raw_rows)
         except Exception:
             continue
+        if not rows:
+            continue
+        if fp.polar:
+            pos_rows = [r for r in rows if not any(s == 'violated' for _t, s in (r.coverage or ()))]
+            neg_rows = []
+            if fp.opposite_constraints:
+                try:
+                    neg_rows = [r for r in view.k.solve(QueryPlan(fp.plan.select, fp.opposite_constraints))
+                                if not r.truncated]
+                except Exception:
+                    neg_rows = []
+            if fp.negate:
+                pos_rows, neg_rows = neg_rows, pos_rows
+            for flag, rlist, is_pos in ((True, pos_rows, True), (False, neg_rows, False)):
+                for row in rlist:
+                    cov = tuple(getattr(row, 'coverage', ()) or ()) if is_pos else ()
+                    key = _coverage_key(cov)
+                    rec = {
+                        'key': key, 'mass': float(getattr(row, 'probability', 0.) or 0.),
+                        'plan': fp, 'row': row, 'cov': cov, 'non_wh': fp.non_wh_terms if is_pos else (),
+                        'ev_id': dict(row.bindings or ()).get(fp.ev_var), 'value': flag,
+                    }
+                    slot = by_value.setdefault(flag, {})
+                    cur = slot.get(flag)
+                    if cur is None or (rec['key'], -rec['mass']) < (cur['key'], -cur['mass']):
+                        slot[flag] = rec
+            continue
+
+        ordinal_selected = False
+        if fp.ordinal_index is not None and fp.plan.aggregation is None \
+                and not any(t[0] in ('ordinal_event', 'rank') for t in fp.plan.constraints):
+            rows = _chronological_slice(view, rows, fp.ordinal_index)
+            ordinal_selected = True
+        if fp.ordinal_index is not None and fp.plan.aggregation is None and not rows:
+            continue
+
         for row in rows:
-            if not getattr(row, 'bindings', None):
+            if not fp.plan.aggregation and not getattr(row, 'bindings', None):
                 continue
             cov = tuple(getattr(row, 'coverage', ()) or ())
-            statuses = [s for _, s in cov]
-            viol = statuses.count('violated')
-            unk = statuses.count('unknown')
-            sat = statuses.count('satisfied')
+            key = _coverage_key(cov)
             rendered = _render_value(view, row, fp)
             if not rendered:
                 continue
-            ev_id = dict(row.bindings).get('?ev')
-            # Project ranking doctrine: contradictions, then satisfied,
-            # then penalty (unknown), then probability mass.
-            key = (viol, -sat, unk)
             rec = {
                 'key': key, 'mass': float(getattr(row, 'probability', 0.) or 0.),
-                'plan': fp, 'row': row, 'cov': cov, 'ev_id': ev_id,
-                'viol': viol, 'unk': unk, 'sat': sat,
+                'plan': fp, 'row': row, 'cov': cov, 'non_wh': fp.non_wh_terms,
+                'ev_id': dict(row.bindings or ()).get(fp.ev_var),
+                'value': rendered, 'ordinal_selected': ordinal_selected,
             }
             slot = by_value.setdefault(rendered, {})
-            dedup_key = (str(ev_id), tuple(sorted(dict(row.bindings).items(), key=lambda kv: kv[0])))
+            dedup_key = tuple(sorted(dict(row.bindings or ()).items(), key=lambda kv: str(kv[0]))) \
+                if row.bindings else ('aggregate', rendered)
             cur = slot.get(dedup_key)
             if cur is None or (rec['key'], -rec['mass']) < (cur['key'], -cur['mass']):
                 slot[dedup_key] = rec
@@ -716,6 +1116,10 @@ def execute_frontier(view, question, graded=False, config=None):
     if not by_value:
         if lexical_ok:
             return _lexical_decision()
+        if saw_truncated:
+            return Decision('incomplete', None, missing=('assignment budget',), truncated=True,
+                            semantic_hash=view.semantic_hash, program=program_all,
+                            plan_hash=plan_hash_all)
         return Decision('unknown', None, missing=('no native frontier candidate',),
                         semantic_hash=view.semantic_hash, program=program_all,
                         plan_hash=plan_hash_all)
@@ -727,50 +1131,35 @@ def execute_frontier(view, question, graded=False, config=None):
         tier_recs = [r for r in recs if r['key'] == best_tier]
         mass = max(r['mass'] for r in tier_recs)
         best_rec = max(tier_recs, key=lambda r: r['mass'])
-        # best_tier is (viol, -sat, unk); rank tuple mirrors it plus mass.
-        ranked.append((best_tier[0], best_tier[1], best_tier[2], -mass, value, best_rec, mass))
+        best_rec = {**best_rec, 'value': value}
+        ranked.append((best_tier[0], best_tier[1], best_tier[2], -mass, str(value), best_rec))
     ranked.sort(key=lambda x: (x[0], x[1], x[2], x[3], x[4]))
 
     best = ranked[0]
-    best_value = best[4]
     best_rec = best[5]
+    best_value = best_rec['value']
     best_fp = best_rec['plan']
     best_row = best_rec['row']
     best_cov = best_rec['cov']
-
-    if best[0] > 0:
-        # Every candidate is contradicted: never present a contradicted value.
-        if lexical_ok:
-            return _lexical_decision(tuple(r[4] for r in ranked[:4]))
-        return Decision('unresolved', None, alternatives=tuple(r[4] for r in ranked[:4]),
-                        missing=('contradicted frontier candidate',),
-                        semantic_hash=view.semantic_hash, program=program_all,
-                        plan_hash=plan_hash_all)
+    is_polar_result = isinstance(best_value, bool)
 
     alternatives = tuple(dict.fromkeys((
-        *(r[4] for r in ranked[1:5]),
+        *(r[5]['value'] for r in ranked[1:5] if r[5]['value'] is not None),
         *(s for _sc, s, _rk in lexical[:4] if s != best_value))))
-    unknown_ports = []
-    for term, status in best_cov:
-        if status != 'unknown':
-            continue
-        if term[1] == 'frame_op':
-            unknown_ports.append('operator')
-        elif term[1] == 'frame_phase':
-            unknown_ports.append('phase')
-        elif len(term) >= 4:
-            unknown_ports.append(str(term[3]))
 
-    # Strict certification: full soft coverage + committed (non-rival) frame
-    # + native proof validation over the exact row evidence.
+    # Strict certification: zero contradictions, zero unknown soft terms,
+    # non-empty non-wh obligation coverage, committed (non-rival) source and
+    # native proof validation. Step 3 tightens promotion/replay further.
     strict_ok = False
     strict_decision = None
-    if obligations_covered(best_cov, best_fp.non_wh_terms) and _committed(view, best_rec['ev_id']):
+    if best[0] == 0 and best[2] == 0 \
+            and obligations_covered(best_cov, best_rec['non_wh']) \
+            and _committed_for_rec(view, best_rec):
         try:
             from .proof import validate
             proof_tuples = tuple(
                 (e.source, e.channel, e.detail) for e in (best_row.evidence or ()))
-            proofs = ((best_value, proof_tuples),)
+            proofs = ((best_row.value, proof_tuples),)
             program = (best_fp.plan.constraints,)
             plan_hash = digest([(best_fp.plan.constraints, best_fp.plan.soft)])
             evidence = tuple(dict.fromkeys(e.source for e in (best_row.evidence or ())))
@@ -779,7 +1168,8 @@ def execute_frontier(view, question, graded=False, config=None):
                 program=program, proofs=proofs,
                 semantic_hash=view.semantic_hash,
                 plan_hash=plan_hash,
-                proof_hash=digest([plan_hash, proofs, best_value, 'supported', program]))
+                proof_hash=digest([plan_hash, proofs, best_value, 'supported', program]),
+                term_coverage=best_cov)
             lang_sources = set()
             try:
                 lang_sources = set(view.language.provenance_sources)
@@ -792,16 +1182,68 @@ def execute_frontier(view, question, graded=False, config=None):
         except Exception:
             strict_ok = False
 
+    # Strict channel: never surface a hypothesis or value without certification.
+    if not graded:
+        if strict_ok:
+            return strict_decision
+        return Decision(
+            'unresolved', None,
+            alternatives=tuple(r[5]['value'] for r in ranked[:4]
+                               if isinstance(r[5]['value'], str)),
+            missing=('uncertified frontier candidate',) if best[0] == 0
+            else ('contradicted frontier candidate',),
+            semantic_hash=view.semantic_hash, program=(best_fp.plan.constraints,),
+            plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+            term_coverage=best_cov)
+
     if strict_ok:
         return strict_decision
 
+    if best[0] > 0:
+        # Contradicted candidates never count as support. On graded comprehension
+        # keep the best ranked candidate visible under an honest unresolved status
+        # (abstention is the last resort, not the default).
+        if lexical_ok:
+            return _lexical_decision(tuple(
+                r[5]['value'] for r in ranked[:4] if isinstance(r[5]['value'], str)))
+        return Decision(
+            'unresolved', None,
+            alternatives=tuple(r[5]['value'] for r in ranked[:4]
+                               if isinstance(r[5]['value'], str)),
+            missing=('contradicted frontier candidate',),
+            semantic_hash=view.semantic_hash, program=(best_fp.plan.constraints,),
+            plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+            term_coverage=best_cov)
+
+    if is_polar_result:
+        return Decision(
+            'hypothesis', best_value, alternatives=(not best_value,),
+            missing=('polar proposition',) if best[2] else ('uncommitted candidate',),
+            semantic_hash=view.semantic_hash, program=(best_fp.plan.constraints,),
+            plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+            term_coverage=best_cov)
+
+    unknown_ports = []
+    for term, status in best_cov:
+        if status != 'unknown':
+            continue
+        if len(term) > 1 and term[1] in ('op', 'frame_op'):
+            unknown_ports.append('operator')
+        elif len(term) > 1 and term[1] == 'frame_phase':
+            unknown_ports.append('phase')
+        elif len(term) > 1 and term[1] == 'scalar':
+            unknown_ports.append('amount')
+        elif len(term) >= 4:
+            unknown_ports.append(str(term[3]))
+
     if best[2] == 0:
-        missing = ('uncommitted candidate',) if not _committed(view, best_rec['ev_id']) \
+        missing = ('uncommitted candidate',) if not _committed_for_rec(view, best_rec) \
             else ('proof incomplete',)
         return Decision('hypothesis', best_value, alternatives=alternatives,
                         missing=missing, semantic_hash=view.semantic_hash,
                         program=(best_fp.plan.constraints,),
-                        plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]))
+                        plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+                        term_coverage=best_cov)
 
     if lexical_ok and not cfg.prefer_structural_unknown \
             and lexical[0][1] != best_value:
@@ -810,4 +1252,5 @@ def execute_frontier(view, question, graded=False, config=None):
                     missing=tuple(dict.fromkeys(unknown_ports)) or ('unresolved dependency',),
                     semantic_hash=view.semantic_hash,
                     program=(best_fp.plan.constraints,),
-                    plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]))
+                    plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
+                    term_coverage=best_cov)
