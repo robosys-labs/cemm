@@ -253,7 +253,7 @@ def _op_surface(view, leaf, span_table=None):
         return text
 
 
-def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _counter=None):
+def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _counter=None, confidence=1.0):
     """Materialize a native template tree into the view kernel.
 
     Returns a dict describing created refs. Holes become ``missing_roles``
@@ -318,7 +318,7 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
         modality = Epistemic.PREDICTED if (phase in ('intended', 'hypothetical', 'prevented')
                                            or tense == 'future') else Epistemic.REPORTED
         fr = k.add_frame(pred, roles, phase=(phase or 'actual'), modality=modality,
-                         polarity=int(sign), evidence=ev, identity=next_fid(),
+                         polarity=int(sign), evidence=ev, identity=next_fid(), confidence=float(confidence),
                          missing_roles=tuple(missing), tense=tense,
                          quantities=tuple(quantities), shades=tuple(shades),
                          attributes=tuple(attributes))
@@ -333,7 +333,7 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
         v_id = resolve_entity(view, val, span_table, create=True)
         st = k.add_state(srel, s_id, v_id, time=_opt_int(start),
                          end=_opt_int(end),
-                         epistemic=Epistemic.REPORTED, evidence=ev, polarity=int(sign))
+                         epistemic=Epistemic.REPORTED, confidence=float(confidence), evidence=ev, polarity=int(sign))
         return {'state': st, 'frame': None}
 
     if tag == TRANS:
@@ -347,11 +347,11 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
         if b_id is not None and not is_hole(from_val):
             f_id = resolve_entity(view, from_val, span_table, create=True)
             created.append(k.add_state(srel, b_id, f_id, time=max(0, after - 1), end=after - 1,
-                                       epistemic=Epistemic.REPORTED, evidence=ev, polarity=int(sign)))
+                                       epistemic=Epistemic.REPORTED, confidence=float(confidence), evidence=ev, polarity=int(sign)))
         if b_id is not None and not is_hole(to_val):
             t_id = resolve_entity(view, to_val, span_table, create=True)
             created.append(k.add_state(srel, b_id, t_id, time=after, end=None,
-                                       epistemic=Epistemic.REPORTED, evidence=ev, polarity=int(sign)))
+                                       epistemic=Epistemic.REPORTED, confidence=float(confidence), evidence=ev, polarity=int(sign)))
             try:
                 k._clock=max(getattr(k,'_clock',0),after)
             except Exception:
@@ -360,15 +360,15 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
             if srel.split('::')[-1] in ('color', 'attribute', 'kind'):
                 roles[srel.split('::')[-1]] = t_id
             fr = k.add_frame('become', roles, phase='actual', modality=Epistemic.REPORTED,
-                             polarity=int(sign), evidence=ev, identity=next_fid())
+                             polarity=int(sign), evidence=ev, identity=next_fid(), confidence=float(confidence))
             return {'states': tuple(created), 'frame': fr.identity}
         return {'states': tuple(created), 'frame': None}
 
     if tag == EDGE:
         _t, kind, cause_t, effect_t, direction = tree
         direction = int(direction)
-        c = materialize(view, cause_t, ev, source_uid, span_table, counter)
-        e = materialize(view, effect_t, ev, source_uid, span_table, counter)
+        c = materialize(view, cause_t, ev, source_uid, span_table, counter, confidence=confidence)
+        e = materialize(view, effect_t, ev, source_uid, span_table, counter, confidence=confidence)
         out = {'cause': c, 'effect': e, 'frame': e.get('frame')}
         if c.get('frame') and e.get('frame'):
             try:
@@ -382,8 +382,8 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
 
     if tag == CONTENT:
         _t, parent_t, child_t, mode, factuality = tree
-        p = materialize(view, parent_t, ev, source_uid, span_table, counter)
-        c = materialize(view, child_t, ev, source_uid, span_table, counter)
+        p = materialize(view, parent_t, ev, source_uid, span_table, counter, confidence=confidence)
+        c = materialize(view, child_t, ev, source_uid, span_table, counter, confidence=confidence)
         out = {'parent': p, 'child': c, 'frame': p.get('frame')}
         if p.get('frame') and c.get('frame'):
             try:
@@ -404,7 +404,7 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
         st = k.add_state(srel, resolve_entity(view, subj, span_table, create=True),
                          resolve_entity(view, val, span_table, create=True),
                          time=start_i, end=stop_i - 1, epistemic=Epistemic.REPORTED,
-                         evidence=ev, polarity=1)
+                         confidence=float(confidence), evidence=ev, polarity=1)
         return {'state': st, 'frame': None}
 
     if tag == ORDINAL:
@@ -1280,6 +1280,7 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
             return Decision('hypothesis', True, alternatives=(False,),
                             missing=('proof incomplete',), semantic_hash=semantic_hash,
                             program=program, plan_hash=plan_hash, route='unified-template',
+                            probabilities=((True, float(pos[0].probability or 0.)),),
                             term_coverage=tuple(pos[0].coverage or ()))
         return Decision('unknown', None, missing=('no native witness',),
                         semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
@@ -1386,7 +1387,8 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
     if len(clean_values) == 1 and best_rec['value'] in clean_values:
         cert = _certify_strict(view, question, best_rec, cfg, clean_values)
         if cert is not None:
-            return cert
+            from dataclasses import replace as _dc_replace
+            return _dc_replace(cert, probabilities=((cert.value, float(best_rec.get('mass') or 0.)),))
     unknown_ports = []
     for term, status in best_rec['cov']:
         if status == 'unknown' and len(term) >= 4:
@@ -1397,4 +1399,5 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                     alternatives=tuple(r[6]['value'] for r in ranked[1:5]),
                     missing=missing, semantic_hash=semantic_hash,
                     program=program, plan_hash=plan_hash, route='unified-template',
+                    probabilities=((best_rec['value'], float(best_rec.get('mass') or 0.)),),
                     term_coverage=best_rec['cov'])

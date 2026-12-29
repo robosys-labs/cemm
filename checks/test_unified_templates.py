@@ -230,6 +230,22 @@ class UnifiedTemplateTests(unittest.TestCase):
         self.assertEqual(d.value, 'mina')
         self.assertNotEqual(d.value, 'boy')
 
+    def test_parse_posterior_flows_into_materialization_confidence(self):
+        s = Sapiens(unified=True).apply_school_grammar()
+        scored = s.language.parse_template_scored('Mina carried kettle to Tomas.', goal='T', limit=8)
+        self.assertTrue(scored)
+        self.assertTrue(all(isinstance(_s, float) for _m, _s, _src in scored))
+        s.read('Mina carried kettle to Tomas.')
+        uv = s._unified_situation()
+        confs = [f.confidence for f in uv.k.frames.values() if f.predicate == 'carry']
+        self.assertTrue(confs)
+        self.assertTrue(all(0.0 < c <= 1.0 for c in confs))
+        _q = s.language.parse_template('What did Mina carry to Tomas?', goal='Q', limit=8)
+        self.assertTrue(_q)
+        d = T.execute_template(uv, _q[0], question='What did Mina carry to Tomas?')
+        self.assertEqual(d.value, 'kettle')
+        self.assertTrue(getattr(d, 'probabilities', ()))
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

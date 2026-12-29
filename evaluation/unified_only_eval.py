@@ -30,22 +30,30 @@ def _run_items(items, lang, label):
         s.apply_school_grammar()
         s.read(ctx)
         uv = s._unified_situation()
-        trees = s.language.parse_template(q, goal='Q', limit=8)
+        _scored = s.language.parse_template_scored(q, goal='Q', limit=8)
+        trees = [_m for _m, _s, _src in _scored]
         val = None
         status = 'no_parse'
         if trees:
             parsed += 1
             from cemm_sapiens.frontier import _coverage_key as _covkey
             _best_key = None
-            for tree in trees:
+            import math as _math
+            _scores = [float(_s) for _m, _s, _src in _scored]
+            _top = max(_scores) if _scores else 0.
+            _den = sum(_math.exp(_s - _top) for _s in _scores) or 1.
+            _weights = [_math.exp(_s - _top) / _den for _s in _scores]
+            for _ti, tree in enumerate(trees):
                 if T.has_pronoun_leaf(tree, lang):
                     continue
                 d = T.execute_template(uv, tree, question=q)
                 if d.value is not None:
+                    _mass = float(d.probabilities[0][1]) if getattr(d, 'probabilities', ()) else 0.
+                    _w = _weights[_ti] if _ti < len(_weights) else 0.
                     _key = (0 if d.status == 'supported' else 1,
                             1 if T.tree_incompatible(uv, tree) else 0,
                             0 if d.status == 'hypothesis' else 1,
-                            _covkey(d.term_coverage),
+                            _covkey(d.term_coverage), -(_w * _mass),
                             -T.tree_role_score(uv, tree))
                     if _best_key is None or _key < _best_key:
                         _best_key = _key

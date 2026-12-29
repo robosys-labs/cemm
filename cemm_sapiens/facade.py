@@ -190,7 +190,8 @@ class Sapiens(LegacyTraining):
         sentences=[str(r.data.get('text','')) for r in records] or [s for s,_o in self.language.segment(story)]
         for index,sentence in enumerate(sentences):
             rid=records[index].key if index < len(records) else f'u{index+1}'
-            trees=self.language.parse_template(sentence,goal='T',limit=8)
+            _scored=self.language.parse_template_scored(sentence,goal='T',limit=8)
+            trees=[_m for _m,_s,_src in _scored]
             if trees:
                 from .templates import has_pronoun_leaf as _has_pron
                 if _has_pron(trees[0], self.language):
@@ -202,7 +203,12 @@ class Sapiens(LegacyTraining):
                     if combined is not None:
                         merged=combined
                 try:
-                    materialize(view,merged,source_uid=rid)
+                    import math as _math
+                    _scores=[float(_s) for _m,_s,_src in _scored]
+                    _top=max(_scores) if _scores else 0.
+                    _den=sum(_math.exp(_s-_top) for _s in _scores) or 1.
+                    _conf=_math.exp(_scores[0]-_top)/_den if _scores else 1.0
+                    materialize(view,merged,source_uid=rid,confidence=min(1.0,max(0.01,_conf)))
                 except Exception:
                     continue
                 continue
@@ -360,16 +366,22 @@ class Sapiens(LegacyTraining):
         _unified_candidate=None
         if getattr(self,'_unified',False) and not cut:
             try:
-                trees=self.language.parse_template(question,goal='Q',limit=8)
+                _scored_q=self.language.parse_template_scored(question,goal='Q',limit=8)
+                trees=[_m for _m,_s,_src in _scored_q]
             except Exception:
-                trees=()
+                _scored_q=(); trees=()
             if trees:
                 from .templates import execute_template, has_pronoun_leaf as _has_pron
                 from .frontier import _coverage_key as _covkey
                 trees=[_t for _t in trees if not _has_pron(_t, self.language)]
                 _best=None; _best_key=None
                 from .templates import tree_role_score as _role_score, tree_incompatible as _incompat
-                for _tree in trees:
+                import math as _math
+                _qscores=[float(_s) for _m,_s,_src in _scored_q]
+                _qtop=max(_qscores) if _qscores else 0.
+                _qden=sum(_math.exp(_s-_qtop) for _s in _qscores) or 1.
+                _qweights=[_math.exp(_s-_qtop)/_qden for _s in _qscores]
+                for _ti,_tree in enumerate(trees):
                     _uv=self._unified_situation()
                     d=execute_template(_uv,_tree,
                                        select_holes=('h0',),mode='bind',
@@ -377,12 +389,16 @@ class Sapiens(LegacyTraining):
                                        config=getattr(self,'_frontier_config',None))
                     if d.status=='supported':
                         return d
-                    if d.status!='unknown' and d.value is not None and _best is None \
+                    if d.status!='unknown' and d.value is not None \
                             and all(_s=='satisfied' for _t,_s in (getattr(d,'term_coverage',()) or ())):
-                        # First clean value-producing parse is the rescue
-                        # candidate; later trees only replace it when supported.
-                        _best=d
-                if _best is not None:
+                        _mass=float(d.probabilities[0][1]) if getattr(d,'probabilities',()) else 0.
+                        _w=_qweights[_ti] if _ti < len(_qweights) else 0.
+                        _key=(1 if _incompat(_uv, _tree) else 0,
+                              0 if d.status=='hypothesis' else 1, _covkey(d.term_coverage),
+                              -(_w*_mass), -_role_score(_uv, _tree))
+                        if _best_key is None or _key<_best_key:
+                            _best_key=_key; _best=d
+                if _best is not None and _unified_candidate is None:
                     _unified_candidate=_best
             # Starter bridge: Compiler causal/state/boundary plans as templates.
             # Uncertified unified candidates rescue legacy abstentions only;

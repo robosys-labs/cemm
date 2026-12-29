@@ -193,6 +193,15 @@ class Language:
 
     def parse_template(self,text,goal='T',limit=8,max_span_tokens=6,familiar=()):
         """Parse text into native template trees (complete coverings only)."""
+        return tuple(m for m, _s, _src in self.parse_template_scored(
+            text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=familiar))
+
+    def parse_template_scored(self,text,goal='T',limit=8,max_span_tokens=6,familiar=()):
+        """Parse into (tree, score, sources) ranked by chart score, then specificity."""
+        return tuple((p.meaning, float(p.score), tuple(p.sources)) for p in self._parse_template_parses(
+            text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=familiar))
+
+    def _parse_template_parses(self,text,goal='T',limit=8,max_span_tokens=6,familiar=()):
         tokens=self.tokens(text)
         while tokens and not any(ch.isalnum() for ch in tokens[0]):
             tokens=tokens[1:]
@@ -233,7 +242,7 @@ class Language:
             return 1 if isinstance(tree,str) and tree else 0
         # Chart score first (literal-heavier productions beat all-slot ones);
         # specificity breaks score ties (e.g. intended/future vs plain).
-        return tuple(p.meaning for p in sorted(parses,key=lambda p:(-p.score,-_specificity(p.meaning))))
+        return tuple(sorted(parses,key=lambda p:(-p.score,-_specificity(p.meaning))))
 
     def infer_leaf(self,text,tree,source,weight=1.):
         """Fill a missing lexical item through inverse execution of known rules."""

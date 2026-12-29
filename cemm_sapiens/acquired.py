@@ -317,7 +317,7 @@ class AcquiredLanguageMemory:
         self._lemma_cache.clear()
         return self
 
-    def parse_template(self,text,goal='T',limit=8,max_span_tokens=6):
+    def _familiar_words(self):
         _familiar=set()
         try:
             _familiar.update(str(x) for x in getattr(self.lexicon,'actions',()))
@@ -326,7 +326,13 @@ class AcquiredLanguageMemory:
             _familiar.update(str(x) for x in getattr(self.template_language,'words',()))
         except Exception:
             pass
-        return self.template_language.parse_template(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=frozenset(_familiar))
+        return frozenset(_familiar)
+
+    def parse_template(self,text,goal='T',limit=8,max_span_tokens=6):
+        return self.template_language.parse_template(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=self._familiar_words())
+
+    def parse_template_scored(self,text,goal='T',limit=8,max_span_tokens=6):
+        return self.template_language.parse_template_scored(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=self._familiar_words())
 
     def retract(self,source):
         changed=self.lessons.pop(source,None) is not None

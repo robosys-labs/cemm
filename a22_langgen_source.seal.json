@@ -1,11 +1,11 @@
 {
- "aggregate_sha256": "bd50538469c810332f716ca440372b5d36a69d3974cc6847475875008d55f83d",
+ "aggregate_sha256": "bf3217a5a6d98454635288c6b02935c50dd2d4f2e2df814df493ffe47f04ae2a",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
   "_training.py": "e1c802871122ef3f9d3bfdcf9646cfc3ebc5bcbcbecabafdbd4c4a73d83031d1",
   "accounting.py": "9e855b7a920810aa758aa3d36ad954a886785453b4f8347c85635fb89e97dd5e",
-  "acquired.py": "fed7a1a0c9c381b528ec1a71b9439852b9fb1acdba30ace857c8d5497e073d12",
+  "acquired.py": "2d07e22032c542e8daf245d932d06bca4cbf58696870c800f856e1e18140cf08",
   "associations.py": "10b7e2faab7b51c698d98ca2643e5d4b9f9c8b59dc577dd7b3db4e921aeae7c4",
   "associative_memory.py": "2eecae1a2370423e6a0d586d9491f106036955294bd7613236da3e241a9f821b",
   "binding.py": "1fd240039c87fae28571f4bcfde1c74e6d45554b2a2fe97a579d0dfc9a0c008f",
@@ -25,7 +25,7 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "bbc708c2adae3379e9d74dcbe74b542a71426c97989d20774b706aeed6c4ad20",
+  "facade.py": "68b5cd3e1a06a48b52af20a3d683b66cbd2a725a220f7b4d549065988a956fb0",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
   "frontier.py": "e3e45a2d9a5b515c660d1e2f35a714f37ef29b7dde088dcfd37a788b5f0bb08a",
@@ -37,7 +37,7 @@
   "joint.py": "5967aef0a7dabc4e2e2f20649ee94f21743c54c791470848df3df53106a66a7f",
   "journal.py": "694abc3aa9177e87a4f11a5509d23d02994eb343eb6918561702714f26f553a0",
   "knowledge.py": "72dda05af29df8cf71c531d8029b96a7e7767de11999115891f0ef811ba8d77b",
-  "language.py": "3e19d012924aae4fd2187ed1788c0a01abd22654d9e79519f101d634545301e6",
+  "language.py": "838790cda641fa89eab8c097284f60a7be5fa345a4a8ec5a4376661ebb293604",
   "learning.py": "e6dfea98afdc8adad201a7008db7b947fa074d0332e75affcf808930f2f993ae",
   "learning_gate.py": "f6123ff3cd0623fc7d2acb34d6bccab2848ab3314d92360fbd56260c7eff4708",
   "lexical_space.py": "107a1443310bddeef470f96050f3ff2d0e4ca0502c07c80c92e3a86589ae6951",
@@ -67,7 +67,7 @@
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
   "situation.py": "1b5d40910634586aad5382b0b83a8cdce62f80a4dcfd1e6932e3095842db90a2",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
-  "templates.py": "b4d8d00cffc5132c67b4cb5c5ec29fb9ed6726221bfb33d260da295f77a27554",
+  "templates.py": "06c1f686d985fdf35a010ba61ca7141b473a21031984829f772d8252d2be24bf",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
   "proposals\\alignment.py": "b9248787920815b686907468192281c78478ac15b392c8eb6cc3e0ef71e11795",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 18: familiarity-aware Chart.pack prefer hook added then reverted at call sites (per-pack tree walks slowed parsing ~5x, killed after 96 CPU-minutes; temporary-span familiarity weights already bias scores), beam limit restored 16->8 (16 gained no parses), session-surface fallback in template resolve_entity, which-head descriptor demotion unit-verified. Gate checks 361/tests 283/acceptance 58 OK. Probe unified 15/15; unified-only SQuAD parse 231/300 EM 0.0167 F1 0.0271, MC160 parse 221/240 EM 0.0292 F1 0.0547. 0.62 dev gate NOT met, holdout untouched."
+ "note": "Step 19: unified probability thread - parse_template_scored posteriors softmaxed into unified materialization confidence (frames/fluents/transitions), execute_template publishes kernel row mass on Decision.probabilities, best-of-trees selection combines tree posterior x execution mass after logical coverage gates. Gate checks 362/tests 283/acceptance 58 OK. Probe unified 15/15 maintained; unified-only (U5 guard, 0.62 NOT met, holdout untouched): SQuAD EM 0.0133 F1 0.0238, MC160 EM 0.0333 F1 0.0594."
 }
