@@ -261,6 +261,9 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
     One frame identity per source clause occurrence (``frame:<uid>.<n>``).
     """
     validate_tree(tree)
+    if tree[0] == QUERY:
+        return materialize(view, tree[3], evidence, source_uid, span_table, _counter,
+                           confidence=confidence)
     if _counter is None:
         _counter = getattr(view, '_unified_counter', None)
         if _counter is None:
@@ -1219,15 +1222,16 @@ class _Lowerer:
             self.soft.append(term); self.non_wh.append(term)
         if time_ref is not None:
             tref = self.ref(time_ref, 'time', ev)
-            if is_hole(time_ref):
+            if is_hole(time_ref) and tref == '?answer':
                 self.hard.append(('frame_role', ev, 'time', tref))
             else:
-                term = ('soft', 'frame_role', ev, 'time', self.grounded(time_ref))
+                term = ('soft', 'frame_role', ev, 'time',
+                        tref if is_hole(time_ref) else self.grounded(time_ref))
                 self.soft.append(term); self.non_wh.append(term)
         for _rt, port, val in role_nodes:
             rref = self.ref(val, port, ev)
             if is_hole(val):
-                if rref in self.selected:
+                if rref == '?answer':
                     self.hard.append(('frame_role', ev, port, rref))
                 else:
                     # Secondary/unselected holes are referential, not exact
@@ -1243,6 +1247,10 @@ class _Lowerer:
                 tgt = self.grounded(val)
                 term = ('soft', 'frame_role', ev, 'shade', tgt)
                 self.soft.append(term); self.non_wh.append(term)
+                _bearer = next((rv for _rt, p, rv in role_nodes if p == port and not is_hole(rv)), None)
+                if _bearer is not None:
+                    tterm = ('soft', 'frame_role', ev, 'shade_target', self.grounded(_bearer))
+                    self.soft.append(tterm); self.non_wh.append(tterm)
             elif kind == 'attribute':
                 term = ('soft', 'frame_role', ev, f'{port}_attribute', self.grounded(val))
                 self.soft.append(term); self.non_wh.append(term)
@@ -1340,7 +1348,14 @@ def lower_query(view, tree, select_holes=('h0',), mode='bind', aggregation=None,
     from .frontier import FrontierPlan
     lw = _Lowerer(view, span_table, select_holes)
     root_ref = lw.walk(tree)
-    select_vars = tuple(hole_var(h) for h in select_holes)
+    # Only hard-bound holes can be selected outputs. Soft-only holes still
+    # participate as probes (and appear in row bindings when satisfied), but an
+    # unbound select would make native execution reject the whole row.
+    hard_vars = {tok for t in lw.hard for tok in t[1:]
+                 if isinstance(tok, str) and tok.startswith('?')}
+    select_vars = tuple(hole_var(h) for h in select_holes if hole_var(h) in hard_vars)
+    if not select_vars and select_holes:
+        select_vars = (hole_var(select_holes[0]),)
     if mode == 'polar':
         select_vars = (root_ref,) if isinstance(root_ref, str) and root_ref.startswith('?') else ('?answer',)
     phase_expected = ''
@@ -1420,6 +1435,11 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                         semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
                         route='unified-template')
 
+    def hole_bindings(row):
+        bound = dict(row.bindings or ())
+        return tuple((h, bound[hole_var(h)]) for h in select_holes
+                     if hole_var(h) in bound)
+
     def render_row(row):
         if len(select_holes) == 1:
             _primary = holes.get(select_holes[0])
@@ -1456,8 +1476,10 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
         b = dict(row.bindings or ())
         for h in select_holes:
             var = hole_var(h)
-            val = b.get(var, row.value)
-            parts.append(str(view.display(val)) if val is not None else '')
+            val = b.get(var)
+            if val is None:
+                continue
+            parts.append(str(view.display(val)))
         conj = ''
         try:
             conj = view.language.lexicon.joiner_form('conj', exclude=('alternative', 'contrast', 'consequence'))
@@ -1513,7 +1535,8 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
         if cert is not None:
             from dataclasses import replace as _dc_replace
             return _dc_replace(cert, probabilities=((cert.value, float(best_rec.get('mass') or 0.)),),
-                                probes=tuple(fp.plan.soft))
+                                probes=tuple(fp.plan.soft),
+                                hole_bindings=hole_bindings(best_rec['row']))
     unknown_ports = []
     for term, status in best_rec['cov']:
         if status == 'unknown' and len(term) >= 4:
@@ -1525,4 +1548,5 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                     missing=missing, semantic_hash=semantic_hash,
                     program=program, plan_hash=plan_hash, route='unified-template',
                     probabilities=((best_rec['value'], float(best_rec.get('mass') or 0.)),),
-                    term_coverage=best_rec['cov'], probes=tuple(fp.plan.soft))
+                    term_coverage=best_rec['cov'], probes=tuple(fp.plan.soft),
+                    hole_bindings=hole_bindings(best_rec['row']))

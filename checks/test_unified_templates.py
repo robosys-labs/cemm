@@ -285,6 +285,34 @@ class UnifiedTemplateTests(unittest.TestCase):
         # Agreement is soft evidence: it never yields a certificate by itself.
         self.assertLessEqual(T.tree_proposal_agreement(uv, good, q), 2)
 
+    def test_multi_hole_partial_answer_surfaces_validated_holes(self):
+        from cemm_sapiens.situation import Situation
+        s = Sapiens(unified=True)
+        uv = Situation((), 32, s.language, frontier=True)
+        T.materialize(uv, T.frame('mova', {'actor': 'pika'}), source_uid='u1')
+        # Actor is the exact selected hole; item is a secondary (soft) hole
+        # that the passage never records.
+        tree = T.query(T.frame('mova', {'actor': T.hole('h0'), 'item': T.hole('extra')}),
+                       holes=('h0', 'extra'))
+        d = T.execute_template(uv, tree, question='')
+        self.assertIsNotNone(d.value)
+        self.assertIn('pika', str(d.value))
+        self.assertTrue(d.hole_bindings)
+        self.assertIn('h0', {h for h, _v in d.hole_bindings})
+        self.assertNotIn('extra', {h for h, _v in d.hole_bindings})
+        self.assertIn('item', d.missing)
+
+    def test_multi_hole_certification_requires_stable_holes(self):
+        from cemm_sapiens.frontier import _multi_hole_stable
+        fp = T.compiler_request_plan if False else None
+        rec_a = {'row': type('R', (), {'bindings': (('?answer', 'x'), ('?h:y', 'a'))})()}
+        rec_b = {'row': type('R', (), {'bindings': (('?answer', 'x'), ('?h:y', 'b'))})()}
+        plan = type('FP', (), {'plan': type('P', (), {'select': ('?answer', '?h:y')})()})()
+        clean = {'x': {'a': {**rec_a, 'plan': plan}, 'b': {**rec_b, 'plan': plan}}}
+        self.assertFalse(_multi_hole_stable({**rec_a, 'plan': plan}, clean, 'x'))
+        clean2 = {'x': {'a': {**rec_a, 'plan': plan}}}
+        self.assertTrue(_multi_hole_stable({**rec_a, 'plan': plan}, clean2, 'x'))
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

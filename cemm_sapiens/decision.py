@@ -28,6 +28,7 @@ class Decision:
     reasoning:object=None
     term_coverage:tuple=()
     probes:tuple=()
+    hole_bindings:tuple=()
     @property
     def estimate(self):
         if self.reasoning is None:return self.value

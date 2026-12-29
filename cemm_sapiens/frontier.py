@@ -1354,11 +1354,12 @@ def _identity_stable(view, fp, row):
             uid = str(ev_ref).removeprefix('frame:')
             domain = (getattr(view.k, 'identity_domains', {}) or {}).get(uid, {}).get(t[2], ())
             if not domain or len(domain) <= 1:
-                return True
+                continue
             sel = bindings.get(t[3], row.value)
             sel_mass = max((p for v, p in domain if v == sel), default=0.)
             rival = max((p for v, p in domain if v != sel), default=0.)
-            return sel_mass > rival
+            if not sel_mass > rival:
+                return False
     return True
 
 
@@ -1399,6 +1400,22 @@ def _promoted_replays(view, fp, row, expected_raw):
         return False
 
 
+def _multi_hole_stable(best_rec, clean_values, best_value):
+    """Every selected hole must be uniquely bound among clean records of the value."""
+    fp = best_rec.get('plan')
+    select = tuple(getattr(getattr(fp, 'plan', None), 'select', ()) or ())
+    if len(select) <= 1:
+        return True
+    bucket = clean_values.get(best_value) or {}
+    recs = list(bucket.values()) if isinstance(bucket, dict) else list(bucket)
+    for var in select:
+        vals = {dict(getattr(r.get('row'), 'bindings', ()) or ()).get(var) for r in recs}
+        vals.discard(None)
+        if len(vals) > 1:
+            return False
+    return True
+
+
 def _certify_strict(view, question, best_rec, cfg, clean_values, _replaying=False):
     """Strict frontier certification on one full-coverage candidate record.
 
@@ -1413,6 +1430,8 @@ def _certify_strict(view, question, best_rec, cfg, clean_values, _replaying=Fals
     if best_value is None or isinstance(best_value, bool):
         return None
     if len(clean_values) != 1 or best_value not in clean_values:
+        return None
+    if not _multi_hole_stable(best_rec, clean_values, best_value):
         return None
     best_fp = best_rec['plan']
     best_row = best_rec['row']
