@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 31: person-type suitability as frontier evidence - data-driven person category switch, positive-only person evidence (entity types, kind membership, curriculum surface tags, proper surface), extra unknown penalty plus person-type missing for person requests, strict admission requires person evidence; tag-free languages inert. Legacy 'idea' supported answer intentionally unchanged (neutral-integration doctrine: who alone must not impose personhood); real fix requires animacy acquisition. Gate checks 384/tests 283/acceptance 58 OK; probe unified 15/15."
+ "note": "Step 32: failure trace on 40 sampled SQuAD-dev failures (unified, U5 guard) - 90% construction (45% gold absent from graph, 20% wrong port, 20% no question proposal, 5% wrong operator) vs 10% ranking. Recurring patterns: dependent role paths carry answers (attribute/modifier, descriptor_possessor, location/landmark), base participant beats described value, missing proposals, ungrounded gold. Full gate remains green (384/tests 283/acceptance 58)."
 }
