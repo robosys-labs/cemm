@@ -34,8 +34,11 @@ def main(argv=None):
             for _tree in trees:
                 d = T.execute_template(s._unified_situation(), _tree, question=case['question'])
                 if d.value is not None:
-                    d_val, d_status = d.value, d.status
-                    break
+                    if d_val is None:
+                        d_val, d_status = d.value, d.status
+                    if all(_s == 'satisfied' for _t, _s in (getattr(d, 'term_coverage', ()) or ())):
+                        d_val, d_status = d.value, d.status
+                        break
             uni_pass = (d_val is True) if exp == '__true__' else (
                 d_val is not None and exp.casefold() in str(d_val).casefold())
             # Legacy frontier reference.

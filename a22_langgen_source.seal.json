@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 15: generative clause realization via Chart.generate inversion of taught template grammar (temporary familiar-span productions, retracted after use) inserted between extractive frame display and role-join fallback in predicate-hole rendering; familiar-vocabulary bonus for temporary slot spans in chart parsing. Gate checks 360/tests 283/acceptance 58 OK. Probe unified 11/11; unified-only SQuAD EM 0.0167 F1 0.0299 MC160 EM 0.0250 F1 0.0543; unified story holdout 20/160 overall 17.5% foil_supported 0. 0.62 dev gate NOT met, holdout untouched."
+ "note": "Step 16: school-grammar seed expansion as data-only template lessons (quantity amount statements/questions, which-head subject questions with descriptor restrictions, relative-clause and fronted-when content statements), probe clean-coverage selection fix, familiarity bonus calibrated back to 4x after 16x flipped transition parse ranking. Gate checks 360/tests 283/acceptance 58 OK. Probe unified 14/14 (legacy 9/14). Unified-only (U5 guard, 0.62 NOT met, holdout untouched): SQuAD parse 231/300 EM 0.0167 F1 0.0271; MC160 parse 221/240 EM 0.0292 F1 0.0547."
 }

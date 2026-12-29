@@ -11,6 +11,9 @@
     {"id": "polar-true", "purpose": "participants", "passage": "Mina carried kettle to Tomas.", "question": "Did Mina carry kettle?", "expected": "__true__"},
     {"id": "comparative-polar", "purpose": "description", "passage": "kettle is bigger than plant.", "question": "Is kettle bigger than plant?", "expected": "__true__"},
     {"id": "reported-inner", "purpose": "participants", "passage": "Mina said Tomas carried kettle.", "question": "What did Tomas carry?", "expected": "kettle"},
-    {"id": "pronoun-actor", "purpose": "participants", "passage": "Mina bought kettle. She carried kettle.", "question": "Who carried kettle?", "expected": "mina"}
+    {"id": "pronoun-actor", "purpose": "participants", "passage": "Mina bought kettle. She carried kettle.", "question": "Who carried kettle?", "expected": "mina"},
+    {"id": "how-many", "purpose": "participants", "passage": "Mina carried three kettles.", "question": "How many kettles did Mina carry?", "expected": "three"},
+    {"id": "which-person", "purpose": "participants", "passage": "Mina carried kettle.", "question": "Which person carried kettle?", "expected": "mina"},
+    {"id": "relative-actor", "purpose": "participants", "passage": "Mina saw Tomas who carried kettle.", "question": "Who carried kettle?", "expected": "tomas"}
   ]
 }
