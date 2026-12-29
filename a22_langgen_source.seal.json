@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 25: graded question-agreement validation (operator equivalence + hole-port suitability vs independently parsed proposals) as a selection key, never a certificate - per direction that CEMM maximizes validation rather than pursuing 100% certification (strict proof only at admission boundaries). Gate checks 372/tests 283/acceptance 58 OK. Probe unified 15/15; unified-only SQuAD EM 0.0200 F1 0.0329 unchanged, MC160 EM 0.0292 F1 0.0668 (was 0.0660). 0.62 dev gate NOT met, holdout untouched."
+ "note": "Step 26: CEMM-Ultra 0.24.0a21 continuity archive reviewed read-only. Incorporated exhaustive-enumeration probability tests (mention masses, independent-mention count aggregation, soft coverage statuses). Evidence source-reliability scaling of kernel mass evaluated and reverted (regressed 7 established learning/schema tests). Candidate later ideas documented (unexplored mass, cuts/token accounting, source-confidence conditioning). Gate checks 375/tests 283/acceptance 58 OK."
 }
