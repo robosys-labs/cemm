@@ -1,0 +1,3806 @@
+{
+ "summary": {
+  "squad_dev": {
+   "suite": "squad_dev300",
+   "n": 300,
+   "parsed": 231,
+   "parse_rate": 0.77,
+   "em": 0.02,
+   "f1": 0.0329
+  },
+  "mc160": {
+   "suite": "mc160_240",
+   "n": 240,
+   "parsed": 219,
+   "parse_rate": 0.9125,
+   "em": 0.0292,
+   "f1": 0.0668
+  },
+  "guard": "forbid_u5_weights",
+  "mode": "unified_only_seed_applied"
+ },
+ "squad_rows": [
+  {
+   "question": "What do closed rivers serve as after they close?",
+   "value": "rivers",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What changed the Rhine's Delta?",
+   "value": "the construction of delta works",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What is the term for closing off rivers that are no longer connected?",
+   "value": "drainage",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the construction that changed the Rhine's Delta?",
+   "value": "drainage",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the average age of people who live in Newcastle?",
+   "value": "According",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Scottish or Irish describe the type of what people in Newcastle have?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of surnames is their a strong presence of?",
+   "value": "According",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the smallest number of Bolivians it's estimated live in Newcastle?",
+   "value": "According",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What percentage of Newcastle's population is it believed the Bolivians account for?",
+   "value": "According",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When forces are from the presence of differnet objects, what law gives symmetry?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What law staes that forces are interactions between bodies?",
+   "value": "bodies",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of force does not exist under Newton's third law?",
+   "value": "F",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the equality of forces between two objects exerting force on each other??",
+   "value": "F",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the most frequent musical contributor to Doctor Who in the first 15 years of the show?",
+   "value": "Dudley Simpson",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What was the episode name of Simpson's first Doctor Who score?",
+   "value": "Dudley Simpson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what decades was Dudley Simpson most active in contributing to Doctor Who?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the last Doctor Who episode that Dudley Simpson wrote music for?",
+   "value": "Dudley Simpson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what episode did Dudley Simpson play a music conductor?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The frequent availability of what substance allowed land-based steam engines to exhaust a great deal of steam?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "People of what nationality invented the steam turbine?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was an example of a type of warship that required high speed?",
+   "value": "superseded",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Other than warships, what ships typically required high speeds?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what year was HMS Dreadnought launched?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Along with non-governmental and nonstate schools, what is another name for private schools?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Along with sport and art, what is a type of talent scholarship?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Rather than taxation, what are private schools largely funded by?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What right do private schools have that public schools don't?",
+   "value": "Private",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What modern-day country was Tesla born in?",
+   "value": "Father",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the occupation of Tesla's father?",
+   "value": "Father",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was special about Tesla's memory?",
+   "value": "Father",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did Tesla credit for his abilities?",
+   "value": "born",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Tesla's fathers occupation?",
+   "value": "Father",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Tesla's father's name?",
+   "value": "Father",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Tesla's mother's name?",
+   "value": "Father",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What were Tesla's mother's special abilities?",
+   "value": "nikola credited his eidetic memory",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did Tesla believe his talents came from?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does LGM stands for?",
+   "value": "than",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the analysis from the sediment deposits indicate? ",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are some of scientists arguments? ",
+   "value": "000",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How has this debate been proven?",
+   "value": "000",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How are the explanations supported?",
+   "value": "explanations",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.33333333333333337
+  },
+  {
+   "question": "There have been major changes in Amazon rainforest vegetation over the last how many years?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What caused changes in the Amazon rainforest vegetation?",
+   "value": "000",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What has been analyzed to compare Amazon rainfall in the past and present?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What has the lower rainfall in the Amazon during the LGM been attributed to?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Many changes in the vegetation of the amazon rainforest took place since the  Last Glacial Maximum, which was how many years ago?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Analysis of what kind of deposits from the Amazon Fan indicates a change in rainfall in the Amazon basin?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Changes in rainfall reduced what kind of vegetation cover in the Amazon basin?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Scientists disagree with how the Amazon rainforest changed over time with some arguing that it was reduced to isolated refugia seperated by what?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why is it difficult to resolve disagreements about the changes in the Amazon rainforest?",
+   "value": "significant",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The Hawaiian Islands are made up almost entirely of what?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the oldest known rock in the world?",
+   "value": "Grand Canyon",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of rock is found at the Grand Canyon?",
+   "value": "Grand Canyon",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The rocks at the Grand Canyon have been in place since when?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where is the oldest known rock in the world located?",
+   "value": "Grand Canyon",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of needlework was used in the creation of the Bayeux Tapestry?",
+   "value": "Kent",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Norman art's most well known piece?",
+   "value": "Kent",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who commissioned the Tapestry?",
+   "value": "Kent",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did the United States plan to subdue imperialistic tendencies? ",
+   "value": "opposition",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of Theodore Roosevelt’s policy of imperialism?",
+   "value": "Monroe",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What caused the US public to condemn the occupation of the philippines?",
+   "value": "Monroe",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country besides the Cuba did the United states try to annex in 1898?",
+   "value": "Monroe",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Smedley Butler call US foreign Policy?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which sized cars were the least demanded cars in the crisis?",
+   "value": "Engines",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country's cars became more highly sought after as they were more fuel efficient?",
+   "value": "Engines",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of engines does the American car typically have?",
+   "value": "Engines",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.33333333333333337
+  },
+  {
+   "question": "Which country's imports became the de facto mass market leaders?",
+   "value": "Engines",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many Kenyans are non-religious?",
+   "value": "Ahmadiyya",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What percent of the Muslim population lives in Kenya's Coastal Region?",
+   "value": "Ahmadiyya",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What religion is the western region mostly?",
+   "value": "Ahmadiyya",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much of the population is Hindu?",
+   "value": "Ahmadiyya",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What had Luther's community done to Jews years earlier?",
+   "value": "christianity",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did Luther write about, but seldom met?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther's area and tradition believe Jews to be guilty of?",
+   "value": "christianity",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Jews refuse to accept that caused Luther to call them blasphemers and liars?",
+   "value": "Jews",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther try to do for the Jews?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In which year did the V&A's Word and Image Department began a large scale digitization project?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the digitization project called?",
+   "value": "15 of Factory Project",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "The title of the digitization project was a reference to which artist?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Approximately how many images were digitized during the first year of the digitization project?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the second phase of the digitization project?",
+   "value": "15 of Factory Project",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the program that provides contracting work to local companies?",
+   "value": "super bowl program",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much money has been raised by the host committee?",
+   "value": "super bowl program",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What health company was a Super Bowl sponsor?",
+   "value": "super bowl program",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What clothing company was a Super Bowl sponsor?",
+   "value": "super bowl program",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What petroleum company was a Super Bowl sponsor?",
+   "value": "super bowl program",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which committee made an effort to invite companies owned by people, who are transgender or gay, to take part in contract business associated with Super Bowl 50.",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much money did the committee raise?",
+   "value": "super bowl program",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did the committee raise the money?",
+   "value": "Sponsors",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What is the Super Bowl program called that gives local companies business opportunities for the Super Bowl?",
+   "value": "super bowl program",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the service that gets local businesses contract chances with the Super Bowl?",
+   "value": "super bowl program",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "According to the text, how much money did the Host Committee raise?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the conventional method to measure the Rhine? ",
+   "value": "232",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the scale to measure the Rhine introduced? ",
+   "value": "232",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine river's measurement begin?",
+   "value": "Length",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine river's measurement end?",
+   "value": "Length",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What has shortened the Rhine river? ",
+   "value": "19th",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.125
+  },
+  {
+   "question": "What is the conventional measurement of the Rhine? ",
+   "value": "232",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the measurement of the Rhine introduced? ",
+   "value": "232",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine begin? ",
+   "value": "Length",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why has the Rhine been shortened?",
+   "value": "Length",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rhine end?",
+   "value": "Length",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What proportion did detached homes rise in 2010?",
+   "value": "25.6",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the proportion of shared and converted houses in 2011 put this dwelling type in the color-coded brackets?",
+   "value": "stock",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of markets is the dwelling type below?",
+   "value": "25.6",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Harrogate market is in the local what?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What market other than Harrogate, Cheltenham, Bath, inner London, Hastings and Brighton is overinflated?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What can be used to model tension forces?",
+   "value": "Forces Tension",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What do you use to let idea strings switch direction?",
+   "value": "string multiple times",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what way do idea strings transmit tesion forces?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the final effect of adding more and more idea strings to a load?",
+   "value": "Forces Tension",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.22222222222222224
+  },
+  {
+   "question": "What can increase the tension force on a load?",
+   "value": "Forces Tension",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who played Doctor Who on stage in the 70's?",
+   "value": "m1",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of the Doctor Who play from the 1980's?",
+   "value": "Pertwee",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What Doctor Who was written without Doctor Who in it?",
+   "value": "Pertwee",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of the play performed in the 1970's?",
+   "value": "Pertwee",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which actor was a replacement for Doctor Who due to the illness of the main actor?",
+   "value": "Pertwee",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the first true engine that was commercially successful?",
+   "value": "atmospheric engine invented",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "Who was the inventor of the atmospheric engine?",
+   "value": "atmospheric engine invented",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "About what year was the atmospheric engine invented?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was invented by Savery?",
+   "value": "atmospheric engine invented",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who conceptualized the piston?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is a term for schools that receive government assistance?",
+   "value": "category",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How are 'un-aided' schools different from 'aided' schools?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where is Galaxy Public School located?",
+   "value": "category",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In Nepalese private schools, what is the primary language of instruction?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In addition to English, what language is also often taught in Nepalese private schools?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did Tesla work in 1888?",
+   "value": "Pittsburgh",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What did Tesla work on in 1888?",
+   "value": "Pittsburgh",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What cycle AC current system did Tesla propose?",
+   "value": "Tesla",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What motor did they end up using instead of the one Tesla wanted? ",
+   "value": "Tesla",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Tesla's AC system used for in Pittsburgh?",
+   "value": "Tesla",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What ended up being used for the streetcars in the place of Tesla's system?",
+   "value": "Tesla",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the book written by Archeologist Betty Meggers?",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the maximum square miles did Betty Meggers claim that can be sustained in the rainforest? ",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What would be needed to host a larger population?",
+   "value": "agriculture",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Which findings suggested that the region was densely populated? ",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many people may have lived in the Amazon region during AD 1500?",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What feature of the Amazon made people believe it couldn't have many inhabitants?",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What well-known archeologist believed the Amazon didn't have many inhabitants?",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many inhabitants did Betty Meggers believe could occupy each square kilometre of the Amazon?",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what book did Betty Meggers describe the idea of the Amazon being sparsely populated?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which archaeologist proposed the idea that the Amazon rainforest couldn't sustain large populations? ",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which book discussed the theory about low populations in the Amazon rainforest?",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the theorized maximum population density per square kilometre for the Amazon rainforest?",
+   "value": "1980s it",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In 1500 AD how many people were believed to have lived in the Amazon region?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In the 1980s what was the population of the amazon region?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "This causes the rock unit as a whole to become longer and thinner. ",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Stretched rocks that pinch into lenses are known by what word? ",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where can the entire sedimentary sequence of the Grand Canyon be seen in less than the length of a meter?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Rocks that are a depth where they are ductilely stretched are also often what?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What causes rock extension?",
+   "value": "Fact",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where are Jersey and Guernsey",
+   "value": "colleagues",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many customaries does Norman customary law have?",
+   "value": "colleagues",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Trotsky thought what was needed for a true Russian revolution.",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who wrote that imperialism is the highest stage of capitalism?",
+   "value": "and famously declared",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who argued that the USSR had itself become an imperialist power?",
+   "value": "Imperialism",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the leader of Russia in the 1960's?",
+   "value": "Imperialism",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What policy did Stalin implement shortly after Lenin's Death?",
+   "value": "lenin wrote extensively on the",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country was thinking about going to war to forcibly take Middle Eastern oil fields?",
+   "value": "allies",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which country was worried that the US would invade the Middle East?",
+   "value": "Abu Dhabi",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How long would the invasion of the Middle East have to last in order to develop renewable resources?",
+   "value": "Abu Dhabi",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who would the occupation alienate?",
+   "value": "Abu Dhabi",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How long has the African Great Lakes region been inhabited?",
+   "value": "Kenya",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Bantu expansion reach the area from West-Central Africa?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where is 97% of the population located?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the exploration of the interior begin?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did Kenya obtain independence?",
+   "value": "part",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what type of work was Luther prolific?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What art forms did Luther use to connect his hymns?",
+   "value": "Luther",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther use to celebrate worship?",
+   "value": "folk music and classes and clergy and laity and men",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Luther use as accompaniment to his hymns?",
+   "value": "folk music and classes and clergy and laity and men",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What instrument became a national instrument in Germany?",
+   "value": "connection",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which three famous British potters are represented the the V&A ceramics collection?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "From which countries were the V&A's collection of Delftware produced?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are the largest objects in the V&A ceramics and glass collection?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The largest objects in the V&A ceramics and glass collection were produced during which time period?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The largest objects in the V&A ceramics and glass collection were produced in which countries?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the NFL Commissioner in early 2012?",
+   "value": "league",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which Super Bowl did Roger Goodell speak about?",
+   "value": "league",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In what year did Roger Goodell call Super Bowl 50 'an important game for us as a league'?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who is the Commissioner of the National Football League?",
+   "value": "important",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did he make the quoted remarks about Super Bowl 50?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the commissioner of the NFL in 2012? ",
+   "value": "league",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who if the commissioner of the NFL?",
+   "value": "league",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who is the commissioner of the NFL?",
+   "value": "league",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In early 2012, Goodell said that Super Bowl 50 would be what?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What one word did the NFL commissioner use to describe what Super Bowl 50 was intended to be?",
+   "value": "league",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What year did Roger Goodell announce that Super Bowl 50 would be \"important\"?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where do the branches Waal and Nederrijn-Lek discharge to?",
+   "value": "nederrijn-lek discharge",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What do the Waal and the Nederrijn-Lek discharge throguh?",
+   "value": "discharge",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Ijssel branch flow?",
+   "value": "discharge",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the Zuider Zee brackish lagoon change into?",
+   "value": "discharge",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many branches does the Rhine branch into?",
+   "value": "1709",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is an annual two-day multicultural event held in Newcastle in late August?",
+   "value": "Festival",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where will the 2009 International Arts Fair be held?",
+   "value": "Festival",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What festival is held in October in Newcastle?",
+   "value": "see",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What cultural festival is the SAMA festival?",
+   "value": "Festival",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who holds an annual International Arts Fair in Newcastle?",
+   "value": "Newcastle Mela",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many interactions are all of the universal forces based on?",
+   "value": "Exclusion Principle",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What nuclear forces only act at short distances?",
+   "value": "Exclusion Principle",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What force acts between electric charges?",
+   "value": "Similarly",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What do gravitational forces act between?",
+   "value": "acts",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What prohibits atoms from passing through each other?",
+   "value": "Exclusion Principle",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "What countries are the Doctor Who DVDs available to purchase?",
+   "value": "onwards",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What shows were released on Laserdisc?",
+   "value": "Doctor",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the only episode released on VCD?",
+   "value": "Doctor",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What Doctor Who story from 1970 is available on Blu-ray?",
+   "value": "Doctor",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What series years are available on Blu-ray?",
+   "value": "Doctor",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is a main advantage of the Rankine cycle?",
+   "value": "one of principal",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "During the compression stage of the Rankine cycle, what state is the working fluid in?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much turbine power is consumed by the pump while the work fluid is condensed?",
+   "value": "Gas",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the approximate turbine entry temperature of a gas turbine?",
+   "value": "Gas",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What article of the Grundgesetz grants the right to make private schools?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The prospect of what event compelled the protection of German private schools?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What percentage of German students attended private schools in 2008?",
+   "value": "including",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the percentage of Germans attending private high schools in 2008?",
+   "value": "including",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In 1992, what percentage of East German students attended private schools?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Tesla write?",
+   "value": "Inventions and Autobiography",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.3333333333333333
+  },
+  {
+   "question": "Who published Tesla's writings?",
+   "value": "Inventions Autobiography",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who edited Tesla's autobiography?",
+   "value": "Fantastic Inventions",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are environmentalists concerned about losing in the Amazon forest?",
+   "value": "Environmentalists",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The loss of biodiversity may be the result of what, according to environmentalists?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are environmentalists concerned about having released from the Amazon region?",
+   "value": "Environmentalists",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What amount of the worlds carbon is stored in the Amazon forest?",
+   "value": "Environmentalists",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many metric tons of carbon are believed to be stored in the Amazon forest?",
+   "value": "Amazonian",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was the ability to use radioactive isotopes to date rock formations developed?",
+   "value": "datable material converting old relative ages",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of correlation was used previously to help date rock formations?",
+   "value": "datable material converting old relative ages",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "It is now possible to convert old relative ages into what type of ages using isotopic dating?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Previous to isotopic dating sections of rocks had to be dated using fossils and stratigraphic correlation relative to what? ",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When dating rocks, what is the absolute isotopic date applied to?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Venetians take total control of Cyprus?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What group bought Cyprus after the Norman conquest?",
+   "value": "Cyprus",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where were the Germanic tribes originally located?",
+   "value": "Ce",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the only region in Europe not conquered by the Germanic tribes?",
+   "value": "Ce",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Germanic tribes claim territory in north and west Europe?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "By when did the Germanic tribes conquer the Celtic peoples?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Germany referred to which area more so than an actual country?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How much did Saudi Arabia spend on spreading Wahhabism?",
+   "value": "Saudi Arabia",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which group benefited from the funds distributed by the religious charity, al-Haramain Foundation?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Some of the income went to the purchase of arms which exacerbated political tension especially in which area?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is one of the reason that underdeveloped nations received aid from the oil income?",
+   "value": "Much",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is a fundamentalist interpretation of Islam called?",
+   "value": "Much",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Kenya's literacy rate?",
+   "value": "English Kiswahili",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Preschool targest what age children?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is preschool required for?",
+   "value": "English Kiswahili",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does the KCPE determine?",
+   "value": "Kenya Certificate",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the exam at the end of Form Four?",
+   "value": "English Kiswahili",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How do some scholars view the Nazi use of Luther's work?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Martin Brecht call Luther's stand on the Jews?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did this agitation provide later generations material for?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When was Luther's writings about the Jews ignored, according to Johannes Wallmann?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Roland Bainton say about Luther's position on Jews?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Approximately how many works of art are included in the Far Eastern collections?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which countries are represented in the Far Eastern collections?",
+   "value": "Chinese",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the gallery devoted to Chinese art?",
+   "value": "Chinese",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.25
+  },
+  {
+   "question": "In which year did the gallery devoted to Chinese art open?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Most of the Chinese works of art in the Far Eastern collections date from which two dynasties?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Peyton Manning's passer rating for the season?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many picks did Peyton Manning throw in the season?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who registered the most receptions on the Broncos?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who had the most rushing yards on the Broncos?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many touchdowns did Brock Osweiler throw in the season?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the passer rating for Peyton Manning that he finished out with for the season? ",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How may yards did Peyton Manning throw?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the number of 17 interceptions that Peyton Manning had by end of the year?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who had the most receptions out of all players for the year?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What position does Demaryius Thomas play?",
+   "value": "Overall",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Manning's passer rating at the end of the season?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many times was Manning intercepted during the 2015 season?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who led the Broncos with 105 receptions?",
+   "value": "Demaryius Thomas",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "How many touchdowns did Ronnie Hillman make?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Manning's passer rating for the 2015 season?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many interceptions did manning have in 2015?",
+   "value": "67.9",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What Denver player caught the ball 76 times in the 2015 season?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the Broncos' leading rusher for the 2015 season?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Ronnie Hillman's average yards per carry in 2015?",
+   "value": "Anderson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What flood impacted the Meuse?",
+   "value": "Waal",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What year did the flood that impacted the Meuse take place?",
+   "value": "Waal",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did the Meuse flow before the flood? ",
+   "value": "archipelago-like",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did the Meuse and Waal merge?",
+   "value": "archipelago-like",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the Merwede-Oude Maas form with Waal and Lek?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did the North declare for during the English civil war?",
+   "value": "drummes",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was Cromwell's allies?",
+   "value": "Fortiter",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was roaring as Newcastle was stormed?",
+   "value": "Fortiter",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does Fortiter Defendit Triumphans mean?",
+   "value": "Defendit Triumphans",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was imprisoned in Newcastle by the Scots in 1646 through 1647?",
+   "value": "Fortiter",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was dificult to reconcile the photoelectric effect and the missing ultraviolet catastrophe?",
+   "value": "final modification",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was used to create a new electromagnetic theory to reconcile the troubles with electromagnetic theory as it used to stand?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did electromagnetic theory  finally lead to?",
+   "value": "theory",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are the wave-particles called that mediate all electromagnetic phenomena?",
+   "value": "final modification",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is QED short for?",
+   "value": "final modification",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who is the producer of Doctor Who?",
+   "value": "Accompanied",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What year did Doctor Who first show on TV?",
+   "value": "Accompanied",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Doctor Who's space ship called?",
+   "value": "Accompanied",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does the outside of the Tardis resemble?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type/genre of TV show is Doctor Who?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is another term for rotors?",
+   "value": "Steam",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In a steam turbine, what are rotors mounted on?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is another way of referring to stators?",
+   "value": "Steam",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  }
+ ],
+ "mc160_rows": [
+  {
+   "question": "How long was it before Todd made it to the rock?",
+   "value": "Todd",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Todd have to do so his dad would watch him every day?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Todd's favorite part of Lake Keet?",
+   "value": "Todd",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did Todd's dad celebrate Todd's hard work?",
+   "value": "date",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What scared Mortamer?",
+   "value": "Big",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Mortamer doing when the sky turned black?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What happened to Mortamer's house?",
+   "value": "wind",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.2222222222222222
+  },
+  {
+   "question": "What kind of animal was Mortamer?",
+   "value": "Big",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did the airport finally let Jackson come?",
+   "value": "Jackson",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does Hannah Harvey live?",
+   "value": "about",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of Hannah's dog?",
+   "value": "Ok",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why were Hannah's parents acting different when she got home from school?",
+   "value": "Ok",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which friend had a puppy?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the little boy's name who the story was about?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Jon's surprise from his dad the next day?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Jon go to the park?",
+   "value": "jon was very",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What all did Sue and Jason buy for the new puppy?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Sue and Jason name their new puppy?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did their neighbor get the puppy?",
+   "value": "Christmas",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the kids do to try to find their puppy?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the puppy use for a bed?",
+   "value": "tired",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did Chad and the puppy get home?",
+   "value": "ball",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did the puppy play fetch?",
+   "value": "bowls",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did Chad find the bowls to feed and water the dog?",
+   "value": "ball",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was different about the ice cream truck Lucy saw at the park?",
+   "value": "one Lucy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why couldn't Lucy buy ice cream?",
+   "value": "newlineshe",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What made Lucy sad?",
+   "value": "one Lucy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Lucy's mom bring home for everyone?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What time did they pick up Jim?",
+   "value": "Beth",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Paul's favorite thing?",
+   "value": "Beth",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Paul's favorite ride?",
+   "value": "Beth",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was Paul's mother?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did the girl hurt her knee?",
+   "value": "lady",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did the little girl smile?",
+   "value": "lady",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.15384615384615385
+  },
+  {
+   "question": "Why didn't the little old lady say hello to anyone when she going to the store?",
+   "value": "lady",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the old lady whisper to the girl's knee?",
+   "value": "friend",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Matthew smile?",
+   "value": "Bo",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the boy in the story?",
+   "value": "Bo",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Matthew throw?",
+   "value": "ball",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Who told the kids to come inside for dinner?",
+   "value": "Bo",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How does the family deal with Dillon's odd food liking?",
+   "value": "cat",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of food does Dillon like to eat that he shouldn't?",
+   "value": "Cute Black Kitty Named Dillon",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kinds of food does Dillon get into that he shouldn't?",
+   "value": "Cute Black Kitty Named Dillon",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What color cat is Dillon?",
+   "value": "Cute Black Kitty Named Dillon",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.33333333333333337
+  },
+  {
+   "question": "What does Kacey do and what bad thing happens because of it?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many brothers does Kacey have?",
+   "value": "dad and kacey's mom",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does the monster say he'll do if he does not get the jewels?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why does Kacey attack the monster?",
+   "value": "brother",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many friends did Susan call to invite to her party?",
+   "value": "five friends",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Why was Susan sad?",
+   "value": "susan",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Susan send out thank you cards to her friends?",
+   "value": "sad",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Susan want to throw a party?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "what was Sammy barking at?",
+   "value": "Martha",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "what did Tommy and Sammy do for the day?",
+   "value": "Sammy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the first thing Tommy did in the morning?",
+   "value": "Martha",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "What is Tommy's dogs name?",
+   "value": "Martha",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What do the children and chipmunk do for 90 days?",
+   "value": "bloom",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does the chipmunk eat?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who gathers pine cones?",
+   "value": "chipmunk",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What does the chipmunk use to roll the pine cones?",
+   "value": "berries",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What happened to the boy?",
+   "value": "boy's dad",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did the boy pick an instrument?",
+   "value": "better",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did the boy not want to play the guitar?",
+   "value": "know start",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who talked the Mom into letting the boy get the drums?",
+   "value": "Drummer",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are Abby and Emma doing outside at the beginning?",
+   "value": "finished picking flowers",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.8
+  },
+  {
+   "question": "How many flowers does Emma have?",
+   "value": "finished picking flowers",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the pail that the girls use to get the mud?",
+   "value": "finished picking flowers",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who's birthday is it in the story?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What color are our plates?",
+   "value": "I",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which food was not eaten at dinner?",
+   "value": "mary",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "In which way did I not help my mother?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many words can Mary spell?",
+   "value": "I",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the town leader ask the dad to do?",
+   "value": "family",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does the dad do for work?",
+   "value": "family",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What happened to the town?",
+   "value": "and had many friends",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.18181818181818182
+  },
+  {
+   "question": "How many children does the family have?",
+   "value": "They",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the color of the toy car?",
+   "value": "boy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did the boys meet, and what did they play with?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the color of the toy truck?",
+   "value": "liked was a small blue",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.4
+  },
+  {
+   "question": "What did the boys build and what did they call it?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did the boy ask to help him with his choice?",
+   "value": "He",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the boy have for lunch before the story?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which food did the boy not find in the fridge?",
+   "value": "for a school lunch",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did the boy end up picking to eat?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Phoebe start to cry after she spoke to the police?",
+   "value": "question",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the first phone call that Phoebe made to after she found that her house had been broken into?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Mary tell Phoebe to do?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was missing from Phoebe's living room?",
+   "value": "called police",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who are Jim and Linda?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many dogs and cats do we have?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Jim and Linda do when they dropped Reggie off?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of Jim and Linda's dog?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "This is a story of a girl and what kind of animal?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "The girl and her dog went walking into what?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of animal did the girl and dog meet, and what did the animal do?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was it like in the woods, and what did the girl feel like?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did Jimmy please first by playing the piano loud?",
+   "value": "instrument",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did Jimmy please last when he played the piano in the middle volume?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the second instrument that Jimmy tried to play?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the instrument that Jimmy played first?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What month was it when the cat arrived?",
+   "value": "\" please \" newline newlinemom and dad",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did the kids go to the garage?",
+   "value": "\" please \" newline newlinemom and dad",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.15384615384615385
+  },
+  {
+   "question": "What happened to the mother cat?",
+   "value": "Mom",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did they name the mother cat?",
+   "value": "but",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who had to let Shelly get a new puppy?",
+   "value": "hard",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did Shelly find the right puppy?",
+   "value": "care",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who took Shelly to the dog pound to get her new puppy?",
+   "value": "m1",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Shelly name her new puppy?",
+   "value": "name",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How old was Josh turning?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What food did Josh and his mom get at the store?",
+   "value": "then they went to the",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was the first person to get to the party?",
+   "value": "Josh",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why was there a pool party?",
+   "value": "Josh",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What animal couldn't Katie wait to see?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When were Jenny and Katie going to the circus?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who is taking Jenny and Katie to the circus?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why couldn't Katie and Jenny sleep?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did Lily eat dinner?",
+   "value": "question",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What games did Molly and Lily play?",
+   "value": "bird",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Lily?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the name of Lily's friend?",
+   "value": "bird",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How does John get home from school?",
+   "value": "math class",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What grade is John in?",
+   "value": "John",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did the other kids stop throwing snowballs at John?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How did John get better at math?",
+   "value": "good",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where was Ashley going? Who was she going to meet?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What happened when Ethan saw Ashley?",
+   "value": "Is All",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of the little girl?",
+   "value": "Is All",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Did Ashley and Ethan catch any fish? If so how many?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What color was Jim?",
+   "value": "dog",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was Bob's son's name?",
+   "value": "bob",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did Frank apologize to?",
+   "value": "bob",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was John's dog's name?",
+   "value": "bob",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of animal did Emily and Evelyn visit first at the zoo?",
+   "value": "emily and evelyn, mom",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who enjoyed feeding crackers to the giraffes?",
+   "value": "Evelyn",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Emily feed to the birds?",
+   "value": "the giraffes",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What type of ice cream did Evelyn eat?",
+   "value": "emily and evelyn",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Tom's favorite part of school?",
+   "value": "first",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Tom brush when he woke up?",
+   "value": "hair",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "Who did Tom ask for a pencil?",
+   "value": "Bethany",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "Who is Tom's best friend?",
+   "value": "jim",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "When did Joe's mom take him to the mall?",
+   "value": "driving",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Joe want his mom to give him?",
+   "value": "him money",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Why did Joe become sad?",
+   "value": "he thought that he be never going to get his toy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.1111111111111111
+  },
+  {
+   "question": "How many of the toy Joe wanted was at the store?",
+   "value": "the toy because there was",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Did June have a book in her backpack?",
+   "value": true,
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why was June giggling?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Were Mary and June friends?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Mary think the rain was mean?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Jimmy wasn't playing hide and seek with which of his friends?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Jimmy likes all of the following desserts except.",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Jimmy really want to do the most?",
+   "value": "having hard playing",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What meal did Jimmy not eat?",
+   "value": "jimmy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does Spike like to roll in?",
+   "value": "dirt",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "When do Oliver and Spike watch the rain through the window?",
+   "value": "bugs",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What do Oliver and Spike chase in the backyard?",
+   "value": "bugs",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What color is Spike's nose?",
+   "value": "oliver",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the dog's name?",
+   "value": "Julia",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Julia not get her allowance?",
+   "value": "dog and buddy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.2222222222222222
+  },
+  {
+   "question": "What was Julia's big chore in the story?",
+   "value": "day she",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Julia want her allowance?",
+   "value": "dog and buddy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What does Ellie like to eat?",
+   "value": "Ava",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why was Ava crying?",
+   "value": "Ellie",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does Ellie live?",
+   "value": "ever",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Ava dig for a bag of peanuts?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What color was Cotton's fur?",
+   "value": "Newline I",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What made Cotton sad?",
+   "value": "being different",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.1818181818181818
+  },
+  {
+   "question": "What did Cotton do to herself that made her mommy and sisters laugh?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who also lived in the barn with Cotton and her family?",
+   "value": "Cotton",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Daddy Rover bring with them for the day?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who did the Rovers meet during the day?",
+   "value": "friends and fidos",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.3333333333333333
+  },
+  {
+   "question": "What does the Rover family bring home at the end of the day?",
+   "value": "goes",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does the Rover family go for the day?",
+   "value": "goes",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the purple dragon's name?",
+   "value": "Men",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What's the king's name?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did the men go to the village?",
+   "value": "Men",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did the villagers pack their things?",
+   "value": "Men",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.2222222222222222
+  },
+  {
+   "question": "Who did Justin talk to when he went downstairs?",
+   "value": "asleep",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why was Justin excited to wake up?",
+   "value": "one Justin",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was one of the games Justin played with his Friends?",
+   "value": "Happy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was one of the presents Justin got?",
+   "value": "Happy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What color is the ball?",
+   "value": "We",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who is Oscar?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What games does Tommy like to play?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where does Snow meet me?",
+   "value": "We",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who invited Scoop to the party?",
+   "value": "Scap",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "What kind of animal was Scoop?",
+   "value": "giraffe",
+   "status": "hypothesis",
+   "em": 1.0,
+   "f1": 1.0
+  },
+  {
+   "question": "Did Scoop go to the party?",
+   "value": true,
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why was Scoop embarrassed to go the the party?",
+   "value": "Scoop",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is Rex looking forward to about going home?",
+   "value": "Rex",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why does Rex stop running after he escapes?",
+   "value": "about",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who does Rex live with?",
+   "value": "Rex",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How does Rex escape the yard?",
+   "value": "home",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of exercises did Sophie do?",
+   "value": "Sophie",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Sophie have for breakfast?",
+   "value": "Sophie",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.2857142857142857
+  },
+  {
+   "question": "What was the first thing Sophie did after she got dressed?",
+   "value": "Sophie",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Sophie feel strange that morning?",
+   "value": "Sophie feel",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did they eat at the party and what was the best part?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many friends were invited to the party?",
+   "value": "to the next time they",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who was having the party?",
+   "value": "to the next time they",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What was the last thing to do after the party, and what did the kids look forward too?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "How many catfish did David catch last Saturday?",
+   "value": "green",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is blue and green in color?",
+   "value": "It",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who takes David to fish at the river?",
+   "value": "dad",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why can't David sleep tonight?",
+   "value": "dad",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.25
+  },
+  {
+   "question": "Who went to kiss dad good night?",
+   "value": "Dear",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did dad put on chicken breast?",
+   "value": "dad",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Who cooked chicken breast?",
+   "value": "chicken",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did dad say to mom when she apologized?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Cindy leave her phone with Tony?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Which kids were riding their bikes at the empty lot when Tony and Cindy got there?",
+   "value": "\" said cindy newline newlinetony and cindy",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.2
+  },
+  {
+   "question": "When Tony saw Cindy riding her bike, she was most likely",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Will Cindy's mom let her ride her bike at the empty lot?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Mommy think of Jamal's birthday card?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why did Jamal ask his daddy to get ice cream after school?",
+   "value": "Jamal know",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Jamal's Mommy always want to have?",
+   "value": "lily",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  },
+  {
+   "question": "Why would Mommy smile at Daddy for putting the plant in the pot that he chose?",
+   "value": "Jamal",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did Mandy and her family live?",
+   "value": "tree",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.5
+  },
+  {
+   "question": "What berry did they like to eat?",
+   "value": "Brothers",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of animal is their friend Rocky?",
+   "value": "Brothers",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What kind of birds were their friends?",
+   "value": "Brothers",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "When did Grandma promise to make apple pie?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did Tasha and Hassan for two days?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Tasha use to put the fresh milk in from the cow?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What happened to the sugar cookies and hot cocoa?",
+   "value": "make",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What games does Anna like to play during recess?",
+   "value": "activities",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are Anna's favorite class time activities?",
+   "value": "activities",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What are Anna's favorite kind of books to read?",
+   "value": "newlineanna",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why doesn't Anna like to read comic books in class?",
+   "value": "activities",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What is the name of Mrs. Flower's  new puppy?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Penelope do before going to Mrs. Flower's house for breakfast?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Thomas and Cookie do in the backyard?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Penelope have with her banana pancakes at breakfast?",
+   "value": "Cookie and Mr Flower's Cat and Thomas",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Henry's mommy NOT do when he asked if he could play?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Where did Henry not have to go?",
+   "value": "mom",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Henry's mom tell him the white stuff was?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What did Henry's mom NOT teach him to do?",
+   "value": null,
+   "status": "no_parse",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What color ball did Logan hide from his sister?",
+   "value": "dad",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "Why was Logan's favorite toys his race cars?",
+   "value": "toys were his",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.14285714285714288
+  },
+  {
+   "question": "What was Logan's favorite toys?",
+   "value": "logan",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.0
+  },
+  {
+   "question": "What could Logan's robots do in his imagination?",
+   "value": "world",
+   "status": "hypothesis",
+   "em": 0.0,
+   "f1": 0.6666666666666666
+  }
+ ]
+}

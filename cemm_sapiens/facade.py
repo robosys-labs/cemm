@@ -387,7 +387,8 @@ class Sapiens(LegacyTraining):
                 trees=[_t for _t in trees if not _has_pron(_t, self.language)]
                 _best=None; _best_key=None
                 from .templates import (tree_role_score as _role_score, tree_incompatible as _incompat,
-                                        tree_topology as _topology, TRANS as _TT)
+                                        tree_topology as _topology, TRANS as _TT,
+                                        tree_proposal_agreement as _agreement)
                 import math as _math
                 _topos=[_topology(_t) for _t in trees]
                 _has_trans=any(_TT in _tp for _tp in _topos)
@@ -407,10 +408,11 @@ class Sapiens(LegacyTraining):
                             and all(_s=='satisfied' for _t,_s in (getattr(d,'term_coverage',()) or ())):
                         _mass=float(d.probabilities[0][1]) if getattr(d,'probabilities',()) else 0.
                         _w=_qweights[_ti] if _ti < len(_qweights) else 0.
+                        _agree=_agreement(_uv, _tree, question)
                         _key=(1 if _incompat(_uv, _tree) else 0,
                               0 if d.status=='hypothesis' else 1, _covkey(d.term_coverage),
                               (0 if (_TT in _topos[_ti] or not _has_trans) else 1),
-                              -(_w*_mass), -_role_score(_uv, _tree))
+                              -_agree, -(_w*_mass), -_role_score(_uv, _tree))
                         if _best_key is None or _key<_best_key:
                             _best_key=_key; _best=d
                 if _best is not None and _unified_candidate is None:

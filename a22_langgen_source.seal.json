@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "838237ba9ca794ad190850026cf04175fb943bc51549ebdff4d6a3ab3247c2fc",
+ "aggregate_sha256": "988aba98d5bd0021420910d3de5386dbad8edf1fbe0126e6df27f3d6f15c4487",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -25,7 +25,7 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "d5cb5bacd364365ade0f3987043cc68672b7e4cb25a3399fbd09d1bd426d0282",
+  "facade.py": "087a0afa0e160dfcf37775714c8f0b89a3774c9f017bdb1459f7b137bfb0dfd7",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
   "frontier.py": "e3e45a2d9a5b515c660d1e2f35a714f37ef29b7dde088dcfd37a788b5f0bb08a",
@@ -67,7 +67,7 @@
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
   "situation.py": "1b5d40910634586aad5382b0b83a8cdce62f80a4dcfd1e6932e3095842db90a2",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
-  "templates.py": "66ae12b9cadc1c3d791b6c1f77799c263c01370b56fa6a83ea7ce5c2ea9bdd2b",
+  "templates.py": "1bbae1854a6d1cc92136fa7d91ec0fcf684507c104ebb1c323b2e060d668f45f",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
   "proposals\\alignment.py": "b9248787920815b686907468192281c78478ac15b392c8eb6cc3e0ef71e11795",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 24: unified fourway question-mode measurement added to the H_constructed harness (gold passage frames as native templates + raw question through unified grammar + unified execution). Gate checks 371/tests 283/acceptance 58 OK. Result: unified question 60/60 dev and 60/60 holdout vs legacy inverse 58/60 dev and 20/60 holdout; unified scene 60/60 both. Generated template families with authored seed, not external benchmark accuracy; SQuAD unified-only F1 0.0329, 0.62 dev gate NOT met, holdout untouched."
+ "note": "Step 25: graded question-agreement validation (operator equivalence + hole-port suitability vs independently parsed proposals) as a selection key, never a certificate - per direction that CEMM maximizes validation rather than pursuing 100% certification (strict proof only at admission boundaries). Gate checks 372/tests 283/acceptance 58 OK. Probe unified 15/15; unified-only SQuAD EM 0.0200 F1 0.0329 unchanged, MC160 EM 0.0292 F1 0.0668 (was 0.0660). 0.62 dev gate NOT met, holdout untouched."
 }

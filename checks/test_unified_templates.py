@@ -272,6 +272,19 @@ class UnifiedTemplateTests(unittest.TestCase):
         custom = _custom()
         self.assertTrue(custom.language.parse_template('pika va mova sok', goal='T'))
 
+    def test_graded_proposal_agreement_prefers_matching_slot(self):
+        s = Sapiens(unified=True).apply_school_grammar()
+        s.read('Mina carried kettle to Tomas.')
+        uv = s._unified_situation()
+        good = T.query(T.frame('carry', {'actor': T.hole('h0'), 'item': 'kettle'}))
+        # 'item' is not a declared port for a person request (actor/to/companion).
+        bad = T.query(T.frame('carry', {'actor': 'mina', 'item': T.hole('h0')}))
+        q = 'Who carried kettle to Tomas?'
+        self.assertGreater(T.tree_proposal_agreement(uv, good, q),
+                           T.tree_proposal_agreement(uv, bad, q))
+        # Agreement is soft evidence: it never yields a certificate by itself.
+        self.assertLessEqual(T.tree_proposal_agreement(uv, good, q), 2)
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

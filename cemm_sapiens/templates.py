@@ -991,6 +991,64 @@ def is_extractive(view, row, rendered):
     return realization_kind(view, row, rendered) == 'extractive'
 
 
+def tree_proposal_agreement(view, tree, question):
+    """Graded (0..2) agreement of a template with independently parsed question
+    proposals: operator equivalence and hole-port suitability. Evidence for
+    ranking only; it never certifies an answer."""
+    language = getattr(view, 'language', None)
+    if language is None or not question:
+        return 0
+    try:
+        proposals = list(language.questions(question) or ())
+    except Exception:
+        proposals = []
+    if not proposals:
+        return 0
+    lex = language.lexicon
+    if isinstance(tree, tuple) and tree and tree[0] == QUERY:
+        tree = tree[3]
+    hole_ports = []
+    pred = ''
+    if isinstance(tree, tuple) and tree and tree[0] == FRAME:
+        pred = '' if is_hole(tree[1]) else _op_surface(view, tree[1])
+        for _t, port, val in tree[7]:
+            if is_hole(val):
+                hole_ports.append(str(port))
+    elif isinstance(tree, tuple) and tree and tree[0] == FLUENT:
+        pred = str(tree[1])
+        hole_ports.append('value')
+    elif isinstance(tree, tuple) and tree and tree[0] == TRANS:
+        pred = 'become'
+        hole_ports.append('to')
+    request_ports = getattr(lex, 'data', {}).get('request_ports', {}) or {}
+    allowed_ports = set()
+    for prop in proposals:
+        allowed_ports.update(request_ports.get(str(getattr(prop, 'requested', '') or ''), ()) or ())
+    port_ok = (not hole_ports) or any(p in allowed_ports for p in hole_ports)
+    op_ok = False
+    for prop in proposals:
+        op = str(getattr(prop, 'operator', '') or '')
+        if not op:
+            op_ok = True
+            break
+        allowed = {op}
+        allowed.update(str(x) for x in (lex.groups.get(op, ()) or ()))
+        try:
+            from .grounding import semantic_operator
+            canon = str(semantic_operator(view, op))
+            allowed.add(canon)
+            allowed.update(str(x) for x in (lex.groups.get(canon, ()) or ()))
+        except Exception:
+            pass
+        if not pred:
+            continue
+        pred_names = {pred} | {str(c) for c, _m in (view.k.operator_meanings(pred) or ())}
+        if pred_names & allowed:
+            op_ok = True
+            break
+    return (1 if op_ok else 0) + (1 if port_ok else 0)
+
+
 def tree_topology(tree):
     """Native node tags used by a template tree (query envelope unwrapped)."""
     if isinstance(tree, tuple) and tree and tree[0] == QUERY:
