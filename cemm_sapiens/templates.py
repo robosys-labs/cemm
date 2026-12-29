@@ -814,6 +814,19 @@ def learn_role_priors(view, source='unified-participation'):
         for port, val in dict(f.roles).items():
             ent = k.entities.get(val) if isinstance(val, str) else None
             types = getattr(ent, 'types', {}) or {} if ent is not None else {}
+            if not types and ent is not None:
+                # Soft surface-type evidence from curriculum word data (priors
+                # only; never a construction gate).
+                try:
+                    _surf = str(view.display(val)).split()
+                    _w = view.language.lexicon.word(_surf[-1].casefold()) if _surf and getattr(view, 'language', None) else None
+                except Exception:
+                    _w = None
+                if _w is not None:
+                    if _w.proper or _w.has('person', 'animate'):
+                        types = {'person': 1.0}
+                    elif _w.has('thing', 'noun_like', 'food', 'container', 'place', 'substance'):
+                        types = {'thing': 1.0}
             if not types:
                 continue
             bucket = buckets.setdefault((str(f.predicate), str(port)), {})
@@ -841,6 +854,53 @@ def learn_role_priors(view, source='unified-participation'):
     return taught
 
 
+def tree_incompatible(view, tree):
+    """True when a grounded slot violates a learned (predicate, role) type prior."""
+    if isinstance(tree, tuple) and tree and tree[0] == QUERY:
+        tree = tree[3]
+    k = view.k
+    constraints = getattr(k, 'role_constraints', {}) or {}
+    if not constraints:
+        return False
+    found = []
+    def walk(node):
+        if not isinstance(node, tuple) or not node:
+            return
+        if node[0] == FRAME:
+            pred = _op_surface(view, node[1]) if not is_hole(node[1]) else ''
+            for _t, port, val in node[7]:
+                if is_hole(val):
+                    continue
+                if (pred, str(port)) not in constraints:
+                    continue
+                eid = resolve_entity(view, val, create=False)
+                if isinstance(eid, str) and eid in k.entities:
+                    try:
+                        if float(k.role_compatibility(pred, str(port), eid)) < 0.34:
+                            found.append(True)
+                    except Exception:
+                        continue
+            return
+        if node[0] == FLUENT:
+            _t, rel, subj, val = node[0], node[1], node[2], node[3]
+            for port, leaf in (('subject', subj), ('value', val)):
+                if is_hole(leaf) or (str(rel), port) not in constraints:
+                    continue
+                eid = resolve_entity(view, leaf, create=False)
+                if isinstance(eid, str) and eid in k.entities:
+                    try:
+                        if float(k.role_compatibility(str(rel), port, eid)) < 0.34:
+                            found.append(True)
+                    except Exception:
+                        continue
+            return
+        for child in node[1:]:
+            if isinstance(child, tuple):
+                walk(child)
+    walk(tree)
+    return bool(found)
+
+
 def tree_role_score(view, tree):
     """Graded slot-typing score for a template tree against kernel participations."""
     if isinstance(tree, tuple) and tree and tree[0] == QUERY:
@@ -858,7 +918,19 @@ def tree_role_score(view, tree):
         if tag == FRAME:
             pred = _op_surface(view, node[1]) if not is_hole(node[1]) else ''
             if pred:
-                total += 0.5 if pred in known_ops else 0.25
+                if pred in known_ops:
+                    total += 0.5
+                else:
+                    # Predicate sense typing: graded posterior mass on known operators.
+                    _bonus = 0.25
+                    try:
+                        for _cand, _mass in (k.operator_meanings(pred) or ()):
+                            if str(_cand) in known_ops:
+                                _bonus = 0.25 + 0.5 * float(_mass)
+                                break
+                    except Exception:
+                        pass
+                    total += _bonus
             for _t, port, val in node[7]:
                 if is_hole(val):
                     continue

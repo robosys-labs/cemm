@@ -361,17 +361,19 @@ class Sapiens(LegacyTraining):
                 from .frontier import _coverage_key as _covkey
                 trees=[_t for _t in trees if not _has_pron(_t, self.language)]
                 _best=None; _best_key=None
-                from .templates import tree_role_score as _role_score
+                from .templates import tree_role_score as _role_score, tree_incompatible as _incompat
                 for _tree in trees:
-                    d=execute_template(self._unified_situation(),_tree,
+                    _uv=self._unified_situation()
+                    d=execute_template(_uv,_tree,
                                        select_holes=('h0',),mode='bind',
                                        question=question,
                                        config=getattr(self,'_frontier_config',None))
                     if d.status=='supported':
                         return d
                     if d.status!='unknown' and d.value is not None:
-                        _key=(0 if d.status=='hypothesis' else 1, _covkey(d.term_coverage),
-                              -_role_score(self._unified_situation(), _tree))
+                        _key=(1 if _incompat(_uv, _tree) else 0,
+                              0 if d.status=='hypothesis' else 1, _covkey(d.term_coverage),
+                              -_role_score(_uv, _tree))
                         if _best_key is None or _key<_best_key:
                             _best_key=_key; _best=d
                 if _best is not None:

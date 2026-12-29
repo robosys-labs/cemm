@@ -177,6 +177,8 @@ class UnifiedTemplateTests(unittest.TestCase):
         good = T.tree_role_score(uv, T.frame('water', {'actor': 'Lena', 'item': T.hole('h0')}))
         bad = T.tree_role_score(uv, T.frame('water', {'actor': 'plants', 'item': T.hole('h0')}))
         self.assertGreater(good, bad)
+        self.assertFalse(T.tree_incompatible(uv, T.frame('water', {'actor': 'Lena', 'item': T.hole('h0')})))
+        self.assertTrue(T.tree_incompatible(uv, T.frame('water', {'actor': 'plants', 'item': T.hole('h0')})))
 
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()

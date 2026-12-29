@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "fd4463c2721478d8d5a1a532bd4ad0e3e46665f711d89eaaafdc77e7649760d3",
+ "aggregate_sha256": "5d06301d7034dcd8220ff76d9cb8af5d61da54fff923cf0b9467c77bd5dd3e49",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -25,7 +25,7 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "b3e6299b971a768a1bbe52d0b8f4d653315bd5b135236641c70446b8297a55d6",
+  "facade.py": "303bbb9bf2fbb211fb289ad7284679a8d3f490ee4ec5fc12feef93ea20d31983",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
   "frontier.py": "e3e45a2d9a5b515c660d1e2f35a714f37ef29b7dde088dcfd37a788b5f0bb08a",
@@ -67,7 +67,7 @@
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
   "situation.py": "1b5d40910634586aad5382b0b83a8cdce62f80a4dcfd1e6932e3095842db90a2",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
-  "templates.py": "754cc2bdd0955fecdde245b7f04875c66db94c6acef5141382c67d8fc0d4d86b",
+  "templates.py": "dc49ce23c2d91ec46a7ad414d4c71264fa22cee509e500142dc6119b25a43019",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
   "proposals\\alignment.py": "b9248787920815b686907468192281c78478ac15b392c8eb6cc3e0ef71e11795",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 12: slot-type priors learned from unified participations (teach_role per new predicate/role pair, entity types synced from legacy kernel by surface), tree_role_score used as final tiebreak in best-of-trees unified selection. Gate checks 358/tests 283/acceptance 58 OK. Probe unified 11/11 maintained; unified-only SQuAD EM 0.0133 F1 0.0268 and MC160 EM 0.0333 F1 0.0541 unchanged (coverage tiers dominate selection; priors rarely tie-break). 0.62 dev gate NOT met, holdout untouched."
+ "note": "Step 13: parse-level slot priors - tree_incompatible demotes grounded fillers violating learned (predicate,role) type priors below compatible parses in best-of-trees selection, predicate sense-posterior bonus in tree_role_score, surface-type fallback evidence when unified entities are typeless. Gate checks 358/tests 283/acceptance 58 OK. Probe unified 11/11 maintained; unified-only SQuAD/MC160 unchanged (incompatible parses rarely win coverage tiers on dev). 0.62 dev gate NOT met, holdout untouched."
 }
