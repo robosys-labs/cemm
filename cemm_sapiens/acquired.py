@@ -326,6 +326,9 @@ class AcquiredLanguageMemory:
         if _tl is not None:
             try:_tl.retract(str(source))
             except Exception:pass
+            if str(source)=='curriculum:school-grammar':
+                try:_tl.retract('induced:question-grammar')
+                except Exception:pass
         _before=len(getattr(self,'_template_lessons',()) or ())
         self._template_lessons=[x for x in (self._template_lessons or ()) if x[0]!=str(source)]
         changed=changed or len(self._template_lessons)!=_before

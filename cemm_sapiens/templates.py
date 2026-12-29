@@ -717,6 +717,90 @@ def template_from_plan(view, plan):
     return None
 
 
+def _remap_template_slots(tree, mapping):
+    if isinstance(tree, tuple):
+        return tuple(_remap_template_slots(x, mapping) for x in tree)
+    if isinstance(tree, str) and tree.startswith('$') and tree[1:].isdigit():
+        idx = int(tree[1:])
+        return mapping.get(idx, tree)
+    return tree
+
+
+def _role_slot_indices(tree):
+    out = {}
+    if tree and tree[0] == FRAME:
+        for node in tree[7]:
+            _t, port, val = node
+            if isinstance(val, str) and val.startswith('$') and val[1:].isdigit():
+                out[str(port)] = int(val[1:])
+    return out
+
+
+def induce_question_grammar(template_language, lexicon):
+    """Derive goal='Q' productions from taught goal='T' frame productions.
+
+    Subject extraction replaces the actor slot with a curriculum interrogative
+    form; object extraction fronts interrogative + auxiliary before the
+    remaining slots; polar fronting prefixes an auxiliary. Wh/aux inventories
+    come from language data (``lexicon.requests`` / aux-tagged forms), never
+    from code word lists. Returns the number of induced productions.
+    """
+    try:
+        wh_forms = sorted({str(f[0]) for f in (lexicon.requests or {}) if len(f) == 1})
+    except Exception:
+        wh_forms = []
+    try:
+        aux_forms = sorted(lexicon.forms_with('aux'), key=lambda f: (len(f), f))[:6]
+    except Exception:
+        aux_forms = []
+    if not wh_forms and not aux_forms:
+        return 0
+    source = 'induced:question-grammar'
+    made = 0
+    for rule in list(template_language.chart.rules(goal='T')):
+        tree = rule.meaning
+        if not (isinstance(tree, tuple) and tree and tree[0] == FRAME):
+            continue
+        rhs = list(rule.rhs)
+        slots = _role_slot_indices(tree)
+        # Subject-wh: actor slot -> interrogative form at same position.
+        if 'actor' in slots:
+            ai = slots['actor']
+            for wh in wh_forms:
+                new_rhs = list(rhs)
+                new_rhs[ai] = wh
+                new_tree = _remap_template_slots(tree, {ai: hole('h0')})
+                template_language.chart.add('Q', tuple(new_rhs), query(new_tree, ('h0',), 'bind'),
+                                            float(rule.weight) * 0.9, source)
+                made += 1
+        # Object-wh: interrogative + auxiliary fronted, item slot removed.
+        if 'item' in slots:
+            ii = slots['item']
+            rest = [s for j, s in enumerate(rhs) if j != ii]
+            mapping = {}
+            for j in range(len(rhs)):
+                if j == ii:
+                    mapping[j] = hole('h0')
+                elif j < ii:
+                    mapping[j] = f'${j + 2}'
+                else:
+                    mapping[j] = f'${j + 1}'
+            for wh in wh_forms:
+                for aux in aux_forms:
+                    template_language.chart.add('Q', tuple([wh, aux, *rest]),
+                                                query(_remap_template_slots(tree, mapping), ('h0',), 'bind'),
+                                                float(rule.weight) * 0.9, source)
+                    made += 1
+        # Polar: auxiliary fronted over the full proposition.
+        for aux in aux_forms:
+            mapping = {j: f'${j + 1}' for j in range(len(rhs))}
+            template_language.chart.add('Q', tuple([aux, *rhs]),
+                                        query(_remap_template_slots(tree, mapping), ('h0',), 'polar'),
+                                        float(rule.weight) * 0.9, source)
+            made += 1
+    return made
+
+
 # ------------------------------------------------------------------- lowering
 
 class _Lowerer:

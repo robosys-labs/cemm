@@ -150,6 +150,23 @@ class UnifiedTemplateTests(unittest.TestCase):
         d2 = s2.comprehend('What color is plant?')
         self.assertIn('green', str(d2.value).lower(), (d2.status, d2.value, d2.route))
 
+    def test_induced_question_grammar_from_taught_statement(self):
+        from cemm_sapiens.language import Language
+        from cemm_sapiens.templates import induce_question_grammar
+        lang = Language()
+        lang.teach_template('Lena bought baskets.', T.frame('buy', {'actor': 'lena', 'item': 'baskets'}),
+                            {'lena': 'lena', 'bought': 'buy', 'baskets': 'baskets'}, 't-src', goal='T')
+        lex = Sapiens().language.lexicon
+        made = induce_question_grammar(lang, lex)
+        self.assertGreater(made, 0)
+        subj = lang.parse_template('Who bought baskets?', goal='Q')
+        obj = lang.parse_template('What did Lena buy?', goal='Q')
+        polar = lang.parse_template('Did Lena buy baskets?', goal='Q')
+        self.assertTrue(subj, 'subject-wh induced parse')
+        self.assertTrue(obj, 'object-wh induced parse')
+        self.assertTrue(polar, 'polar induced parse')
+        self.assertTrue(any(t[0] == 't:query' and t[1] == 'polar' for t in polar))
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

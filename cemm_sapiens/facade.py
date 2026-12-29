@@ -69,6 +69,8 @@ class Sapiens(LegacyTraining):
                 self.language.teach_template(
                     str(_ex['text']), tuplify(_ex['template']), dict(_ex.get('anchors',{}) or {}),
                     'curriculum:school-grammar', goal=str(_ex.get('goal','T')))
+            from .templates import induce_question_grammar as _induce
+            _induce(self.language.template_language, self.language.lexicon)
             self.language._school_grammar_applied=True
         except Exception:
             pass
@@ -340,7 +342,9 @@ class Sapiens(LegacyTraining):
                 trees=()
             if trees:
                 from .templates import execute_template, has_pronoun_leaf as _has_pron
+                from .frontier import _coverage_key as _covkey
                 trees=[_t for _t in trees if not _has_pron(_t, self.language)]
+                _best=None; _best_key=None
                 for _tree in trees:
                     d=execute_template(self._unified_situation(),_tree,
                                        select_holes=('h0',),mode='bind',
@@ -348,8 +352,12 @@ class Sapiens(LegacyTraining):
                                        config=getattr(self,'_frontier_config',None))
                     if d.status=='supported':
                         return d
-                    if d.status!='unknown' and d.value is not None and _unified_candidate is None:
-                        _unified_candidate=d
+                    if d.status!='unknown' and d.value is not None:
+                        _key=(0 if d.status=='hypothesis' else 1, _covkey(d.term_coverage))
+                        if _best_key is None or _key<_best_key:
+                            _best_key=_key; _best=d
+                if _best is not None:
+                    _unified_candidate=_best
             # Starter bridge: Compiler causal/state/boundary plans as templates.
             # Uncertified unified candidates rescue legacy abstentions only;
             # they never displace a legacy graded value.

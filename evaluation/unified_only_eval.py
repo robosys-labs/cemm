@@ -33,13 +33,18 @@ def _run_items(items, lang, label):
         status = 'no_parse'
         if trees:
             parsed += 1
+            from cemm_sapiens.frontier import _coverage_key as _covkey
+            _best_key = None
             for tree in trees:
                 if T.has_pronoun_leaf(tree, lang):
                     continue
                 d = T.execute_template(uv, tree, question=q)
                 if d.value is not None:
-                    val, status = d.value, d.status
-                    break
+                    _key = (0 if d.status == 'supported' else 1 if d.status == 'hypothesis' else 2,
+                            _covkey(d.term_coverage))
+                    if _best_key is None or _key < _best_key:
+                        _best_key = _key
+                        val, status = d.value, d.status
         vs = '' if val is None else str(val)
         e = max((1.0 if funnel.normalize(vs) == funnel.normalize(g) else 0.0 for g in golds), default=0.0)
         f = max((funnel.span_f1(vs, g) for g in golds), default=0.0)
