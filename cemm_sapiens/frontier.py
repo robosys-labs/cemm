@@ -1254,6 +1254,57 @@ def lexical_alignment_candidates(view, question, config=None):
                  for _rank, rel, surface, record_key in ranked[:8])
 
 
+def _language_types_persons(view):
+    """Whether this language declares person/animate forms at all (data-driven)."""
+    lex = getattr(getattr(view, 'language', None), 'lexicon', None)
+    if lex is None:
+        return False
+    cached = getattr(lex, '_declares_person_cache', None)
+    if cached is None:
+        cached = any(('person' in tags or 'animate' in tags)
+                     for tags in (getattr(lex, 'forms', {}) or {}).values())
+        try:
+            lex._declares_person_cache = cached
+        except Exception:
+            pass
+    return cached
+
+
+def _person_requested(view, question):
+    if not _language_types_persons(view) or not question:
+        return False
+    try:
+        props = list(view.language.questions(question) or ())
+    except Exception:
+        props = []
+    return any(str(getattr(p, 'requested', '') or '') == 'person' for p in props)
+
+
+def _person_evidenced(view, eid):
+    """Positive person/animate evidence for a filler (never inferred from the role)."""
+    if not isinstance(eid, str):
+        return False
+    ent = view.k.entities.get(eid)
+    types = (getattr(ent, 'types', {}) or {}) if ent is not None else {}
+    if 'person' in types or 'animate' in types:
+        return True
+    for kinds in (getattr(view, 'kind', {}) or {}).get(eid, ()) or ():
+        if 'person' in str(kinds) or 'animate' in str(kinds):
+            return True
+    disp = str(view.display(eid))
+    lex = getattr(getattr(view, 'language', None), 'lexicon', None)
+    if lex is not None and disp:
+        for tok in disp.casefold().split():
+            try:
+                w = lex.word(tok)
+            except Exception:
+                continue
+            if w.has('person', 'animate', 'person_ref', 'pron_person',
+                     'first_person', 'second_person'):
+                return True
+    return bool(disp and disp[:1].isupper())
+
+
 def _committed(view, ev_id):
     if not isinstance(ev_id, str):
         return False
@@ -1465,12 +1516,8 @@ def _certify_strict(view, question, best_rec, cfg, clean_values, _replaying=Fals
     if not (raw_ans in view.k.entities or raw_ans in (getattr(view.k, 'scalars', {}) or {})
             or (isinstance(raw_ans, (int, float)) and not isinstance(raw_ans, bool))):
         return None
-    ask_kind = getattr(best_fp, 'ask_kind', '')
-    if ask_kind == 'person':
-        ent = view.k.entities.get(raw_ans)
-        types = getattr(ent, 'types', {}) or {} if ent is not None else {}
-        if 'person' not in types and 'person' not in (getattr(view, 'kind', {}).get(raw_ans, ()) or ()):
-            return None
+    if _person_requested(view, question) and not _person_evidenced(view, raw_ans):
+        return None
     best_cov = tuple(best_rec.get('cov') or ())
     if not best_cov or not all(s == 'satisfied' for _t, s in best_cov):
         return None
@@ -1574,6 +1621,7 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
     clean_values = {}
     saw_truncated = False
     has_polar = False
+    _person_req = _person_requested(view, question)
 
     def _with_trunc(missing):
         base = tuple(missing or ())
@@ -1638,6 +1686,13 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
                 continue
             cov = tuple(getattr(row, 'coverage', ()) or ())
             key = _coverage_key(cov)
+            _binds = dict(row.bindings or ())
+            _raw_ans = _binds.get('?answer', row.value)
+            _type_ok = (not _person_req) or _person_evidenced(view, _raw_ans)
+            if not _type_ok:
+                # Unknown type membership is a penalty, not a contradiction and
+                # never a deletion (AGENTS: a role expectation is not a type).
+                key = (key[0], key[1], key[2] + 1)
             rendered = _render_value(view, row, fp)
             if not rendered:
                 continue
@@ -1646,6 +1701,7 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
                 'plan': fp, 'row': row, 'cov': cov, 'non_wh': fp.non_wh_terms,
                 'ev_id': dict(row.bindings or ()).get(fp.ev_var),
                 'value': rendered, 'ordinal_selected': ordinal_selected,
+                'type_ok': _type_ok,
             }
             slot = by_value.setdefault(rendered, {})
             dedup_key = tuple(sorted(dict(row.bindings or ()).items(), key=lambda kv: str(kv[0]))) \
@@ -1654,7 +1710,7 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
             if cur is None or (rec['key'], -rec['mass']) < (cur['key'], -cur['mass']):
                 slot[dedup_key] = rec
             if (cov and all(st == 'satisfied' for _t, st in cov)
-                    and getattr(fp, 'primary_wh', True)
+                    and getattr(fp, 'primary_wh', True) and _type_ok
                     and fp.non_wh_terms and obligations_covered(cov, fp.non_wh_terms)):
                 clean_values.setdefault(rendered, {})[dedup_key] = rec
 
@@ -1770,6 +1826,8 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
     if best[2] == 0:
         missing = ('uncommitted candidate',) if not _committed_for_rec(view, best_rec) \
             else ('proof incomplete',)
+        if _person_req and not best_rec.get('type_ok', True):
+            missing = tuple(missing) + ('person type',)
         return Decision('hypothesis', best_value, alternatives=alternatives,
                         missing=_with_trunc(missing), semantic_hash=view.semantic_hash,
                         program=(best_fp.plan.constraints,),
@@ -1780,8 +1838,11 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
     if lexical_ok and not cfg.prefer_structural_unknown \
             and lexical[0][1] != best_value:
         return _lexical_decision((best_value, *alternatives))
+    _missing_tail = tuple(dict.fromkeys(unknown_ports)) or ('unresolved dependency',)
+    if _person_req and not best_rec.get('type_ok', True):
+        _missing_tail = tuple(_missing_tail) + ('person type',)
     return Decision('hypothesis', best_value, alternatives=alternatives,
-                    missing=_with_trunc(tuple(dict.fromkeys(unknown_ports)) or ('unresolved dependency',)),
+                    missing=_with_trunc(_missing_tail),
                     semantic_hash=view.semantic_hash,
                     program=(best_fp.plan.constraints,),
                     plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),

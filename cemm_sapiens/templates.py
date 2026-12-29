@@ -1383,7 +1383,8 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                      question='', span_table=None, config=None):
     """Execute a unified template against a view kernel (graded + strict attempt)."""
     from .decision import Decision
-    from .frontier import FrontierConfig, _render_value, _coverage_key, _certify_strict
+    from .frontier import (FrontierConfig, _render_value, _coverage_key, _certify_strict,
+                           _person_requested, _person_evidenced)
     from .journal import digest
     from .logic import obligations_covered
     if isinstance(tree, tuple) and tree and tree[0] == QUERY:
@@ -1499,21 +1500,27 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
 
     by_value = {}
     clean_values = {}
+    _person_req = _person_requested(view, question)
     for row in rows:
         cov = tuple(row.coverage or ())
         key = _coverage_key(cov)
+        _binds = dict(row.bindings or ())
+        _raw_ans = _binds.get('?answer', row.value)
+        _type_ok = (not _person_req) or _person_evidenced(view, _raw_ans)
+        if not _type_ok:
+            key = (key[0], key[1], key[2] + 1)
         rendered = render_row(row)
         if not rendered:
             continue
         rec = {'key': key, 'mass': float(row.probability or 0.), 'plan': fp, 'row': row,
-               'cov': cov, 'non_wh': fp.non_wh_terms,
+               'cov': cov, 'non_wh': fp.non_wh_terms, 'type_ok': _type_ok,
                'ev_id': dict(row.bindings or ()).get(fp.ev_var), 'value': rendered}
         slot = by_value.setdefault(rendered, {})
         dk = tuple(sorted(dict(row.bindings or ()).items(), key=lambda kv: str(kv[0])))
         if dk not in slot or (rec['key'], -rec['mass']) < (slot[dk]['key'], -slot[dk]['mass']):
             slot[dk] = rec
         if cov and all(s == 'satisfied' for _t, s in cov) and fp.non_wh_terms \
-                and obligations_covered(cov, fp.non_wh_terms):
+                and _type_ok and obligations_covered(cov, fp.non_wh_terms):
             clean_values.setdefault(rendered, {})[dk] = rec
 
     ranked = []
@@ -1553,6 +1560,8 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                                  else str(term[1]))
     missing = _trunc(tuple(dict.fromkeys(unknown_ports)) or (
         ('proof incomplete',) if best[2] == 0 else ('unresolved dependency',)))
+    if _person_req and not best_rec.get('type_ok', True):
+        missing = tuple(missing) + ('person type',)
     return Decision('hypothesis', best_rec['value'],
                     alternatives=tuple(r[6]['value'] for r in ranked[1:5]),
                     missing=missing, semantic_hash=semantic_hash,

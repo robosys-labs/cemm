@@ -85,6 +85,21 @@ class BindingContractTests(unittest.TestCase):
         d2 = s.decide('How many radios did Amara Nwosu repair in 2010?')
         self.assertIsNone(d2.value)
 
+    def test_person_request_ranks_person_evidence_and_blocks_strict(self):
+        # Legacy contract: no personhood assumption without taught selection
+        # (kept). Frontier ranking + strict admission use positive evidence.
+        from cemm_sapiens.frontier import _person_requested
+        f = Sapiens(frontier=True).read('Maya entered the car. The idea entered the car.')
+        self.assertTrue(_person_requested(f.current, 'Who entered the car?'))
+        df = f.comprehend('Who entered the car?')
+        self.assertEqual(str(df.value).casefold(), 'maya', (df.status, df.value, df.alternatives))
+        only = Sapiens(frontier=True).read('The idea entered the car.')
+        d = only.comprehend('Who entered the car?')
+        self.assertNotEqual(d.status, 'supported', (d.status, d.value))
+        # Tag-free custom language declares no person category: no gating.
+        s = Sapiens(unified=True)
+        self.assertFalse(_person_requested(s.current, 'kem va mova sok'))
+
     def test_frontier_partial_binding_exposes_core_and_probes(self):
         s = Sapiens(frontier=True).read('Lena bought three baskets at the market.')
         d = s.comprehend('What did Lena buy?')
