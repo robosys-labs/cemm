@@ -14,12 +14,15 @@ class Entry:
     category: str
     concept: str
     weight: float = 1.0
+    reference: str = ""
 
     def __post_init__(self):
         if not self.category or not self.concept:
             raise ValueError("entry requires a category and a concept")
         if self.weight <= 0:
             raise ValueError("entry weight must be positive")
+        if self.reference not in ("", "name", "pronoun"):
+            raise ValueError("entry reference must be '', 'name' or 'pronoun'")
 
 
 @dataclass(frozen=True, slots=True)

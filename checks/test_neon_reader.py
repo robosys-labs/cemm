@@ -49,6 +49,29 @@ NEG_LANGUAGE = Language(
 )
 
 
+IDENTITY_LANGUAGE = Language(
+    categories=('name', 'pron', 'action', 'wh'),
+    concepts=('mira', 'jo', 'pron', 'laughed', 'met'),
+    entries=(
+        ('mira', (Entry('name', 'mira', reference='name'),)),
+        ('jo', (Entry('name', 'jo', reference='name'),)),
+        ('she', (Entry('pron', 'pron', reference='pronoun'),)),
+        ('laughed', (Entry('action', 'laughed'),)),
+        ('met', (Entry('action', 'met'),)),
+        ('who', (Entry('wh', 'wh'),)),
+    ),
+    constructions=(
+        Construction('act', ('name', 'action'), (('actor', 0),), predicate=1),
+        Construction('trans', ('name', 'action', 'name'),
+                     (('actor', 0), ('patient', 2)), predicate=1),
+        Construction('pron-act', ('pron', 'action'), (('actor', 0),),
+                     predicate=1),
+        Construction('q-act', ('wh', 'action'), (('actor', 0),),
+                     predicate=1, wh='actor'),
+    ),
+)
+
+
 class ReaderTests(unittest.TestCase):
     def test_statement_then_actor_question(self):
         reader = Reader(LANGUAGE)
@@ -105,6 +128,30 @@ class ReaderTests(unittest.TestCase):
         reader = Reader(NEG_LANGUAGE)
         reader.read('mira laughed', 'n2')
         self.assertEqual(reader.ask('who not laughed').status, 'unknown')
+
+    def test_repeated_name_continues_one_individual(self):
+        reader = Reader(IDENTITY_LANGUAGE)
+        reader.read('mira met jo', 's1')
+        reader.read('jo laughed', 's2')
+        answer = reader.ask('who laughed')
+        self.assertEqual(reader.display(answer.value), 'jo')
+        self.assertEqual(answer.status, 'supported')
+
+    def test_pronoun_prefers_focus_and_keeps_alternatives(self):
+        reader = Reader(IDENTITY_LANGUAGE)
+        reader.read('mira met jo', 's1')
+        reader.read('she laughed', 's2')
+        answer = reader.ask('who laughed')
+        self.assertEqual(reader.display(answer.value), 'jo')
+        self.assertEqual(answer.status, 'hypothesis')
+        self.assertGreaterEqual(len(answer.alternatives), 2)
+
+    def test_distinct_names_are_distinct_individuals(self):
+        reader = Reader(IDENTITY_LANGUAGE)
+        reader.read('mira laughed', 's1')
+        reader.read('jo laughed', 's2')
+        answer = reader.ask('who laughed')
+        self.assertEqual(answer.status, 'ambiguous')
 
     def test_joint_selection_keeps_consistent_overlapping_windows(self):
         reader = Reader(LANGUAGE)

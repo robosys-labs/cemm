@@ -20,6 +20,7 @@ from math import log
 
 from .ground.atom import Atom
 from .ground.lattice import GroundingLattice
+from .identity import IdentityMemory
 from .language import Construction
 from .solve.solution import Coverage, Solution
 from .solve.solver import Solver
@@ -65,6 +66,7 @@ class Reader:
         self.world = World()
         self.solver = solver or Solver(limit=16384, keep=32, beam=256)
         self.lattice = lattice or GroundingLattice()
+        self.identity = IdentityMemory()
         self._serials: dict[str, int] = defaultdict(int)
         self.readings: dict[str, Reading] = {}
 
@@ -103,6 +105,49 @@ class Reader:
                          evidence=(evidence,), dependencies=(address,))
         return cat, con
 
+    def _reference(self, graph: Graph, source: str, tokens, i: int,
+                   evidence: str, refs: dict[int, str], *,
+                   question: bool) -> str | None:
+        """Link one occurrence to a provisional individual handle.
+
+        A repeated name continues the one working object by default.  A
+        pronoun prefers the discourse focus but keeps every focused alternative.
+        Questions never introduce individuals.
+        """
+        if i in refs:
+            return refs[i]
+        entries = self.language.entries_for(tokens[i][2])
+        referential = tuple(entry for entry in entries if entry.reference)
+        if not referential:
+            return None
+        variable = f"?ref:{i}"
+        rows: dict[tuple[str, str], float] = {}
+        for entry in referential:
+            if entry.reference == "name":
+                candidates = self.identity.candidates(tokens[i][2])
+                for handle in candidates:
+                    key = (entry.concept, handle)
+                    rows[key] = max(rows.get(key, _NEG_INF), 0.0)
+                if not question:
+                    if not candidates:
+                        key = (entry.concept, f"i:{tokens[i][2]}")
+                        rows[key] = max(rows.get(key, _NEG_INF), 0.0)
+                    elif len(candidates) > 1:
+                        key = (entry.concept, f"?i:{source}:{i}")
+                        rows[key] = max(rows.get(key, _NEG_INF), -2.0)
+            else:
+                for rank, handle in enumerate(self.identity.focus()):
+                    key = (entry.concept, handle)
+                    rows[key] = max(rows.get(key, _NEG_INF), -0.5 * rank)
+        if not rows:
+            return None
+        address = Address(source, 0, i, tokens[i][0], tokens[i][1])
+        graph.add_factor("reference", Potential((f"?con:{i}", variable),
+                                                tuple(rows.items())),
+                         evidence=(evidence,), dependencies=(address,))
+        refs[i] = variable
+        return variable
+
     def _statement(self, text: str, source: str):
         tokens = self._tokens(text)
         graph = Graph()
@@ -112,6 +157,7 @@ class Reader:
         for i in range(len(tokens)):
             cat[i], con[i] = self._lexical(graph, source, tokens, i, evidence)
         windows = []
+        refs: dict[int, str] = {}
         for construction in self.language.constructions:
             if construction.wh is not None:
                 continue
@@ -141,8 +187,11 @@ class Reader:
                               function=constraint,
                               domains=((0, 1), *(() for _ in positions))),
                     evidence=(evidence,), dependencies=(address,))
+                for _port, position in construction.roles:
+                    self._reference(graph, source, tokens, start + position,
+                                    evidence, refs, question=False)
                 windows.append(_Window(construction, start, evidence, use=use))
-        return tokens, graph, tuple(windows), cat, con
+        return tokens, graph, tuple(windows), cat, con, refs
 
     def _question_windows(self, text: str, source: str):
         tokens = self._tokens(text)
@@ -171,6 +220,12 @@ class Reader:
                     Potential(tuple(cat[i] for i in positions),
                               ((construction.pattern, 0.0),)),
                     evidence=(evidence,), dependencies=(address,))
+                refs: dict[int, str] = {}
+                for port, position in construction.roles:
+                    if port == construction.wh:
+                        continue
+                    self._reference(graph, source, tokens, start + position,
+                                    evidence, refs, question=True)
                 answer = f"?answer:{construction.identity}:{start}"
                 variables = []
                 if construction.predicate is not None:
@@ -178,7 +233,8 @@ class Reader:
                 for port, position in construction.roles:
                     if port == construction.wh:
                         continue
-                    variables.append(con[start + position])
+                    index = start + position
+                    variables.append(refs.get(index, con[index]))
                 variables.append(answer)
                 match = {}
                 support: dict[str, set[str]] = defaultdict(set)
@@ -231,11 +287,14 @@ class Reader:
     def read(self, text: str, source: str) -> Reading:
         if not isinstance(source, str) or not source:
             raise ValueError("reading requires a source")
-        tokens, graph, windows, cat, con = self._statement(text, source)
+        tokens, graph, windows, cat, con, refs = self._statement(text, source)
+        self.identity.decay()
         solution = self.solver.solve(graph)
         support: dict[tuple, float] = defaultdict(float)
         addresses: dict[tuple, Address] = {}
         origins: dict[tuple, set[str]] = defaultdict(set)
+        fresh_labels: dict[str, str] = {}
+        fresh_addresses: dict[str, Address] = {}
         for model, mass in solution.masses():
             seen = set()
             for window in windows:
@@ -244,8 +303,18 @@ class Reader:
                 construction = window.construction
                 predicate = (model.get(con[window.start + construction.predicate])
                              if construction.predicate is not None else None)
-                roles = tuple((port, model.get(con[window.start + position]))
-                              for port, position in construction.roles)
+                roles = []
+                for port, position in construction.roles:
+                    index = window.start + position
+                    value = (model.get(refs[index]) if index in refs
+                             else model.get(con[index]))
+                    roles.append((port, value))
+                    if (isinstance(value, str)
+                            and value not in self.identity.individuals):
+                        fresh_labels[value] = tokens[index][2]
+                        fresh_addresses[value] = Address(
+                            source, 0, index, tokens[index][0], tokens[index][1])
+                roles = tuple(roles)
                 if predicate is None or any(v is None for _, v in roles):
                     continue
                 key = (predicate, roles, construction.context,
@@ -271,6 +340,12 @@ class Reader:
                               frozenset(origins[key]))
             merged = self.world.add(row)
             propositions.append(replace(row, identity=merged))
+        for prop in propositions:
+            for _port, handle in prop.roles:
+                if handle in fresh_labels:
+                    self.identity.ensure(handle, fresh_labels[handle],
+                                         fresh_addresses[handle], prop.mass)
+                self.identity.activate(handle, prop.mass)
         for i, (start, end, form) in enumerate(tokens):
             categories = dict(solution.marginal(cat[i]))
             concepts = dict(solution.marginal(con[i]))
@@ -332,3 +407,7 @@ class Reader:
         self.readings.pop(source, None)
         self.lattice.retract(source)
         return removed
+
+    def display(self, value) -> str:
+        """Preferred label for a native handle (identity is preserved)."""
+        return self.identity.label(value) if value is not None else ""
