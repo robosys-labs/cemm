@@ -57,9 +57,19 @@ def _check_slots(template, arity):
 
 
 def _fill(template, parts):
-    if isinstance(template, tuple):
-        return tuple(_fill(child, parts) for child in template)
-    return parts[int(template[1:])] if _slot(template) else template
+    if type(template) is tuple:
+        out = []
+        for child in template:
+            if type(child) is tuple:
+                out.append(_fill(child, parts))
+            elif type(child) is str and child[:1] == '$' and child[1:].isdecimal():
+                out.append(parts[int(child[1:])])
+            else:
+                out.append(child)
+        return tuple(out)
+    if type(template) is str and template[:1] == '$' and template[1:].isdecimal():
+        return parts[int(template[1:])]
+    return template
 
 
 _ANY = object()

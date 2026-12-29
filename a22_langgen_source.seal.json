@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "90af8134f3db598f68147a089d5b8ad6e819bbf72439764960e9ae43395a3c55",
+ "aggregate_sha256": "881336c7d1e228d4bdd6dda9aabd9ba6329b0fde393b920fe08b11595a06f4f3",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -10,7 +10,7 @@
   "associative_memory.py": "2eecae1a2370423e6a0d586d9491f106036955294bd7613236da3e241a9f821b",
   "binding.py": "1fd240039c87fae28571f4bcfde1c74e6d45554b2a2fe97a579d0dfc9a0c008f",
   "cardinality.py": "713c70327ad6fcfcb8ae665942e44be9cf64c253ad0755728d34625a7362f37c",
-  "chart.py": "72fcff961dce415040bfe5f17f76d31eb1d51b27d6fcbb92910df110efb36005",
+  "chart.py": "dbf83f828594597dc5552b8cb86680402b8aaf5849a2f4579c90858d1e7fbb10",
   "classroom.py": "6b92ff72c303e85386f6e833dd6c5b6d8f676a75ce98ce027ea1ab00ae297006",
   "cognition.py": "3e5657e215dff7bf1231fb1ef41a5c73eb68e860ded81adbe5afcf7beb95df0f",
   "composition.py": "70f207d9b0fe95998f8b9ee32dfc8c70b1786228796dbe082ec3427a3efefbf3",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 20: posterior-softened competing-parse materialization in unified ingest (conflicting parses with posterior >=0.15 materialize as competing frames at their own confidence, cap 2/clause; compatible parses still merge). Gate checks 363/tests 283/acceptance 58 OK. Probe unified 15/15 maintained; unified-only (U5 guard, 0.62 NOT met, holdout untouched): SQuAD EM 0.0133 F1 0.0238 unchanged, MC160 EM 0.0333 F1 0.0566."
+ "note": "Step 21: semantics-preserving Chart._fill optimization (explicit loop + inlined slot checks; profile showed _fill recursion dominating unified chart parse time). Gate checks 363/tests 283/acceptance 58 OK. Probe unified 15/15; unified-only metrics identical to Step 20 (SQuAD EM 0.0133 F1 0.0238, MC160 EM 0.0333 F1 0.0566). 0.62 dev gate NOT met, holdout untouched."
 }
