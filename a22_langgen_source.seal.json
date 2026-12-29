@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 23: Chart.parse rule_filter hook and closed-class unary-rule guard in template parsing (function words never fill slots; multiword spans unaffected; tag-free unrestricted), local shadowing bug fixed, two-pass unified ingest excluding transition-covered standalone fluents (before-value only in the closed interval), question-local transition topology preference. Gate checks 371/tests 283/acceptance 58 OK. Probe unified 15/15; unified-only SQuAD EM 0.0200 F1 0.0329 (was 0.0133/0.0238) MC160 EM 0.0292 F1 0.0660 (was 0.0333/0.0566). 0.62 dev gate NOT met, holdout untouched."
+ "note": "Step 24: unified fourway question-mode measurement added to the H_constructed harness (gold passage frames as native templates + raw question through unified grammar + unified execution). Gate checks 371/tests 283/acceptance 58 OK. Result: unified question 60/60 dev and 60/60 holdout vs legacy inverse 58/60 dev and 20/60 holdout; unified scene 60/60 both. Generated template families with authored seed, not external benchmark accuracy; SQuAD unified-only F1 0.0329, 0.62 dev gate NOT met, holdout untouched."
 }

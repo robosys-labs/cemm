@@ -219,6 +219,36 @@ def main(argv=None):
         summary['fourway_unified_scene_holdout60'] = _unified_scene('holdout')
     except Exception as exc:
         summary['fourway_unified_scene_error'] = f'{type(exc).__name__}: {exc}'
+
+    # Unified question mode: gold passage frames supplied as native templates,
+    # raw question parsed by the unified grammar, executed on the unified kernel.
+    def _unified_question(split):
+        from cemm_sapiens import templates as T
+        ok = 0
+        cases = fourway.cases(split)[:60]
+        with forbid_u5_weights():
+            for case in cases:
+                s = Sapiens(language=lang, frontier=True, unified=True, learning=False)
+                s.apply_school_grammar()
+                uv = s._unified_situation()
+                try:
+                    T.materialize(uv, T.frame(case['gold_q_op'], dict(case['roles'])), source_uid='gold')
+                except Exception:
+                    continue
+                trees = s.language.parse_template(case['question'], goal='Q', limit=8)
+                for tree in trees:
+                    d = T.execute_template(uv, tree, question=case['question'])
+                    if (d.value is not None and
+                            funnel.normalize(str(d.value)) == funnel.normalize(case['expected_label'])):
+                        ok += 1
+                        break
+        return {'count': ok, 'total': len(cases), 'rate': round(ok / max(1, len(cases)), 4)}
+
+    try:
+        summary['fourway_unified_question_dev60'] = _unified_question('dev')
+        summary['fourway_unified_question_holdout60'] = _unified_question('holdout')
+    except Exception as exc:
+        summary['fourway_unified_question_error'] = f'{type(exc).__name__}: {exc}'
     payload = {'summary': summary, 'rows': rows}
     Path(args.out).write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding='utf8')
     print(json.dumps(summary, indent=1))
