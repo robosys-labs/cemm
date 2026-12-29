@@ -165,13 +165,16 @@ class Chart:
             raise _Budget
         self.steps += 1
 
-    def parse(self, tokens, goal="S", limit=32):
+    def parse(self, tokens, goal="S", limit=32, prefer=None):
         """Return only complete coverings of the input.
 
         A left-corner index activates a rule after its first child matches.
         At each right edge, shorter completed spans feed longer spans. This
         also handles left recursion with no guessed interval partitions.
         Same-span unary paths may visit each category at most once.
+        ``prefer(meaning)`` optionally adds a bonus score used only for beam
+        retention and final ordering (e.g. familiar session vocabulary);
+        stored rule scores are unchanged.
         """
         if limit <= 0:
             raise ValueError("positive beam required")
@@ -185,15 +188,18 @@ class Chart:
         left, unary, _ = self._compile()
         waiting = [defaultdict(dict) for _ in range(size + 1)]
 
+        def _eff(candidate):
+            return candidate.score + (float(prefer(candidate.meaning)) if prefer else 0.)
+
         def pack(bucket, candidate):
             old = bucket.get(candidate.meaning)
             if old is not None:
-                if old.score >= candidate.score:
+                if _eff(old) >= _eff(candidate):
                     return False
             elif len(bucket) >= limit:
                 self.truncated = True
-                weakest = min(bucket.values(), key=lambda p: p.score)
-                if weakest.score >= candidate.score:
+                weakest = min(bucket.values(), key=_eff)
+                if _eff(weakest) >= _eff(candidate):
                     return False
                 del bucket[weakest.meaning]
             bucket[candidate.meaning] = candidate
@@ -262,7 +268,7 @@ class Chart:
         except _Budget:
             return ()
         result = cells.get(0, {}).get(goal, {})
-        return tuple(sorted(result.values(), key=lambda p: -p.score))
+        return tuple(sorted(result.values(), key=lambda p: -_eff(p)))
 
     def generate(self, meaning, goal="S", limit=5):
         """Invert the same grammar, emitting the highest scoring surfaces.

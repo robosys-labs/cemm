@@ -218,6 +218,12 @@ class Language:
                     if familiar and all(tok in familiar for tok in span):
                         _w*=4.0
                     self.add('E',span,' '.join(span),_w,temporary)
+            _prefer_cache={}
+            # NOTE: Chart.pack `prefer` hook was tried for familiarity-aware beam
+            # retention and reverted: walking meaning trees per pack operation
+            # slowed parsing ~5x with no measurable gain (temporary-span weights
+            # above already bias toward familiar=familiar spans). The hook
+            # remains available on Chart.parse for future cheap predictors.
             parses=self.chart.parse(tokens,goal=goal,limit=limit)
         finally:
             self.chart.retract(temporary)

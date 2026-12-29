@@ -206,6 +206,12 @@ def resolve_entity(view, leaf, span_table=None, create=False):
         ids = ()
     if ids:
         return ids[0]
+    # Session-surface fallback: a unique kernel entity displaying exactly this
+    # surface is the familiar word's native identity.
+    _matches = [eid for eid in view.k.entities
+                if str(view.display(eid)).casefold() == text.casefold()]
+    if len(_matches) == 1:
+        return _matches[0]
     if create:
         # Guarded pronouns: never fabricate an entity named by a pronoun surface.
         try:

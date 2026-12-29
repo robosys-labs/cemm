@@ -23,12 +23,14 @@ def _run_items(items, lang, label):
     em = f1 = 0.0
     parsed = 0
     rows = []
-    for ctx, q, golds in items:
+    for _idx, (ctx, q, golds) in enumerate(items):
+        if _idx and _idx % 50 == 0:
+            print(f'{label}: {_idx}/{len(items)}', flush=True)
         s = Sapiens(language=lang, frontier=True, unified=True, learning=False)
         s.apply_school_grammar()
         s.read(ctx)
         uv = s._unified_situation()
-        trees = s.language.parse_template(q, goal='Q', limit=16)
+        trees = s.language.parse_template(q, goal='Q', limit=8)
         val = None
         status = 'no_parse'
         if trees:

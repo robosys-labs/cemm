@@ -206,6 +206,30 @@ class UnifiedTemplateTests(unittest.TestCase):
         for tok in ('pika', 'mova', 'sok'):
             self.assertIn(tok, surface)
 
+    def test_which_head_descriptor_demotion(self):
+        # Actor with a mismatched descriptor (boy) must lose to an actor with
+        # unknown descriptor status when a person-restricted query is asked.
+        from cemm_sapiens.situation import Situation
+        lang = Sapiens().language
+        view = Situation((), 32, lang, frontier=True)
+        boy = view.k.new_entity('boy')
+        mina = view.k.new_entity('mina')
+        kettle = view.k.new_entity('kettle')
+        bak = view.k.new_entity('baskets')
+        person = view.k.new_entity('person')
+        for _surf, _eid in (('boy', boy), ('mina', mina), ('kettle', kettle), ('baskets', bak), ('person', person)):
+            view.labels[_eid] = _surf
+            view.register(_surf, _eid)
+        view.k.add_frame('buy', {'actor': boy, 'item': bak, 'actor_attribute': boy},
+                         identity='frame:u1.1', evidence=())
+        view.k.add_frame('buy', {'actor': mina, 'item': bak},
+                         identity='frame:u1.2', evidence=())
+        tree = T.frame('buy', {'actor': T.hole('h0'), 'item': 'baskets'},
+                       attributes=(('actor', 'person'),))
+        d = T.execute_template(view, tree)
+        self.assertEqual(d.value, 'mina')
+        self.assertNotEqual(d.value, 'boy')
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)
