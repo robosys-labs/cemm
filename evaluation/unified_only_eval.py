@@ -28,7 +28,7 @@ def _run_items(items, lang, label):
         s.apply_school_grammar()
         s.read(ctx)
         uv = s._unified_situation()
-        trees = s.language.parse_template(q, goal='Q', limit=8)
+        trees = s.language.parse_template(q, goal='Q', limit=16)
         val = None
         status = 'no_parse'
         if trees:

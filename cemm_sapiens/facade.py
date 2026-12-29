@@ -190,7 +190,7 @@ class Sapiens(LegacyTraining):
         sentences=[str(r.data.get('text','')) for r in records] or [s for s,_o in self.language.segment(story)]
         for index,sentence in enumerate(sentences):
             rid=records[index].key if index < len(records) else f'u{index+1}'
-            trees=self.language.parse_template(sentence,goal='T',limit=8)
+            trees=self.language.parse_template(sentence,goal='T',limit=16)
             if trees:
                 from .templates import has_pronoun_leaf as _has_pron
                 if _has_pron(trees[0], self.language):
@@ -360,7 +360,7 @@ class Sapiens(LegacyTraining):
         _unified_candidate=None
         if getattr(self,'_unified',False) and not cut:
             try:
-                trees=self.language.parse_template(question,goal='Q',limit=8)
+                trees=self.language.parse_template(question,goal='Q',limit=16)
             except Exception:
                 trees=()
             if trees:

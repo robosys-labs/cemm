@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "467751d6479a3540a3a0c1c7c47006c61d7ab0cd793760032b406303972dcd5b",
+ "aggregate_sha256": "6c66313d946108e4b764add17b9b46a4268009da5288a68f451e390e9b863548",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -25,7 +25,7 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "bbc708c2adae3379e9d74dcbe74b542a71426c97989d20774b706aeed6c4ad20",
+  "facade.py": "c7cdec353bf96239069475baf2570fac7929db67c149b93e9d89abc8814e0037",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
   "frontier.py": "e3e45a2d9a5b515c660d1e2f35a714f37ef29b7dde088dcfd37a788b5f0bb08a",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 16: school-grammar seed expansion as data-only template lessons (quantity amount statements/questions, which-head subject questions with descriptor restrictions, relative-clause and fronted-when content statements), probe clean-coverage selection fix, familiarity bonus calibrated back to 4x after 16x flipped transition parse ranking. Gate checks 360/tests 283/acceptance 58 OK. Probe unified 14/14 (legacy 9/14). Unified-only (U5 guard, 0.62 NOT met, holdout untouched): SQuAD parse 231/300 EM 0.0167 F1 0.0271; MC160 parse 221/240 EM 0.0292 F1 0.0547."
+ "note": "Step 17: embedded-clause seed expansion (reported-speech question via t:content, conditional if-content statement with unresolved factuality, open causal-kind hole for why-questions), chart beam widened to limit 16 in unified ingest/comprehend/evaluator, temporal when-why probe removed rather than forcing causal reading. Gate checks 360/tests 283/acceptance 58 OK. Probe unified 15/15 (legacy 10/15). Unified-only (U5 guard, 0.62 NOT met, holdout untouched): SQuAD parse 231/300 EM 0.0200 F1 0.0315; MC160 parse 221/240 EM 0.0250 F1 0.0510."
 }

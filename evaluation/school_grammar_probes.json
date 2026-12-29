@@ -14,6 +14,7 @@
     {"id": "pronoun-actor", "purpose": "participants", "passage": "Mina bought kettle. She carried kettle.", "question": "Who carried kettle?", "expected": "mina"},
     {"id": "how-many", "purpose": "participants", "passage": "Mina carried three kettles.", "question": "How many kettles did Mina carry?", "expected": "three"},
     {"id": "which-person", "purpose": "participants", "passage": "Mina carried kettle.", "question": "Which person carried kettle?", "expected": "mina"},
-    {"id": "relative-actor", "purpose": "participants", "passage": "Mina saw Tomas who carried kettle.", "question": "Who carried kettle?", "expected": "tomas"}
+    {"id": "relative-actor", "purpose": "participants", "passage": "Mina saw Tomas who carried kettle.", "question": "Who carried kettle?", "expected": "tomas"},
+    {"id": "reported-question", "purpose": "participants", "passage": "Mina said Tomas carried kettle.", "question": "What did Mina say Tomas carried?", "expected": "kettle"}
   ]
 }
