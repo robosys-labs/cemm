@@ -212,6 +212,19 @@ def resolve_entity(view, leaf, span_table=None, create=False):
                 if str(view.display(eid)).casefold() == text.casefold()]
     if len(_matches) == 1:
         return _matches[0]
+    # Head-suffix backoff for modified nominals: the longest suffix that
+    # resolves uniquely denotes the head referent. The full phrase stays
+    # available to callers as descriptor evidence (never flattened silently
+    # into a bare head without the original template).
+    _toks = text.casefold().split()
+    for _i in range(1, len(_toks)):
+        _suffix = ' '.join(_toks[_i:])
+        try:
+            _sid = tuple(view.resolve(_suffix, False) or ())
+        except Exception:
+            _sid = ()
+        if len(_sid) == 1:
+            return _sid[0]
     if create:
         # Guarded pronouns: never fabricate an entity named by a pronoun surface.
         try:
