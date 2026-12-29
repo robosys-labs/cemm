@@ -4,11 +4,12 @@ Statements and questions are built from the same lexical and construction
 factors and use the same canonical port names.  Reading writes propositions to
 the source-owned world; asking only reads it.
 
-A construction application is an explicit alternative: each viable window is
-solved in its own component and alternatives are retained with their relative
-mass.  Joint selection across overlapping constructions is later work.  Every
-token keeps an atom even when no construction matches, and unresolved concepts
-stay explicit.
+Reading solves one joint graph for the whole text: every construction
+application is an optional factor gated by its own selection variable, so
+overlapping windows are compared rather than forced together.  A question is a
+set of alternative question readings, each solved in its own component; only
+fully covering readings can support an answer.  Every token keeps an atom even
+when no construction matches, and unresolved concepts stay explicit.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ from math import log
 
 from .ground.atom import Atom
 from .ground.lattice import GroundingLattice
+from .language import Construction
 from .solve.solution import Coverage, Solution
 from .solve.solver import Solver
 from .substrate.address import Address
@@ -48,14 +50,12 @@ class Answer:
 
 @dataclass(slots=True)
 class _Window:
-    construction: object
+    construction: Construction
     start: int
-    graph: Graph
-    cat: dict[int, str]
-    con: dict[int, str]
+    evidence: str
+    use: str | None = None
     answer: str | None = None
     support: dict[str, set[str]] = field(default_factory=dict)
-    evidence: str = ""
 
 
 class Reader:
@@ -63,7 +63,7 @@ class Reader:
                  lattice: GroundingLattice | None = None):
         self.language = language
         self.world = World()
-        self.solver = solver or Solver(limit=8192, keep=24, beam=128)
+        self.solver = solver or Solver(limit=16384, keep=32, beam=256)
         self.lattice = lattice or GroundingLattice()
         self._serials: dict[str, int] = defaultdict(int)
         self.readings: dict[str, Reading] = {}
@@ -84,110 +84,11 @@ class Reader:
             return tuple(sorted({entry.category for entry in entries}))
         return self.language.categories
 
-    def _window(self, source: str, tokens, construction, start: int,
-                question: bool) -> _Window:
-        graph = Graph()
-        start_offset = tokens[start][0]
-        end_offset = tokens[start + len(construction.pattern) - 1][1]
-        address = Address(source, 0, start, start_offset, end_offset)
-        evidence = graph.append_evidence(
-            source, "question" if question else "text", addresses=(address,))
-        positions = range(start, start + len(construction.pattern))
-        cat = {i: f"?cat:{i}" for i in positions}
-        con = {i: f"?con:{i}" for i in positions}
-        for i in positions:
-            token_start, token_end, form = tokens[i]
-            token_address = Address(source, 0, i, token_start, token_end)
-            entries = self.language.entries_for(form)
-            if entries:
-                total = sum(entry.weight for entry in entries)
-                rows = tuple(((entry.category, entry.concept),
-                              log(entry.weight / total)) for entry in entries)
-            else:
-                fresh = f"?unknown:{form}:{i}"
-                share = -log(len(self.language.categories))
-                rows = tuple(((category, fresh), share)
-                             for category in self.language.categories)
-            graph.add_factor("lexical", Potential((cat[i], con[i]), rows),
-                             evidence=(evidence,),
-                             dependencies=(token_address,))
-        graph.add_factor(
-            "construction",
-            Potential(tuple(cat[i] for i in positions),
-                      ((construction.pattern, 0.0),)),
-            evidence=(evidence,), dependencies=(address,))
-        window = _Window(construction, start, graph, cat, con, evidence=evidence)
-        if not question:
-            return window
-
-        wh_position = start + dict(construction.roles)[construction.wh]
-        answer = f"?answer:{construction.identity}:{start}"
-        window.answer = answer
-        variables = []
-        if construction.predicate is not None:
-            variables.append(con[start + construction.predicate])
-        for port, position in construction.roles:
-            if port == construction.wh:
-                continue
-            variables.append(con[start + position])
-        variables.append(answer)
-        rows = {}
-        used = set()
-        for prop in self.world.rows():
-            if prop.polarity != 1 or prop.mass <= 0:
-                continue
-            values = []
-            if construction.predicate is not None:
-                values.append(prop.predicate)
-            complete = True
-            for port, _ in construction.roles:
-                if port == construction.wh:
-                    continue
-                value = prop.role(port)
-                if value is None:
-                    complete = False
-                    break
-                values.append(value)
-            if not complete:
-                continue
-            answer_value = prop.role(construction.wh)
-            if answer_value is None:
-                continue
-            values.append(answer_value)
-            key = tuple(values)
-            rows[key] = max(rows.get(key, _NEG_INF), log(prop.mass))
-            used.update(prop.evidence)
-            window.support.setdefault(answer_value, set()).add(prop.identity)
-        if rows:
-            graph.add_factor("goal", Potential(tuple(variables),
-                                              tuple(rows.items())),
-                             evidence=tuple(sorted(used)),
-                             dependencies=tuple(p.address
-                                                for p in self.world.rows()))
-        return window
-
-    def _windows(self, text: str, source: str, *, question: bool):
-        tokens = self._tokens(text)
-        windows = []
-        for construction in self.language.constructions:
-            if (construction.wh is not None) != question:
-                continue
-            size = len(construction.pattern)
-            for start in range(len(tokens) - size + 1):
-                viable = all(
-                    construction.pattern[offset] in
-                    self._possible_categories(tokens[start + offset][2])
-                    for offset in range(size))
-                if viable:
-                    windows.append(self._window(source, tokens, construction,
-                                                start, question))
-        return tokens, tuple(windows)
-
-    def _singleton(self, source: str, tokens, i: int) -> _Window:
-        graph = Graph()
+    def _lexical(self, graph: Graph, source: str, tokens, i: int,
+                 evidence: str) -> tuple[str, str]:
         start, end, form = tokens[i]
+        cat, con = f"?cat:{i}", f"?con:{i}"
         address = Address(source, 0, i, start, end)
-        evidence = graph.append_evidence(source, "text", addresses=(address,))
         entries = self.language.entries_for(form)
         if entries:
             total = sum(entry.weight for entry in entries)
@@ -198,92 +99,209 @@ class Reader:
             share = -log(len(self.language.categories))
             rows = tuple(((category, fresh), share)
                          for category in self.language.categories)
-        cat, con = f"?cat:{i}", f"?con:{i}"
         graph.add_factor("lexical", Potential((cat, con), rows),
                          evidence=(evidence,), dependencies=(address,))
-        return _Window(None, i, graph, {i: cat}, {i: con}, evidence=evidence)
+        return cat, con
+
+    def _statement(self, text: str, source: str):
+        tokens = self._tokens(text)
+        graph = Graph()
+        document = Address(source, 0, 0, 0, len(text))
+        evidence = graph.append_evidence(source, "text", addresses=(document,))
+        cat, con = {}, {}
+        for i in range(len(tokens)):
+            cat[i], con[i] = self._lexical(graph, source, tokens, i, evidence)
+        windows = []
+        for construction in self.language.constructions:
+            if construction.wh is not None:
+                continue
+            size = len(construction.pattern)
+            for start in range(len(tokens) - size + 1):
+                if not all(construction.pattern[offset] in
+                           self._possible_categories(tokens[start + offset][2])
+                           for offset in range(size)):
+                    continue
+                address = Address(source, 0, start, tokens[start][0],
+                                  tokens[start + size - 1][1])
+                use = f"?use:{construction.identity}:{start}"
+                graph.add_factor("choice",
+                                 Potential((use,), (((0,), 0.0), ((1,), 0.0))),
+                                 evidence=(evidence,), dependencies=(address,))
+                pattern = construction.pattern
+                positions = range(start, start + size)
+
+                def constraint(values, pattern=pattern):
+                    return (0.0 if values[0] == 0
+                            else (0.0 if tuple(values[1:]) == pattern
+                                  else _NEG_INF))
+
+                graph.add_factor(
+                    "construction",
+                    Potential((use, *[cat[i] for i in positions]),
+                              function=constraint,
+                              domains=((0, 1), *(() for _ in positions))),
+                    evidence=(evidence,), dependencies=(address,))
+                windows.append(_Window(construction, start, evidence, use=use))
+        return tokens, graph, tuple(windows), cat, con
+
+    def _question_windows(self, text: str, source: str):
+        tokens = self._tokens(text)
+        out = []
+        for construction in self.language.constructions:
+            if construction.wh is None:
+                continue
+            size = len(construction.pattern)
+            for start in range(len(tokens) - size + 1):
+                if not all(construction.pattern[offset] in
+                           self._possible_categories(tokens[start + offset][2])
+                           for offset in range(size)):
+                    continue
+                graph = Graph()
+                address = Address(source, 0, start, tokens[start][0],
+                                  tokens[start + size - 1][1])
+                evidence = graph.append_evidence(source, "question",
+                                                 addresses=(address,))
+                cat, con = {}, {}
+                for i in range(start, start + size):
+                    cat[i], con[i] = self._lexical(graph, source, tokens, i,
+                                                  evidence)
+                positions = range(start, start + size)
+                graph.add_factor(
+                    "construction",
+                    Potential(tuple(cat[i] for i in positions),
+                              ((construction.pattern, 0.0),)),
+                    evidence=(evidence,), dependencies=(address,))
+                answer = f"?answer:{construction.identity}:{start}"
+                variables = []
+                if construction.predicate is not None:
+                    variables.append(con[start + construction.predicate])
+                for port, position in construction.roles:
+                    if port == construction.wh:
+                        continue
+                    variables.append(con[start + position])
+                variables.append(answer)
+                match = {}
+                support: dict[str, set[str]] = defaultdict(set)
+                used = set()
+                for prop in self.world.rows():
+                    if (prop.polarity != construction.polarity
+                            or prop.context != construction.context
+                            or prop.mass <= 0):
+                        continue
+                    values = []
+                    if construction.predicate is not None:
+                        values.append(prop.predicate)
+                    complete = True
+                    for port, _ in construction.roles:
+                        if port == construction.wh:
+                            continue
+                        value = prop.role(port)
+                        if value is None:
+                            complete = False
+                            break
+                        values.append(value)
+                    if not complete:
+                        continue
+                    answer_value = prop.role(construction.wh)
+                    if answer_value is None:
+                        continue
+                    values.append(answer_value)
+                    key = tuple(values)
+                    match[key] = max(match.get(key, _NEG_INF), log(prop.mass))
+                    used.update(prop.evidence)
+                    support[answer_value].add(prop.identity)
+                if match:
+                    domains = [() for _ in variables]
+                    domains[variables.index(answer)] = tuple(
+                        sorted({key[-1] for key in match}, key=repr))
+                    graph.add_factor(
+                        "goal",
+                        Potential(tuple(variables),
+                                  function=lambda values, match=match:
+                                  match.get(tuple(values), _NEG_INF),
+                                  domains=tuple(domains)),
+                        evidence=tuple(sorted(used)),
+                        dependencies=tuple(p.address
+                                           for p in self.world.rows()))
+                out.append((graph, _Window(construction, start, evidence,
+                                           answer=answer,
+                                           support=dict(support))))
+        return tokens, tuple(out)
 
     def read(self, text: str, source: str) -> Reading:
         if not isinstance(source, str) or not source:
             raise ValueError("reading requires a source")
-        tokens, windows = self._windows(text, source, question=False)
-        if not windows:
-            windows = tuple(self._singleton(source, tokens, i)
-                            for i in range(len(tokens)))
-        prior = 1.0 / len(windows) if windows else 0.0
+        tokens, graph, windows, cat, con = self._statement(text, source)
+        solution = self.solver.solve(graph)
         support: dict[tuple, float] = defaultdict(float)
         addresses: dict[tuple, Address] = {}
         origins: dict[tuple, set[str]] = defaultdict(set)
-        responsibilities: dict[int, dict[str, dict]] = defaultdict(
-            lambda: {"category": defaultdict(float), "concept": defaultdict(float)})
-        best: Solution | None = None
-        for window in windows:
-            solution = self.solver.solve(window.graph)
-            if best is None or solution.status == "supported":
-                best = solution
-            for model, mass in solution.masses():
-                key = None
-                if window.construction is not None:
-                    predicate = (model.get(window.con[window.start + window.construction.predicate])
-                                 if window.construction.predicate is not None else None)
-                    roles = tuple((port, model.get(window.con[window.start + position]))
-                                  for port, position in window.construction.roles)
-                    if predicate is not None and all(v is not None for _, v in roles):
-                        key = (predicate, roles)
-                if key is not None:
-                    support[key] += prior * mass
-                    origins[key].add(window.evidence)
-                    address = Address(source, 0, window.start,
-                                      tokens[window.start][0],
-                                      tokens[window.start + len(window.construction.pattern) - 1][1])
-                    current = addresses.get(key)
-                    if current is None or str(address) < str(current):
-                        addresses[key] = address
-                for i in window.cat:
-                    for value, p in solution.marginal(window.cat[i]):
-                        responsibilities[i]["category"][value] += prior * mass * p
-                    for value, p in solution.marginal(window.con[i]):
-                        responsibilities[i]["concept"][value] += prior * mass * p
+        for model, mass in solution.masses():
+            seen = set()
+            for window in windows:
+                if model.get(window.use) != 1:
+                    continue
+                construction = window.construction
+                predicate = (model.get(con[window.start + construction.predicate])
+                             if construction.predicate is not None else None)
+                roles = tuple((port, model.get(con[window.start + position]))
+                              for port, position in construction.roles)
+                if predicate is None or any(v is None for _, v in roles):
+                    continue
+                key = (predicate, roles, construction.context,
+                       construction.polarity)
+                if key in seen:
+                    continue
+                seen.add(key)
+                support[key] += mass
+                origins[key].add(window.evidence)
+                address = Address(source, 0, window.start,
+                                  tokens[window.start][0],
+                                  tokens[window.start + len(construction.pattern) - 1][1])
+                current = addresses.get(key)
+                if current is None or str(address) < str(current):
+                    addresses[key] = address
         propositions = []
-        for key, mass in sorted(support.items(), key=lambda row: (-row[1], repr(row[0]))):
-            predicate, roles = key
+        for key, mass in sorted(support.items(),
+                                key=lambda row: (-row[1], repr(row[0]))):
+            predicate, roles, context, polarity = key
             identity = f"{source}#{self._fresh('prop')}"
-            row = Proposition(identity, predicate, roles, "actual", source,
-                              addresses[key], 1, min(1.0, mass),
+            row = Proposition(identity, predicate, roles, context, source,
+                              addresses[key], polarity, min(1.0, mass),
                               frozenset(origins[key]))
             merged = self.world.add(row)
             propositions.append(replace(row, identity=merged))
-        for i, (_start, _end, form) in enumerate(tokens):
-            rows = responsibilities.get(i)
-            if not rows:
+        for i, (start, end, form) in enumerate(tokens):
+            categories = dict(solution.marginal(cat[i]))
+            concepts = dict(solution.marginal(con[i]))
+            responsibilities = {}
+            if categories:
+                responsibilities["category"] = categories
+            if concepts:
+                responsibilities["concept"] = concepts
+            if not responsibilities:
                 continue
-            total = sum(rows["category"].values())
-            if total <= 0:
-                continue
-            categories = {k: v / total for k, v in rows["category"].items()}
-            concepts = {k: v / total for k, v in rows["concept"].items()}
-            address = Address(source, 0, i, tokens[i][0], tokens[i][1])
             context = []
             if i:
                 context.append(f"-1:{tokens[i - 1][2]}")
             if i + 1 < len(tokens):
                 context.append(f"+1:{tokens[i + 1][2]}")
-            self.lattice.observe(source, Atom(address, form),
-                                 {"category": categories, "concept": concepts},
+            self.lattice.observe(source, Atom(Address(source, 0, i, start, end),
+                                              form), responsibilities,
                                  context=tuple(context))
-        reading = Reading(source, tuple(propositions), best)
+        reading = Reading(source, tuple(propositions), solution)
         self.readings[source] = reading
         return reading
 
     def ask(self, question: str, source: str | None = None) -> Answer:
         source = source or f"question:{self._fresh('q')}"
-        _tokens, windows = self._windows(question, source, question=True)
+        _tokens, windows = self._question_windows(question, source)
         merged: dict[str, float] = {}
         support: dict[str, set[str]] = defaultdict(set)
         coverage: list[Coverage] = []
         incomplete = False
-        for window in windows:
-            solution = self.solver.solve(window.graph)
+        for graph, window in windows:
+            solution = self.solver.solve(graph)
             coverage.extend(solution.coverage)
             incomplete = incomplete or not solution.complete
             for value, mass in solution.marginal(window.answer):

@@ -83,11 +83,12 @@ class World:
                             key=lambda row: (-row.mass, row.identity)))
 
     def match(self, predicate: str, bindings: dict[str, str],
-              requested: str) -> tuple[tuple[Proposition, str], ...]:
+              requested: str, *, context: str = "actual",
+              polarity: int = 1) -> tuple[tuple[Proposition, str], ...]:
         out = []
         for identity in self.by_predicate.get(predicate, ()):
             row = self.propositions[identity]
-            if row.polarity != 1:
+            if row.polarity != polarity or row.context != context:
                 continue
             if any(row.role(port) != value for port, value in bindings.items()):
                 continue

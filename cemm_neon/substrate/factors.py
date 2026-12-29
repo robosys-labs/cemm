@@ -26,15 +26,19 @@ def _validate_weight(weight: float) -> float:
 
 @dataclass(frozen=True, slots=True)
 class Potential:
-    """A sparse table over assignments to ``variables``.
+    """A sparse table or a function over assignments to ``variables``.
 
     Rows are keyed by a tuple of values in the same order as ``variables``.
     ``default`` applies to unlisted assignments, normally ``-inf`` (hard mask).
+    A function potential declares the domains it needs for enumeration; it is
+    used for relational constraints whose complement is too large to tabulate.
     """
 
     variables: tuple[str, ...]
     rows: tuple[tuple[tuple[object, ...], float], ...] = ()
     default: float = -inf
+    function: object = field(default=None, compare=False, hash=False)
+    domains: tuple[tuple[object, ...], ...] = ()
     _table: dict = field(init=False, repr=False, compare=False, hash=False)
 
     def __post_init__(self):
@@ -42,6 +46,21 @@ class Potential:
             raise ValueError("potential variables must be distinct and nonempty")
         if any(not isinstance(v, str) or not v for v in self.variables):
             raise ValueError("potential variable names must be nonempty strings")
+        if self.function is not None:
+            if not callable(self.function):
+                raise ValueError("potential function must be callable")
+            if self.rows:
+                raise ValueError("a function potential cannot also carry rows")
+            if self.domains and len(self.domains) != len(self.variables):
+                raise ValueError("declared domains must match variables")
+            for domain in self.domains:
+                for value in domain:
+                    try:
+                        hash(value)
+                    except TypeError as exc:
+                        raise ValueError("domain values must be hashable") from exc
+            object.__setattr__(self, "_table", {})
+            return
         table = {}
         for values, weight in self.rows:
             values = tuple(values)
@@ -62,12 +81,18 @@ class Potential:
         values = tuple(values)
         if len(values) != len(self.variables):
             raise ValueError("assignment width does not match variables")
+        if self.function is not None:
+            return _validate_weight(self.function(values))
         return self._table.get(values, self.default)
 
     def table(self) -> dict[tuple[object, ...], float]:
+        if self.function is not None:
+            raise ValueError("function potential has no table")
         return dict(self._table)
 
     def domain(self, index: int) -> tuple[object, ...]:
+        if self.domains and self.domains[index]:
+            return tuple(self.domains[index])
         values = {row[0][index] for row in self.rows}
         return tuple(sorted(values, key=repr))
 

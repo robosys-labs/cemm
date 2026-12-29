@@ -30,6 +30,25 @@ LANGUAGE = Language(
 )
 
 
+NEG_LANGUAGE = Language(
+    categories=('name', 'action', 'neg', 'wh'),
+    concepts=('mira', 'laughed'),
+    entries=(('mira', (Entry('name', 'mira'),)),
+             ('laughed', (Entry('action', 'laughed'),)),
+             ('not', (Entry('neg', 'neg'),)),
+             ('who', (Entry('wh', 'wh'),))),
+    constructions=(
+        Construction('act', ('name', 'action'), (('actor', 0),), predicate=1),
+        Construction('neg-act', ('name', 'neg', 'action'), (('actor', 0),),
+                     predicate=2, polarity=-1),
+        Construction('q-act', ('wh', 'action'), (('actor', 0),),
+                     predicate=1, wh='actor'),
+        Construction('q-neg', ('wh', 'neg', 'action'), (('actor', 0),),
+                     predicate=2, wh='actor', polarity=-1),
+    ),
+)
+
+
 class ReaderTests(unittest.TestCase):
     def test_statement_then_actor_question(self):
         reader = Reader(LANGUAGE)
@@ -73,6 +92,27 @@ class ReaderTests(unittest.TestCase):
         self.assertTrue(any(row.role('actor') == 'mira'
                             and row.predicate.startswith('?unknown')
                             for row in reading.propositions))
+
+    def test_force_envelope_keeps_negative_content_out_of_positive_answers(self):
+        reader = Reader(NEG_LANGUAGE)
+        reader.read('mira not laughed', 'n1')
+        self.assertEqual(reader.ask('who laughed').status, 'unknown')
+        negative = reader.ask('who not laughed')
+        self.assertEqual(negative.value, 'mira')
+        self.assertEqual(negative.status, 'supported')
+
+    def test_positive_content_does_not_answer_negative_question(self):
+        reader = Reader(NEG_LANGUAGE)
+        reader.read('mira laughed', 'n2')
+        self.assertEqual(reader.ask('who not laughed').status, 'unknown')
+
+    def test_joint_selection_keeps_consistent_overlapping_windows(self):
+        reader = Reader(LANGUAGE)
+        reading = reader.read('mira met jo', 's4')
+        signatures = {(row.predicate, dict(row.roles).get('patient'))
+                      for row in reading.propositions}
+        self.assertIn(('met', None), signatures)
+        self.assertIn(('met', 'jo'), signatures)
 
     def test_retraction_withdraws_world_support(self):
         reader = Reader(LANGUAGE)

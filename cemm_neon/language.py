@@ -35,10 +35,16 @@ class Construction:
     roles: tuple[tuple[str, int], ...]
     predicate: int | None = None
     wh: str | None = None
+    context: str = "actual"
+    polarity: int = 1
 
     def __post_init__(self):
         if not self.identity or not self.pattern:
             raise ValueError("construction requires an identity and pattern")
+        if not isinstance(self.context, str) or not self.context:
+            raise ValueError("construction context must be nonempty")
+        if self.polarity not in (-1, 0, 1):
+            raise ValueError("construction polarity must be -1, 0 or 1")
         size = len(self.pattern)
         ports = set()
         for port, position in self.roles:

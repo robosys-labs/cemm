@@ -103,6 +103,21 @@ class PotentialTests(unittest.TestCase):
         self.assertEqual(restricted.variables, ('y',))
         self.assertEqual(restricted.log_weight(('p',)), 0.0)
 
+    def test_function_potential_with_declared_domains(self):
+        potential = Potential(
+            ('use', 'x'),
+            function=lambda values: (0.0 if values[0] == 0 or values[1] == 'a'
+                                     else -float('inf')),
+            domains=((0, 1), ('a', 'b')))
+        self.assertEqual(potential.log_weight((1, 'a')), 0.0)
+        self.assertEqual(potential.log_weight((1, 'b')), -float('inf'))
+        self.assertEqual(potential.log_weight((0, 'b')), 0.0)
+        self.assertEqual(potential.domain(0), (0, 1))
+        with self.assertRaises(ValueError):
+            potential.table()
+        with self.assertRaises(ValueError):
+            Potential(('x',), ((('a',), 0.0),), function=lambda v: 0.0)
+
     def test_factor_validation(self):
         p = Potential(('x',), ((('a',), 0.0),))
         with self.assertRaises(ValueError):
