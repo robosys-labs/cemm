@@ -1,0 +1,83 @@
+"""Binding-contract properties (informed by CEMM-Ultra a22 bindings).
+
+Hard core terms filter independently of optional soft probes; the bearer of a
+resulting property never fills a missing agent slot; partial bindings expose
+core (hard program) and probes (soft conditions).
+"""
+import unittest
+
+from cemm_sapiens import Sapiens
+from cemm_sapiens.nucleus import BeliefKernel, Epistemic, QueryPlan
+from cemm_sapiens.frontier import _promoted_hard_plan
+
+
+def _read_kernel():
+    k = BeliefKernel()
+    a = k.new_entity('a')
+    b = k.new_entity('b')
+    c = k.new_entity('c')
+    box = k.new_entity('box')
+    book = k.new_entity('book')
+    blue = k.new_entity('blue')
+    green = k.new_entity('green')
+    k.add_event('read', {'actor': a, 'item': box, 'shade': blue}, phase='actual',
+                epistemic=Epistemic.REPORTED, execute=False, identity='ev1')
+    k.add_event('read', {'actor': b, 'item': box}, phase='actual',
+                epistemic=Epistemic.REPORTED, execute=False, identity='ev2')
+    k.add_event('read', {'actor': c, 'item': book, 'shade': blue}, phase='actual',
+                epistemic=Epistemic.REPORTED, execute=False, identity='ev3')
+    k.add_event('read', {'actor': a, 'item': box, 'shade': green}, phase='actual',
+                epistemic=Epistemic.REPORTED, execute=False, identity='ev4')
+    return k, a, b, c, box, blue
+
+
+class BindingContractTests(unittest.TestCase):
+    def test_optional_probe_never_defeats_hard_core(self):
+        k, a, b, c, box, blue = _read_kernel()
+        core = (('event', '?e', 'read'), ('role', '?e', 'item', box),
+                ('role', '?e', 'actor', '?answer'))
+        probe = ('soft', 'role', '?e', 'shade', blue)
+        rows = {r.value: dict(r.coverage) for r in k.solve_partial(QueryPlan(('?answer',), core, soft=(probe,)))}
+        self.assertIn(a, rows)
+        self.assertIn(b, rows)
+        self.assertNotIn(c, rows)  # hard core filtered the book event
+        self.assertEqual(rows[a][probe], 'satisfied')
+        self.assertEqual(rows[b][probe], 'unknown')  # absent evidence degrades, never drops
+
+    def test_core_plus_probes_is_narrower_than_core_alone(self):
+        from cemm_sapiens.frontier import _coverage_key
+        k, a, b, c, box, blue = _read_kernel()
+        probe = ('soft', 'role', '?e', 'shade', blue)
+        plan = QueryPlan(('?answer',), (('event', '?e', 'read'), ('role', '?e', 'item', box),
+                                        ('role', '?e', 'actor', '?answer')), soft=(probe,))
+        rec = None
+        for row in k.solve_partial(plan):
+            cov = tuple(row.coverage or ())
+            if cov and all(s == 'satisfied' for _t, s in cov):
+                rec = {'row': row, 'cov': cov, 'key': _coverage_key(cov)}
+                break
+        self.assertIsNotNone(rec)
+        promoted = _promoted_hard_plan(k, type('FP', (), {
+            'plan': plan, 'ev_var': '?ev'}), rec['row'])
+        core_rows = {r.value for r in k.solve(QueryPlan(('?answer',), plan.constraints))}
+        promoted_rows = {r.value for r in k.solve(promoted)}
+        self.assertEqual(promoted_rows, {a})
+        self.assertGreater(len(core_rows), len(promoted_rows))
+
+    def test_passive_missing_agent_never_uses_bearer(self):
+        d = Sapiens().read('The west gate was opened.').decide('Who opened the west gate?')
+        self.assertIsNone(d.value)
+        self.assertNotIn('gate', str(d.alternatives).lower())
+        d2 = Sapiens().read('The west gate was opened by Ahmed Musa.').decide('Who opened the west gate?')
+        self.assertIn('ahmed musa', str(d2.value).lower())
+
+    def test_frontier_partial_binding_exposes_core_and_probes(self):
+        s = Sapiens(frontier=True).read('Lena bought three baskets at the market.')
+        d = s.comprehend('What did Lena buy?')
+        self.assertTrue(d.program, 'core hard program')
+        self.assertTrue(d.probes, 'soft probe conditions')
+        self.assertTrue(all(p[0] == 'soft' for p in d.probes))
+
+
+if __name__ == '__main__':
+    unittest.main()

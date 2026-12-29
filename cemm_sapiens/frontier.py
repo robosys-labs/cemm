@@ -1462,7 +1462,7 @@ def _certify_strict(view, question, best_rec, cfg, clean_values, _replaying=Fals
         semantic_hash=view.semantic_hash,
         plan_hash=plan_hash,
         proof_hash=digest([plan_hash, proofs, best_value, 'supported', program]),
-        term_coverage=best_cov)
+        term_coverage=best_cov, probes=tuple(best_fp.plan.soft))
     lang_sources = set()
     try:
         lang_sources = set(view.language.provenance_sources)
@@ -1682,7 +1682,7 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
             semantic_hash=view.semantic_hash, program=(best_fp.plan.constraints,),
             plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
             truncated=saw_truncated,
-            term_coverage=best_cov)
+            term_coverage=best_cov, probes=tuple(best_fp.plan.soft))
 
     if strict_ok:
         return strict_decision
@@ -1699,7 +1699,7 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
             semantic_hash=view.semantic_hash, program=(best_fp.plan.constraints,),
             plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
             truncated=saw_truncated,
-            term_coverage=best_cov)
+            term_coverage=best_cov, probes=tuple(best_fp.plan.soft))
 
     if is_polar_result:
         _pmiss = ('uncommitted candidate',) if not _committed_for_rec(view, best_rec) \
@@ -1710,7 +1710,7 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
             semantic_hash=view.semantic_hash, program=(best_fp.plan.constraints,),
             plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
             truncated=saw_truncated,
-            term_coverage=best_cov)
+            term_coverage=best_cov, probes=tuple(best_fp.plan.soft))
 
     unknown_ports = []
     for term, status in best_cov:
@@ -1733,7 +1733,7 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
                         program=(best_fp.plan.constraints,),
                         plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
                         truncated=saw_truncated,
-                        term_coverage=best_cov)
+                        term_coverage=best_cov, probes=tuple(best_fp.plan.soft))
 
     if lexical_ok and not cfg.prefer_structural_unknown \
             and lexical[0][1] != best_value:
@@ -1744,4 +1744,4 @@ def execute_frontier(view, question, graded=False, config=None, _replaying=False
                     program=(best_fp.plan.constraints,),
                     plan_hash=digest([(best_fp.plan.constraints, best_fp.plan.soft)]),
                     truncated=saw_truncated,
-                    term_coverage=best_cov)
+                    term_coverage=best_cov, probes=tuple(best_fp.plan.soft))

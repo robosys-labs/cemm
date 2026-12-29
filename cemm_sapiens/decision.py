@@ -27,6 +27,7 @@ class Decision:
     route:str='native'
     reasoning:object=None
     term_coverage:tuple=()
+    probes:tuple=()
     @property
     def estimate(self):
         if self.reasoning is None:return self.value

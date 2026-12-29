@@ -1512,7 +1512,8 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
         cert = _certify_strict(view, question, best_rec, cfg, clean_values)
         if cert is not None:
             from dataclasses import replace as _dc_replace
-            return _dc_replace(cert, probabilities=((cert.value, float(best_rec.get('mass') or 0.)),))
+            return _dc_replace(cert, probabilities=((cert.value, float(best_rec.get('mass') or 0.)),),
+                                probes=tuple(fp.plan.soft))
     unknown_ports = []
     for term, status in best_rec['cov']:
         if status == 'unknown' and len(term) >= 4:
@@ -1524,4 +1525,4 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                     missing=missing, semantic_hash=semantic_hash,
                     program=program, plan_hash=plan_hash, route='unified-template',
                     probabilities=((best_rec['value'], float(best_rec.get('mass') or 0.)),),
-                    term_coverage=best_rec['cov'])
+                    term_coverage=best_rec['cov'], probes=tuple(fp.plan.soft))
