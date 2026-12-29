@@ -191,7 +191,7 @@ class Language:
             _text=_text[:-1].rstrip()
         return self.teach(_text,template,anchors,source,weight,goal=goal,keep_names=False)
 
-    def parse_template(self,text,goal='T',limit=8,max_span_tokens=6):
+    def parse_template(self,text,goal='T',limit=8,max_span_tokens=6,familiar=()):
         """Parse text into native template trees (complete coverings only)."""
         tokens=self.tokens(text)
         while tokens and not any(ch.isalnum() for ch in tokens[0]):
@@ -212,7 +212,12 @@ class Language:
                         continue
                     # Per-token penalty: literal-anchored parses (fewer slotted
                     # tokens) outrank all-slot parses covering the same tokens.
-                    self.add('E',span,' '.join(span),.04**len(span),temporary)
+                    # Familiar session words (known/encountered vocabulary)
+                    # get a creation bonus, mirroring recall-before-composition.
+                    _w=.04**len(span)
+                    if familiar and all(tok in familiar for tok in span):
+                        _w*=4.0
+                    self.add('E',span,' '.join(span),_w,temporary)
             parses=self.chart.parse(tokens,goal=goal,limit=limit)
         finally:
             self.chart.retract(temporary)

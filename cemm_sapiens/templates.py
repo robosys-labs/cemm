@@ -901,6 +901,46 @@ def tree_incompatible(view, tree):
     return bool(found)
 
 
+def generate_clause(view, tree):
+    """Generative realization: invert taught template grammar to a surface.
+
+    Temporary span productions for the tree's own surface leaves are added
+    (and retracted) so slot positions can realize familiar session words;
+    when no grammar covers the tree, returns None (caller falls back).
+    """
+    language = getattr(view, 'language', None)
+    store = getattr(language, 'template_language', None) if language is not None else None
+    if store is None:
+        return None
+    leaves = []
+    def walk(x):
+        if isinstance(x, tuple):
+            for y in x:
+                walk(y)
+        elif isinstance(x, str) and x and not is_hole(x) and x not in (
+                FRAME, ROLE, DESC, FLUENT, TRANS, EDGE, CONTENT, COMPUTE, WINDOW, ORDINAL, QUERY,
+                'bind', 'polar', 'actual', 'intended', 'future', 'past', 'present', '1', '-1'):
+            if x not in leaves:
+                leaves.append(x)
+    walk(tree)
+    from hashlib import sha256 as _sha
+    temporary = '@gen:' + _sha(repr(tree).encode()).hexdigest()[:12]
+    try:
+        for leaf in leaves:
+            toks = store.tokens(leaf)
+            if toks and all(any(ch.isalnum() for ch in tok) for tok in toks):
+                store.add('E', toks, ' '.join(toks), .04 ** len(toks), temporary)
+        surfaces = store.chart.generate(tree, goal='T', limit=1)
+    except Exception:
+        return None
+    finally:
+        try:
+            store.chart.retract(temporary)
+        except Exception:
+            pass
+    return surfaces[0] if surfaces else None
+
+
 def realization_kind(view, row, rendered):
     """'extractive' when the answer's native identity comes from the session.
 
@@ -1263,6 +1303,11 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                     _fr = view.k.frames.get(_frame_ref)
                     if _fr is not None:
                         _roles = dict(_fr.roles)
+                        _gtree = frame(str(_pred_name) if _pred_name else str(_fr.predicate),
+                                       {p: str(view.display(v)) for p, v in _roles.items()})
+                        _gen = generate_clause(view, _gtree)
+                        if _gen:
+                            return _gen
                         _parts = []
                         _actor = _roles.get('actor')
                         if _actor:

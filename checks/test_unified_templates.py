@@ -197,6 +197,15 @@ class UnifiedTemplateTests(unittest.TestCase):
         d2 = T.execute_template(uv, T.frame('buy', {'actor': T.hole('h0'), 'item': 'baskets'}))
         self.assertEqual(d2.value, 'Lena')
 
+    def test_generate_clause_realizes_taught_frame(self):
+        s = _custom()
+        s.read('pika va mova sok.')
+        uv = s._unified_situation()
+        surface = T.generate_clause(uv, T.frame('mova', {'actor': 'pika', 'item': 'sok'}))
+        self.assertIsNotNone(surface)
+        for tok in ('pika', 'mova', 'sok'):
+            self.assertIn(tok, surface)
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

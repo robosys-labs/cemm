@@ -318,7 +318,15 @@ class AcquiredLanguageMemory:
         return self
 
     def parse_template(self,text,goal='T',limit=8,max_span_tokens=6):
-        return self.template_language.parse_template(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens)
+        _familiar=set()
+        try:
+            _familiar.update(str(x) for x in getattr(self.lexicon,'actions',()))
+            _familiar.update(str(x) for x in (self.constructions.words if hasattr(self,'constructions') else ()))
+            _familiar.update(str(x) for x in (self.encountered_forms or {}))
+            _familiar.update(str(x) for x in getattr(self.template_language,'words',()))
+        except Exception:
+            pass
+        return self.template_language.parse_template(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=frozenset(_familiar))
 
     def retract(self,source):
         changed=self.lessons.pop(source,None) is not None
