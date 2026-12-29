@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "29b59c8afd7421cd34e4b8e75186f9d5c071a2a31ac32f100df82571e6aeb5f0",
+ "aggregate_sha256": "9fba53c743c6b0e39aed0b5cec6224588b07d4c44b9ba87aabb8e4ae43f5bfef",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -8,7 +8,7 @@
   "acquired.py": "3dafe0145edb3b4313160f3869cbe7c456fb58144bdadad9c36a73d4a29ac7c4",
   "associations.py": "10b7e2faab7b51c698d98ca2643e5d4b9f9c8b59dc577dd7b3db4e921aeae7c4",
   "associative_memory.py": "2eecae1a2370423e6a0d586d9491f106036955294bd7613236da3e241a9f821b",
-  "binding.py": "1fd240039c87fae28571f4bcfde1c74e6d45554b2a2fe97a579d0dfc9a0c008f",
+  "binding.py": "556fc4164023e372d868ecd37171fb992f890089aaad7c1eba20214732e927eb",
   "cardinality.py": "713c70327ad6fcfcb8ae665942e44be9cf64c253ad0755728d34625a7362f37c",
   "chart.py": "653804f6eea31312405a0a0d9f121cf92991b7466d6e832d120bbcb2f3dc4e23",
   "classroom.py": "6b92ff72c303e85386f6e833dd6c5b6d8f676a75ce98ce027ea1ab00ae297006",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 27: CEMM-Ultra a22 bindings archive reviewed read-only (checkpoint weights not imported). Incorporated Decision.probes (hard core program vs soft probe conditions vs per-term coverage vs missing) populated on frontier and unified paths, plus binding-contract tests (optional probe never defeats hard core; core+probes narrower than core; passive bearer never fills missing agent; partial binding exposes core/probes). Date-scoped quantity port-mapping gap recorded. Gate checks 379/tests 283/acceptance 58 OK."
+ "note": "Step 28: binding.orient temporal-adjunct guard extended to number/ordinal nominals so 'in 2011' stays a time relation, never the verb particle (recorded Step 27 gap). Gate checks 380/tests 283/acceptance 58 OK; six legacy panels 0 row diffs vs Step 27. Measured: in 2011 supported 3 (was unresolved), in 2010 unknown None, unscoped supported 3."
 }

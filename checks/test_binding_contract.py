@@ -71,6 +71,20 @@ class BindingContractTests(unittest.TestCase):
         d2 = Sapiens().read('The west gate was opened by Ahmed Musa.').decide('Who opened the west gate?')
         self.assertIn('ahmed musa', str(d2.value).lower())
 
+    def test_temporal_marker_keeps_relation_not_particle(self):
+        s = Sapiens()
+        s.read('Amara Nwosu repaired three radios in 2011.')
+        from cemm_sapiens.questions import Compiler
+        plans = list(Compiler(s.current).compile(
+            'How many radios did Amara Nwosu repair in 2011?'))
+        self.assertTrue(plans)
+        self.assertTrue(all(not any(len(t) == 4 and t[2] == 'particle'
+                                    for t in r.plan.constraints) for r in plans))
+        d = s.decide('How many radios did Amara Nwosu repair in 2011?')
+        self.assertEqual(str(d.value), '3')
+        d2 = s.decide('How many radios did Amara Nwosu repair in 2010?')
+        self.assertIsNone(d2.value)
+
     def test_frontier_partial_binding_exposes_core_and_probes(self):
         s = Sapiens(frontier=True).read('Lena bought three baskets at the market.')
         d = s.comprehend('What did Lena buy?')
