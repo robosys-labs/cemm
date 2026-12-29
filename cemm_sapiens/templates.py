@@ -371,9 +371,15 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
         e = materialize(view, effect_t, ev, source_uid, span_table, counter, confidence=confidence)
         out = {'cause': c, 'effect': e, 'frame': e.get('frame')}
         if c.get('frame') and e.get('frame'):
+            if kind not in _CAUSE_KINDS:
+                # Unknown/hole kind stays an explicit unresolved obligation;
+                # never fabricate a purpose link from it.
+                out['link'] = None
+                out['missing'] = [('kind', kind)]
+                return out
             try:
                 link = k.add_cause(c['frame'], e['frame'],
-                                   kind=kind if kind in _CAUSE_KINDS else 'purpose',
+                                   kind=kind,
                                    direction=int(direction), evidence=ev)
                 out['link'] = link.identity
             except Exception:
@@ -425,9 +431,13 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
 def _compat(a, b):
     if a == b:
         return a
-    if is_hole(a) or a in ('', None):
+    ah, bh = is_hole(a), is_hole(b)
+    if ah and bh:
+        # Two distinct holes are distinct open obligations, never unified.
+        return None
+    if ah or a in ('', None):
         return b
-    if is_hole(b) or b in ('', None):
+    if bh or b in ('', None):
         return a
     return None
 
@@ -470,7 +480,13 @@ def merge_templates(a, b):
                 roles[port] = merged
             else:
                 roles[port] = val
-        descs = tuple(dict.fromkeys(a[8] + b[8]))
+        desc_map = {}
+        for d in a[8] + b[8]:
+            key = (d[1], d[2])
+            if key in desc_map and desc_map[key] != d[3]:
+                return None
+            desc_map[key] = d[3]
+        descs = tuple((DESC, kind_, port_, value_) for (kind_, port_), value_ in sorted(desc_map.items()))
         return frame(pred, roles, phase=phase, sign=int(a[4]), scope=scope,
                      tense=tense, time=time_ref or None,
                      shades=tuple((d[2], d[3]) for d in descs if d[1] == 'shade'),
@@ -1044,9 +1060,10 @@ def tree_role_score(view, tree):
 # ------------------------------------------------------------------- lowering
 
 class _Lowerer:
-    def __init__(self, view, span_table=None):
+    def __init__(self, view, span_table=None, select_holes=('h0',)):
         self.view = view
         self.span_table = span_table or {}
+        self.selected = {hole_var(str(h)) for h in (select_holes or ('h0',))}
         self.hard = []
         self.soft = []
         self.non_wh = []
@@ -1135,7 +1152,14 @@ class _Lowerer:
         for _rt, port, val in role_nodes:
             rref = self.ref(val, port, ev)
             if is_hole(val):
-                self.hard.append(('frame_role', ev, port, rref))
+                if rref in self.selected:
+                    self.hard.append(('frame_role', ev, port, rref))
+                else:
+                    # Secondary/unselected holes are referential, not exact
+                    # answer slots: keep them soft so a missing role never
+                    # empties the plan or erases the primary answer.
+                    term = ('soft', 'frame_role', ev, port, rref)
+                    self.soft.append(term); self.non_wh.append(term)
             else:
                 term = ('soft', 'frame_role', ev, port, self.grounded(val))
                 self.soft.append(term); self.non_wh.append(term)
@@ -1170,24 +1194,24 @@ class _Lowerer:
         srel = f'{scope}::{rel}' if scope else rel
         sref = self.ref(subj, 'subject', None)
         vref = self.ref(val, 'value', None)
+        if not is_hole(subj):
+            sref = self.grounded(subj)
+        if not is_hole(val):
+            vref = self.grounded(val)
+        if sign < 0:
+            # One signed term only: never a positive state conjoined with its
+            # own negation. Negative state witnesses come from the kernel's
+            # denied-state channel; interval bounds are not projected onto it.
+            self.hard.append(('not', ('state', srel, sref, vref)))
+            return vref if is_hole(val) else sref
         if bounded or start is not None or end is not None:
-            sref2 = sref if (is_hole(subj) or not isinstance(sref, str) or sref.startswith('?')) else self.grounded(subj)
-            vref2 = vref if (is_hole(val) or not isinstance(vref, str) or vref.startswith('?')) else self.grounded(val)
-            self.hard.append(('state_window', srel, sref2, vref2,
+            self.hard.append(('state_window', srel, sref, vref,
                               start if start is not None else '?start', end if end is not None else '?stop'))
-            if sign < 0:
-                self.hard.append(('not', ('state', srel, sref2, vref2)))
             return vref if is_hole(val) else sref
         if is_hole(subj) or is_hole(val):
-            if not is_hole(subj):
-                sref = self.grounded(subj)
-            if not is_hole(val):
-                vref = self.grounded(val)
             self.hard.append(('state', srel, sref, vref))
-            if sign < 0:
-                self.hard.append(('not', ('state', srel, sref, vref)))
         else:
-            term = ('soft', 'state', srel, self.grounded(subj), self.grounded(val))
+            term = ('soft', 'state', srel, sref, vref)
             self.soft.append(term); self.non_wh.append(term)
         return vref if is_hole(val) else sref
 
@@ -1203,9 +1227,17 @@ class _Lowerer:
         tref = self.ref(to_val, 'to', None)
         if not is_hole(to_val):
             tref = self.grounded(to_val)
-        self.hard.append(('boundary_state', srel, bref, fref, 'initial'))
-        self.hard.append(('boundary_state', srel, bref, tref, 'final'))
-        return tref
+        # An unselected endpoint hole is an open obligation, not a hard
+        # requirement: asking the to-value must not demand a known from-value.
+        from_live = (not is_hole(from_val)) or fref in self.selected
+        to_live = (not is_hole(to_val)) or tref in self.selected
+        if from_live:
+            self.hard.append(('boundary_state', srel, bref, fref, 'initial'))
+        if to_live:
+            self.hard.append(('boundary_state', srel, bref, tref, 'final'))
+        if not from_live and not to_live:
+            self.hard.append(('state', srel, bref, '?transient_value'))
+        return tref if to_live else fref if from_live else bref
 
     def _edge(self, tree):
         _t, kind, cause_t, effect_t, direction = tree
@@ -1231,7 +1263,7 @@ class _Lowerer:
 def lower_query(view, tree, select_holes=('h0',), mode='bind', aggregation=None, span_table=None):
     """Lower a template tree + envelope to (FrontierPlan, holes_map)."""
     from .frontier import FrontierPlan
-    lw = _Lowerer(view, span_table)
+    lw = _Lowerer(view, span_table, select_holes)
     root_ref = lw.walk(tree)
     select_vars = tuple(hole_var(h) for h in select_holes)
     if mode == 'polar':
@@ -1275,16 +1307,33 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
 
     if mode == 'polar':
         rows = [r for r in view.k.solve_partial(fp.plan) if not r.truncated]
+        if not rows:
+            return Decision('unknown', None, missing=('no native witness',),
+                            semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
+                            route='unified-template')
         pos = [r for r in rows if not any(s == 'violated' for _t, s in (r.coverage or ()))]
-        if pos:
+        clean = [r for r in pos if not any(s == 'unknown' for _t, s in (r.coverage or ()))]
+        if clean:
             return Decision('hypothesis', True, alternatives=(False,),
                             missing=('proof incomplete',), semantic_hash=semantic_hash,
                             program=program, plan_hash=plan_hash, route='unified-template',
-                            probabilities=((True, float(pos[0].probability or 0.)),),
-                            term_coverage=tuple(pos[0].coverage or ()))
-        return Decision('unknown', None, missing=('no native witness',),
-                        semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
-                        route='unified-template')
+                            probabilities=((True, float(clean[0].probability or 0.)),),
+                            term_coverage=tuple(clean[0].coverage or ()))
+        if pos:
+            best = min(pos, key=lambda r: _coverage_key(r.coverage or ()))
+            return Decision('hypothesis', True, alternatives=(False,),
+                            missing=('unresolved polar terms',), semantic_hash=semantic_hash,
+                            program=program, plan_hash=plan_hash, route='unified-template',
+                            probabilities=((True, float(best.probability or 0.)),),
+                            term_coverage=tuple(best.coverage or ()))
+        # Every constructed row is refuted on a grounded term: report the
+        # negation honestly as contradicted (never as true).
+        best = min(rows, key=lambda r: _coverage_key(r.coverage or ()))
+        return Decision('contradicted', False, alternatives=(True,),
+                        missing=('refuted candidate',), semantic_hash=semantic_hash,
+                        program=program, plan_hash=plan_hash, route='unified-template',
+                        probabilities=((False, float(best.probability or 0.)),),
+                        term_coverage=tuple(best.coverage or ()))
 
     try:
         raw = view.k.solve_partial(fp.plan)

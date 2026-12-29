@@ -265,5 +265,82 @@ class UnifiedTemplateTests(unittest.TestCase):
         self.assertIn('item', out.get('missing_roles', ()))
 
 
+class DefectRegressionTests(unittest.TestCase):
+    def test_negated_fluent_lowers_to_one_signed_term(self):
+        v = Sapiens(unified=True).current
+        fp, _h = T.lower_query(v, T.fluent('color', T.hole('h0'), 'red', sign=-1))
+        self.assertIn(('not', ('state', 'color', '?answer', 'red')), fp.plan.constraints)
+        self.assertNotIn(('state', 'color', '?answer', 'red'), fp.plan.constraints)
+        fp2, _h2 = T.lower_query(v, T.fluent('color', 'ball', 'red', sign=-1))
+        self.assertFalse(any(t[0] == 'soft' and t[1] == 'state' for t in fp2.plan.soft))
+
+    def test_unselected_transition_endpoint_is_not_hard_required(self):
+        s = Sapiens(unified=True)
+        v = s.current
+        cup = v.k.new_entity('cup')
+        red = v.k.new_entity('red')
+        v.labels[cup] = 'cup'
+        v.labels[red] = 'red'
+        v.k.add_state('color', cup, red, time=0, epistemic=__import__(
+            'cemm_sapiens.nucleus', fromlist=['Epistemic']).Epistemic.REPORTED, evidence=())
+        # Ask the to-value while the from-value is an unselected open hole:
+        # no initial endpoint is required, and the final state answers.
+        fp, _h = T.lower_query(v, T.trans('color', 'cup', T.hole('from'), T.hole('h0')))
+        self.assertFalse(any(t[0] == 'boundary_state' and t[4] == 'initial'
+                             for t in fp.plan.constraints))
+        self.assertTrue(any(t[0] == 'boundary_state' and t[4] == 'final'
+                            for t in fp.plan.constraints))
+        rows = v.k.solve_partial(fp.plan)
+        self.assertTrue(rows)
+        self.assertTrue(any(v.display(dict(r.bindings).get('?answer', r.value)) == 'red' for r in rows))
+
+    def test_unselected_role_hole_is_soft_not_hard(self):
+        v = Sapiens(unified=True).current
+        fp, _h = T.lower_query(v, T.frame('mova', {'actor': T.hole('h0'), 'item': T.hole('sec')}))
+        self.assertTrue(any(t[0] == 'frame_role' and t[3] == '?answer' for t in fp.plan.constraints))
+        self.assertTrue(any(t[1] == 'frame_role' and t[4] == '?h:sec' for t in fp.plan.soft))
+
+    def test_edge_with_unknown_kind_never_fabricates_purpose(self):
+        s = Sapiens(unified=True)
+        v = s.current
+        before = set(v.k.causes)
+        out = T.materialize(v, T.edge(T.hole('kind'),
+                                     T.frame('mova', {'actor': 'pika'}),
+                                     T.frame('vela', {'actor': 'tulo'})), source_uid='u9')
+        self.assertEqual(set(v.k.causes), before)
+        self.assertIsNone(out.get('link'))
+        self.assertTrue(out.get('missing'))
+
+    def test_merge_rejects_distinct_holes_and_conflicting_descriptors(self):
+        a = T.frame('mova', {'actor': T.hole('x')})
+        b = T.frame('mova', {'actor': T.hole('y')})
+        self.assertIsNone(T.merge_templates(a, b))
+        c = T.frame('mova', {'actor': 'pika'}, shades=(('actor', 'red'),))
+        d = T.frame('mova', {'actor': 'pika'}, shades=(('actor', 'blue'),))
+        self.assertIsNone(T.merge_templates(c, d))
+        e = T.frame('mova', {'actor': 'pika'})
+        f = T.frame('mova', {'actor': 'pika', 'item': 'sok'})
+        merged = T.merge_templates(e, f)
+        self.assertIsNotNone(merged)
+
+    def test_template_grammar_persists_across_export_load(self):
+        from cemm_sapiens.acquired import AcquiredLanguageMemory
+        src = Sapiens(unified=True)
+        src.language.teach_template('mip blim sok.', T.frame('mova', {'actor': 'mip', 'item': 'sok'}),
+                                    {'mip': 'mip', 'blim': 'mova', 'sok': 'sok'}, 'teacher:persist', goal='T')
+        self.assertTrue(src.language.parse_template('mip blim sok.', goal='T'))
+        restored = AcquiredLanguageMemory.load(src.language.export())
+        self.assertTrue(restored.parse_template('mip blim sok.', goal='T'))
+
+    def test_polar_refutation_reports_false(self):
+        s = Sapiens(unified=True).apply_school_grammar()
+        s.read('Mina carried kettle.')
+        trees = s.language.parse_template('Did Tomas carry kettle?', goal='Q', limit=8)
+        self.assertTrue(trees)
+        d = T.execute_template(s._unified_situation(), trees[0], question='Did Tomas carry kettle?')
+        self.assertEqual(d.status, 'contradicted', (d.status, d.value, d.term_coverage))
+        self.assertEqual(d.value, False)
+
+
 if __name__ == '__main__':
     unittest.main()

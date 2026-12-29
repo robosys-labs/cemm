@@ -390,6 +390,10 @@ class AcquiredLanguageMemory:
                     semantic_rule_observations=self.semantic_rule_observations,
                     encountered_forms=self.encountered_forms,
                     schema_memory=self.schema_memory.export(),
+                    template_rules=self.template_language.rules_export(),
+                    template_lessons=list(getattr(self,'_template_lessons',()) or ()),
+                    template_fingerprint=sha256(canonical_bytes(
+                        self.template_language.rules_export())).hexdigest(),
                     fingerprint=self.fingerprint)
         if include_lexical:
             payload['lexical_space']=self.lexical_space.export()
@@ -467,6 +471,13 @@ class AcquiredLanguageMemory:
             raise ValueError('language memory fingerprint mismatch')
         if data.get('lexical_space') is not None:
             result.lexical_space=LexicalSpace.load(data['lexical_space'])
+        if data.get('template_rules'):
+            result.template_language.rules_load(data['template_rules'])
+        if (data.get('template_fingerprint') and
+                sha256(canonical_bytes(result.template_language.rules_export())).hexdigest()
+                != data['template_fingerprint']):
+            raise ValueError('template grammar fingerprint mismatch')
+        result._template_lessons=[tuple(x) for x in (data.get('template_lessons') or ())]
         return result
 
     @property

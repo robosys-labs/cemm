@@ -244,6 +244,25 @@ class Language:
         # specificity breaks score ties (e.g. intended/future vs plain).
         return tuple(sorted(parses,key=lambda p:(-p.score,-_specificity(p.meaning))))
 
+    def rules_export(self):
+        """Exact construction memory for checkpoint round-trips."""
+        out = []
+        for (lhs, rhs, template), evidence in sorted(
+                self.chart._memory.items(), key=lambda item: repr(item[0])):
+            out.append((lhs, tuple(rhs), template,
+                        tuple(sorted((str(src), float(w)) for src, w in evidence.items()
+                                     if src is not None))))
+        return tuple(out)
+
+    def rules_load(self, rows):
+        """Restore construction memory produced by :meth:`rules_export`."""
+        for row in rows or ():
+            if not row:
+                continue
+            lhs, rhs, template, *rest = row
+            for src, weight in (rest[0] if rest else ()):
+                self.chart.add(str(lhs), tuple(rhs), template, float(weight), str(src))
+
     def infer_leaf(self,text,tree,source,weight=1.):
         """Fill a missing lexical item through inverse execution of known rules."""
         tokens=self.tokens(text)
