@@ -6,6 +6,7 @@ retained candidates; ``residual`` is the mass the solver could not enumerate.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import exp
 
 SATISFIED = "satisfied"
 VIOLATED = "violated"
@@ -72,6 +73,19 @@ class Solution:
 
     def best(self) -> Model | None:
         return self.models[0] if self.models else None
+
+    def masses(self) -> tuple[tuple[Model, float], ...]:
+        """Relative mass of retained models.
+
+        This is a posterior only when ``complete`` and ``residual == 0``;
+        otherwise it is a ranking over explored candidates.
+        """
+        if not self.models:
+            return ()
+        peak = max(m.log_weight for m in self.models)
+        raw = [(m, exp(m.log_weight - peak)) for m in self.models]
+        total = sum(weight for _, weight in raw)
+        return tuple((m, weight / total) for m, weight in raw)
 
     def status_for(self, variable: str) -> str:
         if not self.models:

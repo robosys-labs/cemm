@@ -222,6 +222,8 @@ cemm_neon/
   solve/       solution.py exact.py solver.py
   ground/      distribution.py atom.py concept.py similarity.py lattice.py
   learn/       transaction.py loop.py
+  language.py  # language description as data
+  world.py     # source-owned proposition ledger
   reader.py
 ```
 
