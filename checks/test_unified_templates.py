@@ -328,6 +328,30 @@ class UnifiedTemplateTests(unittest.TestCase):
         self.assertFalse(d2.truncated)
         self.assertNotIn('incomplete exploration', d2.missing)
 
+    def test_dependent_port_variants_retain_owner(self):
+        from cemm_sapiens.frontier import dependent_port_variants, compiler_request_plan
+        from cemm_sapiens.questions import Request
+        from cemm_sapiens.nucleus import QueryPlan
+        s = Sapiens(frontier=True).read('The rivers are closed, dammed off.')
+        v = s.view(frontier=True)
+        claim = next((c for c in v.claims
+                      if any(str(p).startswith('attribute/') for p, _x in c.roles)), None)
+        if claim is None:
+            self.skipTest('no dependent attribute role in this passage')
+        roles = dict(claim.roles)
+        base_port = next(str(p).split('/')[0] for p, _x in claim.roles if '/' in str(p))
+        owner = roles.get(base_port)
+        dep = next(str(p) for p, _x in claim.roles if str(p).startswith(base_port + '/'))
+        req = Request(QueryPlan(('?answer',),
+                                (('event', claim.uid, claim.op),
+                                 ('role', claim.uid, base_port, '?answer'))))
+        fp = compiler_request_plan(v, req)
+        variants = dependent_port_variants(v, fp)
+        self.assertTrue(variants)
+        self.assertTrue(any(any(len(t) == 4 and t[2] == dep and t[3] == '?answer' for t in var.plan.constraints)
+                            and any(len(t) == 4 and t[2] == base_port and t[3] == owner for t in var.plan.constraints)
+                            for var in variants))
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

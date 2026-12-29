@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "898887b2d2994996f458d619100bc3b3d3b0177a13c796b212dc47f0f761bee0",
+ "aggregate_sha256": "3ea95b1e9abbe5d93dba909b3ef934a43893a0d2be52e3c5ca995c431ddd1478",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -28,7 +28,7 @@
   "facade.py": "087a0afa0e160dfcf37775714c8f0b89a3774c9f017bdb1459f7b137bfb0dfd7",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
-  "frontier.py": "edf9eb7bde9811db0b8171ee32f72131836bc7d42b1eabcbe6087eee21d29d1a",
+  "frontier.py": "254a8b30768238368e1093feae711d6df3fd5e4e373fd8b5cf2f66b4974e37ab",
   "grounding.py": "6a94674c261f84673078d0735cfb386e1bde4e5082f18775e6486e90986d8378",
   "identifiability.py": "aeb54e5fb341dba5dbb865d26472a7e9023e00662f5ecbcb2885d8f9d0d2f95b",
   "incidence.py": "6351d954aae11f3541a9ad99d3361ee0eed4f2090c22e2c12954990b38883ffc",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 32: failure trace on 40 sampled SQuAD-dev failures (unified, U5 guard) - 90% construction (45% gold absent from graph, 20% wrong port, 20% no question proposal, 5% wrong operator) vs 10% ranking. Recurring patterns: dependent role paths carry answers (attribute/modifier, descriptor_possessor, location/landmark), base participant beats described value, missing proposals, ungrounded gold. Full gate remains green (384/tests 283/acceptance 58)."
+ "note": "Step 33: owned dependent port expansion - dependent_port_variants opens witnessed P/<dep> subpaths with the owner retained hard at P (bounded 4, deduped), generated alongside Compiler frontier plans. Gate checks 384/tests 283/acceptance 58 OK. Probe unified 15/15; unified-only SQuAD EM 0.0167 F1 0.0295 unchanged, MC160 EM 0.0333 F1 0.0737 (was 0.0292/0.0668). 0.62 dev gate NOT met, holdout untouched."
 }

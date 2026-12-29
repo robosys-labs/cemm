@@ -12,7 +12,7 @@ and descriptors decomposed into shade, attribute and quantity soft terms.
 import json
 import math
 import re
-from dataclasses import dataclass, asdict, fields
+from dataclasses import dataclass, asdict, fields, replace as _dc_replace
 from itertools import product as _cartesian
 from pathlib import Path
 
@@ -620,6 +620,52 @@ def compiler_request_plan(view, req, config=None, blocked_unknown=False, blocked
         req.ordinal, opp_constraints)
 
 
+def dependent_port_variants(view, fp, cfg=None):
+    """Rival plans opening an owned dependent subpath of the answer port.
+
+    A request for ``P`` must also be able to address ``P/<dep>`` (modifier,
+    landmark, possessor, ...) while retaining the owner value at ``P`` as a
+    hard sibling. Bounded; never flattens the dependent to its head.
+    """
+    cfg = cfg or FrontierConfig()
+    if fp is None or fp.polar or not fp.wh_port or fp.plan.aggregation:
+        return ()
+    primary = fp.wh_port
+    out = []
+    seen = set()
+    for claim in getattr(view, 'claims', ()) or ():
+        roles = dict(getattr(claim, 'roles', ()) or ())
+        owner = roles.get(primary)
+        if owner is None:
+            continue
+        for port, _val in roles.items():
+            port = str(port)
+            if not port.startswith(primary + '/') or port == primary:
+                continue
+            sig = (port, str(owner))
+            if sig in seen:
+                continue
+            seen.add(sig)
+            new_cons = []
+            replaced = False
+            for t in fp.plan.constraints:
+                if (len(t) == 4 and t[0] in ('role', 'participant', 'frame_role')
+                        and t[2] == primary and t[3] == '?answer'):
+                    new_cons.append((t[0], t[1], primary, owner))
+                    new_cons.append((t[0], t[1], port, '?answer'))
+                    replaced = True
+                else:
+                    new_cons.append(t)
+            if not replaced:
+                continue
+            out.append(_dc_replace(
+                fp, plan=_dc_replace(fp.plan, constraints=tuple(new_cons)),
+                wh_port=port, source_id=(fp.source_id or 'compiler') + ':dep'))
+            if len(out) >= 4:
+                return tuple(out)
+    return tuple(out)
+
+
 def _compiler_frontier_plans(view, question, cfg):
     try:
         from .questions import Compiler
@@ -658,6 +704,7 @@ def _compiler_frontier_plans(view, question, cfg):
         fp = compiler_request_plan(view, req, cfg, blocked_surfaces=blocked_surfaces)
         if fp is not None:
             out.append(fp)
+            out.extend(dependent_port_variants(view, fp, cfg))
     return tuple(out)
 
 
