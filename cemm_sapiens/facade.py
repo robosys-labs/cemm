@@ -198,17 +198,34 @@ class Sapiens(LegacyTraining):
                     trees=()
             if trees:
                 merged=trees[0]
-                for other in trees[1:]:
+                _alternatives=[]
+                for _oi,other in enumerate(trees[1:],1):
                     combined=merge_templates(merged,other)
                     if combined is not None:
                         merged=combined
+                    else:
+                        _alternatives.append(_oi)
                 try:
                     import math as _math
                     _scores=[float(_s) for _m,_s,_src in _scored]
                     _top=max(_scores) if _scores else 0.
                     _den=sum(_math.exp(_s-_top) for _s in _scores) or 1.
-                    _conf=_math.exp(_scores[0]-_top)/_den if _scores else 1.0
+                    _weights=[_math.exp(_s-_top)/_den for _s in _scores]
+                    _conf=_weights[0] if _weights else 1.0
                     materialize(view,merged,source_uid=rid,confidence=min(1.0,max(0.01,_conf)))
+                    # Posterior-softened alternatives: conflicting parses with
+                    # meaningful posterior materialize as competing frames at
+                    # their own confidence instead of winner-take-all loss.
+                    _made=0
+                    for _oi in _alternatives:
+                        if _made>=2 or _weights[_oi] < 0.15:
+                            continue
+                        try:
+                            materialize(view,trees[_oi],source_uid=rid,
+                                        confidence=min(1.0,max(0.01,_weights[_oi])))
+                            _made+=1
+                        except Exception:
+                            continue
                 except Exception:
                     continue
                 continue

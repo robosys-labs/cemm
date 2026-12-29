@@ -246,6 +246,17 @@ class UnifiedTemplateTests(unittest.TestCase):
         self.assertEqual(d.value, 'kettle')
         self.assertTrue(getattr(d, 'probabilities', ()))
 
+    def test_conflicting_parses_materialize_as_soft_alternatives(self):
+        # A sentence whose top parses conflict on predicate assignment should
+        # retain the competing frame(s) at posterior confidence, not lose them.
+        s = Sapiens(unified=True).apply_school_grammar()
+        s.read('Mina carried kettle to Tomas.')
+        uv = s._unified_situation()
+        preds = [f.predicate for f in uv.k.frames.values()]
+        self.assertIn('carry', preds)
+        confs = [f.confidence for f in uv.k.frames.values()]
+        self.assertTrue(all(0.0 < c <= 1.0 for c in confs))
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

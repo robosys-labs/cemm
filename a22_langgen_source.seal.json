@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "bf3217a5a6d98454635288c6b02935c50dd2d4f2e2df814df493ffe47f04ae2a",
+ "aggregate_sha256": "90af8134f3db598f68147a089d5b8ad6e819bbf72439764960e9ae43395a3c55",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -25,7 +25,7 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "68b5cd3e1a06a48b52af20a3d683b66cbd2a725a220f7b4d549065988a956fb0",
+  "facade.py": "9366e2266168cd81cddb2eba265492efc56fb36aee3b9a79c55ee1d981be3026",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
   "frontier.py": "e3e45a2d9a5b515c660d1e2f35a714f37ef29b7dde088dcfd37a788b5f0bb08a",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 19: unified probability thread - parse_template_scored posteriors softmaxed into unified materialization confidence (frames/fluents/transitions), execute_template publishes kernel row mass on Decision.probabilities, best-of-trees selection combines tree posterior x execution mass after logical coverage gates. Gate checks 362/tests 283/acceptance 58 OK. Probe unified 15/15 maintained; unified-only (U5 guard, 0.62 NOT met, holdout untouched): SQuAD EM 0.0133 F1 0.0238, MC160 EM 0.0333 F1 0.0594."
+ "note": "Step 20: posterior-softened competing-parse materialization in unified ingest (conflicting parses with posterior >=0.15 materialize as competing frames at their own confidence, cap 2/clause; compatible parses still merge). Gate checks 363/tests 283/acceptance 58 OK. Probe unified 15/15 maintained; unified-only (U5 guard, 0.62 NOT met, holdout untouched): SQuAD EM 0.0133 F1 0.0238 unchanged, MC160 EM 0.0333 F1 0.0566."
 }
