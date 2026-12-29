@@ -352,6 +352,16 @@ class UnifiedTemplateTests(unittest.TestCase):
                             and any(len(t) == 4 and t[2] == base_port and t[3] == owner for t in var.plan.constraints)
                             for var in variants))
 
+    def test_head_suffix_grounding_prefers_final_head(self):
+        from cemm_sapiens.situation import Situation
+        view = Situation((), 32, Sapiens().language, frontier=True)
+        father = view.k.new_entity('Father')
+        other = view.k.new_entity("tesla's progenitors")
+        for eid, label in ((father, 'Father'), (other, "tesla's progenitors")):
+            view.labels[eid] = label
+            view.register(label, eid)
+        self.assertEqual(T.resolve_entity(view, 'the occupation of tesla\'s father'), father)
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

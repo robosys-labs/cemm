@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "5ecabb3cd89040d7bb697d1a75f3adcf1ead0c1c4ab719de9a7514867e4c4845",
+ "aggregate_sha256": "de42fbcad275313c8165fdac31d03b2ad26cf23c1e1691b07c97c33b5989abcd",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -67,7 +67,7 @@
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
   "situation.py": "1b5d40910634586aad5382b0b83a8cdce62f80a4dcfd1e6932e3095842db90a2",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
-  "templates.py": "4481b279126678cc2f15d8679d7a31390b244b33dc37298b98f2cd0838fe6860",
+  "templates.py": "376660a0ceeeba6b1a9eec521da415c203f3ce39721b7c0e6ab146e55541e64b",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
   "proposals\\alignment.py": "b9248787920815b686907468192281c78478ac15b392c8eb6cc3e0ef71e11795",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 34: copular seed lessons (is/was statements and what-is/what-was complement-hole questions) and head-suffix grounding backoff for modified nominals (longest uniquely resolving suffix denotes head; full phrase stays in template). Tesla occupation trace now returns the gold priest surface. Gate checks 422/tests 283/acceptance 58 OK (neon suite verified, 37 tests). Unified-only (U5 guard, 0.62 NOT met, holdout untouched): SQuAD EM 0.0200 F1 0.0365 (was 0.0167/0.0295), MC160 EM 0.0333 F1 0.0715."
+ "note": "Step 35: head-first suffix grounding for modified nominals (nominal head is the final token; extend leftward only while unresolved), replacing longest-suffix backoff that could prefer an accidental longer match over the head. Unit test added. Gate checks 436/tests 283/acceptance 58 OK (external parallel work in the shared worktree left untouched). Unified-only unchanged: SQuAD EM 0.0200 F1 0.0365, MC160 EM 0.0333 F1 0.0715. Tesla occupation top tree returns gold priest surface; final selection still prefers another parse (ranking nuance). 0.62 dev gate NOT met, holdout untouched."
 }

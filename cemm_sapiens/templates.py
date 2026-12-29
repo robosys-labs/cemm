@@ -212,13 +212,14 @@ def resolve_entity(view, leaf, span_table=None, create=False):
                 if str(view.display(eid)).casefold() == text.casefold()]
     if len(_matches) == 1:
         return _matches[0]
-    # Head-suffix backoff for modified nominals: the longest suffix that
-    # resolves uniquely denotes the head referent. The full phrase stays
-    # available to callers as descriptor evidence (never flattened silently
-    # into a bare head without the original template).
+    # Head-first suffix backoff for modified nominals: the nominal head is the
+    # final token, so try the shortest suffix first and extend leftward only
+    # while it fails to resolve uniquely. The full phrase stays available to
+    # callers as descriptor evidence (never flattened silently into a bare
+    # head without the original template).
     _toks = text.casefold().split()
-    for _i in range(1, len(_toks)):
-        _suffix = ' '.join(_toks[_i:])
+    for _n in range(1, len(_toks)):
+        _suffix = ' '.join(_toks[-_n:])
         try:
             _sid = tuple(view.resolve(_suffix, False) or ())
         except Exception:
