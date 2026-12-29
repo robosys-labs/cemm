@@ -901,6 +901,34 @@ def tree_incompatible(view, tree):
     return bool(found)
 
 
+def realization_kind(view, row, rendered):
+    """'extractive' when the answer's native identity comes from the session.
+
+    Meaning-based, not surface-substring based: the bound primary value is a
+    native session object (entity/frame already in the kernel from reading),
+    realized with its familiar session surface. Anything composed at query
+    time (computed scalars, clause reconstructions joining roles, predicate
+    names) is 'generative'.
+    """
+    if row is None or rendered is None or isinstance(rendered, bool):
+        return 'generative'
+    bindings = dict(getattr(row, 'bindings', ()) or ())
+    primary = bindings.get('?answer', getattr(row, 'value', None))
+    # Frame/clause answers: bound frame is a session frame.
+    if isinstance(primary, str) and primary.startswith('frame:'):
+        return 'extractive' if primary in view.k.frames else 'generative'
+    # Entity answers: bound native entity from the session kernel.
+    if isinstance(primary, str) and primary in view.k.entities:
+        return 'extractive'
+    if isinstance(primary, tuple):
+        return 'extractive' if all(isinstance(x, str) and x in view.k.entities for x in primary) else 'generative'
+    return 'generative'
+
+
+def is_extractive(view, row, rendered):
+    return realization_kind(view, row, rendered) == 'extractive'
+
+
 def tree_role_score(view, tree):
     """Graded slot-typing score for a template tree against kernel participations."""
     if isinstance(tree, tuple) and tree and tree[0] == QUERY:
@@ -1288,17 +1316,19 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
         tr = [r for r in recs if r['key'] == bt]
         mass = max(r['mass'] for r in tr)
         br = max(tr, key=lambda r: r['mass'])
-        ranked.append((bt[0], bt[1], bt[2], -mass, str(value), {**br, 'value': value}))
+        ranked.append((bt[0], bt[1], bt[2],
+                       0 if realization_kind(view, br['row'], value) == 'extractive' else 1,
+                       -mass, str(value), {**br, 'value': value}))
     if not ranked:
         return Decision('unknown', None, missing=('no native candidate',),
                         semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
                         route='unified-template')
-    ranked.sort(key=lambda x: (x[0], x[1], x[2], x[3], x[4]))
+    ranked.sort(key=lambda x: (x[0], x[1], x[2], x[3], x[4], x[5]))
     best = ranked[0]
-    best_rec = best[5]
+    best_rec = best[6]
     if best[0] > 0:
         return Decision('unresolved', None,
-                        alternatives=tuple(r[5]['value'] for r in ranked[:4]),
+                        alternatives=tuple(r[6]['value'] for r in ranked[:4]),
                         missing=('contradicted candidate',), semantic_hash=semantic_hash,
                         program=program, plan_hash=plan_hash, route='unified-template',
                         term_coverage=best_rec['cov'])
@@ -1313,7 +1343,7 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
     missing = tuple(dict.fromkeys(unknown_ports)) or (
         ('proof incomplete',) if best[2] == 0 else ('unresolved dependency',))
     return Decision('hypothesis', best_rec['value'],
-                    alternatives=tuple(r[5]['value'] for r in ranked[1:5]),
+                    alternatives=tuple(r[6]['value'] for r in ranked[1:5]),
                     missing=missing, semantic_hash=semantic_hash,
                     program=program, plan_hash=plan_hash, route='unified-template',
                     term_coverage=best_rec['cov'])

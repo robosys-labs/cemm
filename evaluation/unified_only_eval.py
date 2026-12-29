@@ -43,7 +43,8 @@ def _run_items(items, lang, label):
                     _key = (0 if d.status == 'supported' else 1,
                             1 if T.tree_incompatible(uv, tree) else 0,
                             0 if d.status == 'hypothesis' else 1,
-                            _covkey(d.term_coverage), -T.tree_role_score(uv, tree))
+                            _covkey(d.term_coverage),
+                            -T.tree_role_score(uv, tree))
                     if _best_key is None or _key < _best_key:
                         _best_key = _key
                         val, status = d.value, d.status

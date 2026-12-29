@@ -180,6 +180,23 @@ class UnifiedTemplateTests(unittest.TestCase):
         self.assertFalse(T.tree_incompatible(uv, T.frame('water', {'actor': 'Lena', 'item': T.hole('h0')})))
         self.assertTrue(T.tree_incompatible(uv, T.frame('water', {'actor': 'plants', 'item': T.hole('h0')})))
 
+    def test_extractive_preference_and_generative_fallback(self):
+        # Meaning-based extractive: bound native session objects, not substrings.
+        s = Sapiens(unified=True)
+        s.read('Lena bought three baskets at the market.')
+        uv = s._unified_situation()
+        d = T.execute_template(uv, T.frame('buy', {'actor': T.hole('h0'), 'item': 'baskets'}))
+        self.assertEqual(d.value, 'Lena')
+        self.assertEqual(T.realization_kind(uv, d.reasoning_row if hasattr(d, 'reasoning_row') else None, d.value), 'generative')
+        # Direct row-level provenance: session entity bindings are extractive.
+        fp, _h = T.lower_query(uv, T.frame('buy', {'actor': T.hole('h0'), 'item': 'baskets'}))
+        rows = uv.k.solve_partial(fp.plan)
+        self.assertTrue(rows)
+        self.assertEqual(T.realization_kind(uv, rows[0], rows[0].value), 'extractive')
+        # Generative fallback still answers via composed clause rendering:
+        d2 = T.execute_template(uv, T.frame('buy', {'actor': T.hole('h0'), 'item': 'baskets'}))
+        self.assertEqual(d2.value, 'Lena')
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

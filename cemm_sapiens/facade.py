@@ -179,6 +179,13 @@ class Sapiens(LegacyTraining):
         from .templates import materialize, merge_templates, templates_from_claims, templates_from_states, templates_from_causes
         view=self._unified_situation()
         _trans_keys=set()
+        try:
+            _src=getattr(view,'_source_texts',None)
+            if _src is None:
+                _src=[]; view._source_texts=_src
+            _src.append(story)
+        except Exception:
+            pass
         records=[r for r in self.current.records if r.kind=='text']
         sentences=[str(r.data.get('text','')) for r in records] or [s for s,_o in self.language.segment(story)]
         for index,sentence in enumerate(sentences):
@@ -370,12 +377,11 @@ class Sapiens(LegacyTraining):
                                        config=getattr(self,'_frontier_config',None))
                     if d.status=='supported':
                         return d
-                    if d.status!='unknown' and d.value is not None:
-                        _key=(1 if _incompat(_uv, _tree) else 0,
-                              0 if d.status=='hypothesis' else 1, _covkey(d.term_coverage),
-                              -_role_score(_uv, _tree))
-                        if _best_key is None or _key<_best_key:
-                            _best_key=_key; _best=d
+                    if d.status!='unknown' and d.value is not None and _best is None \
+                            and all(_s=='satisfied' for _t,_s in (getattr(d,'term_coverage',()) or ())):
+                        # First clean value-producing parse is the rescue
+                        # candidate; later trees only replace it when supported.
+                        _best=d
                 if _best is not None:
                     _unified_candidate=_best
             # Starter bridge: Compiler causal/state/boundary plans as templates.
@@ -395,7 +401,8 @@ class Sapiens(LegacyTraining):
                                          config=getattr(self,'_frontier_config',None))
                     if _d.status=='supported':
                         return _d
-                    if _d.value is not None and _unified_candidate is None:
+                    if _d.value is not None and _unified_candidate is None \
+                            and all(_s=='satisfied' for _t,_s in (getattr(_d,'term_coverage',()) or ())):
                         _unified_candidate=_d
                         break
             except Exception:
