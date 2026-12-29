@@ -1,16 +1,16 @@
 {
- "aggregate_sha256": "d948ae53d15fa35e31d0e4f9637461c195270a6ad1effe9969b691fdb3a0c516",
+ "aggregate_sha256": "838237ba9ca794ad190850026cf04175fb943bc51549ebdff4d6a3ab3247c2fc",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
   "_training.py": "e1c802871122ef3f9d3bfdcf9646cfc3ebc5bcbcbecabafdbd4c4a73d83031d1",
   "accounting.py": "9e855b7a920810aa758aa3d36ad954a886785453b4f8347c85635fb89e97dd5e",
-  "acquired.py": "da2bf9650937dc140db3d9b819cb30b2797805de3764b418bdeb0b24d7e2d341",
+  "acquired.py": "3dafe0145edb3b4313160f3869cbe7c456fb58144bdadad9c36a73d4a29ac7c4",
   "associations.py": "10b7e2faab7b51c698d98ca2643e5d4b9f9c8b59dc577dd7b3db4e921aeae7c4",
   "associative_memory.py": "2eecae1a2370423e6a0d586d9491f106036955294bd7613236da3e241a9f821b",
   "binding.py": "1fd240039c87fae28571f4bcfde1c74e6d45554b2a2fe97a579d0dfc9a0c008f",
   "cardinality.py": "713c70327ad6fcfcb8ae665942e44be9cf64c253ad0755728d34625a7362f37c",
-  "chart.py": "dbf83f828594597dc5552b8cb86680402b8aaf5849a2f4579c90858d1e7fbb10",
+  "chart.py": "653804f6eea31312405a0a0d9f121cf92991b7466d6e832d120bbcb2f3dc4e23",
   "classroom.py": "6b92ff72c303e85386f6e833dd6c5b6d8f676a75ce98ce027ea1ab00ae297006",
   "cognition.py": "3e5657e215dff7bf1231fb1ef41a5c73eb68e860ded81adbe5afcf7beb95df0f",
   "composition.py": "70f207d9b0fe95998f8b9ee32dfc8c70b1786228796dbe082ec3427a3efefbf3",
@@ -25,7 +25,7 @@
   "discourse_joint.py": "054f32b5a581406e67703c03072cdaf617d065f939032bcbaf7a4c22705b2220",
   "draft.py": "2924671f6841295a0bbaf838a66ce6f3b67be6ea2b34806d4e163cb2e7813a7e",
   "dynamics.py": "01d8c0109343d85cdbe980dbbccd864346561ffc74b2b2e45cdad0e41390d713",
-  "facade.py": "9366e2266168cd81cddb2eba265492efc56fb36aee3b9a79c55ee1d981be3026",
+  "facade.py": "d5cb5bacd364365ade0f3987043cc68672b7e4cb25a3399fbd09d1bd426d0282",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
   "frontier.py": "e3e45a2d9a5b515c660d1e2f35a714f37ef29b7dde088dcfd37a788b5f0bb08a",
@@ -37,7 +37,7 @@
   "joint.py": "5967aef0a7dabc4e2e2f20649ee94f21743c54c791470848df3df53106a66a7f",
   "journal.py": "694abc3aa9177e87a4f11a5509d23d02994eb343eb6918561702714f26f553a0",
   "knowledge.py": "72dda05af29df8cf71c531d8029b96a7e7767de11999115891f0ef811ba8d77b",
-  "language.py": "9618d5f0ff92aad19a7088a808c0957d4a189ad3579f59efead04a81f15f5fd8",
+  "language.py": "ccd47a793d6655932bd4f28a16e016b682dd3d5255d6b3a2154bb7cf8a5e2a2c",
   "learning.py": "e6dfea98afdc8adad201a7008db7b947fa074d0332e75affcf808930f2f993ae",
   "learning_gate.py": "f6123ff3cd0623fc7d2acb34d6bccab2848ab3314d92360fbd56260c7eff4708",
   "lexical_space.py": "107a1443310bddeef470f96050f3ff2d0e4ca0502c07c80c92e3a86589ae6951",
@@ -67,7 +67,7 @@
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
   "situation.py": "1b5d40910634586aad5382b0b83a8cdce62f80a4dcfd1e6932e3095842db90a2",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
-  "templates.py": "4a06dfe4756a9cb0418f366aa465b2df524ff308ced15ea2ae0ff947af57c1c0",
+  "templates.py": "66ae12b9cadc1c3d791b6c1f77799c263c01370b56fa6a83ea7ce5c2ea9bdd2b",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
   "proposals\\alignment.py": "b9248787920815b686907468192281c78478ac15b392c8eb6cc3e0ef71e11795",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 22: defect repair from implementation review - negated fluent single signed term, unselected transition/role holes no longer hard requirements, unknown causal kind never fabricated as purpose, merge_templates rejects distinct-hole unification and descriptor conflicts, template grammar persists across export/load with separate template fingerprint, polar refutation reports contradicted False. Gate checks 370/tests 283/acceptance 58 OK. Probe unified 15/15; unified-only unchanged (SQuAD EM 0.0133 F1 0.0238, MC160 EM 0.0333 F1 0.0566). 0.62 dev gate NOT met, holdout untouched."
+ "note": "Step 23: Chart.parse rule_filter hook and closed-class unary-rule guard in template parsing (function words never fill slots; multiword spans unaffected; tag-free unrestricted), local shadowing bug fixed, two-pass unified ingest excluding transition-covered standalone fluents (before-value only in the closed interval), question-local transition topology preference. Gate checks 371/tests 283/acceptance 58 OK. Probe unified 15/15; unified-only SQuAD EM 0.0200 F1 0.0329 (was 0.0133/0.0238) MC160 EM 0.0292 F1 0.0660 (was 0.0333/0.0566). 0.62 dev gate NOT met, holdout untouched."
 }

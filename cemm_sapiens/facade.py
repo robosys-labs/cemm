@@ -179,6 +179,7 @@ class Sapiens(LegacyTraining):
         from .templates import materialize, merge_templates, templates_from_claims, templates_from_states, templates_from_causes
         view=self._unified_situation()
         _trans_keys=set()
+        _bridge_pending=[]
         try:
             _src=getattr(view,'_source_texts',None)
             if _src is None:
@@ -188,6 +189,10 @@ class Sapiens(LegacyTraining):
             pass
         records=[r for r in self.current.records if r.kind=='text']
         sentences=[str(r.data.get('text','')) for r in records] or [s for s,_o in self.language.segment(story)]
+        # Pass 1: collect every candidate template (chart winners/alternatives or
+        # starter-bridge trees) before materializing, so transition-covered
+        # fluents can be excluded consistently regardless of their source path.
+        _pending=[]
         for index,sentence in enumerate(sentences):
             rid=records[index].key if index < len(records) else f'u{index+1}'
             _scored=self.language.parse_template_scored(sentence,goal='T',limit=8)
@@ -205,49 +210,38 @@ class Sapiens(LegacyTraining):
                         merged=combined
                     else:
                         _alternatives.append(_oi)
-                try:
-                    import math as _math
-                    _scores=[float(_s) for _m,_s,_src in _scored]
-                    _top=max(_scores) if _scores else 0.
-                    _den=sum(_math.exp(_s-_top) for _s in _scores) or 1.
-                    _weights=[_math.exp(_s-_top)/_den for _s in _scores]
-                    _conf=_weights[0] if _weights else 1.0
-                    materialize(view,merged,source_uid=rid,confidence=min(1.0,max(0.01,_conf)))
-                    # Posterior-softened alternatives: conflicting parses with
-                    # meaningful posterior materialize as competing frames at
-                    # their own confidence instead of winner-take-all loss.
-                    _made=0
-                    for _oi in _alternatives:
-                        if _made>=2 or _weights[_oi] < 0.15:
-                            continue
-                        try:
-                            materialize(view,trees[_oi],source_uid=rid,
-                                        confidence=min(1.0,max(0.01,_weights[_oi])))
-                            _made+=1
-                        except Exception:
-                            continue
-                except Exception:
-                    continue
-                continue
-            # Starter bridge: committed legacy claims for this record.
-            try:
-                bridge=templates_from_claims(self.current)
-            except Exception:
+                import math as _math
+                _scores=[float(_s) for _m,_s,_src in _scored]
+                _top=max(_scores) if _scores else 0.
+                _den=sum(_math.exp(_s-_top) for _s in _scores) or 1.
+                _weights=[_math.exp(_s-_top)/_den for _s in _scores]
+                _conf=_weights[0] if _weights else 1.0
+                _pending.append((rid,merged,min(1.0,max(0.01,_conf))))
+                _made=0
+                for _oi in _alternatives:
+                    if _made>=2 or _weights[_oi] < 0.15:
+                        continue
+                    _pending.append((rid,trees[_oi],min(1.0,max(0.01,_weights[_oi]))))
+                    _made+=1
                 continue
             rec_claims=[c for c in self.current.claims if str(c.uid).split('.')[0]==rid]
-            wanted={t for t in bridge}
-            # Materialize only this record's bridges by re-deriving per record.
             try:
                 local=templates_from_claims(self.current, claims=rec_claims)
             except Exception:
                 local=()
-            for tree in local:
-                if tree[0]=='t:trans':
-                    _trans_keys.add((str(tree[1]),str(tree[2])))
-                try:
-                    materialize(view,tree,source_uid=rid)
-                except Exception:
-                    continue
+            _pending.extend((rid,tree,1.0) for tree in local)
+        for _rid,_tree,_conf in _pending:
+            if _tree[0]=='t:trans':
+                _trans_keys.add((str(_tree[1]),str(_tree[2])))
+        # Pass 2: materialize; a standalone fluent superseded by a transition
+        # for the same (relation, bearer) never stays open alongside it.
+        for _rid,_tree,_conf in _pending:
+            if _tree[0]=='t:fluent' and (str(_tree[1]),str(_tree[2])) in _trans_keys:
+                continue
+            try:
+                materialize(view,_tree,source_uid=_rid,confidence=_conf)
+            except Exception:
+                continue
         # Derived kernel fluents and causal links (consequences, not claims).
         try:
             _seen_states={(str(st.relation),str(view.display(st.subject)),str(view.display(st.value)),st.start,st.end)
@@ -392,8 +386,11 @@ class Sapiens(LegacyTraining):
                 from .frontier import _coverage_key as _covkey
                 trees=[_t for _t in trees if not _has_pron(_t, self.language)]
                 _best=None; _best_key=None
-                from .templates import tree_role_score as _role_score, tree_incompatible as _incompat
+                from .templates import (tree_role_score as _role_score, tree_incompatible as _incompat,
+                                        tree_topology as _topology, TRANS as _TT)
                 import math as _math
+                _topos=[_topology(_t) for _t in trees]
+                _has_trans=any(_TT in _tp for _tp in _topos)
                 _qscores=[float(_s) for _m,_s,_src in _scored_q]
                 _qtop=max(_qscores) if _qscores else 0.
                 _qden=sum(_math.exp(_s-_qtop) for _s in _qscores) or 1.
@@ -412,6 +409,7 @@ class Sapiens(LegacyTraining):
                         _w=_qweights[_ti] if _ti < len(_qweights) else 0.
                         _key=(1 if _incompat(_uv, _tree) else 0,
                               0 if d.status=='hypothesis' else 1, _covkey(d.term_coverage),
+                              (0 if (_TT in _topos[_ti] or not _has_trans) else 1),
                               -(_w*_mass), -_role_score(_uv, _tree))
                         if _best_key is None or _key<_best_key:
                             _best_key=_key; _best=d

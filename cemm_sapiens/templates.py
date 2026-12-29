@@ -991,6 +991,23 @@ def is_extractive(view, row, rendered):
     return realization_kind(view, row, rendered) == 'extractive'
 
 
+def tree_topology(tree):
+    """Native node tags used by a template tree (query envelope unwrapped)."""
+    if isinstance(tree, tuple) and tree and tree[0] == QUERY:
+        tree = tree[3]
+    tags = set()
+
+    def walk(node):
+        if isinstance(node, tuple):
+            if node and isinstance(node[0], str) and node[0].startswith('t:'):
+                tags.add(node[0])
+            for child in node:
+                walk(child)
+
+    walk(tree)
+    return frozenset(tags)
+
+
 def tree_role_score(view, tree):
     """Graded slot-typing score for a template tree against kernel participations."""
     if isinstance(tree, tuple) and tree and tree[0] == QUERY:

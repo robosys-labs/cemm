@@ -31,12 +31,14 @@ def main(argv=None):
             trees = s.language.parse_template(case['question'], goal='Q', limit=8)
             d_val = None
             d_status = 'no_parse'
+            _has_trans = any(T.TRANS in T.tree_topology(_tree) for _tree in trees)
             for _tree in trees:
                 d = T.execute_template(s._unified_situation(), _tree, question=case['question'])
                 if d.value is not None:
                     if d_val is None:
                         d_val, d_status = d.value, d.status
-                    if all(_s == 'satisfied' for _t, _s in (getattr(d, 'term_coverage', ()) or ())):
+                    _clean = all(_s == 'satisfied' for _t, _s in (getattr(d, 'term_coverage', ()) or ()))
+                    if _clean and (_has_trans is False or T.TRANS in T.tree_topology(_tree)):
                         d_val, d_status = d.value, d.status
                         break
             uni_pass = (d_val is True) if exp == '__true__' else (

@@ -175,7 +175,7 @@ class Chart:
             raise _Budget
         self.steps += 1
 
-    def parse(self, tokens, goal="S", limit=32, prefer=None):
+    def parse(self, tokens, goal="S", limit=32, prefer=None, rule_filter=None):
         """Return only complete coverings of the input.
 
         A left-corner index activates a rule after its first child matches.
@@ -232,9 +232,13 @@ class Chart:
 
         def consume(start, symbol, item):
             for rule in left.get(symbol, ()):
+                if rule_filter is not None and not rule_filter(rule):
+                    continue
                 advance(start, rule, (item.meaning,), item.score + rule.score,
                         tuple(dict.fromkeys(rule.sources + item.sources)))
             for (begin, rule, _), prefixes in waiting[start].get(symbol, {}).items():
+                if rule_filter is not None and not rule_filter(rule):
+                    continue
                 for prefix in prefixes.values():
                     advance(begin, rule, prefix.meaning + (item.meaning,),
                             item.score + prefix.score,
@@ -261,6 +265,8 @@ class Chart:
                         for rule in unary[key]:
                             self._step()
                             if rule.lhs in path:
+                                continue
+                            if rule_filter is not None and not rule_filter(rule):
                                 continue
                             derived = Parse(
                                 _fill(rule.meaning, (item.meaning,)),

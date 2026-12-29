@@ -191,17 +191,17 @@ class Language:
             _text=_text[:-1].rstrip()
         return self.teach(_text,template,anchors,source,weight,goal=goal,keep_names=False)
 
-    def parse_template(self,text,goal='T',limit=8,max_span_tokens=6,familiar=()):
+    def parse_template(self,text,goal='T',limit=8,max_span_tokens=6,familiar=(),closed=()):
         """Parse text into native template trees (complete coverings only)."""
         return tuple(m for m, _s, _src in self.parse_template_scored(
-            text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=familiar))
+            text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=familiar,closed=closed))
 
-    def parse_template_scored(self,text,goal='T',limit=8,max_span_tokens=6,familiar=()):
+    def parse_template_scored(self,text,goal='T',limit=8,max_span_tokens=6,familiar=(),closed=()):
         """Parse into (tree, score, sources) ranked by chart score, then specificity."""
         return tuple((p.meaning, float(p.score), tuple(p.sources)) for p in self._parse_template_parses(
-            text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=familiar))
+            text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=familiar,closed=closed))
 
-    def _parse_template_parses(self,text,goal='T',limit=8,max_span_tokens=6,familiar=()):
+    def _parse_template_parses(self,text,goal='T',limit=8,max_span_tokens=6,familiar=(),closed=()):
         tokens=self.tokens(text)
         while tokens and not any(ch.isalnum() for ch in tokens[0]):
             tokens=tokens[1:]
@@ -210,15 +210,19 @@ class Language:
         if not tokens:
             return ()
         temporary='@surface:'+sha256(text.encode()).hexdigest()[:16]
-        closed=set(self.ignore)|set(self.breaks)
+        edge_closed=set(self.ignore)|set(self.breaks)
         try:
             for start in range(len(tokens)):
                 for stop in range(start+1,min(len(tokens),start+max_span_tokens)+1):
                     span=tokens[start:stop]
-                    if any(x in closed for x in span):
+                    if any(x in edge_closed for x in span):
                         continue
                     if any(not any(ch.isalnum() for ch in tok) for tok in span):
                         continue
+                    # NOTE: function words may legitimately appear *inside* a
+                    # participant span (``the Amazon``, ``carry to Tomas``);
+                    # the closed-class guard is applied at rule level below
+                    # (unary closed lexical rules are never slot fillers).
                     # Per-token penalty: literal-anchored parses (fewer slotted
                     # tokens) outrank all-slot parses covering the same tokens.
                     # Familiar session words (known/encountered vocabulary)
@@ -233,7 +237,15 @@ class Language:
             # slowed parsing ~5x with no measurable gain (temporary-span weights
             # above already bias toward familiar=familiar spans). The hook
             # remains available on Chart.parse for future cheap predictors.
-            parses=self.chart.parse(tokens,goal=goal,limit=limit)
+            _rule_filter=None
+            if closed:
+                _is_closed = closed if callable(closed) else (lambda tok: tok in closed)
+                # A unary lexical rule for a closed-class form is grammar, never
+                # a slot filler (e.g. an induced L -> 'did'); reject it here
+                # without mutating learned rules. Tag-free languages declare no
+                # closed class, so their span grammar is unrestricted.
+                _rule_filter = lambda rule: not (len(rule.rhs) == 1 and _is_closed(rule.rhs[0]))
+            parses=self.chart.parse(tokens,goal=goal,limit=limit,rule_filter=_rule_filter)
         finally:
             self.chart.retract(temporary)
         def _specificity(tree):

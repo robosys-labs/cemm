@@ -257,6 +257,21 @@ class UnifiedTemplateTests(unittest.TestCase):
         confs = [f.confidence for f in uv.k.frames.values()]
         self.assertTrue(all(0.0 < c <= 1.0 for c in confs))
 
+    def test_function_words_never_fill_slots(self):
+        s = Sapiens(unified=True).apply_school_grammar()
+        trees = s.language.parse_template('What did Mina carry to Tomas?', goal='Q', limit=8)
+        self.assertTrue(trees)
+        for tree in trees:
+            inner = tree[3] if tree[0] == 't:query' else tree
+            if inner[0] != 't:frame':
+                continue
+            values = [inner[1]] + [node[2] for node in inner[7]]
+            for leaf in values:
+                self.assertNotIn(str(leaf).casefold(), {'what', 'did', 'to'}, (leaf, tree))
+        # Tag-free custom language declares no closed class: spans stay free.
+        custom = _custom()
+        self.assertTrue(custom.language.parse_template('pika va mova sok', goal='T'))
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)
