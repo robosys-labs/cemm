@@ -801,6 +801,100 @@ def induce_question_grammar(template_language, lexicon):
     return made
 
 
+def learn_role_priors(view, source='unified-participation'):
+    """Learn (predicate, role) type expectations from materialized participations.
+
+    Aggregates entity types actually observed in each frame role and teaches
+    each new pair once per view (tracked on the view), via the kernel's
+    existing `teach_role`/`role_compatibility` mechanism. Returns pairs taught.
+    """
+    k = view.k
+    buckets = {}
+    for f in getattr(k, 'frames', {}).values():
+        for port, val in dict(f.roles).items():
+            ent = k.entities.get(val) if isinstance(val, str) else None
+            types = getattr(ent, 'types', {}) or {} if ent is not None else {}
+            if not types:
+                continue
+            bucket = buckets.setdefault((str(f.predicate), str(port)), {})
+            for kind, mass in types.items():
+                bucket[str(kind)] = bucket.get(str(kind), 0.0) + float(mass)
+    seen = getattr(view, '_role_prior_pairs', None)
+    if seen is None:
+        seen = set()
+        try:
+            view._role_prior_pairs = seen
+        except Exception:
+            pass
+    taught = 0
+    for (pred, port), types in sorted(buckets.items()):
+        if (pred, port) in seen:
+            continue
+        seen.add((pred, port))
+        total = sum(types.values()) or 1.0
+        try:
+            k.teach_role(pred, port, {kk: min(1.0, vv / total) for kk, vv in types.items()},
+                         source=source)
+            taught += 1
+        except Exception:
+            continue
+    return taught
+
+
+def tree_role_score(view, tree):
+    """Graded slot-typing score for a template tree against kernel participations."""
+    if isinstance(tree, tuple) and tree and tree[0] == QUERY:
+        tree = tree[3]
+    k = view.k
+    known_ops = {str(e.operator) for e in getattr(k, 'events', ())} | \
+        {str(f.predicate) for f in getattr(k, 'frames', {}).values()}
+    total = 0.0
+
+    def walk(node):
+        nonlocal total
+        if not isinstance(node, tuple) or not node:
+            return
+        tag = node[0]
+        if tag == FRAME:
+            pred = _op_surface(view, node[1]) if not is_hole(node[1]) else ''
+            if pred:
+                total += 0.5 if pred in known_ops else 0.25
+            for _t, port, val in node[7]:
+                if is_hole(val):
+                    continue
+                eid = resolve_entity(view, val, create=False)
+                if isinstance(eid, str) and eid in k.entities:
+                    try:
+                        total += float(k.role_compatibility(pred, str(port), eid))
+                    except Exception:
+                        total += 0.5
+                else:
+                    total += 0.25
+            for child in node[7]:
+                walk(child)
+            return
+        if tag == FLUENT:
+            _t, rel, subj, val = node[0], node[1], node[2], node[3]
+            for port, leaf in (('subject', subj), ('value', val)):
+                if is_hole(leaf):
+                    continue
+                eid = resolve_entity(view, leaf, create=False)
+                if isinstance(eid, str) and eid in k.entities:
+                    try:
+                        total += float(k.role_compatibility(str(rel), port, eid))
+                    except Exception:
+                        total += 0.5
+                else:
+                    total += 0.25
+            return
+        for child in node[1:]:
+            if isinstance(child, tuple):
+                walk(child)
+
+    walk(tree)
+    return total
+
+
 # ------------------------------------------------------------------- lowering
 
 class _Lowerer:

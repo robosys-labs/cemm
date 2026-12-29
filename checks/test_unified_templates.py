@@ -167,6 +167,17 @@ class UnifiedTemplateTests(unittest.TestCase):
         self.assertTrue(polar, 'polar induced parse')
         self.assertTrue(any(t[0] == 't:query' and t[1] == 'polar' for t in polar))
 
+    def test_slot_type_priors_learned_from_participations(self):
+        s = Sapiens(unified=True)
+        s.read('Lena will water the plants on Tuesday.')
+        uv = s._unified_situation()
+        self.assertIn(('water', 'actor'), getattr(uv, '_role_prior_pairs', set()))
+        lena = next(e for e in uv.k.entities if uv.display(e) == 'Lena')
+        self.assertGreater(uv.k.role_compatibility('water', 'actor', lena), 0.5)
+        good = T.tree_role_score(uv, T.frame('water', {'actor': 'Lena', 'item': T.hole('h0')}))
+        bad = T.tree_role_score(uv, T.frame('water', {'actor': 'plants', 'item': T.hole('h0')}))
+        self.assertGreater(good, bad)
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)

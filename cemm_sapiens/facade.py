@@ -249,6 +249,22 @@ class Sapiens(LegacyTraining):
                     continue
         except Exception:
             pass
+        # Sync entity types from the legacy kernel (by display surface), then
+        # learn slot-type priors from unified participations.
+        try:
+            from .templates import learn_role_priors as _learn_priors
+            _legacy_types = {}
+            for _eid, _ent in self.current.k.entities.items():
+                _t = getattr(_ent, 'types', {}) or {}
+                if _t:
+                    _legacy_types[str(self.current.display(_eid)).casefold()] = dict(_t)
+            for _eid, _ent in view.k.entities.items():
+                _lt = _legacy_types.get(str(view.display(_eid)).casefold())
+                if _lt and not getattr(_ent, 'types', None):
+                    _ent.types = dict(_lt)
+            _learn_priors(view)
+        except Exception:
+            pass
         return self
 
     def read(self,story,*,source=None,delivery=None,at=None,document=None):
@@ -345,6 +361,7 @@ class Sapiens(LegacyTraining):
                 from .frontier import _coverage_key as _covkey
                 trees=[_t for _t in trees if not _has_pron(_t, self.language)]
                 _best=None; _best_key=None
+                from .templates import tree_role_score as _role_score
                 for _tree in trees:
                     d=execute_template(self._unified_situation(),_tree,
                                        select_holes=('h0',),mode='bind',
@@ -353,7 +370,8 @@ class Sapiens(LegacyTraining):
                     if d.status=='supported':
                         return d
                     if d.status!='unknown' and d.value is not None:
-                        _key=(0 if d.status=='hypothesis' else 1, _covkey(d.term_coverage))
+                        _key=(0 if d.status=='hypothesis' else 1, _covkey(d.term_coverage),
+                              -_role_score(self._unified_situation(), _tree))
                         if _best_key is None or _key<_best_key:
                             _best_key=_key; _best=d
                 if _best is not None:

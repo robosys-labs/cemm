@@ -41,7 +41,7 @@ def _run_items(items, lang, label):
                 d = T.execute_template(uv, tree, question=q)
                 if d.value is not None:
                     _key = (0 if d.status == 'supported' else 1 if d.status == 'hypothesis' else 2,
-                            _covkey(d.term_coverage))
+                            _covkey(d.term_coverage), -T.tree_role_score(uv, tree))
                     if _best_key is None or _key < _best_key:
                         _best_key = _key
                         val, status = d.value, d.status
