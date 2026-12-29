@@ -183,6 +183,10 @@ class Sapiens(LegacyTraining):
             rid=records[index].key if index < len(records) else f'u{index+1}'
             trees=self.language.parse_template(sentence,goal='T',limit=8)
             if trees:
+                from .templates import has_pronoun_leaf as _has_pron
+                if _has_pron(trees[0], self.language):
+                    trees=()
+            if trees:
                 merged=trees[0]
                 for other in trees[1:]:
                     combined=merge_templates(merged,other)
@@ -335,7 +339,8 @@ class Sapiens(LegacyTraining):
             except Exception:
                 trees=()
             if trees:
-                from .templates import execute_template
+                from .templates import execute_template, has_pronoun_leaf as _has_pron
+                trees=[_t for _t in trees if not _has_pron(_t, self.language)]
                 for _tree in trees:
                     d=execute_template(self._unified_situation(),_tree,
                                        select_holes=('h0',),mode='bind',

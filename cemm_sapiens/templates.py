@@ -169,6 +169,27 @@ def _evidence(source_uid, evidence=()):
     return (Evidence(source=str(source_uid or 'unified'), channel='report', reliability=1.0, detail=()),)
 
 
+def has_pronoun_leaf(tree, language):
+    """True when a template leaf is a pronoun surface (reference must be resolved
+    by discourse/shared context, never by creating a pronoun-named entity)."""
+    if language is None:
+        return False
+    found = []
+    def walk(x):
+        if isinstance(x, tuple):
+            for y in x:
+                walk(y)
+        elif isinstance(x, str) and x and not x.startswith('?'):
+            try:
+                w = language.lexicon.word(x.casefold())
+            except Exception:
+                return
+            if w.has('person_ref', 'subject_ref', 'object_ref', 'pron_person', 'pron_object'):
+                found.append(x)
+    walk(tree)
+    return bool(found)
+
+
 def resolve_entity(view, leaf, span_table=None, create=False):
     if is_hole(leaf) or leaf is None:
         return None
@@ -186,6 +207,19 @@ def resolve_entity(view, leaf, span_table=None, create=False):
     if ids:
         return ids[0]
     if create:
+        # Guarded pronouns: never fabricate an entity named by a pronoun surface.
+        try:
+            _w = view.language.lexicon.word(text) if getattr(view, 'language', None) else None
+        except Exception:
+            _w = None
+        if _w is not None and _w.has('person_ref', 'subject_ref', 'object_ref', 'pron_person', 'pron_object'):
+            try:
+                _loose = tuple(view.resolve(text, True) or ())
+            except Exception:
+                _loose = ()
+            if _loose:
+                return _loose[0]
+            return None
         eid = view.k.new_entity(text)
         try:
             view.labels[eid] = text
@@ -252,7 +286,11 @@ def materialize(view, tree, evidence=(), source_uid='u0', span_table=None, _coun
             if is_hole(val):
                 missing.append(port)
                 continue
-            roles[port] = resolve_entity(view, val, span_table, create=True)
+            _eid = resolve_entity(view, val, span_table, create=True)
+            if _eid is None:
+                missing.append(port)
+                continue
+            roles[port] = _eid
         quantities = []
         shades = []
         attributes = []

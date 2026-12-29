@@ -8,6 +8,9 @@
     {"id": "cause-why", "purpose": "cause", "passage": "Tomas opened door because kitchen was cold.", "question": "Why did Tomas open door?", "expected": "cold"},
     {"id": "outcome-future", "purpose": "outcome", "passage": "Mina will water plant.", "question": "What will Mina water?", "expected": "plant"},
     {"id": "passive-actor", "purpose": "participants", "passage": "kettle was carried by Mina.", "question": "Who carried kettle?", "expected": "mina"},
-    {"id": "polar-true", "purpose": "participants", "passage": "Mina carried kettle to Tomas.", "question": "Did Mina carry kettle?", "expected": "__true__"}
+    {"id": "polar-true", "purpose": "participants", "passage": "Mina carried kettle to Tomas.", "question": "Did Mina carry kettle?", "expected": "__true__"},
+    {"id": "comparative-polar", "purpose": "description", "passage": "kettle is bigger than plant.", "question": "Is kettle bigger than plant?", "expected": "__true__"},
+    {"id": "reported-inner", "purpose": "participants", "passage": "Mina said Tomas carried kettle.", "question": "What did Tomas carry?", "expected": "kettle"},
+    {"id": "pronoun-actor", "purpose": "participants", "passage": "Mina bought kettle. She carried kettle.", "question": "Who carried kettle?", "expected": "mina"}
   ]
 }
