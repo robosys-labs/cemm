@@ -328,11 +328,23 @@ class AcquiredLanguageMemory:
             pass
         return frozenset(_familiar)
 
+    def _closed_words(self):
+        """Function-word predicate declared by this language (empty for tag-free)."""
+        _tags = ('aux', 'cop', 'modal', 'interrogative', 'drop', 'conj', 'relative',
+                 'expletive', 'discourse', 'link', 'clause_link')
+        lex = self.lexicon
+        def is_closed(token):
+            word = lex.word(str(token))
+            return bool(word.has(*_tags) or word.role())
+        return is_closed
+
     def parse_template(self,text,goal='T',limit=8,max_span_tokens=6):
-        return self.template_language.parse_template(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=self._familiar_words())
+        return self.template_language.parse_template(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,
+                                                     familiar=self._familiar_words(),closed=self._closed_words())
 
     def parse_template_scored(self,text,goal='T',limit=8,max_span_tokens=6):
-        return self.template_language.parse_template_scored(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,familiar=self._familiar_words())
+        return self.template_language.parse_template_scored(text,goal=goal,limit=limit,max_span_tokens=max_span_tokens,
+                                                            familiar=self._familiar_words(),closed=self._closed_words())
 
     def retract(self,source):
         changed=self.lessons.pop(source,None) is not None
