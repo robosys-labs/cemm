@@ -80,10 +80,12 @@ def orient(language,words,op,roles,request=''):
     obj=rest[-1] if rest else None
     classes=language.lexicon.classes(obj.form) if obj else set()
     land=bool(obj and (obj.has('place','container','location_ref') or 'furniture' in classes))
-    if obj and obj.has('time','time_hint','latest','sequence','end','number','ordinal'):
+    if (obj and obj.has('time','time_hint','latest','sequence','end','number','ordinal')
+            and not marker.has('direction')):
         # A particle-shaped marker governing a temporal/quantified nominal is
         # an adjunct, not a phrasal particle port (``in 2011`` is a time
-        # relation, never the particle of ``repair``).
+        # relation, never the particle of ``repair``). A directional marker
+        # (``up 3``) keeps its particle role.
         return
     physical=bool(obj and ('clothing' in classes or obj.has('thing','object_ref','animate','plural_ref')
                             or verb.has('direct_state') and obj.has('noun_like')))

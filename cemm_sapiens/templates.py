@@ -1022,7 +1022,8 @@ def tree_proposal_agreement(view, tree, question):
         hole_ports.append('value')
     elif isinstance(tree, tuple) and tree and tree[0] == TRANS:
         pred = 'become'
-        hole_ports.append('to')
+        # Transition endpoints answer colour/attribute/value requests.
+        hole_ports.extend(('value', 'attribute'))
     request_ports = getattr(lex, 'data', {}).get('request_ports', {}) or {}
     allowed_ports = set()
     for prop in proposals:
@@ -1430,10 +1431,18 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
     except Exception:
         raw = ()
     rows = [r for r in raw if not r.truncated]
+    saw_truncated = len(rows) != len(raw)
+
+    def _trunc(missing):
+        missing = tuple(missing or ())
+        if saw_truncated and 'incomplete exploration' not in missing:
+            missing = missing + ('incomplete exploration',)
+        return missing
+
     if not rows:
-        return Decision('unknown', None, missing=('no native candidate',),
+        return Decision('unknown', None, missing=_trunc(('no native candidate',)),
                         semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
-                        route='unified-template')
+                        truncated=saw_truncated, route='unified-template')
 
     def hole_bindings(row):
         bound = dict(row.bindings or ())
@@ -1518,19 +1527,19 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
                        0 if realization_kind(view, br['row'], value) == 'extractive' else 1,
                        -mass, str(value), {**br, 'value': value}))
     if not ranked:
-        return Decision('unknown', None, missing=('no native candidate',),
+        return Decision('unknown', None, missing=_trunc(('no native candidate',)),
                         semantic_hash=semantic_hash, program=program, plan_hash=plan_hash,
-                        route='unified-template')
+                        truncated=saw_truncated, route='unified-template')
     ranked.sort(key=lambda x: (x[0], x[1], x[2], x[3], x[4], x[5]))
     best = ranked[0]
     best_rec = best[6]
     if best[0] > 0:
         return Decision('unresolved', None,
                         alternatives=tuple(r[6]['value'] for r in ranked[:4]),
-                        missing=('contradicted candidate',), semantic_hash=semantic_hash,
+                        missing=_trunc(('contradicted candidate',)), semantic_hash=semantic_hash,
                         program=program, plan_hash=plan_hash, route='unified-template',
-                        term_coverage=best_rec['cov'])
-    if len(clean_values) == 1 and best_rec['value'] in clean_values:
+                        truncated=saw_truncated, term_coverage=best_rec['cov'])
+    if len(clean_values) == 1 and best_rec['value'] in clean_values and not saw_truncated:
         cert = _certify_strict(view, question, best_rec, cfg, clean_values)
         if cert is not None:
             from dataclasses import replace as _dc_replace
@@ -1540,13 +1549,14 @@ def execute_template(view, tree, select_holes=('h0',), mode='bind', aggregation=
     unknown_ports = []
     for term, status in best_rec['cov']:
         if status == 'unknown' and len(term) >= 4:
-            unknown_ports.append(str(term[3]) if term[1] in ('frame_role', 'role') else str(term[1]))
-    missing = tuple(dict.fromkeys(unknown_ports)) or (
-        ('proof incomplete',) if best[2] == 0 else ('unresolved dependency',))
+            unknown_ports.append(str(term[3]) if term[1] in ('frame_role', 'role')
+                                 else str(term[1]))
+    missing = _trunc(tuple(dict.fromkeys(unknown_ports)) or (
+        ('proof incomplete',) if best[2] == 0 else ('unresolved dependency',)))
     return Decision('hypothesis', best_rec['value'],
                     alternatives=tuple(r[6]['value'] for r in ranked[1:5]),
                     missing=missing, semantic_hash=semantic_hash,
                     program=program, plan_hash=plan_hash, route='unified-template',
                     probabilities=((best_rec['value'], float(best_rec.get('mass') or 0.)),),
                     term_coverage=best_rec['cov'], probes=tuple(fp.plan.soft),
-                    hole_bindings=hole_bindings(best_rec['row']))
+                    hole_bindings=hole_bindings(best_rec['row']), truncated=saw_truncated)

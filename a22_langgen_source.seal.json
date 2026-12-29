@@ -1,5 +1,5 @@
 {
- "aggregate_sha256": "e8e6c99f71c87fd4c57c9e850bebe331277a58f7826fad4ec017406e92b2e9a1",
+ "aggregate_sha256": "552354575f442c0da0cf0e4fea31fb648c9ae93ff3818d15b377ed2e890cfef0",
  "file_count": 71,
  "files": {
   "__init__.py": "c361611dfa75c7e352dc8cb1c7c263c5b930792dca4c5343f9099f038e12be38",
@@ -8,7 +8,7 @@
   "acquired.py": "3dafe0145edb3b4313160f3869cbe7c456fb58144bdadad9c36a73d4a29ac7c4",
   "associations.py": "10b7e2faab7b51c698d98ca2643e5d4b9f9c8b59dc577dd7b3db4e921aeae7c4",
   "associative_memory.py": "2eecae1a2370423e6a0d586d9491f106036955294bd7613236da3e241a9f821b",
-  "binding.py": "556fc4164023e372d868ecd37171fb992f890089aaad7c1eba20214732e927eb",
+  "binding.py": "5f2f17c5bea5810af6d82c8b72bf53c76e6c59d45e74d6d3bc4a4bdd96ff06bb",
   "cardinality.py": "713c70327ad6fcfcb8ae665942e44be9cf64c253ad0755728d34625a7362f37c",
   "chart.py": "653804f6eea31312405a0a0d9f121cf92991b7466d6e832d120bbcb2f3dc4e23",
   "classroom.py": "6b92ff72c303e85386f6e833dd6c5b6d8f676a75ce98ce027ea1ab00ae297006",
@@ -28,7 +28,7 @@
   "facade.py": "087a0afa0e160dfcf37775714c8f0b89a3774c9f017bdb1459f7b137bfb0dfd7",
   "focus.py": "0a87f46530d2e8ad64a4d1104d5fc7da0647787ef2820f749863ca83954d4ca2",
   "frames.py": "a18919cbc2764b23edf242349f710f5507b765c731c5556f4d41452083874c68",
-  "frontier.py": "cc000e90f1495539fdd87fd50e6787dda85d518651e4218375a1a7e891bf9b5a",
+  "frontier.py": "c5cd1ba7b9edfe7228b8f43b8a6543d6e8288ab91acc1735f28bee8556d210f1",
   "grounding.py": "6a94674c261f84673078d0735cfb386e1bde4e5082f18775e6486e90986d8378",
   "identifiability.py": "aeb54e5fb341dba5dbb865d26472a7e9023e00662f5ecbcb2885d8f9d0d2f95b",
   "incidence.py": "6351d954aae11f3541a9ad99d3361ee0eed4f2090c22e2c12954990b38883ffc",
@@ -67,7 +67,7 @@
   "semantics.py": "13eb944f7f6344c4044071944ef145d7ec45c480031ab27384359c3048b86235",
   "situation.py": "1b5d40910634586aad5382b0b83a8cdce62f80a4dcfd1e6932e3095842db90a2",
   "spans.py": "9aafeaa9591b38d015dc226960240fd5d2510721b77680352bae82576b056aee",
-  "templates.py": "b5c98624f80561e657bf1c6dd9e3d4e88088da01cfd090f02e38c203c9f87b3a",
+  "templates.py": "3939583fcafa8055618c165ccbd69353c290276dc3e86c285ec3513ffe03d570",
   "world.py": "4b1dae4a9bf82abacee31d4ffc02ad3a3393f72bfa34efe725474a64e118761e",
   "proposals\\__init__.py": "aa86b60700e8d7933f8129112311f4c76c8757e3adcdaebb4f9612bd9fdeb6f3",
   "proposals\\alignment.py": "b9248787920815b686907468192281c78478ac15b392c8eb6cc3e0ef71e11795",
@@ -75,5 +75,5 @@
   "proposals\\prose.py": "5721576fbd776c15ce7cd74e54101837ff507653acf614971a393d26564ee361"
  },
  "version": "1.5.0a22",
- "note": "Step 29: multi-hole graded validation and remaining unified repairs - Decision.hole_bindings surfaces validated holes (unbound stay in missing), lower_query selects only hard-bound holes, secondary holes are soft by C5, multi-hole strict certification requires every selected hole stable, identity stability checks all hole roles, t:query materialization, shade_target emission. Gate checks 382/tests 283/acceptance 58 OK. Probe unified 15/15; unified-only SQuAD EM 0.0167 F1 0.0295, MC160 EM 0.0292 F1 0.0668. 0.62 dev gate NOT met, holdout untouched."
+ "note": "Step 30: traced and fixed - directional-marker guard (up 3 keeps particle, in 2011 stays relation), polar participants grounded hard (unique label restrictions promoted), transition hole agreement with value/attribute ports, execute_template truncation honesty (truncated rows recorded and never certified) and consistent unknown-port naming. Gate checks 383/tests 283/acceptance 58 OK; six legacy panels 0 diffs vs Step 27; probe unified 15/15; unified-only SQuAD EM 0.0167 F1 0.0295 MC160 EM 0.0292 F1 0.0668. 0.62 dev gate NOT met, holdout untouched."
 }

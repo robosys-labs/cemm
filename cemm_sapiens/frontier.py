@@ -469,7 +469,10 @@ def compiler_request_plan(view, req, config=None, blocked_unknown=False, blocked
 
         if kind in ('role', 'participant', 'frame_role') and len(t) == 4:
             ev_ref, port, filler = t[1], t[2], t[3]
-            if filler in required_hard_vars or filler == '?answer':
+            # In a polar question every grounded participant is part of the
+            # proposition tested (logic.conditional_factors doctrine), so it
+            # stays hard; only operator identity remains soft.
+            if filler in required_hard_vars or filler == '?answer' or req.polar:
                 hard.append(t)
             else:
                 skind = 'role' if kind == 'role' else kind
@@ -490,6 +493,26 @@ def compiler_request_plan(view, req, config=None, blocked_unknown=False, blocked
             continue
 
         hard.append(t)
+
+    if req.polar and soft:
+        # Promote uniquely resolvable label restrictions to hard participants
+        # for the proposition being tested; ambiguous/empty labels stay soft
+        # (empty proper domains are blocked separately).
+        try:
+            from .logic import _entity_has_label, _soft_singularizer
+            _sing = _soft_singularizer(view.k)
+            _kept = []
+            for _t in soft:
+                if _t[1] == 'label_role' and len(_t) == 5:
+                    _ids = [eid for eid in view.k.entities
+                            if _entity_has_label(view.k, eid, _t[4], _sing)]
+                    if len(_ids) == 1:
+                        hard.append(('role', _t[2], _t[3], _ids[0]))
+                        continue
+                _kept.append(_t)
+            soft = _kept
+        except Exception:
+            pass
 
     def _hard_vars(terms):
         found = set()

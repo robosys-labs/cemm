@@ -313,6 +313,21 @@ class UnifiedTemplateTests(unittest.TestCase):
         clean2 = {'x': {'a': {**rec_a, 'plan': plan}}}
         self.assertTrue(_multi_hole_stable({**rec_a, 'plan': plan}, clean2, 'x'))
 
+    def test_template_truncation_is_reported_not_silent(self):
+        from cemm_sapiens.situation import Situation
+        from cemm_sapiens.frontier import FrontierConfig
+        v = Situation((), 32, Sapiens().language, frontier=True)
+        for i in range(6):
+            T.materialize(v, T.frame('mova', {'actor': f'p{i}'}), source_uid='u1')
+        tree = T.frame('mova', {'actor': T.hole('h0')})
+        d = T.execute_template(v, tree, config=FrontierConfig(max_plans=1))
+        if d.truncated:
+            self.assertIn('incomplete exploration', d.missing)
+        # Non-truncated executions keep their ordinary status.
+        d2 = T.execute_template(v, tree)
+        self.assertFalse(d2.truncated)
+        self.assertNotIn('incomplete exploration', d2.missing)
+
     def test_partial_template_keeps_grounded_siblings(self):
         s = Sapiens()
         view = Situation((), 32, s.language, frontier=True)
