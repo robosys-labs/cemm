@@ -54,10 +54,10 @@ class Reading:
 
     def analyze(self, prefix):
         return read(self.base, self.patterns, prefix, Address('overlay', 1, 0, 0,
-                    max(1, len(prefix))), self.budget)
+                    max(1, len(prefix))), self.budget, project=True)
 
-    def find(self, prefix, relation, key):
-        exp = self.analyze(prefix)
+    def find(self, prefix, relation, key, exp=None):
+        exp = exp or self.analyze(prefix)
         matches = [(s,p) for s,p in exp.pages if s.relation == relation
                    and key in s.targets and exp.usable(s)]
         if len(matches) > 1:
@@ -80,32 +80,31 @@ class Reading:
             for fact in observations((rule,), tokens):
                 yield fact, support
 
-    def _description(self, q):
-        if not q.question or not self.views['descriptions'] or q.missing:
+    def _question_support(self, q):
+        if not q.question or not self.views['descriptions']:
+            return ()
+        start, end, probe = tuple(units(q.question))[-1]
+        if not probe:
+            return ()
+        return tuple(e for _, edges in self.frames(tuple(q.question[start:end].split()))
+                     for e in edges)
+
+    def _description(self, q, exp, since=0):
+        if not q.question or q.missing:
             return None
-        spans = tuple(units(q.question))
-        if not spans or not spans[-1][2]:
-            return None
-        start,end,_ = spans[-1]
-        question = tuple(self.frames(tuple(q.question[start:end].split())))
-        query_edges = tuple(e for _, edges in question for e in edges)
+        query_edges = self._question_support(q)
         attached = {}
         unresolved = set()
-        for start,end,probe in spans[:-1]:
-            if probe:
+        support = {(a,r,k): edges for a,r,k,edges in exp.supports}
+        for a,r,k,v in exp.facts:
+            if a.start < since or (r,k) != (q.path[0], q.owner):
                 continue
-            frames = list(self.frames(tuple(q.question[start:end].split())))
-            if not frames:
-                if attached:
-                    unresolved.add(('interference',))
+            witnesses = support.get((a,r,k), ()) + query_edges
+            if not witnesses:
                 continue
-            for (r,k,v), witnesses in frames:
-                if (r,k) != (q.path[0],q.owner) or not (witnesses or query_edges):
-                    continue
-                if len({f for f,_ in frames}) > 1:
-                    unresolved.add(('alignment',))
-                value = v == q.givens[0][1] if q.givens else v
-                attached.setdefault(value, {}).update(dict.fromkeys(witnesses+query_edges))
+            unresolved.update(exp.interventions(k, a.end))
+            value = v == q.givens[0][1] if q.givens else v
+            attached.setdefault(value, {}).update(dict.fromkeys(witnesses))
         if not attached:
             return None
         var = ('operand',)
@@ -113,7 +112,7 @@ class Reading:
         bindings = tuple(Binding(v, tuple(edges), tuple(sorted(unresolved)),
                                  tuple(e for w in attached if v != w for e in attached[w]),
                                  inference.mass(var,(v,))) for v,edges in attached.items())
-        return NativeSolution(q, bindings, inference)
+        return NativeSolution(q, bindings, inference, reconstruction=(exp.facts, exp.references, None))
 
     def solve(self, q):
         if not isinstance(q, Projection):
@@ -122,26 +121,36 @@ class Reading:
                 or q.direction != 1 or q.frame != Frame(q.owner, 'projection')):
             raise ValueError("invalid overlay")
         if q.question is not None:
-            *parsed, match = _question(self, q.question)
+            *parsed, match, exp = _question(self, q.question)
             if tuple(parsed) != (q.prefix, q.path[0], q.owner, q.missing, q.givens):
                 raise ValueError("changed question obligations")
         elif q.givens or q.missing:
             raise ValueError("unexpected diagnostic constraint")
         else:
-            match = self.find(q.prefix, q.path[0], q.owner)
+            exp = self.analyze(q.prefix)
+            match = self.find(q.prefix, q.path[0], q.owner, exp)
         if (match[0].block if match else ()) != q.block:
             raise ValueError("changed overlay")
-        return self._evaluate(q, match)
+        return self._evaluate(q, match, exp)
 
-    def _evaluate(self, q, match):
+    def _evaluate(self, q, match, exp):
         rows = self.views['effects'].get(q.block, {})
         if not rows or not match or q.missing:
-            static = self._description(q)
+            static = self._description(q, exp)
             if static is not None:
                 return static
             empty = learning.posterior({}, ())
             return NativeSolution(q, (), empty)
         site, page, gaps = match
+        field = [(a, v) for a, r, k, v in exp.facts if (r, k) == (site.relation, q.owner)]
+        if any(a.start >= site.address.end for a, _ in field):
+            # An independent later observation must not be replaced by a forecast.
+            later = self._description(q, exp, site.address.end)
+            if later is not None:
+                return later
+            gaps += (('observation',),)
+        if len({v for a, v in field if a.end <= site.address.start}) > 1:
+            gaps += (('state',),)
         target = site.targets.index(q.owner) if q.owner in site.targets else 0
         if not page or page.cursor:
             # A completed learned construction can be executed without a new search.
@@ -159,7 +168,18 @@ class Reading:
                        for code, value in outputs.items()}
         inference = learning.posterior(rows, tuple(outputs))
         scores = learning.project_values(inference, outputs)
-        edges = tuple(rows[k][2] for k in sorted(rows))
+        # Keep evidence about interpretation separate from outcome factors. It
+        # is required for replay but is never another vote for a program.
+        witnesses = [rows[k][2] for k in sorted(rows)]
+        witnesses.extend(self._question_support(q))
+        for addr, _, key, support in exp.supports:
+            if key in site.targets and addr.end <= site.address.start:
+                witnesses.extend(support)
+        for link in exp.references:
+            if site.address.contains(link.address):
+                witnesses.extend(link.support)
+        edges = tuple(dict.fromkeys(witnesses))
+        gaps = tuple(dict.fromkeys(gaps + exp.interventions(q.owner, 0, site.address)))
         bindings = []
         for value, mass in scores.items():
             opposing = tuple(e for _, weights, e in rows.values()
@@ -167,17 +187,18 @@ class Reading:
             missing = gaps + ((('prior',),) if value is None else ())
             bindings.append(Binding(value, edges, missing, opposing, mass))
         bindings.sort(key=lambda b: (-b.weight, repr(b.value)))
-        return NativeSolution(q, tuple(bindings), inference, () if scores else edges)
+        return NativeSolution(q, tuple(bindings), inference, () if scores else edges,
+                              (exp.facts, exp.references, site))
 
 
-def _result(s, prefix, relation, key, missing, givens, match, question=None):
+def _result(s, prefix, relation, key, missing, givens, match, exp, question=None):
     # Reuse the local analysis exactly once. Validation separately parses the
     # original request from its pinned snapshot through Reading.solve.
     block = match[0].block if match else ()
     path = (name(relation),)
     q = Projection(key, path, Frame(key, 'projection'), givens, s.revision, s.pin,
                    missing, 1, prefix, block, question)
-    sol = s._evaluate(q, match)
+    sol = s._evaluate(q, match, exp)
     binding = sol.best_binding()
     view = validate(s, q, sol, binding)
     roots = view.active_roots
@@ -199,21 +220,21 @@ def _question(s, text):
         if len(choices) == 1:
             relation, key, operand = choices[0]
             # Preserve a fixed participant in scope instead of converting it to a free slot.
-            participants = {v for a,b,probe in units(prefix) if not probe
-                            for (_,_,v),_ in s.frames(tuple(prefix[a:b].split()))}
-            match = s.find(prefix, relation, key)
+            exp = s.analyze(prefix)
+            participants = {v for _,_,_,v in exp.facts}
+            match = s.find(prefix, relation, key, exp)
             if match:
                 participants.update(match[0].arguments)
             fixed = (((relation,), operand),) if operand in participants else ()
-            return prefix, relation, key, (), fixed, match
-        return prefix, 'unresolved', 'overlay', gap, (), None
+            return prefix, relation, key, (), fixed, match, exp
+        return prefix, 'unresolved', 'overlay', gap, (), None, None
     exp = s.analyze(text)
     matches = [(site, page) for site, page in exp.pages
                if site.block in s.views['effects'] and exp.usable(site)]
     if len(matches) == 1 and len(matches[0][0].targets) == 1:
         site, page = matches[0]
-        return text, site.relation, site.targets[0], (), (), (site, page, ())
-    return text, 'unresolved', 'overlay', gap, (), None
+        return text, site.relation, site.targets[0], (), (), (site, page, ()), exp
+    return text, 'unresolved', 'overlay', gap, (), None, exp
 
 
 class Reader:
@@ -235,6 +256,8 @@ class Reader:
         self._patterns = align(seed)
         graph.register('effects', memory.project)
         graph.register('descriptions', memory.descriptions)
+        graph.register('clauses', memory.clauses)
+        graph.register('references', memory.references)
         self._graph = graph
 
     def snapshot(self):
@@ -275,7 +298,8 @@ class Reader:
     def forecast(self, prefix, relation, key, hide_teaching_episodes=True):
         # The transferred factor index is the only path, even in diagnostic mode.
         s = self.snapshot()
-        return _result(s, prefix, relation, key, (), (), s.find(prefix, relation, key))
+        exp = s.analyze(prefix)
+        return _result(s, prefix, relation, key, (), (), s.find(prefix, relation, key, exp), exp)
 
     def ask(self, text):
         s = self.snapshot()

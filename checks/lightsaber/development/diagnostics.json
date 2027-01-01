@@ -192,40 +192,40 @@
   ],
   "functions": {
     "Reading._description": {
-      "first": 83,
-      "last": 116,
+      "first": 92,
+      "last": 115,
       "module": "cemm_lightsaber.facade",
-      "sha256": "54c27b878f7b0d42e2cc280c5ebd3cef5e60c68982df82dd6be842d9a186fdf0"
+      "sha256": "64cf53cff41646705247a89dbd9c26011f01e5386588c068492b600ad78c5a02"
     },
     "Reading.solve": {
-      "first": 118,
+      "first": 117,
       "last": 134,
       "module": "cemm_lightsaber.facade",
-      "sha256": "af65b00f8248c8e82ac8d1073f489cfd244e1933ffc0d20774e8b31ee429517c"
+      "sha256": "9f0a20fb7b05a03b67d953aca997eb1f6de76515b4131ca0960ca3c25f8c77a0"
     },
     "_parallel": {
-      "first": 238,
-      "last": 257,
+      "first": 246,
+      "last": 296,
       "module": "cemm_lightsaber.learning",
-      "sha256": "34af80bc4f446a542bef8657bf601d8c81594dbdfbdae7397bb3f0ed973815b8"
+      "sha256": "a7c9847921fbb2326b0db6b647592b7e3c880aa378d8c44905f770bdf8b869a9"
     },
     "_question": {
-      "first": 192,
-      "last": 216,
+      "first": 213,
+      "last": 237,
       "module": "cemm_lightsaber.facade",
-      "sha256": "0f8ba5dd1887ba8439f8d9928377e43942b2dc2b473302e374440cbc670b268a"
+      "sha256": "d33e62ac93c4af0018aef8b679fba18dc237c87fbc6d2f47ebb5eb3c6e85d838"
     },
     "instantiate": {
-      "first": 206,
-      "last": 262,
+      "first": 327,
+      "last": 390,
       "module": "cemm_lightsaber.engine",
-      "sha256": "b26dcbe7d3f4a7e6eb7b0ba1998a92ab1d02912c2f9538da572961ce6ffde5e2"
+      "sha256": "6aed0e746ae1d4dc32f24bd4a61221e362d6180bf85acc42a7502820fb3789f6"
     },
     "read": {
-      "first": 162,
-      "last": 204,
+      "first": 233,
+      "last": 325,
       "module": "cemm_lightsaber.engine",
-      "sha256": "48da29ae753e3faae1f3be40e56fc25b92f29b624ec6fc1ed126edee2be6aaf5"
+      "sha256": "eef7733aa232df4a34fdd6e39a1ec9ec84e92c24068f525850247c3e3c1cd016"
     }
   },
   "original_exposure": [
@@ -559,7 +559,24 @@
       "text": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Tola passed it over to Sam.\nWho carried the fruit?"
     },
     {
-      "aligned": [],
+      "aligned": [
+        [
+          {
+            "document": "overlay",
+            "end": 19,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "r1",
+          "fruit",
+          "Kofi"
+        ]
+      ],
       "alternatives": [
         [
           1,
@@ -575,20 +592,6 @@
       "answer": null,
       "estimate": "Kofi",
       "fragments": [
-        {
-          "address": {
-            "document": "overlay",
-            "end": 19,
-            "path": [
-              "0"
-            ],
-            "revision": 1,
-            "scope": "local",
-            "start": 0,
-            "unit": 0
-          },
-          "spans": []
-        },
         {
           "address": {
             "document": "overlay",
@@ -638,20 +641,9 @@
       "text": "Kofi owns the fruit. Tola handed it to Sam.\nWho owns the fruit?"
     },
     {
-      "aligned": [],
-      "alternatives": [
+      "aligned": [
         [
-          1,
-          "Kofi",
-          1.0,
-          []
-        ]
-      ],
-      "answer": "Kofi",
-      "estimate": "Kofi",
-      "fragments": [
-        {
-          "address": {
+          {
             "document": "overlay",
             "end": 19,
             "path": [
@@ -662,9 +654,22 @@
             "start": 0,
             "unit": 0
           },
-          "spans": []
-        }
+          "r1",
+          "fruit",
+          "Kofi"
+        ]
       ],
+      "alternatives": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "Kofi",
+      "estimate": "Kofi",
+      "fragments": [],
       "key": "fruit",
       "missing": [],
       "revision": 4,

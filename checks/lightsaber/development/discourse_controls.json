@@ -1,0 +1,60 @@
+{
+  "later": "Kofi owns the fruit. Tola handed it to Sam. June owns the fruit. Who owns the fruit?",
+  "prior_conflict": "Kofi owns the fruit. the fruit belonged to June. Tola handed it to Sam. Who owns the fruit?",
+  "embedding_absent": "Rina noticed the basket. Dara carried the basket. the basket belonged to Musa. It belonged to Musa. Dara passed the basket over to Rina. Rina carried the basket.",
+  "unseen_effect": "Zuri owns the scarf. the scarf belonged to Zuri. It belonged to Zuri. Efe carried the scarf. Vin noticed the scarf. Efe handed the scarf to Vin.",
+  "reference_absent": "Rina noticed the basket that Dara was carrying. Dara carried the basket. the basket belonged to Musa. Dara passed the basket over to Rina. Rina carried the basket.",
+  "attested": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. the fruit belonged to whom?",
+  "reversed_syntax": {
+    "seed": [
+      [
+        "q1 v1 q2",
+        [
+          "a",
+          "q1",
+          "q2"
+        ]
+      ],
+      [
+        "q2 v2 q1",
+        [
+          "b",
+          "q1",
+          "q2"
+        ]
+      ]
+    ],
+    "documents": [
+      "h0 u7 y2 x3 t0 v1 z0. y2 v2 t0. y2 v2 xx.",
+      "d5 v2 t3. d5 v2 xx."
+    ],
+    "question": "h0 u7 y9 x3 t6 v1 z9. zz v2 t6?",
+    "answer": "y9"
+  },
+  "participant": {
+    "seed": [
+      [
+        "q1 v1 q2",
+        [
+          "a",
+          "q1",
+          "q2"
+        ]
+      ],
+      [
+        "q2 v2 q1",
+        [
+          "b",
+          "q1",
+          "q2"
+        ]
+      ]
+    ],
+    "documents": [
+      "y2 v2 t0. xx v2 t0.",
+      "d5 v2 t3. xx v2 t3."
+    ],
+    "question": "t6 v1 y9. xx v2 t6. zz v2 t6?",
+    "answer": "y9"
+  }
+}

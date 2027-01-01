@@ -25,12 +25,31 @@ def project(snapshot):
     return index
 
 
-def descriptions(snapshot):
-    """Index reversible alignments. The keys contain role slots, never local names."""
+def _constructions(snapshot, context):
     result = {}
     for edge in snapshot.supports:
-        if isinstance(edge, Edge) and edge.frame.context == 'description':
+        if isinstance(edge, Edge) and edge.frame.context == context:
             pattern, = edge.value
             relation, = edge.path
             result.setdefault((pattern, relation), []).append(edge)
     return result
+
+
+def descriptions(snapshot):
+    """Index reversible alignments. The keys contain role slots, never local names."""
+    return _constructions(snapshot, 'description')
+
+
+def clauses(snapshot):
+    return _constructions(snapshot, 'embedding')
+
+
+def references(snapshot):
+    """Variation licenses rebinding. Copies of a single pairing cannot show it."""
+    groups = {}
+    for edge in snapshot.supports:
+        if isinstance(edge, Edge) and edge.frame.context == 'substitution':
+            role, form, _, _ = edge.value
+            groups.setdefault((role, form), []).append(edge)
+    return {key: edges for key, edges in groups.items()
+            if len({e.value[2] for e in edges}) > 1 and len({e.value[3] for e in edges}) > 1}

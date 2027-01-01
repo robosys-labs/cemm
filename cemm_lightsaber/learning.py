@@ -235,26 +235,65 @@ def resume(graph, noise, root=None):
     return True
 
 
+def _alignment(surface, fact):
+    _, relation, key, value = fact
+    if key != value:
+        rows = align(((surface, (relation, key, value)),))
+        if len(rows) == 1 and any(type(x) is str for x in rows[0][0]):
+            return rows[0]
+
+
 def _parallel(tx, episode, root, text):
-    """Abstract a novel description using a separately aligned fact in this exposure."""
-    if len(episode.facts) != 1 or len(episode.groups) != 1:
-        return
-    anchor, relation, key, value = episode.facts[0]
-    fragment, pages = episode.groups[0]
-    a = fragment.address
-    if key == value or any(x != a for x,_ in episode.pending):
-        return
-    patterns = align(((text[a.start:a.end], (relation,key,value)),))
-    if len(patterns) != 1:
-        return
-    (pattern, _), = patterns
-    if not any(isinstance(x, str) for x in pattern):
-        return
-    # Both clauses belong to one witness. They cannot create two family votes.
-    premise = tx.derive(_id(root, 'alignment', a.path), requires=(root,),
-                        payload=(anchor.path,anchor.start,anchor.end,relation,key,value))
-    tx.assert_edge(owner=owner_of(pattern), path=(relation,), value=(pattern,), address=a,
-                   context='description', requires=(premise,))
+    """Induce slot mappings from adjacent descriptions in this source.
+
+    Only literal input alignments are premises. No projected value or inferred
+    antecedent is fed back as a training label.
+    """
+    facts = {int(f[0].path[-1]): f for f in episode.facts}
+
+    def record(context, address, anchor, rule):
+        pattern, relation = rule
+        a, r, k, v = anchor
+        identity = _id(root, context, (address.path, a.path, rule))
+        premise = tx.derive(identity, requires=(root,), payload=(a.path, a.start, a.end, r, k, v))
+        tx.assert_edge(owner=owner_of(pattern), path=(relation,), value=(pattern,),
+                       address=address, context=context, requires=(premise,))
+
+    for fragment, pages in episode.groups:
+        a = fragment.address
+        i = int(a.path[-1])
+        # A following outcome cannot serve as a paraphrase of its own event.
+        if any(site.relation == r and k in site.targets and addr.start >= a.end
+               for site, _ in pages for addr, r, k, _ in episode.observed):
+            continue
+        pairs = [(f, rule) for j in (i-1, i+1) if (f := facts.get(j))
+                 and all(term == f[role+2] for _, role, term in fragment.spans)
+                 and (rule := _alignment(text[a.start:a.end], f))]
+        if len(pairs) == 1:
+            record('description', a, *pairs[0])
+
+    for i, fact in facts.items():
+        if i-1 not in facts:
+            continue
+        previous = facts[i-1]
+        a, r, *terms = fact
+        if r == previous[1]:
+            changed = [j for j,t in enumerate(terms) if t != previous[2+j]]
+            if len(changed) == 1:
+                j, = changed
+                form = terms[j].casefold()
+                prior = previous[0]
+                premise = tx.derive(_id(root, 'substitution', a.path), requires=(root,),
+                                    payload=(prior.path, prior.start, prior.end, *previous[1:]))
+                tx.assert_edge(owner=owner_of((j, form)), path=(r,), address=a,
+                               context='substitution', requires=(premise,),
+                               value=(j, form, previous[2+j], terms[1-j]))
+        # An operand may itself express a grounded relation. Abstract only
+        # the embedded operand, independent of its enclosing construction.
+        for outer, inner in ((previous, fact), (fact, previous)):
+            rules = {_alignment(term, inner) for term in outer[2:]} - {None}
+            if len(rules) == 1:
+                record('embedding', outer[0], inner, rules.pop())
 
 
 def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, text):

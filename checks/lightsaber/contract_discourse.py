@@ -12,6 +12,7 @@ from cemm_lightsaber.validation import validate
 ROOT = Path(__file__).parent
 SCENE = json.loads((ROOT / 'additional.json').read_text())
 D = json.loads((ROOT / 'development' / 'discourse.json').read_text())
+D.update(json.loads((ROOT / 'development' / 'discourse_controls.json').read_text()))
 LEFT, RIGHT = D['documents']
 A, B = SCENE['ordinary']
 CHANGED = RIGHT.rsplit('. ', 1)[0] + '. ' + D['changed']
@@ -147,3 +148,35 @@ class Discourse(unittest.TestCase):
             for text, answer in ((A,D['first_answer']),(B,D['owner_answer']),
                                  (D['prior'],D['prior_answer'])):
                 self.assertEqual(r.ask(opaque(text)).best, opaque(answer))
+
+    def test_different_word_order_and_participant_reference(self):
+        for key in ('reversed_syntax','participant'):
+            d = D[key]
+            p = read_both(**{k:d[k] for k in ('documents','seed')}).ask(d['question'])
+            self.assertEqual(p.best, d['answer'])
+            self.assertFalse(p.validation.open_dependencies)
+
+    def test_remove_one_premise_at_a_time(self):
+        for docs,probe in (((D['embedding_absent'], RIGHT), A),
+                           ((D['reference_absent'], RIGHT), A),
+                           ((LEFT,D['unseen_effect']), B)):
+            with self.subTest(documents=docs):
+                self.assertIsNone(read_both(documents=docs).ask(probe).best)
+
+    def test_conflicting_state_does_not_get_overwritten_silently(self):
+        r = read_both()
+        self.assertIsNone(r.ask(D['prior_conflict']).best)
+        later = r.ask(D['later'])
+        self.assertEqual(later.best, D['other_answer'])
+        self.assertEqual(r.ask(D['attested']).best, D['owner_answer'])
+
+    def test_reconstruction_is_a_validation_obligation(self):
+        r = read_both()
+        p = r.ask(A)
+        facts, links, site = p.validation.reconstruction
+        self.assertEqual(site.targets, (D['object_answer'],))
+        self.assertEqual(site.before, (D['prior_answer'],))
+        self.assertEqual(site.arguments, (D['prior_answer'],D['first_answer']))
+        forged = replace(p.solution, reconstruction=(facts, links[:1], site))
+        with self.assertRaises(ValueError):
+            validate(r.snapshot(), p.request, forged, p.binding)

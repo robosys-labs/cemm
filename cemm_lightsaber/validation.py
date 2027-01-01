@@ -21,6 +21,7 @@ class NativeSolution:
     bindings: tuple
     inference: object
     conflicts: tuple = ()
+    reconstruction: tuple = ()
 
     def best_binding(self):
         return self.bindings[0] if self.bindings else None
@@ -43,6 +44,7 @@ class Validation:
     proposal_coverage: tuple
     replay_trace: tuple
     work: int
+    reconstruction: tuple = ()
 
 
 def _pin(s, req):
@@ -117,4 +119,4 @@ def validate(snapshot, request, solution, binding):
                       roots, _roots(snapshot, opposed), missing, (),
                       tuple((c.variables, c.state, c.residual_upper) for c in components),
                       tuple(c.coverage for c in components), trace,
-                      sum(c.explored for c in components))
+                      sum(c.explored for c in components), solution.reconstruction)
