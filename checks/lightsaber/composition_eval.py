@@ -137,8 +137,8 @@ if __name__ == '__main__':
         previous = json.loads((PANEL/'result.json').read_text())
         current = json.loads(output)
         assert previous['fresh'] == current['fresh'] and previous['items'] == current['items']
-        assert json.loads((HERE/'discovery'/'replay.json').read_text()) == current
-        assert json.loads((HERE/'discovery'/'cold.json').read_text()) == json.loads(
+        assert json.loads((HERE/'partial'/'replay.json').read_text()) == current
+        assert json.loads((HERE/'partial'/'cold.json').read_text()) == json.loads(
             json.dumps(evaluate(cold=True)))
         assert json.loads((PANEL/'confirmation_result.json').read_text()) == json.loads(json.dumps(evaluate(True)))
         print('Verified held-out prose scores and all item outcomes.')
