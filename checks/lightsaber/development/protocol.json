@@ -1,0 +1,110 @@
+{
+  "track": "developer-authored, unblinded, no holdout credit",
+  "baseline": "ecdf9d9f64a9e38de021708f9400fe2f62673985",
+  "inputs": "728f8df8a6b9912a7c3c8c80b06a6cd3e0ba06efd851764c377d0b0d1d1d9c99",
+  "scorer": "c2c9e46f408590c3f015a9c2910d3386d8f9091fe152b895a941f3be0f59b14d",
+  "word_counts": {
+    "archive": [
+      27,
+      31,
+      31
+    ],
+    "orbit": [
+      31,
+      29,
+      29
+    ],
+    "relay": [
+      24,
+      24,
+      24
+    ],
+    "canvas": [
+      29,
+      27,
+      27
+    ],
+    "rail": [
+      29,
+      29,
+      29
+    ],
+    "choir": [
+      27,
+      31,
+      31
+    ],
+    "workshop": [
+      27,
+      27,
+      27
+    ],
+    "expedition": [
+      29,
+      33,
+      33
+    ],
+    "parcel": [
+      28,
+      26,
+      26
+    ],
+    "league": [
+      30,
+      26,
+      26
+    ],
+    "contract": [
+      36,
+      36,
+      36
+    ],
+    "broadcast": [
+      27,
+      31,
+      31
+    ]
+  },
+  "budget": 64,
+  "noise": 0,
+  "prior": "uniform",
+  "arms": [
+    "frozen1",
+    "shuffled1",
+    "true1",
+    "frozen2",
+    "shuffled2",
+    "true2",
+    "ambiguous"
+  ],
+  "comparisons": [
+    [
+      0,
+      "true1",
+      "frozen1"
+    ],
+    [
+      0,
+      "true1",
+      "shuffled1"
+    ],
+    [
+      1,
+      "true2",
+      "true1"
+    ],
+    [
+      1,
+      "true2",
+      "frozen2"
+    ],
+    [
+      1,
+      "true2",
+      "shuffled2"
+    ]
+  ],
+  "minimum_net_wins": 2,
+  "max_foil_errors": 1,
+  "interventions": "Paired outcome swaps with a disjoint object. Seed only for each new run."
+}

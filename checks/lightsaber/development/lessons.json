@@ -1,0 +1,998 @@
+[
+  {
+    "id": "archive",
+    "seed": [
+      [
+        "A consulted X",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "X was requested by B",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "C catalogued X",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "X was filed under D",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "A0in consulted folio. folio was requested by A0or. A0et catalogued folio. folio was filed under A0al. A0in redirected folio to A0or. A0or catalogued folio. A0in catalogued Spare0.",
+      "A1in consulted map. map was requested by A1or. A1et catalogued map. map was filed under A1al. A1in redirected map to A1or. map was filed under A1al. Spare0 was filed under A1in."
+    ],
+    "shuffled": [
+      "A0in consulted folio. folio was requested by A0or. A0et catalogued folio. folio was filed under A0al. A0in redirected folio to A0or. A0in catalogued folio. A0or catalogued Spare0.",
+      "A1in consulted map. map was requested by A1or. A1et catalogued map. map was filed under A1al. A1in redirected map to A1or. map was filed under A1in. Spare0 was filed under A1al."
+    ],
+    "ambiguous": "A1in consulted map. map was requested by A1or. A1et catalogued map. map was filed under A1in. A1in redirected map to A1or. map was filed under A1in. Spare0 was filed under A1or.",
+    "questions": [
+      "A2in consulted record. record was requested by A2or. A2et catalogued record. record was filed under A2al. A2in redirected record to A2or. Who catalogued record?",
+      "A2in consulted record. record was requested by A2or. A2et catalogued record. record was filed under A2al. A2in redirected record to A2or. record was filed under whom?"
+    ],
+    "absent": "A2in consulted record. record was requested by A2or. A2et catalogued record. record was filed under A2al. A2in redirected record to A2or. Who catalogued Other0?",
+    "annotation": {
+      "key": "record",
+      "answers": [
+        "A2or",
+        "A2al"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "A2in",
+        "A2or"
+      ],
+      "prior": [
+        "A2et",
+        "A2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "A2in redirected record to A2or",
+      "targets": [
+        "folio",
+        "map"
+      ],
+      "observed": [
+        "A0or",
+        "A1al"
+      ]
+    }
+  },
+  {
+    "id": "orbit",
+    "seed": [
+      [
+        "X was spotted at A",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "B tracked X",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "X reported to C",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "D steered X",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "B0or tracked Vega. Vega reported to B0et. B0al steered Vega. Vega was spotted at B0in. From B0or the signal for Vega reached B0in. Vega reported to B0in. Spare1 reported to B0or.",
+      "B1or tracked Mira. Mira reported to B1et. B1al steered Mira. Mira was spotted at B1in. From B1or the signal for Mira reached B1in. B1or steered Mira. B1in steered Spare1."
+    ],
+    "shuffled": [
+      "B0or tracked Vega. Vega reported to B0et. B0al steered Vega. Vega was spotted at B0in. From B0or the signal for Vega reached B0in. Vega reported to B0or. Spare1 reported to B0in.",
+      "B1or tracked Mira. Mira reported to B1et. B1al steered Mira. Mira was spotted at B1in. From B1or the signal for Mira reached B1in. B1in steered Mira. B1or steered Spare1."
+    ],
+    "ambiguous": "B1or tracked Mira. Mira reported to B1et. B1or steered Mira. Mira was spotted at B1in. From B1or the signal for Mira reached B1in. B1or steered Mira. B1in steered Spare1.",
+    "questions": [
+      "B2or tracked Luna. Luna reported to B2et. B2al steered Luna. Luna was spotted at B2in. From B2or the signal for Luna reached B2in. Luna reported to whom?",
+      "B2or tracked Luna. Luna reported to B2et. B2al steered Luna. Luna was spotted at B2in. From B2or the signal for Luna reached B2in. Who steered Luna?"
+    ],
+    "absent": "B2or tracked Luna. Luna reported to B2et. B2al steered Luna. Luna was spotted at B2in. From B2or the signal for Luna reached B2in. Who steered Other1?",
+    "annotation": {
+      "key": "Luna",
+      "answers": [
+        "B2in",
+        "B2or"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "B2in",
+        "B2or"
+      ],
+      "prior": [
+        "B2et",
+        "B2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "From B2or the signal for Luna reached B2in",
+      "targets": [
+        "Vega",
+        "Mira"
+      ],
+      "observed": [
+        "B0in",
+        "B1or"
+      ]
+    }
+  },
+  {
+    "id": "relay",
+    "seed": [
+      [
+        "A raced for X",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "B entered X",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "C led X",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "D anchored X",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "C0et led Oak. C0al anchored Oak. C0in raced for Oak. C0or entered Oak. C0or tagged C0in during Oak. C0or led Oak. C0in led Spare2.",
+      "C1et led Pine. C1al anchored Pine. C1in raced for Pine. C1or entered Pine. C1or tagged C1in during Pine. C1in anchored Pine. C1or anchored Spare2."
+    ],
+    "shuffled": [
+      "C0et led Oak. C0al anchored Oak. C0in raced for Oak. C0or entered Oak. C0or tagged C0in during Oak. C0in led Oak. C0or led Spare2.",
+      "C1et led Pine. C1al anchored Pine. C1in raced for Pine. C1or entered Pine. C1or tagged C1in during Pine. C1or anchored Pine. C1in anchored Spare2."
+    ],
+    "ambiguous": "C1et led Pine. C1in anchored Pine. C1in raced for Pine. C1or entered Pine. C1or tagged C1in during Pine. C1in anchored Pine. C1or anchored Spare2.",
+    "questions": [
+      "C2et led Elm. C2al anchored Elm. C2in raced for Elm. C2or entered Elm. C2or tagged C2in during Elm. Who led Elm?",
+      "C2et led Elm. C2al anchored Elm. C2in raced for Elm. C2or entered Elm. C2or tagged C2in during Elm. Who anchored Elm?"
+    ],
+    "absent": "C2et led Elm. C2al anchored Elm. C2in raced for Elm. C2or entered Elm. C2or tagged C2in during Elm. Who led Other2?",
+    "annotation": {
+      "key": "Elm",
+      "answers": [
+        "C2or",
+        "C2in"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "C2in",
+        "C2or"
+      ],
+      "prior": [
+        "C2et",
+        "C2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "C2or tagged C2in during Elm",
+      "targets": [
+        "Oak",
+        "Pine"
+      ],
+      "observed": [
+        "C0or",
+        "C1in"
+      ]
+    }
+  },
+  {
+    "id": "canvas",
+    "seed": [
+      [
+        "A framed X",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "X inspired B",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "X hung at C",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "D insured X",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "D0al insured Dune. D0in framed Dune. Dune inspired D0or. Dune hung at D0et. Dune travelled with D0in as far as D0or. Dune hung at D0or. Spare3 hung at D0in.",
+      "D1al insured Rain. D1in framed Rain. Rain inspired D1or. Rain hung at D1et. Rain travelled with D1in as far as D1or. D1al insured Rain. D1in insured Spare3."
+    ],
+    "shuffled": [
+      "D0al insured Dune. D0in framed Dune. Dune inspired D0or. Dune hung at D0et. Dune travelled with D0in as far as D0or. Dune hung at D0in. Spare3 hung at D0or.",
+      "D1al insured Rain. D1in framed Rain. Rain inspired D1or. Rain hung at D1et. Rain travelled with D1in as far as D1or. D1in insured Rain. D1al insured Spare3."
+    ],
+    "ambiguous": "D1in insured Rain. D1in framed Rain. Rain inspired D1or. Rain hung at D1et. Rain travelled with D1in as far as D1or. D1in insured Rain. D1or insured Spare3.",
+    "questions": [
+      "D2al insured Moon. D2in framed Moon. Moon inspired D2or. Moon hung at D2et. Moon travelled with D2in as far as D2or. Moon hung at what?",
+      "D2al insured Moon. D2in framed Moon. Moon inspired D2or. Moon hung at D2et. Moon travelled with D2in as far as D2or. Who insured Moon?"
+    ],
+    "absent": "D2al insured Moon. D2in framed Moon. Moon inspired D2or. Moon hung at D2et. Moon travelled with D2in as far as D2or. Who insured Other3?",
+    "annotation": {
+      "key": "Moon",
+      "answers": [
+        "D2or",
+        "D2al"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "D2in",
+        "D2or"
+      ],
+      "prior": [
+        "D2et",
+        "D2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "Moon travelled with D2in as far as D2or",
+      "targets": [
+        "Dune",
+        "Rain"
+      ],
+      "observed": [
+        "D0or",
+        "D1al"
+      ]
+    }
+  },
+  {
+    "id": "rail",
+    "seed": [
+      [
+        "A borders X",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "B serves X",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "X stops at C",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "X departs from D",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "E0in borders Northstar. E0or serves Northstar. Northstar stops at E0et. Northstar departs from E0al. At E0or they rerouted Northstar via E0in. Northstar stops at E0in. Spare4 stops at E0or.",
+      "E1in borders Zephyr. E1or serves Zephyr. Zephyr stops at E1et. Zephyr departs from E1al. At E1or they rerouted Zephyr via E1in. Zephyr departs from E1or. Spare4 departs from E1in."
+    ],
+    "shuffled": [
+      "E0in borders Northstar. E0or serves Northstar. Northstar stops at E0et. Northstar departs from E0al. At E0or they rerouted Northstar via E0in. Northstar stops at E0or. Spare4 stops at E0in.",
+      "E1in borders Zephyr. E1or serves Zephyr. Zephyr stops at E1et. Zephyr departs from E1al. At E1or they rerouted Zephyr via E1in. Zephyr departs from E1in. Spare4 departs from E1or."
+    ],
+    "ambiguous": "E1in borders Zephyr. E1or serves Zephyr. Zephyr stops at E1et. Zephyr departs from E1or. At E1or they rerouted Zephyr via E1in. Zephyr departs from E1or. Spare4 departs from E1in.",
+    "questions": [
+      "E2in borders Meridian. E2or serves Meridian. Meridian stops at E2et. Meridian departs from E2al. At E2or they rerouted Meridian via E2in. Meridian stops at where?",
+      "E2in borders Meridian. E2or serves Meridian. Meridian stops at E2et. Meridian departs from E2al. At E2or they rerouted Meridian via E2in. Meridian departs from where?"
+    ],
+    "absent": "E2in borders Meridian. E2or serves Meridian. Meridian stops at E2et. Meridian departs from E2al. At E2or they rerouted Meridian via E2in. Other4 stops at where?",
+    "annotation": {
+      "key": "Meridian",
+      "answers": [
+        "E2in",
+        "E2or"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "E2in",
+        "E2or"
+      ],
+      "prior": [
+        "E2et",
+        "E2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "At E2or they rerouted Meridian via E2in",
+      "targets": [
+        "Northstar",
+        "Zephyr"
+      ],
+      "observed": [
+        "E0in",
+        "E1or"
+      ]
+    }
+  },
+  {
+    "id": "choir",
+    "seed": [
+      [
+        "X featured A",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "B rehearsed X",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "C performed X",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "X was arranged by D",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "F0or rehearsed Horizon. F0et performed Horizon. Horizon was arranged by F0al. Horizon featured F0in. F0or stood in for F0in during Horizon. F0or performed Horizon. F0in performed Spare5.",
+      "F1or rehearsed Echo. F1et performed Echo. Echo was arranged by F1al. Echo featured F1in. F1or stood in for F1in during Echo. Echo was arranged by F1al. Spare5 was arranged by F1in."
+    ],
+    "shuffled": [
+      "F0or rehearsed Horizon. F0et performed Horizon. Horizon was arranged by F0al. Horizon featured F0in. F0or stood in for F0in during Horizon. F0in performed Horizon. F0or performed Spare5.",
+      "F1or rehearsed Echo. F1et performed Echo. Echo was arranged by F1al. Echo featured F1in. F1or stood in for F1in during Echo. Echo was arranged by F1in. Spare5 was arranged by F1al."
+    ],
+    "ambiguous": "F1or rehearsed Echo. F1et performed Echo. Echo was arranged by F1in. Echo featured F1in. F1or stood in for F1in during Echo. Echo was arranged by F1in. Spare5 was arranged by F1or.",
+    "questions": [
+      "F2or rehearsed Blue. F2et performed Blue. Blue was arranged by F2al. Blue featured F2in. F2or stood in for F2in during Blue. Who performed Blue?",
+      "F2or rehearsed Blue. F2et performed Blue. Blue was arranged by F2al. Blue featured F2in. F2or stood in for F2in during Blue. Blue was arranged by whom?"
+    ],
+    "absent": "F2or rehearsed Blue. F2et performed Blue. Blue was arranged by F2al. Blue featured F2in. F2or stood in for F2in during Blue. Other5 was arranged by whom?",
+    "annotation": {
+      "key": "Blue",
+      "answers": [
+        "F2or",
+        "F2al"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "F2in",
+        "F2or"
+      ],
+      "prior": [
+        "F2et",
+        "F2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "F2or stood in for F2in during Blue",
+      "targets": [
+        "Horizon",
+        "Echo"
+      ],
+      "observed": [
+        "F0or",
+        "F1al"
+      ]
+    }
+  },
+  {
+    "id": "workshop",
+    "seed": [
+      [
+        "X impressed A",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "B inspected X",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "C tested X",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "D packed X",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "G0et tested Unit7. G0al packed Unit7. Unit7 impressed G0in. G0or inspected Unit7. Unit7 went from G0in into the care of G0or. G0in tested Unit7. G0or tested Spare6.",
+      "G1et tested Unit8. G1al packed Unit8. Unit8 impressed G1in. G1or inspected Unit8. Unit8 went from G1in into the care of G1or. G1or packed Unit8. G1in packed Spare6."
+    ],
+    "shuffled": [
+      "G0et tested Unit7. G0al packed Unit7. Unit7 impressed G0in. G0or inspected Unit7. Unit7 went from G0in into the care of G0or. G0or tested Unit7. G0in tested Spare6.",
+      "G1et tested Unit8. G1al packed Unit8. Unit8 impressed G1in. G1or inspected Unit8. Unit8 went from G1in into the care of G1or. G1in packed Unit8. G1or packed Spare6."
+    ],
+    "ambiguous": "G1et tested Unit8. G1or packed Unit8. Unit8 impressed G1in. G1or inspected Unit8. Unit8 went from G1in into the care of G1or. G1or packed Unit8. G1in packed Spare6.",
+    "questions": [
+      "G2et tested Unit9. G2al packed Unit9. Unit9 impressed G2in. G2or inspected Unit9. Unit9 went from G2in into the care of G2or. Who tested Unit9?",
+      "G2et tested Unit9. G2al packed Unit9. Unit9 impressed G2in. G2or inspected Unit9. Unit9 went from G2in into the care of G2or. Who packed Unit9?"
+    ],
+    "absent": "G2et tested Unit9. G2al packed Unit9. Unit9 impressed G2in. G2or inspected Unit9. Unit9 went from G2in into the care of G2or. Who tested Other6?",
+    "annotation": {
+      "key": "Unit9",
+      "answers": [
+        "G2in",
+        "G2or"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "G2in",
+        "G2or"
+      ],
+      "prior": [
+        "G2et",
+        "G2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "Unit9 went from G2in into the care of G2or",
+      "targets": [
+        "Unit7",
+        "Unit8"
+      ],
+      "observed": [
+        "G0in",
+        "G1or"
+      ]
+    }
+  },
+  {
+    "id": "expedition",
+    "seed": [
+      [
+        "A mapped X",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "B approached X",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "C guided X",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "X was sponsored by D",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "Summit was sponsored by H0al. H0in mapped Summit. H0or approached Summit. H0et guided Summit. For Summit the party chose H0or ahead of H0in. H0or guided Summit. H0in guided Spare7.",
+      "Gorge was sponsored by H1al. H1in mapped Gorge. H1or approached Gorge. H1et guided Gorge. For Gorge the party chose H1or ahead of H1in. Gorge was sponsored by H1in. Spare7 was sponsored by H1or."
+    ],
+    "shuffled": [
+      "Summit was sponsored by H0al. H0in mapped Summit. H0or approached Summit. H0et guided Summit. For Summit the party chose H0or ahead of H0in. H0in guided Summit. H0or guided Spare7.",
+      "Gorge was sponsored by H1al. H1in mapped Gorge. H1or approached Gorge. H1et guided Gorge. For Gorge the party chose H1or ahead of H1in. Gorge was sponsored by H1or. Spare7 was sponsored by H1in."
+    ],
+    "ambiguous": "Gorge was sponsored by H1in. H1in mapped Gorge. H1or approached Gorge. H1et guided Gorge. For Gorge the party chose H1or ahead of H1in. Gorge was sponsored by H1in. Spare7 was sponsored by H1or.",
+    "questions": [
+      "Trail was sponsored by H2al. H2in mapped Trail. H2or approached Trail. H2et guided Trail. For Trail the party chose H2or ahead of H2in. Who guided Trail?",
+      "Trail was sponsored by H2al. H2in mapped Trail. H2or approached Trail. H2et guided Trail. For Trail the party chose H2or ahead of H2in. Trail was sponsored by whom?"
+    ],
+    "absent": "Trail was sponsored by H2al. H2in mapped Trail. H2or approached Trail. H2et guided Trail. For Trail the party chose H2or ahead of H2in. Other7 was sponsored by whom?",
+    "annotation": {
+      "key": "Trail",
+      "answers": [
+        "H2or",
+        "H2in"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "H2in",
+        "H2or"
+      ],
+      "prior": [
+        "H2et",
+        "H2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "For Trail the party chose H2or ahead of H2in",
+      "targets": [
+        "Summit",
+        "Gorge"
+      ],
+      "observed": [
+        "H0or",
+        "H1in"
+      ]
+    }
+  },
+  {
+    "id": "parcel",
+    "seed": [
+      [
+        "X passed A",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "X cleared B",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "X waited at C",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "D dispatched X",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "Kit passed I0in. Kit cleared I0or. Kit waited at I0et. I0al dispatched Kit. Kit looped back through I0or towards I0in. Kit waited at I0in. Spare8 waited at I0or.",
+      "Box passed I1in. Box cleared I1or. Box waited at I1et. I1al dispatched Box. Box looped back through I1or towards I1in. I1al dispatched Box. I1in dispatched Spare8."
+    ],
+    "shuffled": [
+      "Kit passed I0in. Kit cleared I0or. Kit waited at I0et. I0al dispatched Kit. Kit looped back through I0or towards I0in. Kit waited at I0or. Spare8 waited at I0in.",
+      "Box passed I1in. Box cleared I1or. Box waited at I1et. I1al dispatched Box. Box looped back through I1or towards I1in. I1in dispatched Box. I1al dispatched Spare8."
+    ],
+    "ambiguous": "Box passed I1in. Box cleared I1or. Box waited at I1et. I1in dispatched Box. Box looped back through I1or towards I1in. I1in dispatched Box. I1or dispatched Spare8.",
+    "questions": [
+      "Drum passed I2in. Drum cleared I2or. Drum waited at I2et. I2al dispatched Drum. Drum looped back through I2or towards I2in. Drum waited at where?",
+      "Drum passed I2in. Drum cleared I2or. Drum waited at I2et. I2al dispatched Drum. Drum looped back through I2or towards I2in. Who dispatched Drum?"
+    ],
+    "absent": "Drum passed I2in. Drum cleared I2or. Drum waited at I2et. I2al dispatched Drum. Drum looped back through I2or towards I2in. Other8 waited at where?",
+    "annotation": {
+      "key": "Drum",
+      "answers": [
+        "I2in",
+        "I2al"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "I2in",
+        "I2or"
+      ],
+      "prior": [
+        "I2et",
+        "I2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "Drum looped back through I2or towards I2in",
+      "targets": [
+        "Kit",
+        "Box"
+      ],
+      "observed": [
+        "I0in",
+        "I1al"
+      ]
+    }
+  },
+  {
+    "id": "league",
+    "seed": [
+      [
+        "A played X",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "X included B",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "X was won by C",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "D hosted X",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "Cup included J0or. Cup was won by J0et. J0al hosted Cup. J0in played Cup. J0in edged past J0or in Cup. Cup was won by J0in. Spare9 was won by J0or.",
+      "Series included J1or. Series was won by J1et. J1al hosted Series. J1in played Series. J1in edged past J1or in Series. J1or hosted Series. J1in hosted Spare9."
+    ],
+    "shuffled": [
+      "Cup included J0or. Cup was won by J0et. J0al hosted Cup. J0in played Cup. J0in edged past J0or in Cup. Cup was won by J0or. Spare9 was won by J0in.",
+      "Series included J1or. Series was won by J1et. J1al hosted Series. J1in played Series. J1in edged past J1or in Series. J1in hosted Series. J1or hosted Spare9."
+    ],
+    "ambiguous": "Series included J1or. Series was won by J1et. J1or hosted Series. J1in played Series. J1in edged past J1or in Series. J1or hosted Series. J1in hosted Spare9.",
+    "questions": [
+      "Open included J2or. Open was won by J2et. J2al hosted Open. J2in played Open. J2in edged past J2or in Open. Open was won by whom?",
+      "Open included J2or. Open was won by J2et. J2al hosted Open. J2in played Open. J2in edged past J2or in Open. Who hosted Open?"
+    ],
+    "absent": "Open included J2or. Open was won by J2et. J2al hosted Open. J2in played Open. J2in edged past J2or in Open. Who hosted Other9?",
+    "annotation": {
+      "key": "Open",
+      "answers": [
+        "J2in",
+        "J2or"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "J2in",
+        "J2or"
+      ],
+      "prior": [
+        "J2et",
+        "J2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "J2in edged past J2or in Open",
+      "targets": [
+        "Cup",
+        "Series"
+      ],
+      "observed": [
+        "J0in",
+        "J1or"
+      ]
+    }
+  },
+  {
+    "id": "contract",
+    "seed": [
+      [
+        "A reviewed X",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "B discussed X",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "X was signed by C",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "X was witnessed by D",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "Lease was signed by K0et. Lease was witnessed by K0al. K0in reviewed Lease. K0or discussed Lease. Before K0or the agreement Lease gained the mark of K0in. Lease was signed by K0in. Spare10 was signed by K0or.",
+      "Bond was signed by K1et. Bond was witnessed by K1al. K1in reviewed Bond. K1or discussed Bond. Before K1or the agreement Bond gained the mark of K1in. Bond was witnessed by K1al. Spare10 was witnessed by K1in."
+    ],
+    "shuffled": [
+      "Lease was signed by K0et. Lease was witnessed by K0al. K0in reviewed Lease. K0or discussed Lease. Before K0or the agreement Lease gained the mark of K0in. Lease was signed by K0or. Spare10 was signed by K0in.",
+      "Bond was signed by K1et. Bond was witnessed by K1al. K1in reviewed Bond. K1or discussed Bond. Before K1or the agreement Bond gained the mark of K1in. Bond was witnessed by K1in. Spare10 was witnessed by K1al."
+    ],
+    "ambiguous": "Bond was signed by K1et. Bond was witnessed by K1in. K1in reviewed Bond. K1or discussed Bond. Before K1or the agreement Bond gained the mark of K1in. Bond was witnessed by K1in. Spare10 was witnessed by K1or.",
+    "questions": [
+      "Treaty was signed by K2et. Treaty was witnessed by K2al. K2in reviewed Treaty. K2or discussed Treaty. Before K2or the agreement Treaty gained the mark of K2in. Treaty was signed by whom?",
+      "Treaty was signed by K2et. Treaty was witnessed by K2al. K2in reviewed Treaty. K2or discussed Treaty. Before K2or the agreement Treaty gained the mark of K2in. Treaty was witnessed by whom?"
+    ],
+    "absent": "Treaty was signed by K2et. Treaty was witnessed by K2al. K2in reviewed Treaty. K2or discussed Treaty. Before K2or the agreement Treaty gained the mark of K2in. Other10 was signed by whom?",
+    "annotation": {
+      "key": "Treaty",
+      "answers": [
+        "K2in",
+        "K2al"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "K2in",
+        "K2or"
+      ],
+      "prior": [
+        "K2et",
+        "K2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "Before K2or the agreement Treaty gained the mark of K2in",
+      "targets": [
+        "Lease",
+        "Bond"
+      ],
+      "observed": [
+        "K0in",
+        "K1al"
+      ]
+    }
+  },
+  {
+    "id": "broadcast",
+    "seed": [
+      [
+        "A relayed X",
+        [
+          "0",
+          "X",
+          "A"
+        ]
+      ],
+      [
+        "B aired X",
+        [
+          "1",
+          "X",
+          "B"
+        ]
+      ],
+      [
+        "C narrated X",
+        [
+          "2",
+          "X",
+          "C"
+        ]
+      ],
+      [
+        "X was produced by D",
+        [
+          "3",
+          "X",
+          "D"
+        ]
+      ]
+    ],
+    "documents": [
+      "Delta was produced by L0al. L0in relayed Delta. L0or aired Delta. L0et narrated Delta. Between L0in and L0or they split Delta. L0or narrated Delta. L0in narrated Spare11.",
+      "Night was produced by L1al. L1in relayed Night. L1or aired Night. L1et narrated Night. Between L1in and L1or they split Night. Night was produced by L1in. Spare11 was produced by L1or."
+    ],
+    "shuffled": [
+      "Delta was produced by L0al. L0in relayed Delta. L0or aired Delta. L0et narrated Delta. Between L0in and L0or they split Delta. L0in narrated Delta. L0or narrated Spare11.",
+      "Night was produced by L1al. L1in relayed Night. L1or aired Night. L1et narrated Night. Between L1in and L1or they split Night. Night was produced by L1or. Spare11 was produced by L1in."
+    ],
+    "ambiguous": "Night was produced by L1in. L1in relayed Night. L1or aired Night. L1et narrated Night. Between L1in and L1or they split Night. Night was produced by L1in. Spare11 was produced by L1or.",
+    "questions": [
+      "Dawn was produced by L2al. L2in relayed Dawn. L2or aired Dawn. L2et narrated Dawn. Between L2in and L2or they split Dawn. Who narrated Dawn?",
+      "Dawn was produced by L2al. L2in relayed Dawn. L2or aired Dawn. L2et narrated Dawn. Between L2in and L2or they split Dawn. Dawn was produced by whom?"
+    ],
+    "absent": "Dawn was produced by L2al. L2in relayed Dawn. L2or aired Dawn. L2et narrated Dawn. Between L2in and L2or they split Dawn. Other11 was produced by whom?",
+    "annotation": {
+      "key": "Dawn",
+      "answers": [
+        "L2or",
+        "L2in"
+      ],
+      "paths": [
+        "2",
+        "3"
+      ],
+      "participants": [
+        "L2in",
+        "L2or"
+      ],
+      "prior": [
+        "L2et",
+        "L2al"
+      ],
+      "source_units": [
+        5,
+        5
+      ],
+      "operation": "Between L2in and L2or they split Dawn",
+      "targets": [
+        "Delta",
+        "Night"
+      ],
+      "observed": [
+        "L0or",
+        "L1in"
+      ]
+    }
+  }
+]
