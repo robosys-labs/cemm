@@ -43,11 +43,13 @@
       "answer": null,
       "gaps": [
         [
-          "r0"
+          "identity"
         ]
       ],
       "revision": 3,
-      "roots": [],
+      "roots": [
+        "0"
+      ],
       "text": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Tola passed it over to Sam.\nWho carried the fruit?"
     },
     {

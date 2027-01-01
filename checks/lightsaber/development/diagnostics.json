@@ -1,0 +1,757 @@
+{
+  "after_withdrawal": [
+    {
+      "aligned": [
+        [
+          {
+            "document": "overlay",
+            "end": 44,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "r2",
+          "the fruit that Tola was carrying",
+          "Sam"
+        ],
+        [
+          {
+            "document": "overlay",
+            "end": 65,
+            "path": [
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 46,
+            "unit": 0
+          },
+          "r1",
+          "It",
+          "Kofi"
+        ]
+      ],
+      "alternatives": [
+        [
+          1,
+          "Sam",
+          0.9047619047619048,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Tola",
+          0.047619047619047616,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          3,
+          null,
+          0.047619047619047616,
+          [
+            [
+              "identity"
+            ],
+            [
+              "prior"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "estimate": "Sam",
+      "fragments": [
+        {
+          "address": {
+            "document": "overlay",
+            "end": 93,
+            "path": [
+              "2"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 67,
+            "unit": 0
+          },
+          "spans": [
+            [
+              {
+                "document": "overlay",
+                "end": 93,
+                "path": [
+                  "2"
+                ],
+                "revision": 1,
+                "scope": "local",
+                "start": 90,
+                "unit": 0
+              },
+              1,
+              "Sam"
+            ]
+          ]
+        }
+      ],
+      "key": "the fruit",
+      "missing": [
+        [
+          "identity"
+        ]
+      ],
+      "revision": 5,
+      "role": [
+        "r0"
+      ],
+      "roots": [
+        "0"
+      ],
+      "source_spans": [
+        [
+          [
+            "r0"
+          ],
+          {
+            "document": "0",
+            "end": 113,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 95,
+            "unit": 0
+          }
+        ]
+      ],
+      "text": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Tola passed it over to Sam.\nWho carried the fruit?"
+    },
+    {
+      "aligned": [],
+      "alternatives": [],
+      "answer": null,
+      "estimate": null,
+      "fragments": [
+        {
+          "address": {
+            "document": "overlay",
+            "end": 19,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "spans": []
+        },
+        {
+          "address": {
+            "document": "overlay",
+            "end": 42,
+            "path": [
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 21,
+            "unit": 0
+          },
+          "spans": []
+        }
+      ],
+      "key": "overlay",
+      "missing": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 5,
+      "role": [
+        "unresolved"
+      ],
+      "roots": [],
+      "source_spans": [],
+      "text": "Kofi owns the fruit. Tola handed it to Sam.\nWho owns the fruit?"
+    }
+  ],
+  "functions": {
+    "Reading._description": {
+      "first": 83,
+      "last": 116,
+      "module": "cemm_lightsaber.facade",
+      "sha256": "54c27b878f7b0d42e2cc280c5ebd3cef5e60c68982df82dd6be842d9a186fdf0"
+    },
+    "Reading.solve": {
+      "first": 118,
+      "last": 134,
+      "module": "cemm_lightsaber.facade",
+      "sha256": "af65b00f8248c8e82ac8d1073f489cfd244e1933ffc0d20774e8b31ee429517c"
+    },
+    "_parallel": {
+      "first": 238,
+      "last": 257,
+      "module": "cemm_lightsaber.learning",
+      "sha256": "34af80bc4f446a542bef8657bf601d8c81594dbdfbdae7397bb3f0ed973815b8"
+    },
+    "_question": {
+      "first": 192,
+      "last": 216,
+      "module": "cemm_lightsaber.facade",
+      "sha256": "0f8ba5dd1887ba8439f8d9928377e43942b2dc2b473302e374440cbc670b268a"
+    },
+    "instantiate": {
+      "first": 206,
+      "last": 262,
+      "module": "cemm_lightsaber.engine",
+      "sha256": "b26dcbe7d3f4a7e6eb7b0ba1998a92ab1d02912c2f9538da572961ce6ffde5e2"
+    },
+    "read": {
+      "first": 162,
+      "last": 204,
+      "module": "cemm_lightsaber.engine",
+      "sha256": "48da29ae753e3faae1f3be40e56fc25b92f29b624ec6fc1ed126edee2be6aaf5"
+    }
+  },
+  "original_exposure": [
+    {
+      "aligned": [
+        [
+          {
+            "document": "overlay",
+            "end": 44,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "r2",
+          "the fruit that Tola was carrying",
+          "Sam"
+        ],
+        [
+          {
+            "document": "overlay",
+            "end": 65,
+            "path": [
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 46,
+            "unit": 0
+          },
+          "r1",
+          "It",
+          "Kofi"
+        ]
+      ],
+      "alternatives": [
+        [
+          1,
+          "Sam",
+          0.9047619047619048,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Tola",
+          0.047619047619047616,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          3,
+          null,
+          0.047619047619047616,
+          [
+            [
+              "identity"
+            ],
+            [
+              "prior"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "estimate": "Sam",
+      "fragments": [
+        {
+          "address": {
+            "document": "overlay",
+            "end": 93,
+            "path": [
+              "2"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 67,
+            "unit": 0
+          },
+          "spans": [
+            [
+              {
+                "document": "overlay",
+                "end": 93,
+                "path": [
+                  "2"
+                ],
+                "revision": 1,
+                "scope": "local",
+                "start": 90,
+                "unit": 0
+              },
+              1,
+              "Sam"
+            ]
+          ]
+        }
+      ],
+      "key": "the fruit",
+      "missing": [
+        [
+          "identity"
+        ]
+      ],
+      "revision": 3,
+      "role": [
+        "r0"
+      ],
+      "roots": [
+        "0"
+      ],
+      "source_spans": [
+        [
+          [
+            "r0"
+          ],
+          {
+            "document": "0",
+            "end": 113,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 95,
+            "unit": 0
+          }
+        ]
+      ],
+      "text": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Tola passed it over to Sam.\nWho carried the fruit?"
+    },
+    {
+      "aligned": [],
+      "alternatives": [],
+      "answer": null,
+      "estimate": null,
+      "fragments": [
+        {
+          "address": {
+            "document": "overlay",
+            "end": 19,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "spans": []
+        },
+        {
+          "address": {
+            "document": "overlay",
+            "end": 42,
+            "path": [
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 21,
+            "unit": 0
+          },
+          "spans": []
+        }
+      ],
+      "key": "overlay",
+      "missing": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "role": [
+        "unresolved"
+      ],
+      "roots": [],
+      "source_spans": [],
+      "text": "Kofi owns the fruit. Tola handed it to Sam.\nWho owns the fruit?"
+    }
+  ],
+  "uncalibrated": true,
+  "with_extra_pair": [
+    {
+      "aligned": [
+        [
+          {
+            "document": "overlay",
+            "end": 44,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "r2",
+          "the fruit that Tola was carrying",
+          "Sam"
+        ],
+        [
+          {
+            "document": "overlay",
+            "end": 65,
+            "path": [
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 46,
+            "unit": 0
+          },
+          "r1",
+          "It",
+          "Kofi"
+        ]
+      ],
+      "alternatives": [
+        [
+          1,
+          "Sam",
+          0.9047619047619048,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Tola",
+          0.047619047619047616,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          3,
+          null,
+          0.047619047619047616,
+          [
+            [
+              "identity"
+            ],
+            [
+              "prior"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "estimate": "Sam",
+      "fragments": [
+        {
+          "address": {
+            "document": "overlay",
+            "end": 93,
+            "path": [
+              "2"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 67,
+            "unit": 0
+          },
+          "spans": [
+            [
+              {
+                "document": "overlay",
+                "end": 93,
+                "path": [
+                  "2"
+                ],
+                "revision": 1,
+                "scope": "local",
+                "start": 90,
+                "unit": 0
+              },
+              1,
+              "Sam"
+            ]
+          ]
+        }
+      ],
+      "key": "the fruit",
+      "missing": [
+        [
+          "identity"
+        ]
+      ],
+      "revision": 4,
+      "role": [
+        "r0"
+      ],
+      "roots": [
+        "0"
+      ],
+      "source_spans": [
+        [
+          [
+            "r0"
+          ],
+          {
+            "document": "0",
+            "end": 113,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 95,
+            "unit": 0
+          }
+        ]
+      ],
+      "text": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Tola passed it over to Sam.\nWho carried the fruit?"
+    },
+    {
+      "aligned": [],
+      "alternatives": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "estimate": "Kofi",
+      "fragments": [
+        {
+          "address": {
+            "document": "overlay",
+            "end": 19,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "spans": []
+        },
+        {
+          "address": {
+            "document": "overlay",
+            "end": 42,
+            "path": [
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 21,
+            "unit": 0
+          },
+          "spans": []
+        }
+      ],
+      "key": "fruit",
+      "missing": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 4,
+      "role": [
+        "r1"
+      ],
+      "roots": [
+        "parallel"
+      ],
+      "source_spans": [
+        [
+          [
+            "r1"
+          ],
+          {
+            "document": "parallel",
+            "end": 18,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          }
+        ]
+      ],
+      "text": "Kofi owns the fruit. Tola handed it to Sam.\nWho owns the fruit?"
+    },
+    {
+      "aligned": [],
+      "alternatives": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "Kofi",
+      "estimate": "Kofi",
+      "fragments": [
+        {
+          "address": {
+            "document": "overlay",
+            "end": 19,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "spans": []
+        }
+      ],
+      "key": "fruit",
+      "missing": [],
+      "revision": 4,
+      "role": [
+        "r1"
+      ],
+      "roots": [
+        "parallel"
+      ],
+      "source_spans": [
+        [
+          [
+            "r1"
+          ],
+          {
+            "document": "parallel",
+            "end": 18,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          }
+        ]
+      ],
+      "text": "Kofi owns the fruit. fruit belonged to whom?"
+    },
+    {
+      "aligned": [
+        [
+          {
+            "document": "overlay",
+            "end": 22,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "r1",
+          "fruit",
+          "Kofi"
+        ]
+      ],
+      "alternatives": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "Kofi",
+      "estimate": "Kofi",
+      "fragments": [],
+      "key": "fruit",
+      "missing": [],
+      "revision": 4,
+      "role": [
+        "r1"
+      ],
+      "roots": [
+        "parallel"
+      ],
+      "source_spans": [
+        [
+          [
+            "r1"
+          ],
+          {
+            "document": "parallel",
+            "end": 18,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          }
+        ]
+      ],
+      "text": "fruit belonged to Kofi. Who owns the fruit?"
+    }
+  ]
+}

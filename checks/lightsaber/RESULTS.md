@@ -1,5 +1,7 @@
 # Lightsaber development results
 
+[Latest paragraph, continuation and transfer results](DEVELOPMENT.md) include the current verification commands. Earlier milestone results follow.
+
 **Plan 1A passed. Native discovery and the first controlled learning cycle work. The independent Plan 1B pilot remains open.** All effects are local projections. No interpretation changes status permanently. No execution interface is enabled.
 
 ## What changed after the first checkpoint

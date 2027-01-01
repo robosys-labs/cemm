@@ -1,5 +1,7 @@
 # Lightsaber development contracts
 
+[Latest paragraph, continuation and transfer results](DEVELOPMENT.md) include the current verification commands. Earlier milestone results follow.
+
 See the [native results, limits and replay instructions](RESULTS.md) and [foundation checkpoint](FOUNDATION.md).
 
 Run these opt-in checks from the checkout root with Python 3.11 or newer.
