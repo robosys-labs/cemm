@@ -1,0 +1,33 @@
+{
+  "documents": [
+    "Rina noticed the basket that Dara was carrying. Dara carried the basket. the basket belonged to Musa. It belonged to Musa. Dara passed the basket over to Rina. Rina carried the basket.",
+    "Zuri owns the scarf. the scarf belonged to Zuri. It belonged to Zuri. Efe carried the scarf. Vin noticed the scarf. Efe handed the scarf to Vin. the scarf belonged to Zuri."
+  ],
+  "changed": "the scarf belonged to Vin.",
+  "prior": "Sam noticed the fruit that Tola was carrying. Who carried the fruit?",
+  "other_frame": "Kofi owns the fruit that Tola was carrying. Who carried the fruit?",
+  "swap": "Rae noticed the red book that Ivo was carrying. It belonged to June. Ivo passed it over to Rae. Who carried the red book?",
+  "fixed": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Tola passed it over to Sam. Tola carried the fruit?",
+  "other_owner": "June owns the red book. Ivo handed it to Rae. Who owns the red book?",
+  "ambiguous": "Kofi owns the fruit. June owns the book. Tola handed it to Sam. Who owns the fruit?",
+  "other_target": "Kofi owns the fruit. June owns the book. Tola handed the book to Sam. Who owns the fruit?",
+  "overlap": "Kofi owns the fruit. June owns the fruit basket. Tola handed it to Sam. Who owns the fruit?",
+  "unseen": "Kofi owns the fruit. Tola touched it near Sam. Who owns the fruit?",
+  "unknown_later": "Kofi owns the fruit. Tola handed it to Sam. Tola touched it near Sam. Who owns the fruit?",
+  "double": "Kofi owns the fruit. Tola handed it to Sam. Sam handed it to June. Who owns the fruit?",
+  "missing": "Tola handed it to Sam. Who owns the fruit?",
+  "between": "Kofi owns the fruit. Tola touched it near Sam. Tola handed it to Sam. Who owns the fruit?",
+  "reverse": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Sam passed it over to Tola. Who carried the fruit?",
+  "object_answer": "the fruit",
+  "owner_answer": "Kofi",
+  "first_answer": "Sam",
+  "prior_answer": "Tola",
+  "other_answer": "June",
+  "swap_answer": "Rae",
+  "alt_clause": "Rina noticed the basket that Dara was carrying. the basket belonged to Dara.",
+  "clause_only": "Rina noticed the basket that Dara was carrying. Dara carried the basket.",
+  "anti": "Rina noticed the basket that Dara was carrying. Tess carried the bag.",
+  "fused": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi.",
+  "malformed": "Sam noticed the fruit that Tola was carrying today. Who carried the fruit?",
+  "no_pronoun": "Kofi owns the fruit. Tola handed the fruit to Sam. Who owns the fruit?"
+}
