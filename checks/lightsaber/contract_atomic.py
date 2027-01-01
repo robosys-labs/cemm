@@ -143,6 +143,27 @@ class Revision(unittest.TestCase):
             self.assertEqual(read(g).active_roots, live)
         self.assertFalse(read(g).binding)
 
+    def test_last_provider_reopens_live_watch_only(self):
+        g = Graph()
+        with g.transaction() as tx:
+            tx.add_term(Term('job', 'goal'), requires=(root(tx, '1'),))
+            tx.watch(('u', 'p'), 'job')
+        initial = g.semantic_snapshot()
+        with g.transaction() as tx:
+            edge(tx, root(tx, '2'))
+            edge(tx, root(tx, '3'))
+        self.assertFalse(g.snapshot().missing)
+        with g.transaction() as tx:
+            tx.retract('2')
+        self.assertFalse(g.snapshot().missing)
+        with g.transaction() as tx:
+            tx.retract('3')
+        self.assertEqual(g.semantic_snapshot(), initial)
+        with g.transaction() as tx:
+            tx.retract('1')
+        self.assertFalse(g.snapshot().missing)
+        self.assertFalse(Graph.replay(g.journal()).snapshot().watches)
+
     def test_correction_is_one_revision(self):
         g = Graph()
         with g.transaction() as tx:

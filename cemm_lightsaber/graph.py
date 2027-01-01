@@ -74,6 +74,7 @@ class Snapshot:
     views: Mapping
     builders: tuple
     pin: object
+    watches: frozenset = frozenset()
 
     def active(self, key):
         return key in self.evidence and key not in self.inactive
@@ -257,17 +258,29 @@ class Transaction:
         self._supports = dict(base.supports)
         self._terms = dict(base.terms)
         self._reverse = defaultdict(frozenset, base.reverse)
-        self._missing = dict(base.missing)
+        self._watches = set(base.watches)
+        self._missing = {sig: tuple(k for k in keys if (sig, k) not in base.watches)
+                         for sig, keys in base.missing.items()}
+        self._missing = {sig: keys for sig, keys in self._missing.items() if keys}
         self._queue = list(base.queue)
         self._events = []
         self._closed = False
 
     def _snapshot(self, line):
         b = self._base
+        # Watched terms and their projections share the same lifetime. Derive pending
+        # reads again even when the last sufficient provider just disappeared.
+        watches = frozenset((sig, k) for sig, k in self._watches if k in self._terms)
+        if watches:
+            providers = {(e.owner,) + e.path for e in self._supports
+                         if isinstance(e, Edge) and not isinstance(e.value, Hole)}
+            for sig, k in sorted(watches):
+                if sig not in providers:
+                    self._missing[sig] = self._missing.get(sig, ()) + (k,)
         return Snapshot(b.revision + 1, b.journal + (line,), proxy(dict(self._evidence)),
                         frozenset(self._dead), proxy(dict(self._supports)), proxy(dict(self._terms)),
                         proxy(dict(self._reverse)), proxy(dict(self._missing)), tuple(self._queue),
-                        _EMPTY, b.builders, object())
+                        _EMPTY, b.builders, object(), watches)
 
     def _roots(self, requires):
         if any(k not in self._evidence or k in self._dead for k in segments(requires)):
@@ -318,6 +331,10 @@ class Transaction:
         edge = Edge(owner, path, value, address, frame, direction)
         self._apply(('support', edge, requires))
         return edge
+
+    def watch(self, signature, key):
+        """Rebuild a persistent term dependency alongside synchronous projections."""
+        self._apply(('watch', segments(signature), name(key)))
 
     def subscribe(self, signature, key):
         self._apply(('subscribe', segments(signature), name(key)))
@@ -402,6 +419,13 @@ class Transaction:
             if key not in self._evidence:
                 raise ValueError("unknown observation")
             self._invalidate(key)
+        elif op == 'watch':
+            signature, key = args
+            if key not in self._terms:
+                raise ValueError("unknown subscriber")
+            if (signature, key) in self._watches:
+                return
+            self._watches.add((signature, key))
         elif op == 'subscribe':
             signature, key = args
             if key in self._missing.get(signature, ()):
@@ -445,4 +469,5 @@ class Transaction:
                 else:
                     del self._supports[child]
                     if isinstance(child, Term):
+                        self._watches = {(sig, t) for sig, t in self._watches if t != child.identity}
                         del self._terms[child.identity]
