@@ -56,6 +56,8 @@ class Program:
         inputs = site.before if self.read else site.arguments
         natural(self.source)
         natural(self.target)
+        if self.read and inputs[self.source] is None:
+            return site.before[:self.target] + (None,) + site.before[self.target + 1:]
         # The native schema evaluates all right-hand sides against the pre-state.
         schema = Schema('projection', ('target', 'source'),
                         effects=(Effect('target', 'write', 'source'),))

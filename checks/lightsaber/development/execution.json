@@ -1,0 +1,9 @@
+{
+  "input_revision": "d91d204ec63af300c1c66b0b43e1c3f757510138",
+  "execution_revision": "1ef6aea6d40bb012ef3e1b4e0e1f53a07bdb5cc8",
+  "tree": "6e85430a55098adc71eb157bdce83ea25a13f379",
+  "protocol_sha256": "b6cc8f9aa58e4f47126abb86f663e7778de63e5273f4d5493f47e5db2aa36f1d",
+  "registry": "Registry(constructors=(('argument', 0), ('reference', 0), ('read', 1), ('write', 2)), version=1, prior='uniform', order='kind,target,source')",
+  "track": "development",
+  "seed": 42
+}

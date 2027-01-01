@@ -202,3 +202,61 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None):
                 on_frontier(pages)
     return Exposure(tuple(groups), tuple(observed), tuple(facts), tuple(pending),
                     frozenset(blocked))
+
+def instantiate(exposure, prefix, relation, key, blocks, budget):
+    """Bind a learned pattern when forward discovery lacks a pre-state.
+
+    Reuse the learned slot order. Only a singleton token or an already grounded
+    phrase can occupy a slot. Unknown intervening material must remain visible.
+    """
+    if (relation, key) in exposure.blocked:
+        return
+    work = 0
+    for fragment, _ in exposure.groups:
+        a = fragment.address
+        tokens = _tokens(prefix[a.start:a.end])
+        prior = {(r, k): v for addr,r,k,v in exposure.facts if addr.end <= a.start}
+        keys = {k for r,k in prior}
+        witnessed = {(role, _tokens(term)) for _,role,term in fragment.spans}
+        for block in blocks:
+            pattern, field, positions, _, count = block
+            if field != relation or count != 1 or pattern.count(0) != 1:
+                continue
+            stack = [(0, 0, (), ())]
+            while stack:
+                i, j, args, refs = stack.pop()
+                if i == len(pattern):
+                    if j != len(tokens) or not refs:
+                        continue
+                    target, = refs
+                    missing = ()
+                    if target != key:
+                        # A repeated but differently addressed mention permits a
+                        # conditional reading only. It cannot merge two identities.
+                        if (not any(t.casefold() == target.casefold() for t in keys)
+                                or not any(any(_spans(_tokens(t), key)) for t in keys)):
+                            continue
+                        missing = (('identity',),)
+                    state = (prior.get((relation, target)),)
+                    site = Site(pattern, relation, args, refs, state, a, positions)
+                    if site.block == block:
+                        yield site, missing
+                    continue
+                if j == len(tokens):
+                    continue
+                part = pattern[i]
+                if type(part) is str:
+                    if part == tokens[j]:
+                        stack.append((i+1, j+1, args, refs))
+                    continue
+                work += 1
+                if work > budget:
+                    yield None
+                    return
+                widths = {1}
+                widths.update(len(t) for role,t in witnessed
+                              if role == part and tokens[j:j+len(t)] == t)
+                for width in sorted(widths):
+                    span = (' '.join(tokens[j:j+width]),)
+                    stack.append((i+1, j+width, args+span if part else args,
+                                  refs if part else refs+span))

@@ -4,9 +4,10 @@ from hashlib import sha256
 
 from . import learning, memory, selfmodel
 from .algebra import Force, Frame, Request
-from .engine import align, observations, read, units
+from .engine import align, observations, read, units, instantiate
 from .graph import Graph
 from .situation import LANGUAGE, Program
+from .solve import Solver
 from .source import Address, name, natural, real
 from .validation import Binding, NativeSolution, validate
 
@@ -33,6 +34,11 @@ class Result:
     families: frozenset
     best: object
 
+    @property
+    def estimate(self):
+        """Best conditional value. Inspect validation for unbound premises."""
+        return learning._winner({b.value: b.weight for b in self.solution.bindings})
+
     def score(self, value):
         return sum(b.weight for b in self.solution.bindings if b.value == value)
 
@@ -54,7 +60,60 @@ class Reading:
         exp = self.analyze(prefix)
         matches = [(s,p) for s,p in exp.pages if s.relation == relation
                    and key in s.targets and exp.usable(s)]
-        return matches[0] if len(matches) == 1 else None
+        if len(matches) > 1:
+            return None
+        if matches and matches[0][0].block in self.views['effects']:
+            return *matches[0], ()
+        candidates = list(instantiate(exp, prefix, relation, key, self.views['effects'], self.budget))
+        if len(candidates) == 1 and candidates[0] is not None:
+            site, missing = candidates[0]
+            return site, None, missing
+        return (*matches[0], ()) if matches and not candidates else None
+
+    def frames(self, tokens):
+        # Keep alternative attachments separate. A learned alignment can support
+        # either the statement or the question, but cannot supply its own outcome.
+        for rule in self.patterns:
+            for fact in observations((rule,), tokens):
+                yield fact, ()
+        for rule, support in self.views['descriptions'].items():
+            for fact in observations((rule,), tokens):
+                yield fact, support
+
+    def _description(self, q):
+        if not q.question or not self.views['descriptions'] or q.missing:
+            return None
+        spans = tuple(units(q.question))
+        if not spans or not spans[-1][2]:
+            return None
+        start,end,_ = spans[-1]
+        question = tuple(self.frames(tuple(q.question[start:end].split())))
+        query_edges = tuple(e for _, edges in question for e in edges)
+        attached = {}
+        unresolved = set()
+        for start,end,probe in spans[:-1]:
+            if probe:
+                continue
+            frames = list(self.frames(tuple(q.question[start:end].split())))
+            if not frames:
+                if attached:
+                    unresolved.add(('interference',))
+                continue
+            for (r,k,v), witnesses in frames:
+                if (r,k) != (q.path[0],q.owner) or not (witnesses or query_edges):
+                    continue
+                if len({f for f,_ in frames}) > 1:
+                    unresolved.add(('alignment',))
+                value = v == q.givens[0][1] if q.givens else v
+                attached.setdefault(value, {}).update(dict.fromkeys(witnesses+query_edges))
+        if not attached:
+            return None
+        var = ('operand',)
+        inference = Solver().solve({var[0]: tuple(attached)}, (), query=var)
+        bindings = tuple(Binding(v, tuple(edges), tuple(sorted(unresolved)),
+                                 tuple(e for w in attached if v != w for e in attached[w]),
+                                 inference.mass(var,(v,))) for v,edges in attached.items())
+        return NativeSolution(q, bindings, inference)
 
     def solve(self, q):
         if not isinstance(q, Projection):
@@ -73,22 +132,27 @@ class Reading:
             raise ValueError("changed overlay")
         rows = self.views['effects'].get(q.block, {})
         if not rows or not match or q.missing:
+            static = self._description(q)
+            if static is not None:
+                return static
             empty = learning.posterior({}, ())
             return NativeSolution(q, (), empty)
-        site, page = match
-        target = site.targets.index(q.owner)
-        if page.cursor:
+        site, page, gaps = match
+        target = site.targets.index(q.owner) if q.owner in site.targets else 0
+        if not page or page.cursor:
             # A completed learned construction can be executed without a new search.
             # Never normalize the unfinished page itself.
             codes = tuple(code for code, _ in next(iter(rows.values()))[1])
-            if len(codes) != page.size or len(set(codes)) != page.size:
+            size = len(site.targets) * (len(site.arguments) + len(site.targets))
+            if len(codes) != size or len(set(codes)) != size:
                 raise ValueError("incomplete construction")
             outputs = {c: Program(*c).apply(site)[target] for c in codes}
         else:
             outputs = {p.code: row[target] for p, row in zip(page.programs, page.predictions)}
         if q.givens:
             fixed = q.givens[0][1]
-            outputs = {code: value == fixed for code, value in outputs.items()}
+            outputs = {code: None if value is None else value == fixed
+                       for code, value in outputs.items()}
         inference = learning.posterior(rows, tuple(outputs))
         scores = learning.project_values(inference, outputs)
         edges = tuple(rows[k][2] for k in sorted(rows))
@@ -96,7 +160,8 @@ class Reading:
         for value, mass in scores.items():
             opposing = tuple(e for _, weights, e in rows.values()
                              if all(w is None for code, w in weights if outputs[code] == value))
-            bindings.append(Binding(value, edges, (), opposing, mass))
+            missing = gaps + ((('prior',),) if value is None else ())
+            bindings.append(Binding(value, edges, missing, opposing, mass))
         bindings.sort(key=lambda b: (-b.weight, repr(b.value)))
         return NativeSolution(q, tuple(bindings), inference, () if scores else edges)
 
@@ -112,7 +177,8 @@ def _result(s, prefix, relation, key, missing=(), givens=(), question=None):
     view = validate(s, q, sol, binding)
     roots = view.active_roots
     families = frozenset(s.evidence[k].family for k in roots)
-    winner = learning._winner({b.value: b.weight for b in sol.bindings})
+    winner = None if view.open_dependencies else learning._winner(
+        {b.value: b.weight for b in sol.bindings})
     identity = sha256(repr((q, sol.bindings)).encode()).hexdigest()
     return Result(s.revision, q, sol, binding, view.competing_bindings, view,
                   identity, roots, families, winner)
@@ -124,11 +190,15 @@ def _question(s, text):
     if parts and parts[-1][2]:
         start, end, _ = parts[-1]
         prefix = text[:start].rstrip()
-        choices = observations(s.patterns, tuple(text[start:end].split()))
+        choices = tuple(dict.fromkeys(f for f,_ in s.frames(tuple(text[start:end].split()))))
         if len(choices) == 1:
             relation, key, operand = choices[0]
             # Preserve a fixed participant in scope instead of converting it to a free slot.
-            participants = {v for _, _, _, v in s.analyze(prefix).facts}
+            participants = {v for a,b,probe in units(prefix) if not probe
+                            for (_,_,v),_ in s.frames(tuple(prefix[a:b].split()))}
+            match = s.find(prefix, relation, key)
+            if match:
+                participants.update(match[0].arguments)
             fixed = (((relation,), operand),) if operand in participants else ()
             return prefix, relation, key, (), fixed
         return prefix, 'unresolved', 'overlay', gap, ()
@@ -158,6 +228,7 @@ class Reader:
             raise ValueError("incompatible language")
         self._patterns = align(seed)
         graph.register('effects', memory.project)
+        graph.register('descriptions', memory.descriptions)
         self._graph = graph
 
     def snapshot(self):

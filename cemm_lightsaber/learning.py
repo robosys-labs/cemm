@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import fsum, inf, log
 
 from .algebra import Edge, Force, Frame, Hole, Term
-from .engine import read
+from .engine import align, read
 from .memory import owner_of
 from .solve import Factor, Solver
 from .source import Address, name
@@ -235,7 +235,29 @@ def resume(graph, noise, root=None):
     return True
 
 
-def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn):
+def _parallel(tx, episode, root, text):
+    """Abstract a novel description using a separately aligned fact in this exposure."""
+    if len(episode.facts) != 1 or len(episode.groups) != 1:
+        return
+    anchor, relation, key, value = episode.facts[0]
+    fragment, pages = episode.groups[0]
+    a = fragment.address
+    if key == value or any(x != a for x,_ in episode.pending):
+        return
+    patterns = align(((text[a.start:a.end], (relation,key,value)),))
+    if len(patterns) != 1:
+        return
+    (pattern, _), = patterns
+    if not any(isinstance(x, str) for x in pattern):
+        return
+    # Both clauses belong to one witness. They cannot create two family votes.
+    premise = tx.derive(_id(root, 'alignment', a.path), requires=(root,),
+                        payload=(anchor.path,anchor.start,anchor.end,relation,key,value))
+    tx.assert_edge(owner=owner_of(pattern), path=(relation,), value=(pattern,), address=a,
+                   context='description', requires=(premise,))
+
+
+def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, text):
     context = _id(root, 'context', 0)
     for a, r, k, value in episode.facts:
         tx.assert_edge(owner=k, path=(r,), address=a, value=value, force=force,
@@ -243,6 +265,7 @@ def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn):
     owners = {f.address: _store_fragment(tx, root, context, force, f) for f, _ in episode.groups}
     if force != Force() or not learn or root in excluded:
         return
+    _parallel(tx, episode, root, text)
     pages = episode.pages
     for i, (site, page) in enumerate(pages):
         owner = owner_of(site.block)
@@ -294,4 +317,4 @@ def observe(graph, patterns, text, root, family, time, force, noise, budget,
             tx.correct(correction, **args)
         else:
             tx.observe(**args)
-        _stage(tx, episode, root, force, noise, excluded, trials, base.revision, learn)
+        _stage(tx, episode, root, force, noise, excluded, trials, base.revision, learn, text)

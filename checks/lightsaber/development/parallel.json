@@ -1,0 +1,24 @@
+{
+  "lesson": "Nene owns the drum. drum belonged to Nene.",
+  "fresh": "Kofi owns the fruit. fruit belonged to whom?",
+  "reverse": "fruit belonged to Kofi. Who owns the fruit?",
+  "other": "Sam owns the box. box belonged to whom?",
+  "wrong": "Nene owns the drum. drum belonged to Joel.",
+  "multiple": "Kofi owns the fruit. Eve owns the fruit. fruit belonged to whom?",
+  "prose_question": "Who owns the fruit?",
+  "opaque": {
+    "seed": [
+      [
+        "z7 v4 x2",
+        [
+          "R",
+          "z7",
+          "x2"
+        ]
+      ]
+    ],
+    "lesson": "w5 p4 y2. y2 v4 w5.",
+    "question": "a4 p4 f7. f7 v4 u4?",
+    "answer": "a4"
+  }
+}

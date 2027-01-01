@@ -23,3 +23,14 @@ def project(snapshot):
                         raise ValueError("non-observational teaching source")
                     index.setdefault(block, {})[root] = (e.family, likelihood, edge)
     return index
+
+
+def descriptions(snapshot):
+    """Index reversible alignments. The keys contain role slots, never local names."""
+    result = {}
+    for edge in snapshot.supports:
+        if isinstance(edge, Edge) and edge.frame.context == 'description':
+            pattern, = edge.value
+            relation, = edge.path
+            result.setdefault((pattern, relation), []).append(edge)
+    return result
