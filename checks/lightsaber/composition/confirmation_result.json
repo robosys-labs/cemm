@@ -1,0 +1,1006 @@
+{
+  "items": {
+    "counterfactual": {
+      "alternatives": [
+        [
+          1,
+          "Beth",
+          0.9666666666666667,
+          []
+        ],
+        [
+          2,
+          "Anton",
+          0.03333333333333333,
+          []
+        ]
+      ],
+      "answer": "Beth",
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Beth",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          50,
+          75,
+          "r1",
+          "the sketch",
+          "Beth"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          37,
+          84,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Farah",
+            "Anton"
+          ],
+          [
+            "the sketch"
+          ]
+        ],
+        [
+          86,
+          117,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Anton",
+            "Beth"
+          ],
+          [
+            "the sketch"
+          ]
+        ]
+      ],
+      "target": "the sketch",
+      "work": 27
+    },
+    "exhibition": {
+      "alternatives": [
+        [
+          1,
+          "Cora",
+          0.9333333333333333,
+          []
+        ],
+        [
+          2,
+          "Adela",
+          0.03333333333333333,
+          []
+        ],
+        [
+          3,
+          "Wen",
+          0.03333333333333333,
+          []
+        ]
+      ],
+      "answer": "Cora",
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Cora",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "substitution",
+          "0",
+          102,
+          121
+        ],
+        [
+          "substitution",
+          "1",
+          49,
+          68
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          22,
+          49,
+          "r1",
+          "the model railway",
+          "Cora"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          0,
+          2,
+          []
+        ],
+        [
+          62,
+          64,
+          [
+            "the model railway"
+          ]
+        ],
+        [
+          84,
+          86,
+          [
+            "the model railway"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          51,
+          71,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Gus",
+            "Wen"
+          ],
+          [
+            "the model railway"
+          ]
+        ],
+        [
+          73,
+          95,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Wen",
+            "Adela"
+          ],
+          [
+            "the model railway"
+          ]
+        ]
+      ],
+      "target": "the model railway",
+      "work": 36
+    },
+    "harbour": {
+      "alternatives": [
+        [
+          1,
+          "the woman",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the woman",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          70,
+          "r2",
+          "the basket",
+          "Sal"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          12,
+          70,
+          "r0",
+          "the basket",
+          "the woman"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          28,
+          57,
+          "r1",
+          "the ferry",
+          "the woman"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the ferry",
+      "work": 1
+    },
+    "instrument": {
+      "alternatives": [
+        [
+          1,
+          "the visiting musician",
+          0.9333333333333333,
+          []
+        ],
+        [
+          2,
+          "Eve",
+          0.03333333333333333,
+          []
+        ],
+        [
+          3,
+          "Kash",
+          0.03333333333333333,
+          []
+        ]
+      ],
+      "answer": "the visiting musician",
+      "candidate": true,
+      "depth": 0,
+      "estimate": "the visiting musician",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          37,
+          78,
+          "r1",
+          "the cello",
+          "the visiting musician"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          24,
+          85,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Hamid",
+            "Eve"
+          ],
+          [
+            "the cello"
+          ]
+        ],
+        [
+          87,
+          115,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Eve",
+            "Kash"
+          ],
+          [
+            "the cello"
+          ]
+        ]
+      ],
+      "target": "the cello",
+      "work": 36
+    },
+    "lantern": {
+      "alternatives": [
+        [
+          1,
+          "Malik",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Eva",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "the man",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Malik",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "Malik",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          22,
+          91,
+          "r2",
+          "the lantern",
+          "Dara"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          35,
+          91,
+          "r0",
+          "the lantern",
+          "the man"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          52,
+          78,
+          "r2",
+          "the man",
+          "Imani"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          93,
+          131,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "the man",
+            "Eva"
+          ],
+          [
+            "the lantern"
+          ]
+        ],
+        [
+          133,
+          169,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Eva",
+            "Malik"
+          ],
+          [
+            "the lantern"
+          ]
+        ]
+      ],
+      "target": "the lantern",
+      "work": 18
+    },
+    "meadow": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          21,
+          "r0",
+          "the kite",
+          "Lila"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          35,
+          37,
+          [
+            "the kite"
+          ]
+        ],
+        [
+          62,
+          64,
+          [
+            "the kite"
+          ]
+        ],
+        [
+          98,
+          100,
+          [
+            "the kite"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "the kite at the end",
+      "work": 0
+    },
+    "parcel": {
+      "alternatives": [
+        [
+          1,
+          "the courier",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the courier",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          35,
+          92,
+          "r0",
+          "the parcel",
+          "the courier"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          51,
+          79,
+          "r2",
+          "the courier",
+          "Max"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the parcel",
+      "work": 1
+    },
+    "plate": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          44,
+          46,
+          []
+        ],
+        [
+          76,
+          78,
+          []
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "reverse": {
+      "alternatives": [
+        [
+          1,
+          "Eva",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Malik",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "the man",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Eva",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "Eva",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          22,
+          91,
+          "r2",
+          "the lantern",
+          "Dara"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          35,
+          91,
+          "r0",
+          "the lantern",
+          "the man"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          52,
+          78,
+          "r2",
+          "the man",
+          "Imani"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          93,
+          133,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "the man",
+            "Malik"
+          ],
+          [
+            "the lantern"
+          ]
+        ],
+        [
+          135,
+          171,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Malik",
+            "Eva"
+          ],
+          [
+            "the lantern"
+          ]
+        ]
+      ],
+      "target": "the lantern",
+      "work": 18
+    },
+    "sketch": {
+      "alternatives": [
+        [
+          1,
+          "Chioma",
+          0.9333333333333333,
+          []
+        ],
+        [
+          2,
+          "Anton",
+          0.03333333333333333,
+          []
+        ],
+        [
+          3,
+          "Beth",
+          0.03333333333333333,
+          []
+        ]
+      ],
+      "answer": "Chioma",
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Chioma",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          50,
+          77,
+          "r1",
+          "the sketch",
+          "Chioma"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          37,
+          86,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Farah",
+            "Anton"
+          ],
+          [
+            "the sketch"
+          ]
+        ],
+        [
+          88,
+          119,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Anton",
+            "Beth"
+          ],
+          [
+            "the sketch"
+          ]
+        ]
+      ],
+      "target": "the sketch",
+      "work": 36
+    }
+  },
+  "journal_unchanged": true,
+  "scores": {
+    "answered": 6,
+    "candidates": 8,
+    "exact": 6,
+    "mapped": 9,
+    "multi_event": 6,
+    "n": 10,
+    "nested": 4,
+    "open": 3,
+    "withheld": 1,
+    "wrong": 0
+  }
+}

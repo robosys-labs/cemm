@@ -1,0 +1,419 @@
+{
+  "items": {
+    "counterfactual": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          37,
+          84,
+          "r1",
+          "to Anton",
+          "Farah handed the sketch that Beth"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r1"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the sketch",
+      "work": 0
+    },
+    "exhibition": {
+      "alternatives": [
+        [
+          1,
+          "Cora",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Cora",
+      "events": 0,
+      "evidence": [
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          22,
+          49,
+          "r1",
+          "the model railway",
+          "Cora"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          0,
+          2,
+          []
+        ],
+        [
+          62,
+          64,
+          [
+            "the model railway"
+          ]
+        ],
+        [
+          84,
+          86,
+          [
+            "the model railway"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "1"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the model railway",
+      "work": 1
+    },
+    "harbour": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r1"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the ferry",
+      "work": 0
+    },
+    "instrument": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          24,
+          85,
+          "r1",
+          "to Eve",
+          "Hamid handed the cello that the visiting musician"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r1"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the cello",
+      "work": 0
+    },
+    "lantern": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the lantern",
+      "work": 0
+    },
+    "meadow": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          21,
+          "r0",
+          "the kite",
+          "Lila"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          35,
+          37,
+          [
+            "the kite"
+          ]
+        ],
+        [
+          62,
+          64,
+          [
+            "the kite"
+          ]
+        ],
+        [
+          98,
+          100,
+          [
+            "the kite"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "the kite at the end",
+      "work": 0
+    },
+    "parcel": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          22,
+          99,
+          "r2",
+          "was carrying to Joy",
+          "Angel handed the parcel that the courier that Max"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the parcel",
+      "work": 0
+    },
+    "plate": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          44,
+          46,
+          []
+        ],
+        [
+          76,
+          78,
+          []
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "reverse": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the lantern",
+      "work": 0
+    },
+    "sketch": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          37,
+          86,
+          "r1",
+          "to Anton",
+          "Farah handed the sketch that Chioma"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r1"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the sketch",
+      "work": 0
+    }
+  },
+  "journal_unchanged": true,
+  "scores": {
+    "answered": 0,
+    "candidates": 1,
+    "exact": 0,
+    "mapped": 9,
+    "multi_event": 0,
+    "n": 10,
+    "nested": 0,
+    "open": 9,
+    "withheld": 1,
+    "wrong": 0
+  }
+}

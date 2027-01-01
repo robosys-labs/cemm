@@ -1,0 +1,248 @@
+{
+  "python": "3.12.16",
+  "previous": "93ff4df21485dfd421ea90086ece9a01e8071248",
+  "initial": "ba6e5583285b376634cef8e38c793df11f1ca445",
+  "final": "03b207cf881129b3f9a3688d26e8c433e3cc25b8",
+  "runtime_tree": "1ec96bad6d4b1246a61ea8bd09a93c66de3c0b7b",
+  "functions": {
+    "_extensions": {
+      "module": "cemm_lightsaber.engine",
+      "first": 99,
+      "last": 132,
+      "sha256": "6260f3e666445796be0a63007bae6f4cd4a361ccb3a3001eab3eb8748c339b84"
+    },
+    "_decompose": {
+      "module": "cemm_lightsaber.engine",
+      "first": 161,
+      "last": 233,
+      "sha256": "67f26d8b4082a224e107321b2f7be603a1c242280049262c7e199bdaa91a462e"
+    },
+    "_attached_event": {
+      "module": "cemm_lightsaber.engine",
+      "first": 244,
+      "last": 270,
+      "sha256": "2742e534ec691b5baf48de7e5e8d431a494cadfb783c5cbec14c057cc54b8c3f"
+    },
+    "read": {
+      "module": "cemm_lightsaber.engine",
+      "first": 395,
+      "last": 508,
+      "sha256": "ad429bc0c80584b42a925ce9b9796a72050d1da7e2c259ff90900d4041291080"
+    },
+    "instantiate": {
+      "module": "cemm_lightsaber.engine",
+      "first": 510,
+      "last": 583,
+      "sha256": "243d81687e5d4cb5e196a14e2f22b3a1104cec8bc9bc0d9f21f6e4bb7a0db6b5"
+    },
+    "Exposure.interventions": {
+      "module": "cemm_lightsaber.engine",
+      "first": 355,
+      "last": 377,
+      "sha256": "1e6d9a092e68a8a80d16f25481bc4dc8f8b46acf4e787d843fbf1ba786856317"
+    },
+    "program_factors": {
+      "module": "cemm_lightsaber.learning",
+      "first": 36,
+      "last": 47,
+      "sha256": "910ce71b2f3c2539955e08569f6252a2798828dd3039b59c28b26c104147087c"
+    },
+    "connect": {
+      "module": "cemm_lightsaber.sequence",
+      "first": 37,
+      "last": 84,
+      "sha256": "80a5039c1473b3d4847a48489b598208007ed7946efc56df7b44235be92aedf2"
+    },
+    "execute": {
+      "module": "cemm_lightsaber.sequence",
+      "first": 87,
+      "last": 133,
+      "sha256": "97dc34063fa81479432e589bd73206311483e47b0a1df7490706e4759a4f7386"
+    },
+    "_question": {
+      "module": "cemm_lightsaber.facade",
+      "first": 227,
+      "last": 272,
+      "sha256": "408bea7d17d4603bc5c8b135ea43a39a979c6d9af7f67342c3b3162e6376ba80"
+    },
+    "Reading._evaluate": {
+      "module": "cemm_lightsaber.facade",
+      "first": 136,
+      "last": 205,
+      "sha256": "cf121c1ec9d16762891091d6b8ae0d7796ce0cfd0bb9db05f16d291355f29b03"
+    }
+  },
+  "initial_tests": {
+    "checks": {
+      "passed": 439,
+      "seconds": 90.449,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676"
+    },
+    "tests": {
+      "passed": 283,
+      "seconds": 86.311,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819"
+    },
+    "acceptance": {
+      "passed": 58,
+      "seconds": 2.735,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2"
+    },
+    "atomic": [
+      "Ran 13 tests in 0.166s",
+      "OK"
+    ],
+    "contracts": [
+      "Ran 21 tests in 0.086s",
+      "OK",
+      "Ran 11 tests in 0.153s",
+      "OK"
+    ],
+    "discovery": [
+      "Ran 54 tests in 1.128s",
+      "OK"
+    ],
+    "arithmetic": [
+      "Joint table, correlation contrast and 128-world example verified.",
+      "Family dependence, correction, withdrawal and Beta arithmetic verified.",
+      "Constant likelihood excluded from both sum and count. Prior odds preserved."
+    ],
+    "frontier": [
+      "Ran 3 tests in 0.002s",
+      "OK"
+    ],
+    "one_two": [
+      "720 consistent token orders x 2 noise settings checked"
+    ],
+    "scoring": [
+      "Ran 3 tests in 0.000s",
+      "OK"
+    ],
+    "permutations": "1440 native order/noise combinations passed",
+    "roles.json": {
+      "before_after_sha256": "4773835544ac1f4103aabb0ddeb0bf401f3b555e45f05add5f143516ef284eed",
+      "values": {
+        "role_accuracy": {
+          "cases": 44,
+          "triples": 123,
+          "correct": 123,
+          "recall": 1.0,
+          "misses": []
+        }
+      }
+    },
+    "funnel.json": {
+      "before_after_sha256": "e804399694f14ad538b87dd8ff1b7a6d98558fee796000aa4b6acbdf92f0f160",
+      "values": {
+        "funnel": {
+          "n": 240,
+          "stages": {
+            "plan_no_execution": 166,
+            "covered_decide_hypothesis": 7,
+            "covered_decide_supported": 21,
+            "no_plan": 26,
+            "covered_decide_unresolved": 8,
+            "executed_but_audit_fails": 12
+          },
+          "em": 0.0417,
+          "f1": 0.0547
+        }
+      }
+    },
+    "final-items.json": {
+      "before_after_sha256": "00b04f992fc61208af81427e60658cad5dd20b5f8575055016f01572131e64a9"
+    }
+  },
+  "final_tests": {
+    "checks": {
+      "passed": 439,
+      "seconds": 93.535,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676"
+    },
+    "tests": {
+      "passed": 283,
+      "seconds": 87.794,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819"
+    },
+    "acceptance": {
+      "passed": 58,
+      "seconds": 2.806,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2"
+    },
+    "atomic": [
+      "Ran 13 tests in 0.178s",
+      "OK"
+    ],
+    "contracts": [
+      "Ran 21 tests in 0.068s",
+      "OK",
+      "Ran 11 tests in 0.148s",
+      "OK"
+    ],
+    "discovery": [
+      "Ran 55 tests in 1.064s",
+      "OK"
+    ],
+    "arithmetic": [
+      "Joint table, correlation contrast and 128-world example verified.",
+      "Family dependence, correction, withdrawal and Beta arithmetic verified.",
+      "Constant likelihood excluded from both sum and count. Prior odds preserved."
+    ],
+    "frontier": [
+      "Ran 3 tests in 0.001s",
+      "OK"
+    ],
+    "one_two": [
+      "720 consistent token orders x 2 noise settings checked"
+    ],
+    "scoring": [
+      "Ran 3 tests in 0.000s",
+      "OK"
+    ],
+    "permutations": "1440 native order/noise combinations passed",
+    "roles.json": {
+      "before_after_sha256": "4773835544ac1f4103aabb0ddeb0bf401f3b555e45f05add5f143516ef284eed",
+      "values": {
+        "role_accuracy": {
+          "cases": 44,
+          "triples": 123,
+          "correct": 123,
+          "recall": 1.0,
+          "misses": []
+        }
+      }
+    },
+    "funnel.json": {
+      "before_after_sha256": "e804399694f14ad538b87dd8ff1b7a6d98558fee796000aa4b6acbdf92f0f160",
+      "values": {
+        "funnel": {
+          "n": 240,
+          "stages": {
+            "plan_no_execution": 166,
+            "covered_decide_hypothesis": 7,
+            "covered_decide_supported": 21,
+            "no_plan": 26,
+            "covered_decide_unresolved": 8,
+            "executed_but_audit_fails": 12
+          },
+          "em": 0.0417,
+          "f1": 0.0547
+        }
+      }
+    },
+    "final-items.json": {
+      "before_after_sha256": "00b04f992fc61208af81427e60658cad5dd20b5f8575055016f01572131e64a9"
+    }
+  },
+  "files": {
+    "atomic.json": "84769cbfdc4b069a44358b07e6b1dad07cef5340fe3b7ec93651ef18f06dea51",
+    "baseline.json": "cd4c1772edac02f172b429515798789f710b34b49098f0cc6ebafcad23100860",
+    "confirmation.json": "7d2adb54fcc31f41bd14f44150668c46b9cd41368d7ebdad2b1df9da751e5ebf",
+    "confirmation_baseline.json": "f227f2c71907af42e4e9e216cb9320eb7866c2769ff427cc701b1e29e743688f",
+    "confirmation_result.json": "ed9425b520e79b6b8035fd10b43f024c2b1400e61b14f191611229e2bd8d6621",
+    "first.json": "2f46247e772c30393f60d786965afcbf3d0fba0628094a81f18adfce0887e579",
+    "fresh.json": "09f7cd098d8c66bd8d8b3b8a18fcef6262ad0f692a02ffa4fed0719093a3bd36",
+    "protocol.json": "6f7a00b9eb39bd54b2c1057db02576e34bd57f211a576fe9a550b5735f969841",
+    "result.json": "8cbaf4927129524594540fbdf1e9d91371175e7dd040e2ebc105803873129f52"
+  }
+}

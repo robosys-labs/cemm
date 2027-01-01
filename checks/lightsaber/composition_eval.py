@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parents[1]
 PANEL = HERE / 'composition'
 FRESH = '09f7cd098d8c66bd8d8b3b8a18fcef6262ad0f692a02ffa4fed0719093a3bd36'
+CONFIRMATION = '7d2adb54fcc31f41bd14f44150668c46b9cd41368d7ebdad2b1df9da751e5ebf'
 
 
 def digest(path):
@@ -84,11 +85,12 @@ def totals(rows):
                 nested=sum(r['depth']>1 for r in rows))
 
 
-def evaluate():
+def evaluate(confirm=False):
     protocol = json.loads((PANEL/'protocol.json').read_text())
     for name,expected in protocol['sha256'].items():
         assert digest(BASE/name) == expected
     assert digest(PANEL/'fresh.json') == FRESH
+    assert digest(PANEL/'confirmation.json') == CONFIRMATION
     seed, documents = [json.loads((BASE/name).read_text())[key] for name,key in
                        (spec.split('#') for spec in protocol['training'])]
     r = Reader(seed=seed, observation_noise=protocol['noise'],budget=protocol['budget'])
@@ -96,9 +98,13 @@ def evaluate():
         r.ingest(document,root=str(i),family=str(i))
     before = r.journal()
     items = {}
-    for example in json.loads((PANEL/'fresh.json').read_text()):
+    source = PANEL/('confirmation.json' if confirm else 'fresh.json')
+    for example in json.loads(source.read_text()):
         expected = [] if example['answer'] is None else [example['answer']]
         items[example['id']] = assess(r,example['story'],example['question'],expected,True)
+    if confirm:
+        assert before == r.journal()
+        return dict(scores=totals(items.values()), items=items, journal_unchanged=True)
     result = dict(fresh=totals(items.values()), items=items, panels={})
     for name in protocol['independent']:
         rows, seen, sources = [], set(), Counter()
@@ -124,9 +130,10 @@ def evaluate():
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    output = json.dumps(evaluate(),indent=2,sort_keys=True,allow_nan=False)
+    output = json.dumps(evaluate('--confirm' in sys.argv),indent=2,sort_keys=True,allow_nan=False)
     if sys.argv[1:] == ['--verify']:
         assert json.loads((PANEL/'result.json').read_text()) == json.loads(output)
+        assert json.loads((PANEL/'confirmation_result.json').read_text()) == json.loads(json.dumps(evaluate(True)))
         print('Verified held-out prose scores and all item outcomes.')
     else:
         print(output)

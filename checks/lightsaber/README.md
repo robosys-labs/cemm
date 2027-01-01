@@ -1,6 +1,6 @@
 # Lightsaber development contracts
 
-[Clause, reference and event results](DISCOURSE.md) include the current verification commands. The [earlier paragraph and transfer comparison](DEVELOPMENT.md) records the original gaps.
+[Recursive clauses and interacting events](COMPOSITION.md) includes the frozen prose evaluation, limits and current verification commands. See [the preceding discourse milestone](DISCOURSE.md) and [the earlier paragraph and transfer comparison](DEVELOPMENT.md) for the original gaps.
 
 See the [native results, limits and replay instructions](RESULTS.md) and [foundation checkpoint](FOUNDATION.md).
 
