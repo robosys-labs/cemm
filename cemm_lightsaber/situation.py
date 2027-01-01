@@ -76,10 +76,14 @@ class Page:
 
 def propose(snapshot, fragment, budget, cursor=None, registry=LANGUAGE):
     """Directly seek to the next typed expression without constructing earlier pages."""
+    return expand(snapshot.revision, fragment, budget, cursor, registry)
+
+
+def expand(revision, fragment, budget, cursor=None, registry=LANGUAGE):
     if not natural(budget):
         raise ValueError("empty budget")
     manifest = registry.manifest(fragment, budget)
-    identity = (manifest, snapshot.revision, fragment)
+    identity = (manifest, revision, fragment)
     digest = sha256(repr(identity).encode()).hexdigest()
     na, nt = manifest[2]
     size = nt * (na + nt)

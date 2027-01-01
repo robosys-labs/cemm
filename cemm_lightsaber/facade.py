@@ -1,13 +1,12 @@
 """One revision-pinned read path for observations, questions and projections."""
 from dataclasses import dataclass
 from hashlib import sha256
-from unicodedata import category
 
 from . import learning, memory, selfmodel
 from .algebra import Force, Frame, Request
-from .engine import align, observations, read
+from .engine import align, observations, read, units
 from .graph import Graph
-from .situation import LANGUAGE
+from .situation import LANGUAGE, Program
 from .source import Address, name, natural, real
 from .validation import Binding, NativeSolution, validate
 
@@ -18,6 +17,7 @@ _CONFIG = 'lightsaber.config'
 class Projection(Request):
     prefix: str = ''
     block: tuple = ()
+    question: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,27 +52,43 @@ class Reading:
 
     def find(self, prefix, relation, key):
         exp = self.analyze(prefix)
-        if exp.pending:
-            return None
-        matches = [(s, p) for s, p in exp.pages if s.relation == relation and key in s.targets]
+        matches = [(s,p) for s,p in exp.pages if s.relation == relation
+                   and key in s.targets and exp.usable(s)]
         return matches[0] if len(matches) == 1 else None
 
     def solve(self, q):
         if not isinstance(q, Projection):
             return self.base.solve(q)
         if (q.pin is not self.pin or q.revision != self.revision or len(q.path) != 1
-                or q.givens or q.direction != 1 or q.frame != Frame(q.owner, 'projection')):
+                or q.direction != 1 or q.frame != Frame(q.owner, 'projection')):
             raise ValueError("invalid overlay")
+        if q.question is not None:
+            parsed = _question(self, q.question)
+            if parsed != (q.prefix, q.path[0], q.owner, q.missing, q.givens):
+                raise ValueError("changed question obligations")
+        elif q.givens or q.missing:
+            raise ValueError("unexpected diagnostic constraint")
         match = self.find(q.prefix, q.path[0], q.owner)
         if (match[0].block if match else ()) != q.block:
             raise ValueError("changed overlay")
         rows = self.views['effects'].get(q.block, {})
-        if not rows or not match or match[1].cursor or q.missing:
+        if not rows or not match or q.missing:
             empty = learning.posterior({}, ())
             return NativeSolution(q, (), empty)
         site, page = match
         target = site.targets.index(q.owner)
-        outputs = {p.code: row[target] for p, row in zip(page.programs, page.predictions)}
+        if page.cursor:
+            # A completed learned construction can be executed without a new search.
+            # Never normalize the unfinished page itself.
+            codes = tuple(code for code, _ in next(iter(rows.values()))[1])
+            if len(codes) != page.size or len(set(codes)) != page.size:
+                raise ValueError("incomplete construction")
+            outputs = {c: Program(*c).apply(site)[target] for c in codes}
+        else:
+            outputs = {p.code: row[target] for p, row in zip(page.programs, page.predictions)}
+        if q.givens:
+            fixed = q.givens[0][1]
+            outputs = {code: value == fixed for code, value in outputs.items()}
         inference = learning.posterior(rows, tuple(outputs))
         scores = learning.project_values(inference, outputs)
         edges = tuple(rows[k][2] for k in sorted(rows))
@@ -85,12 +101,12 @@ class Reading:
         return NativeSolution(q, tuple(bindings), inference, () if scores else edges)
 
 
-def _result(s, prefix, relation, key, *, unresolved=False):
+def _result(s, prefix, relation, key, missing=(), givens=(), question=None):
     match = s.find(prefix, relation, key)
     block = match[0].block if match else ()
     path = (name(relation),)
-    q = Projection(key, path, Frame(key, 'projection'), (), s.revision, s.pin,
-                   ((('alignment',),) if unresolved else ()), 1, prefix, block)
+    q = Projection(key, path, Frame(key, 'projection'), givens, s.revision, s.pin,
+                   missing, 1, prefix, block, question)
     sol = s.solve(q)
     binding = sol.best_binding()
     view = validate(s, q, sol, binding)
@@ -103,22 +119,25 @@ def _result(s, prefix, relation, key, *, unresolved=False):
 
 
 def _question(s, text):
-    lines = text.splitlines()
-    if lines:
-        last = lines[-1].strip()
-        if last and category(last[-1]).startswith('P'):
-            tokens = last[:-1].split()
-            choices = observations(s.patterns, tuple(tokens))
-            if len(choices) == 1:
-                relation, key, _ = choices[0]
-                return '\n'.join(lines[:-1]), relation, key, False
-    prefix = text
-    exp = s.analyze(prefix)
-    matches = [(site, page) for site, page in exp.pages if site.block in s.views['effects']]
-    if len(matches) == 1 and len(matches[0][0].targets) == 1:
-        site = matches[0][0]
-        return prefix, site.relation, site.targets[0], False
-    return prefix, 'unresolved', 'overlay', True
+    parts = tuple(units(text))
+    gap = (('alignment',),)
+    if parts and parts[-1][2]:
+        start, end, _ = parts[-1]
+        prefix = text[:start].rstrip()
+        choices = observations(s.patterns, tuple(text[start:end].split()))
+        if len(choices) == 1:
+            relation, key, operand = choices[0]
+            # Preserve a fixed participant in scope instead of converting it to a free slot.
+            participants = {v for _, _, _, v in s.analyze(prefix).facts}
+            fixed = (((relation,), operand),) if operand in participants else ()
+            return prefix, relation, key, (), fixed
+        return prefix, 'unresolved', 'overlay', gap, ()
+    exp = s.analyze(text)
+    matches = [site for site, _ in exp.pages if site.block in s.views['effects'] and exp.usable(site)]
+    if len(matches) == 1 and len(matches[0].targets) == 1:
+        site = matches[0]
+        return text, site.relation, site.targets[0], (), ()
+    return text, 'unresolved', 'overlay', gap, ()
 
 
 class Reader:
@@ -159,16 +178,17 @@ class Reader:
                               for k, e in s.evidence.items() if s.active(k) and not e.parents))
         return inputs, s.supports, s.views, s.missing, s.queue
 
-    def ingest(self, text, *, root, family, time=None, force=Force()):
+    def ingest(self, text, *, root, family, time=None, force=Force(), learn=True):
         learning.observe(self._graph, self._patterns, text, root, family, time, force,
-                         self._noise, self._budget)
+                         self._noise, self._budget, learn=learn)
 
     def correct(self, root, text, *, new_root):
         old = self.snapshot().evidence[root]
-        if old.channel != 'exposure':
+        if old.channel not in ('exposure', 'frozen'):
             raise ValueError("invalid correction target")
         learning.observe(self._graph, self._patterns, text, new_root, old.family, old.observed_at,
-                         Force(*old.payload[1:6]), self._noise, self._budget, correction=root)
+                         Force(*old.payload[1:6]), self._noise, self._budget, correction=root,
+                         learn=old.channel == 'exposure')
 
     def retract(self, root):
         if root == _CONFIG:
@@ -181,11 +201,17 @@ class Reader:
 
     def ask(self, text):
         s = self.snapshot()
-        prefix, relation, key, gap = _question(s, text)
-        return _result(s, prefix, relation, key, unresolved=gap)
+        return _result(s, *_question(s, text), question=text)
 
     def interpret(self, text):
         return self.ask(text)
+
+    def pending(self):
+        return tuple(dict.fromkeys(edge.address.document for edge in learning.jobs(self.snapshot())))
+
+    def resume(self, root=None):
+        """Advance one saved page, oldest first unless a source is selected."""
+        return learning.resume(self._graph, self._noise, root)
 
     def learning_events(self):
         return tuple(learning.events(self.snapshot()))

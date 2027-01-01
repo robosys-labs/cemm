@@ -125,39 +125,80 @@ def expose(line, address, state, cap=64):
 
 @dataclass(frozen=True, slots=True)
 class Exposure:
-    fragment: Fragment | None
-    pages: tuple
+    groups: tuple
     observed: tuple
     facts: tuple
     pending: tuple
+    blocked: frozenset
+
+    @property
+    def fragment(self):
+        return next((f for f, pages in self.groups if pages),
+                    self.groups[0][0] if self.groups else None)
+
+    @property
+    def pages(self):
+        return tuple(item for _, pages in self.groups for item in pages)
+
+    def usable(self, site):
+        return not any((site.relation, key) in self.blocked for key in site.targets)
+
+
+# Document framing only. A boundary never supplies a relation or a participant.
+_BOUNDARY = re.compile(r'([.!?。！？]+)(?=\s|$)|[\r\n]+')
+_INTERROGATIVE = frozenset('?？')
+
+
+def units(text):
+    start = 0
+    for m in _BOUNDARY.finditer(text):
+        if text[start:m.start()].strip():
+            yield start, m.start(), bool(_INTERROGATIVE.intersection(m.group()))
+        start = m.end()
+    if text[start:].strip():
+        yield start, len(text), False
 
 
 def read(snapshot, patterns, text, address, budget=64, on_frontier=None):
-    """Freeze the entire frontier at the gap. Never pass the suffix to generation."""
+    """Consume ordered observations. Freeze each site before exposing its suffix."""
     state, facts, observed, pending = {}, [], [], []
-    fragment, pages = None, ()
-    offset = address.start
-    for n, raw in enumerate(text.splitlines(keepends=True)):
-        line = raw.rstrip('\r\n')
-        start, offset = offset, offset + len(raw)
-        if not line.strip():
+    groups, active, blocked = [], set(), set()
+    for n, (start, end, question) in enumerate(units(text)):
+        line = text[start:end]
+        start += len(line) - len(line.lstrip())
+        end = start + len(line.strip())
+        line = text[start:end]
+        a = address.child(str(n)).span(address.start + start, address.start + end)
+        if question:
+            pending.append((a, ()))
             continue
-        a = address.child(str(n)).span(start, start + len(line))
         choices = observations(patterns, _tokens(line))
         if len(choices) == 1:
             relation, key, value = choices[0]
-            facts.append((a, relation, key, value))
-            if fragment is None:
-                state[relation, key] = value
-            else:
-                observed.append((a, relation, key, value))
+            fact = a, relation, key, value
+            facts.append(fact)
+            if (relation, key) in active:
+                observed.append(fact)
+            state[relation, key] = value
         elif choices:
             pending.append((a, choices))
-        elif fragment is None:
+            blocked.update((r,k) for r,k,_ in choices)
+        else:
             fragment = expose(line, a, state, budget)
             pages = tuple((s, propose(snapshot, s, budget)) for s in fragment.sites)
+            groups.append((fragment, pages))
+            if not pages:
+                pending.append((a, ()))
+                continue
+            # Separate object-local gaps. Repeated touches of a field require
+            # ordering or a joint attachment and remain explicit alternatives.
+            for site, _ in pages:
+                for key in site.targets:
+                    port = site.relation, key
+                    if port in active:
+                        blocked.add(port)
+                    active.add(port)
             if on_frontier:
                 on_frontier(pages)
-        else:
-            pending.append((a, ()))
-    return Exposure(fragment, pages, tuple(observed), tuple(facts), tuple(pending))
+    return Exposure(tuple(groups), tuple(observed), tuple(facts), tuple(pending),
+                    frozenset(blocked))

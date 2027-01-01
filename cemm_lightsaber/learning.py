@@ -3,12 +3,12 @@ from collections import defaultdict
 from dataclasses import dataclass
 from math import fsum, inf, log
 
-from .algebra import Force, Frame, Hole, Term
+from .algebra import Edge, Force, Frame, Hole, Term
 from .engine import read
 from .memory import owner_of
 from .solve import Factor, Solver
 from .source import Address, name
-from .situation import LANGUAGE
+from .situation import LANGUAGE, Site, expand
 
 
 def family_log_factor(rows):
@@ -86,6 +86,7 @@ class LearningEvent:
     revision: int
     committed_prediction: object
     original_sources: frozenset
+    retrospective: bool
 
 
 def _distribution(solution):
@@ -104,14 +105,13 @@ def attribute(snapshot, target, block, excluded_sources=()):
     frozen = snapshot.evidence[forecast_id]
     if frozen.channel != 'derived' or frozen.roots != {target}:
         raise ValueError("ungrounded forecast")
-    outputs, manifest, digest, revision, committed, sources = frozen.payload
+    outputs, manifest, digest, revision, committed, sources, *late = frozen.payload
     actual = snapshot.evidence[outcome_id].payload
     descendants = {k for k, item in snapshot.evidence.items() if item.parents and target in item.roots}
     denied = {k for k, item in snapshot.evidence.items() if item.sequence >= e.sequence
               or item.family == e.family or item.parents or not snapshot.active(k)}
-    for key in excluded_sources:
-        denied.add(key)
-        denied.update(snapshot.roots(key))
+    excluded_sources |= frozenset(r for k in excluded_sources for r in snapshot.roots(k))
+    denied.update(excluded_sources)
     eligible = {k: v for k, v in rows.items() if k not in denied}
     prior = posterior(eligible, tuple(dict(outputs)))
     earlier = {k: v for k, v in rows.items() if snapshot.evidence[k].sequence < e.sequence
@@ -121,14 +121,14 @@ def attribute(snapshot, target, block, excluded_sources=()):
     updated = posterior(earlier, tuple(dict(outputs)))
     prediction = _winner(project_values(prior, dict(outputs))) if eligible else None
     # A recomputation may invalidate a trial. It cannot earn retrospective credit.
-    same_trial = (set(eligible) == set(sources) and committed is not None
+    same_trial = (not late and set(eligible) == set(sources) and committed is not None
                   and committed == prediction and target not in excluded_sources)
     score = committed == actual if same_trial else None
     return LearningEvent(target, e.family, block, frozenset(eligible), frozenset(denied),
                          frozenset(v[0] for v in eligible.values()), frozenset(eligible),
                          frozenset(descendants), frozenset({target} - excluded_sources), frozenset({forecast_id}),
                          prediction, actual, score, _distribution(prior), _distribution(updated),
-                         encoded, manifest, digest, revision, committed, frozenset(sources))
+                         encoded, manifest, digest, revision, committed, frozenset(sources), bool(late))
 
 
 def events(snapshot):
@@ -168,14 +168,7 @@ def _freeze_trials(snapshot, pages, family, excluded):
                                 snapshot.revision, winner, tuple(sorted(prior)))
 
 
-def _stage(tx, episode, root, force, noise, excluded, trials):
-    context = _id(root, "context", 0)
-    fragment = episode.fragment
-    for a, r, k, value in episode.facts:
-        tx.assert_edge(owner=k, path=(r,), address=a, value=value, force=force,
-                       context=context, requires=(root,), occurrence=_id(root, 'fact', a.path))
-    if not fragment:
-        return
+def _store_fragment(tx, root, context, force, fragment):
     address = fragment.address
     occurrence = _id(root, 'site', address.path)
     tx.add_term(Term(occurrence, 'occurrence', address, frame=Frame(occurrence, context, force)),
@@ -185,43 +178,103 @@ def _stage(tx, episode, root, force, noise, excluded, trials):
     for i, (span, role, term) in enumerate(fragment.spans):
         tx.assert_edge(owner=occurrence, path=('operand', str(i)), value=(role, term),
                        address=span, context=context, force=force, requires=(root,))
-    if force != Force() or episode.pending:
+    return occurrence
+
+
+def _update(tx, root, index, site, actual, address, trial, noise, occurrence):
+    owner = owner_of(site.block)
+    outputs = dict(trial[0])
+    frozen = tx.derive(_id(root, 'prediction', index), requires=(root,), payload=trial)
+    measured = tx.derive(_id(root, 'field', address.path), requires=(root,), payload=actual)
+    weights = contrast(outputs, actual, noise)
+    if weights:
+        tx.assert_edge(owner=owner, path=(site.relation,), context='contrast', address=address,
+                       value=(site.block, weights, frozen, measured), requires=(frozen, measured))
+    elif actual not in outputs.values():
+        tx.watch(('residual', owner), occurrence)
+
+
+def _advance(tx, root, index, site, page, target, actual, address, revision,
+             occurrence, noise, partial=()):
+    outputs = partial + tuple((p.code, row[target]) for p, row in zip(page.programs, page.predictions))
+    if page.cursor:
+        marker = tx.derive(_id(root, 'cursor', (index, page.cursor[1])), requires=(root,))
+        checkpoint = (marker, index, page.cursor, page.manifest, revision, site.arguments,
+                      site.targets, site.before, target, actual, outputs)
+        tx.assert_edge(owner=occurrence, path=('search', str(index)), address=address,
+                       value=checkpoint, context='continuation', requires=(marker,))
         return
-    for i, (site, page) in enumerate(episode.pages):
-        block = site.block
-        owner = owner_of(block)
-        signature = (owner, site.relation)
-        if page.cursor or len([s for s, _ in episode.pages if s.relation == site.relation]) != 1:
-            tx.watch(('search', owner), occurrence)
+    if len(outputs) != page.size:
+        raise ValueError("lost search branch")
+    # The outcome was visible during resumption. This is retrospective evidence only.
+    trial = (outputs, page.manifest, page.digest, revision, None, (), True)
+    _update(tx, root, index, site, actual, address, trial, noise, occurrence)
+
+
+def jobs(snapshot):
+    return tuple(e for e in snapshot.supports if type(e) is Edge
+                 and e.frame.context == 'continuation')
+
+
+def resume(graph, noise, root=None):
+    base = graph.snapshot()
+    pending = (e for e in jobs(base) if root is None or root == e.address.document)
+    edge = min(pending, key=lambda e: base.evidence[e.value[0]].sequence, default=None)
+    if edge is None:
+        return False
+    marker, index, cursor, manifest, revision, args, targets, prior, j, actual, outputs = edge.value
+    block, budget = manifest[-2:]
+    site = Site(block[0], block[1], args, targets, prior, base.terms[edge.owner].address, block[2])
+    page = expand(revision, site, budget, cursor)
+    if page.manifest != manifest or len(outputs) != cursor[1]:
+        raise ValueError("incompatible continuation")
+    with graph.transaction(revision=base.revision) as tx:
+        tx.retract(marker)
+        _advance(tx, edge.address.document, index, site, page, j, actual, edge.address,
+                 revision, edge.owner, noise, outputs)
+    return True
+
+
+def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn):
+    context = _id(root, 'context', 0)
+    for a, r, k, value in episode.facts:
+        tx.assert_edge(owner=k, path=(r,), address=a, value=value, force=force,
+                       context=context, requires=(root,), occurrence=_id(root, 'fact', a.path))
+    owners = {f.address: _store_fragment(tx, root, context, force, f) for f, _ in episode.groups}
+    if force != Force() or not learn or root in excluded:
+        return
+    pages = episode.pages
+    for i, (site, page) in enumerate(pages):
+        owner = owner_of(site.block)
+        occurrence = owners[site.address]
+        if not episode.usable(site) or sum(s.block == site.block for s,_ in pages) != 1:
+            tx.watch(('attachment', owner), occurrence)
             continue
-        tx.watch(signature, occurrence)
+        tx.watch((owner, site.relation), occurrence)
         labels = [(a, key, value) for a, r, key, value in episode.observed
-                  if r == site.relation and key in site.targets]
+                  if r == site.relation and key in site.targets and a.start >= site.address.end]
         if len(labels) != 1:
             continue
         a, key, actual = labels[0]
-        trial = trials[site, key]
-        outputs = dict(trial[0])
-        frozen = tx.derive(_id(root, 'prediction', i), requires=(root,), payload=trial)
-        measured = tx.derive(_id(root, 'field', a.path), requires=(root,), payload=actual)
-        weights = contrast(outputs, actual, noise)
-        if not weights or root in excluded:
-            if actual not in outputs.values():
-                tx.watch(('residual', owner), occurrence)
-            continue
-        tx.assert_edge(owner=owner, path=(site.relation,), context='contrast', address=a,
-                       value=(block, weights, frozen, measured), requires=(frozen, measured))
+        if page.cursor:
+            _advance(tx, root, i, site, page, site.targets.index(key), actual,
+                     a, revision, occurrence, noise)
+        else:
+            _update(tx, root, i, site, actual, a, trials[site, key], noise, occurrence)
 
 
 def observe(graph, patterns, text, root, family, time, force, noise, budget,
-            *, correction=None, excluded_sources=()):
+            *, correction=None, excluded_sources=(), learn=True):
+    if type(learn) is not bool:
+        raise ValueError("learning switch must be boolean")
+    channel = 'exposure' if learn else 'frozen'
     base = graph.snapshot()
     address = Address(name(root), 1, 0, 0, len(name(text)))
     payload = (text, force.polarity, force.modality, force.attribution, force.quotation,
                force.phase, LANGUAGE.version, budget)
     if root in base.evidence:
         old = base.evidence[root]
-        if (correction is not None or old.channel != 'exposure' or
+        if (correction is not None or old.channel != channel or
                 (old.payload, old.family, old.observed_at) != (payload, family, time)):
             raise ValueError("different delivery for known observation")
         return
@@ -236,9 +289,9 @@ def observe(graph, patterns, text, root, family, time, force, noise, budget,
     episode = read(base, patterns, text, address, budget, on_frontier=freeze)
     with graph.transaction(revision=base.revision) as tx:
         args = dict(path=(root,), family=family, root=root, address=address, payload=payload,
-                    channel='exposure', observed_at=time)
+                    channel=channel, observed_at=time)
         if correction is not None:
             tx.correct(correction, **args)
         else:
             tx.observe(**args)
-        _stage(tx, episode, root, force, noise, excluded, trials)
+        _stage(tx, episode, root, force, noise, excluded, trials, base.revision, learn)
