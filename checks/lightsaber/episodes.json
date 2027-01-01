@@ -38,5 +38,8 @@
     "Ali",
     "Eve"
   ],
-  "KEY": "key"
+  "KEY": "key",
+  "DIFFERENT": "Ali saw the key\nJo held the key\nEve owned the key\nJo zulped the key to Ali",
+  "BACKWARDS": "Bea saw the lamp\nIvo held the lamp\nIvo owned the lamp\nIvo daxed the lamp to Bea\nIvo held the lamp",
+  "IRRELEVANT": "Bea saw the lamp\nIvo held the lamp\nIvo owned the lamp\nIvo daxed the lamp to Bea\nBea held the stone"
 }

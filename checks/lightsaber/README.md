@@ -10,3 +10,20 @@ python3 -B -m checks.lightsaber.run 1b
 The first phase exercises lineage, atomicity, typed roles, joint inference and native validation without a reader. The second runs the first again before testing the reader, learning, competence and facade. Missing code is a blocker. Any failed, skipped, missing or expected-failure contract keeps the checkpoint open. These commands cover the packaged unit tests. The plan also requires independent replay, trace and regression checks.
 
 The proposed package is deliberately absent in this tests-first commit. Until implementation, the phase commands should exit nonzero. File names start with `contract_` so ordinary discovery of existing `test_*.py` modules remains unchanged. Episode text and reference values in `episodes.json` are test data. Production code must never import these fixtures.
+
+## Independent experiments
+
+Run with assertions enabled. No production package is needed.
+
+```sh
+python3 -B checks/lightsaber/experiments/frontier.py
+python3 -B checks/lightsaber/experiments/arithmetic.py
+python3 -B checks/lightsaber/experiments/one_two.py
+python3 -B checks/lightsaber/experiments/scoring.py
+```
+
+The frontier experiment constructs eight typed single-write programs over two possible targets and prior values. It prints candidates before comparing observed fields. Its resume pointer pages through a finite regenerated list. It tests a versioned registry and preserves ambiguity. It assumes aligned inputs. It does not implement general synthesis or text understanding.
+
+The arithmetic checks cover family weighting, neutral rows and solver denominators. The text experiment assumes three familiar examples, one unknown line and a structured query. It retrains on each consistent token order. The scoring examples test aggregation over independently replayed rows, including a grounded wrong answer and a lucky guess. A separate evaluator must verify provenance, connectivity, scope and conflicts upstream. Never treat this toy reducer as authority for evidence or external action.
+
+The empty exposure.csv records document checkpoints. Enter one copy per run and condition. Use fractions for rates. Count each held-out family equally in the main report. Preserve unmatched, missing and failed items in their original denominators. No experiment here completes a production checkpoint.

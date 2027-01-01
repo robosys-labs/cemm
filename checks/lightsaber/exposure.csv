@@ -1,0 +1,6 @@
+run_id,split,protocol,condition,documents,teaching_tokens,distinct_events,origin_families,feedback_turns,seed_digest,families_tested,determinate_n,foil_n,grounding_precision,grounding_recall,binding_recall_at_5,answered_n,grounded_n,grounded_correct_n,coverage,grounded_precision,grounded_correct_over_all,paired_contrast_success,foil_false_assertion,abstention,brier,log_loss,interference_retention,changed_unrelated_n,duplicate_credit_n,replay_mismatches_n,cpu_ms_per_1k,p95_query_ms,peak_bytes,cost_info,paired_gain,ci95_low,ci95_high
+,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,10,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
