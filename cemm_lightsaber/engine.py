@@ -132,7 +132,7 @@ class Exposure:
     pending: tuple
 
 
-def read(snapshot, patterns, text, address, budget=64):
+def read(snapshot, patterns, text, address, budget=64, on_frontier=None):
     """Freeze the entire frontier at the gap. Never pass the suffix to generation."""
     state, facts, observed, pending = {}, [], [], []
     fragment, pages = None, ()
@@ -156,6 +156,8 @@ def read(snapshot, patterns, text, address, budget=64):
         elif fragment is None:
             fragment = expose(line, a, state, budget)
             pages = tuple((s, propose(snapshot, s, budget)) for s in fragment.sites)
+            if on_frontier:
+                on_frontier(pages)
         else:
             pending.append((a, ()))
     return Exposure(fragment, pages, tuple(observed), tuple(facts), tuple(pending))

@@ -22,7 +22,7 @@ class Site:
 
     @property
     def block(self):
-        return self.pattern, self.relation, self.positions
+        return self.pattern, self.relation, self.positions, len(self.arguments), len(self.targets)
 
 
 @dataclass(frozen=True, slots=True)
