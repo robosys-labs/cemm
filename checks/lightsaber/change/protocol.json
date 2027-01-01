@@ -1,0 +1,11 @@
+{
+  "base": "1c64c50decec58e1bc080af8166ce10a9cc9e872",
+  "inputs": "composition/protocol.json",
+  "baseline": "partial/cold.json",
+  "scope": "Repeated development panels, 504 unchanged questions. Source structures inspected during development. No new lessons, reference inputs or questions in training. Score best and conditional estimates separately.",
+  "units": "Isolate distinct passages. Ingest source only, replay the journal, withdraw the source. Recompute pre-outcome forecasts on prefixes. Inspect every changed event proposal against its passage. Count report differences, event-conditioned weight updates, actual new value hits, disjoint predictive reuse, and answers attributable by ablation separately. Group questions by passage. Never count alternative alignments, duplicate deliveries, width updates, null or read support as learned changes.",
+  "hypotheses": "Across surface frames test persistence against writes of event operands with an unrelated-report alternative. Keep the frame identification conditional. Measure innovation separately when the result is absent from the event. No inferred action from two reports.",
+  "transfer": "Require earlier complete observations preceding a new event, distinct bound participants and a forecast frozen before its outcome. Count measurable reuse and misses, including unrelated outcomes. Report zero if no eligible examples.",
+  "controls": "Intervene on the outcome only. Verify transfer, revision, source-family dependence, unknown labels, chronology, read-only questions, competing programs, unobserved outcomes, punctuation scope, and invariance to opaque token substitution.",
+  "runs": "Rerun cold with and without transition projection, historical exposure, all regression tests and the frozen legacy funnel. Keep first failures. No claim about causality or correctness from replay alone."
+}
