@@ -1,0 +1,42 @@
+{
+  "SEED": [
+    [
+      "P saw the X",
+      [
+        "S",
+        "X",
+        "P"
+      ]
+    ],
+    [
+      "P held the X",
+      [
+        "H",
+        "X",
+        "P"
+      ]
+    ],
+    [
+      "P owned the X",
+      [
+        "O",
+        "X",
+        "P"
+      ]
+    ]
+  ],
+  "D1": "Bea saw the lamp\nIvo held the lamp\nIvo owned the lamp\nIvo daxed the lamp to Bea\nBea held the lamp",
+  "D2": "Dara saw the book\nKemi held the book\nNia owned the book\nKemi daxed the book to Dara\nNia owned the book",
+  "Q": "Ali saw the key\nJo held the key\nEve owned the key\nJo daxed the key to Ali",
+  "ALT": "Dara saw the book\nKemi held the book\nKemi owned the book\nKemi daxed the book to Dara\nKemi owned the book",
+  "REVERSED": "Dara saw the book\nKemi held the book\nNia owned the book\nKemi daxed the book to Dara\nDara owned the book",
+  "QUESTION": "Who held the key?",
+  "UNSEEN": "v771 v898 v912",
+  "OWNER_QUERY": "Who owned the key?",
+  "NAMES": [
+    "Jo",
+    "Ali",
+    "Eve"
+  ],
+  "KEY": "key"
+}
