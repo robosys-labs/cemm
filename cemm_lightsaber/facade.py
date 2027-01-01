@@ -290,9 +290,9 @@ def _bind(s, prefix, exp, proposed):
                             addr.start == a.start for addr,_,_,_ in facts):
                         touched = True
         gaps = (('interference',),) if touched else ()
-        if any(any(_spans(tokens,key)) for _,tokens in exp.exhausted):
-            gaps += (('budget',),)
         match = proposed,None,gaps
+    if any((r,k) == (relation,key) for _,r,k in exp.incomplete_fields):
+        match = match[0],match[1],match[2]+(('budget',),)
     return prefix,relation,key,(),(),match,exp
 
 

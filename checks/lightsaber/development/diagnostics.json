@@ -216,16 +216,16 @@
       "sha256": "efa736b29f5f07e4a8c7a3523620fe7e001fa15741d901ddecbdd0f382a4d878"
     },
     "instantiate": {
-      "first": 543,
-      "last": 616,
+      "first": 549,
+      "last": 622,
       "module": "cemm_lightsaber.engine",
       "sha256": "243d81687e5d4cb5e196a14e2f22b3a1104cec8bc9bc0d9f21f6e4bb7a0db6b5"
     },
     "read": {
-      "first": 399,
-      "last": 541,
+      "first": 400,
+      "last": 547,
       "module": "cemm_lightsaber.engine",
-      "sha256": "bb76d035d06374a5d88ae5b782d333b3f07efe9d5647a7d22c7d647f30cac472"
+      "sha256": "69e66f9305446307b0be59f23d6c5d808a5a0b3e839796c87b7bd85140057d9e"
     }
   },
   "original_exposure": [

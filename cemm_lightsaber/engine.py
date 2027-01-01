@@ -338,6 +338,7 @@ class Exposure:
     relations: tuple = ()
     attestations: tuple = ()
     local_rows: tuple = ()
+    incomplete_fields: tuple = ()
 
     @property
     def fragment(self):
@@ -406,7 +407,7 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
     clauses = _extensions(clauses, patterns, descriptions)
     effects = snapshot.views.get('effects', {}) if project else {}
     source = induction.source_id(text) if project else address.document
-    relations, attestations = [], []
+    relations, attestations, incomplete = [], [], {}
     frontier = induction.Frontier()
     events = tuple(dict.fromkeys(block[0] for block in effects))
     origins = ({}, {})
@@ -504,19 +505,24 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
                 observed.extend(frontier.outcomes(incoming, active))
             if not fragment.sites:
                 # Only preceding observations supply a candidate environment.
+                unfinished = False
                 for env, mask in frontier.environments(tokens, incoming):
+                    if unfinished:
+                        incomplete.update(dict.fromkeys((a,r,k) for r,k in env))
+                        continue
                     extra = expose(line, a, env, budget, mask)
                     if len(fragment.sites) + len(extra.sites) > budget:
                         # Retain the partial proposals without attributing an
                         # outcome to a winner of an unfinished comparison.
-                        exhausted.append((a,tokens))
-                        blocked.update((s.relation,k) for s in fragment.sites for k in s.targets)
-                        break
+                        incomplete.update(dict.fromkeys((a,r,k) for r,k in env))
+                        unfinished = True
+                        continue
                     if extra.sites:
                         fragment = replace(fragment,
                             spans=tuple(dict.fromkeys(fragment.spans+extra.spans)),
                             sites=fragment.sites+extra.sites)
             frontier.add(incoming)
+            blocked.update((r,k) for addr,r,k in incomplete if addr == a)
         if action or not choices:
             pages = tuple((s, propose(snapshot, s, budget)) for s in fragment.sites)
             groups.append((fragment, pages))
@@ -538,7 +544,7 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
     return Exposure(tuple(groups), tuple(observed), tuple(facts), tuple(pending),
                     frozenset(blocked), tuple(references), tuple(supports),
                     exhausted=tuple(exhausted), relations=tuple(relations),
-                    attestations=tuple(attestations))
+                    attestations=tuple(attestations), incomplete_fields=tuple(incomplete))
 
 def instantiate(exposure, prefix, relation, key, blocks, budget, *, sequence=False):
     """Bind a learned pattern when forward discovery lacks a pre-state.
