@@ -94,11 +94,21 @@ class Discourse(unittest.TestCase):
 
     def test_unexplained_intervention_never_preserves_by_default(self):
         r = read_both()
-        for key in ('unseen','double','unknown_later','between'):
+        for key in ('unseen','unknown_later','between'):
             with self.subTest(key=key):
                 p = r.ask(D[key])
                 self.assertIsNone(p.best)
                 self.assertIn(('interference',), p.validation.open_dependencies)
+
+    def test_two_witnessed_interventions_follow_one_another(self):
+        r = read_both()
+        p = r.ask(D['double'])
+        self.assertEqual(p.best, D['owner_answer'])
+        self.assertFalse(p.validation.open_dependencies)
+        self.assertEqual(len(p.validation.reconstruction[2].steps), 2)
+        self.assertAlmostEqual(p.score(p.best), r.ask(B).score(p.best))
+        r.retract('1')
+        self.assertIsNone(r.ask(D['double']).best)
 
     def test_changing_only_the_outcome_changes_the_program(self):
         r = read_both()

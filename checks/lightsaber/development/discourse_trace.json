@@ -494,27 +494,32 @@
       ]
     },
     "double": {
-      "answer": null,
+      "answer": "Kofi",
       "estimate": "Kofi",
-      "missing": [
-        [
-          "interference"
-        ]
-      ],
+      "missing": [],
       "ranked": [
         [
           1,
           "Kofi",
-          1.0,
-          [
-            [
-              "interference"
-            ]
-          ]
+          0.9333333333333333,
+          []
+        ],
+        [
+          2,
+          "June",
+          0.03333333333333333,
+          []
+        ],
+        [
+          3,
+          "Sam",
+          0.03333333333333333,
+          []
         ]
       ],
       "revision": 3,
       "roots": [
+        "0",
         "1"
       ]
     },
@@ -849,34 +854,34 @@
   },
   "functions": {
     "Exposure.interventions": {
-      "first": 199,
-      "last": 215,
+      "first": 350,
+      "last": 372,
       "module": "cemm_lightsaber.engine",
-      "sha256": "e46dd3a3ce1b830d331c676480331cd8a87b570745d65672447d28e5399e9efe"
+      "sha256": "1e6d9a092e68a8a80d16f25481bc4dc8f8b46acf4e787d843fbf1ba786856317"
     },
     "Reading._description": {
       "first": 92,
       "last": 115,
       "module": "cemm_lightsaber.facade",
-      "sha256": "64cf53cff41646705247a89dbd9c26011f01e5386588c068492b600ad78c5a02"
+      "sha256": "beb7fccaa4effbd1b4e79f12f8018039fe0134e11aca5905fbf1d1e57bbbda70"
     },
     "Reading._evaluate": {
       "first": 136,
-      "last": 191,
+      "last": 204,
       "module": "cemm_lightsaber.facade",
-      "sha256": "e679ecd8890ab61e22657d982e0bbeceeee0c82a945bb524e1ccc5255b9e020a"
+      "sha256": "ef38096234b2ef9fb76fa79a66189d25adbd4f1c77e5ba8231ab25d114fc49b9"
     },
     "_decompose": {
-      "first": 99,
-      "last": 113,
+      "first": 161,
+      "last": 233,
       "module": "cemm_lightsaber.engine",
-      "sha256": "5297cbbe1e9cddb85381a7e5f4d5bcbdf69ac4303fa287ead7231e1eba4c2823"
+      "sha256": "67f26d8b4082a224e107321b2f7be603a1c242280049262c7e199bdaa91a462e"
     },
     "_parallel": {
-      "first": 246,
-      "last": 296,
+      "first": 251,
+      "last": 303,
       "module": "cemm_lightsaber.learning",
-      "sha256": "a7c9847921fbb2326b0db6b647592b7e3c880aa378d8c44905f770bdf8b869a9"
+      "sha256": "850166f43ea8b108f1700534c65aa22178ab19594cf54c39711011625880df0e"
     },
     "_references": {
       "first": 84,
@@ -885,20 +890,20 @@
       "sha256": "9ddb6bc1d0de30c5244eede78df6bc06f46938b489d68a18dff18243f62aae97"
     },
     "instantiate": {
-      "first": 327,
-      "last": 390,
+      "first": 505,
+      "last": 568,
       "module": "cemm_lightsaber.engine",
-      "sha256": "6aed0e746ae1d4dc32f24bd4a61221e362d6180bf85acc42a7502820fb3789f6"
+      "sha256": "395c56dcecf53d8425d4b241ac079e10f94d0007f8384c7c592aeaa777bd3aec"
     },
     "read": {
-      "first": 233,
-      "last": 325,
+      "first": 390,
+      "last": 503,
       "module": "cemm_lightsaber.engine",
-      "sha256": "eef7733aa232df4a34fdd6e39a1ec9ec84e92c24068f525850247c3e3c1cd016"
+      "sha256": "ad429bc0c80584b42a925ce9b9796a72050d1da7e2c259ff90900d4041291080"
     },
     "references": {
-      "first": 47,
-      "last": 55,
+      "first": 50,
+      "last": 58,
       "module": "cemm_lightsaber.memory",
       "sha256": "9a883c67b3ed5358435c536d5e3e7397d9b095e0f4205e6dce439f339b38f882"
     },
@@ -972,7 +977,8 @@
             "end": 44,
             "path": [
               "0",
-              "1"
+              "0",
+              "0"
             ],
             "revision": 1,
             "scope": "local",

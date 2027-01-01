@@ -96,21 +96,141 @@ def _references(tokens, spans, origins, rules):
                             addresses, tuple(premises))
 
 
-def _decompose(rule, slots, tokens, clauses):
-    """Factor a captured span by unifying its head slot with the enclosing slot."""
-    branches = {}
-    for role, (i,j) in enumerate(slots):
-        for inner, offsets in _captures(clauses, tokens[i:j]):
-            nested = tuple((i+a, i+b) for a,b in offsets)
-            outer = list(slots)
-            outer[role] = nested[role]
-            branch = ((rule[1], tuple(outer), None), (inner[1], nested, (i,j)))
-            branches.setdefault(branch, []).extend(clauses[inner])
-    if branches:
-        for branch, support in branches.items():
-            yield branch, tuple(support)
-    else:
-        yield ((rule[1],slots,None),), ()
+def _extensions(clauses, frames, descriptions):
+    """Project a witnessed join onto other aligned frames, in either direction.
+
+    Keep the source of the join and of the predicate. The shared head is a
+    property of the embedded construction, independent of its parent's role.
+    """
+    result = {key: (edges, False) for key, edges in clauses.items()}
+    for (pattern, (_, head)), edges in clauses.items():
+        if head is None:
+            continue
+        # Require a separate boundary between the head and the other operand.
+        if pattern[0] == head:
+            join = pattern[1:pattern.index(1-head)]
+            left = True
+        elif pattern[-1] == head:
+            join = pattern[pattern.index(1-head)+1:-1]
+            left = False
+        else:
+            continue
+        if not join:
+            continue
+        for frame, relation in frames:
+            for slot in (0, 1):
+                residual = tuple(x for x in frame if x != slot)
+                if len(residual) == 1:
+                    continue
+                form = (slot,*join,*residual) if left else (*residual,*join,slot)
+                key = form, (relation,slot)
+                if key in clauses:
+                    continue
+                support = edges + descriptions.get((frame,relation), ())
+                previous = result.get(key, ((), True))[0]
+                result[key] = tuple(dict.fromkeys(previous+support)), True
+    return result
+
+
+def _operands(form, tokens, budget):
+    """Event captures are occurrence-indexed. Several slots may share a role."""
+    stack = [(0,0,())]
+    while stack:
+        i,j,slots = stack.pop()
+        if i == len(form):
+            if j == len(tokens):
+                yield slots
+            continue
+        if type(form[i]) is str:
+            if j < len(tokens) and tokens[j] == form[i]:
+                stack.append((i+1,j+1,slots))
+            continue
+        last = len(tokens) - (len(form)-i-1)
+        for end in range(j+1,last+1):
+            if i+1 == len(form) and end != len(tokens):
+                continue
+            if i+1 < len(form) and type(form[i+1]) is str and tokens[end] != form[i+1]:
+                continue
+            budget -= 1
+            if budget < 0:
+                yield None
+                return
+            stack.append((i+1,end,slots+((j,end),)))
+
+
+def _decompose(patterns, descriptions, tokens, clauses, budget, events=()):
+    """Bottom-up chart over reachable spans. Each edge strictly shortens its input.
+
+    Rank by explained literal positions, preferring attested attachments on a
+    tie. Keep all equal readings. Never call a truncated search unambiguous.
+    """
+    root = 0, len(tokens)
+    todo = [root]
+    chart, options = {}, {}
+    work = 0
+    while todo:
+        extent = todo.pop()
+        if extent in options:
+            continue
+        i,j = extent
+        rows = options[extent] = []
+        outer = extent == root
+        if outer and clauses:
+            for form in events:
+                if len(tokens) <= len(form):
+                    continue
+                for slots in _operands(form, tokens, budget):
+                    if slots is None:
+                        return None
+                    rows.append((form, None, slots, (), (len(form)-len(slots), 0)))
+                    todo.extend(slots)
+        for rule, offsets in _captures(patterns if outer else clauses, tokens[i:j]):
+            slots = tuple((i+a,i+b) for a,b in offsets)
+            form, label = rule
+            if outer:
+                r, head = label, None
+                support, projected = descriptions.get(rule, ()), False
+            else:
+                (r, head), (support, projected) = label, clauses[rule]
+                work += 1
+                if work > budget:
+                    return None
+            rows.append((r, head, slots, support, (len(form)-2, -int(projected))))
+            if clauses:
+                todo.extend(slots)
+    for extent in sorted(options, key=lambda interval: interval[1]-interval[0]):
+        best, alternatives = None, {}
+        for relation, head, slots, support, cost in options[extent]:
+            children = []
+            for role, slot in enumerate(slots):
+                rank, subtree = chart.get(slot, (None, {}))
+                if not subtree:
+                    children.append(((slot, (), ()),))
+                    continue
+                cost = tuple(a+b for a,b in zip(cost,rank))
+                fallback = tuple(x for x in relation if type(x) is int)[role] if type(relation) is tuple else role
+                children.append(tuple((nodes[0][1][fallback if h is None else h], nodes, edges)
+                                      for (h,nodes),edges in subtree.items()))
+            if type(relation) is tuple and not any(group[0][1] for group in children):
+                # Plain events use the existing discovery/instantiation path.
+                continue
+            if best is not None and cost < best:
+                continue
+            if best is None or cost > best:
+                best, alternatives = cost, {}
+            for pair in product(*children):
+                heads = tuple(child[0] for child in pair)
+                nodes = [(relation, heads, extent, ())]
+                edges = dict.fromkeys(support)
+                for role, (_, nested, roots) in enumerate(pair):
+                    nodes.extend((r,s,a,(str(role),)+path) for r,s,a,path in nested)
+                    edges.update(dict.fromkeys(roots))
+                key = head, tuple(nodes)
+                alternatives.setdefault(key, {}).update(edges)
+                if len(alternatives) > budget:
+                    return None
+        chart[extent] = best, alternatives
+    return {nodes: tuple(edges) for (_,nodes),edges in chart[root][1].items()}
 
 
 @dataclass(frozen=True, slots=True)
@@ -119,6 +239,35 @@ class Fragment:
     spans: tuple
     sites: tuple
     unresolved: tuple
+
+
+def _attached_event(action, tokens, address, span, links, state, effects):
+    """Bind the heads of decomposed operands without rewriting the source."""
+    pattern, slots, _, _ = action
+    roles = tuple(x for x in pattern if type(x) is int)
+    spans, sites = [], []
+    known = ({k for r,k in state}, set(state.values()))
+    for role, (i,j) in zip(roles, slots):
+        pos = span(i,j)
+        link = links.get((pos, role))
+        term = ' '.join(tokens[i:j])
+        if link:
+            if not link.antecedent:
+                return Fragment(address, tuple(spans), (), (pos,))
+            term, = link.candidates
+        elif j-i > 1 and term not in known[role]:
+            return Fragment(address, tuple(spans), (), (pos,))
+        spans.append((pos,role,term))
+    args = tuple(t for _,role,t in spans if role == 1)
+    for block in effects:
+        shape, field, positions, _, _ = block
+        if shape == pattern:
+            refs = tuple(dict.fromkeys(spans[j][2] for j in positions))
+            prior = tuple(state.get((field,k)) for k in refs)
+            site = Site(pattern, field, args, refs, prior, address, positions)
+            if site.block == block:
+                sites.append(site)
+    return Fragment(address, tuple(spans), tuple(sites), ())
 
 
 def _alignments(tokens, keys, participants, links=()):
@@ -183,6 +332,8 @@ class Exposure:
     blocked: frozenset
     references: tuple = ()
     supports: tuple = ()
+    query_edges: tuple = ()
+    exhausted: tuple = ()
 
     @property
     def fragment(self):
@@ -196,21 +347,27 @@ class Exposure:
     def usable(self, site):
         return not any((site.relation, key) in self.blocked for key in site.targets)
 
-    def interventions(self, key, since, executed=None):
+    def interventions(self, key, since, executed=None, until=None):
         """A later gap is local only when its targets are demonstrably disjoint."""
         gaps = set()
+        used = executed if isinstance(executed, tuple) else (executed,)
+        def relevant(a):
+            return since <= a.start and (until is None or a.start < until)
+        for a, tokens in self.exhausted:
+            if relevant(a) and any(_spans(tokens, key)):
+                gaps.add(('budget',))
         for link in self.references:
-            if (link.address.start >= since and not link.antecedent
+            if (relevant(link.address) and not link.antecedent
                     and (link.role or not link.candidates or key in link.candidates)):
                 gaps.add(('identity',))
         for fragment, _ in self.groups:
-            if fragment.address.start < since or fragment.address == executed:
+            if not relevant(fragment.address) or fragment.address in used:
                 continue
             targets = {t for _,role,t in fragment.spans if role == 0}
             if key in targets or (not targets and executed is None):
                 gaps.add(('interference',))
         for a, alternatives in self.pending:
-            if a.start >= since and any(k == key for _,k,_ in alternatives):
+            if relevant(a) and any(k == key for _,k,_ in alternatives):
                 gaps.add(('alignment',))
         return tuple(sorted(gaps))
 
@@ -237,8 +394,11 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
     descriptions, clauses, rules = (snapshot.views.get(k, {}) if project else {}
                                     for k in ('descriptions','clauses','references'))
     patterns = tuple(dict.fromkeys((*patterns, *descriptions)))
+    clauses = _extensions(clauses, patterns, descriptions)
+    effects = snapshot.views.get('effects', {}) if project else {}
+    events = tuple(dict.fromkeys(block[0] for block in effects))
     origins = ({}, {})
-    references, supports = [], []
+    references, supports, exhausted = [], [], []
     for n, (start, end, question) in enumerate(units(text)):
         line = text[start:end]
         start += len(line) - len(line.lstrip())
@@ -256,16 +416,34 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
 
         links = {(link.address, link.role): link
                  for link in _references(tokens, span, origins, rules)}
-        choices = {}
-        for rule, slots in _captures(patterns, tokens):
-            for branch, edges in _decompose(rule, slots, tokens, clauses):
-                choices.setdefault(branch, []).extend(descriptions.get(rule, ()) + edges)
-        if len(choices) == 1:
+        choices = _decompose(patterns, descriptions, tokens, clauses, budget, events)
+        if choices is None:
+            pending.append((a, ()))
+            exhausted.append((a, tokens))
+            continue
+        action = None
+        if choices:
             branch, edges = next(iter(choices.items()))
-            for index, (relation, slots, extent) in enumerate(branch):
-                location = span(*extent) if extent else a
+            if len(choices) > 1:
+                shared = set(branch).intersection(*choices)
+                # Retain only facts shared under the same chain of governors.
+                paths = {path for _,_,_,path in shared}
+                branch = tuple(row for row in branch if all(row[-1][:i] in paths
+                               for i in range(len(row[-1])+1)))
+                rivals = tuple(dict.fromkeys((r, *(' '.join(tokens[i:j]) for i,j in slots))
+                               for tree in choices for r,slots,extent,path in tree if type(r) is str
+                               if (r,slots,extent,path) not in branch))
+                pending.append((a, rivals))
+                blocked.update((r,k) for r,k,_ in rivals)
+                edges = tuple(dict.fromkeys(e for row in choices.values() for e in row))
+            if branch and type(branch[0][0]) is tuple:
+                action, *branch = branch
+            for relation, slots, extent, path in branch:
+                location = span(*extent)
                 if len(branch) > 1:
-                    location = location.child(str(index))
+                    location = location.child('0')
+                    for step in path:
+                        location = location.child(step)
                 terms, sources = [], list(edges)
                 for role, (i,j) in enumerate(slots):
                     mention = span(i,j)
@@ -294,18 +472,17 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
                 if (relation, key) in active:
                     observed.append(fact)
                 state[relation, key] = value
-        elif choices:
-            rivals = tuple((r, *(' '.join(tokens[i:j]) for i,j in slots))
-                           for branch in choices for r,slots,_ in branch)
-            pending.append((a, rivals))
-            blocked.update((r,k) for r,k,_ in rivals)
-        else:
+        if action:
+            references.extend(link for link in links.values() if link not in references)
+            fragment = _attached_event(action, tokens, a, span, links, state, effects)
+        elif not choices:
             references.extend(links.values())
             starts = {a.start+w.start(): i for i,w in enumerate(words)} if links else {}
             positions = tuple((i, i + len(_tokens(link.surface)), link.role, link.candidates[0])
                               for link in links.values() if link.antecedent
                               for i in (starts[link.address.start],))
             fragment = expose(line, a, state, budget, positions)
+        if action or not choices:
             pages = tuple((s, propose(snapshot, s, budget)) for s in fragment.sites)
             groups.append((fragment, pages))
             if not pages:
@@ -322,18 +499,19 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
             if on_frontier:
                 on_frontier(pages)
     return Exposure(tuple(groups), tuple(observed), tuple(facts), tuple(pending),
-                    frozenset(blocked), tuple(references), tuple(supports))
+                    frozenset(blocked), tuple(references), tuple(supports),
+                    exhausted=tuple(exhausted))
 
-def instantiate(exposure, prefix, relation, key, blocks, budget):
+def instantiate(exposure, prefix, relation, key, blocks, budget, *, sequence=False):
     """Bind a learned pattern when forward discovery lacks a pre-state.
 
     Reuse the learned slot order. Only a singleton token or an already grounded
     phrase can occupy a slot. Unknown intervening material must remain visible.
     """
-    if (relation, key) in exposure.blocked:
+    if not sequence and (relation, key) in exposure.blocked:
         return
-    work = 0
     for fragment, _ in exposure.groups:
+        work = 0
         a = fragment.address
         tokens = _tokens(prefix[a.start:a.end])
         prior = {(r, k): v for addr,r,k,v in exposure.facts if addr.end <= a.start}
@@ -352,7 +530,7 @@ def instantiate(exposure, prefix, relation, key, blocks, budget):
                         continue
                     target, = refs
                     missing = ()
-                    if target != key:
+                    if target != key and not sequence:
                         if key in keys and target in keys:
                             continue
                         # A repeated but differently addressed mention permits a

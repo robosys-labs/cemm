@@ -1,11 +1,12 @@
 """One revision-pinned read path for observations, questions and projections."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 
 from . import learning, memory, selfmodel
 from .algebra import Force, Frame, Request
-from .engine import align, observations, read, units, instantiate
+from .engine import align, read, units, instantiate, _extensions, _decompose
 from .graph import Graph
+from .sequence import Chain, connect, execute
 from .situation import LANGUAGE, Program
 from .solve import Solver
 from .source import Address, name, natural, real
@@ -58,6 +59,10 @@ class Reading:
 
     def find(self, prefix, relation, key, exp=None):
         exp = exp or self.analyze(prefix)
+        if len(exp.groups) > 1:
+            linked = connect(exp, prefix, relation, key, self.views['effects'], self.budget)
+            if linked is not None:
+                return linked
         matches = [(s,p) for s,p in exp.pages if s.relation == relation
                    and key in s.targets and exp.usable(s)]
         if len(matches) > 1:
@@ -71,28 +76,23 @@ class Reading:
         return (*matches[0], ()) if matches and not candidates else None
 
     def frames(self, tokens):
-        # Keep alternative attachments separate. A learned alignment can support
-        # either the statement or the question, but cannot supply its own outcome.
-        for rule in self.patterns:
-            for fact in observations((rule,), tokens):
-                yield fact, ()
-        for rule, support in self.views['descriptions'].items():
-            for fact in observations((rule,), tokens):
-                yield fact, support
+        for facts, edges in self._trees(tokens):
+            yield facts[0], edges
 
-    def _question_support(self, q):
-        if not q.question or not self.views['descriptions']:
-            return ()
-        start, end, probe = tuple(units(q.question))[-1]
-        if not probe:
-            return ()
-        return tuple(e for _, edges in self.frames(tuple(q.question[start:end].split()))
-                     for e in edges)
+    def _trees(self, tokens):
+        descriptions = self.views['descriptions']
+        frames = tuple(dict.fromkeys((*self.patterns, *descriptions)))
+        clauses = _extensions(self.views['clauses'], frames, descriptions)
+        choices = _decompose(frames, descriptions, tokens, clauses, self.budget)
+        for nodes, edges in (choices or {}).items():
+            facts = tuple((r, *(' '.join(tokens[i:j]) for i,j in slots))
+                          for r,slots,_,_ in nodes)
+            yield facts, edges
 
     def _description(self, q, exp, since=0):
         if not q.question or q.missing:
             return None
-        query_edges = self._question_support(q)
+        query_edges = exp.query_edges
         attached = {}
         unresolved = set()
         support = {(a,r,k): edges for a,r,k,edges in exp.supports}
@@ -134,7 +134,9 @@ class Reading:
         return self._evaluate(q, match, exp)
 
     def _evaluate(self, q, match, exp):
-        rows = self.views['effects'].get(q.block, {})
+        chain = match and isinstance(match[0], Chain)
+        blocks = tuple(dict.fromkeys(s.block for s in match[0].steps)) if chain else (q.block,)
+        rows = self.views['effects'].get(blocks[0], {})
         if not rows or not match or q.missing:
             static = self._description(q, exp)
             if static is not None:
@@ -149,40 +151,51 @@ class Reading:
             if later is not None:
                 return later
             gaps += (('observation',),)
-        if len({v for a, v in field if a.end <= site.address.start}) > 1:
+        if not chain and len({v for a, v in field if a.end <= site.address.start}) > 1:
             gaps += (('state',),)
-        target = site.targets.index(q.owner) if q.owner in site.targets else 0
-        if not page or page.cursor:
-            # A completed learned construction can be executed without a new search.
-            # Never normalize the unfinished page itself.
-            codes = tuple(code for code, _ in next(iter(rows.values()))[1])
-            size = len(site.targets) * (len(site.arguments) + len(site.targets))
-            if len(codes) != size or len(set(codes)) != size:
-                raise ValueError("incomplete construction")
-            outputs = {c: Program(*c).apply(site)[target] for c in codes}
+        if chain:
+            inference, query = execute(site, exp, self.views['effects'], q.owner)
+            scores = {}
+            if inference.state_for((query,)) == 'exact':
+                for (value,), weight in inference.component_of(query).joint.items():
+                    if q.givens and value is not None:
+                        value = value == q.givens[0][1]
+                    scores[value] = scores.get(value, 0.) + weight
         else:
-            outputs = {p.code: row[target] for p, row in zip(page.programs, page.predictions)}
-        if q.givens:
-            fixed = q.givens[0][1]
-            outputs = {code: None if value is None else value == fixed
-                       for code, value in outputs.items()}
-        inference = learning.posterior(rows, tuple(outputs))
-        scores = learning.project_values(inference, outputs)
+            target = site.targets.index(q.owner) if q.owner in site.targets else 0
+            if not page or page.cursor:
+                # A completed learned construction can be executed without a new search.
+                # Never normalize the unfinished page itself.
+                codes = tuple(code for code, _ in next(iter(rows.values()))[1])
+                size = len(site.targets) * (len(site.arguments) + len(site.targets))
+                if len(codes) != size or len(set(codes)) != size:
+                    raise ValueError("incomplete construction")
+                outputs = {c: Program(*c).apply(site)[target] for c in codes}
+            else:
+                outputs = {p.code: row[target] for p, row in zip(page.programs, page.predictions)}
+            if q.givens:
+                fixed = q.givens[0][1]
+                outputs = {code: None if value is None else value == fixed
+                           for code, value in outputs.items()}
+            inference = learning.posterior(rows, tuple(outputs))
+            scores = learning.project_values(inference, outputs)
         # Keep evidence about interpretation separate from outcome factors. It
         # is required for replay but is never another vote for a program.
-        witnesses = [rows[k][2] for k in sorted(rows)]
-        witnesses.extend(self._question_support(q))
+        witnesses = [support[k][2] for block in blocks
+                     for support in (self.views['effects'][block],) for k in sorted(support)]
+        witnesses.extend(exp.query_edges)
         for addr, _, key, support in exp.supports:
-            if key in site.targets and addr.end <= site.address.start:
+            if key in site.targets and (addr.end <= site.address.start or site.address.contains(addr)):
                 witnesses.extend(support)
         for link in exp.references:
-            if site.address.contains(link.address):
+            if any(step.address.contains(link.address) for step in (site.steps if chain else (site,))):
                 witnesses.extend(link.support)
         edges = tuple(dict.fromkeys(witnesses))
-        gaps = tuple(dict.fromkeys(gaps + exp.interventions(q.owner, 0, site.address)))
+        if not chain:
+            gaps = tuple(dict.fromkeys(gaps + exp.interventions(q.owner, 0, site.address)))
         bindings = []
         for value, mass in scores.items():
-            opposing = tuple(e for _, weights, e in rows.values()
+            opposing = () if chain else tuple(e for _, weights, e in rows.values()
                              if all(w is None for code, w in weights if outputs[code] == value))
             missing = gaps + ((('prior',),) if value is None else ())
             bindings.append(Binding(value, edges, missing, opposing, mass))
@@ -216,11 +229,22 @@ def _question(s, text):
     if parts and parts[-1][2]:
         start, end, _ = parts[-1]
         prefix = text[:start].rstrip()
-        choices = tuple(dict.fromkeys(f for f,_ in s.frames(tuple(text[start:end].split()))))
+        choices = tuple(s._trees(tuple(text[start:end].split())))
         if len(choices) == 1:
-            relation, key, operand = choices[0]
+            ((relation, key, operand), *constraints), edges = choices[0]
             # Preserve a fixed participant in scope instead of converting it to a free slot.
             exp = s.analyze(prefix)
+            keys = {k for _,_,k,_ in exp.facts if k.casefold() == key.casefold()}
+            if len(keys) == 1:
+                key, = keys
+            # A nested question contributes requirements, never new facts.
+            for r,k,v in constraints:
+                observed = {x for _,field,target,x in exp.facts if (field,target) == (r,k)}
+                if observed != {v} or (r,k) in exp.blocked:
+                    return prefix, relation, key, (('constraint',r,k),), (), None, exp
+                edges += tuple(e for _,field,target,source in exp.supports
+                               if (field,target) == (r,k) for e in source)
+            exp = replace(exp, query_edges=tuple(dict.fromkeys(edges)))
             participants = {v for _,_,_,v in exp.facts}
             match = s.find(prefix, relation, key, exp)
             if match:
@@ -229,6 +253,16 @@ def _question(s, text):
             return prefix, relation, key, (), fixed, match, exp
         return prefix, 'unresolved', 'overlay', gap, (), None, None
     exp = s.analyze(text)
+    if len(exp.groups) > 1:
+        fields = {block[1] for block in s.views['effects']}
+        ports = dict.fromkeys((r,k) for _,r,k,_ in exp.facts if r in fields)
+        chains = [(r,k,match) for r,k in ports
+                  if (match := connect(exp, text, r, k, s.views['effects'], s.budget))]
+        if len(chains) == 1:
+            r,k,match = chains[0]
+            return text, r, k, (), (), match, exp
+        if chains:
+            return text, 'unresolved', 'overlay', gap, (), None, exp
     matches = [(site, page) for site, page in exp.pages
                if site.block in s.views['effects'] and exp.usable(site)]
     if len(matches) == 1 and len(matches[0][0].targets) == 1:

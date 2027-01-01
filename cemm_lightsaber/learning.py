@@ -33,7 +33,7 @@ def _unpack(encoded):
     return {code: w if w is not None else -inf for code, w in encoded}
 
 
-def posterior(rows, codes):
+def program_factors(rows, codes, variable):
     groups = defaultdict(dict)
     for key, (family, weights, _) in rows.items():
         groups[family][key] = _unpack(weights)
@@ -42,8 +42,13 @@ def posterior(rows, codes):
         contrast = family_log_factor(groups[family])
         if set(contrast) != set(codes):
             raise ValueError("changed program environment")
-        factors.append(Factor(('program',), {(c,): w for c, w in contrast.items()},
+        factors.append(Factor((variable,), {(c,): w for c, w in contrast.items()},
                               evidence=tuple(sorted(groups[family]))))
+    return factors
+
+
+def posterior(rows, codes):
+    factors = program_factors(rows, codes, 'program')
     return Solver().solve({'program': codes}, factors, query=('program',))
 
 
@@ -251,12 +256,13 @@ def _parallel(tx, episode, root, text):
     """
     facts = {int(f[0].path[-1]): f for f in episode.facts}
 
-    def record(context, address, anchor, rule):
+    def record(context, address, anchor, rule, head=None):
         pattern, relation = rule
         a, r, k, v = anchor
         identity = _id(root, context, (address.path, a.path, rule))
         premise = tx.derive(identity, requires=(root,), payload=(a.path, a.start, a.end, r, k, v))
-        tx.assert_edge(owner=owner_of(pattern), path=(relation,), value=(pattern,),
+        signature = (pattern,) if head is None else (pattern, head)
+        tx.assert_edge(owner=owner_of(pattern), path=(relation,), value=signature,
                        address=address, context=context, requires=(premise,))
 
     for fragment, pages in episode.groups:
@@ -291,9 +297,10 @@ def _parallel(tx, episode, root, text):
         # An operand may itself express a grounded relation. Abstract only
         # the embedded operand, independent of its enclosing construction.
         for outer, inner in ((previous, fact), (fact, previous)):
-            rules = {_alignment(term, inner) for term in outer[2:]} - {None}
+            rules = [(rule, role) for role, term in enumerate(outer[2:])
+                     if (rule := _alignment(term, inner))]
             if len(rules) == 1:
-                record('embedding', outer[0], inner, rules.pop())
+                record('embedding', outer[0], inner, *rules[0])
 
 
 def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, text):

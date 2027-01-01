@@ -29,8 +29,11 @@ def _constructions(snapshot, context):
     result = {}
     for edge in snapshot.supports:
         if isinstance(edge, Edge) and edge.frame.context == context:
-            pattern, = edge.value
+            pattern, *head = edge.value
             relation, = edge.path
+            if context == 'embedding':
+                # Older journals unified with the enclosing role at read time.
+                relation = relation, head[0] if head else None
             result.setdefault((pattern, relation), []).append(edge)
     return result
 
