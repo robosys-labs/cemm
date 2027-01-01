@@ -1,0 +1,31 @@
+{
+  "paired": "v1 p0 u1. v2 p0 u2.",
+  "paired2": "u1 q0 v1. u2 q0 v2.",
+  "clash": "u1 q0 v1. u2 q0 v5.",
+  "crossed": "u1 q0 v2. u2 q0 v1.",
+  "one": "v1 p0 u1. u1 q0 v1.",
+  "local": "v3 p0 u3.",
+  "direct": "t0 p0 u1?",
+  "other": "v2 p0 t0?",
+  "inverse": "u3 q0 t0?",
+  "withheld": "v3 p0 u3. u4 q0 t0?",
+  "rivals": "v1 p0 u1. v2 p0 u1.",
+  "isolated": "v2 p0 u2. t0 p0 u1?",
+  "spliced": "v1 p0 u2. v2 r0 u1. t0 p0 u1?",
+  "probe_only": "v1 p0 u1? t0 p0 u1?",
+  "change": "v1 p0 u1. v2 p0 u2. v1 g1 u1 j1 v2. v2 p0 u1.",
+  "counter": "v1 p0 u1. v2 p0 u2. v1 g1 u1 j1 v2. v1 p0 u1.",
+  "transfer": "v3 p0 u3. v4 p0 u4. v3 g1 u3 j1 v4. t0 p0 u3?",
+  "short": "v3 p0 u3. v4 p0 u4. v3 g1 u3 j1 v4.",
+  "multi": "v1 p9 h3 u1. v2 p9 h3 u2. t0 p9 h3 u2?",
+  "lexical": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "u1",
+    "u2",
+    "p0",
+    "q0"
+  ]
+}
