@@ -1,0 +1,24 @@
+{
+  "base": "93ff4df21485dfd421ea90086ece9a01e8071248",
+  "training": [
+    "checks/lightsaber/additional.json#seed",
+    "checks/lightsaber/development/discourse.json#documents"
+  ],
+  "noise": 0.1,
+  "budget": 64,
+  "read_only": true,
+  "independent": [
+    "evaluation/ordinary_a6.txt",
+    "evaluation/prose_holdout_v1.json",
+    "evaluation/mc160_open_test.json"
+  ],
+  "author_track": "Freeze at least 12 new ordinary prose questions after code freeze, before first inference. Include nested clauses, repeated events, combined cases, distractors, rewordings and unknowns. Report separately. No teaching changes.",
+  "scoring": "One read of the unchanged passage per question. Full denominator. Count best and case-folded whitespace-normalized exact answers, record unresolved cases. No option selection or fallback. Evaluate annotation-free interpretation separately from question performance.",
+  "sha256": {
+    "checks/lightsaber/additional.json": "2c3bfd37dfc3a86db2f0e9af7920662ebf9c8a91c73137fef080e1eb8783e951",
+    "checks/lightsaber/development/discourse.json": "5e2d9dbca000693b777f5b23281facfa6b662f7e39520736698342d2f2f63c88",
+    "evaluation/ordinary_a6.txt": "03e35e8f5ae20d556c7b3400ce5cb23a8162ef3a66efa7ba408bb2480f417a04",
+    "evaluation/prose_holdout_v1.json": "7c29848e13c7ee3731bcc15333e549b42d8d4de651872d178818ad6728698b6a",
+    "evaluation/mc160_open_test.json": "c7d81419faed195f0b0765a587ab1994b8312aaa07e4833a0b5e4f679a79cb7d"
+  }
+}
