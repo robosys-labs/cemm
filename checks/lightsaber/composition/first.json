@@ -1,0 +1,2513 @@
+{
+  "fresh": {
+    "answered": 8,
+    "candidates": 14,
+    "exact": 8,
+    "mapped": 15,
+    "multi_event": 7,
+    "n": 20,
+    "nested": 8,
+    "open": 9,
+    "withheld": 3,
+    "wrong": 0
+  },
+  "items": {
+    "bakery": {
+      "alternatives": [
+        [
+          1,
+          "the girl",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "the girl",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the girl",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          46,
+          116,
+          "r2",
+          "the puppy",
+          "Dawn"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          59,
+          116,
+          "r0",
+          "the puppy",
+          "the girl"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          74,
+          103,
+          "r1",
+          "the bakery",
+          "the girl"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [],
+      "target": "the bakery",
+      "work": 1
+    },
+    "camera": {
+      "alternatives": [
+        [
+          1,
+          "Priya",
+          0.9333333333333333,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Hugo",
+          0.03333333333333333,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          3,
+          "Tess",
+          0.03333333333333333,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Priya",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "substitution",
+          "0",
+          102,
+          121
+        ],
+        [
+          "substitution",
+          "1",
+          49,
+          68
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          39,
+          60,
+          "r1",
+          "the camera",
+          "Priya"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          0,
+          2,
+          []
+        ],
+        [
+          74,
+          76,
+          [
+            "the camera"
+          ]
+        ],
+        [
+          98,
+          100,
+          [
+            "the camera"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "identity"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "open",
+      "steps": [
+        [
+          62,
+          84,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Omar",
+            "Tess"
+          ],
+          [
+            "the camera"
+          ]
+        ],
+        [
+          86,
+          108,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Tess",
+            "Hugo"
+          ],
+          [
+            "the camera"
+          ]
+        ]
+      ],
+      "target": "the camera",
+      "work": 36
+    },
+    "choir": {
+      "alternatives": [
+        [
+          1,
+          "the caretaker",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "the caretaker",
+      "candidate": true,
+      "depth": 1,
+      "estimate": "the caretaker",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          30,
+          98,
+          "r0",
+          "the lantern",
+          "The boy"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          63,
+          98,
+          "r1",
+          "the lantern",
+          "the caretaker"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          30,
+          54,
+          "r2",
+          "The boy",
+          "Mia"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [],
+      "target": "the lantern",
+      "work": 1
+    },
+    "clinic": {
+      "alternatives": [
+        [
+          1,
+          "Ali",
+          0.9333333333333333,
+          [
+            [
+              "identity"
+            ],
+            [
+              "interference"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Cora",
+          0.03333333333333333,
+          [
+            [
+              "identity"
+            ],
+            [
+              "interference"
+            ]
+          ]
+        ],
+        [
+          3,
+          "Min",
+          0.03333333333333333,
+          [
+            [
+              "identity"
+            ],
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Ali",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "substitution",
+          "0",
+          102,
+          121
+        ],
+        [
+          "substitution",
+          "1",
+          49,
+          68
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          28,
+          46,
+          "r1",
+          "the watch",
+          "Ali"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          0,
+          2,
+          []
+        ],
+        [
+          58,
+          60,
+          [
+            "the watch"
+          ]
+        ],
+        [
+          80,
+          82,
+          [
+            "the watch"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "identity"
+        ],
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "open",
+      "steps": [
+        [
+          48,
+          67,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Bo",
+            "Min"
+          ],
+          [
+            "the watch"
+          ]
+        ],
+        [
+          69,
+          90,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Min",
+            "Cora"
+          ],
+          [
+            "the watch"
+          ]
+        ]
+      ],
+      "target": "the watch",
+      "work": 36
+    },
+    "gallery": {
+      "alternatives": [
+        [
+          1,
+          "Mae",
+          0.9333333333333333,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Ben",
+          0.03333333333333333,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ],
+        [
+          3,
+          "Cleo",
+          0.03333333333333333,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Mae",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "substitution",
+          "0",
+          102,
+          121
+        ],
+        [
+          "substitution",
+          "1",
+          49,
+          68
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          36,
+          56,
+          "r1",
+          "the drawing",
+          "Mae"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          70,
+          72,
+          [
+            "the drawing"
+          ]
+        ],
+        [
+          92,
+          94,
+          [
+            "the drawing"
+          ]
+        ],
+        [
+          116,
+          118,
+          [
+            "the drawing"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "open",
+      "steps": [
+        [
+          58,
+          79,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Ruth",
+            "Ben"
+          ],
+          [
+            "the drawing"
+          ]
+        ],
+        [
+          81,
+          102,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Ben",
+            "Cleo"
+          ],
+          [
+            "the drawing"
+          ]
+        ]
+      ],
+      "target": "the drawing",
+      "work": 36
+    },
+    "garage": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          23,
+          "r0",
+          "the toolbox",
+          "Pia"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          36,
+          38,
+          [
+            "the toolbox"
+          ]
+        ],
+        [
+          63,
+          65,
+          [
+            "the toolbox"
+          ]
+        ],
+        [
+          87,
+          89,
+          [
+            "the toolbox"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "the toolbox after that",
+      "work": 0
+    },
+    "instruments": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          17,
+          "r1",
+          "the horn",
+          "Jon"
+        ],
+        [
+          [
+            "1"
+          ],
+          19,
+          39,
+          "r1",
+          "the violin",
+          "Miro"
+        ]
+      ],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          53,
+          55,
+          [
+            "the horn",
+            "the violin"
+          ]
+        ],
+        [
+          73,
+          75,
+          [
+            "the horn",
+            "the violin"
+          ]
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "library": {
+      "alternatives": [
+        [
+          1,
+          "the girl",
+          1.0,
+          [
+            [
+              "identity"
+            ],
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the girl",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          66,
+          "r2",
+          "the book",
+          "Owen"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          13,
+          66,
+          "r0",
+          "the book",
+          "the girl"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          27,
+          53,
+          "r2",
+          "the girl",
+          "Mona"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          84,
+          86,
+          [
+            "the book",
+            "the girl"
+          ]
+        ],
+        [
+          111,
+          113,
+          [
+            "the book",
+            "the girl"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "identity"
+        ],
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the book",
+      "work": 1
+    },
+    "market": {
+      "alternatives": [
+        [
+          1,
+          "Mo",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Eli",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "Finn",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Mo",
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Mo",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          24,
+          "r0",
+          "the peaches",
+          "Finn"
+        ],
+        [
+          [
+            "1"
+          ],
+          26,
+          49,
+          "r0",
+          "the flowers",
+          "Uma"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          51,
+          86,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Finn",
+            "Eli"
+          ],
+          [
+            "the peaches"
+          ]
+        ],
+        [
+          125,
+          158,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Eli",
+            "Mo"
+          ],
+          [
+            "the peaches"
+          ]
+        ]
+      ],
+      "target": "the peaches",
+      "work": 18
+    },
+    "parade": {
+      "alternatives": [
+        [
+          1,
+          "the child",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the child",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          87,
+          "r2",
+          "the drum",
+          "During the parade, Lou"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          31,
+          87,
+          "r0",
+          "the drum",
+          "the child"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          45,
+          74,
+          "r1",
+          "the flute",
+          "the child"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the drum",
+      "work": 1
+    },
+    "pier": {
+      "alternatives": [
+        [
+          1,
+          "the porter",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "the porter",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the porter",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          39,
+          113,
+          "r2",
+          "the blue case",
+          "Leni"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          52,
+          113,
+          "r0",
+          "the blue case",
+          "the porter"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          71,
+          100,
+          "r2",
+          "the porter",
+          "Felix"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [],
+      "target": "the blue case",
+      "work": 1
+    },
+    "platform": {
+      "alternatives": [
+        [
+          1,
+          "the guard",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the guard",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          36,
+          102,
+          "r2",
+          "the bag",
+          "Vera"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          49,
+          102,
+          "r0",
+          "the bag",
+          "the guard"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          62,
+          89,
+          "r2",
+          "the guard",
+          "Noor"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the bag",
+      "work": 1
+    },
+    "quay": {
+      "alternatives": [
+        [
+          1,
+          "Gil",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Rae",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "the sailor",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Gil",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "Gil",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0",
+            "1"
+          ],
+          11,
+          66,
+          "r0",
+          "the map",
+          "the sailor"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          24,
+          53,
+          "r2",
+          "the sailor",
+          "Jules"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          0,
+          78,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Mei",
+            "Rae"
+          ],
+          [
+            "the map"
+          ]
+        ],
+        [
+          80,
+          110,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Rae",
+            "Gil"
+          ],
+          [
+            "the map"
+          ]
+        ]
+      ],
+      "target": "the map",
+      "work": 36
+    },
+    "relay": {
+      "alternatives": [
+        [
+          1,
+          "Inez",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Cam",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "Uma",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Inez",
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Inez",
+      "events": 3,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          21,
+          "r0",
+          "the baton",
+          "Cam"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          23,
+          55,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Cam",
+            "Sol"
+          ],
+          [
+            "the baton"
+          ]
+        ],
+        [
+          57,
+          89,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Sol",
+            "Uma"
+          ],
+          [
+            "the baton"
+          ]
+        ],
+        [
+          91,
+          124,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Uma",
+            "Inez"
+          ],
+          [
+            "the baton"
+          ]
+        ]
+      ],
+      "target": "the baton",
+      "work": 72
+    },
+    "station": {
+      "alternatives": [
+        [
+          1,
+          "Jo",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Lina",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "Otto",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Jo",
+      "candidate": true,
+      "depth": 1,
+      "estimate": "Jo",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "substitution",
+          "0",
+          102,
+          121
+        ],
+        [
+          "substitution",
+          "1",
+          49,
+          68
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          63,
+          "r2",
+          "the parcel",
+          "At the station, Nadia"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          30,
+          63,
+          "r0",
+          "the parcel",
+          "Otto"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          77,
+          79,
+          [
+            "the parcel"
+          ]
+        ],
+        [
+          106,
+          108,
+          [
+            "the parcel"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          65,
+          92,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Otto",
+            "Lina"
+          ],
+          [
+            "the parcel"
+          ]
+        ],
+        [
+          94,
+          119,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Lina",
+            "Jo"
+          ],
+          [
+            "the parcel"
+          ]
+        ]
+      ],
+      "target": "the parcel",
+      "work": 18
+    },
+    "steps": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          21,
+          "r0",
+          "the box",
+          "Jules"
+        ]
+      ],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          36,
+          38,
+          [
+            "the box"
+          ]
+        ],
+        [
+          63,
+          65,
+          [
+            "the box"
+          ]
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "studio": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          36,
+          55,
+          "r1",
+          "the torch",
+          "Emil"
+        ]
+      ],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          68,
+          70,
+          [
+            "the torch"
+          ]
+        ],
+        [
+          91,
+          93,
+          [
+            "the torch"
+          ]
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "tent": {
+      "alternatives": [
+        [
+          1,
+          "the woman",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "the woman",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the woman",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          37,
+          105,
+          "r2",
+          "the patch",
+          "Bea"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          49,
+          105,
+          "r0",
+          "the patch",
+          "the woman"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          64,
+          92,
+          "r1",
+          "the tent",
+          "the woman"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [],
+      "target": "the patch",
+      "work": 1
+    },
+    "twins": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "unresolved"
+      ],
+      "links": [],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "workshop": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 2,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          68,
+          "r2",
+          "the tools",
+          "Leila"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          14,
+          68,
+          "r0",
+          "the tools",
+          "the man"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          29,
+          55,
+          "r1",
+          "the shed",
+          "the man"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": false,
+      "open": [
+        [
+          "r1"
+        ],
+        [
+          "constraint",
+          "r2",
+          "the shed"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "the shed",
+      "work": 0
+    }
+  },
+  "journal_unchanged": true,
+  "panels": {
+    "evaluation/mc160_open_test.json": {
+      "active": {},
+      "scores": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 240,
+        "nested": 0,
+        "open": 240,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "source": {
+        "aligned": 0,
+        "event_sites": 0,
+        "pending": 967,
+        "stories": 60,
+        "units": 967
+      },
+      "status": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    "evaluation/ordinary_a6.txt": {
+      "active": {},
+      "scores": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 64,
+        "nested": 0,
+        "open": 62,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "source": {
+        "aligned": 1,
+        "event_sites": 0,
+        "pending": 63,
+        "stories": 16,
+        "units": 64
+      },
+      "status": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    "evaluation/prose_holdout_v1.json": {
+      "active": {
+        "153": {
+          "answer": null,
+          "candidate": false,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "r0"
+            ]
+          ],
+          "sources": [],
+          "status": "open"
+        }
+      },
+      "scores": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 1,
+        "multi_event": 0,
+        "n": 200,
+        "nested": 0,
+        "open": 160,
+        "withheld": 40,
+        "wrong": 0
+      },
+      "source": {
+        "aligned": 6,
+        "event_sites": 0,
+        "pending": 224,
+        "stories": 40,
+        "units": 230
+      },
+      "status": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld"
+      ]
+    }
+  }
+}

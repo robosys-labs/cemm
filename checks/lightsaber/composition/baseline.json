@@ -1,0 +1,1533 @@
+{
+  "fresh": {
+    "answered": 0,
+    "candidates": 4,
+    "exact": 0,
+    "mapped": 16,
+    "multi_event": 0,
+    "n": 20,
+    "nested": 0,
+    "open": 17,
+    "withheld": 3,
+    "wrong": 0
+  },
+  "items": {
+    "bakery": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r1"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the bakery",
+      "work": 0
+    },
+    "camera": {
+      "alternatives": [
+        [
+          1,
+          "Priya",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Priya",
+      "events": 0,
+      "evidence": [
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          39,
+          60,
+          "r1",
+          "the camera",
+          "Priya"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          0,
+          2,
+          []
+        ],
+        [
+          74,
+          76,
+          [
+            "the camera"
+          ]
+        ],
+        [
+          98,
+          100,
+          [
+            "the camera"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "1"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the camera",
+      "work": 1
+    },
+    "choir": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r1"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the lantern",
+      "work": 0
+    },
+    "clinic": {
+      "alternatives": [
+        [
+          1,
+          "Ali",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Ali",
+      "events": 0,
+      "evidence": [
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          28,
+          46,
+          "r1",
+          "the watch",
+          "Ali"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          0,
+          2,
+          []
+        ],
+        [
+          58,
+          60,
+          [
+            "the watch"
+          ]
+        ],
+        [
+          80,
+          82,
+          [
+            "the watch"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "1"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the watch",
+      "work": 1
+    },
+    "gallery": {
+      "alternatives": [
+        [
+          1,
+          "Mae",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Mae",
+      "events": 0,
+      "evidence": [
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          36,
+          56,
+          "r1",
+          "the drawing",
+          "Mae"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          70,
+          72,
+          [
+            "the drawing"
+          ]
+        ],
+        [
+          92,
+          94,
+          [
+            "the drawing"
+          ]
+        ],
+        [
+          116,
+          118,
+          [
+            "the drawing"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "1"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the drawing",
+      "work": 1
+    },
+    "garage": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          23,
+          "r0",
+          "the toolbox",
+          "Pia"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          36,
+          38,
+          [
+            "the toolbox"
+          ]
+        ],
+        [
+          63,
+          65,
+          [
+            "the toolbox"
+          ]
+        ],
+        [
+          87,
+          89,
+          [
+            "the toolbox"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "the toolbox after that",
+      "work": 0
+    },
+    "instruments": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          17,
+          "r1",
+          "the horn",
+          "Jon"
+        ],
+        [
+          [
+            "1"
+          ],
+          19,
+          39,
+          "r1",
+          "the violin",
+          "Miro"
+        ]
+      ],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          53,
+          55,
+          [
+            "the horn",
+            "the violin"
+          ]
+        ],
+        [
+          73,
+          75,
+          [
+            "the horn",
+            "the violin"
+          ]
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "library": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          84,
+          86,
+          []
+        ],
+        [
+          111,
+          113,
+          []
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the book",
+      "work": 0
+    },
+    "market": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          24,
+          "r0",
+          "the peaches",
+          "Finn"
+        ],
+        [
+          [
+            "1"
+          ],
+          26,
+          49,
+          "r0",
+          "the flowers",
+          "Uma"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the peaches",
+      "work": 0
+    },
+    "parade": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the drum",
+      "work": 0
+    },
+    "pier": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the blue case",
+      "work": 0
+    },
+    "platform": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the bag",
+      "work": 0
+    },
+    "quay": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          78,
+          "r2",
+          "was carrying over to Rae",
+          "Mei passed the map that the sailor that Jules"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the map",
+      "work": 0
+    },
+    "relay": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          21,
+          "r0",
+          "the baton",
+          "Cam"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the baton",
+      "work": 0
+    },
+    "station": {
+      "alternatives": [
+        [
+          1,
+          "Otto",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Otto",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          63,
+          "r2",
+          "the parcel",
+          "At the station, Nadia"
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          30,
+          63,
+          "r0",
+          "the parcel",
+          "Otto"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          77,
+          79,
+          [
+            "the parcel"
+          ]
+        ],
+        [
+          106,
+          108,
+          [
+            "the parcel"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the parcel",
+      "work": 1
+    },
+    "steps": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          21,
+          "r0",
+          "the box",
+          "Jules"
+        ]
+      ],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          36,
+          38,
+          [
+            "the box"
+          ]
+        ],
+        [
+          63,
+          65,
+          [
+            "the box"
+          ]
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "studio": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          36,
+          55,
+          "r1",
+          "the torch",
+          "Emil"
+        ]
+      ],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          68,
+          70,
+          [
+            "the torch"
+          ]
+        ],
+        [
+          91,
+          93,
+          [
+            "the torch"
+          ]
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "tent": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "the patch",
+      "work": 0
+    },
+    "twins": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "unresolved"
+      ],
+      "links": [],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "workshop": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [
+        [
+          "r1"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "the shed that Leila noticed",
+      "work": 0
+    }
+  },
+  "journal_unchanged": true,
+  "panels": {
+    "evaluation/mc160_open_test.json": {
+      "active": {},
+      "scores": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 240,
+        "nested": 0,
+        "open": 240,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "source": {
+        "aligned": 0,
+        "event_sites": 0,
+        "pending": 967,
+        "stories": 60,
+        "units": 967
+      },
+      "status": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    "evaluation/ordinary_a6.txt": {
+      "active": {},
+      "scores": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 64,
+        "nested": 0,
+        "open": 62,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "source": {
+        "aligned": 1,
+        "event_sites": 0,
+        "pending": 63,
+        "stories": 16,
+        "units": 64
+      },
+      "status": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    "evaluation/prose_holdout_v1.json": {
+      "active": {
+        "153": {
+          "answer": null,
+          "candidate": false,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "r0"
+            ]
+          ],
+          "sources": [],
+          "status": "open"
+        }
+      },
+      "scores": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 1,
+        "multi_event": 0,
+        "n": 200,
+        "nested": 0,
+        "open": 160,
+        "withheld": 40,
+        "wrong": 0
+      },
+      "source": {
+        "aligned": 6,
+        "event_sites": 0,
+        "pending": 224,
+        "stories": 40,
+        "units": 230
+      },
+      "status": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld"
+      ]
+    }
+  }
+}
