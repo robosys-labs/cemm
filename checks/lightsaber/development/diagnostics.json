@@ -210,10 +210,10 @@
       "sha256": "850166f43ea8b108f1700534c65aa22178ab19594cf54c39711011625880df0e"
     },
     "_question": {
-      "first": 308,
-      "last": 366,
+      "first": 311,
+      "last": 371,
       "module": "cemm_lightsaber.facade",
-      "sha256": "3c7cfa07a26d3d994ba204a04dd175932a4df0ad005ecfee1c769a895b5b5b1b"
+      "sha256": "e2a92a52828be181c58687431f1a704cbc66aef83fad7d2209ceb8df6985abb7"
     },
     "instantiate": {
       "first": 564,
