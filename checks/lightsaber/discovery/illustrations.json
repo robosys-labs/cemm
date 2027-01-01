@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "inverse",
+    "story": "Nina coaches Amber. Hugo coaches Reed. Amber trains under Nina. Reed trains under Hugo. Sam coaches Jo.",
+    "question": "Jo trains under whom?",
+    "answer": "Sam"
+  },
+  {
+    "kind": "operation",
+    "story": "Mara skippers Kestrel. Denis skippers Wren. Mara handed Kestrel to Denis. Denis skippers Kestrel. Bisi skippers Heron. Hana skippers Falcon. Bisi handed Heron to Hana.",
+    "question": "Who skippers Heron?",
+    "answer": "Hana"
+  },
+  {
+    "kind": "composition",
+    "story": "Amaka lives in Ode. Ode lies in Westland. Amaka resides in Westland. Saul lives in Rye. Rye lies in Eastland. Saul resides in Eastland. Kate lives in Beck. Beck lies in Southland.",
+    "question": "Who resides in Southland?",
+    "answer": "Kate"
+  }
+]
