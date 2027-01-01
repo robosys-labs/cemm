@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sketch",
+    "story": "The pencils were still on the floor. Farah handed the sketch that Chioma owns to Anton. Anton handed the sketch to Beth.",
+    "question": "Who owns the sketch?",
+    "answer": "Chioma"
+  },
+  {
+    "id": "instrument",
+    "story": "The rehearsal was over. Hamid handed the cello that the visiting musician owns to Eve. Eve handed the cello to Kash.",
+    "question": "Who owns the cello?",
+    "answer": "the visiting musician"
+  },
+  {
+    "id": "lantern",
+    "story": "The street went dark. Dara noticed the lantern that the man that Imani noticed was carrying. The man passed the lantern over to Eva. Eva passed the lantern over to Malik.",
+    "question": "Who carried the lantern?",
+    "answer": "Malik"
+  },
+  {
+    "id": "exhibition",
+    "story": "It was opening night. Cora owns the model railway. Gus handed it to Wen. Wen handed it to Adela.",
+    "question": "Who owns the model railway?",
+    "answer": "Cora"
+  },
+  {
+    "id": "harbour",
+    "story": "Sal noticed the basket that the woman that owns the ferry was carrying. The passengers watched in silence.",
+    "question": "Who owns the ferry?",
+    "answer": "the woman"
+  },
+  {
+    "id": "parcel",
+    "story": "The shop was closing. Angel handed the parcel that the courier that Max noticed was carrying to Joy. Joy handed the parcel to Oge.",
+    "question": "Who carried the parcel?",
+    "answer": "Oge"
+  },
+  {
+    "id": "plate",
+    "story": "Rory took the plate from the waiter, passed it to Kim and asked her to give it to Mo. Kim did so.",
+    "question": "Who ended up with the plate?",
+    "answer": "Mo"
+  },
+  {
+    "id": "meadow",
+    "story": "Lila carried the kite. Lila passed it over to Kai. Kai passed it over to Ona. A gust of wind tore it from her hands.",
+    "question": "Who carried the kite at the end?",
+    "answer": null
+  },
+  {
+    "id": "counterfactual",
+    "story": "The pencils were still on the floor. Farah handed the sketch that Beth owns to Anton. Anton handed the sketch to Beth.",
+    "question": "Who owns the sketch?",
+    "answer": "Beth"
+  },
+  {
+    "id": "reverse",
+    "story": "The street went dark. Dara noticed the lantern that the man that Imani noticed was carrying. The man passed the lantern over to Malik. Malik passed the lantern over to Eva.",
+    "question": "Who carried the lantern?",
+    "answer": "Eva"
+  }
+]
