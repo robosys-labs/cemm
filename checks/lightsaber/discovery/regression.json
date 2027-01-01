@@ -1,0 +1,404 @@
+{
+  "artifact_sha256": {
+    "cemm_lightsaber/__init__.py": "400cd39c26e084343fd612956ca8927b349cb4a8dd86ba1460aabfa93ffb95e5",
+    "cemm_lightsaber/algebra.py": "ef769a4fa45cf5008e6b2cd0d78b546b06f424aadac0b9336528d456aa752f4f",
+    "cemm_lightsaber/engine.py": "2cc7d8f3477ebfa157e98b14b5e97cafbc2f78d718bdc0bf1e74e42382299410",
+    "cemm_lightsaber/facade.py": "7e2ad286c1676df851b0e2b49e6d7f39c5002b473757db8cc97b76f7dcbfba98",
+    "cemm_lightsaber/graph.py": "0f64c143ec0251ab7445a9205c73c8c80f445e249a4d9674337091787d6cd6d0",
+    "cemm_lightsaber/induction.py": "4777500e903d8492d50204932cbade5df529e74aa40bbfae8e4d1870d28c9b63",
+    "cemm_lightsaber/learning.py": "9caf4f098b54bea3510dd296596b8dbaa39290d6954c83f097c65453638171c4",
+    "cemm_lightsaber/memory.py": "181c46c66792afdfcfd0845b51a7084b7bbc1dcaa62a25593b76c3601bb9fdc9",
+    "cemm_lightsaber/selfmodel.py": "88edc53a11cddf72e007c5aa4bae187f6f4b218b85b11b19306f846c0f5b365c",
+    "cemm_lightsaber/sequence.py": "52212c1028b72a77c88d87b5ab3a3c7fa8b120bfb5b3854a132ec5b8ec876cb9",
+    "cemm_lightsaber/situation.py": "ff009a7d67b97820178303b593e046ba399546e1b0274ccc5f96ef7ae3fa7603",
+    "cemm_lightsaber/solve.py": "4f28eb0017207d8937b94cd1512b1ecc679d81b0ed7bddc96d064329f460a0c8",
+    "cemm_lightsaber/source.py": "a95e1681dedbc37d79c462714c9eb22ce96a51ae14476bf07d3689f221ded90d",
+    "cemm_lightsaber/validation.py": "1a154f015c121c80e43b877deab00ee6151006885412f28b9717f3b72e673b26",
+    "checks/lightsaber/composition/protocol.json": "6f7a00b9eb39bd54b2c1057db02576e34bd57f211a576fe9a550b5735f969841",
+    "checks/lightsaber/composition_eval.py": "a63741580fd6ef28fa52444064b3ca378fe45294862db514ee41af2663285857",
+    "checks/lightsaber/contract_discovery.py": "ec3a44a37f59cf19b88cd7e0ffc076ce4929bd6de7d5a3833cf6a9faf04b54f8",
+    "checks/lightsaber/discovery/atomic.json": "0902f78c7f5ec6927c87a628983317fdc4d17982e7768d04aab086530c1985d1",
+    "checks/lightsaber/discovery/audit.json": "ac8598e185fc56f7a81dd17f5302f964d66f51651493a0a5707defc851ff892e",
+    "checks/lightsaber/discovery/cold.json": "dbdf3a0fad1d2b62268cb452df5de04033e842ae2272d371142e1e5b9fea55df",
+    "checks/lightsaber/discovery/illustrations.json": "9b1f299b48f4df4af5e57f09db7f456c92c390d8de062e4b96e8e0b146dde4be",
+    "checks/lightsaber/discovery/replay.json": "b61056bfd24e6a69daa5f926e929bee82a350c014e98d6d0e889fea491420a86",
+    "checks/lightsaber/discovery_eval.py": "7c37ca439e9d03c62e19aabe8dcabf91559d3aa99dba89a7f5fcb1434503deb7"
+  },
+  "audit": "7ef45d60cd14fb5c5594b9f35288abae3a5502a6",
+  "audit_replay_hashseed": 79,
+  "baseline": "d5a2fc0f53878b93713a360d105719952b5bca75",
+  "empty_after": {
+    "answers": {
+      "evaluation/mc160_open_test.json": {
+        "139": [
+          "exact",
+          "Jim"
+        ],
+        "201": [
+          "wrong",
+          "It"
+        ],
+        "88": [
+          "exact",
+          "our neighbors"
+        ]
+      },
+      "evaluation/ordinary_a6.txt": {},
+      "evaluation/prose_holdout_v1.json": {}
+    },
+    "sha256": "dbdf3a0fad1d2b62268cb452df5de04033e842ae2272d371142e1e5b9fea55df",
+    "sources": {
+      "evaluation/mc160_open_test.json": {
+        "answered": 3,
+        "candidates": 70,
+        "exact": 2,
+        "mapped": 70,
+        "multi_event": 0,
+        "n": 240,
+        "nested": 0,
+        "open": 237,
+        "withheld": 0,
+        "wrong": 1
+      },
+      "evaluation/ordinary_a6.txt": {
+        "answered": 0,
+        "candidates": 3,
+        "exact": 0,
+        "mapped": 3,
+        "multi_event": 0,
+        "n": 64,
+        "nested": 0,
+        "open": 62,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "evaluation/prose_holdout_v1.json": {
+        "answered": 0,
+        "candidates": 19,
+        "exact": 0,
+        "mapped": 19,
+        "multi_event": 0,
+        "n": 200,
+        "nested": 0,
+        "open": 160,
+        "withheld": 40,
+        "wrong": 0
+      }
+    }
+  },
+  "empty_before": {
+    "answers": {
+      "evaluation/mc160_open_test.json": {},
+      "evaluation/ordinary_a6.txt": {},
+      "evaluation/prose_holdout_v1.json": {}
+    },
+    "sha256": "770cedf9de0817b261a2f28c774bf237113f3ef61b0e24ef6f609d88bb16db60",
+    "sources": {
+      "evaluation/mc160_open_test.json": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 240,
+        "nested": 0,
+        "open": 240,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "evaluation/ordinary_a6.txt": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 64,
+        "nested": 0,
+        "open": 62,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "evaluation/prose_holdout_v1.json": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 200,
+        "nested": 0,
+        "open": 160,
+        "withheld": 40,
+        "wrong": 0
+      }
+    }
+  },
+  "first_development_original_exposure": {
+    "answers": {
+      "evaluation/mc160_open_test.json": {
+        "139": [
+          "exact",
+          "Jim"
+        ],
+        "181": [
+          "wrong",
+          "His name"
+        ],
+        "201": [
+          "wrong",
+          "It"
+        ],
+        "225": [
+          "wrong",
+          "reading"
+        ],
+        "30": [
+          "wrong",
+          "the same as Hank's"
+        ],
+        "58": [
+          "exact",
+          "The chipmunk"
+        ],
+        "88": [
+          "exact",
+          "our neighbors"
+        ]
+      },
+      "evaluation/ordinary_a6.txt": {},
+      "evaluation/prose_holdout_v1.json": {
+        "145": [
+          "wrong",
+          "toddlers every Thursday morning in the children's room"
+        ]
+      }
+    },
+    "sha256": "6c8c3d284c5bc258e4e15e8a18de7adb17d575ee78399610c70ddce195637e2e",
+    "sources": {
+      "evaluation/mc160_open_test.json": {
+        "answered": 7,
+        "candidates": 7,
+        "exact": 3,
+        "mapped": 7,
+        "multi_event": 0,
+        "n": 240,
+        "nested": 0,
+        "open": 233,
+        "withheld": 0,
+        "wrong": 4
+      },
+      "evaluation/ordinary_a6.txt": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 64,
+        "nested": 0,
+        "open": 62,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "evaluation/prose_holdout_v1.json": {
+        "answered": 1,
+        "candidates": 1,
+        "exact": 0,
+        "mapped": 2,
+        "multi_event": 0,
+        "n": 200,
+        "nested": 0,
+        "open": 159,
+        "withheld": 40,
+        "wrong": 1
+      }
+    }
+  },
+  "legacy_funnel_unchanged": {
+    "funnel": {
+      "em": 0.0417,
+      "f1": 0.0547,
+      "n": 240,
+      "stages": {
+        "covered_decide_hypothesis": 7,
+        "covered_decide_supported": 21,
+        "covered_decide_unresolved": 8,
+        "executed_but_audit_fails": 12,
+        "no_plan": 26,
+        "plan_no_execution": 166
+      }
+    }
+  },
+  "legacy_roles_unchanged": {
+    "role_accuracy": {
+      "cases": 44,
+      "correct": 123,
+      "misses": [],
+      "recall": 1.0,
+      "triples": 123
+    }
+  },
+  "native_transfer": "1440 native order/noise combinations passed",
+  "original_after": {
+    "answers": {
+      "evaluation/mc160_open_test.json": {
+        "139": [
+          "exact",
+          "Jim"
+        ],
+        "88": [
+          "exact",
+          "our neighbors"
+        ]
+      },
+      "evaluation/ordinary_a6.txt": {},
+      "evaluation/prose_holdout_v1.json": {}
+    },
+    "sha256": "b61056bfd24e6a69daa5f926e929bee82a350c014e98d6d0e889fea491420a86",
+    "sources": {
+      "evaluation/mc160_open_test.json": {
+        "answered": 2,
+        "candidates": 71,
+        "exact": 2,
+        "mapped": 71,
+        "multi_event": 0,
+        "n": 240,
+        "nested": 0,
+        "open": 238,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "evaluation/ordinary_a6.txt": {
+        "answered": 0,
+        "candidates": 3,
+        "exact": 0,
+        "mapped": 3,
+        "multi_event": 0,
+        "n": 64,
+        "nested": 0,
+        "open": 62,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "evaluation/prose_holdout_v1.json": {
+        "answered": 0,
+        "candidates": 18,
+        "exact": 0,
+        "mapped": 19,
+        "multi_event": 0,
+        "n": 200,
+        "nested": 0,
+        "open": 160,
+        "withheld": 40,
+        "wrong": 0
+      }
+    }
+  },
+  "original_before": {
+    "answers": {
+      "evaluation/mc160_open_test.json": {},
+      "evaluation/ordinary_a6.txt": {},
+      "evaluation/prose_holdout_v1.json": {}
+    },
+    "sha256": "8cbaf4927129524594540fbdf1e9d91371175e7dd040e2ebc105803873129f52",
+    "sources": {
+      "evaluation/mc160_open_test.json": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 240,
+        "nested": 0,
+        "open": 240,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "evaluation/ordinary_a6.txt": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 0,
+        "multi_event": 0,
+        "n": 64,
+        "nested": 0,
+        "open": 62,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "evaluation/prose_holdout_v1.json": {
+        "answered": 0,
+        "candidates": 0,
+        "exact": 0,
+        "mapped": 1,
+        "multi_event": 0,
+        "n": 200,
+        "nested": 0,
+        "open": 160,
+        "withheld": 40,
+        "wrong": 0
+      }
+    }
+  },
+  "pilot_unchanged": "00b04f992fc61208af81427e60658cad5dd20b5f8575055016f01572131e64a9",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "pythonhashseed": 42,
+  "runtime": "1e3939c223b104bc18c17a030d6be8e36b03f8a9",
+  "suite_results": {
+    "acceptance": {
+      "passed": 58,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2",
+      "seconds": 3.579
+    },
+    "arithmetic": [
+      "Joint table, correlation contrast and 128-world example verified.",
+      "Family dependence, correction, withdrawal and Beta arithmetic verified.",
+      "Constant likelihood excluded from both sum and count. Prior odds preserved."
+    ],
+    "atomic": {
+      "passed": 13,
+      "results": [
+        "Ran 13 tests in 0.176s",
+        "OK"
+      ],
+      "results_sha256": "f41c5e5b43181d390fdfd6214d3cd2a156b29440c9a2e58de98c6bdb10d7227b"
+    },
+    "checks": {
+      "passed": 439,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676",
+      "seconds": 95.745
+    },
+    "contracts": {
+      "passed": 32,
+      "results": [
+        "Ran 21 tests in 0.096s",
+        "OK",
+        "Ran 11 tests in 0.187s",
+        "OK"
+      ],
+      "results_sha256": "6db7ea3feb58d5fe2e7a75cc380f7a46846c609fafa8a451c71afc4e0ce33fc3"
+    },
+    "discovery": {
+      "passed": 72,
+      "results": [
+        "Ran 72 tests in 1.516s",
+        "OK"
+      ],
+      "results_sha256": "eac83b45734234782f91a2a0b157c015212863fe6262873b32fdac834de0bae9"
+    },
+    "frontier": [
+      "Ran 3 tests in 0.002s",
+      "OK"
+    ],
+    "one_two": [
+      "720 consistent token orders x 2 noise settings checked"
+    ],
+    "scoring": [
+      "Ran 3 tests in 0.000s",
+      "OK"
+    ],
+    "tests": {
+      "passed": 283,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819",
+      "seconds": 91.705
+    }
+  }
+}
