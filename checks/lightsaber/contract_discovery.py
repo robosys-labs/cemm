@@ -25,6 +25,22 @@ def cold(*keys):
 
 
 class Discovery(unittest.TestCase):
+    def test_first_mention_candidate_is_generated_before_outcome(self):
+        r = cold()
+        before = r.snapshot().analyze(D['sparse_prefix'])
+        candidates = [(s,p) for s,p in before.pages if X in s.targets]
+        self.assertGreater(len(candidates),1)
+        self.assertTrue(any(B in site.arguments for site,_ in candidates))
+        self.assertEqual(before.pages,r.snapshot().analyze(D['sparse']).pages)
+        self.assertEqual(r.ask(text('sparse','unobserved')).best,E)
+        trained = cold('sparse')
+        self.assertEqual(len(trained.learning_events()),1)
+        self.assertEqual(trained.ask(D['unobserved']).best,E)
+        self.assertIsNone(cold('sparse_prefix').ask(D['unobserved']).best)
+        self.assertFalse(cold('sparse_ambiguous').learning_events())
+        trained.retract('sparse')
+        self.assertIsNone(trained.ask(D['unobserved']).best)
+
     def test_competing_embedded_operand_in_both_directions(self):
         r = cold()
         for key in ('embedded','reverse_embedded','extended'):
