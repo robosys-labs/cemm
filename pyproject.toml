@@ -14,7 +14,7 @@ dependencies = []
 rank = ["numpy>=1.24"]
 
 [tool.setuptools]
-packages = ["curricula", "curricula.ablation", "cemm_sapiens", "adaptive", "cemm_core", "cemm_core.adapters", "cemm_sapiens.proposals", "chat",
+packages = ["cemm_lightsaber", "curricula", "curricula.ablation", "cemm_sapiens", "adaptive", "cemm_core", "cemm_core.adapters", "cemm_sapiens.proposals", "chat",
             "cemm_neon", "cemm_neon.substrate", "cemm_neon.solve", "cemm_neon.ground", "cemm_neon.learn"]
 
 [tool.setuptools.package-data]
