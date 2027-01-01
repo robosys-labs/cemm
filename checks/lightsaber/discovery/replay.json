@@ -1,0 +1,4404 @@
+{
+  "fresh": {
+    "answered": 11,
+    "candidates": 14,
+    "exact": 11,
+    "mapped": 15,
+    "multi_event": 9,
+    "n": 20,
+    "nested": 8,
+    "open": 6,
+    "withheld": 3,
+    "wrong": 0
+  },
+  "items": {
+    "bakery": {
+      "alternatives": [
+        [
+          1,
+          "the girl",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "the girl",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the girl",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          46,
+          116,
+          "r2",
+          "the puppy",
+          "Dawn"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          59,
+          116,
+          "r0",
+          "the puppy",
+          "the girl"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          74,
+          103,
+          "r1",
+          "the bakery",
+          "the girl"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [],
+      "target": "the bakery",
+      "work": 1
+    },
+    "camera": {
+      "alternatives": [
+        [
+          1,
+          "Priya",
+          0.9333333333333333,
+          []
+        ],
+        [
+          2,
+          "Hugo",
+          0.03333333333333333,
+          []
+        ],
+        [
+          3,
+          "Tess",
+          0.03333333333333333,
+          []
+        ]
+      ],
+      "answer": "Priya",
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Priya",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "substitution",
+          "0",
+          102,
+          121
+        ],
+        [
+          "substitution",
+          "1",
+          49,
+          68
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          39,
+          60,
+          "r1",
+          "the camera",
+          "Priya"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          0,
+          2,
+          []
+        ],
+        [
+          74,
+          76,
+          [
+            "the camera"
+          ]
+        ],
+        [
+          98,
+          100,
+          [
+            "the camera"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          62,
+          84,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Omar",
+            "Tess"
+          ],
+          [
+            "the camera"
+          ]
+        ],
+        [
+          86,
+          108,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Tess",
+            "Hugo"
+          ],
+          [
+            "the camera"
+          ]
+        ]
+      ],
+      "target": "the camera",
+      "work": 36
+    },
+    "choir": {
+      "alternatives": [
+        [
+          1,
+          "the caretaker",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "the caretaker",
+      "candidate": true,
+      "depth": 1,
+      "estimate": "the caretaker",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          30,
+          98,
+          "r0",
+          "the lantern",
+          "The boy"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          63,
+          98,
+          "r1",
+          "the lantern",
+          "the caretaker"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          30,
+          54,
+          "r2",
+          "The boy",
+          "Mia"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [],
+      "target": "the lantern",
+      "work": 1
+    },
+    "clinic": {
+      "alternatives": [
+        [
+          1,
+          "Ali",
+          0.9333333333333333,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Cora",
+          0.03333333333333333,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ],
+        [
+          3,
+          "Min",
+          0.03333333333333333,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Ali",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "substitution",
+          "0",
+          102,
+          121
+        ],
+        [
+          "substitution",
+          "1",
+          49,
+          68
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          28,
+          46,
+          "r1",
+          "the watch",
+          "Ali"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          0,
+          2,
+          []
+        ],
+        [
+          58,
+          60,
+          [
+            "the watch"
+          ]
+        ],
+        [
+          80,
+          82,
+          [
+            "the watch"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "open",
+      "steps": [
+        [
+          48,
+          67,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Bo",
+            "Min"
+          ],
+          [
+            "the watch"
+          ]
+        ],
+        [
+          69,
+          90,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Min",
+            "Cora"
+          ],
+          [
+            "the watch"
+          ]
+        ]
+      ],
+      "target": "the watch",
+      "work": 36
+    },
+    "gallery": {
+      "alternatives": [
+        [
+          1,
+          "Mae",
+          0.9333333333333333,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Ben",
+          0.03333333333333333,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ],
+        [
+          3,
+          "Cleo",
+          0.03333333333333333,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Mae",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "1",
+          145,
+          171
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ],
+        [
+          "substitution",
+          "0",
+          102,
+          121
+        ],
+        [
+          "substitution",
+          "1",
+          49,
+          68
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          36,
+          56,
+          "r1",
+          "the drawing",
+          "Mae"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [
+        [
+          70,
+          72,
+          [
+            "the drawing"
+          ]
+        ],
+        [
+          92,
+          94,
+          [
+            "the drawing"
+          ]
+        ],
+        [
+          116,
+          118,
+          [
+            "the drawing"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "open",
+      "steps": [
+        [
+          58,
+          79,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Ruth",
+            "Ben"
+          ],
+          [
+            "the drawing"
+          ]
+        ],
+        [
+          81,
+          102,
+          [
+            1,
+            "handed",
+            0,
+            "to",
+            1
+          ],
+          [
+            "Ben",
+            "Cleo"
+          ],
+          [
+            "the drawing"
+          ]
+        ]
+      ],
+      "target": "the drawing",
+      "work": 36
+    },
+    "garage": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          23,
+          "r0",
+          "the toolbox",
+          "Pia"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          36,
+          38,
+          [
+            "the toolbox"
+          ]
+        ],
+        [
+          63,
+          65,
+          [
+            "the toolbox"
+          ]
+        ],
+        [
+          87,
+          89,
+          [
+            "the toolbox"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "the toolbox after that",
+      "work": 0
+    },
+    "instruments": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          17,
+          "r1",
+          "the horn",
+          "Jon"
+        ],
+        [
+          [
+            "1"
+          ],
+          19,
+          39,
+          "r1",
+          "the violin",
+          "Miro"
+        ]
+      ],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          53,
+          55,
+          [
+            "the horn",
+            "the violin"
+          ]
+        ],
+        [
+          73,
+          75,
+          [
+            "the horn",
+            "the violin"
+          ]
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "library": {
+      "alternatives": [
+        [
+          1,
+          "the girl",
+          1.0,
+          [
+            [
+              "identity"
+            ],
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "answer": null,
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the girl",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          66,
+          "r2",
+          "the book",
+          "Owen"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          13,
+          66,
+          "r0",
+          "the book",
+          "the girl"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          27,
+          53,
+          "r2",
+          "the girl",
+          "Mona"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          84,
+          86,
+          [
+            "the book",
+            "the girl"
+          ]
+        ],
+        [
+          111,
+          113,
+          [
+            "the book",
+            "the girl"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [
+        [
+          "identity"
+        ],
+        [
+          "interference"
+        ]
+      ],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "open",
+      "steps": [],
+      "target": "the book",
+      "work": 1
+    },
+    "market": {
+      "alternatives": [
+        [
+          1,
+          "Mo",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Eli",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "Finn",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Mo",
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Mo",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          24,
+          "r0",
+          "the peaches",
+          "Finn"
+        ],
+        [
+          [
+            "1"
+          ],
+          26,
+          49,
+          "r0",
+          "the flowers",
+          "Uma"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          51,
+          86,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Finn",
+            "Eli"
+          ],
+          [
+            "the peaches"
+          ]
+        ],
+        [
+          125,
+          158,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Eli",
+            "Mo"
+          ],
+          [
+            "the peaches"
+          ]
+        ]
+      ],
+      "target": "the peaches",
+      "work": 18
+    },
+    "parade": {
+      "alternatives": [
+        [
+          1,
+          "Nia",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Pat",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "the child",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Nia",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "Nia",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          87,
+          "r2",
+          "the drum",
+          "During the parade, Lou"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          31,
+          87,
+          "r0",
+          "the drum",
+          "the child"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          45,
+          74,
+          "r1",
+          "the flute",
+          "the child"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          89,
+          126,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "the child",
+            "Pat"
+          ],
+          [
+            "the drum"
+          ]
+        ],
+        [
+          128,
+          159,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Pat",
+            "Nia"
+          ],
+          [
+            "the drum"
+          ]
+        ]
+      ],
+      "target": "the drum",
+      "work": 18
+    },
+    "pier": {
+      "alternatives": [
+        [
+          1,
+          "the porter",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "the porter",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the porter",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          39,
+          113,
+          "r2",
+          "the blue case",
+          "Leni"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          52,
+          113,
+          "r0",
+          "the blue case",
+          "the porter"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          71,
+          100,
+          "r2",
+          "the porter",
+          "Felix"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [],
+      "target": "the blue case",
+      "work": 1
+    },
+    "platform": {
+      "alternatives": [
+        [
+          1,
+          "Esme",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Ivo",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "the guard",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Esme",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "Esme",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          36,
+          102,
+          "r2",
+          "the bag",
+          "Vera"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          49,
+          102,
+          "r0",
+          "the bag",
+          "the guard"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          62,
+          89,
+          "r2",
+          "the guard",
+          "Noor"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          104,
+          140,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "the guard",
+            "Ivo"
+          ],
+          [
+            "the bag"
+          ]
+        ],
+        [
+          142,
+          173,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Ivo",
+            "Esme"
+          ],
+          [
+            "the bag"
+          ]
+        ]
+      ],
+      "target": "the bag",
+      "work": 18
+    },
+    "quay": {
+      "alternatives": [
+        [
+          1,
+          "Gil",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Rae",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "the sailor",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Gil",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "Gil",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0",
+            "1"
+          ],
+          11,
+          66,
+          "r0",
+          "the map",
+          "the sailor"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          24,
+          53,
+          "r2",
+          "the sailor",
+          "Jules"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          0,
+          78,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Mei",
+            "Rae"
+          ],
+          [
+            "the map"
+          ]
+        ],
+        [
+          80,
+          110,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Rae",
+            "Gil"
+          ],
+          [
+            "the map"
+          ]
+        ]
+      ],
+      "target": "the map",
+      "work": 36
+    },
+    "relay": {
+      "alternatives": [
+        [
+          1,
+          "Inez",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Cam",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "Uma",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Inez",
+      "candidate": true,
+      "depth": 0,
+      "estimate": "Inez",
+      "events": 3,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          21,
+          "r0",
+          "the baton",
+          "Cam"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          23,
+          55,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Cam",
+            "Sol"
+          ],
+          [
+            "the baton"
+          ]
+        ],
+        [
+          57,
+          89,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Sol",
+            "Uma"
+          ],
+          [
+            "the baton"
+          ]
+        ],
+        [
+          91,
+          124,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Uma",
+            "Inez"
+          ],
+          [
+            "the baton"
+          ]
+        ]
+      ],
+      "target": "the baton",
+      "work": 72
+    },
+    "station": {
+      "alternatives": [
+        [
+          1,
+          "Jo",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Lina",
+          0.047619047619047616,
+          []
+        ],
+        [
+          3,
+          "Otto",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "answer": "Jo",
+      "candidate": true,
+      "depth": 1,
+      "estimate": "Jo",
+      "events": 2,
+      "evidence": [
+        [
+          "contrast",
+          "0",
+          160,
+          183
+        ],
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "substitution",
+          "0",
+          102,
+          121
+        ],
+        [
+          "substitution",
+          "1",
+          49,
+          68
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          63,
+          "r2",
+          "the parcel",
+          "At the station, Nadia"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          30,
+          63,
+          "r0",
+          "the parcel",
+          "Otto"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [
+        [
+          77,
+          79,
+          [
+            "the parcel"
+          ]
+        ],
+        [
+          106,
+          108,
+          [
+            "the parcel"
+          ]
+        ]
+      ],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [
+        [
+          65,
+          92,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Otto",
+            "Lina"
+          ],
+          [
+            "the parcel"
+          ]
+        ],
+        [
+          94,
+          119,
+          [
+            1,
+            "passed",
+            0,
+            "over",
+            "to",
+            1
+          ],
+          [
+            "Lina",
+            "Jo"
+          ],
+          [
+            "the parcel"
+          ]
+        ]
+      ],
+      "target": "the parcel",
+      "work": 18
+    },
+    "steps": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0"
+          ],
+          0,
+          21,
+          "r0",
+          "the box",
+          "Jules"
+        ]
+      ],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          36,
+          38,
+          [
+            "the box"
+          ]
+        ],
+        [
+          63,
+          65,
+          [
+            "the box"
+          ]
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "studio": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "1"
+          ],
+          36,
+          55,
+          "r1",
+          "the torch",
+          "Emil"
+        ]
+      ],
+      "field": [
+        "unresolved"
+      ],
+      "links": [
+        [
+          68,
+          70,
+          [
+            "the torch"
+          ]
+        ],
+        [
+          91,
+          93,
+          [
+            "the torch"
+          ]
+        ]
+      ],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "tent": {
+      "alternatives": [
+        [
+          1,
+          "the woman",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "the woman",
+      "candidate": true,
+      "depth": 2,
+      "estimate": "the woman",
+      "events": 0,
+      "evidence": [
+        [
+          "embedding",
+          "0",
+          0,
+          46
+        ],
+        [
+          "description",
+          "1",
+          0,
+          19
+        ]
+      ],
+      "facts": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          37,
+          105,
+          "r2",
+          "the patch",
+          "Bea"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          49,
+          105,
+          "r0",
+          "the patch",
+          "the woman"
+        ],
+        [
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          64,
+          92,
+          "r1",
+          "the tent",
+          "the woman"
+        ]
+      ],
+      "field": [
+        "r0"
+      ],
+      "links": [],
+      "mapped": true,
+      "open": [],
+      "revision": 3,
+      "sources": [
+        "0",
+        "1"
+      ],
+      "status": "exact",
+      "steps": [],
+      "target": "the patch",
+      "work": 1
+    },
+    "twins": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 0,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [],
+      "field": [
+        "unresolved"
+      ],
+      "links": [],
+      "mapped": false,
+      "open": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "open",
+      "steps": [],
+      "target": "overlay",
+      "work": 0
+    },
+    "workshop": {
+      "alternatives": [],
+      "answer": null,
+      "candidate": false,
+      "depth": 2,
+      "estimate": null,
+      "events": 0,
+      "evidence": [],
+      "facts": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          0,
+          68,
+          "r2",
+          "the tools",
+          "Leila"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          14,
+          68,
+          "r0",
+          "the tools",
+          "the man"
+        ],
+        [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          29,
+          55,
+          "r1",
+          "the shed",
+          "the man"
+        ]
+      ],
+      "field": [
+        "r1"
+      ],
+      "links": [],
+      "mapped": false,
+      "open": [
+        [
+          "r1"
+        ],
+        [
+          "constraint",
+          "r2",
+          "the shed"
+        ]
+      ],
+      "revision": 3,
+      "sources": [],
+      "status": "withheld",
+      "steps": [],
+      "target": "the shed",
+      "work": 0
+    }
+  },
+  "journal_unchanged": true,
+  "panels": {
+    "evaluation/mc160_open_test.json": {
+      "active": {
+        "0": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              8,
+              11
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1"
+          ],
+          "status": "open"
+        },
+        "3": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "they would always remember",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "sources": [
+            "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1"
+          ],
+          "status": "open"
+        },
+        "5": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Mortamer and his parents were outside hunting for food and",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              9
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.474f1cbf5d9ff24e499f93ebd738ad49a48555b6d0f56408084d68789c5f8bb9"
+          ],
+          "status": "open"
+        },
+        "15": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Joe had brought his new puppy",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              7
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6"
+          ],
+          "status": "open"
+        },
+        "17": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Sue colored a picture of",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "sources": [
+            "passage.552918cdc171a37865a4529f131e5c77e01da33e612595228952aa5a35bdf555"
+          ],
+          "status": "open"
+        },
+        "19": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "They loved",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "passage.552918cdc171a37865a4529f131e5c77e01da33e612595228952aa5a35bdf555"
+          ],
+          "status": "open"
+        },
+        "29": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "He was very happy because today he got to go to his",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              3,
+              5
+            ]
+          ],
+          "sources": [
+            "passage.b04cb9de10e5cc7743fac403e84ad73eabfacdae4c57980e0b8e38d3b878d180"
+          ],
+          "status": "open"
+        },
+        "30": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "the same as Hank's",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "embedded"
+            ]
+          ],
+          "sources": [
+            "passage.b04cb9de10e5cc7743fac403e84ad73eabfacdae4c57980e0b8e38d3b878d180"
+          ],
+          "status": "open"
+        },
+        "35": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "\"I hurt my knee when I fell down!\" \"Oh dear!\" cried the little old lady and bent down and looked at",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              7,
+              10
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.1eba6dafc5704d11f234d7adf5d8b53c343c2d796c0fdc26f3265d3ac996a9f8"
+          ],
+          "status": "open"
+        },
+        "47": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "\"I know!\" She ran up behind",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.ff6da240c3c16aa7b076b2bb3a1b103eff3786ed5c0419a831bbf027b1ee4534"
+          ],
+          "status": "open"
+        },
+        "50": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "She called all of",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "passage.caea8aee71116336fd9760de74e1754d18d66c73d2b62926d8984f90ca5eafe5"
+          ],
+          "status": "open"
+        },
+        "58": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "The chipmunk",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "interference"
+            ]
+          ],
+          "sources": [
+            "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3"
+          ],
+          "status": "open"
+        },
+        "59": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "sound so loud when they drop off the roof!\\newline\\newlineThe snow melts away in the spring",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              7,
+              10
+            ]
+          ],
+          "sources": [
+            "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3"
+          ],
+          "status": "open"
+        },
+        "63": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "the worker brought the boy to",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.5d163a3affb46874bc2ab5008a92191a201cb088630fcea451bdccb6c4154046"
+          ],
+          "status": "open"
+        },
+        "74": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Their father each day would travel into the woods and chop wood to take",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              2,
+              5
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.3f220f33f53267ebd28b5cf8ff70dff30a665d88765149b531a009227d8dab14"
+          ],
+          "status": "open"
+        },
+        "77": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "The small blue toy truck was a lot of fun to",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "passage.5f357f4023c1fc918ea9257b0b5aba477e3f21ffbd42ccc97057013d4839587b"
+          ],
+          "status": "open"
+        },
+        "78": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "One toy that the boy really liked was a small blue",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "sources": [
+            "passage.5f357f4023c1fc918ea9257b0b5aba477e3f21ffbd42ccc97057013d4839587b"
+          ],
+          "status": "open"
+        },
+        "82": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "One day a boy was looking for a school lunch",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              7,
+              10
+            ]
+          ],
+          "sources": [
+            "passage.99b96531cd185853deb00c6bbcbdda441aabe02830f6ae93031b1674cda1dba3"
+          ],
+          "status": "open"
+        },
+        "86": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "She called her friend Mary and asked her what",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.e3a53f401209c917617a4639ef9a2ee57d510fd33c338f6c0e04228bd570a6e3"
+          ],
+          "status": "open"
+        },
+        "88": {
+          "answer": "our neighbors",
+          "candidate": true,
+          "depth": 0,
+          "estimate": "our neighbors",
+          "events": 0,
+          "mapped": true,
+          "open": [],
+          "sources": [
+            "passage.03bc6c2192283c9cc2034727f9f1f0dce03926c0359e5f79d85b2209ce8f6f4c"
+          ],
+          "status": "exact"
+        },
+        "89": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "sources": [
+            "passage.03bc6c2192283c9cc2034727f9f1f0dce03926c0359e5f79d85b2209ce8f6f4c"
+          ],
+          "status": "open"
+        },
+        "93": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "The bear was not surprised and did not seem at all interested in",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              0,
+              5
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.e8692eed2fc5c837326ae742f2e2cfac2abc009700c388bf3f44f50671dc40f6"
+          ],
+          "status": "open"
+        },
+        "98": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "He did not know which instrument",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              8,
+              10
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.6ac8da3322f37f3ee3de97e72c6997344fe7e69b25447be0c51c1e370fa16671"
+          ],
+          "status": "open"
+        },
+        "104": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Her mommy and daddy talked it over and said that they would get Shelly",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              9
+            ],
+            [
+              "identity"
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c"
+          ],
+          "status": "open"
+        },
+        "106": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Shelly had a name for",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              12
+            ]
+          ],
+          "sources": [
+            "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c"
+          ],
+          "status": "open"
+        },
+        "107": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Shelly had a name for",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              7
+            ]
+          ],
+          "sources": [
+            "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c"
+          ],
+          "status": "open"
+        },
+        "110": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "When it came time for",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              8,
+              10
+            ],
+            [
+              "identity"
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.0683c126220b3eb0bec45824a038047f4c0c31870842e6ff40e4933799baea52"
+          ],
+          "status": "open"
+        },
+        "111": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "They first picked that it would be",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              3,
+              6
+            ],
+            [
+              "identity"
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.0683c126220b3eb0bec45824a038047f4c0c31870842e6ff40e4933799baea52"
+          ],
+          "status": "open"
+        },
+        "113": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Their mom was taking them",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.63d9f4f1e178c152a1524cc506efbda67a443e03b3db5b6e67bcb4268283409a"
+          ],
+          "status": "open"
+        },
+        "114": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Their mom was taking them",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.63d9f4f1e178c152a1524cc506efbda67a443e03b3db5b6e67bcb4268283409a"
+          ],
+          "status": "open"
+        },
+        "123": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "\\newline\\newlineJohn was not very good",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "passage.6d4e01951f5747fca770738c3781881665e4bfbb48655fd0379fc0541c05b3bc"
+          ],
+          "status": "open"
+        },
+        "132": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "the girls left",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              11,
+              13
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a"
+          ],
+          "status": "open"
+        },
+        "133": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Emily and Evelyn bought special crackers to feed",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              7
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a"
+          ],
+          "status": "open"
+        },
+        "134": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "were very interested in picking seeds from the popsicle stick that Emily held out to them",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a"
+          ],
+          "status": "open"
+        },
+        "136": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Today is Tom's first day",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "passage.845c1d3bb1db8685728a6e38559afc229661332e05881d5889742886c127e28a"
+          ],
+          "status": "open"
+        },
+        "138": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "He had to ask Bethany",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              7
+            ]
+          ],
+          "sources": [
+            "passage.845c1d3bb1db8685728a6e38559afc229661332e05881d5889742886c127e28a"
+          ],
+          "status": "open"
+        },
+        "139": {
+          "answer": "Jim",
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Jim",
+          "events": 0,
+          "mapped": true,
+          "open": [],
+          "sources": [
+            "passage.845c1d3bb1db8685728a6e38559afc229661332e05881d5889742886c127e28a"
+          ],
+          "status": "exact"
+        },
+        "140": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Joe's mom took",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              9
+            ]
+          ],
+          "sources": [
+            "passage.745d92200c7459fd8ed04546eaba483950c1c4aacf9a5e39b9edd391cf00b07e"
+          ],
+          "status": "open"
+        },
+        "143": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "He wanted to go to the mall right away to get the toy because there was only one left in",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.745d92200c7459fd8ed04546eaba483950c1c4aacf9a5e39b9edd391cf00b07e"
+          ],
+          "status": "open"
+        },
+        "147": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Mary told Jane that",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              8
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789"
+          ],
+          "status": "open"
+        },
+        "148": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Jimmy was so hungry that he was having a hard time playing with",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "passage.f6d66470362c4f5077dfc03f093d3e2dd5426cc77a286e4494f6e311ba1389e4"
+          ],
+          "status": "open"
+        },
+        "150": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "He was thinking about all of the things that he liked to eat",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.f6d66470362c4f5077dfc03f093d3e2dd5426cc77a286e4494f6e311ba1389e4"
+          ],
+          "status": "open"
+        },
+        "153": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "On rainy days Oliver and Spike sit in",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.1f59242705072ed51be732d59699defe7860f347b106bdce7a050a5d024e2c55"
+          ],
+          "status": "open"
+        },
+        "154": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "They chase bugs",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "sources": [
+            "passage.1f59242705072ed51be732d59699defe7860f347b106bdce7a050a5d024e2c55"
+          ],
+          "status": "open"
+        },
+        "167": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "She often wished she looked like the rest of",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "passage.de28423cc2e429f55e723d9dee3135e96355374f46fd472270ee3d70dc6ebf59"
+          ],
+          "status": "open"
+        },
+        "168": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "was a lot of fun for all the dogs",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              8,
+              10
+            ]
+          ],
+          "sources": [
+            "passage.024b3c95cc2bd2b71992ee149c3e7244abf4f9cf6f9b0d17c81caf9d69f2941d"
+          ],
+          "status": "open"
+        },
+        "169": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "was a lot of fun for all the dogs",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "sources": [
+            "passage.024b3c95cc2bd2b71992ee149c3e7244abf4f9cf6f9b0d17c81caf9d69f2941d"
+          ],
+          "status": "open"
+        },
+        "170": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "was a lot of fun for all the dogs",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              11,
+              13
+            ]
+          ],
+          "sources": [
+            "passage.024b3c95cc2bd2b71992ee149c3e7244abf4f9cf6f9b0d17c81caf9d69f2941d"
+          ],
+          "status": "open"
+        },
+        "171": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "was a lot of fun for all the dogs",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "sources": [
+            "passage.024b3c95cc2bd2b71992ee149c3e7244abf4f9cf6f9b0d17c81caf9d69f2941d"
+          ],
+          "status": "open"
+        },
+        "174": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "The men went",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.07846dab07d8e415d1f7c7aedeeff0280a1ee438d39c38a590481cc397184a19"
+          ],
+          "status": "open"
+        },
+        "176": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "to eat breakfast",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "sources": [
+            "passage.b0b22a882f923150dfddcba91466c093bfa2133059098013962287efbaac0410"
+          ],
+          "status": "open"
+        },
+        "181": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "His name",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "boundary"
+            ]
+          ],
+          "sources": [
+            "passage.5128fcec9442d004cc023f3579c6dda84a1c1d7afe72ba50e233850a6807eb18"
+          ],
+          "status": "open"
+        },
+        "184": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "so he said he could not come to the party\\newline\\newlineScap was a really good friend and he knew that Scoop wanted to come",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              3,
+              6
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984"
+          ],
+          "status": "open"
+        },
+        "186": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "so he said he could not come to the party\\newline\\newlineScap was a really good friend and he knew that Scoop wanted to come",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              3,
+              6
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984"
+          ],
+          "status": "open"
+        },
+        "187": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "so he said he could not come to the party\\newline\\newlineScap was a really good friend and he knew that Scoop wanted to come to",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984"
+          ],
+          "status": "open"
+        },
+        "191": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Rex pushed himself up on one paw so he could look towards the front of",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69"
+          ],
+          "status": "open"
+        },
+        "195": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b"
+          ],
+          "status": "open"
+        },
+        "198": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "who were",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              2,
+              5
+            ]
+          ],
+          "sources": [
+            "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c"
+          ],
+          "status": "open"
+        },
+        "201": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "It",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "identity"
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0"
+          ],
+          "status": "open"
+        },
+        "205": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "passage.6c5bb7ebf483a3de0a0b77711df21e8a0cf827978ffc6ca9000ea7289a92b45a"
+          ],
+          "status": "open"
+        },
+        "206": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              2,
+              4
+            ]
+          ],
+          "sources": [
+            "passage.6c5bb7ebf483a3de0a0b77711df21e8a0cf827978ffc6ca9000ea7289a92b45a"
+          ],
+          "status": "open"
+        },
+        "218": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "She loved to play tag with her brothers and sisters and",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "sources": [
+            "passage.fca2ab179731f1825c904aa60ef3585d7cc733e90ab974ab0c42b09ca5b1d553"
+          ],
+          "status": "open"
+        },
+        "222": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "She wanted to milk",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              11,
+              13
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.ae17537a4943a3764129fcb97b3882a00b9fb5d919ef7f5af73e8ec237c8b068"
+          ],
+          "status": "open"
+        },
+        "225": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "reading",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "boundary"
+            ]
+          ],
+          "sources": [
+            "passage.3ab1055cef6361997a8895974462695d935b7e3af8f96e0ffc78b2c0c9c745e3"
+          ],
+          "status": "open"
+        },
+        "227": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Anna really enjoys playing during recess as it helps her to be ready to work hard",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              8,
+              10
+            ],
+            [
+              "identity"
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.3ab1055cef6361997a8895974462695d935b7e3af8f96e0ffc78b2c0c9c745e3"
+          ],
+          "status": "open"
+        },
+        "230": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.95457af34a851b38e7f07a6f7a5b3d2d4c442f321bbbe7851d8dc16efb3a78dd"
+          ],
+          "status": "open"
+        },
+        "234": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "He quickly ran downstairs and asked his mommy what",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              10
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.13601ce3e48068b2e5ea1c13e41458c8757e6dd961041ee6bdf387dcfe8ac94e"
+          ],
+          "status": "open"
+        },
+        "236": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "blue ones and even a pink one he hid",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "sources": [
+            "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+          ],
+          "status": "open"
+        },
+        "237": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "sources": [
+            "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+          ],
+          "status": "open"
+        },
+        "238": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "were his race cars",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              2,
+              5
+            ]
+          ],
+          "sources": [
+            "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+          ],
+          "status": "open"
+        },
+        "239": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Some even saved the world",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "sources": [
+            "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+          ],
+          "status": "open"
+        }
+      },
+      "scores": {
+        "answered": 2,
+        "candidates": 71,
+        "exact": 2,
+        "mapped": 71,
+        "multi_event": 0,
+        "n": 240,
+        "nested": 0,
+        "open": 238,
+        "withheld": 0,
+        "wrong": 0
+      },
+      "source": {
+        "aligned": 0,
+        "event_sites": 0,
+        "pending": 967,
+        "stories": 60,
+        "units": 967
+      },
+      "status": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "exact",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "exact",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    "evaluation/ordinary_a6.txt": {
+      "active": {
+        "14": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "That night Pip slept in",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.3bc9e2ffe643b97f95e50fa1989c84fc97dabcad896098f962b9a6e846c5aeb9"
+          ],
+          "status": "open"
+        },
+        "44": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "came up on Friday",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              3,
+              5
+            ]
+          ],
+          "sources": [
+            "passage.fd37ede6b8444addd2f6a0861d020940ac950103bec3af58d1dbdf8384dfd0c7"
+          ],
+          "status": "open"
+        },
+        "46": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "came up on Friday",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "sources": [
+            "passage.fd37ede6b8444addd2f6a0861d020940ac950103bec3af58d1dbdf8384dfd0c7"
+          ],
+          "status": "open"
+        }
+      },
+      "scores": {
+        "answered": 0,
+        "candidates": 3,
+        "exact": 0,
+        "mapped": 3,
+        "multi_event": 0,
+        "n": 64,
+        "nested": 0,
+        "open": 62,
+        "withheld": 2,
+        "wrong": 0
+      },
+      "source": {
+        "aligned": 1,
+        "event_sites": 0,
+        "pending": 63,
+        "stories": 16,
+        "units": 64
+      },
+      "status": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+      ]
+    },
+    "evaluation/prose_holdout_v1.json": {
+      "active": {
+        "2": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "she turned it off and called",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              6
+            ],
+            [
+              "identity"
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5"
+          ],
+          "status": "open"
+        },
+        "9": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "but the book was due before he had finished",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "sources": [
+            "passage.18d3ee85f86fdd208e5320d17c8a776b1e85f9b3bc3259a7a3ba8a15b0634dbd"
+          ],
+          "status": "withheld"
+        },
+        "10": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Ana planted tomato seedlings in her community garden",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "sources": [
+            "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459"
+          ],
+          "status": "open"
+        },
+        "12": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "During a dry week",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459"
+          ],
+          "status": "open"
+        },
+        "21": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "doors were closing",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "passage.74573e70e63994bd23ae1ac88f2c084d001ff645a42d1a5fc0d5bd052bb702a0"
+          ],
+          "status": "open"
+        },
+        "22": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "doors were closing",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "sources": [
+            "passage.74573e70e63994bd23ae1ac88f2c084d001ff645a42d1a5fc0d5bd052bb702a0"
+          ],
+          "status": "open"
+        },
+        "23": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "doors were closing",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "sources": [
+            "passage.74573e70e63994bd23ae1ac88f2c084d001ff645a42d1a5fc0d5bd052bb702a0"
+          ],
+          "status": "open"
+        },
+        "29": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "started a quilt from scraps of her old dresses",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              3,
+              5
+            ]
+          ],
+          "sources": [
+            "passage.dc1cc9d3f745bbcf14aed6e8c395c797e10c2451e816cfa6a139f4bb098bc9a6"
+          ],
+          "status": "withheld"
+        },
+        "34": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "jammed the morning Priya had to submit fifty-two grant copies before noon",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              3,
+              6
+            ]
+          ],
+          "sources": [
+            "passage.044dc9cd59a206cfbece1375fe6949087cc59b5c872cb169b0dc33f06a7bca30"
+          ],
+          "status": "withheld"
+        },
+        "47": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "and Chloe apologized for raising her voice",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "sources": [
+            "passage.0ecfdcffed84a272065686edd5a005dc45d3166d1bb4897a5220ad59093e7dc1"
+          ],
+          "status": "open"
+        },
+        "51": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "She offered to deliver a large jar to his bakery",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "sources": [
+            "passage.4cc86c6f721fdebee0bb91377d3ecab99601425ebb40a34b7ec9238b013924e2"
+          ],
+          "status": "open"
+        },
+        "57": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Their first test melted the cheese but burned",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50"
+          ],
+          "status": "open"
+        },
+        "78": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "but the label was smudged by rain on the walk to",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.57d4449ff9b19219b884da1394e359caab4c96fe4b8c34837878effa0f664c90"
+          ],
+          "status": "open"
+        },
+        "93": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Their son Caleb took the heavy atlas and a box of board games back",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.25524ed87b06e739f089f5c7fb7bf700bfc710c868fd373da409a0ef53411386"
+          ],
+          "status": "open"
+        },
+        "141": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "They followed a ranger's alternate path down toward",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.56c8eaac52571438efcec39799e598871814c1b24d63218be2b4bae035208bcd"
+          ],
+          "status": "open"
+        },
+        "147": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "who always sat near",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.0809e47d674ba504ef67d26be23551cbb308317287cb635ab5abf015c5cb28a8"
+          ],
+          "status": "open"
+        },
+        "151": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Father taught his daughter Grace to swim at the community pool after she failed the beginner test",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              11,
+              13
+            ]
+          ],
+          "sources": [
+            "passage.25fcf599c7c3aaa338ae4908412ad60bfacf6e911f935cfe3fb83958f07c950c"
+          ],
+          "status": "open"
+        },
+        "153": {
+          "answer": null,
+          "candidate": false,
+          "depth": 0,
+          "estimate": null,
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "r0"
+            ]
+          ],
+          "sources": [],
+          "status": "open"
+        },
+        "166": {
+          "answer": null,
+          "candidate": true,
+          "depth": 0,
+          "estimate": "Ben practiced his lines while she fitted",
+          "events": 0,
+          "mapped": true,
+          "open": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "sources": [
+            "0",
+            "1",
+            "passage.f86ed9c84bed36ebe8c1544ecc3657e9e6018d41a8c7b99d5e63b58081197457"
+          ],
+          "status": "open"
+        }
+      },
+      "scores": {
+        "answered": 0,
+        "candidates": 18,
+        "exact": 0,
+        "mapped": 19,
+        "multi_event": 0,
+        "n": 200,
+        "nested": 0,
+        "open": 160,
+        "withheld": 40,
+        "wrong": 0
+      },
+      "source": {
+        "aligned": 6,
+        "event_sites": 0,
+        "pending": 224,
+        "stories": 40,
+        "units": 230
+      },
+      "status": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld",
+        "open",
+        "open",
+        "open",
+        "open",
+        "withheld"
+      ]
+    }
+  }
+}

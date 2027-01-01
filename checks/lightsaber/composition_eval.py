@@ -85,21 +85,22 @@ def totals(rows):
                 nested=sum(r['depth']>1 for r in rows))
 
 
-def evaluate(confirm=False):
+def evaluate(confirm=False, *, cold=False):
     protocol = json.loads((PANEL/'protocol.json').read_text())
     for name,expected in protocol['sha256'].items():
         assert digest(BASE/name) == expected
     assert digest(PANEL/'fresh.json') == FRESH
     assert digest(PANEL/'confirmation.json') == CONFIRMATION
-    seed, documents = [json.loads((BASE/name).read_text())[key] for name,key in
-                       (spec.split('#') for spec in protocol['training'])]
+    seed, documents = ((),()) if cold else [
+        json.loads((BASE/name).read_text())[key] for name,key in
+        (spec.split('#') for spec in protocol['training'])]
     r = Reader(seed=seed, observation_noise=protocol['noise'],budget=protocol['budget'])
     for i,document in enumerate(documents):
         r.ingest(document,root=str(i),family=str(i))
     before = r.journal()
     items = {}
     source = PANEL/('confirmation.json' if confirm else 'fresh.json')
-    for example in json.loads(source.read_text()):
+    for example in (() if cold else json.loads(source.read_text())):
         expected = [] if example['answer'] is None else [example['answer']]
         items[example['id']] = assess(r,example['story'],example['question'],expected,True)
     if confirm:
@@ -130,9 +131,15 @@ def evaluate(confirm=False):
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    output = json.dumps(evaluate('--confirm' in sys.argv),indent=2,sort_keys=True,allow_nan=False)
+    output = json.dumps(evaluate('--confirm' in sys.argv,cold='--cold' in sys.argv),
+                        indent=2,sort_keys=True,allow_nan=False)
     if sys.argv[1:] == ['--verify']:
-        assert json.loads((PANEL/'result.json').read_text()) == json.loads(output)
+        previous = json.loads((PANEL/'result.json').read_text())
+        current = json.loads(output)
+        assert previous['fresh'] == current['fresh'] and previous['items'] == current['items']
+        assert json.loads((HERE/'discovery'/'replay.json').read_text()) == current
+        assert json.loads((HERE/'discovery'/'cold.json').read_text()) == json.loads(
+            json.dumps(evaluate(cold=True)))
         assert json.loads((PANEL/'confirmation_result.json').read_text()) == json.loads(json.dumps(evaluate(True)))
         print('Verified held-out prose scores and all item outcomes.')
     else:

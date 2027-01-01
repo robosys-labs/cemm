@@ -192,40 +192,40 @@
   ],
   "functions": {
     "Reading._description": {
-      "first": 92,
-      "last": 115,
+      "first": 101,
+      "last": 126,
       "module": "cemm_lightsaber.facade",
-      "sha256": "beb7fccaa4effbd1b4e79f12f8018039fe0134e11aca5905fbf1d1e57bbbda70"
+      "sha256": "29d70ec2e26baf044ddb63c1d8f5be5edbdac736f9bc92c485d0b8793070f1ef"
     },
     "Reading.solve": {
-      "first": 117,
-      "last": 134,
+      "first": 128,
+      "last": 145,
       "module": "cemm_lightsaber.facade",
       "sha256": "9f0a20fb7b05a03b67d953aca997eb1f6de76515b4131ca0960ca3c25f8c77a0"
     },
     "_parallel": {
-      "first": 251,
-      "last": 303,
+      "first": 286,
+      "last": 338,
       "module": "cemm_lightsaber.learning",
       "sha256": "850166f43ea8b108f1700534c65aa22178ab19594cf54c39711011625880df0e"
     },
     "_question": {
-      "first": 227,
-      "last": 272,
+      "first": 294,
+      "last": 349,
       "module": "cemm_lightsaber.facade",
-      "sha256": "408bea7d17d4603bc5c8b135ea43a39a979c6d9af7f67342c3b3162e6376ba80"
+      "sha256": "efa736b29f5f07e4a8c7a3523620fe7e001fa15741d901ddecbdd0f382a4d878"
     },
     "instantiate": {
-      "first": 510,
-      "last": 583,
+      "first": 535,
+      "last": 608,
       "module": "cemm_lightsaber.engine",
       "sha256": "243d81687e5d4cb5e196a14e2f22b3a1104cec8bc9bc0d9f21f6e4bb7a0db6b5"
     },
     "read": {
-      "first": 395,
-      "last": 508,
+      "first": 399,
+      "last": 533,
       "module": "cemm_lightsaber.engine",
-      "sha256": "ad429bc0c80584b42a925ce9b9796a72050d1da7e2c259ff90900d4041291080"
+      "sha256": "aba4f1f486c64bff92dce8790d36af218058056b19c437b94006a2d003b4d957"
     }
   },
   "original_exposure": [
