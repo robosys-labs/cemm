@@ -2,9 +2,9 @@
 from dataclasses import dataclass, replace
 from hashlib import sha256
 
-from . import learning, memory, selfmodel
+from . import induction, learning, memory, selfmodel
 from .algebra import Force, Frame, Request
-from .engine import align, read, units, instantiate, _extensions, _decompose
+from .engine import align, read, units, instantiate, _extensions, _decompose, _spans
 from .graph import Graph
 from .sequence import Chain, connect, execute
 from .situation import LANGUAGE, Program
@@ -57,19 +57,28 @@ class Reading:
         return read(self.base, self.patterns, prefix, Address('overlay', 1, 0, 0,
                     max(1, len(prefix))), self.budget, project=True)
 
+    def effects(self, exp):
+        effects = self.views['effects']
+        if exp and exp.local_rows:
+            effects = dict(effects)
+            for block, entries in exp.local_rows:
+                effects[block] = {**effects.get(block, {}), **dict(entries)}
+        return effects
+
     def find(self, prefix, relation, key, exp=None):
         exp = exp or self.analyze(prefix)
+        effects = self.effects(exp)
         if len(exp.groups) > 1:
-            linked = connect(exp, prefix, relation, key, self.views['effects'], self.budget)
+            linked = connect(exp, prefix, relation, key, effects, self.budget)
             if linked is not None:
                 return linked
         matches = [(s,p) for s,p in exp.pages if s.relation == relation
                    and key in s.targets and exp.usable(s)]
         if len(matches) > 1:
             return None
-        if matches and matches[0][0].block in self.views['effects']:
+        if matches and matches[0][0].block in effects:
             return *matches[0], ()
-        candidates = list(instantiate(exp, prefix, relation, key, self.views['effects'], self.budget))
+        candidates = list(instantiate(exp, prefix, relation, key, effects, self.budget))
         if len(candidates) == 1 and candidates[0] is not None:
             site, missing = candidates[0]
             return site, None, missing
@@ -112,7 +121,9 @@ class Reading:
         bindings = tuple(Binding(v, tuple(edges), tuple(sorted(unresolved)),
                                  tuple(e for w in attached if v != w for e in attached[w]),
                                  inference.mass(var,(v,))) for v,edges in attached.items())
-        return NativeSolution(q, bindings, inference, reconstruction=(exp.facts, exp.references, None))
+        local = tuple(dict.fromkeys(e for b in bindings for e in b.witnesses if e not in self.supports))
+        return NativeSolution(q, bindings, inference, reconstruction=(exp.facts, exp.references, None),
+                              inline=local)
 
     def solve(self, q):
         if not isinstance(q, Projection):
@@ -134,9 +145,12 @@ class Reading:
         return self._evaluate(q, match, exp)
 
     def _evaluate(self, q, match, exp):
+        if match and isinstance(match[0], induction.Interpretation):
+            return induction.solve(q, match[0], exp, match[2])
         chain = match and isinstance(match[0], Chain)
         blocks = tuple(dict.fromkeys(s.block for s in match[0].steps)) if chain else (q.block,)
-        rows = self.views['effects'].get(blocks[0], {})
+        effects = self.effects(exp)
+        rows = effects.get(blocks[0], {})
         if not rows or not match or q.missing:
             static = self._description(q, exp)
             if static is not None:
@@ -154,7 +168,7 @@ class Reading:
         if not chain and len({v for a, v in field if a.end <= site.address.start}) > 1:
             gaps += (('state',),)
         if chain:
-            inference, query = execute(site, exp, self.views['effects'], q.owner)
+            inference, query = execute(site, exp, effects, q.owner)
             scores = {}
             if inference.state_for((query,)) == 'exact':
                 for (value,), weight in inference.component_of(query).joint.items():
@@ -181,8 +195,7 @@ class Reading:
             scores = learning.project_values(inference, outputs)
         # Keep evidence about interpretation separate from outcome factors. It
         # is required for replay but is never another vote for a program.
-        witnesses = [support[k][2] for block in blocks
-                     for support in (self.views['effects'][block],) for k in sorted(support)]
+        witnesses = [effects[block][k][2] for block in blocks for k in sorted(effects[block])]
         witnesses.extend(exp.query_edges)
         for addr, _, key, support in exp.supports:
             if key in site.targets and (addr.end <= site.address.start or site.address.contains(addr)):
@@ -201,8 +214,9 @@ class Reading:
             missing = gaps + ((('prior',),) if value is None else ())
             bindings.append(Binding(value, edges, missing, opposing, mass))
         bindings.sort(key=lambda b: (-b.weight, repr(b.value)))
+        local = tuple(e for e in edges if e not in self.supports)
         return NativeSolution(q, tuple(bindings), inference, () if scores else edges,
-                              (exp.facts, exp.references, site))
+                              (exp.facts, exp.references, site), local)
 
 
 def _result(s, prefix, relation, key, missing, givens, match, exp, question=None):
@@ -216,7 +230,7 @@ def _result(s, prefix, relation, key, missing, givens, match, exp, question=None
     binding = sol.best_binding()
     view = validate(s, q, sol, binding)
     roots = view.active_roots
-    families = frozenset(s.evidence[k].family for k in roots)
+    families = frozenset(s.evidence[k].family if k in s.evidence else k for k in roots)
     winner = None if view.open_dependencies else learning._winner(
         {b.value: b.weight for b in sol.bindings})
     identity = sha256(repr((q, sol.bindings)).encode()).hexdigest()
@@ -224,11 +238,68 @@ def _result(s, prefix, relation, key, missing, givens, match, exp, question=None
                   identity, roots, families, winner)
 
 
+def _bind(s, prefix, exp, proposed):
+    """Materialize just this field in the existing situation and chain solver."""
+    key, relation = proposed.key, proposed.relation
+    slot = 1-proposed.port
+    facts, supports = [], []
+    for row in exp.relations:
+        if row.cue == proposed.cue:
+            k = row.arguments[slot]
+            facts.append((row.address,relation,k,row.arguments[1-slot]))
+            supports.append((row.address,relation,k,row.witnesses))
+    keys = {k for _,_,k,_ in facts if k.casefold()==key}
+    if len(keys) == 1:
+        key, = keys
+    exp = replace(exp,facts=exp.facts+tuple(facts),supports=exp.supports+tuple(supports))
+    local = {}
+    sites = [site for site,_ in exp.pages if site.relation == relation and key in site.targets]
+    templates = dict.fromkeys(site.block for site,_ in exp.pages if site.relation == relation)
+    bound = [item[0] for item in instantiate(exp,prefix,relation,key,templates,s.budget)
+             if item and not item[1]]
+    for site in sorted(sites+bound,key=lambda s:s.address.start):
+        if site.block not in local:
+            local[site.block] = tuple(learning.inline_contrast(exp,site,s.evidence[_CONFIG].payload[1],s))
+    exp = replace(exp,local_rows=tuple((b,t) for b,t in local.items() if t))
+    match = None if any(o.missing for o in proposed.options) else s.find(prefix,relation,key,exp)
+    if match and (isinstance(match[0],Chain) or match[0].block in s.effects(exp)):
+        support = dict.fromkeys(e for o in proposed.options for e in o.support)
+        steps = match[0].steps if isinstance(match[0],Chain) else (match[0],)
+        sites = [site for site,_ in exp.pages if site.block in local and local[site.block]
+                 and site.address.end <= steps[0].address.start] + list(steps)
+        targets = {k for site in sites for k in site.targets}
+        support.update(dict.fromkeys(source for a,_,k,edges in supports if k in targets
+                                     and a.end <= steps[-1].address.end for source in edges))
+        support.update(dict.fromkeys(e for e in exp.attestations if any(
+            site.address.start <= e.address.start and e.address.end <= site.address.end
+            for site in sites)))
+        exp = replace(exp,query_edges=tuple(support))
+    else:
+        # A later unexplained co-mention can be an operation on the same
+        # binding even if its other participants have never been observed.
+        touched = bool(sites or bound)
+        for option in proposed.options:
+            row = option.row
+            for fragment,_ in exp.groups:
+                a = fragment.address
+                if a.start >= row.address.end and row.witness in exp.attestations:
+                    words = tuple(prefix[a.start:a.end].split())
+                    if all(any(_spans(words,x)) for x in row.arguments) and not any(
+                            addr.start == a.start for addr,_,_,_ in facts):
+                        touched = True
+        match = proposed,None,(('interference',),) if touched else ()
+    return prefix,relation,key,(),(),match,exp
+
+
 def _question(s, text):
     parts = tuple(units(text))
     gap = (('alignment',),)
     if parts and parts[-1][2]:
         start, end, _ = parts[-1]
+        # An explicit probe line can itself contain internal stops.
+        line = max(text.rfind('\n',0,start), text.rfind('\r',0,start))
+        if line >= 0:
+            start = line + 1
         prefix = text[:start].rstrip()
         choices = tuple(s._trees(tuple(text[start:end].split())))
         if len(choices) == 1:
@@ -252,6 +323,12 @@ def _question(s, text):
                 participants.update(match[0].arguments)
             fixed = (((relation,), operand),) if operand in participants else ()
             return prefix, relation, key, (), fixed, match, exp
+        if not choices:
+            exp = s.analyze(prefix)
+            readings = induction.project(exp.relations, s.views['attestations'],
+                                         tuple(text[start:end].split()), s.budget, bool(prefix))
+            if len(readings) == 1:
+                return _bind(s,prefix,exp,readings[0])
         return prefix, 'unresolved', 'overlay', gap, (), None, None
     exp = s.analyze(text)
     if len(exp.groups) > 1:
@@ -293,6 +370,7 @@ class Reader:
         graph.register('descriptions', memory.descriptions)
         graph.register('clauses', memory.clauses)
         graph.register('references', memory.references)
+        graph.register('attestations', induction.index)
         self._graph = graph
 
     def snapshot(self):

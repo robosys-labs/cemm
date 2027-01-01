@@ -27,7 +27,7 @@ def cold(*keys):
 class Discovery(unittest.TestCase):
     def test_competing_embedded_operand_in_both_directions(self):
         r = cold()
-        for key in ('embedded','reverse_embedded'):
+        for key in ('embedded','reverse_embedded','extended'):
             p = r.ask(D[key])
             self.assertTrue(p.estimate)
             self.assertIsNone(p.best)

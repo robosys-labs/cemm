@@ -157,6 +157,41 @@ def _id(root, kind, i):
     return repr((root, kind, i))
 
 
+def inline_contrast(episode, target, noise, snapshot):
+    """Prequential transfer within one passage. Never update the journal.
+
+    Only earlier, disjoint sites with an independently read outcome can
+    inform this site. Every contrast belongs to the same passage family.
+    """
+    observations = {e.address:e for e in episode.attestations}
+    previous = set()
+    for _,_,edge in snapshot.views['effects'].get(target.block,{}).values():
+        forecast,outcome = edge.value[2:]
+        previous.add((snapshot.evidence[forecast].payload[0],snapshot.evidence[outcome].payload))
+    for prior, page in episode.pages:
+        if (prior.block != target.block or page.cursor or not episode.usable(prior)
+                or prior.address.end > target.address.start
+                or set(prior.targets).intersection(target.targets)):
+            continue
+        labels = [(a,k,v) for a,r,k,v in episode.observed
+                  if r == prior.relation and k in prior.targets and a in observations
+                  and prior.address.end <= a.start and a.end <= target.address.start]
+        if len(labels) != 1:
+            continue
+        address, key, actual = labels[0]
+        col = prior.targets.index(key)
+        outputs = tuple((p.code,out[col]) for p,out in zip(page.programs,page.predictions))
+        # Anonymous text supplies no evidence of independence from a stored
+        # observation with identical predictions, participants and outcome.
+        if (outputs,actual) in previous:
+            continue
+        previous.add((outputs,actual))
+        weights = contrast(dict(outputs),actual,noise)
+        if weights:
+            yield _id(address.document,'local',address.path), (
+                address.document, weights, observations[address])
+
+
 def _freeze_trials(snapshot, pages, family, excluded):
     """Executed at the input boundary before reading any outcome tokens."""
     for site, page in pages:
@@ -190,7 +225,7 @@ def _update(tx, root, index, site, actual, address, trial, noise, occurrence):
     owner = owner_of(site.block)
     outputs = dict(trial[0])
     frozen = tx.derive(_id(root, 'prediction', index), requires=(root,), payload=trial)
-    measured = tx.derive(_id(root, 'field', address.path), requires=(root,), payload=actual)
+    measured = tx.derive(_id(root, 'field', (address.path,index)), requires=(root,), payload=actual)
     weights = contrast(outputs, actual, noise)
     if weights:
         tx.assert_edge(owner=owner, path=(site.relation,), context='contrast', address=address,
@@ -311,6 +346,9 @@ def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, t
     owners = {f.address: _store_fragment(tx, root, context, force, f) for f, _ in episode.groups}
     if force != Force() or not learn or root in excluded:
         return
+    for edge in episode.attestations:
+        tx.assert_edge(owner=edge.owner,path=edge.path,address=edge.address,
+                       context=edge.frame.context,value=edge.value,requires=(root,))
     _parallel(tx, episode, root, text)
     pages = episode.pages
     for i, (site, page) in enumerate(pages):

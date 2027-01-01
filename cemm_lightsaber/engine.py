@@ -1,5 +1,6 @@
 """Infer alignments from paired scenes and expose residual spans in arrival order."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from . import induction
 from itertools import product
 import re
 from .source import Address, name
@@ -334,6 +335,9 @@ class Exposure:
     supports: tuple = ()
     query_edges: tuple = ()
     exhausted: tuple = ()
+    relations: tuple = ()
+    attestations: tuple = ()
+    local_rows: tuple = ()
 
     @property
     def fragment(self):
@@ -401,6 +405,9 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
     patterns = tuple(dict.fromkeys((*patterns, *descriptions)))
     clauses = _extensions(clauses, patterns, descriptions)
     effects = snapshot.views.get('effects', {}) if project else {}
+    source = induction.source_id(text) if project else address.document
+    relations, attestations = [], []
+    frontier = induction.Frontier()
     events = tuple(dict.fromkeys(block[0] for block in effects))
     origins = ({}, {})
     references, supports, exhausted = [], [], []
@@ -481,12 +488,29 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
             references.extend(link for link in links.values() if link not in references)
             fragment = _attached_event(action, tokens, a, span, links, state, effects)
         elif not choices:
+            prior_count = len(relations)
+            for loc, words_at, boundary in induction.windows(line, replace(a,document=source)):
+                witness = induction.observation(loc, words_at, boundary)
+                attestations.append(witness)
+                relations.extend(induction.partitions(witness, budget))
             references.extend(links.values())
             starts = {a.start+w.start(): i for i,w in enumerate(words)} if links else {}
             positions = tuple((i, i + len(_tokens(link.surface)), link.role, link.candidates[0])
                               for link in links.values() if link.antecedent
                               for i in (starts[link.address.start],))
             fragment = expose(line, a, state, budget, positions)
+            incoming = relations[prior_count:]
+            if active:
+                observed.extend(frontier.outcomes(incoming, active))
+            if not fragment.sites:
+                # Only preceding observations supply a candidate environment.
+                for env in frontier.environments(tokens, incoming):
+                    extra = expose(line, a, env, budget)
+                    if extra.sites:
+                        fragment = replace(fragment,
+                            spans=tuple(dict.fromkeys(fragment.spans+extra.spans)),
+                            sites=fragment.sites+extra.sites)
+            frontier.add(incoming)
         if action or not choices:
             pages = tuple((s, propose(snapshot, s, budget)) for s in fragment.sites)
             groups.append((fragment, pages))
@@ -505,7 +529,8 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
                 on_frontier(pages)
     return Exposure(tuple(groups), tuple(observed), tuple(facts), tuple(pending),
                     frozenset(blocked), tuple(references), tuple(supports),
-                    exhausted=tuple(exhausted))
+                    exhausted=tuple(exhausted), relations=tuple(relations),
+                    attestations=tuple(attestations))
 
 def instantiate(exposure, prefix, relation, key, blocks, budget, *, sequence=False):
     """Bind a learned pattern when forward discovery lacks a pre-state.

@@ -22,6 +22,8 @@ class NativeSolution:
     inference: object
     conflicts: tuple = ()
     reconstruction: tuple = ()
+    inline: tuple = ()
+    interpretation: object = None
 
     def best_binding(self):
         return self.bindings[0] if self.bindings else None
@@ -109,14 +111,26 @@ def validate(snapshot, request, solution, binding):
         missing = (request.path,) + tuple(k for k, _ in request.givens) + request.missing
     else:
         witnesses, opposed, missing = binding.witnesses, binding.opposed, binding.missing
-    roots = _roots(snapshot, witnesses)
-    trace = tuple((e, snapshot.supports[e], _roots(snapshot, (e,))) for e in witnesses)
+    # Only independently reconstructed passage edges may enter this view.
+    # They are never committed to the persistent ledger or eligible as trials.
+    local = frozenset(expected.inline)
+    def provenance(e):
+        if e in local:
+            origin = frozenset((e.address.document,))
+            return e, frozenset((origin,)), origin
+        return e, snapshot.supports[e], _roots(snapshot, (e,))
+    trace = tuple(map(provenance, witnesses))
+    roots = frozenset(r for _,_,row in trace for r in row)
+    against = frozenset(r for e in opposed for r in provenance(e)[2])
+    ephemeral = {e.address.document for e in local}
+    if ephemeral.intersection(snapshot.evidence):
+        raise ValueError('passage and stored evidence identities overlap')
     components = {c.variables: c for c in solution.inference.by_variable.values()}.values()
     return Validation(snapshot.revision, request, binding, request.path,
-                      frozenset(snapshot.evidence[r].channel for r in roots),
+                      frozenset('passage' if r in ephemeral else snapshot.evidence[r].channel for r in roots),
                       tuple((e.path, e.address) for e in witnesses),
                       tuple(b for b in solution.bindings if b != binding),
-                      roots, _roots(snapshot, opposed), missing, (),
+                      roots, against, missing, (),
                       tuple((c.variables, c.state, c.residual_upper) for c in components),
                       tuple(c.coverage for c in components), trace,
                       sum(c.explored for c in components), solution.reconstruction)
