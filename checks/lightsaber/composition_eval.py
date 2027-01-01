@@ -126,7 +126,7 @@ if __name__ == '__main__':
         raise RuntimeError('Enable assertions')
     output = json.dumps(evaluate(),indent=2,sort_keys=True,allow_nan=False)
     if sys.argv[1:] == ['--verify']:
-        assert json.loads((PANEL/'first.json').read_text()) == json.loads(output)
+        assert json.loads((PANEL/'result.json').read_text()) == json.loads(output)
         print('Verified held-out prose scores and all item outcomes.')
     else:
         print(output)

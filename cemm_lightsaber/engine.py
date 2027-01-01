@@ -347,6 +347,11 @@ class Exposure:
     def usable(self, site):
         return not any((site.relation, key) in self.blocked for key in site.targets)
 
+    def since(self, relation, key, before):
+        """Only a subsequent intervention can affect an observed field."""
+        return max((a.end for a,r,k,_ in self.facts
+                    if (r,k) == (relation,key) and a.end <= before), default=0)
+
     def interventions(self, key, since, executed=None, until=None):
         """A later gap is local only when its targets are demonstrably disjoint."""
         gaps = set()
@@ -516,7 +521,16 @@ def instantiate(exposure, prefix, relation, key, blocks, budget, *, sequence=Fal
         tokens = _tokens(prefix[a.start:a.end])
         prior = {(r, k): v for addr,r,k,v in exposure.facts if addr.end <= a.start}
         keys = {k for r,k in prior}
-        witnessed = {(role, _tokens(prefix[pos.start:pos.end])) for pos,role,_ in fragment.spans}
+        witnessed = {}
+        for pos,role,term in fragment.spans:
+            surface = _tokens(prefix[pos.start:pos.end])
+            witnessed.setdefault((role,surface), {})[term] = None
+        # Reuse a witnessed argument's width across orthographic variation.
+        # A folded match alone cannot redirect a write to another object.
+        folded = tuple(t.casefold() for t in tokens)
+        for term in dict.fromkeys(prior.values()):
+            for i,j in _spans(folded, term.casefold()):
+                witnessed.setdefault((1,tokens[i:j]), {})[term] = None
         links = {(link.role,link.surface): link for link in exposure.references if a.contains(link.address)}
         for block in blocks:
             pattern, field, positions, _, count = block
@@ -563,6 +577,7 @@ def instantiate(exposure, prefix, relation, key, blocks, budget, *, sequence=Fal
                     link = links.get((part,surface))
                     if link and not link.antecedent:
                         continue
-                    span = link.candidates if link else (surface,)
-                    stack.append((i+1, j+width, args+span if part else args,
-                                  refs if part else refs+span))
+                    terms = witnessed.get((part,tokens[j:j+width]), (surface,))
+                    for term in link.candidates if link else terms:
+                        stack.append((i+1, j+width, args+(term,) if part else args,
+                                      refs if part else refs+(term,)))

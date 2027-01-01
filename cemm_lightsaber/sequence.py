@@ -64,8 +64,11 @@ def connect(exp, prefix, relation, key, effects, budget):
         return None
     steps.reverse()
     used = tuple(s.address for s in steps)
-    gaps = {gap for k, end in until.items() for gap in exp.interventions(k, 0, used, end)}
+    gaps = set()
     for target in until:
+        first = next(s.address.start for s in steps if target in s.targets)
+        since = exp.since(relation, target, first)
+        gaps.update(exp.interventions(target, since, used, until[target]))
         previous = set()
         changes = iter(s.address.start for s in steps if target in s.targets)
         next_change = next(changes, None)

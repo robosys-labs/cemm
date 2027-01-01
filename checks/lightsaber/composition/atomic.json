@@ -56,5 +56,10 @@
   ],
   "wrapped": "P g X c Y c Z d d h M. M f X v U. _ r X?",
   "projected": "N s X c Y c Z r d. _ r Y?",
-  "foil": "N s X c Y c Z r d. _ r Z?"
+  "foil": "N s X c Y c Z r d. _ r Z?",
+  "reference1": "w r x. w r zz.",
+  "reference2": "v r y. v r zz.",
+  "case_anchor": "N s X c multi term d. Multi term g X h U. U f X v Y. _ r X?",
+  "early": "zz j t. P r X. P g zz h M. M f zz v U. _ r X?",
+  "shadow": "P r X. P z X. P r X. P g X h M. M f X v U. _ r X?"
 }

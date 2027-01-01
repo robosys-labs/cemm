@@ -19,6 +19,17 @@ def train(noise=0., budget=64):
 
 
 class Structures(unittest.TestCase):
+    def test_lifetime_of_a_field_and_repeated_phrases(self):
+        r = train()
+        for name in ('reference1', 'reference2'):
+            r.ingest(DATA[name],root=name,family=name)
+        for key,value in (('case_anchor',U),('early',M),('shadow',M)):
+            with self.subTest(key=key):
+                p = r.ask(DATA[key])
+                self.assertEqual(p.best,value)
+                self.assertEqual(len(p.validation.reconstruction[2].steps),2)
+        self.assertIsNone(r.ask(DATA['gap']).best)
+
     def test_nested_attachment_owns_exact_child_spans(self):
         r = train()
         for key, value in [('nested',Y), ('scope',Z), ('deep',T), ('both',P), ('unrelated',Z)]:

@@ -192,7 +192,8 @@ class Reading:
                 witnesses.extend(link.support)
         edges = tuple(dict.fromkeys(witnesses))
         if not chain:
-            gaps = tuple(dict.fromkeys(gaps + exp.interventions(q.owner, 0, site.address)))
+            since = exp.since(site.relation, q.owner, site.address.start)
+            gaps = tuple(dict.fromkeys(gaps + exp.interventions(q.owner, since, site.address)))
         bindings = []
         for value, mass in scores.items():
             opposing = () if chain else tuple(e for _, weights, e in rows.values()
