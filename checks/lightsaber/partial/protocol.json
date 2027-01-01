@@ -1,0 +1,13 @@
+{
+  "base": "82764e5b16a3d5c6e445e7a0b3c7ff92886f86ac",
+  "inputs": "composition/protocol.json",
+  "arms": [
+    "cold with both mechanisms",
+    "cold with both disabled",
+    "original historical exposure"
+  ],
+  "score": "Keep the pinned exact scoring, all 504, questions never observed. Compare best and estimate separately. Count answers helped and harmed, and distinguish direct, conditional and indirect.",
+  "learning": "Before any question, read every story in an isolated journal and replay it. Count newly discriminative role extent updates, implicit effect updates, and reuse on a different occurrence separately. A boundary observation is the extent of an adjacent phrase seen again in a different context. This never implies a change to the world.",
+  "transfer": "Freeze candidate widths before the next observation. Evaluate forward prediction on independently reobserved spans of different operands with earlier same cue/port updates, no overlapping label or target. Report all eligible predictions, mean log mass against the uniform prior, winners, errors and ties. This conditional diagnostic measures span reuse, not QA. Report ablation on all questions even if transfer scores zero.",
+  "limits": "Repeated development diagnostics. No external language data, templates chosen for individual questions, test-time feedback, labels as input, or credit for self-predictions."
+}
