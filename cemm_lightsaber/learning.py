@@ -225,7 +225,7 @@ def _update(tx, root, index, site, actual, address, trial, noise, occurrence):
     owner = owner_of(site.block)
     outputs = dict(trial[0])
     frozen = tx.derive(_id(root, 'prediction', index), requires=(root,), payload=trial)
-    measured = tx.derive(_id(root, 'field', (address.path,index)), requires=(root,), payload=actual)
+    measured = tx.derive(_id(root, 'field', address.path), requires=(root,), payload=actual)
     weights = contrast(outputs, actual, noise)
     if weights:
         tx.assert_edge(owner=owner, path=(site.relation,), context='contrast', address=address,
@@ -363,6 +363,10 @@ def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, t
         if len(labels) != 1:
             continue
         a, key, actual = labels[0]
+        if any(e.address == a for e in episode.attestations):
+            # One untyped occurrence may measure multiple candidate fields.
+            # Preserve the existing address contract for named observations.
+            a = a.child(str(i))
         if page.cursor:
             _advance(tx, root, i, site, page, site.targets.index(key), actual,
                      a, revision, occurrence, noise)
