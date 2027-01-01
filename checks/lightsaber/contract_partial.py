@@ -44,6 +44,7 @@ class Partial(unittest.TestCase):
             r = train('calibration','prior',source)
             events = r.learning_events()
             self.assertEqual(len(events),1)
+            self.assertEqual(len(events[0].indirect[0]),4)
             self.assertNotEqual(events[0].prior,events[0].updated)
             self.assertIsNone(events[0].score)
             result = r.ask(D['probe'])
@@ -57,6 +58,7 @@ class Partial(unittest.TestCase):
         for parts in (('calibration','prior'),('one','one','prior','outcome'),
                       ('prior','calibration','outcome'),('crossed','prior','outcome'),
                       ('calibration','contradiction','prior','outcome'),
+                      ('calibration','reverse_conflict','prior','outcome'),
                       ('calibration','prior','other'),('calibration','prior','outcome','counter')):
             with self.subTest(parts=parts):
                 r = train(*parts)
@@ -110,6 +112,11 @@ class Partial(unittest.TestCase):
             self.assertLessEqual(e.origin.address.end,e.measurement.address.start)
             self.assertGreater(e.mass,1/len(e.domain))
         self.assertIsNone(r.ask(D['query']).best)
+        aligned = r.ask(text('first','echo','second','query'))
+        self.assertEqual(aligned.estimate,D['entity'])
+        self.assertIsNone(aligned.best)
+        self.assertIn(('residual',),aligned.validation.open_dependencies)
+        self.assertIsNone(r.ask(text('second','query')).estimate)
 
     def test_no_credit_for_questions_copies_or_scoped_material(self):
         self.assertFalse(train('first','first').boundary_events())
@@ -122,3 +129,25 @@ class Partial(unittest.TestCase):
         p = r.ask(D['colder'])
         r.ingest(text('first','echo'),root='copy',family='f')
         self.assertAlmostEqual(r.ask(D['colder']).score(D['pair']),p.score(D['pair']))
+
+    def test_reordered_labels_and_disagreement_preserve_uncertainty(self):
+        a,b = train('first','echo'),train('first','less')
+        a.ingest(text('first','less'),root='other',family='other')
+        b.ingest(text('first','echo'),root='other',family='other')
+        for r in (a,b):
+            p = r.ask(D['colder'])
+            self.assertIsNone(p.best)
+            self.assertIsNone(p.estimate)
+            self.assertEqual(p.score(D['pair']),p.score(D['short']))
+        silent = Reader(seed=(),observation_noise=1)
+        silent.ingest(text('first','echo'),root='one',family='one')
+        self.assertFalse(silent.boundary_events())
+
+    def test_changed_script_preserves_the_indirect_program(self):
+        prompt = text('calibration','prior','outcome','probe')
+        for offset in (1,71,811):
+            mapping = {ord(ch):0x4e00+offset+ord(ch) for ch in set(prompt) if ch.isalnum()}
+            r = train()
+            p = r.ask(prompt.translate(mapping))
+            self.assertEqual(p.best,D['last'].translate(mapping))
+            self.assertEqual(p.validation,validate(r.snapshot(),p.request,p.solution,p.binding))

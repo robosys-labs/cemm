@@ -339,6 +339,15 @@ class Exposure:
     attestations: tuple = ()
     local_rows: tuple = ()
     incomplete_fields: tuple = ()
+    indirect: tuple = ()
+    boundaries: tuple = ()
+
+    def labels(self, site, until=None):
+        """Keep the direct observations separate from derived measurements."""
+        later = (m.fact for m in self.indirect if m.site == site.address)
+        return [(a,k,v) for a,r,k,v in (*self.observed,*later)
+                if r == site.relation and k in site.targets and site.address.end <= a.start
+                and (until is None or a.end <= until)]
 
     @property
     def fragment(self):
@@ -397,7 +406,7 @@ def units(text):
         yield start, len(text), False
 
 
-def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, project=False):
+def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, project=False, noise=.1):
     """Consume ordered observations. Freeze each site before exposing its suffix."""
     state, facts, observed, pending = {}, [], [], []
     groups, active, blocked = [], set(), set()
@@ -408,6 +417,7 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
     effects = snapshot.views.get('effects', {}) if project else {}
     source = induction.source_id(text) if project else address.document
     relations, attestations, incomplete = [], [], {}
+    indirect = []
     frontier = induction.Frontier()
     events = tuple(dict.fromkeys(block[0] for block in effects))
     origins = ({}, {})
@@ -503,6 +513,7 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
             incoming = relations[prior_count:]
             if active:
                 observed.extend(frontier.outcomes(incoming, active))
+                indirect.extend(frontier.indirect_outcomes(incoming))
             if not fragment.sites:
                 # Only preceding observations supply a candidate environment.
                 unfinished = False
@@ -521,6 +532,7 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
                         fragment = replace(fragment,
                             spans=tuple(dict.fromkeys(fragment.spans+extra.spans)),
                             sites=fragment.sites+extra.sites)
+            frontier.freeze(fragment.sites)
             frontier.add(incoming)
             blocked.update((r,k) for addr,r,k in incomplete if addr == a)
         if action or not choices:
@@ -541,10 +553,13 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
                     here.add(port)
             if on_frontier:
                 on_frontier(pages)
+    from . import boundaries
+    trials = tuple(boundaries.observe(attestations,budget,noise)) if project else ()
     return Exposure(tuple(groups), tuple(observed), tuple(facts), tuple(pending),
                     frozenset(blocked), tuple(references), tuple(supports),
                     exhausted=tuple(exhausted), relations=tuple(relations),
-                    attestations=tuple(attestations), incomplete_fields=tuple(incomplete))
+                    attestations=tuple(attestations), incomplete_fields=tuple(incomplete),
+                    indirect=tuple(indirect), boundaries=trials)
 
 def instantiate(exposure, prefix, relation, key, blocks, budget, *, sequence=False):
     """Bind a learned pattern when forward discovery lacks a pre-state.

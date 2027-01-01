@@ -110,18 +110,108 @@ def group(rows):
     return result
 
 
+@dataclass(frozen=True, slots=True)
+class Indirect:
+    """A later measurement in an independently aligned observation frame."""
+    site: object
+    address: object
+    relation: str
+    key: str
+    value: str
+    witnesses: tuple
+
+    @property
+    def fact(self):
+        return self.address,self.relation,self.key,self.value
+
+
 class Frontier:
     """Pre-outcome field environments, including competing first mentions."""
     def __init__(self):
         self.rows = defaultdict(dict)
         self.terms = defaultdict(set)
         self.signatures = {}
+        self.endpoints = defaultdict(list)
+        self.instruments = defaultdict(list)
 
     def add(self, incoming):
         for row in incoming:
-            self.rows[row.cue].setdefault(row.pair,row)
+            if row.pair in self.rows[row.cue]:
+                continue
+            self.rows[row.cue][row.pair] = row
             for port, value in enumerate(row.arguments):
                 self.terms[value.split()[0]].add((row.cue, port, value))
+                self.endpoints[row.pair[port]].append((row,port))
+
+    def _align(self, cue):
+        """One endpoint is shared. Compare the other at the predicate edge.
+
+        The independent frame must predict *both* roles across two different
+        assignments. Unaligned surrounding text never becomes a new fact.
+        """
+        examples = self.rows[cue].values()
+        if not contrasts(examples):
+            return
+        maps = defaultdict(dict)
+        for row in examples:
+            for i,term in enumerate(row.pair):
+                for other,j in self.endpoints[term]:
+                    if (other.cue == cue or other.address == row.address or
+                            other.pair[0] == other.pair[1]):
+                        continue
+                    full = row.pair[1-i].split()
+                    value = other.pair[1-j].split()
+                    near = full[-len(value):] if i else full[:len(value)]
+                    if near == value:
+                        maps[other.cue,i^j][other.pair] = (row.witness,other.witness)
+        for (sensor,flip),pairs in maps.items():
+            if (sensor,1-flip) in maps:
+                continue
+            roles = [{pair[i] for pair in pairs} for i in (0,1)]
+            if min(map(len,roles)) < 2:
+                continue
+            if any(pair not in pairs and any(pair[i] in roles[i] for i in (0,1))
+                   for pair in self.rows[sensor]):
+                continue
+            # A different residual is allowed. A conflicting value next
+            # to the shared endpoint is evidence against this alignment.
+            clash = False
+            for row in examples:
+                for i,term in enumerate(row.pair):
+                    j = i^flip
+                    if term not in roles[j]:
+                        continue
+                    near = row.pair[1-i].split()
+                    if not any(pair[j] == term and value == (
+                            near[:len(value)] if not i else near[-len(value):])
+                            for pair in pairs for value in (pair[1-j].split(),)):
+                        clash = True
+            if clash:
+                continue
+            support = tuple(e for pair in pairs.values() for e in pair)
+            if len(set(support)) == len(support):
+                yield sensor,flip,support
+
+    def freeze(self, sites):
+        """Capture the mapping before the event or any of its consequences."""
+        aligned = {}
+        for site in sites:
+            if site.relation not in self.signatures:
+                continue
+            cue,port = self.signatures[site.relation]
+            if cue not in aligned:
+                aligned[cue] = tuple(self._align(cue))
+            for sensor,flip,support in aligned[cue]:
+                for key in site.targets:
+                    item = site.address,site.relation,key,port^flip,support
+                    if item not in self.instruments[sensor]:
+                        self.instruments[sensor].append(item)
+
+    def indirect_outcomes(self, incoming):
+        for row in incoming:
+            for site,relation,key,port,support in self.instruments.get(row.cue,()):
+                if site.end <= row.address.start and row.arguments[port] == key:
+                    yield Indirect(site,row.address,relation,key,row.arguments[1-port],support)
 
     def environments(self, tokens, incoming):
         occupied = {row.cue for row in incoming}

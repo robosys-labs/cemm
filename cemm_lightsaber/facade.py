@@ -2,7 +2,7 @@
 from dataclasses import dataclass, replace
 from hashlib import sha256
 
-from . import induction, learning, memory, selfmodel
+from . import boundaries, induction, learning, memory, selfmodel
 from .algebra import Force, Frame, Request
 from .engine import align, read, units, instantiate, _extensions, _decompose, _spans
 from .graph import Graph
@@ -55,7 +55,8 @@ class Reading:
 
     def analyze(self, prefix):
         return read(self.base, self.patterns, prefix, Address('overlay', 1, 0, 0,
-                    max(1, len(prefix))), self.budget, project=True)
+                    max(1, len(prefix))), self.budget, project=True,
+                    noise=self.evidence[_CONFIG].payload[1])
 
     def effects(self, exp):
         effects = self.views['effects']
@@ -148,6 +149,11 @@ class Reading:
 
     def _evaluate(self, q, match, exp):
         if match and isinstance(match[0], induction.Interpretation):
+            partial = boundaries.project(q, match[0], exp, match[2],
+                                         (boundaries.Trial(*t) for t in self.views['boundaries']),
+                                         self.evidence[_CONFIG].payload[1])
+            if partial is not None:
+                return partial
             return induction.solve(q, match[0], exp, match[2])
         chain = match and isinstance(match[0], Chain)
         blocks = tuple(dict.fromkeys(s.block for s in match[0].steps)) if chain else (q.block,)
@@ -275,6 +281,9 @@ def _bind(s, prefix, exp, proposed):
         support.update(dict.fromkeys(e for e in exp.attestations if any(
             site.address.start <= e.address.start and e.address.end <= site.address.end
             for site in sites)))
+        support.update(dict.fromkeys(e for m in exp.indirect if m.relation == relation
+                                     and m.address.end <= steps[0].address.start
+                                     and m.key in targets for e in m.witnesses))
         exp = replace(exp,query_edges=tuple(support))
     else:
         # A later unexplained co-mention can be an operation on the same
@@ -332,6 +341,9 @@ def _question(s, text):
             exp = s.analyze(prefix)
             readings = induction.project(exp.relations, s.views['attestations'],
                                          tuple(text[start:end].split()), s.budget, bool(prefix))
+            if not readings and len(text[start:end].split()) >= 3:
+                readings = boundaries.align(exp,(boundaries.Trial(*t) for t in s.views['boundaries']),
+                                            text[start:end].split(),s.evidence[_CONFIG].payload[1])
             if len(readings) == 1:
                 return _bind(s,prefix,exp,readings[0])
         return prefix, 'unresolved', 'overlay', gap, (), None, None
@@ -376,6 +388,7 @@ class Reader:
         graph.register('clauses', memory.clauses)
         graph.register('references', memory.references)
         graph.register('attestations', induction.index)
+        graph.register('boundaries', lambda s,noise=self._noise: boundaries.index(s,noise))
         self._graph = graph
 
     def snapshot(self):
@@ -435,6 +448,9 @@ class Reader:
 
     def learning_events(self):
         return tuple(learning.events(self.snapshot()))
+
+    def boundary_events(self):
+        return tuple(boundaries.Trial(*t) for t in self.snapshot().views['boundaries'])
 
     def trials_for(self, root):
         return sum(e.target_root == root and e.score is not None for e in self.learning_events())

@@ -52,6 +52,25 @@ def posterior(rows, codes):
     return Solver().solve({'program': codes}, factors, query=('program',))
 
 
+def predictive(observations, domain, noise):
+    """Dirichlet(1) predictive for an uncertain categorical observation.
+
+    Each family contributes one fractional trial, split across distinct
+    observations. Noise distributes a fraction uniformly. This estimates
+    a future realization, rather than identifying one fixed program.
+    """
+    groups = defaultdict(dict)
+    for identity,family,actual in observations:
+        groups[family][identity] = actual
+    counts = {v:1. for v in domain}
+    for values in groups.values():
+        for actual in values.values():
+            counts[actual] += (1-noise)/len(values)
+    weights = {(v,):log(n + noise*len(groups)/len(domain)) for v,n in counts.items()}
+    factor = Factor(('program',),weights,evidence=tuple(sorted(groups)))
+    return Solver().solve({'program':tuple(domain)},(factor,),query=('program',))
+
+
 def project_values(solution, outputs):
     scores = defaultdict(list)
     if solution.state_for(('program',)) == 'exact':
@@ -92,6 +111,7 @@ class LearningEvent:
     committed_prediction: object
     original_sources: frozenset
     retrospective: bool
+    indirect: tuple = ()
 
 
 def _distribution(solution):
@@ -133,7 +153,9 @@ def attribute(snapshot, target, block, excluded_sources=()):
                          frozenset(v[0] for v in eligible.values()), frozenset(eligible),
                          frozenset(descendants), frozenset({target} - excluded_sources), frozenset({forecast_id}),
                          prediction, actual, score, _distribution(prior), _distribution(updated),
-                         encoded, manifest, digest, revision, committed, frozenset(sources), bool(late))
+                         encoded, manifest, digest, revision, committed, frozenset(sources), bool(late),
+                         tuple(snapshot.evidence[k].payload for k in snapshot.evidence[outcome_id].parents
+                               if k != target))
 
 
 def events(snapshot):
@@ -185,9 +207,8 @@ def inline_contrast(episode, target, noise, snapshot):
                 or prior.address.end > target.address.start
                 or set(prior.targets).intersection(target.targets)):
             continue
-        labels = [(a,k,v) for a,r,k,v in episode.observed
-                  if r == prior.relation and k in prior.targets and a in observations
-                  and prior.address.end <= a.start and a.end <= target.address.start]
+        labels = [(a,k,v) for a,k,v in episode.labels(prior,target.address.start)
+                  if a in observations]
         if len(labels) != 1:
             continue
         address, key, actual = labels[0]
@@ -235,11 +256,14 @@ def _store_fragment(tx, root, context, force, fragment):
     return occurrence
 
 
-def _update(tx, root, index, site, actual, address, trial, noise, occurrence):
+def _update(tx, root, index, site, actual, address, trial, noise, occurrence, sensor=()):
     owner = owner_of(site.block)
     outputs = dict(trial[0])
     frozen = tx.derive(_id(root, 'prediction', index), requires=(root,), payload=trial)
-    measured = tx.derive(_id(root, 'field', address.path), requires=(root,), payload=actual)
+    basis = root
+    if sensor:
+        basis = tx.derive(_id(root,'alignment',index),requires=(root,),payload=sensor)
+    measured = tx.derive(_id(root, 'field', address.path), requires=(basis,), payload=actual)
     weights = contrast(outputs, actual, noise)
     if weights:
         tx.assert_edge(owner=owner, path=(site.relation,), context='contrast', address=address,
@@ -372,11 +396,16 @@ def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, t
             tx.watch(('attachment', owner), occurrence)
             continue
         tx.watch((owner, site.relation), occurrence)
-        labels = [(a, key, value) for a, r, key, value in episode.observed
-                  if r == site.relation and key in site.targets and a.start >= site.address.end]
+        labels = episode.labels(site)
         if len(labels) != 1:
             continue
         a, key, actual = labels[0]
+        sensor = tuple((e.address.path,e.address.start,e.address.end)
+                       for m in episode.indirect if m.site == site.address
+                       and m.fact == (a,site.relation,key,actual) for e in m.witnesses)
+        if sensor and page.cursor:
+            tx.watch(('attachment',owner),occurrence)
+            continue
         if any(e.address == a for e in episode.attestations):
             if not _distinguished(episode,site,key,actual):
                 continue
@@ -387,7 +416,7 @@ def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, t
             _advance(tx, root, i, site, page, site.targets.index(key), actual,
                      a, revision, occurrence, noise)
         else:
-            _update(tx, root, i, site, actual, a, trials[site, key], noise, occurrence)
+            _update(tx, root, i, site, actual, a, trials[site, key], noise, occurrence,sensor)
 
 
 def observe(graph, patterns, text, root, family, time, force, noise, budget,
