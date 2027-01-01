@@ -1,0 +1,57 @@
+{
+  "seed": [
+    [
+      "a r x",
+      [
+        "R",
+        "x",
+        "a"
+      ]
+    ],
+    [
+      "a s x",
+      [
+        "S",
+        "x",
+        "a"
+      ]
+    ]
+  ],
+  "lessons": {
+    "embedding": "m s b c n d. n r b.",
+    "alternative": "m s b c n d. n s b.",
+    "write": "a r x. b s x. a g x h b. b r x.",
+    "reverse": "a s t. b s x. t r x. a g x h b. a r x.",
+    "preserve": "a s t. b s x. t r x. a f x v b. t r x.",
+    "copy": "a r x. b r y. x k y. b r x."
+  },
+  "nested": "N s X c Y c Z d d. _ r X?",
+  "deep": "N s X c Y c Z c T d d d. _ r Z?",
+  "both": "P c Q d s X c Y d. _ s X?",
+  "unrelated": "U r D. V s D. U g D h V. N s X c Y c Z d d. _ r Y?",
+  "repeat": "P r X. P g X h M. M g X h U. U g X h V. _ r X?",
+  "mixed": "P r X. P g X h M. M f X v U. _ r X?",
+  "rev": "P r X. M f X v U. P g X h Z. _ r X?",
+  "cross": "P r X. Q r Y. P g X h M. Y k X. M g X h T. _ r Y?",
+  "other": "P r X. Q r Y. P g X h M. Y k X. M g X h T. _ r X?",
+  "cross_swap": "P r X. Q r Y. Y k X. P g X h M. _ r Y?",
+  "reset": "P r X. P g X h M. V r X. M f X v U. _ r X?",
+  "gap": "P r X. P g X h M. M z X. M f X v U. _ r X?",
+  "noise": "P r X. U r D. P g X h M. M z D. M f X v U. _ r X?",
+  "combined": "N s X c Y c Z d d. P g X h M. M f X v U. _ r X?",
+  "unknown": "P r X. P g X h M. U f X v K. Z z X. _ r X?",
+  "contrast": "P r X. P g X h M. M g X h U. _ r X?",
+  "scope": "N s X c Y c Z d d. _ r Y?",
+  "literals": [
+    "X",
+    "Y",
+    "Z",
+    "P",
+    "M",
+    "U",
+    "V",
+    "T",
+    "N",
+    "Q"
+  ]
+}
