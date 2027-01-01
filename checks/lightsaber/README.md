@@ -1,5 +1,7 @@
 # Lightsaber development contracts
 
+[Partial observations and implicit outcomes](PARTIAL.md) includes the current 504-question comparison, forward learning checks, controls and verification commands.
+
 [Single-passage discovery](DISCOVERY.md) records the empty-reader trial, all 504 independent questions, transfer ablations and the latest regression checks.
 
 [Recursive clauses and interacting events](COMPOSITION.md) includes the frozen prose evaluation, limits and current verification commands. See [the preceding discourse milestone](DISCOURSE.md) and [the earlier paragraph and transfer comparison](DEVELOPMENT.md) for the original gaps.
