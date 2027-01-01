@@ -1,0 +1,2082 @@
+[
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      false,
+      false,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      false,
+      false,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      false,
+      false,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      false,
+      false,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      false,
+      false,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      false,
+      false,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      false,
+      false,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      false,
+      false,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      false,
+      true,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      false,
+      true,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      false,
+      true,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      false,
+      true,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      false,
+      true,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      false,
+      true,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      false,
+      true,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      false,
+      true,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      true,
+      false,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      true,
+      false,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      true,
+      false,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      true,
+      false,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      true,
+      false,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      true,
+      false,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      true,
+      false,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      true,
+      false,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      true,
+      true,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      true,
+      true,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      true,
+      true,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      true,
+      true,
+      false
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      true,
+      true,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": "old2",
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": false,
+    "reversed": [
+      true,
+      true,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": "old2"
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "old2",
+    "forecast": "old2",
+    "inline": "old2",
+    "observation": "stay",
+    "persistent": "old2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      true,
+      true,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  },
+  {
+    "answer": null,
+    "disabled": null,
+    "expected": "new2",
+    "forecast": "new2",
+    "inline": "new2",
+    "observation": "effect",
+    "persistent": "new2",
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.33333333333333337
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.33333333333333337
+      ]
+    ],
+    "query_sensor": true,
+    "reversed": [
+      true,
+      true,
+      true
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.717948717948718
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.025641025641025644
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2564102564102564
+      ]
+    ],
+    "weight": 0.717948717948718,
+    "withdrawn": null
+  }
+]

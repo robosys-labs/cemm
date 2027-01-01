@@ -1,6 +1,8 @@
 # Lightsaber development contracts
 
-[Partial observations and implicit outcomes](PARTIAL.md) includes the current 504-question comparison, forward learning checks, controls and verification commands.
+[Learning state changes](CHANGE.md) covers the latest 504-question audit, all proposed event changes and the controlled transfer tests.
+
+[Partial observations and implicit outcomes](PARTIAL.md) records the previous comparison, forward learning checks and controls.
 
 [Single-passage discovery](DISCOVERY.md) records the empty-reader trial, all 504 independent questions, transfer ablations and the latest regression checks.
 
