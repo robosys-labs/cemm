@@ -2,7 +2,7 @@
 from dataclasses import dataclass, replace
 from hashlib import sha256
 
-from . import boundaries, induction, learning, memory, selfmodel
+from . import boundaries, induction, learning, memory, selfmodel, transitions
 from .algebra import Force, Frame, Request
 from .engine import align, read, units, instantiate, _extensions, _decompose, _spans
 from .graph import Graph
@@ -149,6 +149,9 @@ class Reading:
 
     def _evaluate(self, q, match, exp):
         if match and isinstance(match[0], induction.Interpretation):
+            event = transitions.project(q,match[0],exp,match[2],self,self.evidence[_CONFIG].payload[1])
+            if event is not None:
+                return event
             partial = boundaries.project(q, match[0], exp, match[2],
                                          (boundaries.Trial(*t) for t in self.views['boundaries']),
                                          self.evidence[_CONFIG].payload[1])
@@ -341,6 +344,8 @@ def _question(s, text):
             exp = s.analyze(prefix)
             readings = induction.project(exp.relations, s.views['attestations'],
                                          tuple(text[start:end].split()), s.budget, bool(prefix))
+            if not readings:
+                readings = transitions.align(exp,s,text[start:end].split(),s.evidence[_CONFIG].payload[1])
             if not readings and len(text[start:end].split()) >= 3:
                 readings = boundaries.align(exp,(boundaries.Trial(*t) for t in s.views['boundaries']),
                                             text[start:end].split(),s.evidence[_CONFIG].payload[1])
@@ -451,6 +456,25 @@ class Reader:
 
     def boundary_events(self):
         return tuple(boundaries.Trial(*t) for t in self.snapshot().views['boundaries'])
+
+    def transition_events(self):
+        return transitions.index(self.snapshot(),self._noise).events
+
+    def state_changes(self):
+        return transitions.index(self.snapshot(),self._noise).changes
+
+    def _transitions(self,prefix):
+        s = self.snapshot()
+        stored = transitions.index(s,self._noise)
+        exp = s.analyze(prefix)
+        return transitions.observe(exp.attestations,s.budget,self._noise,stored),stored
+
+    def transition_forecasts(self,prefix):
+        return self._transitions(prefix)[0].pending
+
+    def next_states(self,prefix):
+        trace,stored = self._transitions(prefix)
+        return tuple(transitions.successors(trace,stored,self._noise))
 
     def trials_for(self, root):
         return sum(e.target_root == root and e.score is not None for e in self.learning_events())

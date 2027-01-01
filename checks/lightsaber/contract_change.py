@@ -157,3 +157,14 @@ class Change(unittest.TestCase):
         r = learn('interrupted')
         self.assertTrue(r.state_changes())
         self.assertFalse(r.transition_events())
+
+    def test_zero_noise_conflict_retains_unrelated_alternative(self):
+        r = Reader(seed=(),observation_noise=0.)
+        q = text('second','question')
+        r.ingest(text('before','act','effect'),root='r',family='f')
+        self.assertEqual(r.ask(q).estimate,D['next'])
+        r.ingest(text('before','act','stay'),root='s',family='g')
+        p = r.ask(q)
+        self.assertIsNone(p.estimate)
+        self.assertIsNone(p.best)
+        self.assertEqual(p.score(None),1.)
