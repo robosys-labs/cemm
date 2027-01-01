@@ -157,6 +157,18 @@ def _id(root, kind, i):
     return repr((root, kind, i))
 
 
+def _distinguished(episode, site, key, actual):
+    """Never attribute one outcome to incompatible cuts of the same event."""
+    for rival,page in episode.pages:
+        if (rival == site or rival.address != site.address or rival.relation != site.relation
+                or key not in rival.targets):
+            continue
+        col = rival.targets.index(key)
+        if page.cursor or any(row[col] == actual for row in page.predictions):
+            return False
+    return True
+
+
 def inline_contrast(episode, target, noise, snapshot):
     """Prequential transfer within one passage. Never update the journal.
 
@@ -179,6 +191,8 @@ def inline_contrast(episode, target, noise, snapshot):
         if len(labels) != 1:
             continue
         address, key, actual = labels[0]
+        if not _distinguished(episode,prior,key,actual):
+            continue
         col = prior.targets.index(key)
         outputs = tuple((p.code,out[col]) for p,out in zip(page.programs,page.predictions))
         # Anonymous text supplies no evidence of independence from a stored
@@ -364,6 +378,8 @@ def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, t
             continue
         a, key, actual = labels[0]
         if any(e.address == a for e in episode.attestations):
+            if not _distinguished(episode,site,key,actual):
+                continue
             # One untyped occurrence may measure multiple candidate fields.
             # Preserve the existing address contract for named observations.
             a = a.child(str(i))

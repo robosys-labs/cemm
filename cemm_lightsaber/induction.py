@@ -111,11 +111,7 @@ def group(rows):
 
 
 class Frontier:
-    """Find previously contrasted slots co-occurring in a new observation.
-
-    Both orientations are possible. A single shared endpoint opposite
-    several alternatives identifies a field to simulate, never its effect.
-    """
+    """Pre-outcome field environments, including competing first mentions."""
     def __init__(self):
         self.rows = defaultdict(dict)
         self.terms = defaultdict(set)
@@ -132,23 +128,37 @@ class Frontier:
         hits = defaultdict(lambda: (set(), set()))
         for i,t in enumerate(tokens):
             for cue,j,term in self.terms.get(t,()):
-                if cue in occupied or len(self.rows[cue]) < 2:
+                if cue in occupied:
                     continue
                 words = tuple(term.split())
                 if tokens[i:i+len(words)] == words:
                     hits[cue][j].add(term)
         for cue, ends in sorted(hits.items()):
             for port in (0,1):
-                if len(ends[port]) != 1 or len(ends[1-port]) < 2:
+                if len(ends[port]) != 1 or not ends[1-port]:
                     continue
                 rows = self.rows[cue].values()
-                if not contrasts(rows):
+                priors = [r for r in rows if r.arguments[port] in ends[port]]
+                if len(priors) != 1:
                     continue
                 identity = field(cue,port)
                 self.signatures[identity] = cue,port
-                state = {(identity,row.arguments[port]):row.arguments[1-port] for row in rows}
-                if sum(row.arguments[port] in ends[port] for row in rows) == 1:
-                    yield state
+                if len(ends[1-port]) > 1 and contrasts(rows):
+                    yield {(identity,r.arguments[port]):r.arguments[1-port] for r in rows}, ()
+                    continue
+                # The same two bound endpoints reappear around an unknown
+                # operation. Mask one residual position per hypothesis. Keep
+                # the other positions literal, so length alone cannot transfer.
+                row, = priors
+                if row.arguments[1-port] not in ends[1-port]:
+                    continue
+                known = {w for term in row.arguments for w in term.split()}
+                residual = [i for i,t in enumerate(tokens) if t not in known]
+                if len(residual) < 2:
+                    continue
+                state = {(identity,row.arguments[port]):row.arguments[1-port]}
+                for i in residual:
+                    yield state, ((i,i+1,1,tokens[i]),)
 
     def outcomes(self, incoming, active):
         for row in incoming:

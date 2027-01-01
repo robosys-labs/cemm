@@ -74,6 +74,8 @@ class Reading:
                 return linked
         matches = [(s,p) for s,p in exp.pages if s.relation == relation
                    and key in s.targets and exp.usable(s)]
+        if len(matches) > 1 and len({site.address for site,_ in matches}) == 1:
+            matches = [(site,page) for site,page in matches if site.block in effects]
         if len(matches) > 1:
             return None
         if matches and matches[0][0].block in effects:
@@ -287,7 +289,10 @@ def _bind(s, prefix, exp, proposed):
                     if all(any(_spans(words,x)) for x in row.arguments) and not any(
                             addr.start == a.start for addr,_,_,_ in facts):
                         touched = True
-        match = proposed,None,(('interference',),) if touched else ()
+        gaps = (('interference',),) if touched else ()
+        if any(any(_spans(tokens,key)) for _,tokens in exp.exhausted):
+            gaps += (('budget',),)
+        match = proposed,None,gaps
     return prefix,relation,key,(),(),match,exp
 
 

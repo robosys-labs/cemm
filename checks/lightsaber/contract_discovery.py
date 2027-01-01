@@ -38,6 +38,10 @@ class Discovery(unittest.TestCase):
         self.assertEqual(trained.ask(D['unobserved']).best,E)
         self.assertIsNone(cold('sparse_prefix').ask(D['unobserved']).best)
         self.assertFalse(cold('sparse_ambiguous').learning_events())
+        limited = Reader(seed=(),budget=2)
+        self.assertTrue(limited.snapshot().analyze(D['sparse']).exhausted)
+        limited.ingest(D['sparse'],root='one',family='one')
+        self.assertFalse(limited.learning_events())
         trained.retract('sparse')
         self.assertIsNone(trained.ask(D['unobserved']).best)
 

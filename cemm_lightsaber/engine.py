@@ -504,8 +504,14 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
                 observed.extend(frontier.outcomes(incoming, active))
             if not fragment.sites:
                 # Only preceding observations supply a candidate environment.
-                for env in frontier.environments(tokens, incoming):
-                    extra = expose(line, a, env, budget)
+                for env, mask in frontier.environments(tokens, incoming):
+                    extra = expose(line, a, env, budget, mask)
+                    if len(fragment.sites) + len(extra.sites) > budget:
+                        # Retain the partial proposals without attributing an
+                        # outcome to a winner of an unfinished comparison.
+                        exhausted.append((a,tokens))
+                        blocked.update((s.relation,k) for s in fragment.sites for k in s.targets)
+                        break
                     if extra.sites:
                         fragment = replace(fragment,
                             spans=tuple(dict.fromkeys(fragment.spans+extra.spans)),
@@ -519,12 +525,14 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
                 continue
             # Separate object-local gaps. Repeated touches of a field require
             # ordering or a joint attachment and remain explicit alternatives.
+            here = set()
             for site, _ in pages:
                 for key in site.targets:
                     port = site.relation, key
-                    if port in active:
+                    if port in active and (port not in here or site.relation not in frontier.signatures):
                         blocked.add(port)
                     active.add(port)
+                    here.add(port)
             if on_frontier:
                 on_frontier(pages)
     return Exposure(tuple(groups), tuple(observed), tuple(facts), tuple(pending),
