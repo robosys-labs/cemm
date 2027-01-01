@@ -1,0 +1,126 @@
+{
+  "clean": {
+    "checks": {
+      "passed": 439,
+      "seconds": 104.07,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676"
+    },
+    "tests": {
+      "passed": 283,
+      "seconds": 97.366,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819"
+    },
+    "acceptance": {
+      "passed": 58,
+      "seconds": 3.823,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2"
+    }
+  },
+  "A": {
+    "checks": {
+      "passed": 439,
+      "seconds": 100.595,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676"
+    },
+    "tests": {
+      "passed": 283,
+      "seconds": 95.129,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819"
+    },
+    "acceptance": {
+      "passed": 58,
+      "seconds": 3.464,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2"
+    },
+    "atomic": [
+      "Ran 12 tests in 0.183s",
+      "OK"
+    ],
+    "contracts": [
+      "Ran 21 tests in 0.044s",
+      "OK"
+    ],
+    "arithmetic": [
+      "Joint table, correlation contrast and 128-world example verified.",
+      "Family dependence, correction, withdrawal and Beta arithmetic verified.",
+      "Constant likelihood excluded from both sum and count. Prior odds preserved."
+    ]
+  },
+  "A2": {
+    "checks": {
+      "passed": 439,
+      "seconds": 104.171,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676"
+    },
+    "tests": {
+      "passed": 283,
+      "seconds": 98.706,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819"
+    },
+    "acceptance": {
+      "passed": 58,
+      "seconds": 3.612,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2"
+    },
+    "atomic": [
+      "Ran 13 tests in 0.185s",
+      "OK"
+    ],
+    "contracts": [
+      "Ran 21 tests in 0.057s",
+      "OK"
+    ],
+    "arithmetic": [
+      "Joint table, correlation contrast and 128-world example verified.",
+      "Family dependence, correction, withdrawal and Beta arithmetic verified.",
+      "Constant likelihood excluded from both sum and count. Prior odds preserved."
+    ]
+  },
+  "B": {
+    "checks": {
+      "passed": 439,
+      "seconds": 111.584,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676"
+    },
+    "tests": {
+      "passed": 283,
+      "seconds": 106.255,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819"
+    },
+    "acceptance": {
+      "passed": 58,
+      "seconds": 3.84,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2"
+    },
+    "atomic": [
+      "Ran 13 tests in 0.192s",
+      "OK"
+    ],
+    "contracts": [
+      "Ran 21 tests in 0.059s",
+      "OK",
+      "Ran 11 tests in 0.166s",
+      "OK"
+    ],
+    "discovery": [
+      "Ran 12 tests in 0.357s",
+      "OK"
+    ],
+    "arithmetic": [
+      "Joint table, correlation contrast and 128-world example verified.",
+      "Family dependence, correction, withdrawal and Beta arithmetic verified.",
+      "Constant likelihood excluded from both sum and count. Prior odds preserved."
+    ],
+    "frontier": [
+      "Ran 3 tests in 0.002s",
+      "OK"
+    ],
+    "one_two": [
+      "720 consistent token orders x 2 noise settings checked"
+    ],
+    "scoring": [
+      "Ran 3 tests in 0.000s",
+      "OK"
+    ]
+  }
+}

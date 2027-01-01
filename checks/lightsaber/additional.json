@@ -1,0 +1,41 @@
+{
+  "seed": [
+    [
+      "A carried B",
+      [
+        "r0",
+        "B",
+        "A"
+      ]
+    ],
+    [
+      "B belonged to A",
+      [
+        "r1",
+        "B",
+        "A"
+      ]
+    ],
+    [
+      "A noticed B",
+      [
+        "r2",
+        "B",
+        "A"
+      ]
+    ]
+  ],
+  "lessons": [
+    "Femi noticed lunch\nHauwa carried lunch\nlunch belonged to Hauwa\nHauwa passed lunch over to Femi\nFemi carried lunch",
+    "Bayo noticed rice\nOla carried rice\nrice belonged to Ada\nOla passed rice over to Bayo\nrice belonged to Ada"
+  ],
+  "prefix": "Sam noticed fruit\nTola carried fruit\nfruit belonged to Kofi\nTola passed fruit over to Sam",
+  "questions": [
+    "Who carried fruit?",
+    "fruit belonged to whom?"
+  ],
+  "ordinary": [
+    "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Tola passed it over to Sam.\nWho carried the fruit?",
+    "Kofi owns the fruit. Tola handed it to Sam.\nWho owns the fruit?"
+  ]
+}

@@ -1,0 +1,2705 @@
+{
+  "calibrated": false,
+  "diagnostic": [
+    {
+      "answer": "Sam",
+      "gaps": [],
+      "question": "Who carried fruit?",
+      "revision": 2,
+      "roots": [
+        "0"
+      ]
+    },
+    {
+      "answer": null,
+      "gaps": [
+        [
+          "r1"
+        ]
+      ],
+      "question": "fruit belonged to whom?",
+      "revision": 2,
+      "roots": []
+    },
+    {
+      "answer": "Sam",
+      "gaps": [],
+      "question": "Who carried fruit?",
+      "revision": 3,
+      "roots": [
+        "0"
+      ]
+    },
+    {
+      "answer": "Kofi",
+      "gaps": [],
+      "question": "fruit belonged to whom?",
+      "revision": 3,
+      "roots": [
+        "1"
+      ]
+    },
+    {
+      "answer": null,
+      "gaps": [
+        [
+          "r0"
+        ]
+      ],
+      "revision": 3,
+      "roots": [],
+      "text": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Tola passed it over to Sam.\nWho carried the fruit?"
+    },
+    {
+      "answer": null,
+      "gaps": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "revision": 3,
+      "roots": [],
+      "text": "Kofi owns the fruit. Tola handed it to Sam.\nWho owns the fruit?"
+    }
+  ],
+  "episodes_sha256": "56b1c4b874fd1da538587d6ac407bcbf9ca525e1d290dbc305accaaa32bc289a",
+  "records": [
+    {
+      "noise": 0,
+      "proposals": [
+        {
+          "digest": "cc49d7878b5171e7b3e1fb17fa2faebf3fe0faf3976cdabc50c3facfd2fc431d",
+          "manifest": [
+            1,
+            [
+              [
+                "argument",
+                0
+              ],
+              [
+                "reference",
+                0
+              ],
+              [
+                "read",
+                1
+              ],
+              [
+                "write",
+                2
+              ]
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            "uniform",
+            "kind,target,source",
+            [
+              [
+                1,
+                "daxed",
+                "the",
+                0,
+                "to",
+                1
+              ],
+              "S",
+              [
+                1
+              ],
+              2,
+              1
+            ],
+            64
+          ],
+          "projected": [
+            [
+              [
+                0,
+                false,
+                0
+              ],
+              [
+                "Jo"
+              ]
+            ],
+            [
+              [
+                0,
+                false,
+                1
+              ],
+              [
+                "Ali"
+              ]
+            ],
+            [
+              [
+                0,
+                true,
+                0
+              ],
+              [
+                "Ali"
+              ]
+            ]
+          ],
+          "relation": "S"
+        },
+        {
+          "digest": "65f4a2d15024788a5f80dd6cbdd55e899cd52e83ab2e531373a3d2db26d7a5bd",
+          "manifest": [
+            1,
+            [
+              [
+                "argument",
+                0
+              ],
+              [
+                "reference",
+                0
+              ],
+              [
+                "read",
+                1
+              ],
+              [
+                "write",
+                2
+              ]
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            "uniform",
+            "kind,target,source",
+            [
+              [
+                1,
+                "daxed",
+                "the",
+                0,
+                "to",
+                1
+              ],
+              "H",
+              [
+                1
+              ],
+              2,
+              1
+            ],
+            64
+          ],
+          "projected": [
+            [
+              [
+                0,
+                false,
+                0
+              ],
+              [
+                "Jo"
+              ]
+            ],
+            [
+              [
+                0,
+                false,
+                1
+              ],
+              [
+                "Ali"
+              ]
+            ],
+            [
+              [
+                0,
+                true,
+                0
+              ],
+              [
+                "Jo"
+              ]
+            ]
+          ],
+          "relation": "H"
+        },
+        {
+          "digest": "84dca95e645cab3aff66be1c39cb200d4465030e0d6d9808981caa5cd7845e25",
+          "manifest": [
+            1,
+            [
+              [
+                "argument",
+                0
+              ],
+              [
+                "reference",
+                0
+              ],
+              [
+                "read",
+                1
+              ],
+              [
+                "write",
+                2
+              ]
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            "uniform",
+            "kind,target,source",
+            [
+              [
+                1,
+                "daxed",
+                "the",
+                0,
+                "to",
+                1
+              ],
+              "O",
+              [
+                1
+              ],
+              2,
+              1
+            ],
+            64
+          ],
+          "projected": [
+            [
+              [
+                0,
+                false,
+                0
+              ],
+              [
+                "Jo"
+              ]
+            ],
+            [
+              [
+                0,
+                false,
+                1
+              ],
+              [
+                "Ali"
+              ]
+            ],
+            [
+              [
+                0,
+                true,
+                0
+              ],
+              [
+                "Eve"
+              ]
+            ]
+          ],
+          "relation": "O"
+        }
+      ],
+      "revision": 1,
+      "spans": [
+        [
+          {
+            "document": "overlay",
+            "end": 52,
+            "path": [
+              "3"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 50,
+            "unit": 0
+          },
+          1,
+          "Jo"
+        ],
+        [
+          {
+            "document": "overlay",
+            "end": 66,
+            "path": [
+              "3"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 63,
+            "unit": 0
+          },
+          0,
+          "key"
+        ],
+        [
+          {
+            "document": "overlay",
+            "end": 73,
+            "path": [
+              "3"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 70,
+            "unit": 0
+          },
+          1,
+          "Ali"
+        ]
+      ],
+      "step": "prior"
+    },
+    {
+      "holder": {
+        "addresses": [],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "unproposed",
+            1.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [],
+        "gaps": [
+          [
+            "H"
+          ]
+        ],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {}
+      },
+      "live_updates": [],
+      "noise": 0,
+      "owner": {
+        "addresses": [],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "unproposed",
+            1.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [],
+        "gaps": [
+          [
+            "O"
+          ]
+        ],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {}
+      },
+      "replay_equal": true,
+      "revision": 1,
+      "step": "empty"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 1.0
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              1.0
+            ]
+          ],
+          "excluded": [
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "D1"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        }
+      ],
+      "noise": 0,
+      "owner": {
+        "addresses": [],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "unproposed",
+            1.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [],
+        "gaps": [
+          [
+            "O"
+          ]
+        ],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {}
+      },
+      "replay_equal": true,
+      "revision": 2,
+      "step": "D1"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 1.0
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              1.0
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "ALT",
+            "D1"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        },
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.5
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.5
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "ALT"
+          ],
+          "family": "ALT",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "ALT",
+          "trial": null
+        }
+      ],
+      "noise": 0,
+      "owner": {
+        "addresses": [
+          {
+            "document": "ALT",
+            "end": 104,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 85,
+            "unit": 0
+          }
+        ],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "ALT"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {
+          "Eve": 0.5,
+          "Jo": 0.5
+        }
+      },
+      "replay_equal": true,
+      "revision": 3,
+      "step": "ALT"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 1.0
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              1.0
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "ALT",
+            "D1",
+            "D2"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        },
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              1.0
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "ALT",
+            "D2"
+          ],
+          "family": "ALT",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D2",
+          "trial": null
+        }
+      ],
+      "noise": 0,
+      "owner": {
+        "addresses": [
+          {
+            "document": "D2",
+            "end": 102,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 84,
+            "unit": 0
+          }
+        ],
+        "answer": "Eve",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D2"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {
+          "Eve": 1.0
+        }
+      },
+      "replay_equal": true,
+      "revision": 4,
+      "step": "D2"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 1.0
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              1.0
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "('REVERSED', 'field', ('4',))",
+            "('REVERSED', 'prediction', 2)",
+            "ALT",
+            "D1",
+            "D2",
+            "REVERSED"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        },
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              1.0
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "('REVERSED', 'field', ('4',))",
+            "('REVERSED', 'prediction', 2)",
+            "ALT",
+            "D2",
+            "REVERSED"
+          ],
+          "family": "ALT",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "REVERSED",
+          "trial": null
+        }
+      ],
+      "noise": 0,
+      "owner": {
+        "addresses": [
+          {
+            "document": "REVERSED",
+            "end": 103,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 84,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "REVERSED"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {
+          "Ali": 1.0
+        }
+      },
+      "replay_equal": true,
+      "revision": 5,
+      "step": "REVERSED"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 1.0
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              1.0
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "('REVERSED', 'field', ('4',))",
+            "('REVERSED', 'prediction', 2)",
+            "ALT",
+            "D1",
+            "D2",
+            "REVERSED"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        }
+      ],
+      "noise": 0,
+      "owner": {
+        "addresses": [],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "unproposed",
+            1.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [],
+        "gaps": [
+          [
+            "O"
+          ]
+        ],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {}
+      },
+      "replay_equal": true,
+      "revision": 6,
+      "step": "withdraw"
+    },
+    {
+      "noise": 0.1,
+      "proposals": [
+        {
+          "digest": "cc49d7878b5171e7b3e1fb17fa2faebf3fe0faf3976cdabc50c3facfd2fc431d",
+          "manifest": [
+            1,
+            [
+              [
+                "argument",
+                0
+              ],
+              [
+                "reference",
+                0
+              ],
+              [
+                "read",
+                1
+              ],
+              [
+                "write",
+                2
+              ]
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            "uniform",
+            "kind,target,source",
+            [
+              [
+                1,
+                "daxed",
+                "the",
+                0,
+                "to",
+                1
+              ],
+              "S",
+              [
+                1
+              ],
+              2,
+              1
+            ],
+            64
+          ],
+          "projected": [
+            [
+              [
+                0,
+                false,
+                0
+              ],
+              [
+                "Jo"
+              ]
+            ],
+            [
+              [
+                0,
+                false,
+                1
+              ],
+              [
+                "Ali"
+              ]
+            ],
+            [
+              [
+                0,
+                true,
+                0
+              ],
+              [
+                "Ali"
+              ]
+            ]
+          ],
+          "relation": "S"
+        },
+        {
+          "digest": "65f4a2d15024788a5f80dd6cbdd55e899cd52e83ab2e531373a3d2db26d7a5bd",
+          "manifest": [
+            1,
+            [
+              [
+                "argument",
+                0
+              ],
+              [
+                "reference",
+                0
+              ],
+              [
+                "read",
+                1
+              ],
+              [
+                "write",
+                2
+              ]
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            "uniform",
+            "kind,target,source",
+            [
+              [
+                1,
+                "daxed",
+                "the",
+                0,
+                "to",
+                1
+              ],
+              "H",
+              [
+                1
+              ],
+              2,
+              1
+            ],
+            64
+          ],
+          "projected": [
+            [
+              [
+                0,
+                false,
+                0
+              ],
+              [
+                "Jo"
+              ]
+            ],
+            [
+              [
+                0,
+                false,
+                1
+              ],
+              [
+                "Ali"
+              ]
+            ],
+            [
+              [
+                0,
+                true,
+                0
+              ],
+              [
+                "Jo"
+              ]
+            ]
+          ],
+          "relation": "H"
+        },
+        {
+          "digest": "84dca95e645cab3aff66be1c39cb200d4465030e0d6d9808981caa5cd7845e25",
+          "manifest": [
+            1,
+            [
+              [
+                "argument",
+                0
+              ],
+              [
+                "reference",
+                0
+              ],
+              [
+                "read",
+                1
+              ],
+              [
+                "write",
+                2
+              ]
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            "uniform",
+            "kind,target,source",
+            [
+              [
+                1,
+                "daxed",
+                "the",
+                0,
+                "to",
+                1
+              ],
+              "O",
+              [
+                1
+              ],
+              2,
+              1
+            ],
+            64
+          ],
+          "projected": [
+            [
+              [
+                0,
+                false,
+                0
+              ],
+              [
+                "Jo"
+              ]
+            ],
+            [
+              [
+                0,
+                false,
+                1
+              ],
+              [
+                "Ali"
+              ]
+            ],
+            [
+              [
+                0,
+                true,
+                0
+              ],
+              [
+                "Eve"
+              ]
+            ]
+          ],
+          "relation": "O"
+        }
+      ],
+      "revision": 1,
+      "spans": [
+        [
+          {
+            "document": "overlay",
+            "end": 52,
+            "path": [
+              "3"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 50,
+            "unit": 0
+          },
+          1,
+          "Jo"
+        ],
+        [
+          {
+            "document": "overlay",
+            "end": 66,
+            "path": [
+              "3"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 63,
+            "unit": 0
+          },
+          0,
+          "key"
+        ],
+        [
+          {
+            "document": "overlay",
+            "end": 73,
+            "path": [
+              "3"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 70,
+            "unit": 0
+          },
+          1,
+          "Ali"
+        ]
+      ],
+      "step": "prior"
+    },
+    {
+      "holder": {
+        "addresses": [],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "unproposed",
+            1.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [],
+        "gaps": [
+          [
+            "H"
+          ]
+        ],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {}
+      },
+      "live_updates": [],
+      "noise": 0.1,
+      "owner": {
+        "addresses": [],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "unproposed",
+            1.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [],
+        "gaps": [
+          [
+            "O"
+          ]
+        ],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {}
+      },
+      "replay_equal": true,
+      "revision": 1,
+      "step": "empty"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 0.9047619047619048,
+          "Jo": 0.09523809523809523
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.9047619047619048
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ]
+          ],
+          "excluded": [
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "D1"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        }
+      ],
+      "noise": 0.1,
+      "owner": {
+        "addresses": [],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "unproposed",
+            1.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [],
+        "gaps": [
+          [
+            "O"
+          ]
+        ],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {}
+      },
+      "replay_equal": true,
+      "revision": 2,
+      "step": "D1"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 0.9047619047619048,
+          "Jo": 0.09523809523809523
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.9047619047619048
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "ALT",
+            "D1"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        },
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.48717948717948717
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.025641025641025644
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.48717948717948717
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "ALT"
+          ],
+          "family": "ALT",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "ALT",
+          "trial": null
+        }
+      ],
+      "noise": 0.1,
+      "owner": {
+        "addresses": [
+          {
+            "document": "ALT",
+            "end": 104,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 85,
+            "unit": 0
+          }
+        ],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "ALT"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {
+          "Ali": 0.025641025641025644,
+          "Eve": 0.48717948717948717,
+          "Jo": 0.48717948717948717
+        }
+      },
+      "replay_equal": true,
+      "revision": 3,
+      "step": "ALT"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 0.9047619047619048,
+          "Jo": 0.09523809523809523
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.9047619047619048
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "ALT",
+            "D1",
+            "D2"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        },
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.03333333333333333
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.03333333333333333
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.9333333333333333
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "ALT",
+            "D2"
+          ],
+          "family": "ALT",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D2",
+          "trial": null
+        }
+      ],
+      "noise": 0.1,
+      "owner": {
+        "addresses": [
+          {
+            "document": "D2",
+            "end": 102,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 84,
+            "unit": 0
+          }
+        ],
+        "answer": "Eve",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D2"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {
+          "Ali": 0.03333333333333333,
+          "Eve": 0.9333333333333333,
+          "Jo": 0.03333333333333333
+        }
+      },
+      "replay_equal": true,
+      "revision": 4,
+      "step": "D2"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 0.9047619047619048,
+          "Jo": 0.09523809523809523
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.9047619047619048
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "('REVERSED', 'field', ('4',))",
+            "('REVERSED', 'prediction', 2)",
+            "ALT",
+            "D1",
+            "D2",
+            "REVERSED"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        },
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.03333333333333333
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.9333333333333333
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.03333333333333333
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "('REVERSED', 'field', ('4',))",
+            "('REVERSED', 'prediction', 2)",
+            "ALT",
+            "D2",
+            "REVERSED"
+          ],
+          "family": "ALT",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "REVERSED",
+          "trial": null
+        }
+      ],
+      "noise": 0.1,
+      "owner": {
+        "addresses": [
+          {
+            "document": "REVERSED",
+            "end": 103,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 84,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "REVERSED"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {
+          "Ali": 0.9333333333333333,
+          "Eve": 0.03333333333333333,
+          "Jo": 0.03333333333333333
+        }
+      },
+      "replay_equal": true,
+      "revision": 5,
+      "step": "REVERSED"
+    },
+    {
+      "holder": {
+        "addresses": [
+          {
+            "document": "D1",
+            "end": 97,
+            "path": [
+              "4"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 80,
+            "unit": 0
+          }
+        ],
+        "answer": "Ali",
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "exact",
+            0.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [
+          "D1"
+        ],
+        "gaps": [],
+        "owner": "key",
+        "path": [
+          "H"
+        ],
+        "weights": {
+          "Ali": 0.9047619047619048,
+          "Jo": 0.09523809523809523
+        }
+      },
+      "live_updates": [
+        {
+          "after": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.9047619047619048
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.047619047619047616
+            ]
+          ],
+          "excluded": [
+            "('ALT', 'field', ('4',))",
+            "('ALT', 'prediction', 2)",
+            "('D1', 'field', ('4',))",
+            "('D1', 'prediction', 1)",
+            "('D2', 'field', ('4',))",
+            "('D2', 'prediction', 2)",
+            "('REVERSED', 'field', ('4',))",
+            "('REVERSED', 'prediction', 2)",
+            "ALT",
+            "D1",
+            "D2",
+            "REVERSED"
+          ],
+          "family": "D1",
+          "prior": [
+            [
+              [
+                [
+                  0,
+                  false,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  false,
+                  1
+                ]
+              ],
+              0.33333333333333337
+            ],
+            [
+              [
+                [
+                  0,
+                  true,
+                  0
+                ]
+              ],
+              0.33333333333333337
+            ]
+          ],
+          "root": "D1",
+          "trial": null
+        }
+      ],
+      "noise": 0.1,
+      "owner": {
+        "addresses": [],
+        "answer": null,
+        "bounds": [
+          [
+            [
+              "program"
+            ],
+            "unproposed",
+            1.0
+          ]
+        ],
+        "conflicts": [],
+        "evidence": [],
+        "gaps": [
+          [
+            "O"
+          ]
+        ],
+        "owner": "key",
+        "path": [
+          "O"
+        ],
+        "weights": {}
+      },
+      "replay_equal": true,
+      "revision": 6,
+      "step": "withdraw"
+    }
+  ]
+}
