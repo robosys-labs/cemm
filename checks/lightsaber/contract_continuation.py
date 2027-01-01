@@ -209,3 +209,16 @@ class Descriptions(unittest.TestCase):
                                                ('wrong',{}))):
             self.r.ingest(self.data[lesson],root=str(i),family=str(i),**options)
             self.assertIsNone(self.r.ask(self.data['fresh']).best)
+
+
+class ReadCost(unittest.TestCase):
+    def test_only_one_analysis_and_one_independent_replay(self):
+        from unittest.mock import patch
+        from cemm_lightsaber import facade
+        r = new()
+        r.ingest(D1, root='a', family='f')
+        with patch.object(facade, 'read', wraps=facade.read) as observe:
+            p = r.ask(paragraph(Q) + ' ' + DATA['QUESTION'])
+            self.assertEqual(p.best, SECOND)
+            self.assertEqual(observe.call_count, 2)
+            self.assertEqual(observe.call_args_list[0], observe.call_args_list[1])

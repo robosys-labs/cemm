@@ -122,14 +122,18 @@ class Reading:
                 or q.direction != 1 or q.frame != Frame(q.owner, 'projection')):
             raise ValueError("invalid overlay")
         if q.question is not None:
-            parsed = _question(self, q.question)
-            if parsed != (q.prefix, q.path[0], q.owner, q.missing, q.givens):
+            *parsed, match = _question(self, q.question)
+            if tuple(parsed) != (q.prefix, q.path[0], q.owner, q.missing, q.givens):
                 raise ValueError("changed question obligations")
         elif q.givens or q.missing:
             raise ValueError("unexpected diagnostic constraint")
-        match = self.find(q.prefix, q.path[0], q.owner)
+        else:
+            match = self.find(q.prefix, q.path[0], q.owner)
         if (match[0].block if match else ()) != q.block:
             raise ValueError("changed overlay")
+        return self._evaluate(q, match)
+
+    def _evaluate(self, q, match):
         rows = self.views['effects'].get(q.block, {})
         if not rows or not match or q.missing:
             static = self._description(q)
@@ -166,13 +170,14 @@ class Reading:
         return NativeSolution(q, tuple(bindings), inference, () if scores else edges)
 
 
-def _result(s, prefix, relation, key, missing=(), givens=(), question=None):
-    match = s.find(prefix, relation, key)
+def _result(s, prefix, relation, key, missing, givens, match, question=None):
+    # Reuse the local analysis exactly once. Validation separately parses the
+    # original request from its pinned snapshot through Reading.solve.
     block = match[0].block if match else ()
     path = (name(relation),)
     q = Projection(key, path, Frame(key, 'projection'), givens, s.revision, s.pin,
                    missing, 1, prefix, block, question)
-    sol = s.solve(q)
+    sol = s._evaluate(q, match)
     binding = sol.best_binding()
     view = validate(s, q, sol, binding)
     roots = view.active_roots
@@ -200,14 +205,15 @@ def _question(s, text):
             if match:
                 participants.update(match[0].arguments)
             fixed = (((relation,), operand),) if operand in participants else ()
-            return prefix, relation, key, (), fixed
-        return prefix, 'unresolved', 'overlay', gap, ()
+            return prefix, relation, key, (), fixed, match
+        return prefix, 'unresolved', 'overlay', gap, (), None
     exp = s.analyze(text)
-    matches = [site for site, _ in exp.pages if site.block in s.views['effects'] and exp.usable(site)]
-    if len(matches) == 1 and len(matches[0].targets) == 1:
-        site = matches[0]
-        return text, site.relation, site.targets[0], (), ()
-    return text, 'unresolved', 'overlay', gap, ()
+    matches = [(site, page) for site, page in exp.pages
+               if site.block in s.views['effects'] and exp.usable(site)]
+    if len(matches) == 1 and len(matches[0][0].targets) == 1:
+        site, page = matches[0]
+        return text, site.relation, site.targets[0], (), (), (site, page, ())
+    return text, 'unresolved', 'overlay', gap, (), None
 
 
 class Reader:
@@ -268,7 +274,8 @@ class Reader:
 
     def forecast(self, prefix, relation, key, hide_teaching_episodes=True):
         # The transferred factor index is the only path, even in diagnostic mode.
-        return _result(self.snapshot(), prefix, relation, key)
+        s = self.snapshot()
+        return _result(s, prefix, relation, key, (), (), s.find(prefix, relation, key))
 
     def ask(self, text):
         s = self.snapshot()
