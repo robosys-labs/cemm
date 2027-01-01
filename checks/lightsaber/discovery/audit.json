@@ -1,0 +1,5195 @@
+{
+  "code": {
+    "Frontier.environments": {
+      "first": 126,
+      "last": 161,
+      "module": "cemm_lightsaber.induction",
+      "sha256": "65494f0f4e450893928b0ee5408a565c9ad2a63ef2b0f4f1cbe47987171c753e"
+    },
+    "_bind": {
+      "first": 243,
+      "last": 296,
+      "module": "cemm_lightsaber.facade",
+      "sha256": "9903da4c106b3c5e42277933a343d5cd2fef66e5b5fdb8c34e42bbb632c3f3a7"
+    },
+    "correspondences": {
+      "first": 218,
+      "last": 259,
+      "module": "cemm_lightsaber.induction",
+      "sha256": "5bddf986f2be3b367d0f05742fb9da469ed76535a2f3e459a9863ffce312d53d"
+    },
+    "inline_contrast": {
+      "first": 172,
+      "last": 206,
+      "module": "cemm_lightsaber.learning",
+      "sha256": "1a958919dc19537e59da5f480e4ff3624a9d036fa48a1f72f2e8f2b8839af18f"
+    },
+    "joins": {
+      "first": 200,
+      "last": 215,
+      "module": "cemm_lightsaber.induction",
+      "sha256": "fb2cebfb8b956a181422d20d87d761c58fce24a29d953f6f1b3cebd3ff6ea2b1"
+    },
+    "parallels": {
+      "first": 92,
+      "last": 103,
+      "module": "cemm_lightsaber.induction",
+      "sha256": "307ed9aeedc281d2fa8292772955355ad0dcc687e2abf715d0e8fbda7b5a4eb8"
+    },
+    "partitions": {
+      "first": 73,
+      "last": 84,
+      "module": "cemm_lightsaber.induction",
+      "sha256": "5957b174c0432be7b341bb384119fb7ff54def7c1333e632218a05e03b969fa2"
+    },
+    "project": {
+      "first": 349,
+      "last": 414,
+      "module": "cemm_lightsaber.induction",
+      "sha256": "3e9e7f720caaa33dcf9e62c97806f59e476b50bf6691bf8a56e949e3a6726e39"
+    },
+    "solve": {
+      "first": 417,
+      "last": 439,
+      "module": "cemm_lightsaber.induction",
+      "sha256": "3b60d4015846a0f9a4e7c77cdc36e6748d1390663c30875f24ddcdd6b1a405d1"
+    },
+    "validate": {
+      "first": 101,
+      "last": 136,
+      "module": "cemm_lightsaber.validation",
+      "sha256": "9fc12d8c1d652d7ffcbb0d53e451be0f36e3988253108278b22c800629b41967"
+    }
+  },
+  "illustrations": {
+    "composition": {
+      "alternatives": [
+        [
+          1,
+          "Kate",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "Kate",
+      "events": false,
+      "gaps": [],
+      "revision": 1,
+      "roots": [
+        "passage.45e69547d9f980a63c31de4f8b7abd4fb60f01ecec47320e8beb4f2c16e9eeb4"
+      ],
+      "spans": [
+        [
+          156,
+          178
+        ],
+        [
+          136,
+          154
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          20,
+          40
+        ],
+        [
+          42,
+          67
+        ],
+        [
+          69,
+          86
+        ],
+        [
+          88,
+          108
+        ],
+        [
+          110,
+          134
+        ]
+      ],
+      "without_transfer": null
+    },
+    "inverse": {
+      "alternatives": [
+        [
+          1,
+          "Sam",
+          1.0,
+          []
+        ]
+      ],
+      "answer": "Sam",
+      "events": false,
+      "gaps": [],
+      "revision": 1,
+      "roots": [
+        "passage.7679fdddf2f946adf1a65ad361a30416a665d8d41d0c62e73b949d9105f10344"
+      ],
+      "spans": [
+        [
+          88,
+          102
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          20,
+          37
+        ],
+        [
+          39,
+          62
+        ],
+        [
+          64,
+          86
+        ]
+      ],
+      "without_transfer": null
+    },
+    "operation": {
+      "alternatives": [
+        [
+          1,
+          "Hana",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Bisi",
+          0.09523809523809523,
+          []
+        ]
+      ],
+      "answer": "Hana",
+      "events": true,
+      "gaps": [],
+      "revision": 1,
+      "roots": [
+        "passage.1b747d4fdd9e43b1d4d2f69f7966011af0f7d95f37fd01ec16d4228f215bf929"
+      ],
+      "spans": [
+        [
+          74,
+          96
+        ],
+        [
+          98,
+          117
+        ],
+        [
+          0,
+          21
+        ],
+        [
+          23,
+          42
+        ],
+        [
+          119,
+          139
+        ],
+        [
+          141,
+          166
+        ],
+        [
+          44,
+          72
+        ]
+      ],
+      "without_transfer": null
+    }
+  },
+  "panels": {
+    "evaluation/mc160_open_test.json": {
+      "changed": {},
+      "counts": {
+        "additional_estimates": 60,
+        "additional_exact": 1,
+        "all": 240,
+        "answered": 3,
+        "candidates": 70,
+        "contains_gold": 3,
+        "determinate": 240,
+        "direct_exact": 2,
+        "exact": 2
+      },
+      "source": {
+        "binary_cuts": 36532,
+        "equations": 0,
+        "event_sites": 3365,
+        "learning_events": 0,
+        "observations": 1267,
+        "outcome_candidates": 1,
+        "path_equations": 0,
+        "repeated_cues": 2300,
+        "replayed_sources": 60,
+        "stories": 60,
+        "stories_with_equations": 0,
+        "stories_with_sites": 39,
+        "trials": 0
+      },
+      "traces": {
+        "0": {
+          "alternatives": [
+            [
+              1,
+              "If Todd wanted to try and get",
+              0.33333333333333337,
+              [
+                [
+                  "constraint",
+                  8,
+                  11
+                ]
+              ]
+            ],
+            [
+              2,
+              "Todd made his first try to get",
+              0.33333333333333337,
+              [
+                [
+                  "constraint",
+                  8,
+                  11
+                ]
+              ]
+            ],
+            [
+              3,
+              "Todd gave it his all and got all the way",
+              0.33333333333333337,
+              [
+                [
+                  "constraint",
+                  8,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              8,
+              11
+            ]
+          ],
+          "question_sha256": "85a646d8ca024f8d7823b88ca3cc53b109c10fde70b336e44983759057c2d7fc",
+          "revision": 1,
+          "roots": [
+            "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1"
+          ],
+          "spans": [
+            [
+              708,
+              749
+            ],
+            [
+              141,
+              181
+            ],
+            [
+              354,
+              382
+            ],
+            [
+              384,
+              432
+            ],
+            [
+              530,
+              600
+            ],
+            [
+              602,
+              647
+            ],
+            [
+              751,
+              806
+            ],
+            [
+              895,
+              937
+            ],
+            [
+              987,
+              1061
+            ],
+            [
+              1063,
+              1134
+            ],
+            [
+              1170,
+              1204
+            ]
+          ],
+          "story": "mc160.test.0"
+        },
+        "104": {
+          "alternatives": [
+            [
+              1,
+              "Her mommy and daddy talked it over and said that they would get Shelly",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "question_sha256": "b2cf3c5f52eb6398a672008beadedd9acd66209f58d4e771129d03d0c3b7087d",
+          "revision": 1,
+          "roots": [
+            "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c"
+          ],
+          "spans": [
+            [
+              153,
+              235
+            ],
+            [
+              0,
+              21
+            ],
+            [
+              335,
+              386
+            ],
+            [
+              582,
+              646
+            ],
+            [
+              999,
+              1034
+            ]
+          ],
+          "story": "mc160.test.26"
+        },
+        "106": {
+          "alternatives": [
+            [
+              1,
+              "Shelly had a name for",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  12
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              12
+            ]
+          ],
+          "question_sha256": "422fee1922f4babd470bc82cdf36c476551dd18a2e5a0b22f41908db24860c6c",
+          "revision": 1,
+          "roots": [
+            "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c"
+          ],
+          "spans": [
+            [
+              999,
+              1034
+            ],
+            [
+              23,
+              70
+            ],
+            [
+              237,
+              333
+            ],
+            [
+              505,
+              523
+            ],
+            [
+              670,
+              767
+            ],
+            [
+              769,
+              920
+            ]
+          ],
+          "story": "mc160.test.26"
+        },
+        "107": {
+          "alternatives": [
+            [
+              1,
+              "Shelly had a name for",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              7
+            ]
+          ],
+          "question_sha256": "035947d7a130b0a173e5ccc6ae6e13b20616431ff3733c3742ac528606464568",
+          "revision": 1,
+          "roots": [
+            "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c"
+          ],
+          "spans": [
+            [
+              999,
+              1034
+            ],
+            [
+              23,
+              70
+            ],
+            [
+              237,
+              333
+            ],
+            [
+              505,
+              523
+            ],
+            [
+              670,
+              767
+            ],
+            [
+              769,
+              920
+            ]
+          ],
+          "story": "mc160.test.26"
+        },
+        "110": {
+          "alternatives": [
+            [
+              1,
+              "When it came time for",
+              1.0,
+              [
+                [
+                  "constraint",
+                  8,
+                  10
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              8,
+              10
+            ]
+          ],
+          "question_sha256": "90205725e5612ca3c12a5a0bfe1c1de552218203f0dfb0d78dce4579bddd6b0f",
+          "revision": 1,
+          "roots": [
+            "passage.0683c126220b3eb0bec45824a038047f4c0c31870842e6ff40e4933799baea52"
+          ],
+          "spans": [
+            [
+              606,
+              637
+            ],
+            [
+              79,
+              119
+            ],
+            [
+              317,
+              404
+            ],
+            [
+              445,
+              521
+            ],
+            [
+              553,
+              604
+            ],
+            [
+              639,
+              689
+            ],
+            [
+              762,
+              812
+            ],
+            [
+              814,
+              851
+            ]
+          ],
+          "story": "mc160.test.27"
+        },
+        "111": {
+          "alternatives": [
+            [
+              1,
+              "They first picked that it would be",
+              1.0,
+              [
+                [
+                  "constraint",
+                  3,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              3,
+              6
+            ]
+          ],
+          "question_sha256": "e2ea0c78ada6b0eb3c5badae39effdda4c0efc4256c640c6ee08969ad73a0aa6",
+          "revision": 1,
+          "roots": [
+            "passage.0683c126220b3eb0bec45824a038047f4c0c31870842e6ff40e4933799baea52"
+          ],
+          "spans": [
+            [
+              170,
+              217
+            ],
+            [
+              219,
+              263
+            ],
+            [
+              317,
+              404
+            ],
+            [
+              697,
+              760
+            ]
+          ],
+          "story": "mc160.test.27"
+        },
+        "113": {
+          "alternatives": [
+            [
+              1,
+              "Their mom was taking them",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "question_sha256": "7323b57e5139f00ba33661bb447a8ec0b842535152955b4b26e41193af3af0ee",
+          "revision": 1,
+          "roots": [
+            "passage.63d9f4f1e178c152a1524cc506efbda67a443e03b3db5b6e67bcb4268283409a"
+          ],
+          "spans": [
+            [
+              34,
+              73
+            ],
+            [
+              156,
+              249
+            ],
+            [
+              252,
+              301
+            ],
+            [
+              304,
+              363
+            ],
+            [
+              453,
+              473
+            ],
+            [
+              475,
+              520
+            ],
+            [
+              523,
+              566
+            ],
+            [
+              620,
+              651
+            ],
+            [
+              683,
+              719
+            ]
+          ],
+          "story": "mc160.test.28"
+        },
+        "114": {
+          "alternatives": [
+            [
+              1,
+              "Their mom was taking them",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "question_sha256": "b0b8b76731847b1912db77b222d5c29ca90f92d3308f324f0ff6c564fe42a311",
+          "revision": 1,
+          "roots": [
+            "passage.63d9f4f1e178c152a1524cc506efbda67a443e03b3db5b6e67bcb4268283409a"
+          ],
+          "spans": [
+            [
+              34,
+              73
+            ],
+            [
+              156,
+              249
+            ],
+            [
+              252,
+              301
+            ],
+            [
+              304,
+              363
+            ],
+            [
+              453,
+              473
+            ],
+            [
+              475,
+              520
+            ],
+            [
+              523,
+              566
+            ],
+            [
+              620,
+              651
+            ],
+            [
+              683,
+              719
+            ]
+          ],
+          "story": "mc160.test.28"
+        },
+        "123": {
+          "alternatives": [
+            [
+              1,
+              "\\newline\\newlineJohn was not very good",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "363df07eaca5cb97571af1e37cd4df015a7ac26800010a8c8bb5ecb153404736",
+          "revision": 1,
+          "roots": [
+            "passage.6d4e01951f5747fca770738c3781881665e4bfbb48655fd0379fc0541c05b3bc"
+          ],
+          "spans": [
+            [
+              694,
+              740
+            ],
+            [
+              148,
+              203
+            ],
+            [
+              564,
+              607
+            ],
+            [
+              812,
+              870
+            ]
+          ],
+          "story": "mc160.test.30"
+        },
+        "132": {
+          "alternatives": [
+            [
+              1,
+              "the girls left",
+              1.0,
+              [
+                [
+                  "constraint",
+                  11,
+                  13
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              11,
+              13
+            ]
+          ],
+          "question_sha256": "9d0f2927e5b39ef35e56bab518b4b88404ad2569d15593b6540c964377e219e2",
+          "revision": 1,
+          "roots": [
+            "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a"
+          ],
+          "spans": [
+            [
+              1180,
+              1202
+            ],
+            [
+              164,
+              221
+            ],
+            [
+              258,
+              319
+            ],
+            [
+              321,
+              420
+            ],
+            [
+              581,
+              643
+            ],
+            [
+              646,
+              700
+            ],
+            [
+              702,
+              793
+            ],
+            [
+              795,
+              898
+            ],
+            [
+              900,
+              964
+            ],
+            [
+              966,
+              1076
+            ],
+            [
+              1078,
+              1112
+            ],
+            [
+              1152,
+              1178
+            ]
+          ],
+          "story": "mc160.test.33"
+        },
+        "133": {
+          "alternatives": [
+            [
+              1,
+              "Emily and Evelyn bought special crackers to feed",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              7
+            ]
+          ],
+          "question_sha256": "1481e24d0bb191cfb0e7a7ea9a68e0d9fb6052d0140bea7231ded12570ceb1d7",
+          "revision": 1,
+          "roots": [
+            "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a"
+          ],
+          "spans": [
+            [
+              900,
+              964
+            ],
+            [
+              164,
+              221
+            ],
+            [
+              321,
+              420
+            ],
+            [
+              428,
+              461
+            ],
+            [
+              702,
+              793
+            ],
+            [
+              795,
+              898
+            ],
+            [
+              966,
+              1076
+            ],
+            [
+              1078,
+              1112
+            ],
+            [
+              1114,
+              1150
+            ],
+            [
+              1204,
+              1242
+            ]
+          ],
+          "story": "mc160.test.33"
+        },
+        "134": {
+          "alternatives": [
+            [
+              1,
+              "were very interested in picking seeds from the popsicle stick that Emily held out to them",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "d3ce416f9a0b8e89282c6759f86554d72c940dab7119823056fc28dd6ff68a5e",
+          "revision": 1,
+          "roots": [
+            "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a"
+          ],
+          "spans": [
+            [
+              321,
+              420
+            ],
+            [
+              258,
+              319
+            ]
+          ],
+          "story": "mc160.test.33"
+        },
+        "136": {
+          "alternatives": [
+            [
+              1,
+              "Today is Tom's first day",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "dbd4cffa52b5d6432a2bbd729ea488e7791e0c1955014b7072342ddd6d221a83",
+          "revision": 1,
+          "roots": [
+            "passage.845c1d3bb1db8685728a6e38559afc229661332e05881d5889742886c127e28a"
+          ],
+          "spans": [
+            [
+              0,
+              34
+            ],
+            [
+              72,
+              115
+            ]
+          ],
+          "story": "mc160.test.34"
+        },
+        "138": {
+          "alternatives": [
+            [
+              1,
+              "He had to ask Bethany",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              7
+            ]
+          ],
+          "question_sha256": "718887c87a9b8b8ba8c5afbf975a1c4033d5cf13b897a74ebf9797596a2a0e1d",
+          "revision": 1,
+          "roots": [
+            "passage.845c1d3bb1db8685728a6e38559afc229661332e05881d5889742886c127e28a"
+          ],
+          "spans": [
+            [
+              479,
+              513
+            ],
+            [
+              861,
+              924
+            ]
+          ],
+          "story": "mc160.test.34"
+        },
+        "139": {
+          "alternatives": [
+            [
+              1,
+              "Jim",
+              1.0,
+              []
+            ]
+          ],
+          "answer": "Jim",
+          "events": false,
+          "gaps": [],
+          "question_sha256": "3de0dc53ae19b6e20e65cb0f0fa8a6c9d41459a0ff30845b849fe7d98423f755",
+          "revision": 1,
+          "roots": [
+            "passage.845c1d3bb1db8685728a6e38559afc229661332e05881d5889742886c127e28a"
+          ],
+          "spans": [
+            [
+              287,
+              311
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "story": "mc160.test.34"
+        },
+        "140": {
+          "alternatives": [
+            [
+              1,
+              "Joe's mom took",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              9
+            ]
+          ],
+          "question_sha256": "0b9a86b2e9a0b6c98dd59aba2ec71846a0df0a502f4bdd37f89406b11abbbdc3",
+          "revision": 1,
+          "roots": [
+            "passage.745d92200c7459fd8ed04546eaba483950c1c4aacf9a5e39b9edd391cf00b07e"
+          ],
+          "spans": [
+            [
+              705,
+              735
+            ],
+            [
+              183,
+              228
+            ],
+            [
+              511,
+              580
+            ],
+            [
+              582,
+              632
+            ]
+          ],
+          "story": "mc160.test.35"
+        },
+        "143": {
+          "alternatives": [
+            [
+              1,
+              "He wanted to go to the mall right away to get the toy because there was only one left in",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "81314f131fa6abe166da23f712e2b3cf187e029190aee19dee623fc54706c70c",
+          "revision": 1,
+          "roots": [
+            "passage.745d92200c7459fd8ed04546eaba483950c1c4aacf9a5e39b9edd391cf00b07e"
+          ],
+          "spans": [
+            [
+              411,
+              509
+            ],
+            [
+              230,
+              308
+            ],
+            [
+              310,
+              363
+            ],
+            [
+              511,
+              580
+            ],
+            [
+              705,
+              735
+            ],
+            [
+              737,
+              759
+            ],
+            [
+              803,
+              852
+            ],
+            [
+              928,
+              988
+            ],
+            [
+              990,
+              1024
+            ]
+          ],
+          "story": "mc160.test.35"
+        },
+        "147": {
+          "alternatives": [
+            [
+              1,
+              "Mary told Jane that",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              8
+            ]
+          ],
+          "question_sha256": "dcabb7bf00864838a2cb0f4816bd0aa36614ce1072d8d71f19509c48ad8b3a63",
+          "revision": 1,
+          "roots": [
+            "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789"
+          ],
+          "spans": [
+            [
+              157,
+              194
+            ],
+            [
+              296,
+              325
+            ],
+            [
+              327,
+              353
+            ],
+            [
+              743,
+              826
+            ],
+            [
+              828,
+              942
+            ],
+            [
+              944,
+              989
+            ],
+            [
+              991,
+              1058
+            ],
+            [
+              1060,
+              1096
+            ]
+          ],
+          "story": "mc160.test.36"
+        },
+        "148": {
+          "alternatives": [
+            [
+              1,
+              "Jimmy was so hungry that he was having a hard time playing with",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "9e69b68ed2aee8f36462e52751aee7a4c343ecb81bdcc9336b2d8d811bdf5b1d",
+          "revision": 1,
+          "roots": [
+            "passage.f6d66470362c4f5077dfc03f093d3e2dd5426cc77a286e4494f6e311ba1389e4"
+          ],
+          "spans": [
+            [
+              519,
+              594
+            ],
+            [
+              338,
+              432
+            ]
+          ],
+          "story": "mc160.test.37"
+        },
+        "15": {
+          "alternatives": [
+            [
+              1,
+              "Joe had brought his new puppy",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              7
+            ]
+          ],
+          "question_sha256": "73978300bb9a64c73d5f14bb27b42b9314c1d718490864923b494e7ee5890ed9",
+          "revision": 1,
+          "roots": [
+            "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6"
+          ],
+          "spans": [
+            [
+              179,
+              220
+            ],
+            [
+              0,
+              38
+            ],
+            [
+              40,
+              89
+            ],
+            [
+              574,
+              622
+            ],
+            [
+              624,
+              698
+            ],
+            [
+              788,
+              855
+            ]
+          ],
+          "story": "mc160.test.3"
+        },
+        "153": {
+          "alternatives": [
+            [
+              1,
+              "On rainy days Oliver and Spike sit in",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "7405dcb724353a695b90c5cee43bde7f102df0e7af742507495874fd80f9adb7",
+          "revision": 1,
+          "roots": [
+            "passage.1f59242705072ed51be732d59699defe7860f347b106bdce7a050a5d024e2c55"
+          ],
+          "spans": [
+            [
+              213,
+              261
+            ],
+            [
+              263,
+              301
+            ],
+            [
+              396,
+              433
+            ],
+            [
+              589,
+              661
+            ],
+            [
+              663,
+              716
+            ],
+            [
+              718,
+              779
+            ]
+          ],
+          "story": "mc160.test.38"
+        },
+        "154": {
+          "alternatives": [
+            [
+              1,
+              "They chase bugs",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "question_sha256": "00680a3761b2f041b3a11a44f4ea2e1a4aef87d56477121b9a52cfac224bca49",
+          "revision": 1,
+          "roots": [
+            "passage.1f59242705072ed51be732d59699defe7860f347b106bdce7a050a5d024e2c55"
+          ],
+          "spans": [
+            [
+              86,
+              117
+            ],
+            [
+              488,
+              532
+            ],
+            [
+              534,
+              561
+            ]
+          ],
+          "story": "mc160.test.38"
+        },
+        "167": {
+          "alternatives": [
+            [
+              1,
+              "She often wished she looked like the rest of",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "7e85aa2fcf9bf4dd71d52e6fb019844d5de01b7a7e0d0f7b6fcf75206a1f5683",
+          "revision": 1,
+          "roots": [
+            "passage.de28423cc2e429f55e723d9dee3135e96355374f46fd472270ee3d70dc6ebf59"
+          ],
+          "spans": [
+            [
+              552,
+              607
+            ],
+            [
+              193,
+              250
+            ],
+            [
+              259,
+              316
+            ],
+            [
+              719,
+              777
+            ],
+            [
+              879,
+              957
+            ],
+            [
+              1069,
+              1140
+            ],
+            [
+              1186,
+              1248
+            ]
+          ],
+          "story": "mc160.test.41"
+        },
+        "168": {
+          "alternatives": [
+            [
+              1,
+              "was a lot of fun for all the dogs",
+              1.0,
+              [
+                [
+                  "constraint",
+                  8,
+                  10
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              8,
+              10
+            ]
+          ],
+          "question_sha256": "a9bfbff6fb3d70b88de308a4f45b3d0a9ea18cc94e417513cf312fdeb9e7165d",
+          "revision": 1,
+          "roots": [
+            "passage.024b3c95cc2bd2b71992ee149c3e7244abf4f9cf6f9b0d17c81caf9d69f2941d"
+          ],
+          "spans": [
+            [
+              750,
+              791
+            ],
+            [
+              345,
+              385
+            ]
+          ],
+          "story": "mc160.test.42"
+        },
+        "169": {
+          "alternatives": [
+            [
+              1,
+              "was a lot of fun for all the dogs",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "question_sha256": "002134efe7ec1dd182c5f2cf84959a7bab202cace5bdacb8c2a49f60b46e71b5",
+          "revision": 1,
+          "roots": [
+            "passage.024b3c95cc2bd2b71992ee149c3e7244abf4f9cf6f9b0d17c81caf9d69f2941d"
+          ],
+          "spans": [
+            [
+              750,
+              791
+            ],
+            [
+              345,
+              385
+            ]
+          ],
+          "story": "mc160.test.42"
+        },
+        "17": {
+          "alternatives": [
+            [
+              1,
+              "Sue colored a picture of",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "question_sha256": "9d0afed2e733c85de0afa5ae1b96a699dcf2f92fdf1cdf3a2de3573025129a4c",
+          "revision": 1,
+          "roots": [
+            "passage.552918cdc171a37865a4529f131e5c77e01da33e612595228952aa5a35bdf555"
+          ],
+          "spans": [
+            [
+              834,
+              874
+            ],
+            [
+              493,
+              515
+            ],
+            [
+              518,
+              558
+            ],
+            [
+              612,
+              707
+            ],
+            [
+              876,
+              915
+            ],
+            [
+              1132,
+              1159
+            ],
+            [
+              1287,
+              1339
+            ],
+            [
+              1414,
+              1464
+            ]
+          ],
+          "story": "mc160.test.4"
+        },
+        "170": {
+          "alternatives": [
+            [
+              1,
+              "was a lot of fun for all the dogs",
+              1.0,
+              [
+                [
+                  "constraint",
+                  11,
+                  13
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              11,
+              13
+            ]
+          ],
+          "question_sha256": "88b2b81eee19dad453622c9bca20856c81bf612aa7a04328e0bb6425f822ad1b",
+          "revision": 1,
+          "roots": [
+            "passage.024b3c95cc2bd2b71992ee149c3e7244abf4f9cf6f9b0d17c81caf9d69f2941d"
+          ],
+          "spans": [
+            [
+              750,
+              791
+            ],
+            [
+              345,
+              385
+            ]
+          ],
+          "story": "mc160.test.42"
+        },
+        "171": {
+          "alternatives": [
+            [
+              1,
+              "was a lot of fun for all the dogs",
+              1.0,
+              [
+                [
+                  "constraint",
+                  7,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "question_sha256": "fd8d927835d3752df3050d1ca6961687929a5233d771d2daf1f735d186669dc1",
+          "revision": 1,
+          "roots": [
+            "passage.024b3c95cc2bd2b71992ee149c3e7244abf4f9cf6f9b0d17c81caf9d69f2941d"
+          ],
+          "spans": [
+            [
+              750,
+              791
+            ],
+            [
+              345,
+              385
+            ]
+          ],
+          "story": "mc160.test.42"
+        },
+        "174": {
+          "alternatives": [
+            [
+              1,
+              "The men went",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "question_sha256": "5977e28e5d403e03f901666ae6c4c180c501e4a2cfa75ee7050d078c4a60b467",
+          "revision": 1,
+          "roots": [
+            "passage.07846dab07d8e415d1f7c7aedeeff0280a1ee438d39c38a590481cc397184a19"
+          ],
+          "spans": [
+            [
+              191,
+              218
+            ],
+            [
+              109,
+              157
+            ],
+            [
+              159,
+              189
+            ],
+            [
+              634,
+              715
+            ],
+            [
+              899,
+              937
+            ],
+            [
+              952,
+              1011
+            ],
+            [
+              1025,
+              1084
+            ]
+          ],
+          "story": "mc160.test.43"
+        },
+        "176": {
+          "alternatives": [
+            [
+              1,
+              "to eat breakfast",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "question_sha256": "774027b44eefc3136e901dc79c85e15492dd90c6f5e863c1bdd373f3847acc4c",
+          "revision": 1,
+          "roots": [
+            "passage.b0b22a882f923150dfddcba91466c093bfa2133059098013962287efbaac0410"
+          ],
+          "spans": [
+            [
+              86,
+              121
+            ],
+            [
+              123,
+              174
+            ]
+          ],
+          "story": "mc160.test.44"
+        },
+        "181": {
+          "alternatives": [
+            [
+              1,
+              "His name",
+              1.0,
+              [
+                [
+                  "boundary"
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "boundary"
+            ]
+          ],
+          "question_sha256": "9a6c37c17c5873d507591ff24535beaa003e8f7af412999a2d37768b10eba70d",
+          "revision": 1,
+          "roots": [
+            "passage.5128fcec9442d004cc023f3579c6dda84a1c1d7afe72ba50e233850a6807eb18"
+          ],
+          "spans": [
+            [
+              335,
+              352
+            ],
+            [
+              0,
+              23
+            ],
+            [
+              25,
+              41
+            ],
+            [
+              43,
+              64
+            ],
+            [
+              88,
+              98
+            ],
+            [
+              152,
+              207
+            ],
+            [
+              233,
+              269
+            ],
+            [
+              524,
+              542
+            ],
+            [
+              544,
+              573
+            ],
+            [
+              586,
+              601
+            ],
+            [
+              800,
+              870
+            ],
+            [
+              900,
+              924
+            ],
+            [
+              1133,
+              1150
+            ]
+          ],
+          "story": "mc160.test.45"
+        },
+        "184": {
+          "alternatives": [
+            [
+              1,
+              "so he said he could not come to the party\\newline\\newlineScap was a really good friend and he knew that Scoop wanted to come",
+              1.0,
+              [
+                [
+                  "constraint",
+                  3,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              3,
+              6
+            ]
+          ],
+          "question_sha256": "965217cc1ff2c2db67eff7128e541cc0c1fa85027db65323953329ca9124eb04",
+          "revision": 1,
+          "roots": [
+            "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984"
+          ],
+          "spans": [
+            [
+              582,
+              719
+            ],
+            [
+              104,
+              185
+            ],
+            [
+              239,
+              359
+            ],
+            [
+              482,
+              580
+            ],
+            [
+              886,
+              1010
+            ]
+          ],
+          "story": "mc160.test.46"
+        },
+        "186": {
+          "alternatives": [
+            [
+              1,
+              "so he said he could not come to the party\\newline\\newlineScap was a really good friend and he knew that Scoop wanted to come",
+              1.0,
+              [
+                [
+                  "constraint",
+                  3,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              3,
+              6
+            ]
+          ],
+          "question_sha256": "ea0b9876848d7073affe5d4f283af91bbf853074d3a386d479f3a49fb2104c5e",
+          "revision": 1,
+          "roots": [
+            "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984"
+          ],
+          "spans": [
+            [
+              582,
+              719
+            ],
+            [
+              104,
+              185
+            ],
+            [
+              239,
+              359
+            ],
+            [
+              482,
+              580
+            ],
+            [
+              886,
+              1010
+            ]
+          ],
+          "story": "mc160.test.46"
+        },
+        "187": {
+          "alternatives": [
+            [
+              1,
+              "so he said he could not come to the party\\newline\\newlineScap was a really good friend and he knew that Scoop wanted to come to",
+              1.0,
+              [
+                [
+                  "constraint",
+                  7,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "question_sha256": "ac9adb6ae692b2e557306086c33ac234ff0aeead648ed5ec1ef1f6d1c711df17",
+          "revision": 1,
+          "roots": [
+            "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984"
+          ],
+          "spans": [
+            [
+              582,
+              719
+            ],
+            [
+              239,
+              359
+            ],
+            [
+              482,
+              580
+            ],
+            [
+              779,
+              884
+            ],
+            [
+              886,
+              1010
+            ]
+          ],
+          "story": "mc160.test.46"
+        },
+        "19": {
+          "alternatives": [
+            [
+              1,
+              "They loved",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "ae134d8a831edf49ea12369c5d06ccbb0416a6dd23ad7c08200b69d1cd9552aa",
+          "revision": 1,
+          "roots": [
+            "passage.552918cdc171a37865a4529f131e5c77e01da33e612595228952aa5a35bdf555"
+          ],
+          "spans": [
+            [
+              493,
+              515
+            ],
+            [
+              180,
+              249
+            ],
+            [
+              284,
+              339
+            ],
+            [
+              612,
+              707
+            ],
+            [
+              834,
+              874
+            ],
+            [
+              876,
+              915
+            ],
+            [
+              1132,
+              1159
+            ],
+            [
+              1414,
+              1464
+            ]
+          ],
+          "story": "mc160.test.4"
+        },
+        "191": {
+          "alternatives": [
+            [
+              1,
+              "Rex pushed himself up on one paw so he could look towards the front of",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "question_sha256": "2a5403378bbf3b18f0b75bd88d6da0629f92cda18a13d84cdb786b6fba874214",
+          "revision": 1,
+          "roots": [
+            "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69"
+          ],
+          "spans": [
+            [
+              324,
+              403
+            ],
+            [
+              24,
+              55
+            ],
+            [
+              57,
+              111
+            ],
+            [
+              113,
+              166
+            ],
+            [
+              211,
+              262
+            ],
+            [
+              264,
+              313
+            ],
+            [
+              405,
+              439
+            ],
+            [
+              441,
+              483
+            ],
+            [
+              485,
+              542
+            ],
+            [
+              544,
+              611
+            ],
+            [
+              613,
+              665
+            ],
+            [
+              748,
+              805
+            ],
+            [
+              807,
+              872
+            ],
+            [
+              1071,
+              1118
+            ],
+            [
+              1258,
+              1315
+            ],
+            [
+              1348,
+              1412
+            ]
+          ],
+          "story": "mc160.test.47"
+        },
+        "195": {
+          "alternatives": [
+            [
+              1,
+              "When Sophie woke up",
+              0.5,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ],
+            [
+              2,
+              "She wasn't feeling like herself",
+              0.5,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "c9fd5232b37655e329c9a521a232d24953ac51c842b4eb1c75f98320111e3d2a",
+          "revision": 1,
+          "roots": [
+            "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b"
+          ],
+          "spans": [
+            [
+              0,
+              32
+            ],
+            [
+              678,
+              732
+            ],
+            [
+              818,
+              867
+            ],
+            [
+              1196,
+              1262
+            ]
+          ],
+          "story": "mc160.test.48"
+        },
+        "198": {
+          "alternatives": [
+            [
+              1,
+              "who were",
+              1.0,
+              [
+                [
+                  "constraint",
+                  2,
+                  5
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              2,
+              5
+            ]
+          ],
+          "question_sha256": "1fb8b8435bd547784e533e9dcd0656d7e6f8675610be85088e2384e9d75b7a99",
+          "revision": 1,
+          "roots": [
+            "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c"
+          ],
+          "spans": [
+            [
+              115,
+              140
+            ],
+            [
+              394,
+              456
+            ]
+          ],
+          "story": "mc160.test.49"
+        },
+        "201": {
+          "alternatives": [
+            [
+              1,
+              "It",
+              1.0,
+              []
+            ]
+          ],
+          "answer": "It",
+          "events": false,
+          "gaps": [],
+          "question_sha256": "414e0922579d5a138f164ebcdb3e213f962e439562e4c9dd4be73be9613177dd",
+          "revision": 1,
+          "roots": [
+            "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0"
+          ],
+          "spans": [
+            [
+              53,
+              82
+            ],
+            [
+              114,
+              141
+            ],
+            [
+              624,
+              655
+            ],
+            [
+              802,
+              818
+            ],
+            [
+              873,
+              922
+            ]
+          ],
+          "story": "mc160.test.50"
+        },
+        "205": {
+          "alternatives": [
+            [
+              1,
+              "yet all my dad did was to reach for his",
+              0.5,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ],
+            [
+              2,
+              "I remember hearing my mom apologize to my dad for burning the",
+              0.5,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "d535b6541ed1c2b7a206845e25b182638845bb9b1ddf0b5aacf680f039a7f93e",
+          "revision": 1,
+          "roots": [
+            "passage.6c5bb7ebf483a3de0a0b77711df21e8a0cf827978ffc6ca9000ea7289a92b45a"
+          ],
+          "spans": [
+            [
+              315,
+              369
+            ],
+            [
+              730,
+              791
+            ]
+          ],
+          "story": "mc160.test.51"
+        },
+        "206": {
+          "alternatives": [
+            [
+              1,
+              "yet all my dad did was to reach for his",
+              0.5,
+              [
+                [
+                  "constraint",
+                  2,
+                  4
+                ]
+              ]
+            ],
+            [
+              2,
+              "I remember hearing my mom apologize to my dad for burning the",
+              0.5,
+              [
+                [
+                  "constraint",
+                  2,
+                  4
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              2,
+              4
+            ]
+          ],
+          "question_sha256": "8be958f8c37e93556199d736ebc451bb0ee55d795a5a8c922c1963ffc102dafd",
+          "revision": 1,
+          "roots": [
+            "passage.6c5bb7ebf483a3de0a0b77711df21e8a0cf827978ffc6ca9000ea7289a92b45a"
+          ],
+          "spans": [
+            [
+              315,
+              369
+            ],
+            [
+              730,
+              791
+            ]
+          ],
+          "story": "mc160.test.51"
+        },
+        "218": {
+          "alternatives": [
+            [
+              1,
+              "She loved to play tag with her brothers and sisters and",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "question_sha256": "469abfcf9f8262b014b113b5fc013a0c4a594a34077543f21fd95b517ff9f832",
+          "revision": 1,
+          "roots": [
+            "passage.fca2ab179731f1825c904aa60ef3585d7cc733e90ab974ab0c42b09ca5b1d553"
+          ],
+          "spans": [
+            [
+              479,
+              553
+            ],
+            [
+              235,
+              322
+            ]
+          ],
+          "story": "mc160.test.54"
+        },
+        "222": {
+          "alternatives": [
+            [
+              1,
+              "She wanted to milk",
+              1.0,
+              [
+                [
+                  "constraint",
+                  11,
+                  13
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              11,
+              13
+            ]
+          ],
+          "question_sha256": "a02dc83f494faa269593b14420bd3a634309eec2a7853db0aae59fd355bd454f",
+          "revision": 1,
+          "roots": [
+            "passage.ae17537a4943a3764129fcb97b3882a00b9fb5d919ef7f5af73e8ec237c8b068"
+          ],
+          "spans": [
+            [
+              157,
+              183
+            ],
+            [
+              92,
+              155
+            ],
+            [
+              185,
+              226
+            ],
+            [
+              228,
+              285
+            ],
+            [
+              323,
+              436
+            ],
+            [
+              438,
+              522
+            ],
+            [
+              524,
+              578
+            ],
+            [
+              580,
+              634
+            ],
+            [
+              636,
+              706
+            ],
+            [
+              708,
+              770
+            ],
+            [
+              772,
+              825
+            ]
+          ],
+          "story": "mc160.test.55"
+        },
+        "225": {
+          "alternatives": [
+            [
+              1,
+              "reading",
+              1.0,
+              [
+                [
+                  "boundary"
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "boundary"
+            ]
+          ],
+          "question_sha256": "00a2011731156cae6a327576b505f1ccd4ec6a5ff1f302f563ae02e102431af3",
+          "revision": 1,
+          "roots": [
+            "passage.3ab1055cef6361997a8895974462695d935b7e3af8f96e0ffc78b2c0c9c745e3"
+          ],
+          "spans": [
+            [
+              72,
+              121
+            ],
+            [
+              194,
+              284
+            ],
+            [
+              286,
+              383
+            ],
+            [
+              755,
+              891
+            ],
+            [
+              983,
+              1003
+            ]
+          ],
+          "story": "mc160.test.56"
+        },
+        "227": {
+          "alternatives": [
+            [
+              1,
+              "Anna really enjoys playing during recess as it helps her to be ready to work hard",
+              1.0,
+              [
+                [
+                  "constraint",
+                  8,
+                  10
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              8,
+              10
+            ]
+          ],
+          "question_sha256": "6a580ca9c827d5328b797bfb06ab4d62475da16b738120cfa98f2c9b619f0df0",
+          "revision": 1,
+          "roots": [
+            "passage.3ab1055cef6361997a8895974462695d935b7e3af8f96e0ffc78b2c0c9c745e3"
+          ],
+          "spans": [
+            [
+              1084,
+              1174
+            ],
+            [
+              26,
+              70
+            ],
+            [
+              194,
+              284
+            ]
+          ],
+          "story": "mc160.test.56"
+        },
+        "230": {
+          "alternatives": [
+            [
+              1,
+              "Flower gave Penelope a box of toys and told her to take Cookie to",
+              0.5,
+              [
+                [
+                  "constraint",
+                  7,
+                  9
+                ]
+              ]
+            ],
+            [
+              2,
+              "Flower came to",
+              0.5,
+              [
+                [
+                  "constraint",
+                  7,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "question_sha256": "13e0e77da7f93e34fe96953ecb3bab25203d6983be11366eb5f7aae5fb24ead1",
+          "revision": 1,
+          "roots": [
+            "passage.95457af34a851b38e7f07a6f7a5b3d2d4c442f321bbbe7851d8dc16efb3a78dd"
+          ],
+          "spans": [
+            [
+              454,
+              532
+            ],
+            [
+              84,
+              109
+            ],
+            [
+              317,
+              364
+            ],
+            [
+              392,
+              420
+            ],
+            [
+              534,
+              581
+            ],
+            [
+              647,
+              691
+            ],
+            [
+              693,
+              755
+            ],
+            [
+              757,
+              790
+            ],
+            [
+              792,
+              840
+            ]
+          ],
+          "story": "mc160.test.57"
+        },
+        "234": {
+          "alternatives": [
+            [
+              1,
+              "He quickly ran downstairs and asked his mommy what",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  10
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              10
+            ]
+          ],
+          "question_sha256": "01def4b3a2f10f292477d0d733b83b231fbf82a9831f8e88e1fa7e7f4be52a03",
+          "revision": 1,
+          "roots": [
+            "passage.13601ce3e48068b2e5ea1c13e41458c8757e6dd961041ee6bdf387dcfe8ac94e"
+          ],
+          "spans": [
+            [
+              102,
+              172
+            ],
+            [
+              53,
+              100
+            ],
+            [
+              510,
+              575
+            ],
+            [
+              577,
+              733
+            ]
+          ],
+          "story": "mc160.test.58"
+        },
+        "236": {
+          "alternatives": [
+            [
+              1,
+              "blue ones and even a pink one he hid",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "question_sha256": "ee01ccc55719660d1e922795671fd9a642a090f6732c7dc7013c7f96af6cb64c",
+          "revision": 1,
+          "roots": [
+            "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+          ],
+          "spans": [
+            [
+              288,
+              340
+            ],
+            [
+              681,
+              799
+            ]
+          ],
+          "story": "mc160.test.59"
+        },
+        "237": {
+          "alternatives": [
+            [
+              1,
+              "Logan's favorite toys were",
+              0.5,
+              [
+                [
+                  "constraint",
+                  5,
+                  8
+                ]
+              ]
+            ],
+            [
+              2,
+              "That was because when his dad came home from work he always went to the toy room with Logan to play with",
+              0.5,
+              [
+                [
+                  "constraint",
+                  5,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "question_sha256": "5da3d5839e6be81a784af2206932ca52f2914a18f78bd2bf8edeaddd605bdf4d",
+          "revision": 1,
+          "roots": [
+            "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+          ],
+          "spans": [
+            [
+              639,
+              679
+            ],
+            [
+              77,
+              126
+            ],
+            [
+              288,
+              340
+            ],
+            [
+              405,
+              449
+            ],
+            [
+              451,
+              476
+            ],
+            [
+              561,
+              637
+            ],
+            [
+              681,
+              799
+            ],
+            [
+              801,
+              886
+            ],
+            [
+              941,
+              1037
+            ]
+          ],
+          "story": "mc160.test.59"
+        },
+        "238": {
+          "alternatives": [
+            [
+              1,
+              "were his race cars",
+              1.0,
+              [
+                [
+                  "constraint",
+                  2,
+                  5
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              2,
+              5
+            ]
+          ],
+          "question_sha256": "c757f63b5e440d62b1afc827462c015d73542e4d80c9f83c50ac925a0aa232da",
+          "revision": 1,
+          "roots": [
+            "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+          ],
+          "spans": [
+            [
+              639,
+              679
+            ],
+            [
+              77,
+              126
+            ]
+          ],
+          "story": "mc160.test.59"
+        },
+        "239": {
+          "alternatives": [
+            [
+              1,
+              "Some even saved the world",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "question_sha256": "b2c2db991fe6f447875eb551dd28eb14d7fd4541ca1320ff2430f9637db3eed2",
+          "revision": 1,
+          "roots": [
+            "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+          ],
+          "spans": [
+            [
+              405,
+              449
+            ],
+            [
+              888,
+              939
+            ]
+          ],
+          "story": "mc160.test.59"
+        },
+        "29": {
+          "alternatives": [
+            [
+              1,
+              "He was very happy because today he got to go to his",
+              1.0,
+              [
+                [
+                  "constraint",
+                  3,
+                  5
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              3,
+              5
+            ]
+          ],
+          "question_sha256": "dce91c8933c37f0433b6657f4de5536ee7907132a1f31a5fcdbee464383e7d1d",
+          "revision": 1,
+          "roots": [
+            "passage.b04cb9de10e5cc7743fac403e84ad73eabfacdae4c57980e0b8e38d3b878d180"
+          ],
+          "spans": [
+            [
+              19,
+              85
+            ],
+            [
+              636,
+              667
+            ],
+            [
+              669,
+              705
+            ],
+            [
+              726,
+              769
+            ]
+          ],
+          "story": "mc160.test.7"
+        },
+        "3": {
+          "alternatives": [
+            [
+              1,
+              "they would always remember",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "question_sha256": "47fa6212cc72a754f2c139f9d82663f8bab198d39cf63fd501440652251d27cf",
+          "revision": 1,
+          "roots": [
+            "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1"
+          ],
+          "spans": [
+            [
+              1421,
+              1464
+            ],
+            [
+              660,
+              706
+            ],
+            [
+              1355,
+              1409
+            ]
+          ],
+          "story": "mc160.test.0"
+        },
+        "30": {
+          "alternatives": [
+            [
+              1,
+              "the same as Hank's",
+              1.0,
+              [
+                [
+                  "embedded"
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "embedded"
+            ]
+          ],
+          "question_sha256": "c0e44529c5322bb68e58fbfc0e5d25c215d12d79c40be6797eb36d2853d57d8b",
+          "revision": 1,
+          "roots": [
+            "passage.b04cb9de10e5cc7743fac403e84ad73eabfacdae4c57980e0b8e38d3b878d180"
+          ],
+          "spans": [
+            [
+              726,
+              769
+            ],
+            [
+              19,
+              85
+            ],
+            [
+              97,
+              142
+            ],
+            [
+              256,
+              282
+            ],
+            [
+              470,
+              531
+            ],
+            [
+              533,
+              588
+            ],
+            [
+              636,
+              667
+            ],
+            [
+              669,
+              705
+            ],
+            [
+              707,
+              724
+            ]
+          ],
+          "story": "mc160.test.7"
+        },
+        "35": {
+          "alternatives": [
+            [
+              1,
+              "\"I hurt my knee when I fell down!\" \"Oh dear!\" cried the little old lady and bent down and looked at",
+              1.0,
+              [
+                [
+                  "constraint",
+                  7,
+                  10
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              7,
+              10
+            ]
+          ],
+          "question_sha256": "fec529614cb7827a241ec5bef2059bf02739d9e27d7a3acdcebca16b19516397",
+          "revision": 1,
+          "roots": [
+            "passage.1eba6dafc5704d11f234d7adf5d8b53c343c2d796c0fdc26f3265d3ac996a9f8"
+          ],
+          "spans": [
+            [
+              344,
+              459
+            ],
+            [
+              53,
+              137
+            ],
+            [
+              139,
+              189
+            ],
+            [
+              191,
+              297
+            ],
+            [
+              315,
+              342
+            ],
+            [
+              512,
+              562
+            ],
+            [
+              578,
+              722
+            ],
+            [
+              743,
+              838
+            ]
+          ],
+          "story": "mc160.test.8"
+        },
+        "47": {
+          "alternatives": [
+            [
+              1,
+              "\"I know!\" She ran up behind",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "question_sha256": "01884223fe67e1d65d80a0a2ff2c49ba489502fc9102dfee9c09c4849278fd7d",
+          "revision": 1,
+          "roots": [
+            "passage.ff6da240c3c16aa7b076b2bb3a1b103eff3786ed5c0419a831bbf027b1ee4534"
+          ],
+          "spans": [
+            [
+              638,
+              677
+            ],
+            [
+              91,
+              199
+            ],
+            [
+              257,
+              298
+            ],
+            [
+              373,
+              468
+            ],
+            [
+              501,
+              582
+            ],
+            [
+              679,
+              718
+            ],
+            [
+              720,
+              758
+            ]
+          ],
+          "story": "mc160.test.11"
+        },
+        "5": {
+          "alternatives": [
+            [
+              1,
+              "Mortamer and his parents were outside hunting for food and",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              9
+            ]
+          ],
+          "question_sha256": "18e01b7975c3f65a0d3fe8c78b306c207cd914a1bc88e4d4aa30dee7f3d123b8",
+          "revision": 1,
+          "roots": [
+            "passage.474f1cbf5d9ff24e499f93ebd738ad49a48555b6d0f56408084d68789c5f8bb9"
+          ],
+          "spans": [
+            [
+              254,
+              333
+            ],
+            [
+              0,
+              78
+            ],
+            [
+              111,
+              174
+            ],
+            [
+              176,
+              243
+            ],
+            [
+              387,
+              431
+            ],
+            [
+              582,
+              645
+            ],
+            [
+              747,
+              788
+            ],
+            [
+              908,
+              941
+            ]
+          ],
+          "story": "mc160.test.1"
+        },
+        "50": {
+          "alternatives": [
+            [
+              1,
+              "She called all of",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "f25addd4ea4cd88c752530a470f616608d79d20122f1ee8c1f160032106f1204",
+          "revision": 1,
+          "roots": [
+            "passage.caea8aee71116336fd9760de74e1754d18d66c73d2b62926d8984f90ca5eafe5"
+          ],
+          "spans": [
+            [
+              39,
+              68
+            ],
+            [
+              256,
+              317
+            ]
+          ],
+          "story": "mc160.test.12"
+        },
+        "58": {
+          "alternatives": [
+            [
+              1,
+              "The chipmunk",
+              1.0,
+              [
+                [
+                  "interference"
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "interference"
+            ]
+          ],
+          "question_sha256": "29721d9060af089b4e9d3b47ce89d4606445f9072e8d840abca1d86f9c77fe49",
+          "revision": 1,
+          "roots": [
+            "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3"
+          ],
+          "spans": [
+            [
+              390,
+              421
+            ],
+            [
+              259,
+              285
+            ],
+            [
+              287,
+              358
+            ],
+            [
+              360,
+              388
+            ],
+            [
+              423,
+              513
+            ]
+          ],
+          "story": "mc160.test.14"
+        },
+        "59": {
+          "alternatives": [
+            [
+              1,
+              "sound so loud when they drop off the roof!\\newline\\newlineThe snow melts away in the spring",
+              1.0,
+              [
+                [
+                  "constraint",
+                  7,
+                  10
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              7,
+              10
+            ]
+          ],
+          "question_sha256": "d70ee63370a42c7daa6a21ded24b87b25907f5ff37d9c91064fcafc34de69dd2",
+          "revision": 1,
+          "roots": [
+            "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3"
+          ],
+          "spans": [
+            [
+              535,
+              641
+            ],
+            [
+              992,
+              1036
+            ]
+          ],
+          "story": "mc160.test.14"
+        },
+        "63": {
+          "alternatives": [
+            [
+              1,
+              "the worker brought the boy to",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "db87513ae6afefabd481448cbec35088890bf3f845c289f714d6fb22c6ce7bd7",
+          "revision": 1,
+          "roots": [
+            "passage.5d163a3affb46874bc2ab5008a92191a201cb088630fcea451bdccb6c4154046"
+          ],
+          "spans": [
+            [
+              627,
+              666
+            ],
+            [
+              270,
+              347
+            ],
+            [
+              349,
+              392
+            ],
+            [
+              402,
+              416
+            ],
+            [
+              418,
+              471
+            ],
+            [
+              827,
+              924
+            ],
+            [
+              970,
+              1007
+            ],
+            [
+              1009,
+              1051
+            ]
+          ],
+          "story": "mc160.test.15"
+        },
+        "74": {
+          "alternatives": [
+            [
+              1,
+              "Their father each day would travel into the woods and chop wood to take",
+              1.0,
+              [
+                [
+                  "constraint",
+                  2,
+                  5
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              2,
+              5
+            ]
+          ],
+          "question_sha256": "19c13919df1f3bc4203a90ed73b3085abcd7ad104e986fb67fcac1528d1ceadd",
+          "revision": 1,
+          "roots": [
+            "passage.3f220f33f53267ebd28b5cf8ff70dff30a665d88765149b531a009227d8dab14"
+          ],
+          "spans": [
+            [
+              113,
+              196
+            ],
+            [
+              357,
+              419
+            ],
+            [
+              569,
+              692
+            ],
+            [
+              695,
+              733
+            ]
+          ],
+          "story": "mc160.test.18"
+        },
+        "77": {
+          "alternatives": [
+            [
+              1,
+              "The small blue toy truck was a lot of fun to",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "cdd1d20987c3215df7e8b1420bf21a9c4da5fb457a3ff40f6668e54284fa8865",
+          "revision": 1,
+          "roots": [
+            "passage.5f357f4023c1fc918ea9257b0b5aba477e3f21ffbd42ccc97057013d4839587b"
+          ],
+          "spans": [
+            [
+              161,
+              215
+            ],
+            [
+              466,
+              556
+            ],
+            [
+              558,
+              642
+            ]
+          ],
+          "story": "mc160.test.19"
+        },
+        "78": {
+          "alternatives": [
+            [
+              1,
+              "One toy that the boy really liked was a small blue",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "question_sha256": "ea3f7d4cd98855d16bf7f6016bb54c56b2afb5db32072215000d7cfeaecdd990",
+          "revision": 1,
+          "roots": [
+            "passage.5f357f4023c1fc918ea9257b0b5aba477e3f21ffbd42ccc97057013d4839587b"
+          ],
+          "spans": [
+            [
+              99,
+              159
+            ],
+            [
+              0,
+              45
+            ],
+            [
+              47,
+              97
+            ],
+            [
+              749,
+              823
+            ]
+          ],
+          "story": "mc160.test.19"
+        },
+        "82": {
+          "alternatives": [
+            [
+              1,
+              "One day a boy was looking for a school lunch",
+              1.0,
+              [
+                [
+                  "constraint",
+                  7,
+                  10
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              7,
+              10
+            ]
+          ],
+          "question_sha256": "5d2593c8f71ae739a95af33a4199079f5187e8148ecd55bb857fb76d7b748712",
+          "revision": 1,
+          "roots": [
+            "passage.99b96531cd185853deb00c6bbcbdda441aabe02830f6ae93031b1674cda1dba3"
+          ],
+          "spans": [
+            [
+              0,
+              58
+            ],
+            [
+              173,
+              235
+            ]
+          ],
+          "story": "mc160.test.20"
+        },
+        "86": {
+          "alternatives": [
+            [
+              1,
+              "She called her friend Mary and asked her what",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "bc6475e3fa0658561dfe7d4190c8c8baf39aae09569a6805d42fd91bb66b446f",
+          "revision": 1,
+          "roots": [
+            "passage.e3a53f401209c917617a4639ef9a2ee57d510fd33c338f6c0e04228bd570a6e3"
+          ],
+          "spans": [
+            [
+              692,
+              743
+            ],
+            [
+              321,
+              370
+            ],
+            [
+              514,
+              561
+            ],
+            [
+              563,
+              617
+            ],
+            [
+              619,
+              690
+            ],
+            [
+              745,
+              802
+            ],
+            [
+              804,
+              896
+            ]
+          ],
+          "story": "mc160.test.21"
+        },
+        "88": {
+          "alternatives": [
+            [
+              1,
+              "our neighbors",
+              1.0,
+              []
+            ]
+          ],
+          "answer": "our neighbors",
+          "events": false,
+          "gaps": [],
+          "question_sha256": "dbae8d07ec9afe8d479dbc599b36f193f7d40277304609c24ddc25dbdc3005f9",
+          "revision": 1,
+          "roots": [
+            "passage.03bc6c2192283c9cc2034727f9f1f0dce03926c0359e5f79d85b2209ce8f6f4c"
+          ],
+          "spans": [
+            [
+              0,
+              31
+            ],
+            [
+              34,
+              76
+            ],
+            [
+              79,
+              100
+            ],
+            [
+              103,
+              141
+            ],
+            [
+              409,
+              485
+            ],
+            [
+              724,
+              829
+            ],
+            [
+              832,
+              848
+            ],
+            [
+              851,
+              980
+            ],
+            [
+              1373,
+              1450
+            ]
+          ],
+          "story": "mc160.test.22"
+        },
+        "89": {
+          "alternatives": [
+            [
+              1,
+              "3 other dogs and Reggie is older than all of them",
+              0.25,
+              [
+                [
+                  "constraint",
+                  6,
+                  8
+                ]
+              ]
+            ],
+            [
+              2,
+              "a big black dog named Able",
+              0.25,
+              [
+                [
+                  "constraint",
+                  6,
+                  8
+                ]
+              ]
+            ],
+            [
+              3,
+              "a little dog named Mudpuppy and we have a puppy named Goldberry",
+              0.25,
+              [
+                [
+                  "constraint",
+                  6,
+                  8
+                ]
+              ]
+            ],
+            [
+              4,
+              "two cats",
+              0.25,
+              [
+                [
+                  "constraint",
+                  6,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "question_sha256": "7e8448413c4e6b880e2316f87a7264ddf358bcb70035d5fcfaca477fd2b234dd",
+          "revision": 1,
+          "roots": [
+            "passage.03bc6c2192283c9cc2034727f9f1f0dce03926c0359e5f79d85b2209ce8f6f4c"
+          ],
+          "spans": [
+            [
+              299,
+              356
+            ],
+            [
+              34,
+              76
+            ],
+            [
+              244,
+              275
+            ],
+            [
+              1172,
+              1315
+            ],
+            [
+              1373,
+              1450
+            ]
+          ],
+          "story": "mc160.test.22"
+        },
+        "93": {
+          "alternatives": [
+            [
+              1,
+              "The bear was not surprised and did not seem at all interested in",
+              1.0,
+              [
+                [
+                  "constraint",
+                  0,
+                  5
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              0,
+              5
+            ]
+          ],
+          "question_sha256": "715c0c17af24936683d5ace629ebbe219be6d545d68fe4a01e492e2017e1b5da",
+          "revision": 1,
+          "roots": [
+            "passage.e8692eed2fc5c837326ae742f2e2cfac2abc009700c388bf3f44f50671dc40f6"
+          ],
+          "spans": [
+            [
+              455,
+              540
+            ],
+            [
+              0,
+              45
+            ],
+            [
+              47,
+              111
+            ],
+            [
+              113,
+              197
+            ],
+            [
+              362,
+              401
+            ],
+            [
+              685,
+              755
+            ],
+            [
+              757,
+              907
+            ]
+          ],
+          "story": "mc160.test.23"
+        },
+        "98": {
+          "alternatives": [
+            [
+              1,
+              "He did not know which instrument",
+              1.0,
+              [
+                [
+                  "constraint",
+                  8,
+                  10
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              8,
+              10
+            ]
+          ],
+          "question_sha256": "9715bd78333838f9e131e7b74b159de9267ebd0a71c19598c9809c82a79ee880",
+          "revision": 1,
+          "roots": [
+            "passage.6ac8da3322f37f3ee3de97e72c6997344fe7e69b25447be0c51c1e370fa16671"
+          ],
+          "spans": [
+            [
+              106,
+              146
+            ],
+            [
+              251,
+              306
+            ]
+          ],
+          "story": "mc160.test.24"
+        }
+      }
+    },
+    "evaluation/ordinary_a6.txt": {
+      "changed": {},
+      "counts": {
+        "additional_estimates": 3,
+        "additional_exact": 0,
+        "all": 64,
+        "answered": 0,
+        "candidates": 3,
+        "contains_gold": 0,
+        "determinate": 62,
+        "direct_exact": 0,
+        "exact": 0
+      },
+      "source": {
+        "binary_cuts": 1719,
+        "equations": 0,
+        "event_sites": 0,
+        "learning_events": 0,
+        "observations": 64,
+        "outcome_candidates": 0,
+        "path_equations": 0,
+        "repeated_cues": 50,
+        "replayed_sources": 16,
+        "stories": 16,
+        "stories_with_equations": 0,
+        "stories_with_sites": 0,
+        "trials": 0
+      },
+      "traces": {
+        "14": {
+          "alternatives": [
+            [
+              1,
+              "That night Pip slept in",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "d4119e977ca7d6626e48968cb5706da5b9991b3fe7bb59e615ca9c92077881ea",
+          "revision": 1,
+          "roots": [
+            "passage.3bc9e2ffe643b97f95e50fa1989c84fc97dabcad896098f962b9a6e846c5aeb9"
+          ],
+          "spans": [
+            [
+              119,
+              155
+            ],
+            [
+              0,
+              41
+            ]
+          ],
+          "story": "A Bed for Pip"
+        },
+        "44": {
+          "alternatives": [
+            [
+              1,
+              "came up on Friday",
+              1.0,
+              [
+                [
+                  "constraint",
+                  3,
+                  5
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              3,
+              5
+            ]
+          ],
+          "question_sha256": "03258e85d8322f4bc0d10c32eb0502a2add06f406ab1afb08cdcff485775ad50",
+          "revision": 1,
+          "roots": [
+            "passage.fd37ede6b8444addd2f6a0861d020940ac950103bec3af58d1dbdf8384dfd0c7"
+          ],
+          "spans": [
+            [
+              146,
+              173
+            ],
+            [
+              0,
+              54
+            ]
+          ],
+          "story": "Two Pots"
+        },
+        "46": {
+          "alternatives": [
+            [
+              1,
+              "came up on Friday",
+              1.0,
+              [
+                [
+                  "constraint",
+                  7,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "question_sha256": "3f6deea28e15284627c110283f173a997e98f2a31e51d0ea34fccf9fc49ca653",
+          "revision": 1,
+          "roots": [
+            "passage.fd37ede6b8444addd2f6a0861d020940ac950103bec3af58d1dbdf8384dfd0c7"
+          ],
+          "spans": [
+            [
+              146,
+              173
+            ],
+            [
+              0,
+              54
+            ]
+          ],
+          "story": "Two Pots"
+        }
+      }
+    },
+    "evaluation/prose_holdout_v1.json": {
+      "changed": {},
+      "counts": {
+        "additional_estimates": 19,
+        "additional_exact": 0,
+        "all": 200,
+        "answered": 0,
+        "candidates": 19,
+        "contains_gold": 0,
+        "determinate": 160,
+        "direct_exact": 0,
+        "exact": 0
+      },
+      "source": {
+        "binary_cuts": 11435,
+        "equations": 0,
+        "event_sites": 140,
+        "learning_events": 0,
+        "observations": 349,
+        "outcome_candidates": 0,
+        "path_equations": 0,
+        "repeated_cues": 306,
+        "replayed_sources": 40,
+        "stories": 40,
+        "stories_with_equations": 0,
+        "stories_with_sites": 3,
+        "trials": 0
+      },
+      "traces": {
+        "10": {
+          "alternatives": [
+            [
+              1,
+              "Ana planted tomato seedlings in her community garden",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "question_sha256": "a0277cf5a5811010f401056ea17b1c83b0284e4771004ba020e32d38776edbc1",
+          "revision": 1,
+          "roots": [
+            "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459"
+          ],
+          "spans": [
+            [
+              0,
+              61
+            ],
+            [
+              104,
+              129
+            ]
+          ],
+          "story": "H03"
+        },
+        "117": {
+          "alternatives": [
+            [
+              1,
+              "Kenji wedged his clay too quickly and trapped air bubbles that later exploded",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "question_sha256": "427e3c13e8dd48f185d59b00904ce7b472b9b495738200666a6799a8164172b2",
+          "revision": 1,
+          "roots": [
+            "passage.15b8884af0c5c5c6c45d1ea5811d6c70d6210d6389a688fc93f9d24cf76558e9"
+          ],
+          "spans": [
+            [
+              18,
+              107
+            ],
+            [
+              337,
+              376
+            ]
+          ],
+          "story": "H24"
+        },
+        "12": {
+          "alternatives": [
+            [
+              1,
+              "During a dry week",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "0be0b627b46094d8381873357cc51e278c8d20a408932536b38b5162a008658a",
+          "revision": 1,
+          "roots": [
+            "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459"
+          ],
+          "spans": [
+            [
+              104,
+              129
+            ],
+            [
+              0,
+              61
+            ]
+          ],
+          "story": "H03"
+        },
+        "141": {
+          "alternatives": [
+            [
+              1,
+              "They followed a ranger's alternate path down toward",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "c345044adf1b7ef506458f34952049abc64993a0f5c0695fc222c69db366857f",
+          "revision": 1,
+          "roots": [
+            "passage.56c8eaac52571438efcec39799e598871814c1b24d63218be2b4bae035208bcd"
+          ],
+          "spans": [
+            [
+              103,
+              164
+            ],
+            [
+              166,
+              209
+            ],
+            [
+              245,
+              279
+            ],
+            [
+              366,
+              467
+            ]
+          ],
+          "story": "H29"
+        },
+        "147": {
+          "alternatives": [
+            [
+              1,
+              "who always sat near",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "question_sha256": "1d7a9be20192a403b5c4032b1066247baf8b7c4afcb8db3a9ed861b7e2a61254",
+          "revision": 1,
+          "roots": [
+            "passage.0809e47d674ba504ef67d26be23551cbb308317287cb635ab5abf015c5cb28a8"
+          ],
+          "spans": [
+            [
+              195,
+              229
+            ],
+            [
+              14,
+              91
+            ],
+            [
+              93,
+              134
+            ],
+            [
+              136,
+              179
+            ],
+            [
+              279,
+              353
+            ],
+            [
+              355,
+              397
+            ],
+            [
+              399,
+              478
+            ]
+          ],
+          "story": "H30"
+        },
+        "151": {
+          "alternatives": [
+            [
+              1,
+              "Father taught his daughter Grace to swim at the community pool after she failed the beginner test",
+              1.0,
+              [
+                [
+                  "constraint",
+                  11,
+                  13
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              11,
+              13
+            ]
+          ],
+          "question_sha256": "a5f638e3bd3b34bd0ddf16f2345905d2a71587f92ac79c4070723c1a3283ad67",
+          "revision": 1,
+          "roots": [
+            "passage.25fcf599c7c3aaa338ae4908412ad60bfacf6e911f935cfe3fb83958f07c950c"
+          ],
+          "spans": [
+            [
+              0,
+              107
+            ],
+            [
+              145,
+              185
+            ]
+          ],
+          "story": "H31"
+        },
+        "166": {
+          "alternatives": [
+            [
+              1,
+              "Ben practiced his lines while she fitted",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  7
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              7
+            ]
+          ],
+          "question_sha256": "ebacf0dbb700d08d122c7cb6e51298e0284b4e909d0f2c29909d85ea3028b11e",
+          "revision": 1,
+          "roots": [
+            "passage.f86ed9c84bed36ebe8c1544ecc3657e9e6018d41a8c7b99d5e63b58081197457"
+          ],
+          "spans": [
+            [
+              200,
+              249
+            ],
+            [
+              0,
+              19
+            ],
+            [
+              112,
+              198
+            ],
+            [
+              251,
+              289
+            ],
+            [
+              366,
+              449
+            ]
+          ],
+          "story": "H34"
+        },
+        "2": {
+          "alternatives": [
+            [
+              1,
+              "she turned it off and called",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "question_sha256": "a0e00cd2dca3dd28ee237302cb67b1e972f53908e5de2114df92833d2fc2cb16",
+          "revision": 1,
+          "roots": [
+            "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5"
+          ],
+          "spans": [
+            [
+              211,
+              253
+            ],
+            [
+              0,
+              103
+            ],
+            [
+              130,
+              145
+            ],
+            [
+              147,
+              180
+            ],
+            [
+              182,
+              209
+            ],
+            [
+              255,
+              294
+            ],
+            [
+              303,
+              339
+            ],
+            [
+              341,
+              398
+            ],
+            [
+              471,
+              543
+            ]
+          ],
+          "story": "H01"
+        },
+        "21": {
+          "alternatives": [
+            [
+              1,
+              "doors were closing",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "82ed91a1fadac1adafc457171d6dff97f62874316216d520d77e2ada1d1dd5f8",
+          "revision": 1,
+          "roots": [
+            "passage.74573e70e63994bd23ae1ac88f2c084d001ff645a42d1a5fc0d5bd052bb702a0"
+          ],
+          "spans": [
+            [
+              142,
+              170
+            ],
+            [
+              0,
+              56
+            ]
+          ],
+          "story": "H05"
+        },
+        "22": {
+          "alternatives": [
+            [
+              1,
+              "doors were closing",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "question_sha256": "2a3459e5519642c7f0e2a2d885384b3505094bf1987af8d1be9affe9a5999a41",
+          "revision": 1,
+          "roots": [
+            "passage.74573e70e63994bd23ae1ac88f2c084d001ff645a42d1a5fc0d5bd052bb702a0"
+          ],
+          "spans": [
+            [
+              142,
+              170
+            ],
+            [
+              0,
+              56
+            ]
+          ],
+          "story": "H05"
+        },
+        "23": {
+          "alternatives": [
+            [
+              1,
+              "doors were closing",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "question_sha256": "da04a8d0d77cae822f40b93e0e2844a7fdd5192690df49665c6acb37e2d83f5c",
+          "revision": 1,
+          "roots": [
+            "passage.74573e70e63994bd23ae1ac88f2c084d001ff645a42d1a5fc0d5bd052bb702a0"
+          ],
+          "spans": [
+            [
+              142,
+              170
+            ],
+            [
+              0,
+              56
+            ]
+          ],
+          "story": "H05"
+        },
+        "29": {
+          "alternatives": [
+            [
+              1,
+              "started a quilt from scraps of her old dresses",
+              1.0,
+              [
+                [
+                  "constraint",
+                  3,
+                  5
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              3,
+              5
+            ]
+          ],
+          "question_sha256": "b003ce68811f8458ff4db6ac8f97355943ca08560df1c296c342494dc69d31e5",
+          "revision": 1,
+          "roots": [
+            "passage.dc1cc9d3f745bbcf14aed6e8c395c797e10c2451e816cfa6a139f4bb098bc9a6"
+          ],
+          "spans": [
+            [
+              0,
+              66
+            ],
+            [
+              447,
+              511
+            ]
+          ],
+          "story": "H06"
+        },
+        "34": {
+          "alternatives": [
+            [
+              1,
+              "jammed the morning Priya had to submit fifty-two grant copies before noon",
+              1.0,
+              [
+                [
+                  "constraint",
+                  3,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              3,
+              6
+            ]
+          ],
+          "question_sha256": "5b7fc519cb3e30c7057c93c8d62d6b18f8d32823a7b680797da0540c78df7c23",
+          "revision": 1,
+          "roots": [
+            "passage.044dc9cd59a206cfbece1375fe6949087cc59b5c872cb169b0dc33f06a7bca30"
+          ],
+          "spans": [
+            [
+              0,
+              92
+            ],
+            [
+              422,
+              526
+            ]
+          ],
+          "story": "H07"
+        },
+        "47": {
+          "alternatives": [
+            [
+              1,
+              "and Chloe apologized for raising her voice",
+              1.0,
+              [
+                [
+                  "constraint",
+                  4,
+                  6
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              4,
+              6
+            ]
+          ],
+          "question_sha256": "cf9975b66a604c25fff74c83ddf0007727835983d3a1f57c816b5bcb48e1d83f",
+          "revision": 1,
+          "roots": [
+            "passage.0ecfdcffed84a272065686edd5a005dc45d3166d1bb4897a5220ad59093e7dc1"
+          ],
+          "spans": [
+            [
+              399,
+              454
+            ],
+            [
+              266,
+              350
+            ]
+          ],
+          "story": "H10"
+        },
+        "51": {
+          "alternatives": [
+            [
+              1,
+              "She offered to deliver a large jar to his bakery",
+              1.0,
+              [
+                [
+                  "constraint",
+                  9,
+                  11
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              9,
+              11
+            ]
+          ],
+          "question_sha256": "750b1184f2bcedd073a595742f30b52a9426a85b2ac7a298dd239987aa609c06",
+          "revision": 1,
+          "roots": [
+            "passage.4cc86c6f721fdebee0bb91377d3ecab99601425ebb40a34b7ec9238b013924e2"
+          ],
+          "spans": [
+            [
+              190,
+              249
+            ],
+            [
+              328,
+              397
+            ]
+          ],
+          "story": "H11"
+        },
+        "57": {
+          "alternatives": [
+            [
+              1,
+              "Their first test melted the cheese but burned",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              8
+            ]
+          ],
+          "question_sha256": "3ee3490405f1c7cf4255430c3716274d37aeff16142a0d0c80406a3fcaad4ea5",
+          "revision": 1,
+          "roots": [
+            "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50"
+          ],
+          "spans": [
+            [
+              109,
+              164
+            ],
+            [
+              0,
+              20
+            ],
+            [
+              166,
+              225
+            ],
+            [
+              253,
+              341
+            ],
+            [
+              403,
+              450
+            ],
+            [
+              452,
+              521
+            ]
+          ],
+          "story": "H12"
+        },
+        "78": {
+          "alternatives": [
+            [
+              1,
+              "but the label was smudged by rain on the walk to",
+              1.0,
+              [
+                [
+                  "constraint",
+                  6,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              6,
+              9
+            ]
+          ],
+          "question_sha256": "edcb7847c5477359a5bd781e58542b037e5a0ad175d477702306997010cf997c",
+          "revision": 1,
+          "roots": [
+            "passage.57d4449ff9b19219b884da1394e359caab4c96fe4b8c34837878effa0f664c90"
+          ],
+          "spans": [
+            [
+              112,
+              176
+            ],
+            [
+              201,
+              276
+            ],
+            [
+              278,
+              330
+            ],
+            [
+              332,
+              381
+            ]
+          ],
+          "story": "H16"
+        },
+        "9": {
+          "alternatives": [
+            [
+              1,
+              "but the book was due before he had finished",
+              1.0,
+              [
+                [
+                  "constraint",
+                  7,
+                  9
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              7,
+              9
+            ]
+          ],
+          "question_sha256": "2dfa85986aef30be390ff703a4d736e3bca92f1cc78c2716571a06dd22793349",
+          "revision": 1,
+          "roots": [
+            "passage.18d3ee85f86fdd208e5320d17c8a776b1e85f9b3bc3259a7a3ba8a15b0634dbd"
+          ],
+          "spans": [
+            [
+              68,
+              122
+            ],
+            [
+              0,
+              66
+            ],
+            [
+              272,
+              350
+            ]
+          ],
+          "story": "H02"
+        },
+        "93": {
+          "alternatives": [
+            [
+              1,
+              "Their son Caleb took the heavy atlas and a box of board games back",
+              1.0,
+              [
+                [
+                  "constraint",
+                  5,
+                  8
+                ]
+              ]
+            ]
+          ],
+          "answer": null,
+          "events": false,
+          "gaps": [
+            [
+              "constraint",
+              5,
+              8
+            ]
+          ],
+          "question_sha256": "7229c978c5dbae2ad4dd271ec024e1b74df17b8223acc41f8b7211129912e571",
+          "revision": 1,
+          "roots": [
+            "passage.25524ed87b06e739f089f5c7fb7bf700bfc710c868fd373da409a0ef53411386"
+          ],
+          "spans": [
+            [
+              119,
+              202
+            ],
+            [
+              0,
+              74
+            ],
+            [
+              204,
+              294
+            ]
+          ],
+          "story": "H19"
+        }
+      }
+    }
+  }
+}

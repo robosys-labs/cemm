@@ -1336,7 +1336,7 @@
       "source": {
         "aligned": 0,
         "event_sites": 0,
-        "pending": 967,
+        "pending": 872,
         "stories": 60,
         "units": 967
       },
@@ -2108,7 +2108,7 @@
       "source": {
         "aligned": 0,
         "event_sites": 0,
-        "pending": 230,
+        "pending": 227,
         "stories": 40,
         "units": 230
       },
