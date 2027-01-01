@@ -124,3 +124,36 @@ class Change(unittest.TestCase):
         self.assertFalse(r.next_states(D['another']))
         self.assertFalse(learn('before','before').state_changes())
         self.assertFalse(learn('before','filler').state_changes())
+
+    def test_measured_sensor_can_be_queried(self):
+        for observation,expected in (('effect','next'),('stay','prior')):
+            r = learn('before','act',observation)
+            p = r.ask(text('second','sensor'))
+            self.assertEqual(p.estimate,D[expected])
+            self.assertIsNone(p.best)
+            self.assertTrue(p.validation.open_dependencies)
+            self.assertEqual(validate(r.snapshot(),p.request,p.solution,p.binding),p.validation)
+
+    def test_result_absent_from_action_requires_a_later_test(self):
+        r = learn('before','act','unexpected')
+        proposal, = r.transition_forecasts(D['independent'])
+        self.assertIn(D['novel'],dict(proposal.outputs).values())
+        self.assertFalse(proposal.rows)
+        self.assertIsNone(proposal.prediction)
+        r.ingest(text('independent','novel_report'),root='two',family='g')
+        trial = r.transition_events()[-1]
+        self.assertEqual(trial.forecast.prior,proposal.prior)
+        self.assertEqual(trial.preference,'write')
+        p = r.ask(text('further','future'))
+        self.assertEqual(p.estimate,D['novel'])
+        self.assertIsNone(p.best)
+        self.assertTrue({'r','two'} <= p.observation_roots)
+        self.assertEqual(Reader.replay(r.journal()).ask(text('further','future')).estimate,p.estimate)
+        r.retract('r')
+        self.assertNotEqual(r.ask(text('further','future')).estimate,p.estimate)
+        self.assertEqual(r.transition_events()[0].preference,'unrelated')
+
+    def test_cut_preserves_only_the_conditional_report(self):
+        r = learn('interrupted')
+        self.assertTrue(r.state_changes())
+        self.assertFalse(r.transition_events())

@@ -26,5 +26,13 @@
   "extra": "k1 d0 g1.",
   "wording": "The parcel rested inside the locker. Dana moved the parcel to storage. Storage now held the parcel.",
   "probe": "The ledger rested inside the drawer. Eli moved the ledger to reception. The ledger rested inside the what?",
-  "predicted": "reception"
+  "predicted": "reception",
+  "sensor": "t0 q0 k2?",
+  "independent": "k2 p0 old1. k2 g0 j0 new2.",
+  "novel_report": "v8 q0 k2.",
+  "further": "k3 p0 old1. k3 g0 j0 new3.",
+  "future": "k3 p0 t0?",
+  "interrupted": "k1 p0 old1, k4 x8 y9. k7 t1 j3, k1 f0 p0 v8.",
+  "caseA": "k1 p0 old1. k1 g0 j0 new1. new1 q0 k1.",
+  "caseB": "k1 p0 old1. k1 g0 j0 new1. old1 q0 k1."
 }
