@@ -1,0 +1,1541 @@
+{
+  "baseline": {
+    "frozen": [
+      {
+        "answer": null,
+        "estimate": null,
+        "missing": [
+          [
+            "r0"
+          ]
+        ],
+        "ranked": [],
+        "revision": 3,
+        "roots": []
+      },
+      {
+        "answer": null,
+        "estimate": null,
+        "missing": [
+          [
+            "unresolved"
+          ],
+          [
+            "alignment"
+          ]
+        ],
+        "ranked": [],
+        "revision": 3,
+        "roots": []
+      }
+    ],
+    "left_only": [
+      {
+        "answer": null,
+        "estimate": "Sam",
+        "missing": [
+          [
+            "identity"
+          ]
+        ],
+        "ranked": [
+          [
+            1,
+            "Sam",
+            0.9047619047619048,
+            [
+              [
+                "identity"
+              ]
+            ]
+          ],
+          [
+            2,
+            "Tola",
+            0.047619047619047616,
+            [
+              [
+                "identity"
+              ]
+            ]
+          ],
+          [
+            3,
+            null,
+            0.047619047619047616,
+            [
+              [
+                "identity"
+              ],
+              [
+                "prior"
+              ]
+            ]
+          ]
+        ],
+        "revision": 2,
+        "roots": [
+          "0"
+        ]
+      },
+      {
+        "answer": null,
+        "estimate": null,
+        "missing": [
+          [
+            "unresolved"
+          ],
+          [
+            "alignment"
+          ]
+        ],
+        "ranked": [],
+        "revision": 2,
+        "roots": []
+      }
+    ],
+    "old_documents": [
+      {
+        "answer": null,
+        "estimate": "Sam",
+        "missing": [
+          [
+            "identity"
+          ]
+        ],
+        "ranked": [
+          [
+            1,
+            "Sam",
+            0.9047619047619048,
+            [
+              [
+                "identity"
+              ]
+            ]
+          ],
+          [
+            2,
+            "Tola",
+            0.047619047619047616,
+            [
+              [
+                "identity"
+              ]
+            ]
+          ],
+          [
+            3,
+            null,
+            0.047619047619047616,
+            [
+              [
+                "identity"
+              ],
+              [
+                "prior"
+              ]
+            ]
+          ]
+        ],
+        "revision": 3,
+        "roots": [
+          "0"
+        ]
+      },
+      {
+        "answer": null,
+        "estimate": null,
+        "missing": [
+          [
+            "unresolved"
+          ],
+          [
+            "alignment"
+          ]
+        ],
+        "ranked": [],
+        "revision": 3,
+        "roots": []
+      }
+    ],
+    "remove_embedding": [
+      {
+        "answer": null,
+        "estimate": "Sam",
+        "missing": [
+          [
+            "identity"
+          ]
+        ],
+        "ranked": [
+          [
+            1,
+            "Sam",
+            0.9047619047619048,
+            [
+              [
+                "identity"
+              ]
+            ]
+          ],
+          [
+            2,
+            "Tola",
+            0.047619047619047616,
+            [
+              [
+                "identity"
+              ]
+            ]
+          ],
+          [
+            3,
+            null,
+            0.047619047619047616,
+            [
+              [
+                "identity"
+              ],
+              [
+                "prior"
+              ]
+            ]
+          ]
+        ],
+        "revision": 3,
+        "roots": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "answer": "Kofi",
+        "estimate": "Kofi",
+        "missing": [],
+        "ranked": [
+          [
+            1,
+            "Kofi",
+            0.9333333333333333,
+            []
+          ],
+          [
+            2,
+            "Sam",
+            0.03333333333333333,
+            []
+          ],
+          [
+            3,
+            "Tola",
+            0.03333333333333333,
+            []
+          ]
+        ],
+        "revision": 3,
+        "roots": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "remove_outcome": [
+      {
+        "answer": "Sam",
+        "estimate": "Sam",
+        "missing": [],
+        "ranked": [
+          [
+            1,
+            "Sam",
+            0.9047619047619048,
+            []
+          ],
+          [
+            2,
+            "Tola",
+            0.09523809523809523,
+            []
+          ]
+        ],
+        "revision": 3,
+        "roots": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "answer": null,
+        "estimate": "Kofi",
+        "missing": [
+          [
+            "interference"
+          ]
+        ],
+        "ranked": [
+          [
+            1,
+            "Kofi",
+            1.0,
+            [
+              [
+                "interference"
+              ]
+            ]
+          ]
+        ],
+        "revision": 3,
+        "roots": [
+          "1"
+        ]
+      }
+    ],
+    "remove_reference": [
+      {
+        "answer": null,
+        "estimate": "Sam",
+        "missing": [
+          [
+            "identity"
+          ]
+        ],
+        "ranked": [
+          [
+            1,
+            "Sam",
+            0.9047619047619048,
+            [
+              [
+                "identity"
+              ]
+            ]
+          ],
+          [
+            2,
+            "Tola",
+            0.047619047619047616,
+            [
+              [
+                "identity"
+              ]
+            ]
+          ],
+          [
+            3,
+            null,
+            0.047619047619047616,
+            [
+              [
+                "identity"
+              ],
+              [
+                "prior"
+              ]
+            ]
+          ]
+        ],
+        "revision": 3,
+        "roots": [
+          "0"
+        ]
+      },
+      {
+        "answer": null,
+        "estimate": "Kofi",
+        "missing": [
+          [
+            "interference"
+          ]
+        ],
+        "ranked": [
+          [
+            1,
+            "Kofi",
+            1.0,
+            [
+              [
+                "interference"
+              ]
+            ]
+          ]
+        ],
+        "revision": 3,
+        "roots": [
+          "1"
+        ]
+      }
+    ],
+    "right_only": [
+      {
+        "answer": null,
+        "estimate": null,
+        "missing": [
+          [
+            "r0"
+          ]
+        ],
+        "ranked": [],
+        "revision": 2,
+        "roots": []
+      },
+      {
+        "answer": null,
+        "estimate": "Kofi",
+        "missing": [
+          [
+            "interference"
+          ]
+        ],
+        "ranked": [
+          [
+            1,
+            "Kofi",
+            1.0,
+            [
+              [
+                "interference"
+              ]
+            ]
+          ]
+        ],
+        "revision": 2,
+        "roots": [
+          "0"
+        ]
+      }
+    ],
+    "seed": [
+      {
+        "answer": null,
+        "estimate": null,
+        "missing": [
+          [
+            "r0"
+          ]
+        ],
+        "ranked": [],
+        "revision": 1,
+        "roots": []
+      },
+      {
+        "answer": null,
+        "estimate": null,
+        "missing": [
+          [
+            "unresolved"
+          ],
+          [
+            "alignment"
+          ]
+        ],
+        "ranked": [],
+        "revision": 1,
+        "roots": []
+      }
+    ]
+  },
+  "calibrated": false,
+  "controls": {
+    "ambiguous": {
+      "answer": null,
+      "estimate": "Kofi",
+      "missing": [
+        [
+          "identity"
+        ],
+        [
+          "interference"
+        ]
+      ],
+      "ranked": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          [
+            [
+              "identity"
+            ],
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "1"
+      ]
+    },
+    "between": {
+      "answer": null,
+      "estimate": "Kofi",
+      "missing": [
+        [
+          "interference"
+        ]
+      ],
+      "ranked": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "1"
+      ]
+    },
+    "double": {
+      "answer": null,
+      "estimate": "Kofi",
+      "missing": [
+        [
+          "interference"
+        ]
+      ],
+      "ranked": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "1"
+      ]
+    },
+    "fixed": {
+      "answer": false,
+      "estimate": false,
+      "missing": [],
+      "ranked": [
+        [
+          1,
+          false,
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          true,
+          0.09523809523809523,
+          []
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "0",
+        "1"
+      ]
+    },
+    "later": {
+      "answer": "June",
+      "estimate": "June",
+      "missing": [],
+      "ranked": [
+        [
+          1,
+          "June",
+          1.0,
+          []
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "1"
+      ]
+    },
+    "other_frame": {
+      "answer": "Tola",
+      "estimate": "Tola",
+      "missing": [],
+      "ranked": [
+        [
+          1,
+          "Tola",
+          1.0,
+          []
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "0",
+        "1"
+      ]
+    },
+    "other_owner": {
+      "answer": "June",
+      "estimate": "June",
+      "missing": [],
+      "ranked": [
+        [
+          1,
+          "June",
+          0.9333333333333333,
+          []
+        ],
+        [
+          2,
+          "Ivo",
+          0.03333333333333333,
+          []
+        ],
+        [
+          3,
+          "Rae",
+          0.03333333333333333,
+          []
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "0",
+        "1"
+      ]
+    },
+    "other_target": {
+      "answer": "Kofi",
+      "estimate": "Kofi",
+      "missing": [],
+      "ranked": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          []
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "1"
+      ]
+    },
+    "overlap": {
+      "answer": null,
+      "estimate": "Kofi",
+      "missing": [
+        [
+          "identity"
+        ],
+        [
+          "interference"
+        ]
+      ],
+      "ranked": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          [
+            [
+              "identity"
+            ],
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "1"
+      ]
+    },
+    "prior": {
+      "answer": "Tola",
+      "estimate": "Tola",
+      "missing": [],
+      "ranked": [
+        [
+          1,
+          "Tola",
+          1.0,
+          []
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "0"
+      ]
+    },
+    "prior_conflict": {
+      "answer": null,
+      "estimate": "June",
+      "missing": [
+        [
+          "state"
+        ]
+      ],
+      "ranked": [
+        [
+          1,
+          "June",
+          0.9333333333333333,
+          [
+            [
+              "state"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Sam",
+          0.03333333333333333,
+          [
+            [
+              "state"
+            ]
+          ]
+        ],
+        [
+          3,
+          "Tola",
+          0.03333333333333333,
+          [
+            [
+              "state"
+            ]
+          ]
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "0",
+        "1"
+      ]
+    },
+    "reverse": {
+      "answer": "Tola",
+      "estimate": "Tola",
+      "missing": [],
+      "ranked": [
+        [
+          1,
+          "Tola",
+          0.9523809523809523,
+          []
+        ],
+        [
+          2,
+          "Sam",
+          0.047619047619047616,
+          []
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "0",
+        "1"
+      ]
+    },
+    "swap": {
+      "answer": "Rae",
+      "estimate": "Rae",
+      "missing": [],
+      "ranked": [
+        [
+          1,
+          "Rae",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Ivo",
+          0.09523809523809523,
+          []
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "0",
+        "1"
+      ]
+    },
+    "unknown_later": {
+      "answer": null,
+      "estimate": "Kofi",
+      "missing": [
+        [
+          "interference"
+        ]
+      ],
+      "ranked": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "1"
+      ]
+    },
+    "unseen": {
+      "answer": null,
+      "estimate": "Kofi",
+      "missing": [
+        [
+          "interference"
+        ]
+      ],
+      "ranked": [
+        [
+          1,
+          "Kofi",
+          1.0,
+          [
+            [
+              "interference"
+            ]
+          ]
+        ]
+      ],
+      "revision": 3,
+      "roots": [
+        "1"
+      ]
+    }
+  },
+  "corrected": {
+    "answer": "Sam",
+    "estimate": "Sam",
+    "missing": [],
+    "ranked": [
+      [
+        1,
+        "Sam",
+        0.9333333333333333,
+        []
+      ],
+      [
+        2,
+        "Kofi",
+        0.03333333333333333,
+        []
+      ],
+      [
+        3,
+        "Tola",
+        0.03333333333333333,
+        []
+      ]
+    ],
+    "revision": 4,
+    "roots": [
+      "0",
+      "corrected"
+    ]
+  },
+  "functions": {
+    "Exposure.interventions": {
+      "first": 199,
+      "last": 215,
+      "module": "cemm_lightsaber.engine",
+      "sha256": "e46dd3a3ce1b830d331c676480331cd8a87b570745d65672447d28e5399e9efe"
+    },
+    "Reading._description": {
+      "first": 92,
+      "last": 115,
+      "module": "cemm_lightsaber.facade",
+      "sha256": "64cf53cff41646705247a89dbd9c26011f01e5386588c068492b600ad78c5a02"
+    },
+    "Reading._evaluate": {
+      "first": 136,
+      "last": 191,
+      "module": "cemm_lightsaber.facade",
+      "sha256": "e679ecd8890ab61e22657d982e0bbeceeee0c82a945bb524e1ccc5255b9e020a"
+    },
+    "_decompose": {
+      "first": 99,
+      "last": 113,
+      "module": "cemm_lightsaber.engine",
+      "sha256": "5297cbbe1e9cddb85381a7e5f4d5bcbdf69ac4303fa287ead7231e1eba4c2823"
+    },
+    "_parallel": {
+      "first": 246,
+      "last": 296,
+      "module": "cemm_lightsaber.learning",
+      "sha256": "a7c9847921fbb2326b0db6b647592b7e3c880aa378d8c44905f770bdf8b869a9"
+    },
+    "_references": {
+      "first": 84,
+      "last": 96,
+      "module": "cemm_lightsaber.engine",
+      "sha256": "9ddb6bc1d0de30c5244eede78df6bc06f46938b489d68a18dff18243f62aae97"
+    },
+    "instantiate": {
+      "first": 327,
+      "last": 390,
+      "module": "cemm_lightsaber.engine",
+      "sha256": "6aed0e746ae1d4dc32f24bd4a61221e362d6180bf85acc42a7502820fb3789f6"
+    },
+    "read": {
+      "first": 233,
+      "last": 325,
+      "module": "cemm_lightsaber.engine",
+      "sha256": "eef7733aa232df4a34fdd6e39a1ec9ec84e92c24068f525850247c3e3c1cd016"
+    },
+    "references": {
+      "first": 47,
+      "last": 55,
+      "module": "cemm_lightsaber.memory",
+      "sha256": "9a883c67b3ed5358435c536d5e3e7397d9b095e0f4205e6dce439f339b38f882"
+    },
+    "validate": {
+      "first": 99,
+      "last": 122,
+      "module": "cemm_lightsaber.validation",
+      "sha256": "baa978b3c6a7647cf71defdaa6b1d9ded3069d6e80f9649204906c7e61b7cf81"
+    }
+  },
+  "learned": [
+    {
+      "answer": "Sam",
+      "estimate": "Sam",
+      "event": {
+        "address": {
+          "document": "overlay",
+          "end": 93,
+          "path": [
+            "2"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 67,
+          "unit": 0
+        },
+        "arguments": [
+          "Tola",
+          "Sam"
+        ],
+        "before": [
+          "Tola"
+        ],
+        "pattern": [
+          1,
+          "passed",
+          0,
+          "over",
+          "to",
+          1
+        ],
+        "positions": [
+          1
+        ],
+        "relation": "r0",
+        "targets": [
+          "the fruit"
+        ]
+      },
+      "facts": [
+        [
+          {
+            "document": "overlay",
+            "end": 44,
+            "path": [
+              "0",
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "r2",
+          "the fruit",
+          "Sam"
+        ],
+        [
+          {
+            "document": "overlay",
+            "end": 44,
+            "path": [
+              "0",
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 12,
+            "unit": 0
+          },
+          "r0",
+          "the fruit",
+          "Tola"
+        ],
+        [
+          {
+            "document": "overlay",
+            "end": 65,
+            "path": [
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 46,
+            "unit": 0
+          },
+          "r1",
+          "the fruit",
+          "Kofi"
+        ]
+      ],
+      "key": "the fruit",
+      "links": [
+        {
+          "address": {
+            "document": "overlay",
+            "end": 48,
+            "path": [
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 46,
+            "unit": 0
+          },
+          "antecedent": {
+            "document": "overlay",
+            "end": 21,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 12,
+            "unit": 0
+          },
+          "candidates": [
+            "the fruit"
+          ],
+          "surface": "It"
+        },
+        {
+          "address": {
+            "document": "overlay",
+            "end": 81,
+            "path": [
+              "2"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 79,
+            "unit": 0
+          },
+          "antecedent": {
+            "document": "overlay",
+            "end": 21,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 12,
+            "unit": 0
+          },
+          "candidates": [
+            "the fruit"
+          ],
+          "surface": "it"
+        }
+      ],
+      "missing": [],
+      "programs": [
+        {
+          "output": "Tola",
+          "program": {
+            "read": false,
+            "source": 0,
+            "target": 0
+          },
+          "weight": 0.047619047619047616
+        },
+        {
+          "output": "Sam",
+          "program": {
+            "read": false,
+            "source": 1,
+            "target": 0
+          },
+          "weight": 0.9047619047619048
+        },
+        {
+          "output": "Tola",
+          "program": {
+            "read": true,
+            "source": 0,
+            "target": 0
+          },
+          "weight": 0.047619047619047616
+        }
+      ],
+      "ranked": [
+        [
+          1,
+          "Sam",
+          0.9047619047619048,
+          []
+        ],
+        [
+          2,
+          "Tola",
+          0.09523809523809523,
+          []
+        ]
+      ],
+      "relation": [
+        "r0"
+      ],
+      "revision": 3,
+      "roots": [
+        "0",
+        "1"
+      ],
+      "text": "Sam noticed the fruit that Tola was carrying. It belonged to Kofi. Tola passed it over to Sam.\nWho carried the fruit?",
+      "witnesses": [
+        {
+          "address": {
+            "document": "0",
+            "end": 183,
+            "path": [
+              "5"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 160,
+            "unit": 0
+          },
+          "inputs": [
+            [
+              "('0', 'field', ('5',))",
+              "('0', 'prediction', 0)"
+            ]
+          ],
+          "kind": "contrast",
+          "path": [
+            "r0"
+          ],
+          "roots": [
+            "0"
+          ]
+        },
+        {
+          "address": {
+            "document": "0",
+            "end": 46,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "inputs": [
+            [
+              "('0', 'embedding', (('0',), ('1',), ((0, 'that', 1, 'was', 'carrying'), 'r0')))"
+            ]
+          ],
+          "kind": "embedding",
+          "path": [
+            "r0"
+          ],
+          "roots": [
+            "0"
+          ]
+        },
+        {
+          "address": {
+            "document": "0",
+            "end": 121,
+            "path": [
+              "3"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 102,
+            "unit": 0
+          },
+          "inputs": [
+            [
+              "('0', 'substitution', ('3',))"
+            ]
+          ],
+          "kind": "substitution",
+          "path": [
+            "r1"
+          ],
+          "roots": [
+            "0"
+          ]
+        },
+        {
+          "address": {
+            "document": "1",
+            "end": 68,
+            "path": [
+              "2"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 49,
+            "unit": 0
+          },
+          "inputs": [
+            [
+              "('1', 'substitution', ('2',))"
+            ]
+          ],
+          "kind": "substitution",
+          "path": [
+            "r1"
+          ],
+          "roots": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "answer": "Kofi",
+      "estimate": "Kofi",
+      "event": {
+        "address": {
+          "document": "overlay",
+          "end": 42,
+          "path": [
+            "1"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 21,
+          "unit": 0
+        },
+        "arguments": [
+          "Tola",
+          "Sam"
+        ],
+        "before": [
+          "Kofi"
+        ],
+        "pattern": [
+          1,
+          "handed",
+          0,
+          "to",
+          1
+        ],
+        "positions": [
+          1
+        ],
+        "relation": "r1",
+        "targets": [
+          "the fruit"
+        ]
+      },
+      "facts": [
+        [
+          {
+            "document": "overlay",
+            "end": 19,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "r1",
+          "the fruit",
+          "Kofi"
+        ]
+      ],
+      "key": "the fruit",
+      "links": [
+        {
+          "address": {
+            "document": "overlay",
+            "end": 35,
+            "path": [
+              "1"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 33,
+            "unit": 0
+          },
+          "antecedent": {
+            "document": "overlay",
+            "end": 19,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 10,
+            "unit": 0
+          },
+          "candidates": [
+            "the fruit"
+          ],
+          "surface": "it"
+        }
+      ],
+      "missing": [],
+      "programs": [
+        {
+          "output": "Tola",
+          "program": {
+            "read": false,
+            "source": 0,
+            "target": 0
+          },
+          "weight": 0.03333333333333333
+        },
+        {
+          "output": "Sam",
+          "program": {
+            "read": false,
+            "source": 1,
+            "target": 0
+          },
+          "weight": 0.03333333333333333
+        },
+        {
+          "output": "Kofi",
+          "program": {
+            "read": true,
+            "source": 0,
+            "target": 0
+          },
+          "weight": 0.9333333333333333
+        }
+      ],
+      "ranked": [
+        [
+          1,
+          "Kofi",
+          0.9333333333333333,
+          []
+        ],
+        [
+          2,
+          "Sam",
+          0.03333333333333333,
+          []
+        ],
+        [
+          3,
+          "Tola",
+          0.03333333333333333,
+          []
+        ]
+      ],
+      "relation": [
+        "r1"
+      ],
+      "revision": 3,
+      "roots": [
+        "0",
+        "1"
+      ],
+      "text": "Kofi owns the fruit. Tola handed it to Sam.\nWho owns the fruit?",
+      "witnesses": [
+        {
+          "address": {
+            "document": "1",
+            "end": 171,
+            "path": [
+              "6"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 145,
+            "unit": 0
+          },
+          "inputs": [
+            [
+              "('1', 'field', ('6',))",
+              "('1', 'prediction', 0)"
+            ]
+          ],
+          "kind": "contrast",
+          "path": [
+            "r1"
+          ],
+          "roots": [
+            "1"
+          ]
+        },
+        {
+          "address": {
+            "document": "1",
+            "end": 19,
+            "path": [
+              "0"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 0,
+            "unit": 0
+          },
+          "inputs": [
+            [
+              "('1', 'description', (('0',), ('1',), ((1, 'owns', 0), 'r1')))"
+            ]
+          ],
+          "kind": "description",
+          "path": [
+            "r1"
+          ],
+          "roots": [
+            "1"
+          ]
+        },
+        {
+          "address": {
+            "document": "0",
+            "end": 121,
+            "path": [
+              "3"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 102,
+            "unit": 0
+          },
+          "inputs": [
+            [
+              "('0', 'substitution', ('3',))"
+            ]
+          ],
+          "kind": "substitution",
+          "path": [
+            "r1"
+          ],
+          "roots": [
+            "0"
+          ]
+        },
+        {
+          "address": {
+            "document": "1",
+            "end": 68,
+            "path": [
+              "2"
+            ],
+            "revision": 1,
+            "scope": "local",
+            "start": 49,
+            "unit": 0
+          },
+          "inputs": [
+            [
+              "('1', 'substitution', ('2',))"
+            ]
+          ],
+          "kind": "substitution",
+          "path": [
+            "r1"
+          ],
+          "roots": [
+            "1"
+          ]
+        }
+      ]
+    }
+  ],
+  "noise": 0.1,
+  "role_exchanges": 48,
+  "sha256": {
+    "additional.json": "2c3bfd37dfc3a86db2f0e9af7920662ebf9c8a91c73137fef080e1eb8783e951",
+    "discourse.json": "5e2d9dbca000693b777f5b23281facfa6b662f7e39520736698342d2f2f63c88",
+    "discourse_controls.json": "69b296b0cb265526697b67d87870a8c403cc269d125b8aa43f522b0863648422"
+  },
+  "withdrawn": [
+    {
+      "answer": null,
+      "estimate": "Sam",
+      "missing": [
+        [
+          "identity"
+        ]
+      ],
+      "ranked": [
+        [
+          1,
+          "Sam",
+          0.9047619047619048,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          2,
+          "Tola",
+          0.047619047619047616,
+          [
+            [
+              "identity"
+            ]
+          ]
+        ],
+        [
+          3,
+          null,
+          0.047619047619047616,
+          [
+            [
+              "identity"
+            ],
+            [
+              "prior"
+            ]
+          ]
+        ]
+      ],
+      "revision": 5,
+      "roots": [
+        "0"
+      ]
+    },
+    {
+      "answer": null,
+      "estimate": null,
+      "missing": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "ranked": [],
+      "revision": 5,
+      "roots": []
+    }
+  ]
+}

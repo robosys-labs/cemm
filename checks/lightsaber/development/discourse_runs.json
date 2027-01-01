@@ -1,0 +1,111 @@
+{
+  "checks": {
+    "passed": 439,
+    "seconds": 88.522,
+    "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676"
+  },
+  "tests": {
+    "passed": 283,
+    "seconds": 81.459,
+    "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819"
+  },
+  "acceptance": {
+    "passed": 58,
+    "seconds": 3.1,
+    "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2"
+  },
+  "atomic": [
+    "Ran 13 tests in 0.164s",
+    "OK"
+  ],
+  "contracts": [
+    "Ran 21 tests in 0.064s",
+    "OK",
+    "Ran 11 tests in 0.140s",
+    "OK"
+  ],
+  "discovery": [
+    "Ran 42 tests in 0.705s",
+    "OK"
+  ],
+  "arithmetic": [
+    "Joint table, correlation contrast and 128-world example verified.",
+    "Family dependence, correction, withdrawal and Beta arithmetic verified.",
+    "Constant likelihood excluded from both sum and count. Prior odds preserved."
+  ],
+  "frontier": [
+    "Ran 3 tests in 0.001s",
+    "OK"
+  ],
+  "one_two": [
+    "720 consistent token orders x 2 noise settings checked"
+  ],
+  "scoring": [
+    "Ran 3 tests in 0.001s",
+    "OK"
+  ],
+  "baseline_sha": "b4d6b6bb5e045755cc88b59c08a36113018ff809",
+  "tests_first": "9467f4743b298970adf152700542fc343f22934c",
+  "implementation": "3ece6ba74e07d6d51bb931c9114374b99627e9fd",
+  "tree": "d93c4befe45d05061af6b05090d617644bd54ff5",
+  "native_order_noise": "1440 native order/noise combinations passed",
+  "old_reader_new_documents": [
+    {
+      "revision": 3,
+      "answer": null,
+      "estimate": "Sam",
+      "missing": [
+        [
+          "identity"
+        ]
+      ],
+      "roots": [
+        "0"
+      ]
+    },
+    {
+      "revision": 3,
+      "answer": null,
+      "estimate": null,
+      "missing": [
+        [
+          "unresolved"
+        ],
+        [
+          "alignment"
+        ]
+      ],
+      "roots": []
+    }
+  ],
+  "legacy": {
+    "roles": {
+      "before_and_after_sha256": "4773835544ac1f4103aabb0ddeb0bf401f3b555e45f05add5f143516ef284eed",
+      "result": {
+        "cases": 44,
+        "triples": 123,
+        "correct": 123,
+        "recall": 1.0,
+        "misses": []
+      }
+    },
+    "funnel": {
+      "before_and_after_sha256": "e804399694f14ad538b87dd8ff1b7a6d98558fee796000aa4b6acbdf92f0f160",
+      "result": {
+        "n": 240,
+        "stages": {
+          "plan_no_execution": 166,
+          "covered_decide_hypothesis": 7,
+          "covered_decide_supported": 21,
+          "no_plan": 26,
+          "covered_decide_unresolved": 8,
+          "executed_but_audit_fails": 12
+        },
+        "em": 0.0417,
+        "f1": 0.0547
+      }
+    }
+  },
+  "pilot_sha256": "00b04f992fc61208af81427e60658cad5dd20b5f8575055016f01572131e64a9",
+  "original_episodes_sha256": "56b1c4b874fd1da538587d6ac407bcbf9ca525e1d290dbc305accaaa32bc289a"
+}

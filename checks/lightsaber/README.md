@@ -1,6 +1,6 @@
 # Lightsaber development contracts
 
-[Latest paragraph, continuation and transfer results](DEVELOPMENT.md) include the current verification commands. Earlier milestone results follow.
+[Clause, reference and event results](DISCOURSE.md) include the current verification commands. The [earlier paragraph and transfer comparison](DEVELOPMENT.md) records the original gaps.
 
 See the [native results, limits and replay instructions](RESULTS.md) and [foundation checkpoint](FOUNDATION.md).
 
