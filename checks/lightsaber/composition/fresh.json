@@ -1,0 +1,142 @@
+[
+  {
+    "id": "bakery",
+    "story": "The line outside stretched around the corner. Dawn noticed the puppy that the girl that owns the bakery was carrying.",
+    "question": "Who owns the bakery?",
+    "answer": "the girl",
+    "kind": "nested"
+  },
+  {
+    "id": "pier",
+    "story": "Everyone else had already gone aboard. Leni noticed the blue case that the porter that Felix noticed was carrying.",
+    "question": "Who carried the blue case?",
+    "answer": "the porter",
+    "kind": "nested"
+  },
+  {
+    "id": "choir",
+    "story": "The choir was ready to leave. The boy that Mia noticed carried the lantern that the caretaker owns.",
+    "question": "Who owns the lantern?",
+    "answer": "the caretaker",
+    "kind": "nested"
+  },
+  {
+    "id": "tent",
+    "story": "Rain was coming in through the roof. Bea noticed the patch that the woman that owns the tent was carrying.",
+    "question": "Who carried the patch?",
+    "answer": "the woman",
+    "kind": "nested"
+  },
+  {
+    "id": "twins",
+    "story": "Two children were playing at the gate. Max saw a basket in the arms of the taller child, whose brother was holding a kitten.",
+    "question": "Who was carrying the basket?",
+    "answer": "the taller child",
+    "kind": "reworded"
+  },
+  {
+    "id": "station",
+    "story": "At the station, Nadia noticed the parcel that Otto was carrying. Otto passed it over to Lina. Lina passed it over to Jo.",
+    "question": "Who carried the parcel?",
+    "answer": "Jo",
+    "kind": "chain"
+  },
+  {
+    "id": "camera",
+    "story": "It was a busy afternoon at the studio. Priya owns the camera. Omar handed it to Tess. Tess handed it to Hugo.",
+    "question": "Who owns the camera?",
+    "answer": "Priya",
+    "kind": "chain"
+  },
+  {
+    "id": "relay",
+    "story": "Cam carried the baton. Cam passed the baton over to Sol. Sol passed the baton over to Uma. Uma passed the baton over to Inez.",
+    "question": "Who carried the baton?",
+    "answer": "Inez",
+    "kind": "chain"
+  },
+  {
+    "id": "gallery",
+    "story": "A small crowd gathered by the door. Mae owns the drawing. Ruth handed it to Ben. Ben handed it to Cleo. Cleo handed it back to Ruth.",
+    "question": "Who owns the drawing?",
+    "answer": "Mae",
+    "kind": "chain"
+  },
+  {
+    "id": "market",
+    "story": "Finn carried the peaches. Uma carried the flowers. Finn passed the peaches over to Eli. Uma passed the flowers over to Zoya. Eli passed the peaches over to Mo.",
+    "question": "Who carried the peaches?",
+    "answer": "Mo",
+    "kind": "chain"
+  },
+  {
+    "id": "studio",
+    "story": "A storm had knocked out the lights. Emil owns the torch. Sam handed it to June, who passed it on to Alma.",
+    "question": "Whose torch was it?",
+    "answer": "Emil",
+    "kind": "reworded"
+  },
+  {
+    "id": "platform",
+    "story": "With a whistle the train pulled in. Vera noticed the bag that the guard that Noor noticed was carrying. The guard passed the bag over to Ivo. Ivo passed the bag over to Esme.",
+    "question": "Who carried the bag?",
+    "answer": "Esme",
+    "kind": "combined"
+  },
+  {
+    "id": "parade",
+    "story": "During the parade, Lou noticed the drum that the child that owns the flute was carrying. The child passed the drum over to Pat. Pat passed the drum over to Nia.",
+    "question": "Who carried the drum?",
+    "answer": "Nia",
+    "kind": "combined"
+  },
+  {
+    "id": "quay",
+    "story": "Mei passed the map that the sailor that Jules noticed was carrying over to Rae. Rae passed the map over to Gil.",
+    "question": "Who carried the map?",
+    "answer": "Gil",
+    "kind": "combined"
+  },
+  {
+    "id": "library",
+    "story": "Owen noticed the book that the girl that Mona noticed was carrying. The girl passed it over to Ana. Ana passed it over to Rui.",
+    "question": "Who carried the book?",
+    "answer": "Rui",
+    "kind": "combined"
+  },
+  {
+    "id": "steps",
+    "story": "Jules carried the box. Jules passed it over to Ola. Ola passed it over to Ren. The last bus had already left.",
+    "question": "Who had the box at the end?",
+    "answer": "Ren",
+    "kind": "reworded"
+  },
+  {
+    "id": "clinic",
+    "story": "It had been a long morning. Ali owns the watch. Bo handed it to Min. Min handed it to Cora. Later, Ali sold the watch to Max.",
+    "question": "Who owns the watch?",
+    "answer": "Max",
+    "kind": "novel_event"
+  },
+  {
+    "id": "instruments",
+    "story": "Jon owns the horn. Miro owns the violin. Edda handed it to Bo. Bo handed it to Ari.",
+    "question": "Which instrument did Ari receive?",
+    "answer": null,
+    "kind": "ambiguous"
+  },
+  {
+    "id": "workshop",
+    "story": "Leila noticed the tools that the man that owns the shed was carrying. The door was ajar.",
+    "question": "Who owns the shed that Leila noticed?",
+    "answer": null,
+    "kind": "unwitnessed"
+  },
+  {
+    "id": "garage",
+    "story": "Pia carried the toolbox. Pia passed it over to Vic. Vic passed it over to Eve. Eve put it down beside the car.",
+    "question": "Who carried the toolbox after that?",
+    "answer": null,
+    "kind": "unknown"
+  }
+]
