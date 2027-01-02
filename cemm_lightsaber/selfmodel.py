@@ -49,10 +49,10 @@ def project(owner, at, context, events):
     q = context.request
     if owner != q.owner or q.pin is not at.pin or context.revision != at.revision:
         raise ValueError("unrelated context")
-    trials = tuple((e.target_root, e.target_family, e.score) for e in events
-                   if e.block == q.block)
+    matched = tuple(e for e in events if e.block == q.block)
+    trials = tuple((e.observation_id, e.target_family, e.score) for e in matched)
     unknowns = (q.path,) if context.best is None else ()
     return SelfModel(at.revision, owner, q.path, unknowns, context.alternatives, trials,
-                     tuple(root for root, _, score in trials if score is False),
+                     tuple(e.target_root for e in matched if e.score is False),
                      (owner, q.path, tuple(b.value for b in context.solution.bindings))
                      if unknowns else ())

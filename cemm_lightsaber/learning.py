@@ -112,56 +112,74 @@ class LearningEvent:
     original_sources: frozenset
     retrospective: bool
     indirect: tuple = ()
+    observation_id: str = ''
 
 
 def _distribution(solution):
     return tuple(solution.component_of('program').joint.items())
 
 
-def attribute(snapshot, target, block, excluded_sources=()):
-    """Re-evaluate a prequential trial using only earlier, eligible families."""
-    excluded_sources = frozenset(excluded_sources)
+def _origin(row):
+    return row[2].address.document
+
+
+def attribute(snapshot, target, block, excluded_sources=(), *, observation_id=None):
+    """Mask whole origins for prediction but replace individual field factors."""
     e = snapshot.evidence[target]
     if e.channel != 'exposure' or e.parents or not snapshot.active(target):
         raise ValueError("ineligible target")
     rows = snapshot.views['effects'][block]
-    _, encoded, edge = rows[target]
+    if observation_id is None:
+        matches = [k for k,row in rows.items() if _origin(row)==target]
+        if len(matches)!=1:
+            raise ValueError("select one observation in the requested block")
+        observation_id, = matches
+    _, encoded, edge = rows[observation_id]
     forecast_id, outcome_id = edge.value[2:]
     frozen = snapshot.evidence[forecast_id]
-    if frozen.channel != 'derived' or frozen.roots != {target}:
+    if (frozen.channel != 'derived' or frozen.roots != {target}
+            or outcome_id != observation_id or snapshot.roots(outcome_id) != {target}):
         raise ValueError("ungrounded forecast")
-    outputs, manifest, digest, revision, committed, sources, *late = frozen.payload
+    outputs, manifest, digest, revision, committed, sources, *extra = frozen.payload
+    late = bool(extra and extra[0])
+    # Earlier journals have no explicit exclusions or observation manifest.
+    excluded = set(extra[1] if len(extra)>1 else ())
+    excluded.update(excluded_sources)
+    excluded.update(r for k in tuple(excluded) for r in snapshot.evidence[k].roots)
     actual = snapshot.evidence[outcome_id].payload
     descendants = {k for k, item in snapshot.evidence.items() if item.parents and target in item.roots}
     denied = {k for k, item in snapshot.evidence.items() if item.sequence >= e.sequence
               or item.family == e.family or item.parents or not snapshot.active(k)}
-    excluded_sources |= frozenset(r for k in excluded_sources for r in snapshot.roots(k))
-    denied.update(excluded_sources)
-    eligible = {k: v for k, v in rows.items() if k not in denied}
+    denied.update(excluded)
+    # A late resumption can add a row under an old root. It cannot have
+    # contributed to the historical pre-observation forecast.
+    eligible = {k:v for k,v in rows.items() if _origin(v) not in denied
+                and snapshot.evidence[k].sequence < frozen.sequence}
     prior = posterior(eligible, tuple(dict(outputs)))
-    earlier = {k: v for k, v in rows.items() if snapshot.evidence[k].sequence < e.sequence
-               and k not in excluded_sources}
-    if target not in excluded_sources:
-        earlier[target] = rows[target]
-    updated = posterior(earlier, tuple(dict(outputs)))
+    def order(item):
+        a = item[2].address
+        return snapshot.evidence[a.document].sequence, a.end, a.start
+    updated = posterior({k:v for k,v in rows.items() if _origin(v) not in excluded
+                         and order(v)<=order(rows[outcome_id])},tuple(dict(outputs)))
     prediction = _winner(project_values(prior, dict(outputs))) if eligible else None
-    # A recomputation may invalidate a trial. It cannot earn retrospective credit.
-    same_trial = (not late and set(eligible) == set(sources) and committed is not None
-                  and committed == prediction and target not in excluded_sources)
+    origins = frozenset(map(_origin,eligible.values()))
+    same_trial = (not late and origins == set(sources) and committed is not None
+                  and committed == prediction and target not in excluded
+                  and (len(extra)<3 or set(eligible)==set(extra[2])))
     score = committed == actual if same_trial else None
-    return LearningEvent(target, e.family, block, frozenset(eligible), frozenset(denied),
-                         frozenset(v[0] for v in eligible.values()), frozenset(eligible),
-                         frozenset(descendants), frozenset({target} - excluded_sources), frozenset({forecast_id}),
+    return LearningEvent(target, e.family, block, origins, frozenset(denied),
+                         frozenset(v[0] for v in eligible.values()), origins,
+                         frozenset(descendants), frozenset({target} - excluded), frozenset({forecast_id}),
                          prediction, actual, score, _distribution(prior), _distribution(updated),
-                         encoded, manifest, digest, revision, committed, frozenset(sources), bool(late),
+                         encoded, manifest, digest, revision, committed, frozenset(sources), late,
                          tuple(snapshot.evidence[k].payload for k in snapshot.evidence[outcome_id].parents
-                               if k != target))
+                               if k != target), observation_id)
 
 
 def events(snapshot):
     for block, rows in snapshot.views['effects'].items():
-        for root in rows:
-            yield attribute(snapshot, root, block)
+        for identity,row in rows.items():
+            yield attribute(snapshot, _origin(row), block, observation_id=identity)
 
 
 def contrast(outputs, actual, noise):
@@ -233,14 +251,15 @@ def _freeze_trials(snapshot, pages, family, excluded):
         if page.cursor:
             continue
         rows = snapshot.views['effects'].get(site.block, {})
-        prior = {k: row for k, row in rows.items() if row[0] != family and k not in excluded}
+        prior = {k: row for k, row in rows.items() if row[0] != family and _origin(row) not in excluded}
         codes = tuple(p.code for p in page.programs)
         inference = posterior(prior, codes) if prior else None
         for j, ref in enumerate(site.targets):
             outputs = dict(zip(codes, (row[j] for row in page.predictions)))
             winner = _winner(project_values(inference, outputs)) if prior else None
             yield (site, ref), (tuple(outputs.items()), page.manifest, page.digest,
-                                snapshot.revision, winner, tuple(sorted(prior)))
+                                snapshot.revision, winner, tuple(sorted(set(map(_origin,prior.values())))),
+                                False, tuple(sorted(excluded)), tuple(sorted(prior)))
 
 
 def _store_fragment(tx, root, context, force, fragment):
@@ -273,19 +292,19 @@ def _update(tx, root, index, site, actual, address, trial, noise, occurrence, se
 
 
 def _advance(tx, root, index, site, page, target, actual, address, revision,
-             occurrence, noise, partial=()):
+             occurrence, noise, partial=(), excluded=()):
     outputs = partial + tuple((p.code, row[target]) for p, row in zip(page.programs, page.predictions))
     if page.cursor:
         marker = tx.derive(_id(root, 'cursor', (index, page.cursor[1])), requires=(root,))
         checkpoint = (marker, index, page.cursor, page.manifest, revision, site.arguments,
-                      site.targets, site.before, target, actual, outputs)
+                      site.targets, site.before, target, actual, outputs, tuple(sorted(excluded)))
         tx.assert_edge(owner=occurrence, path=('search', str(index)), address=address,
                        value=checkpoint, context='continuation', requires=(marker,))
         return
     if len(outputs) != page.size:
         raise ValueError("lost search branch")
     # The outcome was visible during resumption. This is retrospective evidence only.
-    trial = (outputs, page.manifest, page.digest, revision, None, (), True)
+    trial = (outputs, page.manifest, page.digest, revision, None, (), True, tuple(sorted(excluded)))
     _update(tx, root, index, site, actual, address, trial, noise, occurrence)
 
 
@@ -300,7 +319,7 @@ def resume(graph, noise, root=None):
     edge = min(pending, key=lambda e: base.evidence[e.value[0]].sequence, default=None)
     if edge is None:
         return False
-    marker, index, cursor, manifest, revision, args, targets, prior, j, actual, outputs = edge.value
+    marker, index, cursor, manifest, revision, args, targets, prior, j, actual, outputs, *saved = edge.value
     block, budget = manifest[-2:]
     site = Site(block[0], block[1], args, targets, prior, base.terms[edge.owner].address, block[2])
     page = expand(revision, site, budget, cursor)
@@ -309,7 +328,7 @@ def resume(graph, noise, root=None):
     with graph.transaction(revision=base.revision) as tx:
         tx.retract(marker)
         _advance(tx, edge.address.document, index, site, page, j, actual, edge.address,
-                 revision, edge.owner, noise, outputs)
+                 revision, edge.owner, noise, outputs, *saved)
     return True
 
 
@@ -392,7 +411,11 @@ def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, t
     for i, (site, page) in enumerate(pages):
         owner = owner_of(site.block)
         occurrence = owners[site.address]
-        if not episode.usable(site) or sum(s.block == site.block for s,_ in pages) != 1:
+        # Competing touches are tracked per field by the exposure. Reusing
+        # a parameter block on a different object is not an attachment conflict.
+        if not episode.usable(site) or any(
+                s != site and s.block==site.block and set(s.targets).intersection(site.targets)
+                for s,_ in pages):
             tx.watch(('attachment', owner), occurrence)
             continue
         tx.watch((owner, site.relation), occurrence)
@@ -414,7 +437,7 @@ def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, t
             a = a.child(str(i))
         if page.cursor:
             _advance(tx, root, i, site, page, site.targets.index(key), actual,
-                     a, revision, occurrence, noise)
+                     a, revision, occurrence, noise, excluded=excluded)
         else:
             _update(tx, root, i, site, actual, a, trials[site, key], noise, occurrence,sensor)
 
@@ -451,3 +474,31 @@ def observe(graph, patterns, text, root, family, time, force, noise, budget,
         else:
             tx.observe(**args)
         _stage(tx, episode, root, force, noise, excluded, trials, base.revision, learn, text)
+
+
+def role_distribution(examples, family, noise):
+    """One observation per clause pair, marginalizing ambiguous partitions.
+
+    A mapping copies one of the two input ports or predicts an independent
+    operand. This is a reversible structural estimate, never a world write or
+    an externally assessed competence trial.
+    """
+    domain = (0,1,2)
+    groups = defaultdict(set)
+    proof = {}
+    for _,left,right,choices in examples:
+        groups[left,right].update(choices)
+        proof[left] = proof[right] = None
+    rows = {}
+    for (left,right),choices in groups.items():
+        origin = family(left) if family else left.address.document
+        likelihood = []
+        for i in domain:
+            p = (1-noise)*(i in choices)/len(choices) + noise/len(domain)
+            likelihood.append((i,log(p) if p else None))
+        uid = repr((left.address.document,left.address.path,right.address.path))
+        rows[uid] = (origin,tuple(likelihood),right)
+    model = posterior(rows,domain)
+    if model.state_for(('program',))!='exact':
+        return (),tuple(proof)
+    return tuple(model.mass(('program',),(i,)) for i in domain),tuple(proof)

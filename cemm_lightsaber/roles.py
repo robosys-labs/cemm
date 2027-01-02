@@ -29,6 +29,12 @@ class Binding(induction.Relation):
     spans: tuple
     dependencies: tuple
     implicit: bool = False
+    # A lifted attachment carries its complete competing distribution. A
+    # detached surface proposal without an observation has no such weights.
+    assignment: tuple = ()
+    slot: int = -1
+    open_roles: tuple = ()
+    source_cut: tuple = ()
 
     @property
     def ports(self):
@@ -124,64 +130,169 @@ class Chart:
     links: tuple
     implicit: tuple
     incomplete: tuple
+    alignments: tuple = ()
 
 
-def _constructions(edges, budget):
-    """Anti-unify adjacent observations at the same structural boundary.
+def equations(rows):
+    """Lift a witnessed pair to a provisional role permutation.
 
-    Repeated role equality licenses an omitted-port hypothesis. Other
-    argument positions, orientation and the complete residual must agree.
+    The shared arguments are local to a single document. A new episode
+    can instantiate the permutation without inheriting those identities.
+    """
+    seen = defaultdict(list)
+    result = defaultdict(list)
+    for b in rows:
+        if b.pair[0]==b.pair[1]:
+            continue
+        scope = _scope(b.witness)
+        for flip in (False,True):
+            for a in seen.get((scope,b.pair[::-1] if flip else b.pair),()):
+                if a.cue==b.cue or a.address.end>b.address.start:
+                    continue
+                for x,y in ((a,b),(b,a)):
+                    result[x.cue].append((y.cue,flip,a.witness,b.witness))
+        seen[scope,b.pair].append(b)
+    return result
+
+
+def _alignments(s,exp):
+    rows = exp.relations
+    if not rows:
+        return
+    local = equations(rows)
+    stored = s.views['role_equations']
+    for row in rows:
+        for cue,flip,left,right in chain(local.get(row.cue,()),stored.get(row.cue,())):
+            if row.address.document==right.owner and right.address.end>row.address.start:
+                continue
+            ports = row.ports[::-1] if flip else row.ports
+            args = row.arguments[::-1] if flip else row.arguments
+            pair = row.pair[::-1] if flip else row.pair
+            lifted = Binding(cue,args,pair,row.cut,row.witness,ports,(left,right))
+            for port in (0,1):
+                yield induction.Proposal(lifted,port,lifted.witnesses,(('equivalence',),))
+
+
+def _siblings(edges):
+    for left,right in zip(edges,edges[1:]):
+        if (_unit(left)==_unit(right) and left.address.end<=right.address.start
+                and int(right.address.path[-1])==int(left.address.path[-1])+1):
+            yield left,right
+
+
+def observations(edges,budget,known=None):
+    """Observe equality, not identity. One row per pair and structural cut.
+
+    Index only the two witnessed cues and port directions. A disjoint
+    alignment of the same cues is evidence for the independent alternative.
+    Neither the eventual probe nor any proposed missing value is an input.
     """
     pairs = []
-    inventory = defaultdict(lambda:defaultdict(dict))
-    for left,right in zip(edges,edges[1:]):
-        if _unit(left)!=_unit(right) or left.address.end>right.address.start:
+    anchors = defaultdict(set)
+    for key,examples in (known or {}).items():
+        anchors[key].update(e[0] for e in examples)
+    for left,right in _siblings(edges):
+        if min(len(left.value),len(right.value))<3:
             continue
-        if int(right.address.path[-1]) != int(left.address.path[-1])+1:
-            continue
-        rows = tuple(induction.partitions(left,budget))
-        pairs.append((rows,right))
-        for r in induction.partitions(right,budget):
-            for port,term in enumerate(r.pair):
-                inventory[r.cue,port][term][r.witness] = r
-
-    templates = defaultdict(dict)
-    for rows,edge in pairs:
-        targets = defaultdict(list)
-        for b in induction.partitions(edge,budget):
-            for j,value in enumerate(b.pair):
-                targets[value].append((b,j))
-        for a in rows:
-            for i,key in enumerate(a.pair):
-                for b,j in targets[key]:
-                    if a.pair[1-i]!=b.pair[1-j]:
-                        signature = a.cue,i,b.cue,j
-                        templates[signature].setdefault((a.pair,b.pair),(a,b))
-    for (source,i,target,j),examples in templates.items():
-        observed = list(examples.values())
-        if not all(induction.contrasts([p[k] for p in observed]) for k in (0,1)):
-            continue
-        for rows,edge in pairs:
-            tokens = _words(edge)
-            size = len(target)
-            if len(tokens)<=size or (tokens[-size:] if j else tokens[:size])!=target:
-                continue
-            start,end = (0,len(tokens)-size) if j else (size,len(tokens))
-            value = ' '.join(w for w,_,_ in edge.value[start:end])
-            other = edge.address.span(edge.value[start][1],edge.value[end-1][2])
+        source = induction.group(induction.partitions(left,budget))
+        target = induction.group(induction.partitions(right,budget))
+        pairs.append((left,right,source,target))
+        shared = defaultdict(set)
+        for cue,rows in source.items():
             for a in rows:
-                if a.cue!=source:
+                for v in a.pair:
+                    shared[v].add(cue)
+        for cue,rows in target.items():
+            for b in rows:
+                for j,v in enumerate(b.pair):
+                    if v in shared:
+                        anchors[cue,j].update(shared[v])
+    index = defaultdict(list)
+    for left,right,source,target in pairs:
+        for cue,rows in target.items():
+            for j in (0,1):
+                for key in sorted(anchors.get((cue,j),set()).intersection(source)):
+                    choices = set()
+                    for a in source[key]:
+                        for b in rows:
+                            if a.pair==b.pair or a.pair==b.pair[::-1]:
+                                continue
+                            ports = {i for i,v in enumerate(a.pair) if v==b.pair[j]}
+                            choices.update(ports or {2})
+                    if choices:
+                        index[cue,j].append((key,left,right,tuple(sorted(choices))))
+    return index
+
+
+def _constructions(edges, budget, *, evidence=None, family=None, noise=.1):
+    """Instantiate one observed equality on new operands before a request.
+
+    The other source port and an independent event remain in the domain.
+    If the first cue is unfamiliar, abstract it and keep that gap visible.
+    """
+    from . import learning
+    if evidence is None:
+        evidence = observations(edges,budget)
+    if not evidence:
+        return
+    for left,edge in _siblings(edges):
+        tokens = _words(edge)
+        rows = tuple(induction.partitions(left,budget))
+        if not rows:
+            continue
+        for j in (0,1):
+            for size in range(1,min(len(tokens),budget+1)):
+                target = tokens[-size:] if j else tokens[:size]
+                candidates = evidence.get((target,j))
+                if not candidates:
                     continue
-                if a.pair[i] in inventory[target,j]:
+                earlier = [(key,x,y,choices) for key,x,y,choices in candidates
+                           if (x.address.document!=left.address.document
+                               or y.address.end<=left.address.start)]
+                if not earlier:
                     continue
-                proof = tuple(e.witness for pair in observed for e in pair)
-                if edge in proof or a.witness in proof:
-                    continue
-                args = (value,a.arguments[i]) if j else (a.arguments[i],value)
-                spans = (other,a.ports[i]) if j else (a.ports[i],other)
-                yield Binding(target,args,tuple(x.casefold() for x in args),
-                              (0,size) if not j else (end,len(tokens)),edge,spans,
-                              (a.witness,*proof),True)
+                exact = {key for key,*_ in earlier}.intersection(r.cue for r in rows)
+                start,end = (0,len(tokens)-size) if j else (size,len(tokens))
+                value = ' '.join(w for w,_,_ in edge.value[start:end])
+                other = edge.address.span(edge.value[start][1],edge.value[end-1][2])
+                for a in rows:
+                    if exact and a.cue not in exact:
+                        continue
+                    examples = [e for e in earlier if not exact or e[0]==a.cue]
+                    if not any(i<2 for *_,indices in examples for i in indices):
+                        continue
+                    distribution,proof = learning.role_distribution(examples,family,noise)
+                    gaps = () if exact else (('predicate',),)
+                    if any((len(e.value)-1)*(len(e.value)-2)//2>budget
+                           for e in (left,*proof)):
+                        distribution = ()
+                        gaps += (('budget',),)
+                    elif not distribution:
+                        gaps += (('conflict',),)
+                    for i in range(2):
+                        args = (value,a.arguments[i]) if j else (a.arguments[i],value)
+                        spans = (other,a.ports[i]) if j else (a.ports[i],other)
+                        yield Binding(target,args,tuple(x.casefold() for x in args),
+                                      (0,size) if not j else (end,len(tokens)),edge,spans,
+                                      (left,*proof),True,distribution,i,gaps,a.cut)
+
+
+def _projected(s,exp):
+    # A stored projection never needs the teaching documents to be reparsed.
+    # The ephemeral side may only use earlier measurements from its own text.
+    local = sorted((*exp.attestations,*exp.fragments),key=lambda e:e.address.start)
+    edges = local or _active(s,exp)
+    index = s.views['role_bindings']
+    if local:
+        combined = dict(index)
+        for key,examples in observations(local,s.budget,known=index).items():
+            combined[key] = (*combined.get(key,()),*examples)
+        index = combined
+    def family(e):
+        if e in s.supports:
+            return s.evidence[e.address.document].family
+        return e.address.document
+    yield from _constructions(edges,s.budget,evidence=index,family=family,noise=s.noise)
 
 
 def _interrupted(edges,index,budget):
@@ -227,8 +338,8 @@ def _interrupted(edges,index,budget):
 
 
 def _active(s,exp):
-    sources = [*s.views['attestations'],*s.views['fragments'],
-               *exp.attestations,*exp.fragments]
+    sources = (*exp.attestations,*exp.fragments) or (
+        *s.views['attestations'],*s.views['fragments'])
     return sorted(sources,key=lambda e:(e.address.document,e.address.start))
 
 
@@ -237,9 +348,10 @@ def chart(s,exp):
     edges = _active(s,exp)
     for edge in edges:
         index.add(edge)
-    return Chart(tuple(index.links),(*_constructions(edges,s.budget),
+    return Chart(tuple(index.links),(*_projected(s,exp),
                                       *_interrupted(edges,index,s.budget)),
-                 tuple(sorted((e.address for e in index.incomplete),key=repr)))
+                 tuple(sorted((e.address for e in index.incomplete),key=repr)),
+                 tuple(_alignments(s,exp)))
 
 
 def _projections(index, edge, fixed, port):
@@ -266,30 +378,35 @@ def extend(s, exp, tokens, inline, readings):
         return readings
     query = tuple(t.casefold() for t in tokens)
     words = [_words(e) for e in pool]
-    # Preserve bound arguments. An earlier identified participant is
-    # not an open role merely because it sits next to a known predicate.
-    terms = {term for row in exp.relations for term in row.pair} if inline else {
-        term for e in pool for row in induction.partitions(e,s.budget) for term in row.pair}
+    # Argument ownership is local to its occurrence. A matching token in
+    # a disjoint clause does not fix the open variable of this request.
     direct = any(query[p:p+len(query)-1]==row[i:i+len(query)-1]
                  for row in words for p in (0,1) for i in range(len(row)-len(query)+2))
     short = exp.fragments if inline else s.views['fragments']
     implicit = any('cut' in e.path and any(
         w.casefold() in (query[1],query[-2]) for w,_,_ in (e.value[0],e.value[-1]))
         for e in (*pool,*short))
-    if not direct and not implicit:
+    additions = defaultdict(dict)
+    if inline and (s.views['role_equations'] or any(
+            query[1]==r.cue[0] or query[-2]==r.cue[-1] for r in exp.relations)):
+        for option in _alignments(s,exp):
+            row,port = option.row,option.port
+            fixed = tuple(row.pair[1-port].split())
+            if (query[:-1]==fixed+row.cue if port else query[1:]==row.cue+fixed):
+                additions[row.cue,row.pair[1-port],port][option] = None
+    if not direct and not implicit and not additions:
         return readings
     index = Index(s.budget)
     edges = _active(s,exp)
     for edge in edges:
         index.add(edge)
-    additions = defaultdict(dict)
     for port in (0,1):
         fixed = query[:-1] if port else query[1:]
-        if not direct or query[-1 if port else 0] in terms:
+        if not direct:
             continue
         for edge in pool:
             for row in _projections(index,edge,fixed,port):
-                if row.pair[port] in fixed:
+                if row.pair[port] in fixed or query[-1 if port else 0] in _words(edge):
                     continue
                 gaps = (('budget',),) if edge in index.incomplete else ()
                 if edge.path[port+1]=='cut':
@@ -297,15 +414,15 @@ def extend(s, exp, tokens, inline, readings):
                 op = induction.Proposal(row,port,row.witnesses,gaps)
                 additions[row.cue,row.pair[1-port],port][op] = None
     if implicit:
-        for row in chain(_constructions(edges,s.budget),_interrupted(edges,index,s.budget)):
+        for row in chain(_projected(s,exp),_interrupted(edges,index,s.budget)):
             if row.witness not in pool and row.witness not in short:
                 continue
             for port in (0,1):
-                if query[-1 if port else 0] in terms:
+                if query[-1 if port else 0] in row.pair:
                     continue
                 fixed = tuple(row.pair[1-port].split())
                 if (query[:-1]==fixed+row.cue if port else query[1:]==row.cue+fixed):
-                    op = induction.Proposal(row,port,row.witnesses,(('implicit',),))
+                    op = induction.Proposal(row,port,row.witnesses,(('implicit',),)+row.open_roles)
                     additions[row.cue,row.pair[1-port],port][op] = None
     if not additions:
         return readings

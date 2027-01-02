@@ -53,6 +53,10 @@ class Reading:
     def __getattr__(self, attr):
         return getattr(self.base, attr)
 
+    @property
+    def noise(self):
+        return self.evidence[_CONFIG].payload[1]
+
     def analyze(self, prefix):
         return read(self.base, self.patterns, prefix, Address('overlay', 1, 0, 0,
                     max(1, len(prefix))), self.budget, project=True,
@@ -402,6 +406,8 @@ class Reader:
         graph.register('references', memory.references)
         graph.register('attestations', induction.index)
         graph.register('fragments', lambda s: induction.index(s,'fragment'))
+        graph.register('role_equations', lambda s,b=self._budget: memory.role_equations(s,b))
+        graph.register('role_bindings', lambda s,b=self._budget: memory.role_bindings(s,b))
         graph.register('boundaries', lambda s,noise=self._noise: boundaries.index(s,noise))
         self._graph = graph
 

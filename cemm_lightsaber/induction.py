@@ -7,9 +7,10 @@ from collections import defaultdict
 from dataclasses import dataclass
 from hashlib import sha256
 import re
+from math import log, fsum
 
 from .algebra import Edge, Frame
-from .solve import Solver
+from .solve import Factor, Solver
 from .validation import Binding, NativeSolution
 
 
@@ -504,6 +505,35 @@ def project(local, stored, tokens, budget, inline):
     return tuple(Interpretation(*k,tuple(options)) for k,options in readings[max(readings)].items())
 
 
+def _assignment_mass(options):
+    """Project each joint attachment once, including the independent branch.
+
+    For inverse probes some assignments do not satisfy the fixed operand.
+    Their mass remains unresolved. Equal structural alternatives are a
+    mixture, not repeated evidence about the same outcome.
+    """
+    groups = defaultdict(dict)
+    other = set()
+    for option in options:
+        row = option.row
+        weights = getattr(row,'assignment',())
+        if not weights:
+            other.add(option.answer)
+            continue
+        identity = row.witness, row.dependencies, row.cut, row.source_cut, weights
+        groups[identity][row.slot] = option.answer
+    if not groups:
+        return {}
+    projections = defaultdict(list)
+    for (*_,weights), assignments in groups.items():
+        for slot,mass in enumerate(weights):
+            projections[assignments.get(slot)].append(mass)
+    if other:
+        for value in other:
+            projections[value].append(1/len(other))
+    return {v:fsum(ms) for v,ms in projections.items()}
+
+
 def solve(q,match,exp,gaps=()):
     """Competing filler values share one finite native variable."""
     attached = defaultdict(dict)
@@ -518,10 +548,19 @@ def solve(q,match,exp,gaps=()):
                 attached[option.answer].update(dict.fromkeys(link.support))
         dependencies[option.answer].append(tuple(pending))
     var = ('operand',)
-    inference = Solver().solve({var[0]:tuple(attached)}, (), query=var)
+    masses = _assignment_mass(match.options)
+    factors = ()
+    if masses:
+        if masses.get(None,0)>0:
+            attached[None].update(dict.fromkeys(e for o in match.options for e in o.support))
+            dependencies[None].append((('implicit',),('independent',)))
+        factors = (Factor(var,{(v,):log(w) for v,w in masses.items() if w>0}),)
+    inference = Solver().solve({var[0]:tuple(attached)}, factors, query=var)
     bindings = tuple(Binding(v,tuple(edges),gaps+min(dependencies[v],key=len),
                              tuple(e for w in attached if w != v for e in attached[w]),
                              inference.mass(var,(v,))) for v,edges in attached.items())
+    if masses:
+        bindings = tuple(sorted(bindings,key=lambda b:-b.weight))
     witnesses = {row.witness for row in exp.relations}
     witnesses.update(exp.fragments)
     local = tuple(dict.fromkeys(e for b in bindings for e in b.witnesses if e in witnesses))

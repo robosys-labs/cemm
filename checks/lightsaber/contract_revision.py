@@ -60,7 +60,12 @@ class Packaging(unittest.TestCase):
             self.assertEqual({e.target_root for e in r.learning_events()},{'a'})
             self.assertEqual(p.families,{'f'})
             self.assertEqual(p.best,ask(s,'H').best)
-            self.assertEqual(p.best,SECOND if extra==positive else None)
+            # Equal odds on the three programs leave two predicting the
+            # same value (the first participant is also the prior holder).
+            self.assertEqual(p.best,SECOND if extra==positive else FIRST)
+            if extra==reverse:
+                self.assertAlmostEqual(p.score(FIRST),2/3)
+                self.assertAlmostEqual(p.score(SECOND),1/3)
             for v in (FIRST,SECOND):
                 self.assertAlmostEqual(p.score(v),ask(s,'H').score(v))
             self.assertEqual(p.best,ask(Reader.replay(r.journal()),'H').best)
@@ -161,3 +166,37 @@ class RoleConstruction(unittest.TestCase):
             self.assertIsNone(p.best)
             self.assertIn(('implicit',),p.validation.open_dependencies)
             self.assertIsNone(probe(receive(),'fresh','ask').estimate)
+
+
+class ReversibleCorrespondence(unittest.TestCase):
+    def test_first_inverse_alignment_participates_without_a_second_vote(self):
+        d = json.loads((Path(__file__).parent/'discovery/atomic.json').read_text())
+        q = pack(d['local'],d['inverse'])
+        expected = d['lexical'][2]
+        r = Reader(seed=())
+        self.assertIsNone(r.ask(q).estimate)
+        r.ingest(d['one'], root='one', family='f')
+        candidates = r.role_preview(d['local']).alignments
+        self.assertTrue(any(a.answer==expected for a in candidates))
+        first = r.ask(q)
+        self.assertIsNone(first.best)
+        self.assertEqual(first.estimate,expected)
+        self.assertIn(('equivalence',),first.validation.open_dependencies)
+        self.assertIn('one',first.observation_roots)
+        self.assertEqual(len(first.binding.witnesses),3)
+        r.ingest(d['one'],root='repeat',family='f')
+        self.assertIsNone(r.ask(q).best)
+        self.assertEqual(r.ask(q).estimate,expected)
+        r.retract('repeat')
+        r.retract('one')
+        self.assertIsNone(r.ask(q).estimate)
+        self.assertFalse(r.role_preview(d['local']).alignments)
+
+    def test_no_self_pair_or_derived_equality_becomes_feedback(self):
+        d = json.loads((Path(__file__).parent/'discovery/atomic.json').read_text())
+        r = Reader(seed=())
+        r.ingest(d['one'],root='a',family='f',force=Force(-1))
+        self.assertFalse(r.role_preview(d['local']).alignments)
+        self.assertFalse(r.role_preview(d['one']).alignments)
+        self.assertIsNone(r.ask(pack(d['local'],d['one'],d['inverse'])).estimate)
+        self.assertFalse(r.learning_events())
