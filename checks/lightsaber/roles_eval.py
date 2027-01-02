@@ -159,7 +159,7 @@ if __name__=='__main__':
     report = audit()
     result = json.dumps(report,sort_keys=True,separators=(',',':'),allow_nan=False)
     if '--verify' in sys.argv:
-        assert json.loads(result)==json.loads((HERE/'revision/audit.json').read_text())
+        assert json.loads(result)==json.loads((HERE/'context/audit.json').read_text())
         print('Verified 504 paired unassisted trials, interventions and source replay.')
     else:
         print(result)

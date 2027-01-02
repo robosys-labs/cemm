@@ -18,9 +18,16 @@ def previous(relative):
     return _apply(result,delta)
 
 
+def revision(relative):
+    return _advance('revision',relative,previous(relative))
+
+
 def expected(relative):
-    result = previous(relative)
-    delta = json.loads((HERE/'revision/deltas.json').read_text())[relative]
+    return _advance('context',relative,revision(relative))
+
+
+def _advance(directory,relative,result):
+    delta = json.loads((HERE/directory/'deltas.json').read_text())[relative]
     full = json.dumps(result,sort_keys=True,allow_nan=False).encode()
     assert sha256(full).hexdigest()==delta['base_sha256']
     return _apply(result,delta)
