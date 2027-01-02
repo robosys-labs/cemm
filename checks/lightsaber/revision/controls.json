@@ -1,0 +1,31 @@
+{
+  "left": "avn tres guv, avn blen cox.",
+  "right": "avn tres guv, guv blen cox.",
+  "other": "avn tres guv, pel blen cox.",
+  "both": "avn tres guv, avn blen guv.",
+  "conflict": "ted tres sim, sim blen kug.",
+  "next": "nej tres pav, blen wum.",
+  "shift": "nej zaf pav, blen wum.",
+  "unrelated": "nej zaf pav, rol wum.",
+  "question": "ikk blen wum?",
+  "inverse": "nej blen ikk?",
+  "values": [
+    "nej",
+    "pav",
+    "wum"
+  ],
+  "explicit": "nej tres pav, pik blen wum.",
+  "collision": "vax sen ik. arv kip num fox mali. gon nok kip tan.",
+  "collision_q": "ik num fox?",
+  "name": "kip",
+  "collision2": "ik sen vax. arv kip num fox mali. gon nok kip tan.",
+  "intact": "arv kip num fox mali. gon nok kip tan.",
+  "open": "Nila thanked Jo, Jo served the soup.",
+  "changed": "Nila thanked Jo, Nila served the soup.",
+  "fresh": "Ola thanked Ken, served the tea.",
+  "ask": "Who served the tea?",
+  "people": [
+    "Ken",
+    "Ola"
+  ]
+}
