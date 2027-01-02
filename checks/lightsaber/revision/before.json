@@ -1,0 +1,289 @@
+{
+ "packed": {
+  "probes": [
+   {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "H"
+     ]
+    ],
+    "revision": 2,
+    "roots": [],
+    "spans": []
+   },
+   {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "O"
+     ]
+    ],
+    "revision": 2,
+    "roots": [],
+    "spans": []
+   }
+  ],
+  "scored": 0,
+  "updates": 0
+ },
+ "split": {
+  "probes": [
+   {
+    "answer": "Ali",
+    "candidates": [
+     [
+      "Ali",
+      1.0,
+      []
+     ]
+    ],
+    "estimate": "Ali",
+    "open": [],
+    "revision": 3,
+    "roots": [
+     "0"
+    ],
+    "spans": [
+     [
+      "0",
+      80,
+      97
+     ]
+    ]
+   },
+   {
+    "answer": "Eve",
+    "candidates": [
+     [
+      "Eve",
+      1.0,
+      []
+     ]
+    ],
+    "estimate": "Eve",
+    "open": [],
+    "revision": 3,
+    "roots": [
+     "1"
+    ],
+    "spans": [
+     [
+      "1",
+      84,
+      102
+     ]
+    ]
+   }
+  ],
+  "scored": 0,
+  "updates": 2
+ },
+ "swaps": {
+  "changed_cue": {
+   "cold": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 1,
+    "roots": [],
+    "spans": []
+   },
+   "corrected": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 3,
+    "roots": [],
+    "spans": []
+   },
+   "first": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 2,
+    "roots": [],
+    "spans": []
+   },
+   "prompt_sha256": "cc0a30c98a95aed1061489a731cb68613be29a6c9b116aae41f4c9fad9b8dd89",
+   "withdrawn": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 4,
+    "roots": [],
+    "spans": []
+   }
+  },
+  "opaque": {
+   "cold": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 1,
+    "roots": [],
+    "spans": []
+   },
+   "corrected": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 3,
+    "roots": [],
+    "spans": []
+   },
+   "first": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 2,
+    "roots": [],
+    "spans": []
+   },
+   "prompt_sha256": "8da54966494ea690e9846ded3223154f488c7371e16ed2f898117c7055d46737",
+   "withdrawn": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 4,
+    "roots": [],
+    "spans": []
+   }
+  },
+  "prose": {
+   "cold": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 1,
+    "roots": [],
+    "spans": []
+   },
+   "corrected": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 3,
+    "roots": [],
+    "spans": []
+   },
+   "first": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 2,
+    "roots": [],
+    "spans": []
+   },
+   "prompt_sha256": "34918ba0aa28ca99742f1e4147f6c536c9d8c2e68e230119820ff77fbb8c729e",
+   "withdrawn": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 4,
+    "roots": [],
+    "spans": []
+   }
+  }
+ }
+}

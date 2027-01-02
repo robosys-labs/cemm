@@ -183,6 +183,6 @@ if __name__ == '__main__':
     report, rows = evaluate()
     print(json.dumps(report, indent=2))
     if '--verify' in sys.argv:
-        assert report == json.loads((HERE.parent/'roles'/'fourway.json').read_text())
+        assert report == json.loads((HERE.parent/'revision'/'fourway.json').read_text())
     elif len(sys.argv) > 1:
         Path(sys.argv[1]).write_text(json.dumps(rows, separators=(',',':')))

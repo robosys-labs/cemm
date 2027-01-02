@@ -1,0 +1,639 @@
+{
+ "packed": {
+  "probes": [
+   {
+    "answer": "Ali",
+    "candidates": [
+     [
+      "Ali",
+      1.0,
+      []
+     ]
+    ],
+    "estimate": "Ali",
+    "open": [],
+    "revision": 2,
+    "roots": [
+     "0"
+    ],
+    "spans": [
+     [
+      "0",
+      80,
+      97
+     ]
+    ]
+   },
+   {
+    "answer": "Eve",
+    "candidates": [
+     [
+      "Eve",
+      1.0,
+      []
+     ]
+    ],
+    "estimate": "Eve",
+    "open": [],
+    "revision": 2,
+    "roots": [
+     "0"
+    ],
+    "spans": [
+     [
+      "0",
+      182,
+      200
+     ]
+    ]
+   }
+  ],
+  "scored": 0,
+  "updates": 2
+ },
+ "split": {
+  "probes": [
+   {
+    "answer": "Ali",
+    "candidates": [
+     [
+      "Ali",
+      1.0,
+      []
+     ]
+    ],
+    "estimate": "Ali",
+    "open": [],
+    "revision": 3,
+    "roots": [
+     "0"
+    ],
+    "spans": [
+     [
+      "0",
+      80,
+      97
+     ]
+    ]
+   },
+   {
+    "answer": "Eve",
+    "candidates": [
+     [
+      "Eve",
+      1.0,
+      []
+     ]
+    ],
+    "estimate": "Eve",
+    "open": [],
+    "revision": 3,
+    "roots": [
+     "1"
+    ],
+    "spans": [
+     [
+      "1",
+      84,
+      102
+     ]
+    ]
+   }
+  ],
+  "scored": 0,
+  "updates": 2
+ },
+ "swaps": {
+  "changed_cue": {
+   "cold": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 1,
+    "roots": [],
+    "spans": []
+   },
+   "corrected": {
+    "answer": null,
+    "candidates": [
+     [
+      "pav",
+      0.9333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "predicate"
+       ]
+      ]
+     ],
+     [
+      "nej",
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "predicate"
+       ]
+      ]
+     ],
+     [
+      null,
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "independent"
+       ]
+      ]
+     ]
+    ],
+    "estimate": "pav",
+    "open": [
+     [
+      "implicit"
+     ],
+     [
+      "predicate"
+     ]
+    ],
+    "revision": 3,
+    "roots": [
+     "b",
+     "passage.60214288618c7fd194328391203137e6f8fd58cf4ffe6d6f4018f49f46fc4a78"
+    ],
+    "spans": [
+     [
+      "passage.60214288618c7fd194328391203137e6f8fd58cf4ffe6d6f4018f49f46fc4a78",
+      13,
+      21
+     ],
+     [
+      "passage.60214288618c7fd194328391203137e6f8fd58cf4ffe6d6f4018f49f46fc4a78",
+      0,
+      11
+     ],
+     [
+      "b",
+      0,
+      12
+     ],
+     [
+      "b",
+      14,
+      26
+     ]
+    ]
+   },
+   "first": {
+    "answer": null,
+    "candidates": [
+     [
+      "nej",
+      0.9333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "predicate"
+       ]
+      ]
+     ],
+     [
+      "pav",
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "predicate"
+       ]
+      ]
+     ],
+     [
+      null,
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "independent"
+       ]
+      ]
+     ]
+    ],
+    "estimate": "nej",
+    "open": [
+     [
+      "implicit"
+     ],
+     [
+      "predicate"
+     ]
+    ],
+    "revision": 2,
+    "roots": [
+     "a",
+     "passage.60214288618c7fd194328391203137e6f8fd58cf4ffe6d6f4018f49f46fc4a78"
+    ],
+    "spans": [
+     [
+      "passage.60214288618c7fd194328391203137e6f8fd58cf4ffe6d6f4018f49f46fc4a78",
+      13,
+      21
+     ],
+     [
+      "passage.60214288618c7fd194328391203137e6f8fd58cf4ffe6d6f4018f49f46fc4a78",
+      0,
+      11
+     ],
+     [
+      "a",
+      0,
+      12
+     ],
+     [
+      "a",
+      14,
+      26
+     ]
+    ]
+   },
+   "prompt_sha256": "cc0a30c98a95aed1061489a731cb68613be29a6c9b116aae41f4c9fad9b8dd89",
+   "withdrawn": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 4,
+    "roots": [],
+    "spans": []
+   }
+  },
+  "opaque": {
+   "cold": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 1,
+    "roots": [],
+    "spans": []
+   },
+   "corrected": {
+    "answer": null,
+    "candidates": [
+     [
+      "pav",
+      0.9333333333333333,
+      [
+       [
+        "implicit"
+       ]
+      ]
+     ],
+     [
+      "nej",
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ]
+      ]
+     ],
+     [
+      null,
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "independent"
+       ]
+      ]
+     ]
+    ],
+    "estimate": "pav",
+    "open": [
+     [
+      "implicit"
+     ]
+    ],
+    "revision": 3,
+    "roots": [
+     "b",
+     "passage.ad5bc233434faa47c633c2f29f6cbd61d33064f42a608abdfe0f887adfbc9b05"
+    ],
+    "spans": [
+     [
+      "passage.ad5bc233434faa47c633c2f29f6cbd61d33064f42a608abdfe0f887adfbc9b05",
+      14,
+      22
+     ],
+     [
+      "passage.ad5bc233434faa47c633c2f29f6cbd61d33064f42a608abdfe0f887adfbc9b05",
+      0,
+      12
+     ],
+     [
+      "b",
+      0,
+      12
+     ],
+     [
+      "b",
+      14,
+      26
+     ]
+    ]
+   },
+   "first": {
+    "answer": null,
+    "candidates": [
+     [
+      "nej",
+      0.9333333333333333,
+      [
+       [
+        "implicit"
+       ]
+      ]
+     ],
+     [
+      "pav",
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ]
+      ]
+     ],
+     [
+      null,
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "independent"
+       ]
+      ]
+     ]
+    ],
+    "estimate": "nej",
+    "open": [
+     [
+      "implicit"
+     ]
+    ],
+    "revision": 2,
+    "roots": [
+     "a",
+     "passage.ad5bc233434faa47c633c2f29f6cbd61d33064f42a608abdfe0f887adfbc9b05"
+    ],
+    "spans": [
+     [
+      "passage.ad5bc233434faa47c633c2f29f6cbd61d33064f42a608abdfe0f887adfbc9b05",
+      14,
+      22
+     ],
+     [
+      "passage.ad5bc233434faa47c633c2f29f6cbd61d33064f42a608abdfe0f887adfbc9b05",
+      0,
+      12
+     ],
+     [
+      "a",
+      0,
+      12
+     ],
+     [
+      "a",
+      14,
+      26
+     ]
+    ]
+   },
+   "prompt_sha256": "8da54966494ea690e9846ded3223154f488c7371e16ed2f898117c7055d46737",
+   "withdrawn": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 4,
+    "roots": [],
+    "spans": []
+   }
+  },
+  "prose": {
+   "cold": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 1,
+    "roots": [],
+    "spans": []
+   },
+   "corrected": {
+    "answer": null,
+    "candidates": [
+     [
+      "Ola",
+      0.9333333333333333,
+      [
+       [
+        "implicit"
+       ]
+      ]
+     ],
+     [
+      "Ken",
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ]
+      ]
+     ],
+     [
+      null,
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "independent"
+       ]
+      ]
+     ]
+    ],
+    "estimate": "Ola",
+    "open": [
+     [
+      "implicit"
+     ]
+    ],
+    "revision": 3,
+    "roots": [
+     "b",
+     "passage.1e7c7b6dcf7911f79305e5112dae6cfa1548e1a2d653156946bbba6398d6c7fd"
+    ],
+    "spans": [
+     [
+      "passage.1e7c7b6dcf7911f79305e5112dae6cfa1548e1a2d653156946bbba6398d6c7fd",
+      17,
+      31
+     ],
+     [
+      "passage.1e7c7b6dcf7911f79305e5112dae6cfa1548e1a2d653156946bbba6398d6c7fd",
+      0,
+      15
+     ],
+     [
+      "b",
+      0,
+      15
+     ],
+     [
+      "b",
+      17,
+      37
+     ]
+    ]
+   },
+   "first": {
+    "answer": null,
+    "candidates": [
+     [
+      "Ken",
+      0.9333333333333333,
+      [
+       [
+        "implicit"
+       ]
+      ]
+     ],
+     [
+      "Ola",
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ]
+      ]
+     ],
+     [
+      null,
+      0.03333333333333333,
+      [
+       [
+        "implicit"
+       ],
+       [
+        "independent"
+       ]
+      ]
+     ]
+    ],
+    "estimate": "Ken",
+    "open": [
+     [
+      "implicit"
+     ]
+    ],
+    "revision": 2,
+    "roots": [
+     "a",
+     "passage.1e7c7b6dcf7911f79305e5112dae6cfa1548e1a2d653156946bbba6398d6c7fd"
+    ],
+    "spans": [
+     [
+      "passage.1e7c7b6dcf7911f79305e5112dae6cfa1548e1a2d653156946bbba6398d6c7fd",
+      17,
+      31
+     ],
+     [
+      "passage.1e7c7b6dcf7911f79305e5112dae6cfa1548e1a2d653156946bbba6398d6c7fd",
+      0,
+      15
+     ],
+     [
+      "a",
+      0,
+      15
+     ],
+     [
+      "a",
+      17,
+      35
+     ]
+    ]
+   },
+   "prompt_sha256": "34918ba0aa28ca99742f1e4147f6c536c9d8c2e68e230119820ff77fbb8c729e",
+   "withdrawn": {
+    "answer": null,
+    "candidates": [],
+    "estimate": null,
+    "open": [
+     [
+      "unresolved"
+     ],
+     [
+      "alignment"
+     ]
+    ],
+    "revision": 4,
+    "roots": [],
+    "spans": []
+   }
+  }
+ }
+}

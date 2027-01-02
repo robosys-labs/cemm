@@ -192,26 +192,26 @@
   ],
   "functions": {
     "Reading._description": {
-      "first": 104,
-      "last": 129,
+      "first": 108,
+      "last": 133,
       "module": "cemm_lightsaber.facade",
       "sha256": "29d70ec2e26baf044ddb63c1d8f5be5edbdac736f9bc92c485d0b8793070f1ef"
     },
     "Reading.solve": {
-      "first": 131,
-      "last": 148,
+      "first": 135,
+      "last": 152,
       "module": "cemm_lightsaber.facade",
       "sha256": "9f0a20fb7b05a03b67d953aca997eb1f6de76515b4131ca0960ca3c25f8c77a0"
     },
     "_parallel": {
-      "first": 324,
-      "last": 376,
+      "first": 343,
+      "last": 395,
       "module": "cemm_lightsaber.learning",
       "sha256": "850166f43ea8b108f1700534c65aa22178ab19594cf54c39711011625880df0e"
     },
     "_question": {
-      "first": 315,
-      "last": 379,
+      "first": 319,
+      "last": 383,
       "module": "cemm_lightsaber.facade",
       "sha256": "030d06c608df9d0867c67e27b7c8664232f3b08348cdf715550d9a981c64b149"
     },
