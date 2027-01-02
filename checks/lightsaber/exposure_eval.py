@@ -86,7 +86,7 @@ def audit():
 def sites():
     """Resolve aggregate nonzero sites against the stored reader, before any question."""
     config = json.loads((PANEL/'protocol.json').read_text())
-    records = json.loads((HERE/'revision/trace.json').read_text())['records']
+    records = json.loads((HERE/'context/trace.json').read_text())['records']
     rows = []
     for name in config['independent']:
         assert digest(BASE/name)==config['sha256'][name]
@@ -126,7 +126,7 @@ if __name__=='__main__':
     text = json.dumps(sites() if inspect else audit(),indent=1,sort_keys=True,allow_nan=False)
     if '--verify' in sys.argv:
         path = 'sites.json' if inspect else 'exposure.json'
-        assert json.loads(text)==json.loads((HERE/'revision'/path).read_text())
+        assert json.loads(text)==json.loads((HERE/('revision' if inspect else 'context')/path).read_text())
         print('Verified role sites.' if inspect else 'Verified all paired prior-story comparisons.')
     else:
         print(text)
