@@ -1,0 +1,1279 @@
+{
+ "counts": {
+  "changed": 10,
+  "changed_answers": 0,
+  "copy_attempts": 24,
+  "copy_exact": 0,
+  "copy_includes_exact": 1,
+  "copy_tied": 19,
+  "foil_added": 1,
+  "gain": 1,
+  "gain_outside_copy_set": 0,
+  "loss": 0,
+  "new_estimates": 154,
+  "now_exact": 8,
+  "old_estimates": 151,
+  "questions": 504,
+  "was_exact": 7
+ },
+ "differences": [
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "the milk",
+    "owner": "(('grandpa carried', 'in his bag'),)",
+    "ports": [
+     [
+      [
+       "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+       93,
+       108
+      ],
+      [
+       "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+       109,
+       117
+      ],
+      [
+       "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+       118,
+       128
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "the milk",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "what",
+       "did"
+      ]
+     ],
+     [
+      "form"
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+      93,
+      128
+     ]
+    ]
+   },
+   "copy": null,
+   "copy_options": [
+    "carried the",
+    "the milk"
+   ],
+   "exact": true,
+   "foil": false,
+   "index": 17,
+   "panel": "evaluation/ordinary_a6.txt",
+   "prior_story": {
+    "answer": null,
+    "estimate": "the milk",
+    "owner": "(('grandpa carried', 'in his bag'),)",
+    "ports": [
+     [
+      [
+       "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+       93,
+       108
+      ],
+      [
+       "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+       109,
+       117
+      ],
+      [
+       "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+       118,
+       128
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "the milk",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ]
+      ]
+     ]
+    ],
+    "revision": 2,
+    "roots": [
+     "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "what",
+       "did"
+      ]
+     ],
+     [
+      "form"
+     ]
+    ],
+    "withdrawn": {
+     "answer": null,
+     "estimate": "the milk",
+     "owner": "(('grandpa carried', 'in his bag'),)",
+     "ranks": [
+      [
+       1,
+       "the milk",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "what",
+          "did"
+         ]
+        ],
+        [
+         "form"
+        ]
+       ]
+      ]
+     ],
+     "revision": 3,
+     "roots": [
+      "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "what",
+        "did"
+       ]
+      ],
+      [
+       "form"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+       93,
+       128
+      ]
+     ]
+    },
+    "witnesses": [
+     [
+      "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+      93,
+      128
+     ]
+    ]
+   },
+   "story": "The Long Walk"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "tomato seedlings in her community garden",
+    "owner": "(('ana planted', 'in april'),)",
+    "ports": [
+     [
+      [
+       "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+       0,
+       11
+      ],
+      [
+       "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+       12,
+       52
+      ],
+      [
+       "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+       53,
+       61
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "tomato seedlings in her community garden",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "what",
+       "did"
+      ]
+     ],
+     [
+      "form"
+     ],
+     [
+      "boundary"
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+      0,
+      61
+     ]
+    ]
+   },
+   "copy": null,
+   "copy_options": [
+    "planted tomato seedlings in her community",
+    "tomato seedlings in her community garden"
+   ],
+   "exact": false,
+   "foil": false,
+   "index": 10,
+   "panel": "evaluation/prose_holdout_v1.json",
+   "story": "H03"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "melted the cheese but",
+    "owner": "(('their first test', 'burned the crust'),)",
+    "ports": [
+     [
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       109,
+       125
+      ],
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       126,
+       147
+      ],
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       148,
+       164
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "melted the cheese but",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "why",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "why",
+       "did"
+      ]
+     ],
+     [
+      "form"
+     ],
+     [
+      "boundary"
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+      109,
+      164
+     ]
+    ]
+   },
+   "copy": null,
+   "copy_options": [
+    "cheese but burned the",
+    "melted the cheese but",
+    "the cheese but burned"
+   ],
+   "exact": false,
+   "foil": false,
+   "index": 57,
+   "panel": "evaluation/prose_holdout_v1.json",
+   "story": "H12"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "kite",
+    "owner": "(('at the', 'festival'),)",
+    "ports": [
+     [
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       0,
+       6
+      ],
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       7,
+       11
+      ],
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       12,
+       20
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "kite",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "prize",
+         "did",
+         "omar",
+         "and",
+         "yasmin",
+         "win"
+        ]
+       ],
+       [
+        "boundary"
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "what",
+       "prize",
+       "did",
+       "omar",
+       "and",
+       "yasmin",
+       "win"
+      ]
+     ],
+     [
+      "boundary"
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+      0,
+      20
+     ]
+    ]
+   },
+   "copy": "kite",
+   "copy_options": [
+    "kite"
+   ],
+   "exact": false,
+   "foil": true,
+   "index": 159,
+   "panel": "evaluation/prose_holdout_v1.json",
+   "prior_story": {
+    "answer": null,
+    "estimate": "kite",
+    "owner": "(('at the', 'festival'),)",
+    "ports": [
+     [
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       0,
+       6
+      ],
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       7,
+       11
+      ],
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       12,
+       20
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "kite",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "prize",
+         "did",
+         "omar",
+         "and",
+         "yasmin",
+         "win"
+        ]
+       ],
+       [
+        "boundary"
+       ]
+      ]
+     ]
+    ],
+    "revision": 2,
+    "roots": [
+     "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "what",
+       "prize",
+       "did",
+       "omar",
+       "and",
+       "yasmin",
+       "win"
+      ]
+     ],
+     [
+      "boundary"
+     ]
+    ],
+    "withdrawn": {
+     "answer": null,
+     "estimate": "kite",
+     "owner": "(('at the', 'festival'),)",
+     "ranks": [
+      [
+       1,
+       "kite",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "what",
+          "prize",
+          "did",
+          "omar",
+          "and",
+          "yasmin",
+          "win"
+         ]
+        ],
+        [
+         "boundary"
+        ]
+       ]
+      ]
+     ],
+     "revision": 3,
+     "roots": [
+      "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "what",
+        "prize",
+        "did",
+        "omar",
+        "and",
+        "yasmin",
+        "win"
+       ]
+      ],
+      [
+       "boundary"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       0,
+       20
+      ]
+     ]
+    },
+    "witnesses": [
+     [
+      "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+      0,
+      20
+     ]
+    ]
+   },
+   "story": "H32"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": null,
+    "owner": "(('todd made', 'get to the rock'), ('todd made his', 'to the rock'))",
+    "ports": [
+     [
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       895,
+       904
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       905,
+       921
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       922,
+       937
+      ]
+     ],
+     [
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       895,
+       908
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       909,
+       925
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       926,
+       937
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "his first try to",
+      0.5,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "how",
+         "long",
+         "was",
+         "it",
+         "before"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ]
+     ],
+     [
+      2,
+      "first try to get",
+      0.5,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "how",
+         "long",
+         "was",
+         "it",
+         "before"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "how",
+       "long",
+       "was",
+       "it",
+       "before"
+      ]
+     ],
+     [
+      "form"
+     ],
+     [
+      "boundary"
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+      895,
+      937
+     ]
+    ]
+   },
+   "copy": null,
+   "copy_options": [
+    "first try to get",
+    "his all and got all the way",
+    "his first try to"
+   ],
+   "exact": false,
+   "foil": false,
+   "index": 0,
+   "panel": "evaluation/mc160_open_test.json",
+   "story": "mc160.test.0"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "was very excited to",
+    "owner": "(('jon', 'go to the park'),)",
+    "ports": [
+     [
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       0,
+       3
+      ],
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       4,
+       23
+      ],
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       24,
+       38
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "was very excited to",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "why",
+         "did"
+        ]
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "why",
+       "did"
+      ]
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+      0,
+      38
+     ]
+    ]
+   },
+   "copy": "was very excited to",
+   "copy_options": [
+    "was very excited to"
+   ],
+   "exact": false,
+   "foil": false,
+   "index": 15,
+   "panel": "evaluation/mc160_open_test.json",
+   "story": "mc160.test.3"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "a name for",
+    "owner": "(('shelly had', 'her new puppy'),)",
+    "ports": [
+     [
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       999,
+       1009
+      ],
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       1010,
+       1020
+      ],
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       1021,
+       1034
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "a name for",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "what",
+       "did"
+      ]
+     ],
+     [
+      "form"
+     ],
+     [
+      "boundary"
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+      999,
+      1034
+     ]
+    ]
+   },
+   "copy": null,
+   "copy_options": [
+    "a name for",
+    "had a name"
+   ],
+   "exact": false,
+   "foil": false,
+   "index": 107,
+   "panel": "evaluation/mc160_open_test.json",
+   "story": "mc160.test.26"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "girls left the",
+    "owner": "(('the', 'zoo'),)",
+    "ports": [
+     [
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       1180,
+       1183
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       1184,
+       1198
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       1199,
+       1202
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "girls left the",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "type",
+         "of",
+         "animal",
+         "did",
+         "emily",
+         "and",
+         "evelyn",
+         "visit",
+         "first",
+         "at"
+        ]
+       ],
+       [
+        "boundary"
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "what",
+       "type",
+       "of",
+       "animal",
+       "did",
+       "emily",
+       "and",
+       "evelyn",
+       "visit",
+       "first",
+       "at"
+      ]
+     ],
+     [
+      "boundary"
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+      1180,
+      1202
+     ]
+    ]
+   },
+   "copy": "girls left the",
+   "copy_options": [
+    "girls left the"
+   ],
+   "exact": false,
+   "foil": false,
+   "index": 132,
+   "panel": "evaluation/mc160_open_test.json",
+   "story": "mc160.test.33"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "told Jane",
+    "owner": "(('mary', 'that the rain was mean'),)",
+    "ports": [
+     [
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       157,
+       161
+      ],
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       162,
+       171
+      ],
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       172,
+       194
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "told Jane",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "why",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "why",
+       "did"
+      ]
+     ],
+     [
+      "form"
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+      157,
+      194
+     ]
+    ]
+   },
+   "copy": null,
+   "copy_options": [
+    "Jane that",
+    "told Jane"
+   ],
+   "exact": false,
+   "foil": false,
+   "index": 147,
+   "panel": "evaluation/mc160_open_test.json",
+   "story": "mc160.test.36"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "were",
+    "owner": "(('who', 'having the party'),)",
+    "ports": [
+     [
+      [
+       "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+       115,
+       118
+      ],
+      [
+       "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+       119,
+       123
+      ],
+      [
+       "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+       124,
+       140
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "were",
+      1.0,
+      [
+       [
+        "boundary"
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c"
+    ],
+    "unresolved": [
+     [
+      "boundary"
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+      115,
+      140
+     ]
+    ]
+   },
+   "copy": null,
+   "copy_options": [],
+   "exact": false,
+   "foil": false,
+   "index": 198,
+   "panel": "evaluation/mc160_open_test.json",
+   "story": "mc160.test.49"
+  },
+  {
+   "cold": {
+    "answer": null,
+    "estimate": "were",
+    "owner": "((\"logan's favorite toys\", 'his race cars'),)",
+    "ports": [
+     [
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       639,
+       660
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       661,
+       665
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       666,
+       679
+      ]
+     ]
+    ],
+    "ranks": [
+     [
+      1,
+      "were",
+      1.0,
+      [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "why",
+         "was"
+        ]
+       ]
+      ]
+     ]
+    ],
+    "revision": 1,
+    "roots": [
+     "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+    ],
+    "unresolved": [
+     [
+      "order"
+     ],
+     [
+      "constraint",
+      [
+       "why",
+       "was"
+      ]
+     ]
+    ],
+    "witnesses": [
+     [
+      "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+      639,
+      679
+     ]
+    ]
+   },
+   "copy": "were",
+   "copy_options": [
+    "were"
+   ],
+   "exact": false,
+   "foil": false,
+   "index": 237,
+   "panel": "evaluation/mc160_open_test.json",
+   "story": "mc160.test.59"
+  }
+ ]
+}
