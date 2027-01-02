@@ -123,7 +123,7 @@ if __name__ == '__main__':
     report = dict(switches=switches(),control=trace(),panel=panel())
     value = json.dumps(report,allow_nan=False,sort_keys=True)
     if '--verify' in sys.argv:
-        assert json.loads(value) == json.loads((DIR.parent/'revision'/'synthesis.json').read_text())
+        assert json.loads(value) == json.loads((DIR.parent/'context'/'synthesis.json').read_text())
         print('Verified both work budgets, paired interventions, replay and withdrawal.')
     else:
         print(value)

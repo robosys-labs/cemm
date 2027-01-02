@@ -1,0 +1,1524 @@
+{
+ "controls": {
+  "records": [
+   [
+    false,
+    false,
+    false,
+    false,
+    [
+     [
+      "ye",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "wei",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    false,
+    false,
+    false,
+    true,
+    [
+     [
+      "ye",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "wei",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    false,
+    false,
+    true,
+    false,
+    [
+     [
+      "\u5479\u5465",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "\u5477\u5465\u5469",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    false,
+    false,
+    true,
+    true,
+    [
+     [
+      "\u5479\u5465",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "\u5477\u5465\u5469",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    false,
+    true,
+    false,
+    false,
+    [
+     [
+      "ye",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "wei",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    false,
+    true,
+    false,
+    true,
+    [
+     [
+      "ye",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "wei",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    false,
+    true,
+    true,
+    false,
+    [
+     [
+      "\u5479\u5465",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "\u5477\u5465\u5469",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    false,
+    true,
+    true,
+    true,
+    [
+     [
+      "\u5479\u5465",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "\u5477\u5465\u5469",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    true,
+    false,
+    false,
+    false,
+    [
+     [
+      "ye",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "wei",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    true,
+    false,
+    false,
+    true,
+    [
+     [
+      "ye",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "wei",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    true,
+    false,
+    true,
+    false,
+    [
+     [
+      "\u5479\u5465",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "\u5477\u5465\u5469",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    true,
+    false,
+    true,
+    true,
+    [
+     [
+      "\u5479\u5465",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "\u5477\u5465\u5469",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    true,
+    true,
+    false,
+    false,
+    [
+     [
+      "ye",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "wei",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    true,
+    true,
+    false,
+    true,
+    [
+     [
+      "ye",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "wei",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    true,
+    true,
+    true,
+    false,
+    [
+     [
+      "\u5479\u5465",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "\u5477\u5465\u5469",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ],
+   [
+    true,
+    true,
+    true,
+    true,
+    [
+     [
+      "\u5479\u5465",
+      0.95,
+      0.05000000000000001
+     ],
+     [
+      "\u5477\u5465\u5469",
+      0.95,
+      0.05000000000000001
+     ]
+    ]
+   ]
+  ],
+  "totals": {
+   "cases": 32,
+   "estimate": 32,
+   "first": 16,
+   "last": 16,
+   "selected": 0
+  }
+ },
+ "source": {
+  "counts": [
+   {
+    "active": 0,
+    "proposals": 0,
+    "questions": 504,
+    "stories": 116,
+    "with_weight": 0
+   },
+   {
+    "active": 3,
+    "comparable": 0,
+    "matches": 0,
+    "proposals": 5,
+    "questions": 491,
+    "stories": 113,
+    "with_weight": 1
+   },
+   {
+    "active": 4,
+    "comparable": 0,
+    "matches": 0,
+    "proposals": 6,
+    "questions": 478,
+    "stories": 110,
+    "with_weight": 1
+   }
+  ],
+  "proposals": [
+   {
+    "assignment": [],
+    "cue": [
+     "is",
+     "not"
+    ],
+    "evidence": [
+     [
+      "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+      157,
+      194
+     ],
+     [
+      "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+      721,
+      741
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.f6d66470362c4f5077dfc03f093d3e2dd5426cc77a286e4494f6e311ba1389e4",
+      544,
+      546
+     ],
+     [
+      "passage.f6d66470362c4f5077dfc03f093d3e2dd5426cc77a286e4494f6e311ba1389e4",
+      551,
+      594
+     ]
+    ],
+    "prior": 1,
+    "revision": 2,
+    "site": [
+     "passage.f6d66470362c4f5077dfc03f093d3e2dd5426cc77a286e4494f6e311ba1389e4",
+     519,
+     594
+    ],
+    "story": "mc160.test.37",
+    "unresolved": [
+     [
+      "correspondence"
+     ],
+     [
+      "budget"
+     ]
+    ]
+   },
+   {
+    "assignment": [],
+    "cue": [
+     "is",
+     "not"
+    ],
+    "evidence": [
+     [
+      "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+      157,
+      194
+     ],
+     [
+      "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+      721,
+      741
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.f6d66470362c4f5077dfc03f093d3e2dd5426cc77a286e4494f6e311ba1389e4",
+      544,
+      546
+     ],
+     [
+      "passage.f6d66470362c4f5077dfc03f093d3e2dd5426cc77a286e4494f6e311ba1389e4",
+      551,
+      594
+     ]
+    ],
+    "prior": 2,
+    "revision": 3,
+    "site": [
+     "passage.f6d66470362c4f5077dfc03f093d3e2dd5426cc77a286e4494f6e311ba1389e4",
+     519,
+     594
+    ],
+    "story": "mc160.test.37",
+    "unresolved": [
+     [
+      "correspondence"
+     ],
+     [
+      "budget"
+     ]
+    ]
+   },
+   {
+    "assignment": [
+     0.95,
+     0.05000000000000001
+    ],
+    "cue": [
+     "sat",
+     "and"
+    ],
+    "evidence": [
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      113,
+      166
+     ],
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      1215,
+      1234
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      34,
+      37
+     ],
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      42,
+      73
+     ]
+    ],
+    "prior": 1,
+    "revision": 2,
+    "site": [
+     "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+     34,
+     85
+    ],
+    "story": "mc160.test.48",
+    "unresolved": [
+     [
+      "correspondence"
+     ]
+    ]
+   },
+   {
+    "assignment": [],
+    "cue": [
+     "sat",
+     "and"
+    ],
+    "evidence": [
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      113,
+      166
+     ],
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      1215,
+      1234
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      962,
+      965
+     ],
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      970,
+      974
+     ]
+    ],
+    "prior": 1,
+    "revision": 2,
+    "site": [
+     "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+     962,
+     1068
+    ],
+    "story": "mc160.test.48",
+    "unresolved": [
+     [
+      "correspondence"
+     ],
+     [
+      "budget"
+     ]
+    ]
+   },
+   {
+    "assignment": [],
+    "cue": [
+     "sat",
+     "and"
+    ],
+    "evidence": [
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      113,
+      166
+     ],
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      1215,
+      1234
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      962,
+      965
+     ],
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      970,
+      1047
+     ]
+    ],
+    "prior": 1,
+    "revision": 2,
+    "site": [
+     "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+     962,
+     1068
+    ],
+    "story": "mc160.test.48",
+    "unresolved": [
+     [
+      "correspondence"
+     ],
+     [
+      "budget"
+     ]
+    ]
+   },
+   {
+    "assignment": [
+     0.95,
+     0.05000000000000001
+    ],
+    "cue": [
+     "sat",
+     "and"
+    ],
+    "evidence": [
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      113,
+      166
+     ],
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      1215,
+      1234
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      34,
+      37
+     ],
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      42,
+      73
+     ]
+    ],
+    "prior": 2,
+    "revision": 3,
+    "site": [
+     "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+     34,
+     85
+    ],
+    "story": "mc160.test.48",
+    "unresolved": [
+     [
+      "correspondence"
+     ]
+    ]
+   },
+   {
+    "assignment": [],
+    "cue": [
+     "sat",
+     "and"
+    ],
+    "evidence": [
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      113,
+      166
+     ],
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      1215,
+      1234
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      962,
+      965
+     ],
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      970,
+      974
+     ]
+    ],
+    "prior": 2,
+    "revision": 3,
+    "site": [
+     "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+     962,
+     1068
+    ],
+    "story": "mc160.test.48",
+    "unresolved": [
+     [
+      "correspondence"
+     ],
+     [
+      "budget"
+     ]
+    ]
+   },
+   {
+    "assignment": [],
+    "cue": [
+     "sat",
+     "and"
+    ],
+    "evidence": [
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      113,
+      166
+     ],
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      1215,
+      1234
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      962,
+      965
+     ],
+     [
+      "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+      970,
+      1047
+     ]
+    ],
+    "prior": 2,
+    "revision": 3,
+    "site": [
+     "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+     962,
+     1068
+    ],
+    "story": "mc160.test.48",
+    "unresolved": [
+     [
+      "correspondence"
+     ],
+     [
+      "budget"
+     ]
+    ]
+   },
+   {
+    "assignment": [],
+    "cue": [
+     "sat",
+     "and"
+    ],
+    "evidence": [
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      113,
+      166
+     ],
+     [
+      "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+      1215,
+      1234
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+      503,
+      587
+     ],
+     [
+      "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+      592,
+      604
+     ]
+    ],
+    "prior": 2,
+    "revision": 3,
+    "site": [
+     "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+     503,
+     634
+    ],
+    "story": "mc160.test.49",
+    "unresolved": [
+     [
+      "correspondence"
+     ],
+     [
+      "budget"
+     ]
+    ]
+   },
+   {
+    "assignment": [],
+    "cue": [
+     "said"
+    ],
+    "evidence": [
+     [
+      "passage.95457af34a851b38e7f07a6f7a5b3d2d4c442f321bbbe7851d8dc16efb3a78dd",
+      952,
+      991
+     ],
+     [
+      "passage.95457af34a851b38e7f07a6f7a5b3d2d4c442f321bbbe7851d8dc16efb3a78dd",
+      1046,
+      1077
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.13601ce3e48068b2e5ea1c13e41458c8757e6dd961041ee6bdf387dcfe8ac94e",
+      359,
+      366
+     ],
+     [
+      "passage.13601ce3e48068b2e5ea1c13e41458c8757e6dd961041ee6bdf387dcfe8ac94e",
+      370,
+      412
+     ]
+    ],
+    "prior": 1,
+    "revision": 2,
+    "site": [
+     "passage.13601ce3e48068b2e5ea1c13e41458c8757e6dd961041ee6bdf387dcfe8ac94e",
+     347,
+     412
+    ],
+    "story": "mc160.test.58",
+    "unresolved": [
+     [
+      "correspondence"
+     ],
+     [
+      "budget"
+     ]
+    ]
+   },
+   {
+    "assignment": [],
+    "cue": [
+     "said"
+    ],
+    "evidence": [
+     [
+      "passage.95457af34a851b38e7f07a6f7a5b3d2d4c442f321bbbe7851d8dc16efb3a78dd",
+      952,
+      991
+     ],
+     [
+      "passage.95457af34a851b38e7f07a6f7a5b3d2d4c442f321bbbe7851d8dc16efb3a78dd",
+      1046,
+      1077
+     ]
+    ],
+    "measured": [],
+    "panel": "evaluation/mc160_open_test.json",
+    "ports": [
+     [
+      "passage.13601ce3e48068b2e5ea1c13e41458c8757e6dd961041ee6bdf387dcfe8ac94e",
+      359,
+      366
+     ],
+     [
+      "passage.13601ce3e48068b2e5ea1c13e41458c8757e6dd961041ee6bdf387dcfe8ac94e",
+      370,
+      412
+     ]
+    ],
+    "prior": 2,
+    "revision": 3,
+    "site": [
+     "passage.13601ce3e48068b2e5ea1c13e41458c8757e6dd961041ee6bdf387dcfe8ac94e",
+     347,
+     412
+    ],
+    "story": "mc160.test.58",
+    "unresolved": [
+     [
+      "correspondence"
+     ],
+     [
+      "budget"
+     ]
+    ]
+   }
+  ]
+ },
+ "trace": {
+  "methods": {
+   "_bind": {
+    "first": 260,
+    "last": 320,
+    "module": "cemm_lightsaber.facade",
+    "note": "Recognize repeated support without inventing a later intervention.",
+    "sha256": "b5bb66c1d30adea5271abd2e9a4d7b9fe16b0fbb96570349cbf4e427eb32a2ae"
+   },
+   "_context": {
+    "first": 589,
+    "last": 638,
+    "module": "cemm_lightsaber.roles",
+    "note": "Keep displacement and approximate forms explicit.",
+    "sha256": "7cd062faadf9a95427ae2be869e13dbf2e6ba0bcada1fc17f107a64c4e76b6fb"
+   },
+   "_insets": {
+    "first": 641,
+    "last": 679,
+    "module": "cemm_lightsaber.roles",
+    "note": "Retain both sides of an interior constraint on one addressed window.",
+    "sha256": "be378a8cf162489ebdb9664208e961a1be9508576d3e710cf34745571283a2a5"
+   },
+   "_reports": {
+    "first": 539,
+    "last": 586,
+    "module": "cemm_lightsaber.roles",
+    "note": "Substitute new participants before a question. Never borrow future measurements.",
+    "sha256": "1d9222965dd20d7589bb1ad0dc939275ff133e7253e1df5a4dc9e9ac625df23b"
+   },
+   "assignment_weights": {
+    "first": 500,
+    "last": 512,
+    "module": "cemm_lightsaber.learning",
+    "note": "Shared-origin likelihoods over rival role assignments and independence.",
+    "sha256": "05aadab025a483ad6f18c637b8a00588fc968e9092b0e4c46ece3386f39655e5"
+   },
+   "extend": {
+    "first": 682,
+    "last": 703,
+    "module": "cemm_lightsaber.roles",
+    "note": "Preserve the existing interpretation of an effect or fully matched field.",
+    "sha256": "542b96a2bfd5c4c718f45077ef85978a9a378b96e5d74942949ae7e761ec7015"
+   },
+   "partitions": {
+    "first": 74,
+    "last": 85,
+    "module": "cemm_lightsaber.induction",
+    "note": "A partition already holds the missing interval, formerly only as a cue.",
+    "sha256": "5957b174c0432be7b341bb384119fb7ff54def7c1333e632218a05e03b969fa2"
+   },
+   "project": {
+    "first": 440,
+    "last": 505,
+    "module": "cemm_lightsaber.induction",
+    "note": "The original direct projection requests one of two outside arguments.",
+    "sha256": "3e9e7f720caaa33dcf9e62c97806f59e476b50bf6691bf8a56e949e3a6726e39"
+   },
+   "report_templates": {
+    "first": 80,
+    "last": 82,
+    "module": "cemm_lightsaber.memory",
+    "note": "The projection is derived from live observations at the current revision.",
+    "sha256": "a5b7c5b9055492bff95859a3e242ce60984074e55526afb0c5d0f0d73dce1bd7"
+   },
+   "templates": {
+    "first": 477,
+    "last": 536,
+    "module": "cemm_lightsaber.roles",
+    "note": "Align a later observation and keep opposing values on the same interior role.",
+    "sha256": "77d8493a586c465d16d0c938972367b6066e78a50fcae2227c514518059ffe58"
+   }
+  },
+  "steps": [
+   [
+    "fresh",
+    "ask",
+    [
+     "example",
+     "swapped"
+    ],
+    [
+     {
+      "answer": null,
+      "estimate": null,
+      "owner": "overlay",
+      "ranks": [],
+      "revision": 1,
+      "roots": [],
+      "unresolved": [
+       [
+        "unresolved"
+       ],
+       [
+        "alignment"
+       ]
+      ],
+      "witnesses": []
+     },
+     {
+      "answer": null,
+      "estimate": "Ted",
+      "owner": "the scarf",
+      "ranks": [
+       [
+        1,
+        "Ted",
+        0.95,
+        [
+         [
+          "correspondence"
+         ]
+        ]
+       ],
+       [
+        2,
+        null,
+        0.05000000000000003,
+        [
+         [
+          "implicit"
+         ],
+         [
+          "independent"
+         ]
+        ]
+       ]
+      ],
+      "revision": 2,
+      "roots": [
+       "passage.284b5da72fcb8963845048ed49b1ec54b64681e7c3adc653ceecd380e3004972",
+       "t"
+      ],
+      "unresolved": [
+       [
+        "correspondence"
+       ]
+      ],
+      "witnesses": [
+       [
+        "passage.284b5da72fcb8963845048ed49b1ec54b64681e7c3adc653ceecd380e3004972",
+        0,
+        27
+       ],
+       [
+        "t",
+        0,
+        27
+       ],
+       [
+        "t",
+        29,
+        49
+       ]
+      ]
+     },
+     {
+      "answer": null,
+      "estimate": "Una",
+      "owner": "the scarf",
+      "ranks": [
+       [
+        1,
+        "Una",
+        0.95,
+        [
+         [
+          "correspondence"
+         ]
+        ]
+       ],
+       [
+        2,
+        null,
+        0.05000000000000001,
+        [
+         [
+          "implicit"
+         ],
+         [
+          "independent"
+         ]
+        ]
+       ]
+      ],
+      "revision": 3,
+      "roots": [
+       "passage.284b5da72fcb8963845048ed49b1ec54b64681e7c3adc653ceecd380e3004972",
+       "u"
+      ],
+      "unresolved": [
+       [
+        "correspondence"
+       ]
+      ],
+      "witnesses": [
+       [
+        "passage.284b5da72fcb8963845048ed49b1ec54b64681e7c3adc653ceecd380e3004972",
+        0,
+        27
+       ],
+       [
+        "u",
+        0,
+        27
+       ],
+       [
+        "u",
+        29,
+        48
+       ]
+      ]
+     },
+     {
+      "answer": null,
+      "estimate": null,
+      "owner": "overlay",
+      "ranks": [],
+      "revision": 4,
+      "roots": [],
+      "unresolved": [
+       [
+        "unresolved"
+       ],
+       [
+        "alignment"
+       ]
+      ],
+      "witnesses": []
+     },
+     {
+      "answer": null,
+      "estimate": "Ted",
+      "owner": "the scarf",
+      "ranks": [
+       [
+        1,
+        "Ted",
+        0.95,
+        [
+         [
+          "correspondence"
+         ]
+        ]
+       ],
+       [
+        2,
+        null,
+        0.05000000000000003,
+        [
+         [
+          "implicit"
+         ],
+         [
+          "independent"
+         ]
+        ]
+       ]
+      ],
+      "revision": 2,
+      "roots": [
+       "passage.284b5da72fcb8963845048ed49b1ec54b64681e7c3adc653ceecd380e3004972",
+       "t"
+      ],
+      "unresolved": [
+       [
+        "correspondence"
+       ]
+      ],
+      "witnesses": [
+       [
+        "passage.284b5da72fcb8963845048ed49b1ec54b64681e7c3adc653ceecd380e3004972",
+        0,
+        27
+       ],
+       [
+        "t",
+        0,
+        27
+       ],
+       [
+        "t",
+        29,
+        49
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "target",
+    "query",
+    [
+     "opaque",
+     "opposite"
+    ],
+    [
+     {
+      "answer": null,
+      "estimate": null,
+      "owner": "overlay",
+      "ranks": [],
+      "revision": 1,
+      "roots": [],
+      "unresolved": [
+       [
+        "unresolved"
+       ],
+       [
+        "alignment"
+       ]
+      ],
+      "witnesses": []
+     },
+     {
+      "answer": null,
+      "estimate": "wei",
+      "owner": "zie",
+      "ranks": [
+       [
+        1,
+        "wei",
+        0.95,
+        [
+         [
+          "correspondence"
+         ]
+        ]
+       ],
+       [
+        2,
+        null,
+        0.05000000000000001,
+        [
+         [
+          "implicit"
+         ],
+         [
+          "independent"
+         ]
+        ]
+       ]
+      ],
+      "revision": 2,
+      "roots": [
+       "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+       "t"
+      ],
+      "unresolved": [
+       [
+        "correspondence"
+       ]
+      ],
+      "witnesses": [
+       [
+        "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+        0,
+        18
+       ],
+       [
+        "t",
+        0,
+        16
+       ],
+       [
+        "t",
+        18,
+        27
+       ]
+      ]
+     },
+     {
+      "answer": null,
+      "estimate": "ye",
+      "owner": "zie",
+      "ranks": [
+       [
+        1,
+        "ye",
+        0.95,
+        [
+         [
+          "correspondence"
+         ]
+        ]
+       ],
+       [
+        2,
+        null,
+        0.05000000000000001,
+        [
+         [
+          "implicit"
+         ],
+         [
+          "independent"
+         ]
+        ]
+       ]
+      ],
+      "revision": 3,
+      "roots": [
+       "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+       "u"
+      ],
+      "unresolved": [
+       [
+        "correspondence"
+       ]
+      ],
+      "witnesses": [
+       [
+        "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+        0,
+        18
+       ],
+       [
+        "u",
+        0,
+        16
+       ],
+       [
+        "u",
+        18,
+        27
+       ]
+      ]
+     },
+     {
+      "answer": null,
+      "estimate": null,
+      "owner": "overlay",
+      "ranks": [],
+      "revision": 4,
+      "roots": [],
+      "unresolved": [
+       [
+        "unresolved"
+       ],
+       [
+        "alignment"
+       ]
+      ],
+      "witnesses": []
+     },
+     {
+      "answer": null,
+      "estimate": "wei",
+      "owner": "zie",
+      "ranks": [
+       [
+        1,
+        "wei",
+        0.95,
+        [
+         [
+          "correspondence"
+         ]
+        ]
+       ],
+       [
+        2,
+        null,
+        0.05000000000000001,
+        [
+         [
+          "implicit"
+         ],
+         [
+          "independent"
+         ]
+        ]
+       ]
+      ],
+      "revision": 2,
+      "roots": [
+       "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+       "t"
+      ],
+      "unresolved": [
+       [
+        "correspondence"
+       ]
+      ],
+      "witnesses": [
+       [
+        "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+        0,
+        18
+       ],
+       [
+        "t",
+        0,
+        16
+       ],
+       [
+        "t",
+        18,
+        27
+       ]
+      ]
+     }
+    ]
+   ],
+   [
+    "target",
+    "alternative",
+    [
+     "translation",
+     "opposite_order"
+    ],
+    [
+     {
+      "answer": null,
+      "estimate": null,
+      "owner": "overlay",
+      "ranks": [],
+      "revision": 1,
+      "roots": [],
+      "unresolved": [
+       [
+        "unresolved"
+       ],
+       [
+        "alignment"
+       ]
+      ],
+      "witnesses": []
+     },
+     {
+      "answer": null,
+      "estimate": "zie",
+      "owner": "(('ye foo', 'bar wei'),)",
+      "ranks": [
+       [
+        1,
+        "zie",
+        1.0,
+        [
+         [
+          "equivalence"
+         ]
+        ]
+       ]
+      ],
+      "revision": 2,
+      "roots": [
+       "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+       "t"
+      ],
+      "unresolved": [
+       [
+        "equivalence"
+       ]
+      ],
+      "witnesses": [
+       [
+        "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+        0,
+        18
+       ],
+       [
+        "t",
+        0,
+        10
+       ],
+       [
+        "t",
+        12,
+        22
+       ]
+      ]
+     },
+     {
+      "answer": null,
+      "estimate": null,
+      "owner": "overlay",
+      "ranks": [],
+      "revision": 3,
+      "roots": [],
+      "unresolved": [
+       [
+        "unresolved"
+       ],
+       [
+        "alignment"
+       ]
+      ],
+      "witnesses": []
+     },
+     {
+      "answer": null,
+      "estimate": null,
+      "owner": "overlay",
+      "ranks": [],
+      "revision": 4,
+      "roots": [],
+      "unresolved": [
+       [
+        "unresolved"
+       ],
+       [
+        "alignment"
+       ]
+      ],
+      "witnesses": []
+     },
+     {
+      "answer": null,
+      "estimate": "zie",
+      "owner": "(('ye foo', 'bar wei'),)",
+      "ranks": [
+       [
+        1,
+        "zie",
+        1.0,
+        [
+         [
+          "equivalence"
+         ]
+        ]
+       ]
+      ],
+      "revision": 2,
+      "roots": [
+       "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+       "t"
+      ],
+      "unresolved": [
+       [
+        "equivalence"
+       ]
+      ],
+      "witnesses": [
+       [
+        "passage.479d7826a23b28b3df70b6394c1dcc48ad80a8684933e4546eceab2525785a14",
+        0,
+        18
+       ],
+       [
+        "t",
+        0,
+        10
+       ],
+       [
+        "t",
+        12,
+        22
+       ]
+      ]
+     }
+    ]
+   ]
+  ]
+ }
+}
