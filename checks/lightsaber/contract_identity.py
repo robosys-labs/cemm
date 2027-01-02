@@ -76,6 +76,11 @@ class Identity(unittest.TestCase):
         self.assertIsNone(p.best)
         self.assertTrue(p.validation.open_dependencies)
         self.assertEqual(p.validation,validate(r.snapshot(),p.request,p.solution,p.binding))
+        alternate = r.ask(D['alias_probe'])
+        self.assertEqual(alternate.estimate,D['next'])
+        self.assertIsNone(alternate.best)
+        self.assertIn(('identity',),alternate.validation.open_dependencies)
+        self.assertTrue(len(alternate.validation.replay_trace)>=9)
 
     def test_alternative_measurements_compete(self):
         r = train('longer')
@@ -158,7 +163,10 @@ class Identity(unittest.TestCase):
         self.assertEqual(t.forecast.prediction,t.actual)
         self.assertEqual(t.forecast.prior,prior.prior)
         r.correct('one',text(*initial,'reversed'),new_root='change')
-        self.assertIsNone(r.transition_events()[-1].forecast.prediction)
+        revised, = (t for t in r.transition_events() if t.report.owner=='new')
+        self.assertIsNone(revised.forecast.prediction)
+        fresh, = r.transition_forecasts(D['withheld'])
+        self.assertIsNone(fresh.prediction)
 
     def test_plain_event_discovery_without_paired_descriptions(self):
         r = train('prose')

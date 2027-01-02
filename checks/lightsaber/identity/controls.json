@@ -10,6 +10,7 @@
   "event": "a1 g0 new1.",
   "other": "new1 q0 b1.",
   "alias_target": "a2 r0 x2. b2 r0 x2. a2 s0 y2. b2 s0 y2. a2 p0 old2. b2 g0 new2. a2 p0 t0?",
+  "alias_probe": "a2 r0 x2. b2 r0 x2. a2 s0 y2. b2 s0 y2. a2 p0 old2. a2 g0 new2. b2 p0 t0?",
   "query": "a2 p0 old2. a2 g0 new2. a2 p0 t0?",
   "next": "new2",
   "prior": "old2",
