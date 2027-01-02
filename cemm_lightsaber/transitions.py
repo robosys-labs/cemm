@@ -488,19 +488,25 @@ def project(q,match,exp,gaps,snapshot,noise):
         if (f.origin not in witnesses or witnesses-{f.origin,f.action}
                 or any(o.answer not in available for o in match.options)):
             continue
-        posterior = learning.posterior(dict(f.rows),tuple(c for c,_ in f.prior))
-        values = dict(f.outputs)
-        values[_NULL] = None
-        weights = learning.project_values(posterior,values)
-        support = tuple(e for o in match.options for e in o.support)
-        evidence = tuple(dict.fromkeys((*support,*f.inputs,f.origin,f.action)))
-        local = tuple(e for e in evidence if e in exp.attestations)
-        residual = tuple(g for o in match.options for g in o.missing)
-        if f.identity:
-            residual += (('identity',),)
-        missing = tuple(dict.fromkeys(gaps+residual+(('alignment',),('effect',))))
-        bindings = tuple(Binding(v,evidence,missing,(),weights[v])
-                         for v in sorted(weights,key=lambda v:(-weights[v],repr(v))))
-        facts = ((f.origin.address,match.relation,match.key,site.before[0]),)
-        return NativeSolution(q,bindings,posterior,reconstruction=(facts,exp.references,site),
-                              inline=local,interpretation=match)
+        return conditional(q,match,exp,gaps,f,(('identity',),) if f.identity else ())
+    from . import recurrence
+    return recurrence.project(q,match,exp,gaps,snapshot,noise)
+
+
+def conditional(q,match,exp,gaps,f,obligations):
+    """Reconstruct the proposed effect with its alternatives and open obligations."""
+    site = f.site
+    posterior = learning.posterior(dict(f.rows),tuple(c for c,_ in f.prior))
+    values = dict(f.outputs)
+    values[_NULL] = None
+    weights = learning.project_values(posterior,values)
+    support = tuple(e for o in match.options for e in o.support)
+    evidence = tuple(dict.fromkeys((*support,*f.inputs,f.origin,f.action)))
+    local = tuple(e for e in evidence if e in exp.attestations)
+    residual = tuple(g for o in match.options for g in o.missing)
+    missing = tuple(dict.fromkeys(gaps+residual+obligations+(('alignment',),('effect',))))
+    bindings = tuple(Binding(v,evidence,missing,(),weights[v])
+                     for v in sorted(weights,key=lambda v:(-weights[v],repr(v))))
+    facts = ((f.origin.address,match.relation,match.key,site.before[0]),)
+    return NativeSolution(q,bindings,posterior,reconstruction=(facts,exp.references,site),
+                          inline=local,interpretation=match)

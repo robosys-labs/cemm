@@ -2,7 +2,7 @@
 from dataclasses import dataclass, replace
 from hashlib import sha256
 
-from . import boundaries, induction, learning, memory, selfmodel, transitions
+from . import boundaries, induction, learning, memory, recurrence, selfmodel, transitions
 from .algebra import Force, Frame, Request
 from .engine import align, read, units, instantiate, _extensions, _decompose, _spans
 from .graph import Graph
@@ -471,6 +471,16 @@ class Reader:
 
     def transition_forecasts(self,prefix):
         return self._transitions(prefix)[0].pending
+
+    def event_forecasts(self,prefix):
+        return self.event_preview(prefix).pending
+
+    def event_preview(self,prefix):
+        s = self.snapshot()
+        return recurrence.preview(s,s.analyze(prefix),self._noise)
+
+    def event_transfers(self):
+        return tuple(recurrence.index(self.snapshot(),self._noise))
 
     def next_states(self,prefix):
         trace,stored = self._transitions(prefix)
