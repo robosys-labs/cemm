@@ -1,0 +1,147 @@
+{
+  "baseline_failure": "FAILED (failures=6, errors=2)",
+  "commits": {
+    "base": "7a5f25015af5ee735c6a80dec344650303bf1d44",
+    "codeR": "0b1224af6cbb38be484daa4ff438a39f319c7f07",
+    "diagR": "5860c2693ce9632abe43d3aae7b0a72841784e12",
+    "evidenceR": "844a3e84ae1c84cf28345285d562aad3c6fc3908",
+    "testsR": "005489a67259f426a92670f2f6199500f2627ace"
+  },
+  "files": {
+    "cemm_lightsaber/__init__.py": "400cd39c26e084343fd612956ca8927b349cb4a8dd86ba1460aabfa93ffb95e5",
+    "cemm_lightsaber/algebra.py": "ef769a4fa45cf5008e6b2cd0d78b546b06f424aadac0b9336528d456aa752f4f",
+    "cemm_lightsaber/boundaries.py": "1c8ef59d71ebcc753b525ef66a969d9c6d1bfb708f5ab8cab8e372d0ddde3b2e",
+    "cemm_lightsaber/continuity.py": "c176857cc2bda2de3e5c04d10bcf67af4cac4387e6650dec272313391988016f",
+    "cemm_lightsaber/engine.py": "7d0600b005816da0f121f4168ce0d5f29ab167252f0ba2e09b79f06da7696f17",
+    "cemm_lightsaber/facade.py": "f87f0df109c06bf9b85e8346226c57e5b9a38e8f2c859014ec2b7b3e2d2d4320",
+    "cemm_lightsaber/graph.py": "0f64c143ec0251ab7445a9205c73c8c80f445e249a4d9674337091787d6cd6d0",
+    "cemm_lightsaber/induction.py": "a5ca92becee8dab69ec700a4eed6f252884fc4d31e22d7b48d68559f24120a49",
+    "cemm_lightsaber/learning.py": "4f5d45664ef77666dc0c48a5327784e890ba350b5c2ea557a7c738f0914c2056",
+    "cemm_lightsaber/memory.py": "181c46c66792afdfcfd0845b51a7084b7bbc1dcaa62a25593b76c3601bb9fdc9",
+    "cemm_lightsaber/recurrence.py": "c4b76035b6285fe0ec4a60faeb1d4f4a78dacd0e9715c4e164b354afb35b7b45",
+    "cemm_lightsaber/selfmodel.py": "88edc53a11cddf72e007c5aa4bae187f6f4b218b85b11b19306f846c0f5b365c",
+    "cemm_lightsaber/sequence.py": "52212c1028b72a77c88d87b5ab3a3c7fa8b120bfb5b3854a132ec5b8ec876cb9",
+    "cemm_lightsaber/situation.py": "ff009a7d67b97820178303b593e046ba399546e1b0274ccc5f96ef7ae3fa7603",
+    "cemm_lightsaber/solve.py": "4f28eb0017207d8937b94cd1512b1ecc679d81b0ed7bddc96d064329f460a0c8",
+    "cemm_lightsaber/source.py": "a95e1681dedbc37d79c462714c9eb22ce96a51ae14476bf07d3689f221ded90d",
+    "cemm_lightsaber/synthesis.py": "51ad76050141eaf4a62eb8c027faa3e686e3565c969354aaf8c3b84143310d8d",
+    "cemm_lightsaber/transitions.py": "82e693db2e7ef2f7f1936d46c2aa8d5b208261072d94ac3825eea4c6a0e44f4c",
+    "cemm_lightsaber/validation.py": "1a154f015c121c80e43b877deab00ee6151006885412f28b9717f3b72e673b26",
+    "checks/lightsaber/contract_synthesis.py": "6349edd80a1d7cb449cfee1eb41d757f0bcd5e821669ad7cb417890ffd856d09",
+    "checks/lightsaber/experiments/reachability.py": "dfa0e2a7bdc489c70c90714f900a456490ee86217d792cb5f46ba9381bfd5543",
+    "checks/lightsaber/experiments/reserved.py": "38fb9218b9ba83abea7acf8e0f487c5c918d8ab01460009e235a5bd7bbb33943",
+    "checks/lightsaber/fourway.py": "f92784961878e1bc70035f78f84c3436ab30e83f915d4669074defda07bcb30d",
+    "checks/lightsaber/synthesis/after.json": "41576b462414f7d46a703f5c9cc992a1c37f3314476abf960548f8fc4ef68d47",
+    "checks/lightsaber/synthesis/atomic.json": "1f2cbadbbea3280be82af2c68e820f45bbfe0d81801befb397da3bf720b334a2",
+    "checks/lightsaber/synthesis/audit.json": "8042952eed31634780636416633672070bf2bf0be1cef29cbd2ed9392e8ea44f",
+    "checks/lightsaber/synthesis/before.json": "41576b462414f7d46a703f5c9cc992a1c37f3314476abf960548f8fc4ef68d47",
+    "checks/lightsaber/synthesis/matrix.csv": "9fe9dac2446eae1d1ff6d458f7a53cc36ab90dd6f5ba7585add1e1001828b058",
+    "checks/lightsaber/synthesis/reachability.json": "6ed0c327a99530de02ed5e9096600f4b528afb8e5aabe0cc839b378f25f65874",
+    "checks/lightsaber/synthesis/requests.json": "95eb636410c3ed92ac6d736cda44846cf67b19a965db908488b0f25d365dca36",
+    "checks/lightsaber/synthesis/reserved.json": "054dd2a78df99ae00dffbcf519f6d1002a6032050856665288b90688f94a47f4",
+    "checks/lightsaber/synthesis/scenes.json": "730990d98dc8911706f52f4461c972b9ea6eca23dd535d7fff85f6da54233e67",
+    "checks/lightsaber/synthesis/switch.json": "3ecab55af075900dffc3002aa861bd7b95c9ac97a1b6695d6422a47ffa02f926",
+    "checks/lightsaber/synthesis/trace.json": "06ac9415a22204a124aaf52d3d1995328878ed15303d801b1926987760d8fba5",
+    "checks/lightsaber/synthesis_eval.py": "10995ae3b53970e9e1515be0ab845f2fe9329666f1bcbaa2b6428c154a3e1ca5"
+  },
+  "final_504_sha256": "5e2122182983d0d92ef071bee1f1fc6c1e74c34d8fe6a8f42794fb6d36ba750e",
+  "initial_504_sha256": "5e2122182983d0d92ef071bee1f1fc6c1e74c34d8fe6a8f42794fb6d36ba750e",
+  "legacy_funnel": {
+    "funnel": {
+      "em": 0.0417,
+      "f1": 0.0547,
+      "n": 240,
+      "stages": {
+        "covered_decide_hypothesis": 7,
+        "covered_decide_supported": 21,
+        "covered_decide_unresolved": 8,
+        "executed_but_audit_fails": 12,
+        "no_plan": 26,
+        "plan_no_execution": 166
+      }
+    }
+  },
+  "legacy_roles": {
+    "role_accuracy": {
+      "cases": 44,
+      "correct": 123,
+      "misses": [],
+      "recall": 1.0,
+      "triples": 123
+    }
+  },
+  "orders": "1440 native order/noise combinations passed",
+  "paired_experiments": {
+    "change": "aecafd3f2ebd242a3fd51b34f7a3116af7f1c9436f2f368413f85c4f523eb1dc",
+    "displacement": "4066c148e79bec9556bd5e20bb3557e5e758f11952fd0ad5f47c5a913d867bdf",
+    "identity": "ead62005a6688f399439db8cbd3e0b5cede21f3deb355b314dd9886de3168c59",
+    "incidental": "06bd088ee077d933a5a981bece4dfabd101f4320034a3d2af3d54341e31b1dc1",
+    "opportunities": "0488d1c130d84bae74fa850d08eea01347674d4dc0206f98995d5fae74447a70",
+    "partial": "3cdffb259cf38a8f231992b23374d4651f91bd5382bbe91d40052c68a135ae77",
+    "participants": "5fc5cf8b3631b9455c64708587a40a0b9d9abd060b0e165bce7e27bc9ccc9987",
+    "pos-copy": "0d29c95f43ebf9fc4db7fd9be24d0610b12fc24fd16d664481f16335439bb3d5",
+    "pos-first": "0d29c95f43ebf9fc4db7fd9be24d0610b12fc24fd16d664481f16335439bb3d5",
+    "pos-last": "0d29c95f43ebf9fc4db7fd9be24d0610b12fc24fd16d664481f16335439bb3d5",
+    "pos-left": "0d29c95f43ebf9fc4db7fd9be24d0610b12fc24fd16d664481f16335439bb3d5",
+    "pos-right": "0d29c95f43ebf9fc4db7fd9be24d0610b12fc24fd16d664481f16335439bb3d5",
+    "preceding": "9b39776f8da5f91e6c11675725d807b17713921f6ae560a99ef8bfa99968a3de",
+    "recurrence": "4db34c2f59c68c362a183d2f9e3552551835076db60b78e01d6654cd8d9f47a7"
+  },
+  "prior_preserved": 953,
+  "pythonhashseed": 42,
+  "results": {
+    "acceptance": {
+      "passed": 58,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2",
+      "subset": false,
+      "tests": 58
+    },
+    "all": {
+      "passed": 187,
+      "results_sha256": "622acc1fd05d39340ebaf5a684c6743353037729061dea02e6610efcfadcc53f",
+      "subset": false,
+      "tests": 187
+    },
+    "atomic": {
+      "passed": 14,
+      "results_sha256": "334fbfb7a4aa1cb5d3b96b7433ebcab44337a16d4fec356885695812398638bf",
+      "subset": true,
+      "tests": 14
+    },
+    "checks": {
+      "passed": 439,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676",
+      "subset": false,
+      "tests": 439
+    },
+    "contracts": {
+      "passed": 32,
+      "results_sha256": "6db7ea3feb58d5fe2e7a75cc380f7a46846c609fafa8a451c71afc4e0ce33fc3",
+      "subset": true,
+      "tests": 32
+    },
+    "tests": {
+      "passed": 283,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819",
+      "subset": false,
+      "tests": 283
+    }
+  },
+  "runtime": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "unique_tests": 967,
+  "verified": [
+    "verify_development",
+    "discourse",
+    "composition_eval",
+    "discovery_eval",
+    "change_eval",
+    "recurrence_eval",
+    "correspondence_eval",
+    "synthesis_eval",
+    "frontier",
+    "one_two",
+    "scoring",
+    "arithmetic"
+  ],
+  "wheel_import_replay_withdrawal": true
+}

@@ -1,0 +1,54 @@
+{
+  "1": [
+    {
+      "complete": 34,
+      "forecasts": 0,
+      "inverse": 0,
+      "local_complete": 46,
+      "local_paths": 14880,
+      "matched": 0,
+      "questions": 491,
+      "stories": 113,
+      "tested": 0,
+      "with_local_paths": 94
+    },
+    {
+      "complete": 59,
+      "forecasts": 0,
+      "inverse": 0,
+      "local_complete": 70,
+      "local_paths": 48658,
+      "matched": 0,
+      "questions": 491,
+      "stories": 113,
+      "tested": 0,
+      "with_local_paths": 94
+    }
+  ],
+  "2": [
+    {
+      "complete": 22,
+      "forecasts": 0,
+      "inverse": 0,
+      "local_complete": 45,
+      "local_paths": 14455,
+      "matched": 0,
+      "questions": 478,
+      "stories": 110,
+      "tested": 0,
+      "with_local_paths": 91
+    },
+    {
+      "complete": 53,
+      "forecasts": 0,
+      "inverse": 0,
+      "local_complete": 67,
+      "local_paths": 48024,
+      "matched": 0,
+      "questions": 478,
+      "stories": 110,
+      "tested": 0,
+      "with_local_paths": 91
+    }
+  ]
+}
