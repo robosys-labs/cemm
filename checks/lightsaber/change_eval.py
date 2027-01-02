@@ -13,6 +13,7 @@ from unittest.mock import patch
 from cemm_lightsaber import transitions
 from cemm_lightsaber.facade import Reader
 from cemm_lightsaber.validation import validate
+from .role_snapshots import expected as snapshot
 from .composition_eval import BASE, HERE, PANEL, cases, digest, normalize
 from .discovery_eval import projection
 
@@ -126,7 +127,7 @@ def review(previous,current):
 
 def audit():
     protocol = json.loads((PANEL/'protocol.json').read_text())
-    previous = json.loads((HERE/'partial'/'cold.json').read_text())
+    previous = snapshot('partial/cold.json')
     baseline = json.loads((HERE/'change'/'audit.json').read_text())
     result = {}
     for name in protocol['independent']:
@@ -177,7 +178,7 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     output = json.dumps(audit(),sort_keys=True,separators=(',',':'),allow_nan=False)
     if sys.argv[1:]==['--verify']:
-        assert json.loads(output)==json.loads((HERE/'identity'/'audit.json').read_text())
+        assert json.loads(output)==snapshot('identity/audit.json')
         print('Replayed source prefixes, journals and paired projections on 504 questions.')
     else:
         print(output)

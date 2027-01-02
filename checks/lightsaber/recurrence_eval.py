@@ -9,6 +9,7 @@ from cemm_lightsaber import recurrence
 from cemm_lightsaber.facade import Reader
 from cemm_lightsaber.validation import validate
 from .change_eval import signature, span
+from .role_snapshots import expected as snapshot
 from .composition_eval import BASE, HERE, PANEL, cases, digest, normalize
 from .discovery_eval import projection
 
@@ -78,7 +79,7 @@ def audit():
     settings = json.loads((PANEL/'protocol.json').read_text())
     for file,expected in settings['sha256'].items():
         assert digest(BASE/file)==expected
-    previous = json.loads((HERE/'identity/audit.json').read_text())
+    previous = snapshot('identity/audit.json')
     options = dict(budget=settings['budget'],observation_noise=settings['noise'])
     results = {}
     for name in settings['independent']:
@@ -129,7 +130,7 @@ if __name__=='__main__':
     if sys.argv[1:]==['--verify']:
         # The original predictions remain the denominator for the paired audit.
         assert digest(DIR/'audit.json')=='b266c780755b3f6ebf777847ef49bfc4868b4b52b590d88ef14f67ff2c1dfa6c'
-        assert json.loads(output)==json.loads((HERE/'correspondence/audit.json').read_text())
+        assert json.loads(output)==snapshot('correspondence/audit.json')
         print('Verified prior-only forecasts and all paired questions.')
     else:
         print(output)

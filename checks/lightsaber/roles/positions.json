@@ -1,0 +1,151 @@
+{
+  "counts": {
+    "first": {
+      "answered": 12,
+      "eligible": 11,
+      "exact": 2,
+      "foil_error": 0,
+      "questions": 504,
+      "wrong": 10
+    },
+    "last": {
+      "answered": 12,
+      "eligible": 11,
+      "exact": 5,
+      "foil_error": 0,
+      "questions": 504,
+      "wrong": 7
+    },
+    "whole": {
+      "answered": 12,
+      "eligible": 11,
+      "exact": 7,
+      "foil_error": 0,
+      "questions": 504,
+      "wrong": 5
+    }
+  },
+  "opportunities": [
+    [
+      "evaluation/ordinary_a6.txt",
+      40,
+      "A Quiet Game",
+      null,
+      {
+        "first": "The",
+        "last": "baby",
+        "whole": "The baby"
+      }
+    ],
+    [
+      "evaluation/prose_holdout_v1.json",
+      35,
+      "H08",
+      null,
+      {
+        "first": "Coach",
+        "last": "Diaz",
+        "whole": "Coach Diaz"
+      }
+    ],
+    [
+      "evaluation/prose_holdout_v1.json",
+      100,
+      "H21",
+      null,
+      {
+        "first": "Nguyen",
+        "last": "Nguyen",
+        "whole": "Nguyen"
+      }
+    ],
+    [
+      "evaluation/prose_holdout_v1.json",
+      113,
+      "H23",
+      null,
+      {
+        "first": "Alvarez",
+        "last": "husband",
+        "whole": "Alvarez placed towels around the cabinet while her husband"
+      }
+    ],
+    [
+      "evaluation/prose_holdout_v1.json",
+      158,
+      "H32",
+      null,
+      {
+        "first": "His",
+        "last": "Yasmin",
+        "whole": "His sister Yasmin"
+      }
+    ],
+    [
+      "evaluation/prose_holdout_v1.json",
+      178,
+      "H36",
+      null,
+      {
+        "first": "apologized",
+        "last": "and",
+        "whole": "apologized and"
+      }
+    ],
+    [
+      "evaluation/prose_holdout_v1.json",
+      193,
+      "H39",
+      null,
+      {
+        "first": "Vet",
+        "last": "Sam",
+        "whole": "Vet technician Sam"
+      }
+    ],
+    [
+      "evaluation/mc160_open_test.json",
+      58,
+      "mc160.test.14",
+      null,
+      {
+        "first": "The",
+        "last": "chipmunk",
+        "whole": "The chipmunk"
+      }
+    ],
+    [
+      "evaluation/mc160_open_test.json",
+      139,
+      "mc160.test.34",
+      "Jim",
+      {
+        "first": "Jim",
+        "last": "Jim",
+        "whole": "Jim"
+      }
+    ],
+    [
+      "evaluation/mc160_open_test.json",
+      181,
+      "mc160.test.45",
+      null,
+      {
+        "first": "His",
+        "last": "name",
+        "whole": "His name"
+      }
+    ],
+    [
+      "evaluation/mc160_open_test.json",
+      201,
+      "mc160.test.50",
+      "It",
+      {
+        "first": "It",
+        "last": "It",
+        "whole": "It"
+      }
+    ]
+  ]
+}

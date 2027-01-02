@@ -7,6 +7,7 @@ import sys
 from unittest.mock import patch
 
 from cemm_lightsaber import boundaries, facade, induction, learning, validation
+from .role_snapshots import expected as snapshot
 from .composition_eval import BASE, HERE, PANEL, cases, digest, normalize
 from .diagnostics import code
 
@@ -93,8 +94,8 @@ def projection(p):
 
 def audit():
     protocol = json.loads((PANEL/'protocol.json').read_text())
-    recorded = json.loads((DIR/'cold.json').read_text())
-    original = json.loads((HERE/'discovery'/'cold.json').read_text())
+    recorded = snapshot('partial/cold.json')
+    original = snapshot('discovery/cold.json')
     assert recorded['journal_unchanged'] and not recorded['items']
     methods = (induction.partitions,induction.parallels,induction.Frontier.environments,
                induction.joins,induction.correspondences,induction.project,induction.solve,
@@ -178,7 +179,7 @@ if __name__ == '__main__':
         raise RuntimeError('Enable assertions')
     result = json.dumps(audit(),indent=2,sort_keys=True,allow_nan=False)
     if sys.argv[1:] == ['--verify']:
-        assert json.loads(result) == json.loads((DIR/'audit.json').read_text())
+        assert json.loads(result) == snapshot('partial/audit.json')
         print('Verified 504 cold starts, transfer ablations and source traces.')
     else:
         print(result)

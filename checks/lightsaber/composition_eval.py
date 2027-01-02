@@ -134,11 +134,12 @@ if __name__ == '__main__':
     output = json.dumps(evaluate('--confirm' in sys.argv,cold='--cold' in sys.argv),
                         indent=2,sort_keys=True,allow_nan=False)
     if sys.argv[1:] == ['--verify']:
+        from .role_snapshots import expected as snapshot
         previous = json.loads((PANEL/'result.json').read_text())
         current = json.loads(output)
         assert previous['fresh'] == current['fresh'] and previous['items'] == current['items']
-        assert json.loads((HERE/'partial'/'replay.json').read_text()) == current
-        assert json.loads((HERE/'partial'/'cold.json').read_text()) == json.loads(
+        assert snapshot('partial/replay.json') == current
+        assert snapshot('partial/cold.json') == json.loads(
             json.dumps(evaluate(cold=True)))
         assert json.loads((PANEL/'confirmation_result.json').read_text()) == json.loads(json.dumps(evaluate(True)))
         print('Verified held-out prose scores and all item outcomes.')
