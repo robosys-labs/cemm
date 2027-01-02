@@ -119,30 +119,68 @@ def operation(site):
     return induction.field(pattern[1:-1],int(pattern[-1]==('target',)))
 
 
-def trajectories(history,site):
-    """Can the measured role itself name an initial state next time?
+def _intervals(pattern):
+    """Separate the ordered typed roles from their intervening material."""
+    roles,spans = [],[[]]
+    for item in pattern:
+        if isinstance(item,str):
+            spans[-1].append(item)
+        else:
+            roles.append(item)
+            spans.append([])
+    return tuple(roles),spans
 
-    Infer this within an operation only. Distinct training episodes must
-    predict the same role under changes of both target and value. This
-    transports existing likelihoods and adds no extra trial.
+
+def _extends(a,b,target):
+    """Anti-unify two observed intervals without wildcarding a whole cue.
+
+    Only a region that actually varied can absorb new material. Require
+    the invariant material on both sides of that region to survive.
     """
+    if a==b:
+        return a==target
+    start = end = 0
+    for x,y in zip(a,b):
+        if x!=y:
+            break
+        start += 1
+    for x,y in zip(reversed(a[start:]),reversed(b[start:])):
+        if x!=y:
+            break
+        end += 1
+    return (0<start+end<=len(target) and target[:start]==a[:start]
+            and (not end or target[-end:]==a[-end:]))
+
+
+def trajectories(history,site):
+    """Learn a reusable action shape and its observable output frame.
+
+    Two independent assignments must support the same program. Transfer
+    their original contrasts once, with no additional vote for induction.
+    """
+    roles,target = _intervals(site.pattern)
     groups = defaultdict(list)
     for t in history:
-        f = t.forecast
-        if (f.site.pattern==site.pattern and f.site.relation!=site.relation
-                and induction.field(*t.sensor)==site.relation):
-            groups[f.site.block].append(t)
-    for block,group in groups.items():
-        if any(t.preference not in ('read','write') for t in group):
+        earlier = t.forecast.site
+        sensor = induction.field(*t.sensor)
+        if site.relation not in (earlier.relation,sensor):
             continue
-        roles = {next(code for code,value in t.forecast.outputs
-                      if value.casefold()==t.actual.casefold()) for t in group}
-        if len(roles)!=1:
+        previous,spans = _intervals(earlier.pattern)
+        if previous==roles:
+            groups[earlier.relation,sensor].append((t,spans))
+    for group in groups.values():
+        if any(t.preference not in ('read','write') for t,_ in group):
             continue
-        for a,b in combinations(group,2):
-            if (a.forecast.participants.isdisjoint(b.forecast.participants)
-                    and a.actual.casefold()!=b.actual.casefold()
-                    and a.forecast.origin!=b.forecast.origin
-                    and a.forecast.action!=b.forecast.action and a.report!=b.report):
-                yield block
-                break
+        programs = {next(code for code,value in t.forecast.outputs
+                         if value.casefold()==t.actual.casefold()) for t,_ in group}
+        if len(programs)!=1:
+            continue
+        for (a,x),(b,y) in combinations(group,2):
+            if (not a.forecast.participants.isdisjoint(b.forecast.participants)
+                    or a.actual.casefold()==b.actual.casefold()
+                    or a.forecast.origin==b.forecast.origin
+                    or a.forecast.action==b.forecast.action or a.report==b.report):
+                continue
+            if all(_extends(u,v,w) for u,v,w in zip(x,y,target)):
+                yield a.forecast.site.block
+                yield b.forecast.site.block

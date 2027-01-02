@@ -243,7 +243,7 @@ def _forecast(pre,action,site,page,history,basis,context,identity):
     for t in history:
         f = t.forecast
         op = ()
-        if f.site.pattern!=site.pattern:
+        if f.site.pattern!=site.pattern and f.site.block not in learned:
             op = context.bridge(operation(f.site),operation(site),t.evidence)
             if not op:
                 continue
