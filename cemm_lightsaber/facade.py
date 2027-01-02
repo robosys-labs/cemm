@@ -344,6 +344,9 @@ def _question(s, text):
             exp = s.analyze(prefix)
             readings = induction.project(exp.relations, s.views['attestations'],
                                          tuple(text[start:end].split()), s.budget, bool(prefix))
+            from . import synthesis
+            readings = synthesis.extend(s, exp, text[start:end].split(),
+                                        s.evidence[_CONFIG].payload[1], bool(prefix), readings)
             if not readings:
                 readings = transitions.align(exp,s,text[start:end].split(),s.evidence[_CONFIG].payload[1])
             if not readings and len(text[start:end].split()) >= 3:
@@ -471,6 +474,11 @@ class Reader:
 
     def transition_forecasts(self,prefix):
         return self._transitions(prefix)[0].pending
+
+    def meaning_preview(self, prefix, *, work=None):
+        from . import synthesis
+        s = self.snapshot()
+        return synthesis.preview(s,s.analyze(prefix),self._noise,work)
 
     def event_forecasts(self,prefix):
         return self.event_preview(prefix).pending

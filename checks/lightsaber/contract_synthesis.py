@@ -50,11 +50,11 @@ class GraphDiscovery(unittest.TestCase):
         self.assertFalse(p.inverse)
         for k, v in (('next', True), ('wrong', False)):
             observed = r.meaning_preview(D['third']+' '+D[k])
-            t, = [t for t in observed.trials if t.prediction == p]
+            t, = [t for t in observed.trials if t.prediction.frozen == p.frozen]
             self.assertEqual(t.matched, v)
             self.assertLessEqual(max(e.address.end for e in p.path.witnesses),
                                  t.observation.address.start)
-            self.assertNotIn(t.observation.witness, p.support)
+            self.assertNotIn(t.observation.witness, t.prediction.support)
         self.assertEqual(r.journal(),journal)
 
     def test_forward_inverse_and_all_dependencies(self):
@@ -133,3 +133,43 @@ class GraphDiscovery(unittest.TestCase):
         self.assertEqual(complete.trials,more.trials)
         self.assertTrue(more.complete)
         self.assertFalse(partial.complete)
+
+    def test_earlier_reversed_alias_reopens_path(self):
+        r = read(D['first'],D['second'])
+        self.assertIsNone(ask(r,'changed','forward').estimate)
+        r.ingest(D['aliases'],root='links',family='other')
+        p = ask(r,'changed','forward')
+        self.assertEqual(p.best,E)
+        self.assertIn('links',p.observation_roots)
+        self.assertEqual(ask(r,'changed','reverse').best,A)
+        r.retract('links')
+        self.assertIsNone(ask(r,'changed','forward').estimate)
+
+    def test_partial_alignment_keeps_unexplained_material(self):
+        r = read(D['extra'])
+        p = ask(r,'third','forward')
+        self.assertEqual(p.estimate,E)
+        self.assertIn(('residual',),p.validation.open_dependencies)
+        self.assertIsNone(p.best)
+
+    def test_disagreement_is_not_a_second_confirmation(self):
+        r = read(D['first'],D['second'])
+        t = r.meaning_preview(D['unsupported'])
+        self.assertTrue(any(not trial.matched for trial in t.trials))
+        self.assertFalse(any(p.values==(A,E) for p in t.pending))
+        self.assertEqual(ask(r,'unsupported','forward').best,Y)
+
+    def test_repeated_source_does_not_supply_prediction_credit(self):
+        r = read(D['first'],D['first'])
+        self.assertFalse(r.meaning_preview(D['third']).trials)
+        r.ingest(D['second'],root='2',family='0')
+        trace = r.meaning_preview(D['third'])
+        self.assertEqual(len(trace.trials),1)
+        original = read(D['first'],D['second']).meaning_preview(D['third'])
+        self.assertEqual([p.weights for p in original.pending if p.values==(A,E)],
+                         [p.weights for p in trace.pending if p.values==(A,E)])
+
+    def test_empty_inline_chart_cannot_inherit_a_remote_binding(self):
+        r = read(D['first'],D['second'],D['third'])
+        self.assertEqual(r.ask(D['forward']).best, E)
+        self.assertIsNone(r.ask(C+'. '+D['forward']).estimate)
