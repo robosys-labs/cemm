@@ -1,0 +1,8 @@
+{
+  "base": "d00136633ab0e0941dbd7a2dc50dc8e4140ad260",
+  "panels": "composition/protocol.json",
+  "pairs": "Every original story and question, no seeds, no cross-story context, fresh reader, no updates. Use the archived pre-change run as an independent check on the disabled arm.",
+  "score": "Same casefold and whitespace exactness. Estimates and declined answers do not count. Publish foil errors, wrong answers and losses. Do not tune using the answer keys.",
+  "interventions": "Disable shared-role binding and graph narrowing while keeping raw observations. For a changed shared-span selection, mask the other mentions with length-preserving symbols, keeping the target clause, all locations and the question fixed. Repeat on the original journal. Record competing positional controls and distinguish reproduction of the same value from new information.",
+  "scope": "Inspected development panels. A within-passage link is not evidence of a reusable event or generalization to other documents."
+}
