@@ -32,5 +32,16 @@
   "flow": "Noah picked a lantern first. The lantern glowed faintly.",
   "next": "Later Mia picked a torch instead.",
   "follows": "The torch flickered twice.",
-  "word": "torch"
+  "word": "torch",
+  "failed": "a3 z3 c0 m0 x3 b3. w0 q3 l8 l9.",
+  "fourth": "a4 z4 c0 m0 x4 b4.",
+  "next_arg": "x4",
+  "dispatch": "The canoe remained near Jos. From Jos Sade brought the canoe toward Wamba. The canoe remained near Wamba.",
+  "relocation": "The skiff remained near Makurdi. Leaving Makurdi two porters shifted the skiff by road into Effurun. The skiff remained near Effurun.",
+  "journey": "The dinghy remained near Lokoja. Outside Lokoja Nkem quietly towed the dinghy all the way downriver past Idah.",
+  "destination": "Idah",
+  "arrival": "The dinghy remained near Idah.",
+  "request": "The dinghy remained near what?",
+  "alt": "The dinghy remained near Lokoja.",
+  "unrelated": "Newcomers waited outside."
 }

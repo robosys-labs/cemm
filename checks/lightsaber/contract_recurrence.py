@@ -22,10 +22,43 @@ def train(*names,**kwargs):
 
 
 class Recurrence(unittest.TestCase):
+    def test_variable_intervals_with_disjoint_action_vocabulary(self):
+        r = train('dispatch','relocation')
+        f, = [f for f in r.event_forecasts(D['journey']) if f.field]
+        self.assertTrue(f.structural)
+        self.assertEqual(f.prediction,D['destination'])
+        self.assertEqual(r.ask(text('journey','request')).estimate,D['destination'])
+        self.assertFalse(any(f.field for f in train('dispatch').event_forecasts(D['journey'])))
+        for outcome,success in [('arrival',True),('alt',False),('unrelated',False)]:
+            reader = Reader.replay(r.journal())
+            reader.ingest(text('journey',outcome),root='last',family='g')
+            t, = [t for t in reader.event_transfers() if t.forecast.field]
+            self.assertEqual(t.forecast.prediction,f.prediction)
+            self.assertEqual(t.correct,success)
+            if outcome=='unrelated':
+                self.assertEqual(t.forecast.prior,t.updated)
+
+    def test_negative_role_measurement_survives_until_withdrawn(self):
+        r = train('local')
+        r.ingest(D['failed'],root='fail',family='b')
+        t, = r.event_transfers()
+        self.assertFalse(t.correct)
+        f, = r.event_forecasts(D['fourth'])
+        self.assertEqual(len(f.rows),2)
+        self.assertEqual(t.updated,f.prior)
+        self.assertIsNone(f.prediction)
+        r.retract('fail')
+        restored, = r.event_forecasts(D['fourth'])
+        self.assertEqual(restored.prediction,D['next_arg'])
+
     def test_changed_action_words_without_a_shared_literal(self):
         for a,b,expected in (('base','second','novel'),('hold1','counter','prior')):
             r = train(a,b)
-            f, = r.event_forecasts(D['third'])
+            # With persistence, the inverse direction also survives.
+            forecasts = r.event_forecasts(D['third'])
+            f, = [x for x in forecasts if x.site.before==(D['prior'],)]
+            if expected=='prior':
+                self.assertEqual(len({x.field for x in forecasts}),2)
             self.assertEqual(f.prediction,D[expected])
             self.assertEqual(len(f.inputs),6)
             self.assertEqual(len(f.rows),2)
