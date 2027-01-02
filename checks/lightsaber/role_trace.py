@@ -71,7 +71,7 @@ def construction_counts(pool,budget,target):
 
 def report():
     config = json.loads((PANEL/'protocol.json').read_text())
-    audited = json.loads((DIR.parent/'revision/audit.json').read_text())
+    audited = json.loads((DIR.parent/'context/audit.json').read_text())
     notes = {
         learning._stage:'Independent measured fields can share a parameter block.',
         memory.project:'The observation identifies a row. Only the origin determines its family.',
@@ -139,7 +139,7 @@ if __name__=='__main__':
         raise RuntimeError('enable assertions')
     value = json.dumps(report(),sort_keys=True,indent=1,allow_nan=False)
     if '--verify' in sys.argv:
-        assert json.loads(value)==json.loads((DIR.parent/'revision/trace.json').read_text())
+        assert json.loads(value)==json.loads((DIR.parent/'context/trace.json').read_text())
         print('Verified omitted-slot opportunities, bindings and replay.')
     else:
         print(value)

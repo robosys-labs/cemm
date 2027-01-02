@@ -1,0 +1,64 @@
+{
+  "scores": {
+    "both": {
+      "n": 504,
+      "proposed": 504,
+      "retained": 504,
+      "executed": 426,
+      "selected": 411,
+      "rendered": 411,
+      "exact": 203,
+      "top5": 212,
+      "foil_error": 1
+    },
+    "scene": {
+      "n": 504,
+      "proposed": 172,
+      "retained": 167,
+      "executed": 167,
+      "selected": 10,
+      "rendered": 10,
+      "exact": 7,
+      "top5": 10,
+      "foil_error": 0
+    },
+    "request": {
+      "n": 504,
+      "proposed": 504,
+      "retained": 504,
+      "executed": 17,
+      "selected": 13,
+      "rendered": 13,
+      "exact": 4,
+      "top5": 7,
+      "foil_error": 0
+    },
+    "neither": {
+      "n": 504,
+      "proposed": 165,
+      "retained": 160,
+      "executed": 160,
+      "selected": 8,
+      "rendered": 8,
+      "exact": 6,
+      "top5": 8,
+      "foil_error": 0
+    }
+  },
+  "exact_patterns": {
+    "1000": 193,
+    "0000": 259,
+    "1010": 3,
+    "1101": 5,
+    "1111": 1,
+    "1100": 1
+  },
+  "stories": 116,
+  "frames": 464,
+  "revision": 1,
+  "sha256": {
+    "requests.json": "95eb636410c3ed92ac6d736cda44846cf67b19a965db908488b0f25d365dca36",
+    "scenes.json": "730990d98dc8911706f52f4461c972b9ea6eca23dd535d7fff85f6da54233e67"
+  },
+  "details_sha256": "7d3e1b6c2b64fd5c4d81fc0a810188d59796966c4c86e383361ac926408e5a51"
+}

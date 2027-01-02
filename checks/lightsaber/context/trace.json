@@ -1,0 +1,6590 @@
+{
+ "changes_and_errors": [
+  [
+   "evaluation/ordinary_a6.txt",
+   17,
+   "The Long Walk",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "the milk",
+     "owner": "(('grandpa carried', 'in his bag'),)",
+     "ranks": [
+      [
+       1,
+       "the milk",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "what",
+          "did"
+         ]
+        ],
+        [
+         "form"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "what",
+        "did"
+       ]
+      ],
+      [
+       "form"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+       93,
+       128
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": null,
+     "owner": "overlay",
+     "ranks": [],
+     "revision": 1,
+     "roots": [],
+     "unresolved": [
+      [
+       "unresolved"
+      ],
+      [
+       "alignment"
+      ]
+     ],
+     "witnesses": []
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Grandpa carried",
+       "the milk",
+       "in his bag"
+      ],
+      "cue": [
+       [
+        "grandpa carried",
+        "in his bag"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+        93,
+        108
+       ],
+       [
+        "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+        109,
+        117
+       ],
+       [
+        "passage.a4508a802affb0247b735eef87d4838a1e9f92ba2b4eae7bf9c749b6d791bf84",
+        118,
+        128
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   40,
+   "A Quiet Game",
+   {
+    "after": {
+     "answer": "The baby",
+     "estimate": "The baby",
+     "owner": "asleep",
+     "ranks": [
+      [
+       1,
+       "The baby",
+       1.0,
+       []
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.8941db8cb7aee1dad204fdec0793c8335793f696d6cfbcab2a5beedef9adc148"
+     ],
+     "unresolved": [],
+     "witnesses": [
+      [
+       "passage.8941db8cb7aee1dad204fdec0793c8335793f696d6cfbcab2a5beedef9adc148",
+       0,
+       50
+      ],
+      [
+       "passage.8941db8cb7aee1dad204fdec0793c8335793f696d6cfbcab2a5beedef9adc148",
+       52,
+       105
+      ],
+      [
+       "passage.8941db8cb7aee1dad204fdec0793c8335793f696d6cfbcab2a5beedef9adc148",
+       156,
+       194
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": null,
+     "owner": "overlay",
+     "ranks": [],
+     "revision": 1,
+     "roots": [],
+     "unresolved": [
+      [
+       "unresolved"
+      ],
+      [
+       "alignment"
+      ]
+     ],
+     "witnesses": []
+    },
+    "bound_query_ends": [
+     false,
+     false
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "The baby",
+       "asleep"
+      ],
+      "cue": [
+       "fell"
+      ],
+      "gaps": [],
+      "hole": 0,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.8941db8cb7aee1dad204fdec0793c8335793f696d6cfbcab2a5beedef9adc148",
+        0,
+        8
+       ],
+       [
+        "passage.8941db8cb7aee1dad204fdec0793c8335793f696d6cfbcab2a5beedef9adc148",
+        14,
+        20
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   10,
+   "H03",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "tomato seedlings in her community garden",
+     "owner": "(('ana planted', 'in april'),)",
+     "ranks": [
+      [
+       1,
+       "tomato seedlings in her community garden",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "what",
+          "did"
+         ]
+        ],
+        [
+         "form"
+        ],
+        [
+         "boundary"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "what",
+        "did"
+       ]
+      ],
+      [
+       "form"
+      ],
+      [
+       "boundary"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+       0,
+       61
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "Ana planted tomato seedlings in her community garden",
+     "owner": "April",
+     "ranks": [
+      [
+       1,
+       "Ana planted tomato seedlings in her community garden",
+       1.0,
+       [
+        [
+         "constraint",
+         4,
+         6
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459"
+     ],
+     "unresolved": [
+      [
+       "constraint",
+       4,
+       6
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+       0,
+       61
+      ],
+      [
+       "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+       104,
+       129
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Ana planted",
+       "tomato seedlings in her community garden",
+       "in April"
+      ],
+      "cue": [
+       [
+        "ana planted",
+        "in april"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+        0,
+        11
+       ],
+       [
+        "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+        12,
+        52
+       ],
+       [
+        "passage.1a0d1a84e1ff8b0029eddaaf7d5b6947258745d3a13eac7cb6368cbbfccd1459",
+        53,
+        61
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   35,
+   "H08",
+   {
+    "after": {
+     "answer": "Coach Diaz",
+     "estimate": "Coach Diaz",
+     "owner": "soccer practice indoors",
+     "ranks": [
+      [
+       1,
+       "Coach Diaz",
+       1.0,
+       []
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.88fa7b897c351295d0b85761d74fc330d0abe1c11fe18c459282b65df4c8258c"
+     ],
+     "unresolved": [],
+     "witnesses": [
+      [
+       "passage.88fa7b897c351295d0b85761d74fc330d0abe1c11fe18c459282b65df4c8258c",
+       0,
+       94
+      ],
+      [
+       "passage.88fa7b897c351295d0b85761d74fc330d0abe1c11fe18c459282b65df4c8258c",
+       334,
+       413
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": null,
+     "owner": "overlay",
+     "ranks": [],
+     "revision": 1,
+     "roots": [],
+     "unresolved": [
+      [
+       "unresolved"
+      ],
+      [
+       "alignment"
+      ]
+     ],
+     "witnesses": []
+    },
+    "bound_query_ends": [
+     true,
+     false
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Coach Diaz",
+       "soccer practice indoors"
+      ],
+      "cue": [
+       "moved"
+      ],
+      "gaps": [],
+      "hole": 0,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.88fa7b897c351295d0b85761d74fc330d0abe1c11fe18c459282b65df4c8258c",
+        0,
+        10
+       ],
+       [
+        "passage.88fa7b897c351295d0b85761d74fc330d0abe1c11fe18c459282b65df4c8258c",
+        17,
+        40
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   57,
+   "H12",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "melted the cheese but",
+     "owner": "(('their first test', 'burned the crust'),)",
+     "ranks": [
+      [
+       1,
+       "melted the cheese but",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "why",
+          "did"
+         ]
+        ],
+        [
+         "form"
+        ],
+        [
+         "boundary"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "why",
+        "did"
+       ]
+      ],
+      [
+       "form"
+      ],
+      [
+       "boundary"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       109,
+       164
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "Their first test melted the cheese but burned",
+     "owner": "crust",
+     "ranks": [
+      [
+       1,
+       "Their first test melted the cheese but burned",
+       1.0,
+       [
+        [
+         "constraint",
+         6,
+         8
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50"
+     ],
+     "unresolved": [
+      [
+       "constraint",
+       6,
+       8
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       109,
+       164
+      ],
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       0,
+       20
+      ],
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       166,
+       225
+      ],
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       253,
+       341
+      ],
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       403,
+       450
+      ],
+      [
+       "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+       452,
+       521
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Their first test",
+       "melted the cheese but",
+       "burned the crust"
+      ],
+      "cue": [
+       [
+        "their first test",
+        "burned the crust"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "why",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+        109,
+        125
+       ],
+       [
+        "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+        126,
+        147
+       ],
+       [
+        "passage.5e16ecbc68954592bf6c3281c1a7482626142aa27834aa3b3662d2b9bd5aee50",
+        148,
+        164
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   100,
+   "H21",
+   {
+    "after": {
+     "answer": "Nguyen",
+     "estimate": "Nguyen",
+     "owner": "his driveway before dawn",
+     "ranks": [
+      [
+       1,
+       "Nguyen",
+       1.0,
+       []
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.9d042eb4204ef8a1c9ac7ea9462f573e0d47473c95eb33146b455267064c04d7"
+     ],
+     "unresolved": [],
+     "witnesses": [
+      [
+       "passage.9d042eb4204ef8a1c9ac7ea9462f573e0d47473c95eb33146b455267064c04d7",
+       24,
+       114
+      ],
+      [
+       "passage.9d042eb4204ef8a1c9ac7ea9462f573e0d47473c95eb33146b455267064c04d7",
+       339,
+       413
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "before dawn so nurses on his street could reach the main road",
+     "owner": "his",
+     "ranks": [
+      [
+       1,
+       "before dawn so nurses on his street could reach the main road",
+       1.0,
+       [
+        [
+         "residual"
+        ],
+        [
+         "constraint",
+         2,
+         4
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.9d042eb4204ef8a1c9ac7ea9462f573e0d47473c95eb33146b455267064c04d7"
+     ],
+     "unresolved": [
+      [
+       "residual"
+      ],
+      [
+       "constraint",
+       2,
+       4
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.9d042eb4204ef8a1c9ac7ea9462f573e0d47473c95eb33146b455267064c04d7",
+       24,
+       114
+      ],
+      [
+       "passage.9d042eb4204ef8a1c9ac7ea9462f573e0d47473c95eb33146b455267064c04d7",
+       116,
+       169
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     false
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Nguyen",
+       "his driveway before dawn"
+      ],
+      "cue": [
+       "shoveled"
+      ],
+      "gaps": [],
+      "hole": 0,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.9d042eb4204ef8a1c9ac7ea9462f573e0d47473c95eb33146b455267064c04d7",
+        24,
+        30
+       ],
+       [
+        "passage.9d042eb4204ef8a1c9ac7ea9462f573e0d47473c95eb33146b455267064c04d7",
+        40,
+        64
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   158,
+   "H32",
+   {
+    "after": {
+     "answer": "Yasmin",
+     "estimate": "Yasmin",
+     "owner": "the spool while omar climbed",
+     "ranks": [
+      [
+       1,
+       "Yasmin",
+       1.0,
+       []
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3"
+     ],
+     "unresolved": [],
+     "witnesses": [
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       106,
+       206
+      ],
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       254,
+       320
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "while Omar climbed carefully with a park volunteer to free the tail",
+     "owner": "the",
+     "ranks": [
+      [
+       1,
+       "while Omar climbed carefully with a park volunteer to free the tail",
+       1.0,
+       [
+        [
+         "residual"
+        ],
+        [
+         "constraint",
+         2,
+         4
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3"
+     ],
+     "unresolved": [
+      [
+       "residual"
+      ],
+      [
+       "constraint",
+       2,
+       4
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       106,
+       206
+      ],
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       208,
+       252
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     false
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Yasmin",
+       "the spool while Omar climbed"
+      ],
+      "cue": [
+       "held"
+      ],
+      "gaps": [],
+      "hole": 0,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+        117,
+        123
+       ],
+       [
+        "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+        129,
+        157
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   159,
+   "H32",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "kite",
+     "owner": "(('at the', 'festival'),)",
+     "ranks": [
+      [
+       1,
+       "kite",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "what",
+          "prize",
+          "did",
+          "omar",
+          "and",
+          "yasmin",
+          "win"
+         ]
+        ],
+        [
+         "boundary"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "what",
+        "prize",
+        "did",
+        "omar",
+        "and",
+        "yasmin",
+        "win"
+       ]
+      ],
+      [
+       "boundary"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+       0,
+       20
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": null,
+     "owner": "overlay",
+     "ranks": [],
+     "revision": 1,
+     "roots": [],
+     "unresolved": [
+      [
+       "unresolved"
+      ],
+      [
+       "alignment"
+      ]
+     ],
+     "witnesses": []
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "At the",
+       "kite",
+       "festival"
+      ],
+      "cue": [
+       [
+        "at the",
+        "festival"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "prize",
+         "did",
+         "omar",
+         "and",
+         "yasmin",
+         "win"
+        ]
+       ],
+       [
+        "boundary"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+        0,
+        6
+       ],
+       [
+        "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+        7,
+        11
+       ],
+       [
+        "passage.45a528b2b6b2467912caa80dd1dda930ce7fd1bc6d21548cacf2320ab83af3e3",
+        12,
+        20
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   178,
+   "H36",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "and",
+     "owner": "to warn Ruth before spraying again",
+     "ranks": [
+      [
+       1,
+       "and",
+       1.0,
+       [
+        [
+         "boundary"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.b30be16ae4a314d1c0b2ae11460788e3cfa55816864e4b8689601d366d006ca8"
+     ],
+     "unresolved": [
+      [
+       "boundary"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.b30be16ae4a314d1c0b2ae11460788e3cfa55816864e4b8689601d366d006ca8",
+       367,
+       425
+      ],
+      [
+       "passage.b30be16ae4a314d1c0b2ae11460788e3cfa55816864e4b8689601d366d006ca8",
+       190,
+       226
+      ],
+      [
+       "passage.b30be16ae4a314d1c0b2ae11460788e3cfa55816864e4b8689601d366d006ca8",
+       228,
+       319
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "apologized and",
+     "owner": "to",
+     "ranks": [
+      [
+       1,
+       "apologized and",
+       1.0,
+       [
+        [
+         "residual"
+        ],
+        [
+         "constraint",
+         1,
+         3
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.b30be16ae4a314d1c0b2ae11460788e3cfa55816864e4b8689601d366d006ca8"
+     ],
+     "unresolved": [
+      [
+       "residual"
+      ],
+      [
+       "constraint",
+       1,
+       3
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.b30be16ae4a314d1c0b2ae11460788e3cfa55816864e4b8689601d366d006ca8",
+       367,
+       425
+      ],
+      [
+       "passage.b30be16ae4a314d1c0b2ae11460788e3cfa55816864e4b8689601d366d006ca8",
+       427,
+       509
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     true,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "and",
+       "to warn Ruth before spraying again"
+      ],
+      "cue": [
+       "promised"
+      ],
+      "gaps": [
+       [
+        "boundary"
+       ]
+      ],
+      "hole": 0,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.b30be16ae4a314d1c0b2ae11460788e3cfa55816864e4b8689601d366d006ca8",
+        378,
+        381
+       ],
+       [
+        "passage.b30be16ae4a314d1c0b2ae11460788e3cfa55816864e4b8689601d366d006ca8",
+        391,
+        425
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   193,
+   "H39",
+   {
+    "after": {
+     "answer": "Sam",
+     "estimate": "Sam",
+     "owner": "frequent small feedings",
+     "ranks": [
+      [
+       1,
+       "Sam",
+       1.0,
+       []
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.62b3ecf97215765abd4f52ae84e3ca5f29333cfa42efa08a3b5b248ec90bc16b"
+     ],
+     "unresolved": [],
+     "witnesses": [
+      [
+       "passage.62b3ecf97215765abd4f52ae84e3ca5f29333cfa42efa08a3b5b248ec90bc16b",
+       202,
+       287
+      ],
+      [
+       "passage.62b3ecf97215765abd4f52ae84e3ca5f29333cfa42efa08a3b5b248ec90bc16b",
+       410,
+       480
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": null,
+     "owner": "overlay",
+     "ranks": [],
+     "revision": 1,
+     "roots": [],
+     "unresolved": [
+      [
+       "unresolved"
+      ],
+      [
+       "alignment"
+      ]
+     ],
+     "witnesses": []
+    },
+    "bound_query_ends": [
+     false,
+     false
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Sam",
+       "frequent small feedings"
+      ],
+      "cue": [
+       "advised"
+      ],
+      "gaps": [],
+      "hole": 0,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.62b3ecf97215765abd4f52ae84e3ca5f29333cfa42efa08a3b5b248ec90bc16b",
+        217,
+        220
+       ],
+       [
+        "passage.62b3ecf97215765abd4f52ae84e3ca5f29333cfa42efa08a3b5b248ec90bc16b",
+        229,
+        252
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   0,
+   "mc160.test.0",
+   {
+    "after": {
+     "answer": null,
+     "estimate": null,
+     "owner": "(('todd made', 'get to the rock'), ('todd made his', 'to the rock'))",
+     "ranks": [
+      [
+       1,
+       "his first try to",
+       0.5,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "how",
+          "long",
+          "was",
+          "it",
+          "before"
+         ]
+        ],
+        [
+         "form"
+        ],
+        [
+         "boundary"
+        ]
+       ]
+      ],
+      [
+       2,
+       "first try to get",
+       0.5,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "how",
+          "long",
+          "was",
+          "it",
+          "before"
+         ]
+        ],
+        [
+         "form"
+        ],
+        [
+         "boundary"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "how",
+        "long",
+        "was",
+        "it",
+        "before"
+       ]
+      ],
+      [
+       "form"
+      ],
+      [
+       "boundary"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       895,
+       937
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": null,
+     "owner": "the rock",
+     "ranks": [
+      [
+       1,
+       "If Todd wanted to try and get",
+       0.33333333333333337,
+       [
+        [
+         "constraint",
+         8,
+         11
+        ]
+       ]
+      ],
+      [
+       2,
+       "Todd made his first try to get",
+       0.33333333333333337,
+       [
+        [
+         "constraint",
+         8,
+         11
+        ]
+       ]
+      ],
+      [
+       3,
+       "Todd gave it his all and got all the way",
+       0.33333333333333337,
+       [
+        [
+         "constraint",
+         8,
+         11
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1"
+     ],
+     "unresolved": [
+      [
+       "constraint",
+       8,
+       11
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       708,
+       749
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       141,
+       181
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       354,
+       382
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       384,
+       432
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       530,
+       600
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       602,
+       647
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       751,
+       806
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       895,
+       937
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       987,
+       1061
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       1063,
+       1134
+      ],
+      [
+       "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+       1170,
+       1204
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Todd made",
+       "his first try to",
+       "get to the rock"
+      ],
+      "cue": [
+       [
+        "todd made",
+        "get to the rock"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "how",
+         "long",
+         "was",
+         "it",
+         "before"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+        895,
+        904
+       ],
+       [
+        "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+        905,
+        921
+       ],
+       [
+        "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+        922,
+        937
+       ]
+      ]
+     },
+     {
+      "arguments": [
+       "Todd made his",
+       "first try to get",
+       "to the rock"
+      ],
+      "cue": [
+       [
+        "todd made his",
+        "to the rock"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "how",
+         "long",
+         "was",
+         "it",
+         "before"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+        895,
+        908
+       ],
+       [
+        "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+        909,
+        925
+       ],
+       [
+        "passage.836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+        926,
+        937
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   15,
+   "mc160.test.3",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "was very excited to",
+     "owner": "(('jon', 'go to the park'),)",
+     "ranks": [
+      [
+       1,
+       "was very excited to",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "why",
+          "did"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "why",
+        "did"
+       ]
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       0,
+       38
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "puppy",
+     "owner": "the park",
+     "ranks": [
+      [
+       1,
+       "puppy",
+       0.27380952380952384,
+       [
+        [
+         "constraint",
+         4,
+         7
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ],
+      [
+       2,
+       "Joe had brought his new puppy",
+       0.14523809523809525,
+       [
+        [
+         "constraint",
+         4,
+         7
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ],
+      [
+       3,
+       "brought his new puppy",
+       0.14523809523809525,
+       [
+        [
+         "constraint",
+         4,
+         7
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ],
+      [
+       4,
+       "had brought his new puppy",
+       0.14523809523809525,
+       [
+        [
+         "constraint",
+         4,
+         7
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ],
+      [
+       5,
+       "his new puppy",
+       0.14523809523809525,
+       [
+        [
+         "constraint",
+         4,
+         7
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ],
+      [
+       6,
+       "new puppy",
+       0.14523809523809525,
+       [
+        [
+         "constraint",
+         4,
+         7
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6"
+     ],
+     "unresolved": [
+      [
+       "constraint",
+       4,
+       7
+      ],
+      [
+       "extent"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       179,
+       220
+      ],
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       0,
+       38
+      ],
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       40,
+       89
+      ],
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       574,
+       622
+      ],
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       624,
+       698
+      ],
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       788,
+       855
+      ],
+      [
+       "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+       222,
+       245
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Jon",
+       "was very excited to",
+       "go to the park"
+      ],
+      "cue": [
+       [
+        "jon",
+        "go to the park"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "why",
+         "did"
+        ]
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+        0,
+        3
+       ],
+       [
+        "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+        4,
+        23
+       ],
+       [
+        "passage.335edcd3857c71ac959ab48c6eb99d43f708169421d0a0cf585a24ba9c668bc6",
+        24,
+        38
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   107,
+   "mc160.test.26",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "a name for",
+     "owner": "(('shelly had', 'her new puppy'),)",
+     "ranks": [
+      [
+       1,
+       "a name for",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "what",
+          "did"
+         ]
+        ],
+        [
+         "form"
+        ],
+        [
+         "boundary"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "what",
+        "did"
+       ]
+      ],
+      [
+       "form"
+      ],
+      [
+       "boundary"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       999,
+       1034
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "Shelly had a name for",
+     "owner": "new puppy",
+     "ranks": [
+      [
+       1,
+       "Shelly had a name for",
+       1.0,
+       [
+        [
+         "constraint",
+         4,
+         7
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c"
+     ],
+     "unresolved": [
+      [
+       "constraint",
+       4,
+       7
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       999,
+       1034
+      ],
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       23,
+       70
+      ],
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       237,
+       333
+      ],
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       505,
+       523
+      ],
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       670,
+       767
+      ],
+      [
+       "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+       769,
+       920
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Shelly had",
+       "a name for",
+       "her new puppy"
+      ],
+      "cue": [
+       [
+        "shelly had",
+        "her new puppy"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ],
+       [
+        "boundary"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+        999,
+        1009
+       ],
+       [
+        "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+        1010,
+        1020
+       ],
+       [
+        "passage.85c58718cbe49a75b84255ffd3e0d97475849dbd721870bc75138eb9594a7f1c",
+        1021,
+        1034
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   132,
+   "mc160.test.33",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "girls left the",
+     "owner": "(('the', 'zoo'),)",
+     "ranks": [
+      [
+       1,
+       "girls left the",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "what",
+          "type",
+          "of",
+          "animal",
+          "did",
+          "emily",
+          "and",
+          "evelyn",
+          "visit",
+          "first",
+          "at"
+         ]
+        ],
+        [
+         "boundary"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "what",
+        "type",
+        "of",
+        "animal",
+        "did",
+        "emily",
+        "and",
+        "evelyn",
+        "visit",
+        "first",
+        "at"
+       ]
+      ],
+      [
+       "boundary"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       1180,
+       1202
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "left",
+     "owner": "zoo",
+     "ranks": [
+      [
+       1,
+       "left",
+       0.4833333333333332,
+       [
+        [
+         "constraint",
+         11,
+         13
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ],
+      [
+       2,
+       "girls left",
+       0.2583333333333333,
+       [
+        [
+         "constraint",
+         11,
+         13
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ],
+      [
+       3,
+       "the girls left",
+       0.2583333333333333,
+       [
+        [
+         "constraint",
+         11,
+         13
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a"
+     ],
+     "unresolved": [
+      [
+       "constraint",
+       11,
+       13
+      ],
+      [
+       "extent"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       1180,
+       1202
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       164,
+       221
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       258,
+       319
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       321,
+       420
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       581,
+       643
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       646,
+       700
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       702,
+       793
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       795,
+       898
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       900,
+       964
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       966,
+       1076
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       1078,
+       1112
+      ],
+      [
+       "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+       1152,
+       1178
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "the",
+       "girls left the",
+       "zoo"
+      ],
+      "cue": [
+       [
+        "the",
+        "zoo"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "what",
+         "type",
+         "of",
+         "animal",
+         "did",
+         "emily",
+         "and",
+         "evelyn",
+         "visit",
+         "first",
+         "at"
+        ]
+       ],
+       [
+        "boundary"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+        1180,
+        1183
+       ],
+       [
+        "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+        1184,
+        1198
+       ],
+       [
+        "passage.a1606737a7e9685c94416385055f4b2f541639e3802617d1d19915407884cf1a",
+        1199,
+        1202
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   147,
+   "mc160.test.36",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "told Jane",
+     "owner": "(('mary', 'that the rain was mean'),)",
+     "ranks": [
+      [
+       1,
+       "told Jane",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "why",
+          "did"
+         ]
+        ],
+        [
+         "form"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "why",
+        "did"
+       ]
+      ],
+      [
+       "form"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       157,
+       194
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "Mary told Jane that",
+     "owner": "rain was mean",
+     "ranks": [
+      [
+       1,
+       "Mary told Jane that",
+       1.0,
+       [
+        [
+         "constraint",
+         4,
+         8
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789"
+     ],
+     "unresolved": [
+      [
+       "constraint",
+       4,
+       8
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       157,
+       194
+      ],
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       296,
+       325
+      ],
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       327,
+       353
+      ],
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       743,
+       826
+      ],
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       828,
+       942
+      ],
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       944,
+       989
+      ],
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       991,
+       1058
+      ],
+      [
+       "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+       1060,
+       1096
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Mary",
+       "told Jane",
+       "that the rain was mean"
+      ],
+      "cue": [
+       [
+        "mary",
+        "that the rain was mean"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "why",
+         "did"
+        ]
+       ],
+       [
+        "form"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+        157,
+        161
+       ],
+       [
+        "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+        162,
+        171
+       ],
+       [
+        "passage.effd0a87773cf672c41c7803d91be1b3f7ce865544647880791cdd6022311789",
+        172,
+        194
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   198,
+   "mc160.test.49",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "were",
+     "owner": "(('who', 'having the party'),)",
+     "ranks": [
+      [
+       1,
+       "were",
+       1.0,
+       [
+        [
+         "boundary"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c"
+     ],
+     "unresolved": [
+      [
+       "boundary"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+       115,
+       140
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "who were",
+     "owner": "the party",
+     "ranks": [
+      [
+       1,
+       "who were",
+       1.0,
+       [
+        [
+         "constraint",
+         2,
+         5
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c"
+     ],
+     "unresolved": [
+      [
+       "constraint",
+       2,
+       5
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+       115,
+       140
+      ],
+      [
+       "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+       394,
+       456
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     true,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "who",
+       "were",
+       "having the party"
+      ],
+      "cue": [
+       [
+        "who",
+        "having the party"
+       ]
+      ],
+      "gaps": [
+       [
+        "boundary"
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+        115,
+        118
+       ],
+       [
+        "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+        119,
+        123
+       ],
+       [
+        "passage.e2cc2142adcceef025111451ae6003a8ace26cec43ac85a9bc2349eac71bb90c",
+        124,
+        140
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   201,
+   "mc160.test.50",
+   {
+    "after": {
+     "answer": "It",
+     "estimate": "It",
+     "owner": "blue and green in color",
+     "ranks": [
+      [
+       1,
+       "It",
+       1.0,
+       []
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0"
+     ],
+     "unresolved": [],
+     "witnesses": [
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       53,
+       82
+      ],
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       114,
+       141
+      ],
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       624,
+       655
+      ],
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       802,
+       818
+      ],
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       873,
+       922
+      ]
+     ]
+    },
+    "before": {
+     "answer": "It",
+     "estimate": "It",
+     "owner": "blue and green in color",
+     "ranks": [
+      [
+       1,
+       "It",
+       1.0,
+       []
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0"
+     ],
+     "unresolved": [],
+     "witnesses": [
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       53,
+       82
+      ],
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       114,
+       141
+      ],
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       624,
+       655
+      ],
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       802,
+       818
+      ],
+      [
+       "passage.5b34961239144b769ef04e81843dffb036c46515254cfa98b5cc618f11cfbbc0",
+       873,
+       922
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": []
+   }
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   237,
+   "mc160.test.59",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "were",
+     "owner": "((\"logan's favorite toys\", 'his race cars'),)",
+     "ranks": [
+      [
+       1,
+       "were",
+       1.0,
+       [
+        [
+         "order"
+        ],
+        [
+         "constraint",
+         [
+          "why",
+          "was"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+     ],
+     "unresolved": [
+      [
+       "order"
+      ],
+      [
+       "constraint",
+       [
+        "why",
+        "was"
+       ]
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       639,
+       679
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": null,
+     "owner": "race cars",
+     "ranks": [
+      [
+       1,
+       "Logan's favorite toys were",
+       0.5,
+       [
+        [
+         "constraint",
+         5,
+         8
+        ]
+       ]
+      ],
+      [
+       2,
+       "That was because when his dad came home from work he always went to the toy room with Logan to play with",
+       0.5,
+       [
+        [
+         "constraint",
+         5,
+         8
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336"
+     ],
+     "unresolved": [
+      [
+       "constraint",
+       5,
+       8
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       639,
+       679
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       77,
+       126
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       288,
+       340
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       405,
+       449
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       451,
+       476
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       561,
+       637
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       681,
+       799
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       801,
+       886
+      ],
+      [
+       "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+       941,
+       1037
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": [
+     {
+      "arguments": [
+       "Logan's favorite toys",
+       "were",
+       "his race cars"
+      ],
+      "cue": [
+       [
+        "logan's favorite toys",
+        "his race cars"
+       ]
+      ],
+      "gaps": [
+       [
+        "order"
+       ],
+       [
+        "constraint",
+        [
+         "why",
+         "was"
+        ]
+       ]
+      ],
+      "hole": 1,
+      "implicit": false,
+      "ports": [
+       [
+        "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+        639,
+        660
+       ],
+       [
+        "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+        661,
+        665
+       ],
+       [
+        "passage.f59241c017140d8a36044e691e5fe347e0acdd53f1cfef7bb5155b2db3f80336",
+        666,
+        679
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ ],
+ "columns": [
+  "proposals",
+  "from_previous",
+  "sites",
+  "weighted",
+  "both_cues"
+ ],
+ "methods": {
+  "Index.add": {
+   "comment": "The two source offsets must belong to distinct windows in the same scope.",
+   "first": 71,
+   "last": 102,
+   "module": "cemm_lightsaber.roles",
+   "sha256": "6d0bed308bae46385265d8bf7cf9c65a7d3e0c1ec3392d8a7b190b045b2a9213"
+  },
+  "_Frontier._paths": {
+   "comment": "No endpoint can use its own path as the second observation.",
+   "first": 268,
+   "last": 284,
+   "module": "cemm_lightsaber.synthesis",
+   "sha256": "589a622ec3c3f47f6d8ddf9aac87ab37fd4fc9892a56d032e005970392e1bead"
+  },
+  "_alignments": {
+   "comment": "A first alignment is a conditional proposal with its premises.",
+   "first": 160,
+   "last": 175,
+   "module": "cemm_lightsaber.roles",
+   "sha256": "2a1117174d9611a3db3218d95bb16a4aea98822bee779a28d1f20c77c752f0f4"
+  },
+  "_assignment_mass": {
+   "comment": "Project unresolved assignment mass along with the named candidates.",
+   "first": 508,
+   "last": 534,
+   "module": "cemm_lightsaber.induction",
+   "sha256": "8a8933314a0aa8fae4675c0c384ec2e727596c2a53ca3205339424b2ef2df20e"
+  },
+  "_constructions": {
+   "comment": "Counts below isolate transfer of an omitted slot from detached spans.",
+   "first": 229,
+   "last": 279,
+   "module": "cemm_lightsaber.roles",
+   "sha256": "e31f5d2b19093513c150ed115d1143877053e9277975f536106721706bdae9b2"
+  },
+  "_interrupted": {
+   "comment": "Separate speculative reattachment from learned constructions.",
+   "first": 300,
+   "last": 339,
+   "module": "cemm_lightsaber.roles",
+   "sha256": "1ec4ce3e9131cdc381de264ed5156437cdf8a071a78e80105efde695cf0ed4f0"
+  },
+  "_question": {
+   "comment": "Pass competing bindings to the reader before solving.",
+   "first": 323,
+   "last": 387,
+   "module": "cemm_lightsaber.facade",
+   "sha256": "030d06c608df9d0867c67e27b7c8664232f3b08348cdf715550d9a981c64b149"
+  },
+  "_stage": {
+   "comment": "Independent measured fields can share a parameter block.",
+   "first": 398,
+   "last": 442,
+   "module": "cemm_lightsaber.learning",
+   "sha256": "9578f2f1a4557b180d15a888186d6e5cbf4ded0cd8127c2c424b41df951f03d8"
+  },
+  "attribute": {
+   "comment": "A forecast cannot draw on a later measurement or its own family.",
+   "first": 126,
+   "last": 176,
+   "module": "cemm_lightsaber.learning",
+   "sha256": "2e8bb869ffb96ea5f57a2bce3043bb13877d9e35666a8390396ae8d58fefc84b"
+  },
+  "extend": {
+   "comment": "The surviving request fragment must still match in order for direct narrowing.",
+   "first": 682,
+   "last": 703,
+   "module": "cemm_lightsaber.roles",
+   "sha256": "542b96a2bfd5c4c718f45077ef85978a9a378b96e5d74942949ae7e761ec7015"
+  },
+  "project": {
+   "comment": "Baseline partitions require complete opposite arguments for direct projection.",
+   "first": 440,
+   "last": 505,
+   "module": "cemm_lightsaber.induction",
+   "sha256": "3e9e7f720caaa33dcf9e62c97806f59e476b50bf6691bf8a56e949e3a6726e39"
+  },
+  "role_distribution": {
+   "comment": "One likelihood per clause pair with independent and copy alternatives.",
+   "first": 479,
+   "last": 497,
+   "module": "cemm_lightsaber.learning",
+   "sha256": "46caf68be5fdf005b0d1a9d05f53fdc8ce1e2f47f13ba5abe316ad47d8bfe965"
+  },
+  "solve": {
+   "comment": "Witnesses and unresolved dependencies stay on each alternative.",
+   "first": 537,
+   "last": 569,
+   "module": "cemm_lightsaber.induction",
+   "sha256": "915017f611c4a5d75e1600d9d1da90082fea6d80909af06da1746d83f820a469"
+  },
+  "units": {
+   "comment": "A stop can truncate a compound role before any alignment.",
+   "first": 400,
+   "last": 407,
+   "module": "cemm_lightsaber.engine",
+   "sha256": "e5d492596b9814c4fb19d386659ad0b4da841944919b43dd7f35ed06813162bd"
+  }
+ },
+ "omitted": [
+  {
+   "answer": null,
+   "estimate": null,
+   "owner": "overlay",
+   "ranks": [],
+   "revision": 1,
+   "roots": [],
+   "unresolved": [
+    [
+     "unresolved"
+    ],
+    [
+     "alignment"
+    ]
+   ],
+   "witnesses": []
+  },
+  {
+   "answer": null,
+   "estimate": "m",
+   "owner": "o",
+   "ranks": [
+    [
+     1,
+     "m",
+     0.9333333333333333,
+     [
+      [
+       "implicit"
+      ]
+     ]
+    ],
+    [
+     2,
+     "n",
+     0.03333333333333333,
+     [
+      [
+       "implicit"
+      ]
+     ]
+    ],
+    [
+     3,
+     null,
+     0.03333333333333333,
+     [
+      [
+       "implicit"
+      ],
+      [
+       "independent"
+      ]
+     ]
+    ]
+   ],
+   "revision": 2,
+   "roots": [
+    "0",
+    "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6"
+   ],
+   "unresolved": [
+    [
+     "implicit"
+    ]
+   ],
+   "witnesses": [
+    [
+     "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6",
+     8,
+     12
+    ],
+    [
+     "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6",
+     0,
+     6
+    ],
+    [
+     "0",
+     0,
+     6
+    ],
+    [
+     "0",
+     8,
+     14
+    ]
+   ]
+  },
+  {
+   "answer": null,
+   "estimate": "m",
+   "owner": "o",
+   "ranks": [
+    [
+     1,
+     "m",
+     0.9974554707379135,
+     [
+      [
+       "implicit"
+      ]
+     ]
+    ],
+    [
+     2,
+     "n",
+     0.0012722646310432569,
+     [
+      [
+       "implicit"
+      ]
+     ]
+    ],
+    [
+     3,
+     null,
+     0.0012722646310432569,
+     [
+      [
+       "implicit"
+      ],
+      [
+       "independent"
+      ]
+     ]
+    ]
+   ],
+   "revision": 3,
+   "roots": [
+    "0",
+    "1",
+    "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6"
+   ],
+   "unresolved": [
+    [
+     "implicit"
+    ]
+   ],
+   "witnesses": [
+    [
+     "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6",
+     8,
+     12
+    ],
+    [
+     "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6",
+     0,
+     6
+    ],
+    [
+     "0",
+     0,
+     6
+    ],
+    [
+     "0",
+     8,
+     14
+    ],
+    [
+     "1",
+     0,
+     6
+    ],
+    [
+     "1",
+     8,
+     14
+    ]
+   ]
+  },
+  {
+   "answer": null,
+   "estimate": "m",
+   "owner": "o",
+   "ranks": [
+    [
+     1,
+     "m",
+     0.9333333333333333,
+     [
+      [
+       "implicit"
+      ]
+     ]
+    ],
+    [
+     2,
+     "n",
+     0.03333333333333333,
+     [
+      [
+       "implicit"
+      ]
+     ]
+    ],
+    [
+     3,
+     null,
+     0.03333333333333333,
+     [
+      [
+       "implicit"
+      ],
+      [
+       "independent"
+      ]
+     ]
+    ]
+   ],
+   "revision": 4,
+   "roots": [
+    "1",
+    "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6"
+   ],
+   "unresolved": [
+    [
+     "implicit"
+    ]
+   ],
+   "witnesses": [
+    [
+     "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6",
+     8,
+     12
+    ],
+    [
+     "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6",
+     0,
+     6
+    ],
+    [
+     "1",
+     0,
+     6
+    ],
+    [
+     "1",
+     8,
+     14
+    ]
+   ]
+  },
+  {
+   "answer": null,
+   "estimate": "m",
+   "owner": "o",
+   "ranks": [
+    [
+     1,
+     "m",
+     0.9974554707379135,
+     [
+      [
+       "implicit"
+      ]
+     ]
+    ],
+    [
+     2,
+     "n",
+     0.0012722646310432569,
+     [
+      [
+       "implicit"
+      ]
+     ]
+    ],
+    [
+     3,
+     null,
+     0.0012722646310432569,
+     [
+      [
+       "implicit"
+      ],
+      [
+       "independent"
+      ]
+     ]
+    ]
+   ],
+   "revision": 3,
+   "roots": [
+    "0",
+    "1",
+    "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6"
+   ],
+   "unresolved": [
+    [
+     "implicit"
+    ]
+   ],
+   "witnesses": [
+    [
+     "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6",
+     8,
+     12
+    ],
+    [
+     "passage.f401ba83525f8589947853dd5b2ff9ed642611184bbb3c6aba3143b94c59e8e6",
+     0,
+     6
+    ],
+    [
+     "0",
+     0,
+     6
+    ],
+    [
+     "0",
+     8,
+     14
+    ],
+    [
+     "1",
+     0,
+     6
+    ],
+    [
+     "1",
+     8,
+     14
+    ]
+   ]
+  },
+  {
+   "answer": null,
+   "estimate": null,
+   "owner": "overlay",
+   "ranks": [],
+   "revision": 5,
+   "roots": [],
+   "unresolved": [
+    [
+     "unresolved"
+    ],
+    [
+     "alignment"
+    ]
+   ],
+   "witnesses": []
+  }
+ ],
+ "records": [
+  [
+   "evaluation/ordinary_a6.txt",
+   "A Runaway Hat",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "Snack Time",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "The Little Bell",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "A Bed for Pip",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "The Long Walk",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "Pancake Day",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "The Last Swing",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "One More Candle",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "The Paper Boat",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "The Missing Mitten",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "A Quiet Game",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "Two Pots",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "A Letter for Gran",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "The Wobbly Table",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "The Bus Ride",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/ordinary_a6.txt",
+   "A Cool Treat",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H01",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H02",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H03",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H04",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H05",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H06",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H07",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H08",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H09",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H10",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H11",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H12",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H13",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H14",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H15",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H16",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H17",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H18",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H19",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H20",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H21",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H22",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H23",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H24",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H25",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H26",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H27",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H28",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H29",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H30",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H31",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H32",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H33",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H34",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H35",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H36",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H37",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H38",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H39",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/prose_holdout_v1.json",
+   "H40",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.0",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.1",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.2",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.3",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.4",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.5",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.6",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.7",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.8",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.9",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.10",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.11",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.12",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.13",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.14",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.15",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.16",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.17",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.18",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.19",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.20",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.21",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.22",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.23",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.24",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.25",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.26",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.27",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.28",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.29",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.30",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.31",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.32",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.33",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.34",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.35",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.36",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.37",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.38",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.39",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.40",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.41",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.42",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.43",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.44",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.45",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.46",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.47",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     90,
+     90,
+     1,
+     0,
+     0
+    ],
+    [
+     90,
+     90,
+     1,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.48",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     24,
+     24,
+     2,
+     2,
+     0
+    ],
+    [
+     24,
+     24,
+     2,
+     2,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.49",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.50",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.51",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.52",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.53",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.54",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.55",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.56",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.57",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.58",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  [
+   "evaluation/mc160_open_test.json",
+   "mc160.test.59",
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  ]
+ ],
+ "summary": [
+  {
+   "both_cues": 0,
+   "from_previous": 0,
+   "proposals": 0,
+   "questions": 504,
+   "sites": 0,
+   "stories": 116,
+   "weighted": 0,
+   "with_proposals": 0
+  },
+  {
+   "both_cues": 0,
+   "from_previous": 114,
+   "proposals": 114,
+   "questions": 491,
+   "sites": 3,
+   "stories": 113,
+   "weighted": 2,
+   "with_proposals": 2
+  },
+  {
+   "both_cues": 0,
+   "from_previous": 114,
+   "proposals": 114,
+   "questions": 478,
+   "sites": 3,
+   "stories": 110,
+   "weighted": 2,
+   "with_proposals": 2
+  }
+ ],
+ "whole_phrase_only": [
+  [
+   "evaluation/mc160_open_test.json",
+   58,
+   "mc160.test.14",
+   {
+    "after": {
+     "answer": null,
+     "estimate": "The chipmunk",
+     "owner": "pine cones",
+     "ranks": [
+      [
+       1,
+       "The chipmunk",
+       0.6500000000000001,
+       [
+        [
+         "interference"
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ],
+      [
+       2,
+       "chipmunk",
+       0.3500000000000001,
+       [
+        [
+         "interference"
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3"
+     ],
+     "unresolved": [
+      [
+       "interference"
+      ],
+      [
+       "extent"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       390,
+       421
+      ],
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       259,
+       285
+      ],
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       287,
+       358
+      ],
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       360,
+       388
+      ],
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       423,
+       513
+      ]
+     ]
+    },
+    "before": {
+     "answer": null,
+     "estimate": "The chipmunk",
+     "owner": "pine cones",
+     "ranks": [
+      [
+       1,
+       "The chipmunk",
+       0.6500000000000001,
+       [
+        [
+         "interference"
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ],
+      [
+       2,
+       "chipmunk",
+       0.3500000000000001,
+       [
+        [
+         "interference"
+        ],
+        [
+         "extent"
+        ]
+       ]
+      ]
+     ],
+     "revision": 1,
+     "roots": [
+      "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3"
+     ],
+     "unresolved": [
+      [
+       "interference"
+      ],
+      [
+       "extent"
+      ]
+     ],
+     "witnesses": [
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       390,
+       421
+      ],
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       259,
+       285
+      ],
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       287,
+       358
+      ],
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       360,
+       388
+      ],
+      [
+       "passage.1e73eb4040e34577fee19b9656c22667dca92922c9b5aa28aff2af79a4eefaa3",
+       423,
+       513
+      ]
+     ]
+    },
+    "bound_query_ends": [
+     false,
+     true
+    ],
+    "roles": []
+   }
+  ]
+ ]
+}
