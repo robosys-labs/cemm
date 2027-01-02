@@ -23,6 +23,17 @@ class Episode:
 
 
 @dataclass(frozen=True, slots=True)
+class Partner:
+    source: object
+    context: object
+    positions: tuple
+    offset: int
+    flank: tuple
+    prediction: str
+    order: int
+
+
+@dataclass(frozen=True, slots=True)
 class Forecast:
     site: Site
     action: object
@@ -37,6 +48,12 @@ class Forecast:
     prediction: object
     gain: int
     structural: bool
+    partners: tuple = ()
+
+    @property
+    def partner(self):
+        bindings = {(p.offset,p.flank,p.prediction.casefold(),p.order) for p in self.partners}
+        return self.partners[0] if len(bindings)==1 else None
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,6 +63,16 @@ class Transfer:
     actual: object
     correct: bool
     updated: tuple
+
+    @property
+    def pair_correct(self):
+        f = self.forecast
+        p = f.partner
+        if not self.correct or not p:
+            return False
+        other = _observe(self.report,p.offset,p.flank)
+        distance = (f.offset%len(self.report.value))-(p.offset%len(self.report.value))
+        return bool(other and other.casefold()==p.prediction.casefold() and distance*p.order>1)
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,7 +127,7 @@ def _frame(edge,state):
     return words,positions
 
 
-def _align(earlier,current,left=None,right=None):
+def _align(earlier,current,left=None,right=None,*,boundaries=False):
     """Find substitutions flanking preserved intervals, in either order.
 
     When the surface intersection is empty, two separately grounded
@@ -127,7 +154,7 @@ def _align(earlier,current,left=None,right=None):
         if i>prev or j>end:
             frame.append(('gap',))
             width = min(i-prev,j-end)
-            if bare:
+            if bare or boundaries:
                 # Compare both ends of each interval between grounded
                 # landmarks, including the outer boundaries. Different
                 # lengths leave the interior unaligned.
@@ -180,6 +207,53 @@ def _observe(report,offset,frame):
     flank = words[:i] if offset>=0 else words[i+1:]
     if flank==frame:
         return report.value[i][0]
+
+
+def _partners(f,prev,history):
+    """Recover an independently mentioned participant by an earlier alignment.
+
+    Require separate histories for the two events. Their witnesses cannot
+    be recycled as two independent votes for the original transfer.
+    """
+    if f.field or not f.prediction or len(f.inputs)!=2:
+        return ()
+    action,report = f.inputs
+    earlier,current = {},{}
+    for ep in history:
+        for e in (ep.action,ep.report):
+            if e.owner==action.owner and e.address.end<=action.address.start:
+                earlier[e] = None
+            if (e.owner==f.action.owner and e.address.end<=f.action.address.start
+                    and (e.owner!=report.owner or e.address.start>=report.address.end)):
+                current[e] = None
+    if prev and (prev.owner!=report.owner or prev.address.start>=report.address.end):
+        current[prev] = None
+    # No access to the unobserved continuation of the second episode.
+    source_terms = set(_words(report))-set(_words(action))
+    unavailable = set(_words(f.action)) | set(_words(report)) | set(_words(action))
+    ranked = defaultdict(list)
+    for a in earlier:
+        if source_terms.isdisjoint(_words(a)):
+            continue
+        for b in current:
+            alignment = _align(a,b,boundaries=True)
+            if not alignment:
+                continue
+            pattern,pairs,gain,_ = alignment
+            for i,j in pairs:
+                if _words(a)[i] not in source_terms or _words(b)[j] in unavailable:
+                    continue
+                port = _port(Episode(None,a,report,''),i)
+                if not port:
+                    continue
+                offset,flank = port
+                distance = f.offset%len(report.value)-offset%len(report.value)
+                if abs(distance)<2:
+                    continue
+                binding = Partner(a,b,(i,j),offset,flank,b.value[j][0],1 if distance>0 else -1)
+                rank = sum(isinstance(w,str) for w in pattern),gain
+                ranked[rank].append(binding)
+    return tuple(ranked[max(ranked)]) if ranked else ()
 
 
 def _label(output,actual,noise):
@@ -316,7 +390,7 @@ def forecast(action,prev,history,budget,noise):
             selected.extend(choices)
         else:
             selected.extend(replace(f,prediction=None) for f in choices)
-    return tuple(selected),incomplete
+    return tuple(replace(f,partners=_partners(f,prev,history)) for f in selected),incomplete
 
 
 def _test(f,report,family,noise):
