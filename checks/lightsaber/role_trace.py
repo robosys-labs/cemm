@@ -3,9 +3,8 @@ from collections import Counter
 from itertools import chain, groupby
 import json
 import sys
-from unittest.mock import patch
 
-from cemm_lightsaber import engine, facade, induction, roles, synthesis
+from cemm_lightsaber import engine, facade, induction, learning, memory, roles, synthesis
 from .composition_eval import BASE, PANEL, cases, digest, normalize
 from .diagnostics import code
 from .roles_eval import DIR, outcome, unlinked
@@ -53,38 +52,33 @@ def omitted():
     history = r.journal()
     r.retract('0')
     states.extend(record(outcome(reader,prompt)) for reader in (r,facade.Reader.replay(history)))
+    r.retract('1')
+    states.append(record(outcome(r,prompt)))
     value = d['inherited'][0]
-    assert [s['estimate'] for s in states]==[None,None,value,None,value]
+    assert [s['estimate'] for s in states]==[None,value,value,value,value,None]
     assert all(s['answer'] is None for s in states)
     return states
 
 
 def construction_counts(pool,budget,target):
-    # One test per candidate pair, with the second test performed only
-    # if the first clause varies. Observe both calls without changing them.
-    contrasts = induction.contrasts
-    tested = []
-    def measure(rows):
-        result = contrasts(rows)
-        tested.append((len(rows),result))
-        return result
-    with patch.object(induction,'contrasts',measure):
-        rows = [b for b in roles._constructions(pool,budget) if b.witness in target]
-    groups = iter(tested)
-    counts = Counter(templates=0,repeated=0,both_vary=0)
-    for size,left in groups:
-        counts.update(templates=1,repeated=size>1)
-        if left:
-            width,right = next(groups)
-            assert size==width
-            counts.update(both_vary=right)
-    return rows,counts
+    evidence = roles.observations(pool,budget)
+    rows = list(roles._constructions([e for e in pool if e in target],budget,evidence=evidence))
+    sites = {b.witness.address for b in rows}
+    weighted = {b.witness.address for b in rows if b.assignment}
+    exact = {b.witness.address for b in rows if b.assignment and not b.open_roles}
+    return rows,Counter(sites=len(sites),weighted=len(weighted),both_cues=len(exact))
 
 
 def report():
     config = json.loads((PANEL/'protocol.json').read_text())
-    audited = json.loads((DIR/'audit.json').read_text())
+    audited = json.loads((DIR.parent/'revision/audit.json').read_text())
     notes = {
+        learning._stage:'Independent measured fields can share a parameter block.',
+        memory.project:'The observation identifies a row. Only the origin determines its family.',
+        learning.attribute:'A forecast cannot draw on a later measurement or its own family.',
+        learning.role_distribution:'One likelihood per clause pair with independent and copy alternatives.',
+        roles._alignments:'A first alignment is a conditional proposal with its premises.',
+        induction._assignment_mass:'Project unresolved assignment mass along with the named candidates.',
         engine.units:'A stop can truncate a compound role before any alignment.',
         induction.project:'Baseline partitions require complete opposite arguments for direct projection.',
         roles.Index.add:'The two source offsets must belong to distinct windows in the same scope.',
@@ -115,8 +109,7 @@ def report():
             for n,totals in enumerate(summary):
                 if n>=len(history):
                     break
-                # Source-only opportunity ceiling. Include all of the current
-                # passage, even observations after an omitted constituent.
+                # Use the earlier stories and only evidence preceding each site.
                 pool = list(chain.from_iterable(history[-n-1:]))
                 hypotheses,stats = construction_counts(pool,s.budget,target)
                 totals.update(stats)
@@ -137,7 +130,7 @@ def report():
     assert summary[0]['questions']==504 and len(records)==116
     return dict(summary=summary,records=records,changes_and_errors=details,omitted=omitted(),
                 whole_phrase_only=misses,
-                columns=['proposals','from_previous','templates','repeated','both_vary'],
+                columns=['proposals','from_previous','sites','weighted','both_cues'],
                 methods={f.__qualname__:dict(code(f),comment=note) for f,note in notes.items()})
 
 
@@ -146,7 +139,7 @@ if __name__=='__main__':
         raise RuntimeError('enable assertions')
     value = json.dumps(report(),sort_keys=True,indent=1,allow_nan=False)
     if '--verify' in sys.argv:
-        assert json.loads(value)==json.loads((DIR/'trace.json').read_text())
+        assert json.loads(value)==json.loads((DIR.parent/'revision/trace.json').read_text())
         print('Verified omitted-slot opportunities, bindings and replay.')
     else:
         print(value)
