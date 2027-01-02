@@ -127,7 +127,9 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     output = json.dumps(audit(),sort_keys=True,allow_nan=False,separators=(',',':'))
     if sys.argv[1:]==['--verify']:
-        assert json.loads(output)==json.loads((DIR/'audit.json').read_text())
+        # The original predictions remain the denominator for the paired audit.
+        assert digest(DIR/'audit.json')=='b266c780755b3f6ebf777847ef49bfc4868b4b52b590d88ef14f67ff2c1dfa6c'
+        assert json.loads(output)==json.loads((HERE/'correspondence/audit.json').read_text())
         print('Verified prior-only forecasts and all paired questions.')
     else:
         print(output)

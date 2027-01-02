@@ -1,0 +1,509 @@
+{
+  "by_story": {
+    "A Bed for Pip": {},
+    "A Cool Treat": {},
+    "A Letter for Gran": {},
+    "A Quiet Game": {},
+    "A Runaway Hat": {},
+    "H01": {},
+    "H02": {
+      "value_to_open": 1
+    },
+    "H03": {},
+    "H04": {},
+    "H05": {},
+    "H06": {},
+    "H07": {},
+    "H08": {},
+    "H09": {},
+    "H10": {},
+    "H11": {},
+    "H12": {},
+    "H13": {},
+    "H14": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1
+    },
+    "H15": {},
+    "H16": {},
+    "H17": {
+      "frame_to_open": 1
+    },
+    "H18": {
+      "frame_to_open": 1
+    },
+    "H19": {},
+    "H20": {},
+    "H21": {},
+    "H22": {
+      "frame_to_open": 1
+    },
+    "H23": {},
+    "H24": {},
+    "H25": {},
+    "H26": {},
+    "H27": {},
+    "H28": {},
+    "H29": {},
+    "H30": {},
+    "H31": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "frame_to_open": 1,
+      "open_to_open": 1,
+      "value_to_open": 1
+    },
+    "H32": {
+      "frame_to_open": 2
+    },
+    "H33": {},
+    "H34": {},
+    "H35": {
+      "value_to_open": 1
+    },
+    "H36": {},
+    "H37": {},
+    "H38": {},
+    "H39": {},
+    "H40": {},
+    "One More Candle": {},
+    "Pancake Day": {},
+    "Snack Time": {},
+    "The Bus Ride": {},
+    "The Last Swing": {},
+    "The Little Bell": {},
+    "The Long Walk": {},
+    "The Missing Mitten": {},
+    "The Paper Boat": {},
+    "The Wobbly Table": {},
+    "Two Pots": {},
+    "mc160.test.0": {
+      "absent_to_frame": 1,
+      "absent_to_open": 9,
+      "frame_to_absent": 9,
+      "frame_to_open": 17,
+      "value_to_absent": 1,
+      "value_to_value": 1
+    },
+    "mc160.test.1": {
+      "frame_to_open": 1
+    },
+    "mc160.test.10": {
+      "absent_to_open": 3,
+      "frame_to_absent": 2,
+      "frame_to_open": 16,
+      "value_to_absent": 1,
+      "value_to_open": 1
+    },
+    "mc160.test.11": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "frame_to_open": 1
+    },
+    "mc160.test.12": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "value_to_open": 1
+    },
+    "mc160.test.13": {
+      "absent_to_open": 4,
+      "frame_to_absent": 4,
+      "frame_to_open": 6,
+      "value_to_open": 1
+    },
+    "mc160.test.14": {
+      "absent_to_open": 3,
+      "frame_to_absent": 3,
+      "frame_to_open": 4,
+      "value_to_open": 1
+    },
+    "mc160.test.15": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "frame_to_open": 7
+    },
+    "mc160.test.16": {
+      "absent_to_open": 3,
+      "frame_to_absent": 3,
+      "frame_to_open": 5
+    },
+    "mc160.test.17": {
+      "frame_to_open": 2
+    },
+    "mc160.test.18": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "frame_to_frame": 1,
+      "frame_to_open": 2
+    },
+    "mc160.test.19": {
+      "frame_to_open": 4
+    },
+    "mc160.test.2": {
+      "frame_to_frame": 1,
+      "frame_to_open": 3,
+      "open_to_open": 1,
+      "value_to_open": 1
+    },
+    "mc160.test.20": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "frame_to_open": 2
+    },
+    "mc160.test.21": {
+      "value_to_open": 1
+    },
+    "mc160.test.22": {
+      "absent_to_open": 5,
+      "frame_to_absent": 5,
+      "frame_to_open": 7,
+      "open_to_open": 3,
+      "value_to_open": 1
+    },
+    "mc160.test.23": {},
+    "mc160.test.24": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "frame_to_open": 6,
+      "hit_to_hit": 1
+    },
+    "mc160.test.25": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "frame_to_open": 3,
+      "value_to_open": 1
+    },
+    "mc160.test.26": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "frame_to_open": 2
+    },
+    "mc160.test.27": {
+      "frame_to_open": 7
+    },
+    "mc160.test.28": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "frame_to_open": 7
+    },
+    "mc160.test.29": {
+      "absent_to_open": 3,
+      "frame_to_absent": 1,
+      "frame_to_open": 6,
+      "open_to_absent": 2
+    },
+    "mc160.test.3": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "frame_to_open": 6,
+      "value_to_open": 1
+    },
+    "mc160.test.30": {
+      "frame_to_open": 4,
+      "value_to_open": 1
+    },
+    "mc160.test.31": {
+      "open_to_open": 2,
+      "value_to_open": 1
+    },
+    "mc160.test.32": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "value_to_open": 2,
+      "value_to_value": 1
+    },
+    "mc160.test.33": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "frame_to_open": 3,
+      "open_to_open": 5,
+      "value_to_open": 3
+    },
+    "mc160.test.34": {
+      "frame_to_open": 1,
+      "open_to_open": 3,
+      "value_to_open": 4,
+      "value_to_value": 1
+    },
+    "mc160.test.35": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "frame_to_open": 7,
+      "open_to_open": 2,
+      "value_to_open": 3
+    },
+    "mc160.test.36": {
+      "absent_to_open": 5,
+      "frame_to_absent": 5,
+      "frame_to_open": 4,
+      "value_to_open": 1,
+      "value_to_value": 1
+    },
+    "mc160.test.37": {
+      "open_to_open": 1,
+      "value_to_open": 1
+    },
+    "mc160.test.38": {
+      "absent_to_open": 11,
+      "frame_to_absent": 10,
+      "frame_to_open": 4,
+      "open_to_absent": 1,
+      "open_to_open": 1
+    },
+    "mc160.test.39": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "frame_to_open": 1
+    },
+    "mc160.test.4": {
+      "absent_to_open": 7,
+      "frame_to_absent": 7,
+      "frame_to_open": 10,
+      "open_to_open": 5,
+      "value_to_open": 6
+    },
+    "mc160.test.40": {},
+    "mc160.test.41": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "frame_to_open": 5
+    },
+    "mc160.test.42": {
+      "frame_to_open": 3
+    },
+    "mc160.test.43": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1,
+      "frame_to_open": 1,
+      "value_to_open": 3
+    },
+    "mc160.test.44": {
+      "frame_to_open": 2
+    },
+    "mc160.test.45": {
+      "absent_to_open": 18,
+      "frame_to_absent": 17,
+      "frame_to_open": 5,
+      "open_to_open": 11,
+      "value_to_absent": 1,
+      "value_to_open": 2
+    },
+    "mc160.test.46": {
+      "absent_to_open": 3,
+      "frame_to_absent": 3,
+      "frame_to_frame": 1,
+      "frame_to_open": 3
+    },
+    "mc160.test.47": {
+      "absent_to_open": 5,
+      "frame_to_absent": 4,
+      "frame_to_open": 4,
+      "value_to_absent": 1
+    },
+    "mc160.test.48": {
+      "frame_to_open": 1
+    },
+    "mc160.test.49": {
+      "frame_to_open": 4,
+      "open_to_open": 2
+    },
+    "mc160.test.5": {},
+    "mc160.test.50": {
+      "frame_to_open": 2,
+      "open_to_open": 1
+    },
+    "mc160.test.51": {
+      "frame_to_open": 5,
+      "value_to_open": 3
+    },
+    "mc160.test.52": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "frame_to_open": 3,
+      "open_to_open": 2
+    },
+    "mc160.test.53": {
+      "absent_to_open": 9,
+      "frame_to_absent": 9,
+      "frame_to_open": 9,
+      "open_to_open": 2,
+      "value_to_open": 1
+    },
+    "mc160.test.54": {
+      "absent_to_open": 4,
+      "frame_to_absent": 4,
+      "frame_to_open": 6,
+      "open_to_open": 2,
+      "value_to_open": 2
+    },
+    "mc160.test.55": {
+      "frame_to_open": 1,
+      "value_to_open": 2
+    },
+    "mc160.test.56": {
+      "absent_to_open": 5,
+      "frame_to_absent": 4,
+      "frame_to_open": 8,
+      "open_to_absent": 1,
+      "open_to_open": 1,
+      "value_to_open": 1
+    },
+    "mc160.test.57": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "open_to_open": 1,
+      "value_to_open": 1
+    },
+    "mc160.test.58": {
+      "frame_to_open": 5
+    },
+    "mc160.test.59": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "value_to_open": 1
+    },
+    "mc160.test.6": {},
+    "mc160.test.7": {
+      "absent_to_open": 2,
+      "frame_to_absent": 2,
+      "frame_to_open": 4,
+      "open_to_open": 1
+    },
+    "mc160.test.8": {
+      "absent_to_open": 1,
+      "frame_to_absent": 1
+    },
+    "mc160.test.9": {
+      "frame_to_open": 5,
+      "value_to_open": 1
+    }
+  },
+  "exposure": {
+    "0": {
+      "any_position": 2,
+      "cases": 9,
+      "copy": 0,
+      "exclusive": 0,
+      "field_calls": 0,
+      "field_hits": 0,
+      "field_trials": 0,
+      "first": 1,
+      "last": 1,
+      "left": 1,
+      "pair_hits": 0,
+      "pairs": 0,
+      "reader": 1,
+      "right": 0,
+      "stories": 116
+    },
+    "1": {
+      "field_calls": 0,
+      "field_hits": 0,
+      "field_trials": 0,
+      "stories": 113
+    },
+    "2": {
+      "any_position": 0,
+      "cases": 1,
+      "copy": 0,
+      "exclusive": 0,
+      "field_calls": 0,
+      "field_hits": 0,
+      "field_trials": 0,
+      "first": 0,
+      "last": 0,
+      "left": 0,
+      "pair_hits": 0,
+      "pairs": 0,
+      "reader": 0,
+      "right": 0,
+      "stories": 110
+    }
+  },
+  "totals": {
+    "current_all": {
+      "any_position": 21,
+      "cases": 468,
+      "copy": 11,
+      "exclusive": 0,
+      "first": 9,
+      "last": 2,
+      "left": 5,
+      "reader": 1,
+      "right": 3
+    },
+    "current_preferred": {
+      "any_position": 2,
+      "cases": 9,
+      "copy": 0,
+      "exclusive": 0,
+      "first": 1,
+      "last": 1,
+      "left": 1,
+      "reader": 1,
+      "right": 0
+    },
+    "opportunities": {
+      "none_exclusive": 53,
+      "none_position": 47,
+      "ordered_position": 1,
+      "single_exclusive": 3,
+      "single_position": 1
+    },
+    "paired": {
+      "absent_to_frame": 1,
+      "absent_to_open": 131,
+      "frame_to_absent": 124,
+      "frame_to_frame": 3,
+      "frame_to_open": 230,
+      "hit_to_hit": 1,
+      "open_to_absent": 4,
+      "open_to_open": 47,
+      "value_to_absent": 4,
+      "value_to_open": 51,
+      "value_to_value": 4
+    },
+    "previous_all": {
+      "any_position": 22,
+      "cases": 468,
+      "copy": 12,
+      "exclusive": 0,
+      "first": 9,
+      "last": 2,
+      "left": 5,
+      "reader": 1,
+      "right": 3
+    },
+    "previous_preferred": {
+      "any_position": 10,
+      "cases": 417,
+      "copy": 4,
+      "exclusive": 0,
+      "first": 3,
+      "last": 2,
+      "left": 2,
+      "reader": 1,
+      "right": 1
+    },
+    "questions": {
+      "answered": 3,
+      "candidate": 155,
+      "changed_answer": 0,
+      "changed_distribution": 0,
+      "changed_estimate": 0,
+      "determinate": 462,
+      "different_from_previous": 0,
+      "event_answers": 0,
+      "event_projection": 0,
+      "exact": 2,
+      "exact_event_answers": 0,
+      "field_hit_in_story": 0,
+      "foil_answers": 0,
+      "gained": 0,
+      "lost": 0,
+      "prior_exact": 2,
+      "questions": 504,
+      "role_hit_in_story": 4
+    }
+  }
+}

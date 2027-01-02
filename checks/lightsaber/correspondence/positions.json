@@ -1,0 +1,162 @@
+{
+  "copy": {
+    "evaluation/mc160_open_test.json": {
+      "changes": [],
+      "counts": {
+        "answered": 3,
+        "changed": 0,
+        "correct": 2,
+        "event_eligible": 0,
+        "questions": 240
+      }
+    },
+    "evaluation/ordinary_a6.txt": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 64
+      }
+    },
+    "evaluation/prose_holdout_v1.json": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 200
+      }
+    }
+  },
+  "first": {
+    "evaluation/mc160_open_test.json": {
+      "changes": [],
+      "counts": {
+        "answered": 3,
+        "changed": 0,
+        "correct": 2,
+        "event_eligible": 0,
+        "questions": 240
+      }
+    },
+    "evaluation/ordinary_a6.txt": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 64
+      }
+    },
+    "evaluation/prose_holdout_v1.json": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 200
+      }
+    }
+  },
+  "last": {
+    "evaluation/mc160_open_test.json": {
+      "changes": [],
+      "counts": {
+        "answered": 3,
+        "changed": 0,
+        "correct": 2,
+        "event_eligible": 0,
+        "questions": 240
+      }
+    },
+    "evaluation/ordinary_a6.txt": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 64
+      }
+    },
+    "evaluation/prose_holdout_v1.json": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 200
+      }
+    }
+  },
+  "left": {
+    "evaluation/mc160_open_test.json": {
+      "changes": [],
+      "counts": {
+        "answered": 3,
+        "changed": 0,
+        "correct": 2,
+        "event_eligible": 0,
+        "questions": 240
+      }
+    },
+    "evaluation/ordinary_a6.txt": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 64
+      }
+    },
+    "evaluation/prose_holdout_v1.json": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 200
+      }
+    }
+  },
+  "right": {
+    "evaluation/mc160_open_test.json": {
+      "changes": [],
+      "counts": {
+        "answered": 3,
+        "changed": 0,
+        "correct": 2,
+        "event_eligible": 0,
+        "questions": 240
+      }
+    },
+    "evaluation/ordinary_a6.txt": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 64
+      }
+    },
+    "evaluation/prose_holdout_v1.json": {
+      "changes": [],
+      "counts": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "event_eligible": 0,
+        "questions": 200
+      }
+    }
+  }
+}

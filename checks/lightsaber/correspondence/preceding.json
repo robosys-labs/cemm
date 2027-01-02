@@ -1,0 +1,72 @@
+{
+  "evaluation/mc160_open_test.json": {
+    "1": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 80,
+        "removed": 7,
+        "stories": 59,
+        "trials": 1112
+      },
+      "hits": []
+    },
+    "2": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 108,
+        "removed": 7,
+        "stories": 58,
+        "trials": 1647,
+        "weak_calls": 1,
+        "weak_hits": 0,
+        "weak_novel": 1,
+        "weak_novel_hits": 0
+      },
+      "hits": []
+    }
+  },
+  "evaluation/ordinary_a6.txt": {
+    "1": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 1,
+        "removed": 0,
+        "stories": 15,
+        "trials": 2
+      },
+      "hits": []
+    },
+    "2": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 4,
+        "removed": 0,
+        "stories": 14,
+        "trials": 9
+      },
+      "hits": []
+    }
+  },
+  "evaluation/prose_holdout_v1.json": {
+    "1": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 12,
+        "removed": 0,
+        "stories": 39,
+        "trials": 48
+      },
+      "hits": []
+    },
+    "2": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 16,
+        "removed": 0,
+        "stories": 38,
+        "trials": 75
+      },
+      "hits": []
+    }
+  }
+}
