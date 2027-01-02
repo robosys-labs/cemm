@@ -21,12 +21,12 @@ def field(cue, port):
     return 'relation.' + sha256(repr((cue,port)).encode()).hexdigest()
 
 
-def windows(line, address):
+def windows(line, address, minimum=3):
     """Keep clause boundaries and offsets. No meaning is assigned to delimiters."""
     for n, group in enumerate(re.finditer(r'[^,;:，；：—]+', line)):
         words = tuple((w.group(),address.start+w.start(),address.start+w.end())
                       for w in re.compile(r'\S+').finditer(line,*group.span()))
-        if len(words) >= 3:
+        if len(words) >= minimum:
             boundary = ('cut' if group.start() else 'outer','cut' if group.end()<len(line) else 'outer')
             yield address.child(str(n)).span(words[0][1],words[-1][2]), words, boundary
 
@@ -36,9 +36,9 @@ def observation(address, words, boundary):
     return Edge(owner, ('surface',*boundary), words, address, Frame(owner,'attestation'))
 
 
-def index(snapshot):
+def index(snapshot,context='attestation'):
     live = (edge for edge in snapshot.supports if isinstance(edge,Edge)
-            and edge.frame.context == 'attestation')
+            and edge.frame.context == context)
     return tuple(sorted(live, key=lambda e: (e.owner,e.address.start)))
 
 
@@ -523,6 +523,7 @@ def solve(q,match,exp,gaps=()):
                              tuple(e for w in attached if w != v for e in attached[w]),
                              inference.mass(var,(v,))) for v,edges in attached.items())
     witnesses = {row.witness for row in exp.relations}
+    witnesses.update(exp.fragments)
     local = tuple(dict.fromkeys(e for b in bindings for e in b.witnesses if e in witnesses))
     facts = tuple((p.row.address, match.relation, match.key, p.answer) for p in match.options)
     return NativeSolution(q, bindings, inference, reconstruction=(facts,(),None),

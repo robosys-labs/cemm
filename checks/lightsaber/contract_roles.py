@@ -109,3 +109,28 @@ class SharedRoles(unittest.TestCase):
         self.assertEqual(p.best,D['result'])
         r.retract('1')
         self.assertIsNone(r.ask(join('third','chain')).best)
+
+    def test_interrupted_referent_is_conditional(self):
+        r = trained()
+        p = r.ask(join('interrupted','gate'))
+        self.assertEqual(p.estimate,D['agents'][0])
+        self.assertIsNone(p.best)
+        self.assertIn(('implicit',),p.validation.open_dependencies)
+        q = r.ask(join('ambiguous','gate'))
+        self.assertEqual(set(D['agents']),{b.value for b in q.solution.bindings})
+        self.assertIsNone(q.estimate)
+
+    def test_an_interrupted_boundary_stays_open_on_an_echo(self):
+        p = trained().ask(join('collision','collision_q'))
+        self.assertIsNone(p.best)
+        self.assertIn(('boundary',),p.validation.open_dependencies)
+
+    def test_graph_inverse_and_no_late_evidence(self):
+        r = trained(D['internal'],D['two'])
+        p = r.ask(join('third','chain_inverse'))
+        self.assertEqual(p.best,D['isle'])
+        head,bridge,*rest = D['third'].split('. ')
+        prefix = '. '.join((head,*rest))
+        self.assertIsNone(r.ask(prefix+' '+D['chain']).best)
+        self.assertFalse(any(p.values[0]==D['result'] for p in r.meaning_preview(prefix).pending))
+        self.assertTrue(p.validation.replay_trace)

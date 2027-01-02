@@ -384,7 +384,7 @@ def _stage(tx, episode, root, force, noise, excluded, trials, revision, learn, t
     owners = {f.address: _store_fragment(tx, root, context, force, f) for f, _ in episode.groups}
     if force != Force() or not learn or root in excluded:
         return
-    for edge in episode.attestations:
+    for edge in (*episode.attestations,*episode.fragments):
         tx.assert_edge(owner=edge.owner,path=edge.path,address=edge.address,
                        context=edge.frame.context,value=edge.value,requires=(root,))
     _parallel(tx, episode, root, text)

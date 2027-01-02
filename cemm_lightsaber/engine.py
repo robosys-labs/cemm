@@ -337,6 +337,7 @@ class Exposure:
     exhausted: tuple = ()
     relations: tuple = ()
     attestations: tuple = ()
+    fragments: tuple = ()
     local_rows: tuple = ()
     incomplete_fields: tuple = ()
     indirect: tuple = ()
@@ -416,7 +417,7 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
     clauses = _extensions(clauses, patterns, descriptions)
     effects = snapshot.views.get('effects', {}) if project else {}
     source = induction.source_id(text) if project else address.document
-    relations, attestations, incomplete = [], [], {}
+    relations, attestations, incomplete, fragments = [], [], {}, []
     indirect = []
     frontier = induction.Frontier()
     events = tuple(dict.fromkeys(block[0] for block in effects))
@@ -500,8 +501,12 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
             fragment = _attached_event(action, tokens, a, span, links, state, effects)
         elif not choices:
             prior_count = len(relations)
-            for loc, words_at, boundary in induction.windows(line, replace(a,document=source)):
+            for loc, words_at, boundary in induction.windows(line, replace(a,document=source),1):
                 witness = induction.observation(loc, words_at, boundary)
+                if len(words_at)<3:
+                    if 'cut' in witness.path:
+                        fragments.append(replace(witness,frame=replace(witness.frame,context='fragment')))
+                    continue
                 attestations.append(witness)
                 relations.extend(induction.partitions(witness, budget))
             references.extend(links.values())
@@ -558,7 +563,7 @@ def read(snapshot, patterns, text, address, budget=64, on_frontier=None, *, proj
     return Exposure(tuple(groups), tuple(observed), tuple(facts), tuple(pending),
                     frozenset(blocked), tuple(references), tuple(supports),
                     exhausted=tuple(exhausted), relations=tuple(relations),
-                    attestations=tuple(attestations), incomplete_fields=tuple(incomplete),
+                    attestations=tuple(attestations), fragments=tuple(fragments), incomplete_fields=tuple(incomplete),
                     indirect=tuple(indirect), boundaries=trials)
 
 def instantiate(exposure, prefix, relation, key, blocks, budget, *, sequence=False):

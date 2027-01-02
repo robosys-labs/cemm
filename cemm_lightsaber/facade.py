@@ -2,7 +2,7 @@
 from dataclasses import dataclass, replace
 from hashlib import sha256
 
-from . import boundaries, induction, learning, memory, recurrence, selfmodel, transitions
+from . import boundaries, induction, learning, memory, recurrence, roles, selfmodel, transitions
 from .algebra import Force, Frame, Request
 from .engine import align, read, units, instantiate, _extensions, _decompose, _spans
 from .graph import Graph
@@ -152,6 +152,10 @@ class Reading:
             event = transitions.project(q,match[0],exp,match[2],self,self.evidence[_CONFIG].payload[1])
             if event is not None:
                 return event
+            # Measured role bindings already carry competing extents.
+            # A prior over unobserved span lengths cannot measure them again.
+            if any(isinstance(o.row,roles.Binding) for o in match[0].options):
+                return induction.solve(q,match[0],exp,match[2])
             partial = boundaries.project(q, match[0], exp, match[2],
                                          (boundaries.Trial(*t) for t in self.views['boundaries']),
                                          self.evidence[_CONFIG].payload[1])
@@ -352,6 +356,7 @@ def _question(s, text):
             if not readings and len(text[start:end].split()) >= 3:
                 readings = boundaries.align(exp,(boundaries.Trial(*t) for t in s.views['boundaries']),
                                             text[start:end].split(),s.evidence[_CONFIG].payload[1])
+            readings = roles.extend(s,exp,text[start:end].split(),bool(prefix),readings)
             if len(readings) == 1:
                 return _bind(s,prefix,exp,readings[0])
         return prefix, 'unresolved', 'overlay', gap, (), None, None
@@ -396,6 +401,7 @@ class Reader:
         graph.register('clauses', memory.clauses)
         graph.register('references', memory.references)
         graph.register('attestations', induction.index)
+        graph.register('fragments', lambda s: induction.index(s,'fragment'))
         graph.register('boundaries', lambda s,noise=self._noise: boundaries.index(s,noise))
         self._graph = graph
 
@@ -474,6 +480,10 @@ class Reader:
 
     def transition_forecasts(self,prefix):
         return self._transitions(prefix)[0].pending
+
+    def role_preview(self, prefix):
+        s = self.snapshot()
+        return roles.chart(s,s.analyze(prefix))
 
     def meaning_preview(self, prefix, *, work=None):
         from . import synthesis

@@ -6,7 +6,7 @@ possible cut of an occurrence. Repeated cuts are alternatives, not trials.
 from collections import defaultdict, deque
 from dataclasses import dataclass, field, replace
 
-from . import boundaries, induction, learning
+from . import boundaries, induction, learning, roles
 from .algebra import Force
 from .source import natural
 
@@ -21,6 +21,11 @@ class Step:
 
     @property
     def symbol(self):
+        if isinstance(self.row,roles.Binding):
+            # Keep the learned choice of a shared operand, including
+            # which side of a reversed traversal supplied it.
+            left = self.row.ports[0].start != self.row.address.start
+            return self.row.cue,self.entry,int(not left)^self.entry
         return self.row.cue, self.entry
 
 
@@ -45,7 +50,7 @@ class Path:
 
     @property
     def witnesses(self):
-        return tuple(s.row.witness for s in self.steps)
+        return tuple(dict.fromkeys(e for s in self.steps for e in s.row.witnesses))
 
     @property
     def pair(self):
@@ -203,8 +208,10 @@ class _Frontier:
             for actual, expected in zip(symbols,sig[0]):
                 if actual == expected:
                     continue
-                a,i = actual
-                b,j = expected
+                if actual[2:] != expected[2:]:
+                    break
+                a,i = actual[:2]
+                b,j = expected[:2]
                 key = a,b,i^j
                 if key not in self.aliases:
                     inventory = {a:self.observed[a],b:self.observed[b]}
@@ -258,7 +265,26 @@ class _Frontier:
             else:
                 yield p, tuple(r.witness for r in self.observed[p.cue])
 
+    def _paths(self, rows, adjacent, index):
+        for path in _grow(rows,adjacent):
+            yield path
+            if path is None:
+                continue
+            # The additional witness must be available before the outcome,
+            # and outside the path whose endpoint it is constraining.
+            for port in (0,1):
+                row,col = path.endpoint(port)
+                bound = index.narrow(row,col)
+                if bound and set(bound.dependencies).isdisjoint(path.witnesses):
+                    steps = list(path.steps)
+                    i = -1 if port else 0
+                    steps[i] = replace(steps[i],row=bound)
+                    alternative = Path(tuple(steps))
+                    if len(set(alternative.nodes))==len(alternative.nodes):
+                        yield alternative
+
     def document(self, edges, family, budget):
+        index = roles.Index(budget)
         adjacent, joins, waiting = defaultdict(list), defaultdict(dict), defaultdict(list)
         for edge in edges:
             rows = tuple(induction.partitions(edge,budget))
@@ -288,7 +314,8 @@ class _Frontier:
                                 linked = True
             if not linked:
                 self.residual.append(edge.address)
-            for path in _grow(rows, adjacent):
+            index.add(edge)
+            for path in self._paths(rows, adjacent, index):
                 yield
                 if path is None:
                     continue
@@ -390,6 +417,10 @@ def extend(s, exp, tokens, noise, inline, readings):
     remote = tuple(r for e in stored for r in induction.partitions(e,s.budget))
     terms = {v for r in (local or remote) for v in r.pair}
     cues = {r.cue for r in (*local,*remote)}
+    # A learned shared operand may be internal to an earlier partition.
+    if not any(query[1:i] in cues or query[-i:-1] in cues for i in range(2,len(query))):
+        return readings
+    terms.update(link.value.casefold() for link in roles.links(pool,s.budget))
     if not any((query[1:i] in cues and ' '.join(query[i:]) in terms) or
                (query[-i:-1] in cues and ' '.join(query[:-i]) in terms)
                for i in range(2,len(query))):

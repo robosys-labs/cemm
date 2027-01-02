@@ -210,22 +210,22 @@
       "sha256": "850166f43ea8b108f1700534c65aa22178ab19594cf54c39711011625880df0e"
     },
     "_question": {
-      "first": 311,
-      "last": 374,
+      "first": 315,
+      "last": 379,
       "module": "cemm_lightsaber.facade",
-      "sha256": "ffc23ca4ec852d0897183eb71b8bbcb67f13a3b718f3e29de1a6994c756d8e91"
+      "sha256": "030d06c608df9d0867c67e27b7c8664232f3b08348cdf715550d9a981c64b149"
     },
     "instantiate": {
-      "first": 564,
-      "last": 637,
+      "first": 569,
+      "last": 642,
       "module": "cemm_lightsaber.engine",
       "sha256": "243d81687e5d4cb5e196a14e2f22b3a1104cec8bc9bc0d9f21f6e4bb7a0db6b5"
     },
     "read": {
-      "first": 409,
-      "last": 562,
+      "first": 410,
+      "last": 567,
       "module": "cemm_lightsaber.engine",
-      "sha256": "5fc8529b488e4da5cbe4beabdc0c0fdb001c0da2fa389116d49c436e4284c40e"
+      "sha256": "aba34c3b3c40270948fd903eb728e84e6977c58d9ccf2ccf3a69325e51eabc08"
     }
   },
   "original_exposure": [
