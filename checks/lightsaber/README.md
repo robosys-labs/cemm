@@ -1,6 +1,8 @@
 # Lightsaber development contracts
 
-[Recurring event structures](RECURRENCE.md) covers the latest 504-question audit, paired participant forecasts, property transfer and counterfactual outcomes.
+[Event correspondence and chance](CORRESPONDENCE.md) covers the latest 504-question audit, the original false predictions, positional controls and evidence interventions.
+
+[Recurring event structures](RECURRENCE.md) covers the earlier paired participant forecasts, property transfer and counterfactual outcomes.
 
 [Entity and property identity](IDENTITY.md) covers the four previous false changes and transfer under changes in wording.
 

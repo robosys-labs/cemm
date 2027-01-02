@@ -1,0 +1,696 @@
+{
+  "cases": {
+    "frame": {
+      "answer_support": false,
+      "arguments": [
+        "loves",
+        "play",
+        "most"
+      ],
+      "comparison": {
+        "chance": 1.0,
+        "cue": [
+          "todd"
+        ],
+        "search": 7,
+        "weights": [
+          [
+            [
+              0,
+              false,
+              0
+            ],
+            0.12012987012987013
+          ],
+          [
+            [
+              0,
+              false,
+              1
+            ],
+            0.003246753246753247
+          ],
+          [
+            [
+              0,
+              false,
+              2
+            ],
+            0.003246753246753247
+          ],
+          [
+            [
+              "unrelated"
+            ],
+            0.8733766233766234
+          ]
+        ]
+      },
+      "conditional": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.7551020408163265
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.2040816326530612
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          0.020408163265306124
+        ],
+        [
+          [
+            0,
+            false,
+            2
+          ],
+          0.020408163265306124
+        ]
+      ],
+      "conditional_after": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.33638458283718353
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          0.05530128476356804
+        ],
+        [
+          [
+            0,
+            false,
+            2
+          ],
+          0.05530128476356804
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.5530128476356805
+        ]
+      ],
+      "family": "f",
+      "hash": "836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+      "observed": null,
+      "offset": 4,
+      "open": [
+        "participant identity",
+        "predicate",
+        "effect"
+      ],
+      "original": "loves",
+      "panel": "evaluation/mc160_open_test.json",
+      "positions": [
+        1,
+        3,
+        8
+      ],
+      "posterior_revision": 3,
+      "preferred": null,
+      "programs": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          "loves"
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          "play"
+        ],
+        [
+          [
+            0,
+            false,
+            2
+          ],
+          "most"
+        ]
+      ],
+      "ranks": [
+        [
+          [
+            "unrelated"
+          ],
+          0.8733766233766234
+        ],
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.12012987012987013
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          0.003246753246753247
+        ],
+        [
+          [
+            0,
+            false,
+            2
+          ],
+          0.003246753246753247
+        ]
+      ],
+      "required_flank": [
+        "todd",
+        "thinks",
+        "his",
+        "town"
+      ],
+      "revision": 2,
+      "story": "mc160.test.0",
+      "verified_prior_cut": true,
+      "withdrawn": true,
+      "witnesses": [
+        {
+          "document": "r",
+          "end": 45,
+          "path": [
+            "0",
+            "0"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 0,
+          "unit": 0
+        },
+        {
+          "document": "r",
+          "end": 98,
+          "path": [
+            "1",
+            "0"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 47,
+          "unit": 0
+        },
+        {
+          "document": "r",
+          "end": 181,
+          "path": [
+            "1",
+            "2"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 141,
+          "unit": 0
+        },
+        {
+          "document": "r",
+          "end": 218,
+          "path": [
+            "2",
+            "0"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 183,
+          "unit": 0
+        }
+      ]
+    },
+    "hit": {
+      "answer_support": false,
+      "arguments": [
+        "Then",
+        "guitar"
+      ],
+      "comparison": {
+        "chance": 0.05,
+        "cue": [
+          "he",
+          "tried",
+          "a"
+        ],
+        "search": 8,
+        "weights": [
+          [
+            [
+              0,
+              false,
+              0
+            ],
+            0.0199203187250996
+          ],
+          [
+            [
+              0,
+              false,
+              1
+            ],
+            0.5577689243027888
+          ],
+          [
+            [
+              "unrelated"
+            ],
+            0.42231075697211157
+          ]
+        ]
+      },
+      "conditional": [
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          0.717948717948718
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.2564102564102564
+        ],
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.025641025641025644
+        ]
+      ],
+      "conditional_after": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.025641025641025644
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          0.717948717948718
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.2564102564102564
+        ]
+      ],
+      "family": "f",
+      "hash": "6ac8da3322f37f3ee3de97e72c6997344fe7e69b25447be0c51c1e370fa16671",
+      "observed": "guitar",
+      "offset": 1,
+      "open": [
+        "participant identity",
+        "predicate",
+        "effect"
+      ],
+      "original": "guitar",
+      "panel": "evaluation/mc160_open_test.json",
+      "positions": [
+        0,
+        4
+      ],
+      "posterior_revision": 3,
+      "preferred": "guitar",
+      "programs": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          "Then"
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          "guitar"
+        ]
+      ],
+      "ranks": [
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          0.5577689243027888
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.42231075697211157
+        ],
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.0199203187250996
+        ]
+      ],
+      "required_flank": [
+        "the"
+      ],
+      "revision": 2,
+      "story": "mc160.test.24",
+      "verified_prior_cut": true,
+      "withdrawn": true,
+      "witnesses": [
+        {
+          "document": "r",
+          "end": 173,
+          "path": [
+            "2",
+            "1"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 148,
+          "unit": 0
+        },
+        {
+          "document": "r",
+          "end": 203,
+          "path": [
+            "3",
+            "0"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 176,
+          "unit": 0
+        },
+        {
+          "document": "r",
+          "end": 228,
+          "path": [
+            "4",
+            "0"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 206,
+          "unit": 0
+        },
+        {
+          "document": "r",
+          "end": 248,
+          "path": [
+            "5",
+            "0"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 231,
+          "unit": 0
+        }
+      ]
+    },
+    "value": {
+      "answer_support": false,
+      "arguments": [
+        "wanted",
+        "before"
+      ],
+      "comparison": {
+        "chance": 6.105006105006104e-05,
+        "cue": [
+          "to",
+          "get",
+          "to",
+          "the",
+          "rock"
+        ],
+        "search": 15,
+        "weights": [
+          [
+            [
+              0,
+              false,
+              0
+            ],
+            0.7174770039421814
+          ],
+          [
+            [
+              0,
+              false,
+              1
+            ],
+            0.025624178712220766
+          ],
+          [
+            [
+              "unrelated"
+            ],
+            0.2568988173455979
+          ]
+        ]
+      },
+      "conditional": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.717948717948718
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.2564102564102564
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          0.025641025641025644
+        ]
+      ],
+      "conditional_after": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.324801385413129
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          0.06138169223517009
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.6138169223517009
+        ]
+      ],
+      "family": "f",
+      "hash": "836b966047c3d013387b619b37fdf449f7925e93d28abd934b456d2b37ed5ae1",
+      "observed": "told",
+      "offset": 2,
+      "open": [
+        "participant identity",
+        "predicate",
+        "effect"
+      ],
+      "original": "wanted",
+      "panel": "evaluation/mc160_open_test.json",
+      "positions": [
+        6,
+        12
+      ],
+      "posterior_revision": 3,
+      "preferred": "wanted",
+      "programs": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          "wanted"
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          "before"
+        ]
+      ],
+      "ranks": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.7174770039421814
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.2568988173455979
+        ],
+        [
+          [
+            0,
+            false,
+            1
+          ],
+          0.025624178712220766
+        ]
+      ],
+      "required_flank": [
+        "todd's",
+        "dad"
+      ],
+      "revision": 2,
+      "story": "mc160.test.0",
+      "verified_prior_cut": true,
+      "withdrawn": true,
+      "witnesses": [
+        {
+          "document": "r",
+          "end": 432,
+          "path": [
+            "4",
+            "2"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 384,
+          "unit": 0
+        },
+        {
+          "document": "r",
+          "end": 528,
+          "path": [
+            "5",
+            "0"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 434,
+          "unit": 0
+        },
+        {
+          "document": "r",
+          "end": 600,
+          "path": [
+            "5",
+            "1"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 530,
+          "unit": 0
+        },
+        {
+          "document": "r",
+          "end": 647,
+          "path": [
+            "6",
+            "0"
+          ],
+          "revision": 1,
+          "scope": "local",
+          "start": 602,
+          "unit": 0
+        }
+      ]
+    }
+  },
+  "code": {
+    "_compare": {
+      "first": 267,
+      "last": 290,
+      "module": "cemm_lightsaber.recurrence",
+      "note": "Charge that selected fit to accidental coincidence as well.",
+      "sha256": "fed70e2376c48638f174eef18489514c628e5c3217498f6e7e85cbd733b17db0",
+      "source": "def _compare(site,action,instances,prior,search,noise):\n    \"\"\"Compete the selected program with selection on accidental echoes.\n\n    Under selection, a copied source argument already fits by construction.\n    Give the incidental model that same single-trial likelihood ratio. Only\n    ordered context or further predictions can then support generalization.\n    \"\"\"\n    scores = dict(prior)\n    output = learning._winner(scores)\n    target = _words(action)\n    cues = set()\n    if output and output!=_NULL:\n        slot = output[2]\n        for old,label,_,edges,_,_ in instances:\n            if label and old.arguments[slot].casefold()==label.casefold():\n                cues.update(_runs(_words(edges[0]),target,old.positions[slot],site.positions[slot]))\n    chance,cue = min(((accidental(target,c),c) for c in cues),default=(1.,()))\n    # The unrelated outcome has uniform likelihood in _label. Integrate\n    # the two explanations for no transfer into that same alternative.\n    peak = (1-noise)*len(scores)+noise\n    extra = scores[_NULL]*peak*search*chance\n    scores[_NULL] += extra\n    weights = tuple((c,w/(1+extra)) for c,w in scores.items())\n    return Comparison(cue,chance,search,weights)\n"
+    },
+    "_port": {
+      "first": 198,
+      "last": 211,
+      "module": "cemm_lightsaber.recurrence",
+      "note": "The output position is discovered from the echoed operand.",
+      "sha256": "42df30540a47fea6fd918edfdb20194f998cfad369f42fb1f676726d55949131",
+      "source": "def _port(ep,index):\n    source,words = _words(ep.action),_words(ep.report)\n    term = source[index]\n    if words.count(term)!=1:\n        return\n    i = words.index(term)\n    # A fragment of a longer repeated span is not an independently\n    # observed single operand.\n    if ((i and index and words[i-1]==source[index-1]) or\n            (i+1<len(words) and index+1<len(source) and words[i+1]==source[index+1])):\n        return\n    if i<len(words)-i-1:\n        return i,words[:i]\n    return i-len(words),words[i+1:]\n"
+    },
+    "_test": {
+      "first": 492,
+      "last": 509,
+      "module": "cemm_lightsaber.recurrence",
+      "note": "A report failing its predicted flank counts against that continuation.",
+      "sha256": "5480a2caf6056dfe6e61b3d911159d4529177c442ff4f1ced34718a4dc65c477",
+      "source": "def _test(f,report,family,noise):\n    actual = _observe(report,f.offset,f.frame)\n    if f.field and (len(report.value)!=len(f.frame)+1 or 'cut' in report.path):\n        actual = None\n    updated = f.prior\n    # A continuation predicts its flank too. A different next window is\n    # evidence against that forecast. A missing field is unmeasured.\n    if actual is not None or not f.field:\n        rows = dict(f.rows)\n        label = _label(f.outputs,actual,noise)\n        history = (f.origin,f.action,report) if f.field else (f.action,report)\n        observation = tuple(_words(e) for e in history)\n        identity = repr((family,observation))\n        rows[identity] = family,label,None\n        codes = tuple(c for c,_ in f.prior)\n        updated = _mass(learning.posterior(rows,codes),codes)\n    hit = bool(actual and f.prediction and actual.casefold()==f.prediction.casefold())\n    return Transfer(f,report,actual,hit,updated)\n"
+    },
+    "forecast": {
+      "first": 436,
+      "last": 489,
+      "module": "cemm_lightsaber.recurrence",
+      "note": "Compare explanations before choosing a continuation.",
+      "sha256": "f8a9b235435b1d2dc27679a5ff829381a3304d2b0e0611f630724194885d0634",
+      "source": "def forecast(action,prev,history,budget,noise,*,search=None):\n    groups = defaultdict(list)\n    for signature,item in _proposals(prev,action,history,budget):\n        groups[signature].append(item)\n    ranked = defaultdict(lambda:defaultdict(list))\n    incomplete = len(groups)>budget\n    if search is None:\n        search = len({key for ep in history for key in _searches(ep)})\n    ordered = sorted(groups.items(),key=lambda item:-max(x[4] for x in item[1]))\n    for (site,field,offset,flank),instances in ordered[:budget]:\n        outputs = _programs(site,budget)\n        if not outputs:\n            incomplete = True\n            continue\n        rows,support,owners,values,arguments = {},{},set(),set(),set()\n        copies = set()\n        gain = max(x[4] for x in instances)\n        bare = instances[0][-1]\n        for old,label,family,edges,_,_ in instances:\n            if bare:\n                owners.add(old.targets)\n                arguments.add(tuple(v.casefold() for v in old.arguments))\n                values.add(label.casefold())\n            support.update(dict.fromkeys(edges))\n            observation = tuple(_words(e) for e in edges)\n            if not field and observation in copies:\n                continue\n            copies.add(observation)\n            vote = _label(_programs(old,budget),label,noise)\n            rows[repr((family,observation))] = family,vote,None\n        if bare and min(map(len,(owners,values,arguments)))<2:\n            continue\n        codes = tuple(c for c,_ in outputs)+(_NULL,)\n        prior = _mass(learning.posterior(rows,codes),codes)\n        comparison = None if field else _compare(site,action,instances,prior,search,noise)\n        scores = dict(comparison.weights if comparison else prior)\n        winner = learning._winner(scores)\n        predicted = dict(outputs).get(winner)\n        f = Forecast(site,action,prev if field else None,field,offset,flank,\n                     tuple(support),tuple(rows.items()),outputs,prior,predicted,gain,bare,\n                     comparison=comparison)\n        # Incompatible frames at one output position compete. Distinct\n        # report positions may be predicted together.\n        channel = (field,site.targets) if field else ('',offset)\n        rank = (max(w for code,w in scores.items() if code!=_NULL)-scores[_NULL],gain)\n        ranked[channel][rank if comparison else (0,gain)].append(f)\n    selected = []\n    for ranks in ranked.values():\n        choices = ranks[max(ranks)]\n        if len(choices)==1 and not incomplete:\n            selected.extend(choices)\n        else:\n            selected.extend(replace(f,prediction=None) for f in choices)\n    return tuple(replace(f,partners=_partners(f,prev,history)) for f in selected),incomplete\n"
+    }
+  }
+}
