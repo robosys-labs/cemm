@@ -306,6 +306,10 @@ def _bind(s, prefix, exp, proposed):
                 a = fragment.address
                 if a.start >= row.address.end and row.witness in exp.attestations:
                     words = tuple(prefix[a.start:a.end].split())
+                    if (any(o.row.address.start==a.start and o.row.address.end==a.end
+                            and o.row.arguments==row.arguments and o.row.cue==row.cue
+                            for o in proposed.options)):
+                        continue
                     if all(any(_spans(words,x)) for x in row.arguments) and not any(
                             addr.start == a.start for addr,_,_,_ in facts):
                         touched = True
@@ -406,6 +410,7 @@ class Reader:
         graph.register('references', memory.references)
         graph.register('attestations', induction.index)
         graph.register('fragments', lambda s: induction.index(s,'fragment'))
+        graph.register('report_templates', lambda s,b=self._budget: memory.report_templates(s,b))
         graph.register('role_equations', lambda s,b=self._budget: memory.role_equations(s,b))
         graph.register('role_bindings', lambda s,b=self._budget: memory.role_bindings(s,b))
         graph.register('boundaries', lambda s,noise=self._noise: boundaries.index(s,noise))

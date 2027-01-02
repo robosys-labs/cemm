@@ -134,8 +134,10 @@ class Projections(unittest.TestCase):
         p = r.ask(text('decoy','query'))
         self.assertIsNone(p.estimate)
         self.assertGreater(p.score(R),0)
-        self.assertEqual(r.ask(text('unknown','query')).best,
-                         read().ask(text('unknown','query')).best)
+        measured = r.ask(text('unknown','query'))
+        self.assertEqual(measured.best,D['unknown'].split()[-3])
+        self.assertNotEqual(measured.best,R)
+        self.assertFalse(measured.validation.open_dependencies)
         self.assertIsNone(read('target').ask(D['query']).estimate)
 
     def test_relabel_every_token(self):
@@ -150,3 +152,48 @@ class Projections(unittest.TestCase):
             bad = replace(p.binding,witnesses=p.binding.witnesses[:-1])
             with self.assertRaises(ValueError):
                 validate(r.snapshot(),p.request,replace(p.solution,bindings=(bad,)),bad)
+
+    def test_surprise_is_evidence_and_absence_is_not(self):
+        q = text('target','query')
+        r = read('opaque')
+        prior = r.ask(q)
+        self.assertEqual(prior.estimate,R)
+        r.ingest(D['untouched'],root='x',family='second')
+        self.assertAlmostEqual(prior.score(R),r.ask(q).score(R))
+        r.correct('x',D['unpredicted'],new_root='y')
+        surprised = r.ask(q)
+        self.assertLess(surprised.score(R),prior.score(R))
+        self.assertAlmostEqual(surprised.score(R),surprised.score(None))
+        self.assertIsNone(surprised.estimate)
+        self.assertIn('y',surprised.observation_roots)
+        r.correct('y',D['foreign'],new_root='z')
+        self.assertGreater(r.ask(q).score(R),prior.score(R))
+        r.retract('z')
+        self.assertAlmostEqual(prior.score(R),r.ask(q).score(R))
+
+    def test_prefix_precedes_feedback(self):
+        r = read('opaque')
+        prefix = r.role_preview(D['withheld']).reports
+        self.assertTrue(prefix)
+        for k in ('seen','wrong'):
+            observed = r.role_preview(text('withheld',k)).reports
+            actual = [(b.arguments,b.assignment) for b in observed
+                      if b.address.start==prefix[0].address.start]
+            self.assertEqual(actual,[(b.arguments,b.assignment) for b in prefix])
+        self.assertFalse(r.learning_events())
+
+    def test_an_independently_aligned_form_can_reopen_an_interior_port(self):
+        q = text('target','alternative')
+        self.assertIsNone(read().ask(q).estimate)
+        r = read('translation')
+        p = r.ask(q)
+        self.assertEqual(p.estimate,M)
+        self.assertIsNone(p.best)
+        self.assertIn(('equivalence',),p.validation.open_dependencies)
+        self.assertIn('0',p.observation_roots)
+        self.assertEqual(p.estimate,read().ask(text('translation','target','alternative')).estimate)
+        self.assertIsNone(read().ask(D['late']).estimate)
+        r.correct('0',D['opposite_order'],new_root='z')
+        self.assertIsNone(r.ask(q).estimate)
+        r.retract('z')
+        self.assertIsNone(r.ask(q).estimate)

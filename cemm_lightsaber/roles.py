@@ -4,8 +4,9 @@ A repeated piece is a proposal about an argument's extent. It is not a
 global alias. The evidence remains a pair of original observations.
 """
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import chain
+from difflib import SequenceMatcher
 
 from . import induction
 from .algebra import Force
@@ -131,6 +132,7 @@ class Chart:
     implicit: tuple
     incomplete: tuple
     alignments: tuple = ()
+    reports: tuple = ()
 
 
 def equations(rows):
@@ -351,7 +353,7 @@ def chart(s,exp):
     return Chart(tuple(index.links),(*_projected(s,exp),
                                       *_interrupted(edges,index,s.budget)),
                  tuple(sorted((e.address for e in index.incomplete),key=repr)),
-                 tuple(_alignments(s,exp)))
+                 tuple(_alignments(s,exp)),tuple(_reports(s,exp)))
 
 
 def _projections(index, edge, fixed, port):
@@ -369,7 +371,7 @@ def _projections(index, edge, fixed, port):
             yield _binding(edge,cue,spans,tuple(proof))
 
 
-def extend(s, exp, tokens, inline, readings):
+def _linked(s, exp, tokens, inline, readings):
     """Merge linked arguments at the existing correspondence boundary."""
     if len(tokens)<3 or not s.budget:
         return readings
@@ -438,6 +440,10 @@ def extend(s, exp, tokens, inline, readings):
         return readings
     # Alternative seam positions in the same fully matched request do
     # not denote separate events. Keep the cuts on their own proposals.
+    return _combine(additions)
+
+
+def _combine(additions):
     result = []
     for port in (0,1):
         keys = [k for k in additions if k[2]==port]
@@ -453,3 +459,245 @@ def links(edges,budget):
     for edge in edges:
         index.add(edge)
     return index.links
+
+
+def _positions(words,form):
+    for start in range(1,len(words)-len(form)):
+        if words[start:start+len(form)]==form:
+            yield start,start+len(form)
+
+
+def _captures(words,shape):
+    for a,b in _positions(words,shape[0]):
+        for c,d in _positions(words,shape[1]):
+            if b<c:
+                yield (0,a),(b,c),(d,len(words))
+
+
+def templates(edges,budget,known=None):
+    """Align the two measured operands to distinct ports of an earlier event.
+
+    One operand recurs inside the source, one at its edge. Split the unused
+    margin in every compatible way. Neither cue has a predefined meaning.
+    No question, predicted edge or cross-document pairing enters the index.
+    """
+    earlier = defaultdict(list)
+    result = defaultdict(list)
+    observed = defaultdict(list)
+    for report in edges:
+        tokens = _words(report)
+        scope = _scope(report)
+        for row in induction.partitions(report,budget):
+            if row.pair[0]==row.pair[1]:
+                continue
+            observed[scope,row.cue].append(row)
+            for i,term in enumerate(row.pair):
+                inside = tuple(term.split())
+                outer = tuple(row.pair[1-i].split())
+                for side in (0,2):
+                    tag = outer[0] if not side else outer[-1]
+                    for source,seq in earlier.get((scope,side,tag),()):
+                        if source.address.end>report.address.start:
+                            continue
+                        if (seq[-len(outer):] if side else seq[:len(outer)])!=outer:
+                            continue
+                        for b,c in _positions(seq,inside):
+                            if side:
+                                d = len(seq)-len(outer)
+                                spans = ((a,d) for a in range(b-1,0,-1) if d>c)
+                            else:
+                                a = len(outer)
+                                spans = ((a,d) for d in range(c+1,len(seq)) if a<b)
+                            for lo,hi in spans:
+                                shape = (seq[lo:b],seq[c:hi])
+                                order = (side,1) if i else (1,side)
+                                result[shape].append((row.cue,order,source,report))
+        if len(tokens)>=5:
+            earlier[scope,0,tokens[0]].append((report,tokens))
+            earlier[scope,2,tokens[-1]].append((report,tokens))
+    # An independently measured value outside both outer ports supports
+    # the independent branch. A missing measurement is not a failed trial.
+    for shape in dict.fromkeys(chain(known or (),result)):
+        sensors = {(cue,order.index(1)) for cue,order,_,_ in chain(
+            (known or {}).get(shape,()),result.get(shape,())) if order is not None}
+        for edge in edges:
+            scope = _scope(edge)
+            active = [(cue,k) for cue,k in sorted(sensors) if (scope,cue) in observed]
+            if not active:
+                continue
+            words = _words(edge)
+            for slots in _captures(words,shape):
+                values = tuple(' '.join(words[i:j]) for i,j in slots)
+                for cue,k in active:
+                    for row in observed[scope,cue]:
+                        if (edge.address.end<=row.address.start and row.pair[k]==values[1]
+                                and row.pair[1-k] not in values):
+                            result[shape].append((cue,None,edge,row.witness))
+    return result
+
+
+def _reports(s,exp,inline=False):
+    """Instantiate reports on fresh sites, including all rival assignments."""
+    from . import learning
+    edges = exp.attestations
+    stored = s.views['report_templates']
+    local = templates(edges,s.budget,stored) if len(edges)>1 else {}
+    if not (stored or local):
+        return
+    for edge in (edges if inline or edges else s.views['attestations']):
+        seq = _words(edge)
+        if len(seq)<5:
+            continue
+        for shape in dict.fromkeys(chain(stored,local)):
+            if shape[0][0] not in seq or shape[1][0] not in seq:
+                continue
+            matches = _captures(seq,shape)
+            groups = defaultdict(dict)
+            for cue,order,x,y in chain(stored.get(shape,()),local.get(shape,())):
+                if (x.owner==edge.owner and y.address.end>edge.address.start
+                        or seq==_words(x) or seq==_words(y)):
+                    continue
+                groups[cue].setdefault((x,y),set()).add(order)
+            for ordinal,intervals in enumerate(matches):
+                if ordinal>=s.budget:
+                    break
+                for cue,examples in groups.items():
+                    # One local measurement, possibly with competing cuts.
+                    # Keep exact copies in the proof but not the vote count.
+                    orders = sorted(set().union(*examples.values())-{None})
+                    if not orders:
+                        continue
+                    proof = tuple(dict.fromkeys(chain.from_iterable(examples)))
+                    obs = []
+                    for (x,y),choices in examples.items():
+                        family = s.evidence[x.owner].family if x in s.supports else x.owner
+                        obs.append(((_words(x),_words(y)),family,choices))
+                    weights = learning.assignment_weights(obs,(*orders,None),s.noise)
+                    gaps = (('correspondence',),)
+                    if not weights:
+                        gaps += (('conflict',),)
+                    if any((len(e.value)-1)*(len(e.value)-2)//2>s.budget for e in (*proof,edge)):
+                        gaps += (('budget',),)
+                        weights = ()
+                    for slot,order in enumerate(orders):
+                        spans = tuple(intervals[i] for i in order)
+                        row = _binding(edge,cue,spans,proof)
+                        yield replace(row,assignment=weights,slot=slot,open_roles=gaps,
+                                      source_cut=(shape,intervals,cue),cut=intervals[1])
+
+
+def _context(row,query,aliases):
+    """Reconstruct one interval between two fixed spans.
+
+    A different form at a seam remains unresolved. Similarity orders
+    proposals only. An earlier observed equation can cover a form without
+    shared spelling, but its own uncertainty travels with the binding.
+    """
+    a,b = row.cut
+    words = _words(row.witness)
+    left,right = words[:a],words[b:]
+    fixed = left+right
+    extra = len(query)-len(fixed)
+    if extra<1:
+        return
+    # In-place substitution identifies one open variable. An unaligned
+    # interior phrase can contain other fixed constraints as well.
+    for pos in ((a,0,len(fixed)) if extra==1 else (0,len(fixed))):
+        rest = query[pos:pos+extra]
+        if any(x in words for x in rest):
+            continue
+        seq = query[:pos]+query[pos+extra:]
+        gaps = () if pos==a else (('order',),)
+        if extra>1:
+            gaps += (('constraint',rest),)
+        mismatches = [i for i,(x,y) in enumerate(zip(seq,fixed)) if x!=y]
+        proof = {}
+        overlap = 0
+        if mismatches:
+            if len(mismatches)!=1:
+                continue
+            j, = mismatches
+            if j not in (a-1,a) or j in (0,len(seq)-1):
+                continue
+            x,y = seq[j],fixed[j]
+            for cue,flip,u,v in aliases((y,)):
+                if flip or cue!=(x,) or (row.witness.owner==v.owner
+                                        and v.address.end>row.address.start):
+                    continue
+                proof[u] = proof[v] = None
+            if proof:
+                gaps += (('equivalence',),)
+            else:
+                if pos==a:
+                    continue
+                overlap = SequenceMatcher(None,x,y,autojunk=False).find_longest_match().size
+                if not overlap:
+                    continue
+                gaps += (('form',),)
+        rank = (len(fixed)-len(mismatches),bool(proof),overlap,-len(gaps))
+        yield rank,gaps,tuple(proof)
+
+
+def _insets(s,exp,query,inline):
+    """The middle column of an existing partition can itself be a filler."""
+    pool = exp.relations if inline else (
+        r for e in s.views['attestations'] for r in induction.partitions(e,s.budget))
+    ranked = defaultdict(dict)
+    local = None
+
+    def aliases(key):
+        nonlocal local
+        if local is None:
+            local = equations(exp.relations)
+        return chain(local.get(key,()),s.views['role_equations'].get(key,()))
+
+    for row in pool:
+        edge = row.witness
+        if edge.path[0]!='surface':
+            continue
+        a,b = row.cut
+        n = len(edge.value)
+        if (a+n-b>=len(query) or edge.value[0][0].casefold() not in query
+                or edge.value[-1][0].casefold() not in query):
+            continue
+        for rank,gaps,proof in _context(row,query,aliases):
+            coords = ((0,a),(a,b),(b,n))
+            args = tuple(' '.join(w for w,_,_ in edge.value[i:j]) for i,j in coords)
+            spans = tuple(edge.address.span(edge.value[i][1],edge.value[j-1][2])
+                          for i,j in coords)
+            if 'cut' in edge.path:
+                gaps += (('boundary',),)
+            if (n-1)*(n-2)//2>s.budget:
+                gaps += (('budget',),)
+            cue = (row.pair,)
+            view = Binding(cue,args,tuple(t.casefold() for t in args),row.cut,edge,spans,proof)
+            ranked[rank][induction.Proposal(view,1,view.witnesses,gaps)] = None
+    if ranked:
+        options = tuple(ranked[max(ranked)])
+        contexts = tuple(dict.fromkeys(o.row.cue[0] for o in options))
+        return (induction.Interpretation(contexts,repr(contexts),1,options),)
+    return ()
+
+
+def extend(s,exp,tokens,inline,readings):
+    linked = _linked(s,exp,tokens,inline,readings)
+    if len(tokens)<3 or not s.budget:
+        return linked
+    # Do not displace an observed field, an event forecast, or a reversible
+    # alignment. Reopen incomplete one-sided context matches.
+    if linked and not all(any(g[0]=='constraint' for g in o.missing)
+                          for r in linked for o in r.options):
+        return linked
+    query = tuple(t.casefold() for t in tokens)
+    options = defaultdict(dict)
+    for row in _reports(s,exp,inline):
+        for port in (0,1):
+            fixed = tuple(row.pair[1-port].split())
+            if (query[:-1]==fixed+row.cue if port else query[1:]==row.cue+fixed):
+                if query[-1 if port else 0] in row.pair:
+                    continue
+                op = induction.Proposal(row,port,row.witnesses,row.open_roles)
+                options[row.cue,row.pair[1-port],port][op] = None
+    if options:
+        return _combine(options)
+    return _insets(s,exp,query,inline) or linked

@@ -40,5 +40,15 @@
     "Ted",
     "Una",
     "the scarf"
-  ]
+  ],
+  "unpredicted": "ve foo we bar xe. uq baz we.",
+  "untouched": "ve foo we bar xe. uq baz oe.",
+  "withheld": "ve foo we bar xe.",
+  "seen": "xe baz we.",
+  "wrong": "uq baz we.",
+  "second": "ve foo we bar xe. ve baz we.",
+  "translation": "pei foo ri. pei kel ri.",
+  "opposite_order": "pei foo ri. ri kel pei.",
+  "alternative": "ye kel tu bar wei?",
+  "late": "ye foo zie bar wei. pei foo ri. pei kel ri. ye kel tu bar wei?"
 }

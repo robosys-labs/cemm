@@ -489,16 +489,24 @@ def role_distribution(examples, family, noise):
     for _,left,right,choices in examples:
         groups[left,right].update(choices)
         proof[left] = proof[right] = None
-    rows = {}
+    observations = []
     for (left,right),choices in groups.items():
         origin = family(left) if family else left.address.document
-        likelihood = []
-        for i in domain:
-            p = (1-noise)*(i in choices)/len(choices) + noise/len(domain)
-            likelihood.append((i,log(p) if p else None))
-        uid = repr((left.address.document,left.address.path,right.address.path))
-        rows[uid] = (origin,tuple(likelihood),right)
+        uid = left.address.document,left.address.path,right.address.path
+        observations.append((uid,origin,choices))
+    return assignment_weights(observations,domain,noise),tuple(proof)
+
+
+def assignment_weights(observations,domain,noise):
+    """One likelihood per measured pair, marginalizing possible readings."""
+    rows = {}
+    for identity,family,choices in observations:
+        vector = []
+        for order in domain:
+            likelihood = (1-noise)*(order in choices)/len(choices)+noise/len(domain)
+            vector.append((order,log(likelihood) if likelihood else None))
+        rows[repr((family,identity))] = family,tuple(vector),None
     model = posterior(rows,domain)
     if model.state_for(('program',))!='exact':
-        return (),tuple(proof)
-    return tuple(model.mass(('program',),(i,)) for i in domain),tuple(proof)
+        return ()
+    return tuple(model.mass(('program',),(o,)) for o in domain)

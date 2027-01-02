@@ -75,3 +75,8 @@ def role_equations(snapshot,budget):
     from . import induction, roles
     return roles.equations(row for edge in induction.index(snapshot)
                            for row in induction.partitions(edge,budget))
+
+
+def report_templates(snapshot,budget):
+    from . import induction, roles
+    return roles.templates(induction.index(snapshot),budget)
