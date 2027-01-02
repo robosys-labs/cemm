@@ -1,0 +1,22 @@
+{
+  "before": "k1 p0 o1. l1 u1 c8 k1 c9 v1 r1. k1 p0 v1.",
+  "changed": "k1 p0 o1. l1 u1 c8 k1 c9 v1 r1. k1 p0 u1.",
+  "prefix": "k2 p0 o2. l2 l3 l4 u2 c8 k2 c9 v2 r2 r3 r4.",
+  "quiz": "k2 p0 q0?",
+  "reports": [
+    "k2 p0 v2.",
+    "k2 p0 u2."
+  ],
+  "source": "The statue stood in Accra. Mina quietly shipped the statue to Kumasi yesterday. The statue stood in Kumasi.",
+  "later": "The sculpture stood in Bristol. After lunch Imani carefully shipped the sculpture to Cardiff by train.",
+  "outcome": "The sculpture stood in Cardiff.",
+  "question": "The sculpture stood in what?",
+  "weak": [
+    "s1 c5 v1 a1. f1 v1 e1 g1.",
+    "s2 c5 v2 a2. f1 v2 e2 g2.",
+    "s3 c5 v3 a3. f1 v3 e3 g3.",
+    "s4 c5 v4 a4. f1 v4 e4 g4."
+  ],
+  "next": "s5 c5 v5 a5.",
+  "result": "v5"
+}

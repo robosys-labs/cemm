@@ -4,7 +4,7 @@ An earlier action and its observed continuation supply training evidence.
 Only the actions and their prior states are aligned. The continuation
 of the new action is never a search input.
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from math import log
@@ -31,6 +31,16 @@ class Partner:
     flank: tuple
     prediction: str
     order: int
+    incidental: float
+
+
+@dataclass(frozen=True, slots=True)
+class Comparison:
+    """Conditional role fit and the separate alternative of an incidental match."""
+    cue: tuple
+    chance: float
+    search: int
+    weights: tuple
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,11 +59,13 @@ class Forecast:
     gain: int
     structural: bool
     partners: tuple = ()
+    comparison: Comparison | None = None
 
     @property
     def partner(self):
         bindings = {(p.offset,p.flank,p.prediction.casefold(),p.order) for p in self.partners}
-        return self.partners[0] if len(bindings)==1 else None
+        if len(bindings)==1 and self.partners[0].incidental<1:
+            return self.partners[0]
 
 
 @dataclass(frozen=True, slots=True)
@@ -209,6 +221,75 @@ def _observe(report,offset,frame):
         return report.value[i][0]
 
 
+def accidental(words,cue):
+    """Bound the probability of an ordered run in a bag-preserving shuffle.
+
+    Expected number of starts, capped at one. Sampling without replacement
+    matters for repeated operands. This is a null model, not a p-value.
+    """
+    if not cue:
+        return 1.
+    n = len(words)
+    remaining = Counter(words)
+    mass = float(n-len(cue)+1)
+    for i,word in enumerate(cue):
+        if not remaining[word]:
+            return 0.
+        mass *= remaining[word]/(n-i)
+        remaining[word] -= 1
+    return min(1.,mass)
+
+
+def _searches(ep):
+    """Enumerate source-side searches before seeing the new action."""
+    words = _words(ep.action)
+    for i,w in enumerate(words):
+        if words.count(w)!=1 or not _port(ep,i):
+            continue
+        if i:
+            yield words,i,-1
+        if i+1<len(words):
+            yield words,i,1
+
+
+def _runs(a,b,i,j):
+    """Only order contiguous with the substituted role identifies that role."""
+    for step in (-1,1):
+        u,v = i+step,j+step
+        while 0<=u<len(a) and 0<=v<len(b) and a[u]==b[v]:
+            u += step
+            v += step
+        run = b[v+1:j] if step<0 else b[j+1:v]
+        if run:
+            yield run
+
+
+def _compare(site,action,instances,prior,search,noise):
+    """Compete the selected program with selection on accidental echoes.
+
+    Under selection, a copied source argument already fits by construction.
+    Give the incidental model that same single-trial likelihood ratio. Only
+    ordered context or further predictions can then support generalization.
+    """
+    scores = dict(prior)
+    output = learning._winner(scores)
+    target = _words(action)
+    cues = set()
+    if output and output!=_NULL:
+        slot = output[2]
+        for old,label,_,edges,_,_ in instances:
+            if label and old.arguments[slot].casefold()==label.casefold():
+                cues.update(_runs(_words(edges[0]),target,old.positions[slot],site.positions[slot]))
+    chance,cue = min(((accidental(target,c),c) for c in cues),default=(1.,()))
+    # The unrelated outcome has uniform likelihood in _label. Integrate
+    # the two explanations for no transfer into that same alternative.
+    peak = (1-noise)*len(scores)+noise
+    extra = scores[_NULL]*peak*search*chance
+    scores[_NULL] += extra
+    weights = tuple((c,w/(1+extra)) for c,w in scores.items())
+    return Comparison(cue,chance,search,weights)
+
+
 def _partners(f,prev,history):
     """Recover an independently mentioned participant by an earlier alignment.
 
@@ -232,14 +313,19 @@ def _partners(f,prev,history):
     source_terms = set(_words(report))-set(_words(action))
     unavailable = set(_words(f.action)) | set(_words(report)) | set(_words(action))
     ranked = defaultdict(list)
+    earlier = [a for a in earlier if not source_terms.isdisjoint(_words(a))]
+    searches = len(set(map(_words,earlier)))*len(set(map(_words,current)))
     for a in earlier:
-        if source_terms.isdisjoint(_words(a)):
-            continue
         for b in current:
             alignment = _align(a,b,boundaries=True)
             if not alignment:
                 continue
             pattern,pairs,gain,_ = alignment
+            # A boundary correspondence can be separated from the
+            # shared interval. Compare the whole interval to chance.
+            blocks = SequenceMatcher(None,_words(a),_words(b),autojunk=False).get_matching_blocks()
+            risk = searches*min(accidental(_words(b),_words(b)[k:k+n])
+                                for _,k,n in blocks if n)
             for i,j in pairs:
                 if _words(a)[i] not in source_terms or _words(b)[j] in unavailable:
                     continue
@@ -250,8 +336,8 @@ def _partners(f,prev,history):
                 distance = f.offset%len(report.value)-offset%len(report.value)
                 if abs(distance)<2:
                     continue
-                binding = Partner(a,b,(i,j),offset,flank,b.value[j][0],1 if distance>0 else -1)
-                rank = sum(isinstance(w,str) for w in pattern),gain
+                binding = Partner(a,b,(i,j),offset,flank,b.value[j][0],1 if distance>0 else -1,risk)
+                rank = -risk,sum(isinstance(w,str) for w in pattern),gain
                 ranked[rank].append(binding)
     return tuple(ranked[max(ranked)]) if ranked else ()
 
@@ -293,7 +379,7 @@ def _training(ep,action,left,right,aligned,ports=()):
         ports = [(offset,fixed,flank)]
     for offset,source_flank,flank in ports:
         label = _observe(ep.report,offset,source_flank)
-        if label is None:
+        if label is None and left:
             continue
         field = right.field if right else ''
         if right:
@@ -347,12 +433,14 @@ def _proposals(prev,action,history,budget):
             yield from _training(ep,action,None,None,aligned,ports)
 
 
-def forecast(action,prev,history,budget,noise):
+def forecast(action,prev,history,budget,noise,*,search=None):
     groups = defaultdict(list)
     for signature,item in _proposals(prev,action,history,budget):
         groups[signature].append(item)
     ranked = defaultdict(lambda:defaultdict(list))
     incomplete = len(groups)>budget
+    if search is None:
+        search = len({key for ep in history for key in _searches(ep)})
     ordered = sorted(groups.items(),key=lambda item:-max(x[4] for x in item[1]))
     for (site,field,offset,flank),instances in ordered[:budget]:
         outputs = _programs(site,budget)
@@ -360,6 +448,7 @@ def forecast(action,prev,history,budget,noise):
             incomplete = True
             continue
         rows,support,owners,values,arguments = {},{},set(),set(),set()
+        copies = set()
         gain = max(x[4] for x in instances)
         bare = instances[0][-1]
         for old,label,family,edges,_,_ in instances:
@@ -367,22 +456,29 @@ def forecast(action,prev,history,budget,noise):
                 owners.add(old.targets)
                 arguments.add(tuple(v.casefold() for v in old.arguments))
                 values.add(label.casefold())
-            vote = _label(_programs(old,budget),label,noise)
-            identity = repr((family,tuple(_words(e) for e in edges)))
-            rows[identity] = family,vote,None
             support.update(dict.fromkeys(edges))
+            observation = tuple(_words(e) for e in edges)
+            if not field and observation in copies:
+                continue
+            copies.add(observation)
+            vote = _label(_programs(old,budget),label,noise)
+            rows[repr((family,observation))] = family,vote,None
         if bare and min(map(len,(owners,values,arguments)))<2:
             continue
         codes = tuple(c for c,_ in outputs)+(_NULL,)
         prior = _mass(learning.posterior(rows,codes),codes)
-        winner = learning._winner(dict(prior))
+        comparison = None if field else _compare(site,action,instances,prior,search,noise)
+        scores = dict(comparison.weights if comparison else prior)
+        winner = learning._winner(scores)
         predicted = dict(outputs).get(winner)
         f = Forecast(site,action,prev if field else None,field,offset,flank,
-                     tuple(support),tuple(rows.items()),outputs,prior,predicted,gain,bare)
+                     tuple(support),tuple(rows.items()),outputs,prior,predicted,gain,bare,
+                     comparison=comparison)
         # Incompatible frames at one output position compete. Distinct
         # report positions may be predicted together.
         channel = (field,site.targets) if field else ('',offset)
-        ranked[channel][gain].append(f)
+        rank = (max(w for code,w in scores.items() if code!=_NULL)-scores[_NULL],gain)
+        ranked[channel][rank if comparison else (0,gain)].append(f)
     selected = []
     for ranks in ranked.values():
         choices = ranks[max(ranks)]
@@ -398,11 +494,14 @@ def _test(f,report,family,noise):
     if f.field and (len(report.value)!=len(f.frame)+1 or 'cut' in report.path):
         actual = None
     updated = f.prior
-    if actual is not None:
+    # A continuation predicts its flank too. A different next window is
+    # evidence against that forecast. A missing field is unmeasured.
+    if actual is not None or not f.field:
         rows = dict(f.rows)
         label = _label(f.outputs,actual,noise)
         history = (f.origin,f.action,report) if f.field else (f.action,report)
-        identity = repr((family,tuple(_words(e) for e in history)))
+        observation = tuple(_words(e) for e in history)
+        identity = repr((family,observation))
         rows[identity] = family,label,None
         codes = tuple(c for c,_ in f.prior)
         updated = _mass(learning.posterior(rows,codes),codes)
@@ -414,6 +513,7 @@ def observe(edges,budget,noise,earlier=(),family=None,*,last_only=False):
     if noise==1 or not edges:
         return Trace((),(),())
     trials,incomplete,history = [],[],list(earlier)
+    searches = {key for ep in history for key in _searches(ep)}
     pending = ()
     for i,action in enumerate(edges):
         prev = edges[i-1] if i and _consecutive(edges[i-1],action) else None
@@ -421,12 +521,13 @@ def observe(edges,budget,noise,earlier=(),family=None,*,last_only=False):
             trials.extend(_test(f,action,family or action.owner,noise) for f in pending)
         pending = ()
         if not last_only or i==len(edges)-1:
-            pending,short = forecast(action,prev,history,budget,noise)
+            pending,short = forecast(action,prev,history,budget,noise,search=len(searches))
             if short:
                 incomplete.append(action.address)
         if prev:
             older = edges[i-2] if i>1 and _consecutive(edges[i-2],prev) else None
             history.append(Episode(older,prev,action,family or action.owner))
+            searches.update(_searches(history[-1]))
     return Trace(tuple(trials),pending,tuple(incomplete))
 
 

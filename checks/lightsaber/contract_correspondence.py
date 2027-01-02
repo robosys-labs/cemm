@@ -4,11 +4,13 @@ from itertools import permutations
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from cemm_lightsaber import recurrence as m
 from cemm_lightsaber.facade import Reader
 
 D = json.loads((Path(__file__).parent/'correspondence/controls.json').read_text())
+V = json.loads((Path(__file__).parent/'correspondence/movement.json').read_text())
 
 
 def train(name):
@@ -22,6 +24,44 @@ def calls(r,name):
 
 
 class Correspondence(unittest.TestCase):
+    def test_separate_families_can_recover_a_weak_cue(self):
+        learned,dependent = Reader(seed=()),Reader(seed=())
+        for i,line in enumerate(V['weak']):
+            learned.ingest(line,root=str(i),family=str(i))
+            dependent.ingest(line,root=str(i),family='f')
+            self.assertIsNone(dependent.event_forecasts(V['next'])[0].prediction)
+            if i==0:
+                self.assertIsNone(learned.event_forecasts(V['next'])[0].prediction)
+        self.assertEqual(learned.event_forecasts(V['next'])[0].prediction,V['result'])
+        for i in range(1,len(V['weak'])):
+            learned.retract(str(i))
+        self.assertIsNone(learned.event_forecasts(V['next'])[0].prediction)
+
+    def test_real_field_beyond_left_and_right_copying(self):
+        for source,prefix,report,query in [('source','later',V['outcome'],'question'),
+                                           ('before','prefix',V['reports'][0],'quiz'),
+                                           ('changed','prefix',V['reports'][1],'quiz')]:
+            r = Reader(seed=())
+            r.ingest(V[source],root='source',family='a')
+            f, = [x for x in r.event_forecasts(V[prefix]) if x.field]
+            old,new = m._words(f.inputs[1]),m._words(f.action)
+            result = m._words(f.inputs[2])[-1]
+            i = old.index(result)
+            self.assertNotIn(f.prediction.casefold(),(new[0],new[-1],new[i],new[i-len(old)],result))
+            prompt = V[prefix]+' '+V[query]
+            p = r.ask(prompt)
+            with patch.object(m,'project',return_value=None):
+                self.assertNotEqual(r.ask(prompt).estimate,p.estimate)
+            self.assertEqual(p.estimate,f.prediction)
+            self.assertIsNone(p.best)
+            r.ingest(V[prefix]+' '+report,root='test',family='b')
+            t, = [v for v in r.event_transfers() if v.forecast.field]
+            self.assertTrue(t.correct)
+            self.assertEqual(t.actual,f.prediction)
+            self.assertEqual(t.forecast.prior,f.prior)
+            r.retract('source')
+            self.assertFalse(any(v.forecast.field for v in r.event_transfers()))
+
     def test_unordered_overlap_keeps_support_without_a_preference(self):
         for a,b in [('background','random'),('source','scatter'),('short','shared')]:
             candidates = calls(train(a),b)
@@ -85,6 +125,10 @@ class Correspondence(unittest.TestCase):
         self.assertEqual(f.prior,again.prior)
         self.assertEqual(f.comparison.weights,again.comparison.weights)
         self.assertEqual(f.comparison.search,again.comparison.search)
+        r.ingest(D['source'],root='renamed',family='b')
+        self.assertEqual(calls(r,'novel')[0].comparison,f.comparison)
+        r.retract('source')
+        self.assertEqual(calls(r,'novel')[0].comparison,f.comparison)
 
     def test_competition_preserves_the_original_budget_and_noise_limits(self):
         for args in ({'budget':1},{'observation_noise':1}):
