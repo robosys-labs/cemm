@@ -50,7 +50,8 @@ def source(passage,budget,noise):
                      state_projections=len(open_states),incomplete=len(local.incomplete),
                      stories_with_reports=int(bool(changes)),stories_with_write=0,
                      prior_transfers=0,prior_hits=0,prior_errors=0,prior_abstentions=0,
-                     write=0,read=0,unrelated=0,prior_proposals=0,updated=0,duplicates=0)
+                     write=0,read=0,unrelated=0,unresolved=0,prior_proposals=0,updated=0,
+                     duplicates=0,ambiguous_measurements=0,identity_links=0,field_maps=len(index.equations))
     counts['different_values'] = sum(c.actual.casefold()!=c.before.value.casefold() for c in changes)
     counts['different_frames'] = sum(c.before.field!=c.after.field for c in changes)
     counts['partial_reports'] = sum('cut' in c.before.edge.path or 'cut' in c.after.edge.path
@@ -71,6 +72,8 @@ def source(passage,budget,noise):
             counts['duplicates'] += 1
         seen.add(key)
         counts[t.preference] += 1
+        counts['ambiguous_measurements'] += len(t.readings)>1
+        counts['identity_links'] += bool(f.identity)
         counts['updated'] += f.prior!=t.updated
         if f.basis:
             counts['prior_proposals'] += 1
@@ -85,7 +88,8 @@ def source(passage,budget,noise):
         trace.append(dict(spans=key,target=f.site.targets,before=f.site.before,
                           arguments=f.site.arguments,outputs=f.outputs,prior=f.prior,
                           prediction=f.prediction,actual=t.actual,updated=t.updated,
-                          inputs=list(map(span,f.inputs)),preference=t.preference))
+                          inputs=list(map(span,f.inputs)),preference=t.preference,
+                          measurements=len(t.readings),alignment=list(map(span,t.alignment))))
     reports = [(span(c.before.edge),span(c.after.edge),c.before.key,c.before.value,c.actual,
                 c.prior,c.updated) for c in changes]
     r.retract('r')
@@ -94,9 +98,36 @@ def source(passage,budget,noise):
                 hash=sha256(passage.encode()).hexdigest(),replayed=True,withdrawn=True)
 
 
+def review(previous,current):
+    """Pair by raw locations, keeping all earlier negatives in the denominator."""
+    old = previous['stories']
+    comparisons,recuts = [],[]
+    for sid,story in current['stories'].items():
+        assert old[sid]['hash']==story['hash']
+        earlier = {tuple(map(tuple,e['spans'])):e for e in old[sid]['events']}
+        now = {e['spans']:e for e in story['events']}
+        assert len(earlier)==len(old[sid]['events']) and len(now)==len(story['events'])
+        for spans in sorted(earlier.keys()|now.keys()):
+            a,b = earlier.get(spans,{}),now.get(spans,{})
+            if a and b:
+                assert a['target']==list(b['target'])
+                if a['actual']!=b['actual']:
+                    recuts.append([sid,spans,a['actual'],b['actual']])
+                if a['preference']=='write':
+                    assert a['actual']==b['actual']
+            comparisons.append([sid,spans,a.get('preference'),b.get('preference')])
+    assert len(previous['assignments'])==len(current['assignments'])
+    predictions = 0
+    for a,b in zip(previous['assignments'],current['assignments']):
+        assert a[0]==b[0]
+        predictions += a[1]!=b[1]
+    return dict(events=comparisons,changed_projections=predictions,changed_measurements=recuts)
+
+
 def audit():
     protocol = json.loads((PANEL/'protocol.json').read_text())
     previous = json.loads((HERE/'partial'/'cold.json').read_text())
+    baseline = json.loads((HERE/'change'/'audit.json').read_text())
     result = {}
     for name in protocol['independent']:
         assert digest(BASE/name)==protocol['sha256'][name]
@@ -135,6 +166,7 @@ def audit():
             assignments.append([sid,signature(p),changed,used,p.best,p.estimate,correct])
         result[name] = dict(counts=counts,measurements=measurements,stories=stories,
                             assignments=assignments)
+        result[name]['paired'] = review(baseline[name],result[name])
     assert sum(len(panel['assignments']) for panel in result.values())==504
     assert sum(len(panel['stories']) for panel in result.values())==116
     return result
@@ -145,7 +177,7 @@ if __name__=='__main__':
         raise RuntimeError('Enable assertions')
     output = json.dumps(audit(),sort_keys=True,separators=(',',':'),allow_nan=False)
     if sys.argv[1:]==['--verify']:
-        assert json.loads(output)==json.loads((HERE/'change'/'audit.json').read_text())
+        assert json.loads(output)==json.loads((HERE/'identity'/'audit.json').read_text())
         print('Replayed source prefixes, journals and paired projections on 504 questions.')
     else:
         print(output)
