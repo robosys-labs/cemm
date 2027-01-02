@@ -1,6 +1,8 @@
 # Lightsaber development contracts
 
-[Entity and property identity](IDENTITY.md) covers the latest 504-question audit, the four previous false changes and transfer under changes in wording.
+[Recurring event structures](RECURRENCE.md) covers the latest 504-question audit, paired participant forecasts, property transfer and counterfactual outcomes.
+
+[Entity and property identity](IDENTITY.md) covers the four previous false changes and transfer under changes in wording.
 
 [Learning state changes](CHANGE.md) records the initial 504-question audit, all proposed event changes and the controlled transfer tests.
 

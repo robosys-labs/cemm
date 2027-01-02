@@ -1,0 +1,306 @@
+{
+  "additional": {
+    "pairs": {
+      "0": {
+        "incomplete": 0,
+        "pending": 13,
+        "role_calls": 2,
+        "role_edge_hits": 0,
+        "role_hits": 0,
+        "role_individual": 0,
+        "role_novel_hits": 0,
+        "stories": 116,
+        "weak_ambiguous": 12,
+        "weak_calls": 80,
+        "weak_edge_hits": 0,
+        "weak_hits": 0,
+        "weak_individual": 0,
+        "weak_novel_hits": 0
+      },
+      "1": {
+        "already_local": 75,
+        "incomplete": 0,
+        "pending": 27,
+        "role_calls": 3,
+        "role_edge_hits": 0,
+        "role_hits": 0,
+        "role_individual": 0,
+        "role_novel_hits": 0,
+        "stories": 113,
+        "weak_ambiguous": 31,
+        "weak_calls": 221,
+        "weak_edge_hits": 0,
+        "weak_hits": 0,
+        "weak_individual": 0,
+        "weak_novel_hits": 0
+      },
+      "2": {
+        "already_local": 73,
+        "incomplete": 0,
+        "pending": 40,
+        "role_ambiguous": 1,
+        "role_calls": 5,
+        "role_edge_hits": 1,
+        "role_hits": 1,
+        "role_individual": 1,
+        "role_novel_hits": 1,
+        "stories": 110,
+        "weak_ambiguous": 74,
+        "weak_calls": 371,
+        "weak_edge_hits": 0,
+        "weak_hits": 0,
+        "weak_individual": 2,
+        "weak_novel_hits": 0
+      }
+    },
+    "preceding": {
+      "1": {
+        "incomplete": 0,
+        "pending": 93,
+        "removed": 16,
+        "role_calls": 12,
+        "role_hits": 0,
+        "role_novel": 12,
+        "role_novel_hits": 0,
+        "stories": 113,
+        "trials": 1169,
+        "weak_calls": 590,
+        "weak_hits": 1,
+        "weak_novel": 573,
+        "weak_novel_hits": 1
+      },
+      "2": {
+        "incomplete": 0,
+        "pending": 129,
+        "removed": 28,
+        "role_calls": 18,
+        "role_hits": 1,
+        "role_novel": 18,
+        "role_novel_hits": 1,
+        "stories": 110,
+        "trials": 1748,
+        "weak_calls": 1028,
+        "weak_hits": 4,
+        "weak_novel": 1000,
+        "weak_novel_hits": 4
+      }
+    }
+  },
+  "commits": {
+    "ablation": "98991f0e0092f7d2d6296d8e40b364e6d98459aa",
+    "base": "a687f9b43c01ffb4fc96f2218ac2dab0f399b601",
+    "evaluation": "b6fc7d54881fde77dbb5b4e8661f60ae75866450",
+    "final_runtime": "60b5730415dc0a8a24622317652bac2fe048899c",
+    "pair_audit": "09089ebc75a3e444778a60ddf501741204e15cc3",
+    "runtime": "2601d64795c0db3dcf16bcbc87c2194f2f8233a7",
+    "tests": "b223f085e12979b355d9ddf2e9acc5773e5fd2f9",
+    "two_role_tests": "fa70ab693e2c051073b89674a6e2d5347dc8ed21",
+    "variable_width": "07cde9410ba657384e26cc039e397fce9e4f4da5"
+  },
+  "controls": {
+    "changed_report": {
+      "disabled": 0,
+      "first": 8,
+      "forecast": 0,
+      "last": 8,
+      "total": 48
+    },
+    "consistent": {
+      "disabled": 0,
+      "first": 8,
+      "forecast": 48,
+      "last": 8,
+      "total": 48
+    }
+  },
+  "hash_seed": 42,
+  "independent": {
+    "measurements": {
+      "incomplete": 0,
+      "pending": 46,
+      "role_abstentions": 5,
+      "role_calls": 19,
+      "role_first_hits": 0,
+      "role_hits": 1,
+      "role_last_hits": 1,
+      "role_misses": 18,
+      "role_novel": 18,
+      "role_novel_hits": 1,
+      "role_observed": 10,
+      "role_trials": 24,
+      "role_updated": 9,
+      "stories": 116,
+      "stories_with_novel_field_hit": 0,
+      "stories_with_novel_role_hit": 1,
+      "trials": 468,
+      "unique_prefixes": 350,
+      "weak_abstentions": 46,
+      "weak_calls": 398,
+      "weak_first_hits": 3,
+      "weak_hits": 0,
+      "weak_last_hits": 1,
+      "weak_misses": 398,
+      "weak_novel": 377,
+      "weak_novel_hits": 0,
+      "weak_observed": 98,
+      "weak_trials": 444,
+      "weak_updated": 98,
+      "windows": 1680
+    },
+    "questions": {
+      "answered": 3,
+      "candidate": 155,
+      "changed_answer": 0,
+      "changed_distribution": 0,
+      "changed_estimate": 0,
+      "determinate": 462,
+      "event_answers": 0,
+      "event_projection": 0,
+      "exact": 2,
+      "exact_event_answers": 0,
+      "field_hit_in_story": 0,
+      "foil_answers": 0,
+      "gained": 0,
+      "lost": 0,
+      "prior_exact": 2,
+      "questions": 504,
+      "role_hit_in_story": 4
+    }
+  },
+  "initial_failures": {
+    "first": "FAILED (failures=2, errors=3)",
+    "pairred": "FAILED (errors=2)",
+    "red": "FAILED (failures=2, errors=7)",
+    "second": "FAILED (errors=1)",
+    "varred": "FAILED (failures=1, errors=1)"
+  },
+  "legacy_funnel_equals_baseline": {
+    "funnel": {
+      "em": 0.0417,
+      "f1": 0.0547,
+      "n": 240,
+      "stages": {
+        "covered_decide_hypothesis": 7,
+        "covered_decide_supported": 21,
+        "covered_decide_unresolved": 8,
+        "executed_but_audit_fails": 12,
+        "no_plan": 26,
+        "plan_no_execution": 166
+      }
+    }
+  },
+  "legacy_roles_equals_baseline": {
+    "role_accuracy": {
+      "cases": 44,
+      "correct": 123,
+      "misses": [],
+      "recall": 1.0,
+      "triples": 123
+    }
+  },
+  "pilot_unchanged": "00b04f992fc61208af81427e60658cad5dd20b5f8575055016f01572131e64a9",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "review": [
+    "The first version read the wrong side of a field. After correcting that, the persistence control still assumed that only one orientation should survive. The scoped test now verifies both alternatives.",
+    "The joint-participant experiment followed inspection of an earlier single-role hit. It is exploratory. A positional baseline recovers the same pair.",
+    "Role-only predictions include many errors. The frozen paired query evaluation shows no estimate or answer gains."
+  ],
+  "sha256": {
+    "cemm_lightsaber/__init__.py": "400cd39c26e084343fd612956ca8927b349cb4a8dd86ba1460aabfa93ffb95e5",
+    "cemm_lightsaber/algebra.py": "ef769a4fa45cf5008e6b2cd0d78b546b06f424aadac0b9336528d456aa752f4f",
+    "cemm_lightsaber/boundaries.py": "1c8ef59d71ebcc753b525ef66a969d9c6d1bfb708f5ab8cab8e372d0ddde3b2e",
+    "cemm_lightsaber/continuity.py": "c176857cc2bda2de3e5c04d10bcf67af4cac4387e6650dec272313391988016f",
+    "cemm_lightsaber/engine.py": "7d0600b005816da0f121f4168ce0d5f29ab167252f0ba2e09b79f06da7696f17",
+    "cemm_lightsaber/facade.py": "f47e6d7d5bf938dbd1d8e8e9f97a632879921ab2c47740f0e4e92cb27d9922af",
+    "cemm_lightsaber/graph.py": "0f64c143ec0251ab7445a9205c73c8c80f445e249a4d9674337091787d6cd6d0",
+    "cemm_lightsaber/induction.py": "a5ca92becee8dab69ec700a4eed6f252884fc4d31e22d7b48d68559f24120a49",
+    "cemm_lightsaber/learning.py": "4f5d45664ef77666dc0c48a5327784e890ba350b5c2ea557a7c738f0914c2056",
+    "cemm_lightsaber/memory.py": "181c46c66792afdfcfd0845b51a7084b7bbc1dcaa62a25593b76c3601bb9fdc9",
+    "cemm_lightsaber/recurrence.py": "7d3bdd5d2c8228246e70f2dc9e512609a5bb8ed85b2ee2cc6ab7d4e1a0426b49",
+    "cemm_lightsaber/selfmodel.py": "88edc53a11cddf72e007c5aa4bae187f6f4b218b85b11b19306f846c0f5b365c",
+    "cemm_lightsaber/sequence.py": "52212c1028b72a77c88d87b5ab3a3c7fa8b120bfb5b3854a132ec5b8ec876cb9",
+    "cemm_lightsaber/situation.py": "ff009a7d67b97820178303b593e046ba399546e1b0274ccc5f96ef7ae3fa7603",
+    "cemm_lightsaber/solve.py": "4f28eb0017207d8937b94cd1512b1ecc679d81b0ed7bddc96d064329f460a0c8",
+    "cemm_lightsaber/source.py": "a95e1681dedbc37d79c462714c9eb22ce96a51ae14476bf07d3689f221ded90d",
+    "cemm_lightsaber/transitions.py": "82e693db2e7ef2f7f1936d46c2aa8d5b208261072d94ac3825eea4c6a0e44f4c",
+    "cemm_lightsaber/validation.py": "1a154f015c121c80e43b877deab00ee6151006885412f28b9717f3b72e673b26",
+    "checks/lightsaber/composition/protocol.json": "6f7a00b9eb39bd54b2c1057db02576e34bd57f211a576fe9a550b5735f969841",
+    "checks/lightsaber/contract_recurrence.py": "0b3554d32f739935fca43e3b0088a2f537cf74038263f1270bf8419f730df433",
+    "checks/lightsaber/experiments/participants.py": "2f37f06a77f52c9b7c739636fc46d00299595afeefc8e75565dc4ea259da01c7",
+    "checks/lightsaber/experiments/preceding.py": "5e81e3bef414aa6578edfdf7d72788961934fe9296d8329fdc15b59489c95852",
+    "checks/lightsaber/experiments/recurrence.py": "668e71b869aafa5f8efd853e833f3667fc142a492688fa393bf3f4776ba620c4",
+    "checks/lightsaber/identity/audit.json": "59ea822c94398f9b70cad6632d2ed1d734c5272b42a6e48e1239d40c896ebc12",
+    "checks/lightsaber/partial/cold.json": "f04182a7fd0f611bcd682e775fa3a8c50347f4172af384fa4a7394e6c657e95e",
+    "checks/lightsaber/partial/replay.json": "e95e530a5c3de4d9abefbdda099b55828408da834cdba0967c6eb298480ad443",
+    "checks/lightsaber/recurrence/audit.json": "b266c780755b3f6ebf777847ef49bfc4868b4b52b590d88ef14f67ff2c1dfa6c",
+    "checks/lightsaber/recurrence/controls.json": "ee436baca8adc5394477cd432132169b28220264c9a1219150ae1e9b522b0f72",
+    "checks/lightsaber/recurrence/pairs.json": "0a2d844871caef1d2e14da0c5505563d4b3e7b1e310ca3ba551207d9624283fb",
+    "checks/lightsaber/recurrence/participants.json": "e07b746124c21c58f78a3606ad22ccabc152a6aa4d9b2f97a6ceb3e4ea7e3d0f",
+    "checks/lightsaber/recurrence/preceding.json": "b7c5cd79700c37fddf1ff3b801fd27d0ee921b786578e35d2f983ade28e34f41",
+    "checks/lightsaber/recurrence/protocol.json": "f7ab5533f0809cf2aaa38ab815d981751e6277dbfca4e624c4d636490ab796c9",
+    "checks/lightsaber/recurrence/stress.json": "561a058360f70f9f42ff7ea1c77ba6615244ef93f27229031aaaeac73483d892",
+    "checks/lightsaber/recurrence/variants.json": "4db34c2f59c68c362a183d2f9e3552551835076db60b78e01d6654cd8d9f47a7",
+    "checks/lightsaber/recurrence_eval.py": "e722dd5703059b7be26777c6817da194f9dd14d1b60636fb10756d1afa1a1c57"
+  },
+  "suites": {
+    "acceptance": {
+      "passed": 58,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2",
+      "seconds": 2.497
+    },
+    "arithmetic": [
+      "Joint table, correlation contrast and 128-world example verified.",
+      "Family dependence, correction, withdrawal and Beta arithmetic verified.",
+      "Constant likelihood excluded from both sum and count. Prior odds preserved."
+    ],
+    "atomic": {
+      "log": [
+        "Ran 13 tests in 0.157s",
+        "OK"
+      ],
+      "passed": 13,
+      "results_sha256": "f41c5e5b43181d390fdfd6214d3cd2a156b29440c9a2e58de98c6bdb10d7227b"
+    },
+    "checks": {
+      "passed": 439,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676",
+      "seconds": 83.673
+    },
+    "contracts": {
+      "log": [
+        "Ran 21 tests in 0.123s",
+        "OK",
+        "Ran 11 tests in 0.194s",
+        "OK"
+      ],
+      "passed": 32,
+      "results_sha256": "6db7ea3feb58d5fe2e7a75cc380f7a46846c609fafa8a451c71afc4e0ce33fc3"
+    },
+    "discovery": {
+      "log": [
+        "Ran 119 tests in 2.795s",
+        "OK"
+      ],
+      "passed": 119,
+      "results_sha256": "3a7e51435888c3802993c7b0ad1323425e7215cf3826c40dc225925f9f9340dd"
+    },
+    "frontier": [
+      "Ran 3 tests in 0.001s",
+      "OK"
+    ],
+    "one_two": [
+      "720 consistent token orders x 2 noise settings checked"
+    ],
+    "scoring": [
+      "Ran 3 tests in 0.000s",
+      "OK"
+    ],
+    "tests": {
+      "passed": 283,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819",
+      "seconds": 78.302
+    }
+  },
+  "supplemental_orders": "1440 native order/noise combinations passed",
+  "total": 944
+}
