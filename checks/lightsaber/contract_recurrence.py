@@ -8,6 +8,7 @@ from cemm_lightsaber.facade import Reader
 from cemm_lightsaber.validation import validate
 
 D = json.loads((Path(__file__).parent/'recurrence/controls.json').read_text())
+PAIR = json.loads((Path(__file__).parent/'recurrence/participants.json').read_text())
 
 
 def text(*names):
@@ -22,6 +23,39 @@ def train(*names,**kwargs):
 
 
 class Recurrence(unittest.TestCase):
+    def test_bind_two_roles_from_separate_previous_windows(self):
+        for flip in (True,False):
+            def orient(label):
+                return '. '.join(' '.join(reversed(s.split())) if flip else s
+                                 for s in PAIR[label][:-1].split('. '))+'.'
+            r = train()
+            r.ingest(orient('source'),root='r',family='f')
+            prefix = orient('prefix')
+            f, = [x for x in r.event_forecasts(prefix) if x.prediction==D['arg']]
+            companion, = f.partners
+            self.assertEqual(companion.prediction,PAIR['fresh'])
+            self.assertEqual(companion.source.owner,'r')
+            self.assertLessEqual(companion.context.address.end,f.action.address.start)
+            for reply,hit in (('reply',True),('incorrect',False)):
+                copy = Reader.replay(r.journal())
+                copy.ingest(prefix+' '+orient(reply),root='n',family='g')
+                trial, = [t for t in copy.event_transfers() if t.forecast.partners]
+                self.assertTrue(trial.correct)
+                self.assertEqual(trial.pair_correct,hit)
+                self.assertEqual(trial.forecast.partners[0].prediction,companion.prediction)
+                copy.retract('r')
+                self.assertFalse(any(t.forecast.partners for t in copy.event_transfers()))
+
+    def test_joint_role_ambiguity_does_not_erase_a_single_binding(self):
+        r = train()
+        r.ingest(PAIR['source'],root='r',family='f')
+        prefix = PAIR['competing']+' '+PAIR['prefix']
+        f, = [x for x in r.event_forecasts(prefix) if x.prediction==D['arg']]
+        self.assertEqual({x.prediction for x in f.partners},{PAIR['fresh'],PAIR['different']})
+        self.assertIsNone(f.partner)
+        alone, = [x for x in r.event_forecasts(D['prefix']) if x.prediction==D['arg']]
+        self.assertEqual(alone.partners,())
+
     def test_variable_intervals_with_disjoint_action_vocabulary(self):
         r = train('dispatch','relocation')
         f, = [f for f in r.event_forecasts(D['journey']) if f.field]
