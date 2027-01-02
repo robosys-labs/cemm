@@ -1,0 +1,14 @@
+{
+  "episodes": [
+    "Ada runs Nimbus. Nimbus occupies Loft. Loft overlooks Marina. Ada works near Marina.",
+    "Zoe runs Fern. Fern occupies Barn. Barn overlooks Field. Zoe works near Field."
+  ],
+  "new": [
+    "Ema runs Jade. Kai runs Onyx.",
+    "Jade occupies Atrium. Onyx occupies Arcade.",
+    "Atrium overlooks Wood. Arcade overlooks Sand."
+  ],
+  "names": [["Ema","Kai"], ["Jade","Onyx"], ["Atrium","Arcade"], ["Wood","Sand"]],
+  "forward": "{} works near what?",
+  "inverse": "Who works near {}?"
+}

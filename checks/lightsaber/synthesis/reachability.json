@@ -1,0 +1,83 @@
+{
+  "active": [],
+  "totals": {
+    "0": [
+      {
+        "complete": 48,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 504,
+        "shape_overlaps": 20,
+        "stories": 116,
+        "tested": 0,
+        "with_earlier_rules": 0,
+        "with_local_paths": 96
+      },
+      {
+        "complete": 72,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 504,
+        "shape_overlaps": 76,
+        "stories": 116,
+        "tested": 0,
+        "with_earlier_rules": 0,
+        "with_local_paths": 96
+      }
+    ],
+    "1": [
+      {
+        "complete": 46,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 491,
+        "shape_overlaps": 0,
+        "stories": 113,
+        "tested": 0,
+        "with_earlier_rules": 8,
+        "with_local_paths": 45
+      },
+      {
+        "complete": 61,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 491,
+        "shape_overlaps": 34,
+        "stories": 113,
+        "tested": 0,
+        "with_earlier_rules": 19,
+        "with_local_paths": 66
+      }
+    ],
+    "2": [
+      {
+        "complete": 50,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 478,
+        "shape_overlaps": 0,
+        "stories": 110,
+        "tested": 0,
+        "with_earlier_rules": 13,
+        "with_local_paths": 35
+      },
+      {
+        "complete": 55,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 478,
+        "shape_overlaps": 9,
+        "stories": 110,
+        "tested": 0,
+        "with_earlier_rules": 33,
+        "with_local_paths": 47
+      }
+    ]
+  }
+}

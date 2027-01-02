@@ -1,0 +1,1240 @@
+{
+  "example": {
+    "name": "evaluation/prose_holdout_v1.json",
+    "story": "H01",
+    "digest": "fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+    "questions": [
+      "What did Maya fill the display with?",
+      "Why did Maya call the repairman?"
+    ],
+    "inline": [
+      {
+        "revision": 1,
+        "key": "overlay",
+        "path": [
+          "unresolved"
+        ],
+        "roots": [],
+        "alternatives": [],
+        "evidence": [],
+        "open": [
+          [
+            "unresolved"
+          ],
+          [
+            "alignment"
+          ]
+        ],
+        "best": null
+      },
+      {
+        "revision": 1,
+        "key": "repairman",
+        "path": [
+          "relation.6f203eac05e48167cabf120acaf71804c453584fc96c2dfb2d4b4e4f91fbda2c"
+        ],
+        "roots": [
+          "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5"
+        ],
+        "alternatives": [
+          [
+            1,
+            "she turned it off and called",
+            1.0,
+            [
+              [
+                "constraint",
+                4,
+                6
+              ]
+            ]
+          ]
+        ],
+        "evidence": [
+          {
+            "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+            "revision": 1,
+            "unit": 0,
+            "start": 211,
+            "end": 253,
+            "path": [
+              "2",
+              "1"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+            "revision": 1,
+            "unit": 0,
+            "start": 0,
+            "end": 103,
+            "path": [
+              "0",
+              "0"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+            "revision": 1,
+            "unit": 0,
+            "start": 130,
+            "end": 145,
+            "path": [
+              "1",
+              "1"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+            "revision": 1,
+            "unit": 0,
+            "start": 147,
+            "end": 180,
+            "path": [
+              "1",
+              "2"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+            "revision": 1,
+            "unit": 0,
+            "start": 182,
+            "end": 209,
+            "path": [
+              "2",
+              "0"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+            "revision": 1,
+            "unit": 0,
+            "start": 255,
+            "end": 294,
+            "path": [
+              "2",
+              "2"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+            "revision": 1,
+            "unit": 0,
+            "start": 303,
+            "end": 339,
+            "path": [
+              "3",
+              "1"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+            "revision": 1,
+            "unit": 0,
+            "start": 341,
+            "end": 398,
+            "path": [
+              "3",
+              "2"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+            "revision": 1,
+            "unit": 0,
+            "start": 471,
+            "end": 543,
+            "path": [
+              "4",
+              "2"
+            ],
+            "scope": "local"
+          }
+        ],
+        "open": [
+          [
+            "constraint",
+            4,
+            6
+          ]
+        ],
+        "best": null
+      }
+    ],
+    "stored": [
+      {
+        "revision": 2,
+        "key": "overlay",
+        "path": [
+          "unresolved"
+        ],
+        "roots": [],
+        "alternatives": [],
+        "evidence": [],
+        "open": [
+          [
+            "unresolved"
+          ],
+          [
+            "alignment"
+          ]
+        ],
+        "best": null
+      },
+      {
+        "revision": 2,
+        "key": "repairman",
+        "path": [
+          "relation.6f203eac05e48167cabf120acaf71804c453584fc96c2dfb2d4b4e4f91fbda2c"
+        ],
+        "roots": [
+          "r"
+        ],
+        "alternatives": [
+          [
+            1,
+            "she turned it off and called",
+            1.0,
+            [
+              [
+                "constraint",
+                4,
+                6
+              ]
+            ]
+          ]
+        ],
+        "evidence": [
+          {
+            "document": "r",
+            "revision": 1,
+            "unit": 0,
+            "start": 211,
+            "end": 253,
+            "path": [
+              "2",
+              "1"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "r",
+            "revision": 1,
+            "unit": 0,
+            "start": 0,
+            "end": 103,
+            "path": [
+              "0",
+              "0"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "r",
+            "revision": 1,
+            "unit": 0,
+            "start": 130,
+            "end": 145,
+            "path": [
+              "1",
+              "1"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "r",
+            "revision": 1,
+            "unit": 0,
+            "start": 147,
+            "end": 180,
+            "path": [
+              "1",
+              "2"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "r",
+            "revision": 1,
+            "unit": 0,
+            "start": 182,
+            "end": 209,
+            "path": [
+              "2",
+              "0"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "r",
+            "revision": 1,
+            "unit": 0,
+            "start": 255,
+            "end": 294,
+            "path": [
+              "2",
+              "2"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "r",
+            "revision": 1,
+            "unit": 0,
+            "start": 303,
+            "end": 339,
+            "path": [
+              "3",
+              "1"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "r",
+            "revision": 1,
+            "unit": 0,
+            "start": 341,
+            "end": 398,
+            "path": [
+              "3",
+              "2"
+            ],
+            "scope": "local"
+          },
+          {
+            "document": "r",
+            "revision": 1,
+            "unit": 0,
+            "start": 471,
+            "end": 543,
+            "path": [
+              "4",
+              "2"
+            ],
+            "scope": "local"
+          }
+        ],
+        "open": [
+          [
+            "constraint",
+            4,
+            6
+          ]
+        ],
+        "best": null
+      }
+    ],
+    "restored": true,
+    "withdrawn": true,
+    "stored_root": "r",
+    "family": "f",
+    "original_partitions": 263,
+    "selected_windows": [
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and",
+          "the display with rolls"
+        ],
+        "cue": [
+          "filled"
+        ],
+        "cut": [
+          1,
+          2
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and filled",
+          "display with rolls"
+        ],
+        "cue": [
+          "the"
+        ],
+        "cut": [
+          2,
+          3
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and filled the",
+          "with rolls"
+        ],
+        "cue": [
+          "display"
+        ],
+        "cut": [
+          3,
+          4
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and filled the display",
+          "rolls"
+        ],
+        "cue": [
+          "with"
+        ],
+        "cut": [
+          4,
+          5
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and",
+          "display with rolls"
+        ],
+        "cue": [
+          "filled",
+          "the"
+        ],
+        "cut": [
+          1,
+          3
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and filled",
+          "with rolls"
+        ],
+        "cue": [
+          "the",
+          "display"
+        ],
+        "cut": [
+          2,
+          4
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and filled the",
+          "rolls"
+        ],
+        "cue": [
+          "display",
+          "with"
+        ],
+        "cut": [
+          3,
+          5
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and",
+          "with rolls"
+        ],
+        "cue": [
+          "filled",
+          "the",
+          "display"
+        ],
+        "cut": [
+          1,
+          4
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and filled",
+          "rolls"
+        ],
+        "cue": [
+          "the",
+          "display",
+          "with"
+        ],
+        "cut": [
+          2,
+          5
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 147,
+          "end": 180,
+          "path": [
+            "1",
+            "2"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "and",
+          "rolls"
+        ],
+        "cue": [
+          "filled",
+          "the",
+          "display",
+          "with"
+        ],
+        "cut": [
+          1,
+          5
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she",
+          "it off and called the repairman"
+        ],
+        "cue": [
+          "turned"
+        ],
+        "cut": [
+          1,
+          2
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned",
+          "off and called the repairman"
+        ],
+        "cue": [
+          "it"
+        ],
+        "cut": [
+          2,
+          3
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it",
+          "and called the repairman"
+        ],
+        "cue": [
+          "off"
+        ],
+        "cut": [
+          3,
+          4
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it off",
+          "called the repairman"
+        ],
+        "cue": [
+          "and"
+        ],
+        "cut": [
+          4,
+          5
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it off and",
+          "the repairman"
+        ],
+        "cue": [
+          "called"
+        ],
+        "cut": [
+          5,
+          6
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it off and called",
+          "repairman"
+        ],
+        "cue": [
+          "the"
+        ],
+        "cut": [
+          6,
+          7
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she",
+          "off and called the repairman"
+        ],
+        "cue": [
+          "turned",
+          "it"
+        ],
+        "cut": [
+          1,
+          3
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned",
+          "and called the repairman"
+        ],
+        "cue": [
+          "it",
+          "off"
+        ],
+        "cut": [
+          2,
+          4
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it",
+          "called the repairman"
+        ],
+        "cue": [
+          "off",
+          "and"
+        ],
+        "cut": [
+          3,
+          5
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it off",
+          "the repairman"
+        ],
+        "cue": [
+          "and",
+          "called"
+        ],
+        "cut": [
+          4,
+          6
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it off and",
+          "repairman"
+        ],
+        "cue": [
+          "called",
+          "the"
+        ],
+        "cut": [
+          5,
+          7
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she",
+          "and called the repairman"
+        ],
+        "cue": [
+          "turned",
+          "it",
+          "off"
+        ],
+        "cut": [
+          1,
+          4
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned",
+          "called the repairman"
+        ],
+        "cue": [
+          "it",
+          "off",
+          "and"
+        ],
+        "cut": [
+          2,
+          5
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it",
+          "the repairman"
+        ],
+        "cue": [
+          "off",
+          "and",
+          "called"
+        ],
+        "cut": [
+          3,
+          6
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it off",
+          "repairman"
+        ],
+        "cue": [
+          "and",
+          "called",
+          "the"
+        ],
+        "cut": [
+          4,
+          7
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she",
+          "called the repairman"
+        ],
+        "cue": [
+          "turned",
+          "it",
+          "off",
+          "and"
+        ],
+        "cut": [
+          1,
+          5
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned",
+          "the repairman"
+        ],
+        "cue": [
+          "it",
+          "off",
+          "and",
+          "called"
+        ],
+        "cut": [
+          2,
+          6
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned it",
+          "repairman"
+        ],
+        "cue": [
+          "off",
+          "and",
+          "called",
+          "the"
+        ],
+        "cut": [
+          3,
+          7
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she",
+          "the repairman"
+        ],
+        "cue": [
+          "turned",
+          "it",
+          "off",
+          "and",
+          "called"
+        ],
+        "cut": [
+          1,
+          6
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she turned",
+          "repairman"
+        ],
+        "cue": [
+          "it",
+          "off",
+          "and",
+          "called",
+          "the"
+        ],
+        "cut": [
+          2,
+          7
+        ]
+      },
+      {
+        "address": {
+          "document": "passage.fde4c2b3fcd442f91d4cfe7917362e57ea18f19c600aa0676af7b0aea5b727c5",
+          "revision": 1,
+          "unit": 0,
+          "start": 211,
+          "end": 253,
+          "path": [
+            "2",
+            "1"
+          ],
+          "scope": "local"
+        },
+        "roles": [
+          "she",
+          "repairman"
+        ],
+        "cue": [
+          "turned",
+          "it",
+          "off",
+          "and",
+          "called",
+          "the"
+        ],
+        "cut": [
+          1,
+          7
+        ]
+      }
+    ],
+    "after_revision": 3,
+    "unchanged": true
+  },
+  "code": {
+    "project": {
+      "module": "cemm_lightsaber.induction",
+      "first": 439,
+      "last": 504,
+      "sha256": "3e9e7f720caaa33dcf9e62c97806f59e476b50bf6691bf8a56e949e3a6726e39",
+      "reason": "Collect bindings from observed partitions and current equations.",
+      "source": "def project(local, stored, tokens, budget, inline):\n    \"\"\"Bind an open port. Only observed rows can support an equation.\"\"\"\n    if len(tokens) < 3:\n        return ()\n    remote = tuple(row for edge in stored for row in partitions(edge,budget))\n    pool = local if inline else remote\n    if not pool:\n        return ()\n    rows = group(pool)\n    evidence = group(remote+local)\n    forms = defaultdict(list)\n    for cue in rows:\n        forms[cue].append((cue,False,()))\n    # Reusing an occurrence cannot produce a second alignment. Collapse\n    # duplicate deliveries before forming the Cartesian join at a pivot.\n    distinct = {cue:list({(r.address.document,r.pair):r for r in items}.values())\n                for cue,items in evidence.items()}\n    paths = group(joins(distinct))\n    local_edges = {r.witness for r in local}\n    for source,target,reverse,support in correspondences({**evidence,**paths}):\n        if source in paths:\n            rows[source] = [p for p in paths[source] if not inline or p.first.witness in local_edges]\n        if source in rows:\n            forms[target].append((source,reverse,support))\n    query = tuple(w.casefold() for w in tokens)\n    mentions = {x for row in pool for x in row.pair}\n    readings = defaultdict(dict)\n    for hole in (0,1):\n        if query[-1 if hole else 0] in mentions:\n            continue\n        fixed = query[:-1] if hole else query[1:]\n        for width in range(1,len(fixed)):\n            cue = fixed[-width:] if hole else fixed[:width]\n            key = ' '.join(fixed[:-width] if hole else fixed[width:])\n            for source, reverse, support in forms.get(cue,()):\n                for exchange in (False,True):\n                    port = hole ^ reverse ^ exchange\n                    for row in rows[source]:\n                        if row.pair[1-port] != key:\n                            continue\n                        proof = dict.fromkeys((*row.witnesses,*support))\n                        repeated = bool(support)\n                        if not support:\n                            others = [r for r in remote+local if r.address != row.address\n                                      and r.witness.value != row.witness.value]\n                            anchors = [r for r in others if r.pair != row.pair and\n                                       (r.cue == source or set(r.pair) & set(row.pair))]\n                            repeated = any(r.cue == source for r in anchors)\n                            if others and not anchors:\n                                continue\n                            proof.update(dict.fromkeys(r.witness for r in anchors))\n                        end, col = row.endpoint(port) if isinstance(row,Join) else (row,port)\n                        gaps = tuple(_gaps(end,col,budget))\n                        embedded = tuple(_embedded(end,col,evidence))\n                        if embedded:\n                            proof.update(dict.fromkeys(embedded))\n                            gaps += (('embedded',),)\n                        rank = (not exchange, repeated, width)\n                        option = Proposal(end,col,tuple(proof),gaps)\n                        readings[rank].setdefault((cue,key,hole ^ exchange),{})[option] = None\n    if not readings:\n        for rank,k,option in _partial(pool,query,evidence):\n            readings[rank].setdefault(k,{})[option] = None\n    if not readings:\n        return ()\n    return tuple(Interpretation(*k,tuple(options)) for k,options in readings[max(readings)].items())\n"
+    },
+    "_question": {
+      "module": "cemm_lightsaber.facade",
+      "first": 311,
+      "last": 374,
+      "sha256": "ffc23ca4ec852d0897183eb71b8bbcb67f13a3b718f3e29de1a6994c756d8e91",
+      "reason": "Select one request for replay. Missing alignment leaves the overlay unresolved.",
+      "source": "def _question(s, text):\n    parts = tuple(units(text))\n    gap = (('alignment',),)\n    if parts and parts[-1][2]:\n        start, end, _ = parts[-1]\n        # An explicit probe line can itself contain internal stops.\n        line = max(text.rfind('\\n',0,start), text.rfind('\\r',0,start))\n        if line >= 0:\n            start = line + 1\n        prefix = text[:start].rstrip()\n        choices = tuple(s._trees(tuple(text[start:end].split())))\n        if len(choices) == 1:\n            ((relation, key, operand), *constraints), edges = choices[0]\n            # Preserve a fixed participant in scope instead of converting it to a free slot.\n            exp = s.analyze(prefix)\n            keys = {k for _,_,k,_ in exp.facts if k.casefold() == key.casefold()}\n            if len(keys) == 1:\n                key, = keys\n            # A nested question contributes requirements, never new facts.\n            for r,k,v in constraints:\n                observed = {x for _,field,target,x in exp.facts if (field,target) == (r,k)}\n                if observed != {v} or (r,k) in exp.blocked:\n                    return prefix, relation, key, (('constraint',r,k),), (), None, exp\n                edges += tuple(e for _,field,target,source in exp.supports\n                               if (field,target) == (r,k) for e in source)\n            exp = replace(exp, query_edges=tuple(dict.fromkeys(edges)))\n            participants = {v for _,_,_,v in exp.facts}\n            match = s.find(prefix, relation, key, exp)\n            if match:\n                participants.update(match[0].arguments)\n            fixed = (((relation,), operand),) if operand in participants else ()\n            return prefix, relation, key, (), fixed, match, exp\n        if not choices:\n            exp = s.analyze(prefix)\n            readings = induction.project(exp.relations, s.views['attestations'],\n                                         tuple(text[start:end].split()), s.budget, bool(prefix))\n            from . import synthesis\n            readings = synthesis.extend(s, exp, text[start:end].split(),\n                                        s.evidence[_CONFIG].payload[1], bool(prefix), readings)\n            if not readings:\n                readings = transitions.align(exp,s,text[start:end].split(),s.evidence[_CONFIG].payload[1])\n            if not readings and len(text[start:end].split()) >= 3:\n                readings = boundaries.align(exp,(boundaries.Trial(*t) for t in s.views['boundaries']),\n                                            text[start:end].split(),s.evidence[_CONFIG].payload[1])\n            if len(readings) == 1:\n                return _bind(s,prefix,exp,readings[0])\n        return prefix, 'unresolved', 'overlay', gap, (), None, None\n    exp = s.analyze(text)\n    if len(exp.groups) > 1:\n        fields = {block[1] for block in s.views['effects']}\n        ports = dict.fromkeys((r,k) for _,r,k,_ in exp.facts if r in fields)\n        chains = [(r,k,match) for r,k in ports\n                  if (match := connect(exp, text, r, k, s.views['effects'], s.budget))]\n        if len(chains) == 1:\n            r,k,match = chains[0]\n            return text, r, k, (), (), match, exp\n        if chains:\n            return text, 'unresolved', 'overlay', gap, (), None, exp\n    matches = [(site, page) for site, page in exp.pages\n               if site.block in s.views['effects'] and exp.usable(site)]\n    if len(matches) == 1 and len(matches[0][0].targets) == 1:\n        site, page = matches[0]\n        return text, site.relation, site.targets[0], (), (), (site, page, ()), exp\n    return text, 'unresolved', 'overlay', gap, (), None, exp\n"
+    },
+    "_bind": {
+      "module": "cemm_lightsaber.facade",
+      "first": 252,
+      "last": 308,
+      "sha256": "875380266717a8f74a944982fe9112f965c9793b34aab6a89c2870e2d82e574c",
+      "reason": "Retain dependencies when joining a request to an existing scene.",
+      "source": "def _bind(s, prefix, exp, proposed):\n    \"\"\"Materialize just this field in the existing situation and chain solver.\"\"\"\n    key, relation = proposed.key, proposed.relation\n    slot = 1-proposed.port\n    facts, supports = [], []\n    for row in exp.relations:\n        if row.cue == proposed.cue:\n            k = row.arguments[slot]\n            facts.append((row.address,relation,k,row.arguments[1-slot]))\n            supports.append((row.address,relation,k,row.witnesses))\n    keys = {k for _,_,k,_ in facts if k.casefold()==key}\n    if len(keys) == 1:\n        key, = keys\n    exp = replace(exp,facts=exp.facts+tuple(facts),supports=exp.supports+tuple(supports))\n    local = {}\n    sites = [site for site,_ in exp.pages if site.relation == relation and key in site.targets]\n    templates = dict.fromkeys(site.block for site,_ in exp.pages if site.relation == relation)\n    bound = [item[0] for item in instantiate(exp,prefix,relation,key,templates,s.budget)\n             if item and not item[1]]\n    for site in sorted(sites+bound,key=lambda s:s.address.start):\n        if site.block not in local:\n            local[site.block] = tuple(learning.inline_contrast(exp,site,s.evidence[_CONFIG].payload[1],s))\n    exp = replace(exp,local_rows=tuple((b,t) for b,t in local.items() if t))\n    match = None if any(o.missing for o in proposed.options) else s.find(prefix,relation,key,exp)\n    if match and (isinstance(match[0],Chain) or match[0].block in s.effects(exp)):\n        support = dict.fromkeys(e for o in proposed.options for e in o.support)\n        steps = match[0].steps if isinstance(match[0],Chain) else (match[0],)\n        sites = [site for site,_ in exp.pages if site.block in local and local[site.block]\n                 and site.address.end <= steps[0].address.start] + list(steps)\n        targets = {k for site in sites for k in site.targets}\n        support.update(dict.fromkeys(source for a,_,k,edges in supports if k in targets\n                                     and a.end <= steps[-1].address.end for source in edges))\n        support.update(dict.fromkeys(e for e in exp.attestations if any(\n            site.address.start <= e.address.start and e.address.end <= site.address.end\n            for site in sites)))\n        support.update(dict.fromkeys(e for m in exp.indirect if m.relation == relation\n                                     and m.address.end <= steps[0].address.start\n                                     and m.key in targets for e in m.witnesses))\n        exp = replace(exp,query_edges=tuple(support))\n    else:\n        # A later unexplained co-mention can be an operation on the same\n        # binding even if its other participants have never been observed.\n        touched = bool(sites or bound)\n        for option in proposed.options:\n            row = option.row\n            for fragment,_ in exp.groups:\n                a = fragment.address\n                if a.start >= row.address.end and row.witness in exp.attestations:\n                    words = tuple(prefix[a.start:a.end].split())\n                    if all(any(_spans(words,x)) for x in row.arguments) and not any(\n                            addr.start == a.start for addr,_,_,_ in facts):\n                        touched = True\n        gaps = (('interference',),) if touched else ()\n        match = proposed,None,gaps\n    if any((r,k) == (relation,key) for _,r,k in exp.incomplete_fields):\n        match = match[0],match[1],match[2]+(('budget',),)\n    return prefix,relation,key,(),(),match,exp\n"
+    },
+    "solve": {
+      "module": "cemm_lightsaber.induction",
+      "first": 507,
+      "last": 529,
+      "sha256": "3b60d4015846a0f9a4e7c77cdc36e6748d1390663c30875f24ddcdd6b1a405d1",
+      "reason": "Calculate native binding alternatives for the requested field.",
+      "source": "def solve(q,match,exp,gaps=()):\n    \"\"\"Competing filler values share one finite native variable.\"\"\"\n    attached = defaultdict(dict)\n    dependencies = defaultdict(list)\n    for option in match.options:\n        attached[option.answer].update(dict.fromkeys(option.support))\n        pending = list(option.missing)\n        a = option.row.ports[option.port]\n        for link in exp.references:\n            if a.start <= link.address.start and link.address.end <= a.end:\n                pending.append(('identity',))\n                attached[option.answer].update(dict.fromkeys(link.support))\n        dependencies[option.answer].append(tuple(pending))\n    var = ('operand',)\n    inference = Solver().solve({var[0]:tuple(attached)}, (), query=var)\n    bindings = tuple(Binding(v,tuple(edges),gaps+min(dependencies[v],key=len),\n                             tuple(e for w in attached if w != v for e in attached[w]),\n                             inference.mass(var,(v,))) for v,edges in attached.items())\n    witnesses = {row.witness for row in exp.relations}\n    local = tuple(dict.fromkeys(e for b in bindings for e in b.witnesses if e in witnesses))\n    facts = tuple((p.row.address, match.relation, match.key, p.answer) for p in match.options)\n    return NativeSolution(q, bindings, inference, reconstruction=(facts,(),None),\n                          inline=local, interpretation=match)\n"
+    },
+    "_grow": {
+      "module": "cemm_lightsaber.synthesis",
+      "first": 153,
+      "last": 174,
+      "sha256": "ccbdcdf47b4478af4c7238b8ef57895cb902487154bdc7efee72b03cb0313634",
+      "reason": "Expand only distinct compatible occurrences.",
+      "source": "def _grow(rows, adjacent):\n    \"\"\"One lazy breadth-first queue per newly exposed occurrence.\n\n    Expand either free end. Every path is generated only when its final\n    input arrives. Growing left before right avoids duplicate derivations.\n    \"\"\"\n    queue = deque((Path((Step(r,0),)),True) for r in rows if r.pair[0]!=r.pair[1])\n    while queue:\n        path,left = queue.popleft()\n        if len(path.steps) > 1:\n            yield path\n        nodes = path.nodes\n        used = {s.row.address for s in path.steps}\n        for side in ((0,1) if left else (1,)):\n            pivot = nodes[-1 if side else 0]\n            for step in adjacent.get(pivot,()):\n                # Charge rejected unifications too.\n                yield None\n                if step.row.address in used or step.row.pair[1-step.entry] in nodes:\n                    continue\n                linked = (path.steps+(step,) if side else (step.reverse(),)+path.steps)\n                queue.append((Path(linked),not side))\n"
+    },
+    "_Frontier.document": {
+      "module": "cemm_lightsaber.synthesis",
+      "first": 261,
+      "last": 307,
+      "sha256": "0319a41d9343315948d7004362c8355a59b98379a0fee360d0658bb7786a87cd",
+      "reason": "Compare previously frozen predictions before adding the current observation.",
+      "source": "    def document(self, edges, family, budget):\n        adjacent, joins, waiting = defaultdict(list), defaultdict(dict), defaultdict(list)\n        for edge in edges:\n            rows = tuple(induction.partitions(edge,budget))\n            linked = False\n            # Compare before attaching this occurrence or any of its cuts.\n            for row in rows:\n                for p in waiting.pop((row.cue,row.pair[0]),()):\n                    self.pending.pop(p,None)\n                    t = Trial(p,row,family)\n                    key = p.signature,p.cue,p.inverse\n                    identity = p.path.nodes,row.pair\n                    if identity not in self.history[key]:\n                        self.history[key][identity] = Feedback(\n                            p.path.nodes,family,t.matched,t.witnesses)\n                        self.trials.append(t)\n                # Run backward from the two observed ports into earlier\n                # reachable terms. Unconsumed modifiers remain obligations.\n                for left in boundaries.domain(row,0):\n                    ends = joins.get(left.casefold())\n                    if not ends:\n                        continue\n                    for right in boundaries.domain(row,1):\n                        for path in ends.get(right.casefold(),()):\n                            yield\n                            if not any(s.row.cue == row.cue for s in path.steps):\n                                self._learn(Explanation(path,row,family))\n                                linked = True\n            if not linked:\n                self.residual.append(edge.address)\n            for path in _grow(rows, adjacent):\n                yield\n                if path is None:\n                    continue\n                self.paths.append(path)\n                for oriented in (path,path.reverse()):\n                    left,right = oriented.pair\n                    joins[left].setdefault(right,[]).append(oriented)\n                    for sig, bridges in self._unify(oriented):\n                        yield\n                        self._predict(oriented,waiting,sig,bridges)\n            self.aliases.clear()\n            for row in rows:\n                self.observed[row.cue].append(row)\n                if row.pair[0] != row.pair[1]:\n                    for port, value in enumerate(row.pair):\n                        adjacent[value].append(Step(row,port))\n"
+    },
+    "_Frontier._unify": {
+      "module": "cemm_lightsaber.synthesis",
+      "first": 199,
+      "last": 218,
+      "sha256": "6617c3633d0b6b724279d3d577e314710f0188c43ec2b4f7aff4abe16b7b1f5c",
+      "reason": "Join a learned path to a fresh occurrence, retaining earlier role equivalences.",
+      "source": "    def _unify(self, path):\n        symbols, order = path.signature\n        for sig in self.by_order.get(order,()):\n            support = {}\n            for actual, expected in zip(symbols,sig[0]):\n                if actual == expected:\n                    continue\n                a,i = actual\n                b,j = expected\n                key = a,b,i^j\n                if key not in self.aliases:\n                    inventory = {a:self.observed[a],b:self.observed[b]}\n                    self.aliases[key] = next((edges for x,y,flip,edges in\n                        induction.correspondences(inventory) if (x,y,flip)==key),())\n                bridge = self.aliases[key]\n                if not bridge or not set(bridge).isdisjoint(path.witnesses):\n                    break\n                support.update(dict.fromkeys(bridge))\n            else:\n                yield sig, tuple(support)\n"
+    },
+    "extend": {
+      "module": "cemm_lightsaber.synthesis",
+      "first": 378,
+      "last": 432,
+      "sha256": "710cae27ab0c9c2778e496b5e40e5cb2d91729082f2c69c1eb9acd7e08408c15",
+      "reason": "Match the frozen graph to the request. The question cannot teach the graph.",
+      "source": "def extend(s, exp, tokens, noise, inline, readings):\n    \"\"\"Unify a request with a frozen prediction. No text is added to the graph.\"\"\"\n    if len(tokens)<3:\n        return readings\n    query = tuple(t.casefold() for t in tokens)\n    pool = exp.attestations if inline else s.views['attestations']\n    if not pool:\n        return readings\n    # Check necessary role and cue keys in the existing chart first.\n    # Neither index supplies evidence for the induction itself.\n    local = exp.relations\n    stored = s.views['attestations']\n    remote = tuple(r for e in stored for r in induction.partitions(e,s.budget))\n    terms = {v for r in (local or remote) for v in r.pair}\n    cues = {r.cue for r in (*local,*remote)}\n    if not any((query[1:i] in cues and ' '.join(query[i:]) in terms) or\n               (query[-i:-1] in cues and ' '.join(query[:-i]) in terms)\n               for i in range(2,len(query))):\n        return readings\n    trace = preview(s,exp,noise)\n    disputed = dict(trace.disputed)\n    additions = defaultdict(dict)\n    for p in trace.pending:\n        if exp.attestations and p.path.witnesses[0].owner != exp.attestations[0].owner:\n            continue\n        for port in (0,1):\n            key = p.values[1-port].casefold()\n            fixed = tuple(key.split())\n            if port and query[:-1] != fixed+p.cue or not port and query[1:] != p.cue+fixed:\n                continue\n            row,col = p.path.endpoint(port)\n            gaps = p.gaps + (() if trace.complete else (('budget',),))\n            for step in p.path.steps:\n                for i in (0,1):\n                    gaps += tuple(induction._gaps(step.row,i,s.budget))\n            if p in disputed:\n                gaps += (('disagreement',),)\n            proof = tuple(dict.fromkeys(p.support + disputed.get(p,())))\n            option = induction.Proposal(row,col,proof,tuple(dict.fromkeys(gaps)))\n            additions[p.cue,key,port][option] = None\n    if not additions:\n        return readings\n    # Prefer the most specific matching relation while preserving all\n    # competing trajectories on the trace.\n    width = max(len(k[0]) for k in additions)\n    additions = {k:v for k,v in additions.items() if len(k[0]) == width}\n    combined = []\n    for r in readings:\n        extra = additions.pop((r.cue,r.key,r.port),{})\n        new = tuple(o for o in extra if not any(\n            o.row == old.row and o.port == old.port and set(o.support) == set(old.support)\n            for old in r.options))\n        combined.append(replace(r,options=r.options+new))\n    return tuple(combined) + tuple(induction.Interpretation(*k,tuple(opts))\n                                   for k,opts in additions.items())\n"
+    }
+  },
+  "previous_question": {
+    "module": "cemm_lightsaber.facade",
+    "first": 311,
+    "last": 371,
+    "sha256": "e2a92a52828be181c58687431f1a704cbc66aef83fad7d2209ceb8df6985abb7",
+    "reason": "Select one request for replay. Missing alignment leaves the overlay unresolved.",
+    "source": "def _question(s, text):\n    parts = tuple(units(text))\n    gap = (('alignment',),)\n    if parts and parts[-1][2]:\n        start, end, _ = parts[-1]\n        # An explicit probe line can itself contain internal stops.\n        line = max(text.rfind('\\n',0,start), text.rfind('\\r',0,start))\n        if line >= 0:\n            start = line + 1\n        prefix = text[:start].rstrip()\n        choices = tuple(s._trees(tuple(text[start:end].split())))\n        if len(choices) == 1:\n            ((relation, key, operand), *constraints), edges = choices[0]\n            # Preserve a fixed participant in scope instead of converting it to a free slot.\n            exp = s.analyze(prefix)\n            keys = {k for _,_,k,_ in exp.facts if k.casefold() == key.casefold()}\n            if len(keys) == 1:\n                key, = keys\n            # A nested question contributes requirements, never new facts.\n            for r,k,v in constraints:\n                observed = {x for _,field,target,x in exp.facts if (field,target) == (r,k)}\n                if observed != {v} or (r,k) in exp.blocked:\n                    return prefix, relation, key, (('constraint',r,k),), (), None, exp\n                edges += tuple(e for _,field,target,source in exp.supports\n                               if (field,target) == (r,k) for e in source)\n            exp = replace(exp, query_edges=tuple(dict.fromkeys(edges)))\n            participants = {v for _,_,_,v in exp.facts}\n            match = s.find(prefix, relation, key, exp)\n            if match:\n                participants.update(match[0].arguments)\n            fixed = (((relation,), operand),) if operand in participants else ()\n            return prefix, relation, key, (), fixed, match, exp\n        if not choices:\n            exp = s.analyze(prefix)\n            readings = induction.project(exp.relations, s.views['attestations'],\n                                         tuple(text[start:end].split()), s.budget, bool(prefix))\n            if not readings:\n                readings = transitions.align(exp,s,text[start:end].split(),s.evidence[_CONFIG].payload[1])\n            if not readings and len(text[start:end].split()) >= 3:\n                readings = boundaries.align(exp,(boundaries.Trial(*t) for t in s.views['boundaries']),\n                                            text[start:end].split(),s.evidence[_CONFIG].payload[1])\n            if len(readings) == 1:\n                return _bind(s,prefix,exp,readings[0])\n        return prefix, 'unresolved', 'overlay', gap, (), None, None\n    exp = s.analyze(text)\n    if len(exp.groups) > 1:\n        fields = {block[1] for block in s.views['effects']}\n        ports = dict.fromkeys((r,k) for _,r,k,_ in exp.facts if r in fields)\n        chains = [(r,k,match) for r,k in ports\n                  if (match := connect(exp, text, r, k, s.views['effects'], s.budget))]\n        if len(chains) == 1:\n            r,k,match = chains[0]\n            return text, r, k, (), (), match, exp\n        if chains:\n            return text, 'unresolved', 'overlay', gap, (), None, exp\n    matches = [(site, page) for site, page in exp.pages\n               if site.block in s.views['effects'] and exp.usable(site)]\n    if len(matches) == 1 and len(matches[0][0].targets) == 1:\n        site, page = matches[0]\n        return text, site.relation, site.targets[0], (), (), (site, page, ()), exp\n    return text, 'unresolved', 'overlay', gap, (), None, exp\n"
+  }
+}
