@@ -180,6 +180,30 @@ class Identity(unittest.TestCase):
         r.retract('one')
         self.assertIsNone(r.transition_events()[-1].forecast.prediction)
 
+    def test_variable_context_has_to_be_learned(self):
+        q = D['varied_probe']
+        for parts in (('varied_one',),('varied_one','varied_one'),('varied_one','varied_conflict')):
+            self.assertNotEqual(train(*parts).ask(q).estimate,D['next'])
+        r = train('varied_one')
+        r.ingest(D['varied_two'],root='two',family='g')
+        self.assertNotEqual(r.ask(D['broken_probe']).estimate,D['next'])
+        p = r.ask(q)
+        self.assertEqual(p.estimate,D['next'])
+        self.assertIsNone(p.best)
+        self.assertTrue({'one','two'}<=p.observation_roots)
+        self.assertEqual(p.validation,validate(r.snapshot(),p.request,p.solution,p.binding))
+        r.retract('two')
+        self.assertNotEqual(r.ask(q).estimate,D['next'])
+
+    def test_new_action_context_and_new_initial_wording_together(self):
+        for source,prefix,expected in ((('varied_one','varied_two'),'varied_event','next'),
+                                       (('varied_prose',),'varied_transfer','prose_expected')):
+            r = train(*source)
+            f, = r.transition_forecasts(D[prefix])
+            self.assertEqual(f.prediction,D[expected])
+            self.assertEqual(len(f.rows),2)
+            self.assertEqual(Reader.replay(r.journal()).transition_forecasts(D[prefix]),(f,))
+
     def test_plain_and_transliterated_prose(self):
         story,probe = text('descriptions','arrival'),text('link','probe')
         for n in (0,172):

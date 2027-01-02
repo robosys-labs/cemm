@@ -40,5 +40,13 @@
   "prose_transfer": "London received the parcel. Omar sent the parcel to Nairobi.",
   "prose_result": "The parcel stood in Nairobi.",
   "prose_expected": "Nairobi",
+  "varied_one": "a1 p0 old1. a1 c1 g0 j0 new1. new1 q0 a1.",
+  "varied_two": "a4 p0 old4. a4 c4 g0 j0 new4. new4 q0 a4.",
+  "varied_conflict": "a4 p0 old4. a4 c4 g0 j0 new4. old4 q0 a4.",
+  "varied_probe": "a2 p0 old2. a2 c2 g0 j0 new2. a2 p0 t0?",
+  "broken_probe": "a2 p0 old2. a2 c2 g0 j9 new2. a2 p0 t0?",
+  "varied_event": "old2 q0 a2. a2 c2 g0 j0 new2.",
+  "varied_prose": "The crate stood in storage. Mara carefully sent the crate to Dakar. Dakar received the crate. The chest stood in customs. Leon hastily sent the chest to Lagos. Lagos received the chest.",
+  "varied_transfer": "London received the parcel. Omar quietly sent the parcel to Nairobi.",
   "roles": "The parcel rested inside the locker. Dana moved the parcel to storage. Storage now held the parcel."
 }
