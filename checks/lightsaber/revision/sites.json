@@ -1,0 +1,234 @@
+[
+ {
+  "alternatives": 90,
+  "cue": [
+   "he"
+  ],
+  "evidence": [
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    57,
+    111
+   ],
+   [
+    "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984",
+    482,
+    580
+   ],
+   [
+    "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984",
+    582,
+    719
+   ],
+   [
+    "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984",
+    721,
+    777
+   ]
+  ],
+  "gaps": [
+   [
+    "predicate"
+   ],
+   [
+    "budget"
+   ]
+  ],
+  "panel": "evaluation/mc160_open_test.json",
+  "prior_stories": 1,
+  "site": [
+   "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+   113,
+   166
+  ],
+  "story": "mc160.test.47"
+ },
+ {
+  "alternatives": 90,
+  "cue": [
+   "he"
+  ],
+  "evidence": [
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    57,
+    111
+   ],
+   [
+    "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984",
+    482,
+    580
+   ],
+   [
+    "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984",
+    582,
+    719
+   ],
+   [
+    "passage.42db13a5997c08e8deec3a138253d27b907c168dd3f5bd1548274074457c4984",
+    721,
+    777
+   ]
+  ],
+  "gaps": [
+   [
+    "predicate"
+   ],
+   [
+    "budget"
+   ]
+  ],
+  "panel": "evaluation/mc160_open_test.json",
+  "prior_stories": 2,
+  "site": [
+   "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+   113,
+   166
+  ],
+  "story": "mc160.test.47"
+ },
+ {
+  "alternatives": 12,
+  "cue": [
+   "and"
+  ],
+  "evidence": [
+   [
+    "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+    259,
+    284
+   ],
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    1215,
+    1234
+   ],
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    1236,
+    1256
+   ]
+  ],
+  "gaps": [
+   [
+    "predicate"
+   ]
+  ],
+  "panel": "evaluation/mc160_open_test.json",
+  "prior_stories": 1,
+  "site": [
+   "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+   286,
+   315
+  ],
+  "story": "mc160.test.48"
+ },
+ {
+  "alternatives": 12,
+  "cue": [
+   "and"
+  ],
+  "evidence": [
+   [
+    "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+    903,
+    930
+   ],
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    1215,
+    1234
+   ],
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    1236,
+    1256
+   ]
+  ],
+  "gaps": [
+   [
+    "predicate"
+   ]
+  ],
+  "panel": "evaluation/mc160_open_test.json",
+  "prior_stories": 1,
+  "site": [
+   "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+   932,
+   960
+  ],
+  "story": "mc160.test.48"
+ },
+ {
+  "alternatives": 12,
+  "cue": [
+   "and"
+  ],
+  "evidence": [
+   [
+    "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+    259,
+    284
+   ],
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    1215,
+    1234
+   ],
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    1236,
+    1256
+   ]
+  ],
+  "gaps": [
+   [
+    "predicate"
+   ]
+  ],
+  "panel": "evaluation/mc160_open_test.json",
+  "prior_stories": 2,
+  "site": [
+   "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+   286,
+   315
+  ],
+  "story": "mc160.test.48"
+ },
+ {
+  "alternatives": 12,
+  "cue": [
+   "and"
+  ],
+  "evidence": [
+   [
+    "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+    903,
+    930
+   ],
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    1215,
+    1234
+   ],
+   [
+    "passage.244f300558efd1e0b8613bead3f56b2285022c454953164e3a887d0ed83b6a69",
+    1236,
+    1256
+   ]
+  ],
+  "gaps": [
+   [
+    "predicate"
+   ]
+  ],
+  "panel": "evaluation/mc160_open_test.json",
+  "prior_stories": 2,
+  "site": [
+   "passage.b7fd60369951a8a5ed8f5b1294f9ab5c53e2a3ddf5277c928012b2dbaf51178b",
+   932,
+   960
+  ],
+  "story": "mc160.test.48"
+ }
+]

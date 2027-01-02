@@ -1,5 +1,7 @@
 # Lightsaber development contracts
 
+[Plan 1B repairs and measured transfer](REVISION.md) compares the original reader with the repaired one and separates changed estimates from new correct answers.
+
 [Shared roles across clauses](ROLES.md) measures which new answers depend on another mention and which survive comparisons with word position.
 
 [Graph discovery and four-way diagnosis](SYNTHESIS.md) covers the 504 paired comparisons, direct and inverse synthesis, work limits and the remaining transfer gap.
