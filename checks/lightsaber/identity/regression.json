@@ -1,0 +1,242 @@
+{
+  "commits": {
+    "audit": "2d0c712dfd70baee42ddbbcb57941bf6158cc901",
+    "base": "89454284ee9feb130520531f7c6540181551f3d0",
+    "dynamic_controls": "9ed436d013138c17b9523dd4a50214878c1ac276",
+    "identity": "e21fb5ab6159aa2284d6f0c3c7ad62a2d26e1414",
+    "runtime": "fc58302eeb44b2326db36b36b91cb49fb1ec2423",
+    "tests": "9064e156089d3064cde478a9147cefde99c1c288",
+    "variation_tests": "ee2cab0fe6089a5d2bd878555a7a5f6921902b20"
+  },
+  "controls": {
+    "counterfactual": {
+      "hits": 0,
+      "n": 32,
+      "prior_write": 0.8858757062146893,
+      "updated_write": 0.4326710816777041,
+      "without_transfer": 0
+    },
+    "positive": {
+      "hits": 32,
+      "n": 32,
+      "prior_write": 0.8858757062146893,
+      "updated_write": 0.956389143031412,
+      "without_transfer": 0
+    }
+  },
+  "diagnostics": [
+    "First prose probe supplied no evidence connecting the two subject names. Retained as an unlinked negative, then tested a linked version.",
+    "One non-write observation changed extent. The paired audit records it explicitly and preserves target identity and the labels on all earlier writes."
+  ],
+  "earlier_funnel_equals_current": {
+    "funnel": {
+      "em": 0.0417,
+      "f1": 0.0547,
+      "n": 240,
+      "stages": {
+        "covered_decide_hypothesis": 7,
+        "covered_decide_supported": 21,
+        "covered_decide_unresolved": 8,
+        "executed_but_audit_fails": 12,
+        "no_plan": 26,
+        "plan_no_execution": 166
+      }
+    }
+  },
+  "independent": {
+    "counts": {
+      "answer_changed": 0,
+      "answered": 3,
+      "candidates": 155,
+      "determinate": 462,
+      "distribution_changed": 0,
+      "estimate_changed": 0,
+      "event_path": 0,
+      "exact": 2,
+      "gained": 0,
+      "lost": 0,
+      "questions": 504,
+      "story_with_trial": 96,
+      "story_with_write": 0
+    },
+    "measurements": {
+      "ambiguous_measurements": 56,
+      "different_frames": 2,
+      "different_values": 7,
+      "duplicates": 0,
+      "events": 58,
+      "field_maps": 0,
+      "identity_links": 0,
+      "incomplete": 0,
+      "partial_reports": 3,
+      "pending": 162,
+      "pending_reuse": 0,
+      "prior_abstentions": 0,
+      "prior_errors": 0,
+      "prior_hits": 0,
+      "prior_proposals": 0,
+      "prior_reader_updates": 0,
+      "prior_transfers": 0,
+      "read": 0,
+      "reports": 7,
+      "state_projections": 2,
+      "stories": 116,
+      "stories_with_events": 24,
+      "stories_with_reports": 5,
+      "stories_with_write": 0,
+      "unrelated": 57,
+      "unresolved": 1,
+      "updated": 58,
+      "write": 0
+    },
+    "pairs": [
+      [
+        "read",
+        "unrelated",
+        1
+      ],
+      [
+        "unrelated",
+        "unrelated",
+        53
+      ],
+      [
+        "write",
+        "unrelated",
+        3
+      ],
+      [
+        "write",
+        "unresolved",
+        1
+      ]
+    ]
+  },
+  "initial_failures": [
+    "FAILED (failures=11)",
+    "FAILED (failures=3)",
+    "FAILED (failures=2)"
+  ],
+  "opportunities": {
+    "measured_reused": 0,
+    "measured_same_action_and_field_disjoint": 0,
+    "measured_same_action_disjoint": 0,
+    "measured_same_action_prior_sources": 0,
+    "measured_same_action_within": 0,
+    "measured_same_field": 1,
+    "observed": 58,
+    "pending": 162,
+    "pending_reused": 0,
+    "pending_same_action_and_field_disjoint": 0,
+    "pending_same_action_disjoint": 0,
+    "pending_same_action_prior_sources": 0,
+    "pending_same_action_within": 0,
+    "pending_same_field": 1,
+    "stories": 116
+  },
+  "orders": "1440 native order/noise combinations passed",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "roles": {
+    "role_accuracy": {
+      "cases": 44,
+      "correct": 123,
+      "misses": [],
+      "recall": 1.0,
+      "triples": 123
+    }
+  },
+  "seed": 42,
+  "sha256": {
+    "cemm_lightsaber/__init__.py": "400cd39c26e084343fd612956ca8927b349cb4a8dd86ba1460aabfa93ffb95e5",
+    "cemm_lightsaber/algebra.py": "ef769a4fa45cf5008e6b2cd0d78b546b06f424aadac0b9336528d456aa752f4f",
+    "cemm_lightsaber/boundaries.py": "1c8ef59d71ebcc753b525ef66a969d9c6d1bfb708f5ab8cab8e372d0ddde3b2e",
+    "cemm_lightsaber/continuity.py": "c176857cc2bda2de3e5c04d10bcf67af4cac4387e6650dec272313391988016f",
+    "cemm_lightsaber/engine.py": "7d0600b005816da0f121f4168ce0d5f29ab167252f0ba2e09b79f06da7696f17",
+    "cemm_lightsaber/facade.py": "cb8395912c0f2344250708d08678ec799e1f8f45a82ab2200dcea314bc099cdc",
+    "cemm_lightsaber/graph.py": "0f64c143ec0251ab7445a9205c73c8c80f445e249a4d9674337091787d6cd6d0",
+    "cemm_lightsaber/induction.py": "a5ca92becee8dab69ec700a4eed6f252884fc4d31e22d7b48d68559f24120a49",
+    "cemm_lightsaber/learning.py": "4f5d45664ef77666dc0c48a5327784e890ba350b5c2ea557a7c738f0914c2056",
+    "cemm_lightsaber/memory.py": "181c46c66792afdfcfd0845b51a7084b7bbc1dcaa62a25593b76c3601bb9fdc9",
+    "cemm_lightsaber/selfmodel.py": "88edc53a11cddf72e007c5aa4bae187f6f4b218b85b11b19306f846c0f5b365c",
+    "cemm_lightsaber/sequence.py": "52212c1028b72a77c88d87b5ab3a3c7fa8b120bfb5b3854a132ec5b8ec876cb9",
+    "cemm_lightsaber/situation.py": "ff009a7d67b97820178303b593e046ba399546e1b0274ccc5f96ef7ae3fa7603",
+    "cemm_lightsaber/solve.py": "4f28eb0017207d8937b94cd1512b1ecc679d81b0ed7bddc96d064329f460a0c8",
+    "cemm_lightsaber/source.py": "a95e1681dedbc37d79c462714c9eb22ce96a51ae14476bf07d3689f221ded90d",
+    "cemm_lightsaber/transitions.py": "34b4c9531c519f1f49faaacfb39b330f536823adcf7e1b0aa99eda8211a5dc14",
+    "cemm_lightsaber/validation.py": "1a154f015c121c80e43b877deab00ee6151006885412f28b9717f3b72e673b26",
+    "checks/lightsaber/change/audit.json": "a9b5c2fa90aeccbff16b5f12d95cc1fb8c4841eb844b71b7c3ecfa0d2025c1a7",
+    "checks/lightsaber/change_eval.py": "6c51c5e26af6a66268d89544b50b2ff04bf1c84f24605c43faf8743905cefb15",
+    "checks/lightsaber/composition/protocol.json": "6f7a00b9eb39bd54b2c1057db02576e34bd57f211a576fe9a550b5735f969841",
+    "checks/lightsaber/contract_identity.py": "ffaee44a3668e5de790e4f4584c7073691beee17a829feb2905d61c0c069f15b",
+    "checks/lightsaber/experiments/identity.py": "6cc77800b9969dc5faee1666aa074279464d85085375d4f44911a15b2705ccaf",
+    "checks/lightsaber/experiments/opportunities.py": "15b51aaed611238475d7aaeab23cca40940a88a89ab635b3d156917b3ff91c08",
+    "checks/lightsaber/identity/audit.json": "59ea822c94398f9b70cad6632d2ed1d734c5272b42a6e48e1239d40c896ebc12",
+    "checks/lightsaber/identity/controls.json": "9eefdee028942f73c4b23740f2cc228b1e88161ad22191e171db660ea52e0c32",
+    "checks/lightsaber/identity/opportunities.json": "0488d1c130d84bae74fa850d08eea01347674d4dc0206f98995d5fae74447a70",
+    "checks/lightsaber/identity/protocol.json": "19328ed11323d73519ea2fafb89f8377cf3a16ffd1f77e9c385143d99044d8c4",
+    "checks/lightsaber/identity/variants.json": "ead62005a6688f399439db8cbd3e0b5cede21f3deb355b314dd9886de3168c59",
+    "checks/lightsaber/partial/cold.json": "f04182a7fd0f611bcd682e775fa3a8c50347f4172af384fa4a7394e6c657e95e",
+    "checks/lightsaber/partial/replay.json": "e95e530a5c3de4d9abefbdda099b55828408da834cdba0967c6eb298480ad443"
+  },
+  "suites": {
+    "acceptance": {
+      "passed": 58,
+      "results_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2",
+      "seconds": 2.553
+    },
+    "arithmetic": [
+      "Joint table, correlation contrast and 128-world example verified.",
+      "Family dependence, correction, withdrawal and Beta arithmetic verified.",
+      "Constant likelihood excluded from both sum and count. Prior odds preserved."
+    ],
+    "atomic": {
+      "passed": 13,
+      "results": [
+        "Ran 13 tests in 0.218s",
+        "OK"
+      ],
+      "results_sha256": "f41c5e5b43181d390fdfd6214d3cd2a156b29440c9a2e58de98c6bdb10d7227b"
+    },
+    "checks": {
+      "passed": 439,
+      "results_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676",
+      "seconds": 96.026
+    },
+    "contracts": {
+      "passed": 32,
+      "results": [
+        "Ran 21 tests in 0.105s",
+        "OK",
+        "Ran 11 tests in 0.193s",
+        "OK"
+      ],
+      "results_sha256": "6db7ea3feb58d5fe2e7a75cc380f7a46846c609fafa8a451c71afc4e0ce33fc3"
+    },
+    "discovery": {
+      "passed": 106,
+      "results": [
+        "Ran 106 tests in 2.725s",
+        "OK"
+      ],
+      "results_sha256": "ab0840f8a63544ccdb4f8e1e8ea4facd42a801d00b06d034d22cff4416a5dcb9"
+    },
+    "frontier": [
+      "Ran 3 tests in 0.002s",
+      "OK"
+    ],
+    "one_two": [
+      "720 consistent token orders x 2 noise settings checked"
+    ],
+    "scoring": [
+      "Ran 3 tests in 0.000s",
+      "OK"
+    ],
+    "tests": {
+      "passed": 283,
+      "results_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819",
+      "seconds": 92.061
+    }
+  },
+  "total": 931,
+  "unchanged_pilot": "00b04f992fc61208af81427e60658cad5dd20b5f8575055016f01572131e64a9"
+}

@@ -51,10 +51,12 @@ def variations():
                    prior=t.forecast.prior,updated=t.updated)
 
 
-def prose():
-    r = train('prose')
-    f, = r.transition_forecasts(D['prose_transfer'])
-    r.ingest(text('prose_transfer','prose_result'),root='test',family='new')
+def prose(story,transfer):
+    r = train(story)
+    f, = r.transition_forecasts(D[transfer])
+    with patch.object(transitions,'trajectories',return_value=()):
+        assert r.transition_forecasts(D[transfer])[0].prediction is None
+    r.ingest(text(transfer,'prose_result'),root='test',family='new')
     t = r.transition_events()[-1]
     assert f.prediction==t.actual==D['prose_expected']
     assert f.prior==t.forecast.prior
@@ -65,4 +67,6 @@ def prose():
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    print(json.dumps(dict(prose=prose(),variants=list(variations())),sort_keys=True,indent=2))
+    print(json.dumps(dict(prose=prose('prose','prose_transfer'),
+                          varied=prose('varied_prose','varied_transfer'),
+                          variants=list(variations())),sort_keys=True,indent=2))

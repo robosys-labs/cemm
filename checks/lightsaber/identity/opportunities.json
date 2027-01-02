@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "measured_reused": 0,
+    "measured_same_action_and_field_disjoint": 0,
+    "measured_same_action_disjoint": 0,
+    "measured_same_action_prior_sources": 0,
+    "measured_same_action_within": 0,
+    "measured_same_field": 1,
+    "observed": 58,
+    "pending": 162,
+    "pending_reused": 0,
+    "pending_same_action_and_field_disjoint": 0,
+    "pending_same_action_disjoint": 0,
+    "pending_same_action_prior_sources": 0,
+    "pending_same_action_within": 0,
+    "pending_same_field": 1,
+    "stories": 116
+  },
+  "examples": []
+}

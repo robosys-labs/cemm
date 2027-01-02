@@ -1,0 +1,4108 @@
+{
+  "prose": {
+    "actual": "Nairobi",
+    "forecast": "Nairobi",
+    "inputs": [
+      [
+        "one",
+        0,
+        26
+      ],
+      [
+        "one",
+        28,
+        56
+      ],
+      [
+        "one",
+        58,
+        82
+      ],
+      [
+        "one",
+        84,
+        110
+      ],
+      [
+        "one",
+        112,
+        140
+      ],
+      [
+        "one",
+        142,
+        166
+      ]
+    ],
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.020408163265306124
+      ],
+      [
+        [
+          0,
+          false,
+          1
+        ],
+        0.7551020408163265
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.020408163265306124
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2040816326530612
+      ]
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.0012422360248447201
+      ],
+      [
+        [
+          0,
+          false,
+          1
+        ],
+        0.8732919254658386
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.0012422360248447201
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.12422360248447208
+      ]
+    ]
+  },
+  "variants": [
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        false,
+        false,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        false,
+        false,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        false,
+        false,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        false,
+        false,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        false,
+        false,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        false,
+        false,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        false,
+        false,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        false,
+        false,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        false,
+        false,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        false,
+        false,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        false,
+        false,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        false,
+        false,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        false,
+        false,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        false,
+        false,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        false,
+        false,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        false,
+        false,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        false,
+        true,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        false,
+        true,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        false,
+        true,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        false,
+        true,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        false,
+        true,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        false,
+        true,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        false,
+        true,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        false,
+        true,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        false,
+        true,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        false,
+        true,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        false,
+        true,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        false,
+        true,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        false,
+        true,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        false,
+        true,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        false,
+        true,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        false,
+        true,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        true,
+        false,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        true,
+        false,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        true,
+        false,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        true,
+        false,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        true,
+        false,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        true,
+        false,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        true,
+        false,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        true,
+        false,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        true,
+        false,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        true,
+        false,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        true,
+        false,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        true,
+        false,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        true,
+        false,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        true,
+        false,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        true,
+        false,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        true,
+        false,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        true,
+        true,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        true,
+        true,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        true,
+        true,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        true,
+        true,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        true,
+        true,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        true,
+        true,
+        false
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        true,
+        true,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        true,
+        true,
+        false
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        true,
+        true,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        true,
+        true,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        true,
+        true,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        true,
+        true,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": false,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "new2",
+      "counter": false,
+      "flip": [
+        true,
+        true,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "old2",
+      "counter": true,
+      "flip": [
+        true,
+        true,
+        true
+      ],
+      "forecast": "new2",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": false,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516e\u5165\u5177\u5132",
+      "counter": false,
+      "flip": [
+        true,
+        true,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.956389143031412
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          4.356728967890912e-05
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.04356728967890907
+        ]
+      ],
+      "without_learning": null
+    },
+    {
+      "actual": "\u516f\u516c\u5164\u5132",
+      "counter": true,
+      "flip": [
+        true,
+        true,
+        true
+      ],
+      "forecast": "\u516e\u5165\u5177\u5132",
+      "prior": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.8858757062146893
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.001129943502824859
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.11299435028248585
+        ]
+      ],
+      "recoded": true,
+      "swapped": true,
+      "updated": [
+        [
+          [
+            0,
+            false,
+            0
+          ],
+          0.4326710816777041
+        ],
+        [
+          [
+            0,
+            true,
+            0
+          ],
+          0.015452538631346576
+        ],
+        [
+          [
+            "unrelated"
+          ],
+          0.551876379690949
+        ]
+      ],
+      "without_learning": null
+    }
+  ],
+  "varied": {
+    "actual": "Nairobi",
+    "forecast": "Nairobi",
+    "inputs": [
+      [
+        "one",
+        0,
+        26
+      ],
+      [
+        "one",
+        28,
+        66
+      ],
+      [
+        "one",
+        68,
+        92
+      ],
+      [
+        "one",
+        94,
+        120
+      ],
+      [
+        "one",
+        122,
+        158
+      ],
+      [
+        "one",
+        160,
+        184
+      ]
+    ],
+    "prior": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.020408163265306124
+      ],
+      [
+        [
+          0,
+          false,
+          1
+        ],
+        0.7551020408163265
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.020408163265306124
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.2040816326530612
+      ]
+    ],
+    "updated": [
+      [
+        [
+          0,
+          false,
+          0
+        ],
+        0.0012422360248447201
+      ],
+      [
+        [
+          0,
+          false,
+          1
+        ],
+        0.8732919254658386
+      ],
+      [
+        [
+          0,
+          true,
+          0
+        ],
+        0.0012422360248447201
+      ],
+      [
+        [
+          "unrelated"
+        ],
+        0.12422360248447208
+      ]
+    ]
+  }
+}

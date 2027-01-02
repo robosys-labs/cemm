@@ -1,6 +1,8 @@
 # Lightsaber development contracts
 
-[Learning state changes](CHANGE.md) covers the latest 504-question audit, all proposed event changes and the controlled transfer tests.
+[Entity and property identity](IDENTITY.md) covers the latest 504-question audit, the four previous false changes and transfer under changes in wording.
+
+[Learning state changes](CHANGE.md) records the initial 504-question audit, all proposed event changes and the controlled transfer tests.
 
 [Partial observations and implicit outcomes](PARTIAL.md) records the previous comparison, forward learning checks and controls.
 
