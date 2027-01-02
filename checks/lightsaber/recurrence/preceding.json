@@ -1,0 +1,304 @@
+{
+  "evaluation/mc160_open_test.json": {
+    "1": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 80,
+        "removed": 16,
+        "role_calls": 12,
+        "role_hits": 0,
+        "role_novel": 12,
+        "role_novel_hits": 0,
+        "stories": 59,
+        "trials": 1119,
+        "weak_calls": 560,
+        "weak_hits": 1,
+        "weak_novel": 546,
+        "weak_novel_hits": 1
+      },
+      "hits": [
+        {
+          "action": [
+            217,
+            234
+          ],
+          "frame": [],
+          "gain": -1,
+          "kind": "weak",
+          "novel": true,
+          "offset": 0,
+          "prediction": "she",
+          "report": [
+            236,
+            262
+          ],
+          "source": [
+            [
+              "mc160.test.38",
+              [
+                119,
+                138
+              ]
+            ],
+            [
+              "mc160.test.38",
+              [
+                140,
+                161
+              ]
+            ]
+          ],
+          "story": "mc160.test.39"
+        }
+      ]
+    },
+    "2": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 109,
+        "removed": 28,
+        "role_calls": 17,
+        "role_hits": 1,
+        "role_novel": 17,
+        "role_novel_hits": 1,
+        "stories": 58,
+        "trials": 1664,
+        "weak_calls": 972,
+        "weak_hits": 4,
+        "weak_novel": 948,
+        "weak_novel_hits": 4
+      },
+      "hits": [
+        {
+          "action": [
+            46,
+            79
+          ],
+          "frame": [],
+          "gain": 0,
+          "kind": "role",
+          "novel": true,
+          "offset": -1,
+          "prediction": "puppy",
+          "report": [
+            81,
+            101
+          ],
+          "source": [
+            [
+              "mc160.test.3",
+              [
+                247,
+                282
+              ]
+            ],
+            [
+              "mc160.test.3",
+              [
+                284,
+                314
+              ]
+            ]
+          ],
+          "story": "mc160.test.5"
+        },
+        {
+          "action": [
+            1191,
+            1220
+          ],
+          "frame": [],
+          "gain": -2,
+          "kind": "weak",
+          "novel": true,
+          "offset": 0,
+          "prediction": "Our",
+          "report": [
+            1222,
+            1261
+          ],
+          "source": [
+            [
+              "mc160.test.12",
+              [
+                92,
+                148
+              ]
+            ],
+            [
+              "mc160.test.12",
+              [
+                150,
+                213
+              ]
+            ]
+          ],
+          "story": "mc160.test.14"
+        },
+        {
+          "action": [
+            1222,
+            1261
+          ],
+          "frame": [],
+          "gain": -8,
+          "kind": "weak",
+          "novel": true,
+          "offset": 0,
+          "prediction": "Our",
+          "report": [
+            1263,
+            1563
+          ],
+          "source": [
+            [
+              "mc160.test.12",
+              [
+                92,
+                148
+              ]
+            ],
+            [
+              "mc160.test.12",
+              [
+                150,
+                213
+              ]
+            ]
+          ],
+          "story": "mc160.test.14"
+        },
+        {
+          "action": [
+            9,
+            69
+          ],
+          "frame": [],
+          "gain": -10,
+          "kind": "weak",
+          "novel": true,
+          "offset": 0,
+          "prediction": "her",
+          "report": [
+            71,
+            99
+          ],
+          "source": [
+            [
+              "mc160.test.19",
+              [
+                99,
+                159
+              ]
+            ],
+            [
+              "mc160.test.19",
+              [
+                161,
+                215
+              ]
+            ]
+          ],
+          "story": "mc160.test.21"
+        },
+        {
+          "action": [
+            217,
+            234
+          ],
+          "frame": [],
+          "gain": -1,
+          "kind": "weak",
+          "novel": true,
+          "offset": 0,
+          "prediction": "she",
+          "report": [
+            236,
+            262
+          ],
+          "source": [
+            [
+              "mc160.test.38",
+              [
+                119,
+                138
+              ]
+            ],
+            [
+              "mc160.test.38",
+              [
+                140,
+                161
+              ]
+            ]
+          ],
+          "story": "mc160.test.39"
+        }
+      ]
+    }
+  },
+  "evaluation/ordinary_a6.txt": {
+    "1": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 1,
+        "removed": 0,
+        "stories": 15,
+        "trials": 2,
+        "weak_calls": 2,
+        "weak_hits": 0,
+        "weak_novel": 1,
+        "weak_novel_hits": 0
+      },
+      "hits": []
+    },
+    "2": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 4,
+        "removed": 0,
+        "stories": 14,
+        "trials": 9,
+        "weak_calls": 6,
+        "weak_hits": 0,
+        "weak_novel": 5,
+        "weak_novel_hits": 0
+      },
+      "hits": []
+    }
+  },
+  "evaluation/prose_holdout_v1.json": {
+    "1": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 12,
+        "removed": 0,
+        "stories": 39,
+        "trials": 48,
+        "weak_calls": 28,
+        "weak_hits": 0,
+        "weak_novel": 26,
+        "weak_novel_hits": 0
+      },
+      "hits": []
+    },
+    "2": {
+      "counts": {
+        "incomplete": 0,
+        "pending": 16,
+        "removed": 0,
+        "role_calls": 1,
+        "role_hits": 0,
+        "role_novel": 1,
+        "role_novel_hits": 0,
+        "stories": 38,
+        "trials": 75,
+        "weak_calls": 50,
+        "weak_hits": 0,
+        "weak_novel": 47,
+        "weak_novel_hits": 0
+      },
+      "hits": []
+    }
+  }
+}
