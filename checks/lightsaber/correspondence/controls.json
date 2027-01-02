@@ -1,0 +1,22 @@
+{
+  "source": "w1 u1 c1 c2 c3 x1 m1. j1 x1 z1 z2.",
+  "novel": "t2 w2 u2 c1 c2 c3 x2 m2 r2 s2.",
+  "yes": "j1 x2 z5 z6.",
+  "early": "w1 u1 c1 c2 c3 x1 m1. j1 u1 z1 z2.",
+  "correct": "x2",
+  "other": "u2",
+  "scatter": "c1 r2 c2 v2 c3 x2 k2.",
+  "background": "p0 b1 b2 x1 r1. j1 x1 z1 z2.",
+  "random": "q3 b2 x3 y3 w3.",
+  "incompatible": "q1 k1 z3 z4.",
+  "again": "t4 w4 u4 c1 c2 c3 x4 m4 r4 s4.",
+  "last": "x4",
+  "alt": "j1 u2 z5 z6.",
+  "short": "z1 x1 n1 a1. b1 x1 k1 l1.",
+  "shared": "z1 x2 t2 p2.",
+  "new": "q2 x2 n1 t2.",
+  "flow": "Nuru quietly unwrapped a parcel after lunch. The parcel smelled faintly of coffee.",
+  "continuation": "Alia unwrapped a bundle before the bell rang.",
+  "observation": "The bundle glittered in the sun.",
+  "value": "bundle"
+}

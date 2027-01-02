@@ -1,0 +1,10 @@
+{
+  "base": "c4936e360cf4546c9559163d67fa418398e403ef",
+  "manifest": "../composition/protocol.json",
+  "previous": "../recurrence/audit.json",
+  "objective": "Reduce false correspondence preferences by competition with accidental overlap, keep conditional hypotheses accessible, and let failed explicit continuation predictions count against their reuse. Do not infer a contrary property from a missing observation.",
+  "unit": "Reconstruct every earlier cold trial by story, action and report span, source spans, offset and flank. Include 416 wrong and one correct preference, abstentions, dropped candidates and new calls. Separate unchanged errors, corrections, lost matches and withdrawals. Retain the old records. Report frame and filler errors separately.",
+  "evaluation": "Run on 116 isolated passages and all 504 unchanged questions, paired against the same reader with recurrence disabled and the recorded prior checkout. No feedback from questions or labels. Reconstruct each new prediction from a reader that has seen only the raw prefix. Compare no previous documents, and the preceding one or two per panel in natural order. Do not pool overlapping conditions.",
+  "contrasts": "Compare every preferred role at the same slot and flank against first and last trigger tokens, copying the same ordinal from either end as the earlier echoed argument, and carrying forward the earlier report value. Compare paired participants against first passage word and last trigger word. Score unchanged opportunities as well as the preferred subset. Count a beyond-position hit only for a novel filler with prior support, exact match, failure of all applicable positional controls, and loss under evidence removal. Report changes in exact answers separately. Weak, unchanged and missing responses stay visible.",
+  "scope": "Development data already inspected. No precision claim on empty coverage or state/answer credit for a continuation. Controlled trials include non-edge effects and alternate outcomes. The new arm must leave all prior test modules intact. Keep the earlier audit frozen for old-checkout verification."
+}
