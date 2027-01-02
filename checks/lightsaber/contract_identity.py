@@ -1,0 +1,140 @@
+"""Test entity and field identity independently of answer correctness."""
+import json
+from pathlib import Path
+import unittest
+
+from cemm_lightsaber.facade import Reader
+from cemm_lightsaber.algebra import Force
+from cemm_lightsaber.validation import validate
+from .composition_eval import BASE, cases
+
+HERE = Path(__file__).parent
+D = json.loads((HERE/'identity/controls.json').read_text())
+
+
+def text(*names):
+    return ' '.join(D[n] for n in names)
+
+
+def train(*names):
+    r = Reader(seed=())
+    if names:
+        r.ingest(text(*names),root='one',family='f')
+    return r
+
+
+class Identity(unittest.TestCase):
+    def test_existing_false_changes_replayed_on_identical_offsets(self):
+        # Prior review selected all predicted writes. Keep every case.
+        data = json.loads((HERE/'change/audit.json').read_text())
+        count = 0
+        for name,panel in data.items():
+            stories = {sid:s for sid,s,*_ in cases(BASE/name)}
+            for sid,row in panel['stories'].items():
+                for old in row['events']:
+                    if old['preference']!='write':
+                        continue
+                    r = train()
+                    r.ingest(stories[sid],root='one',family='f')
+                    t, = (t for t in r.transition_events() if old['spans']==[
+                        [e.address.start,e.address.end] for e in (t.forecast.origin,t.forecast.action,t.report)])
+                    with self.subTest(sid=sid):
+                        self.assertNotEqual(t.preference,'write')
+                        self.assertNotIn(t.sensor,[s for f in r.transition_forecasts(
+                            stories[sid][:t.forecast.action.address.end]) for s in f.sensors])
+                    count += 1
+        self.assertEqual(count,4)
+
+    def test_alias_during_action_and_after_action(self):
+        for a,b in (('intervention','effect'),('event','other'),('intervention','counter')):
+            r = train('anchors','first',a,b)
+            expected = D['prior' if b=='counter' else 'next']
+            p = r.ask(D['query'])
+            self.assertEqual(p.estimate,expected)
+            self.assertIsNone(p.best)
+            self.assertEqual(p.validation,validate(r.snapshot(),p.request,p.solution,p.binding))
+            self.assertGreaterEqual(len([e for e,_,_ in p.validation.replay_trace if e.owner=='one']),7)
+            self.assertEqual(Reader.replay(r.journal()).ask(D['query']).estimate,p.estimate)
+            r.retract('one')
+            self.assertNotEqual(r.ask(D['query']).score(expected),p.score(expected))
+
+    def test_identity_is_local_reciprocal_and_non_circular(self):
+        for parts in ((),('single',),('single','single'),('anchors','clash'),('anchors','collide')):
+            with self.subTest(parts=parts):
+                r = train(*parts,'first','intervention','effect')
+                self.assertNotEqual(r.ask(D['query']).estimate,D['next'])
+        r = train('anchors')
+        r.ingest(text('first','intervention','effect'),root='other',family='other')
+        self.assertNotEqual(r.ask(D['query']).estimate,D['next'])
+        late = train('first','intervention','effect','anchors')
+        self.assertNotEqual(late.ask(D['query']).estimate,D['next'])
+
+    def test_distinct_identities_in_train_and_probe(self):
+        r = train('first','event','effect')
+        p = r.ask(D['alias_target'])
+        self.assertEqual(p.estimate,D['next'])
+        self.assertIsNone(p.best)
+        self.assertTrue(p.validation.open_dependencies)
+        self.assertEqual(p.validation,validate(r.snapshot(),p.request,p.solution,p.binding))
+
+    def test_alternative_measurements_compete(self):
+        r = train('longer')
+        t, = r.transition_events()
+        self.assertNotEqual(t.preference,'write')
+        self.assertNotEqual(r.ask(D['query']).estimate,D['next'])
+        self.assertFalse(t.forecast.inputs)
+        # Choosing the terminal with hindsight would score this as a write.
+        self.assertGreater(len(t.readings),1)
+        self.assertEqual(len(t.readings),len(D['broad'].split())-2)
+        r = train('first','event','effect')
+        t, = r.transition_events()
+        self.assertEqual(t.preference,'write')
+        self.assertEqual(len(t.readings),1)
+
+    def test_prior_measurement_can_recover_a_broad_report(self):
+        r = train('alt')
+        r.ingest(D['longer'],root='event',family='g')
+        p = r.ask(D['query'])
+        self.assertEqual(p.estimate,D['next'])
+        self.assertTrue({'one','event'}<=p.observation_roots)
+        self.assertIsNone(p.best)
+        self.assertEqual(Reader.replay(r.journal()).ask(D['query']).estimate,p.estimate)
+        r.correct('one',D['crossed'],new_root='revised')
+        self.assertNotEqual(r.ask(D['query']).estimate,D['next'])
+        for parts in (('half','half'),('crossed',)):
+            self.assertNotEqual(train(*parts,'longer').ask(D['query']).estimate,D['next'])
+
+    def test_interpret_new_prestate_through_independent_equations(self):
+        r = train('first','event','effect')
+        q = text('shift','shift_question')
+        self.assertNotEqual(r.ask(q).estimate,D['next'])
+        r.ingest(D['alt'],root='map',family='map')
+        p = r.ask(q)
+        self.assertEqual(p.estimate,D['next'])
+        self.assertTrue({'one','map'}<=p.observation_roots)
+        self.assertEqual(p.validation,validate(r.snapshot(),p.request,p.solution,p.binding))
+        r.ingest(text('shift','shift_post'),root='later',family='later')
+        t = r.transition_events()[-1]
+        self.assertEqual(t.forecast.prediction,t.actual)
+        self.assertEqual(t.actual,D['next'])
+        r.retract('map')
+        self.assertIsNone(r.transition_events()[-1].forecast.prediction)
+
+    def test_scope_and_partial_fields(self):
+        for options in ({'force':Force(-1)},{'force':Force(quotation='other')},{'learn':False}):
+            r = train()
+            r.ingest(D['alt'],root='map',family='f',**options)
+            r.ingest(D['longer'],root='real',family='g')
+            self.assertNotEqual(r.ask(D['query']).estimate,D['next'])
+        self.assertFalse(train('partial').state_changes())
+
+    def test_plain_and_transliterated_prose(self):
+        story,probe = text('descriptions','arrival'),D['probe']
+        for n in (0,172):
+            m = {ord(c):0x5000+n+ord(c.casefold()) for c in story+probe if c.isalnum()} if n else {}
+            r = train()
+            r.ingest(story.translate(m),root='r',family='f')
+            p = r.ask(probe.translate(m))
+            self.assertEqual(p.estimate,D['place'].translate(m))
+            self.assertIsNone(p.best)
+            self.assertEqual(r.journal(),Reader.replay(r.journal()).journal())

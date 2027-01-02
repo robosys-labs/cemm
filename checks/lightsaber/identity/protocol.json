@@ -1,0 +1,11 @@
+{
+  "base": "89454284ee9feb130520531f7c6540181551f3d0",
+  "panels": "composition/protocol.json",
+  "previous": "change/audit.json",
+  "goals": [
+    "Reproduce and challenge all four previously reviewed false changes by their old source offsets. Count lost comparisons separately. Require no preferred write on each original false change. Inspect every other preferred write.",
+    "Check positive and counterfactual cases where relations or referring expressions differ. Require transfer changing an estimate on fresh material. Withhold semantic promotion. Test copies, collisions, competing cuts, scoped exposures, prefix replay, correction and withdrawal.",
+    "Rescore the unchanged 504 cold and with historical lessons. Compare candidate distributions to a transition-disabled reader. Never count changes in alignment weights, a repeat of the source label, a fit to the probe, or an unanswered forecast as a correct event transfer. Count distinct later measured transfers separately."
+  ],
+  "limits": "Development evidence, including four known negatives. No new language lessons, question or reference feedback. Opaque and prose controls remain separate. Run the legacy funnel and all regression suites."
+}
