@@ -200,3 +200,15 @@ class ReversibleCorrespondence(unittest.TestCase):
         self.assertFalse(r.role_preview(d['one']).alignments)
         self.assertIsNone(r.ask(pack(d['local'],d['one'],d['inverse'])).estimate)
         self.assertFalse(r.learning_events())
+
+    def test_static_pair_does_not_erase_an_intervening_event(self):
+        from .contract_change import learn,text
+        for observed in ('effect','stay'):
+            r = learn('before','act',observed)
+            prior = r.ask(text('second','question'))
+            sensor = r.ask(text('second','sensor'))
+            self.assertIn(('effect',),sensor.validation.open_dependencies)
+            self.assertEqual({b.value:b.weight for b in sensor.solution.bindings},
+                             {b.value:b.weight for b in prior.solution.bindings})
+            self.assertGreater(sensor.score(None),0)
+            self.assertLess(sensor.score(sensor.estimate),1)

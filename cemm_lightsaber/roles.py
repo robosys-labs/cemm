@@ -393,6 +393,13 @@ def extend(s, exp, tokens, inline, readings):
             row,port = option.row,option.port
             fixed = tuple(row.pair[1-port].split())
             if (query[:-1]==fixed+row.cue if port else query[1:]==row.cue+fixed):
+                # A measured change already explains the same report using
+                # both the original field and the intervening event. A static
+                # sub-pair of those premises cannot replace its distribution.
+                if any(r.key==row.pair[1-port] and ('alignment',) in o.missing
+                       and set(option.support)<set(o.support)
+                       for r in readings for o in r.options):
+                    continue
                 additions[row.cue,row.pair[1-port],port][option] = None
     if not direct and not implicit and not additions:
         return readings
