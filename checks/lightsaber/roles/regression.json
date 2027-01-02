@@ -1,0 +1,213 @@
+{
+  "atomic": {
+    "baseline": "FAILED (failures=6, errors=1)",
+    "included": 12,
+    "names": [
+      "test_an_interrupted_boundary_stays_open_on_an_echo",
+      "test_competitors_survive",
+      "test_graph_inverse_and_no_late_evidence",
+      "test_interrupted_referent_is_conditional",
+      "test_learn_shared_role_across_new_assignments",
+      "test_missing_role_is_not_a_new_observation",
+      "test_new_context_changes_extent_without_moving_the_question_or_event",
+      "test_no_training_from_hypothetical_frozen_or_quoted_material",
+      "test_opaque_relabeling",
+      "test_role_precedes_request",
+      "test_shared_port_participates_in_graph_before_query",
+      "test_stored_revision_replay_and_isolation"
+    ]
+  },
+  "commits": {
+    "auditS": "6ce23b321f5e5f103c2f1d4f1091f451399d680d",
+    "base": "d00136633ab0e0941dbd7a2dc50dc8e4140ad260",
+    "codeS": "f5f9e4cc2ad94a9a4b28d48df90f47c5c482e236",
+    "protoS": "e2136908419d34af0fd9169e2d530e3a82088368",
+    "testsS": "a659a9dff8f8089bc693199655e9a07e168920d1"
+  },
+  "event_position": {
+    "copy": {
+      "counts": {
+        "answered": 7,
+        "changed": 4,
+        "correct": 5,
+        "event_eligible": 0,
+        "questions": 504
+      },
+      "sha256": "dfbc4aee6f7d12c2f73cf0740a272e309414059d2a0822757080e8748fb5f1a5"
+    },
+    "first": {
+      "counts": {
+        "answered": 7,
+        "changed": 4,
+        "correct": 5,
+        "event_eligible": 0,
+        "questions": 504
+      },
+      "sha256": "dfbc4aee6f7d12c2f73cf0740a272e309414059d2a0822757080e8748fb5f1a5"
+    },
+    "last": {
+      "counts": {
+        "answered": 7,
+        "changed": 4,
+        "correct": 5,
+        "event_eligible": 0,
+        "questions": 504
+      },
+      "sha256": "dfbc4aee6f7d12c2f73cf0740a272e309414059d2a0822757080e8748fb5f1a5"
+    },
+    "left": {
+      "counts": {
+        "answered": 7,
+        "changed": 4,
+        "correct": 5,
+        "event_eligible": 0,
+        "questions": 504
+      },
+      "sha256": "dfbc4aee6f7d12c2f73cf0740a272e309414059d2a0822757080e8748fb5f1a5"
+    },
+    "right": {
+      "counts": {
+        "answered": 7,
+        "changed": 4,
+        "correct": 5,
+        "event_eligible": 0,
+        "questions": 504
+      },
+      "sha256": "dfbc4aee6f7d12c2f73cf0740a272e309414059d2a0822757080e8748fb5f1a5"
+    }
+  },
+  "experiments": {
+    "arithmetic": "identical except timings",
+    "change": "identical except timings",
+    "displacement": "identical except timings",
+    "frontier": "identical except timings",
+    "identity": "identical except timings",
+    "incidental": "identical except timings",
+    "one_two": "identical except timings",
+    "opportunities": "identical except timings",
+    "partial": "identical except timings",
+    "participants": "identical except timings",
+    "preceding": "identical except timings",
+    "recurrence": "identical except timings",
+    "scoring": "identical except timings"
+  },
+  "files": {
+    "cemm_lightsaber/__init__.py": "400cd39c26e084343fd612956ca8927b349cb4a8dd86ba1460aabfa93ffb95e5",
+    "cemm_lightsaber/algebra.py": "ef769a4fa45cf5008e6b2cd0d78b546b06f424aadac0b9336528d456aa752f4f",
+    "cemm_lightsaber/boundaries.py": "1c8ef59d71ebcc753b525ef66a969d9c6d1bfb708f5ab8cab8e372d0ddde3b2e",
+    "cemm_lightsaber/continuity.py": "c176857cc2bda2de3e5c04d10bcf67af4cac4387e6650dec272313391988016f",
+    "cemm_lightsaber/engine.py": "0b9439d1208d8bc2708c707cb93fbe4d01503af4420a7ac5c3165adc1f1b8c5f",
+    "cemm_lightsaber/facade.py": "65770469679f23ed999dbf6c604c77e8db32c9ea71809575d87e6330a1b81101",
+    "cemm_lightsaber/graph.py": "0f64c143ec0251ab7445a9205c73c8c80f445e249a4d9674337091787d6cd6d0",
+    "cemm_lightsaber/induction.py": "a508cf9019bb87087cc276364158234208b56bf2284a85912d3234057875654d",
+    "cemm_lightsaber/learning.py": "e69f744797ab7307467612bceb1e6a67dba1739910967125ab7fb2839146b92b",
+    "cemm_lightsaber/memory.py": "181c46c66792afdfcfd0845b51a7084b7bbc1dcaa62a25593b76c3601bb9fdc9",
+    "cemm_lightsaber/recurrence.py": "c4b76035b6285fe0ec4a60faeb1d4f4a78dacd0e9715c4e164b354afb35b7b45",
+    "cemm_lightsaber/roles.py": "4d310c40bb238d4916497511d550688e0533083bb01947e2df799c958ef0c3d1",
+    "cemm_lightsaber/selfmodel.py": "88edc53a11cddf72e007c5aa4bae187f6f4b218b85b11b19306f846c0f5b365c",
+    "cemm_lightsaber/sequence.py": "52212c1028b72a77c88d87b5ab3a3c7fa8b120bfb5b3854a132ec5b8ec876cb9",
+    "cemm_lightsaber/situation.py": "ff009a7d67b97820178303b593e046ba399546e1b0274ccc5f96ef7ae3fa7603",
+    "cemm_lightsaber/solve.py": "4f28eb0017207d8937b94cd1512b1ecc679d81b0ed7bddc96d064329f460a0c8",
+    "cemm_lightsaber/source.py": "a95e1681dedbc37d79c462714c9eb22ce96a51ae14476bf07d3689f221ded90d",
+    "cemm_lightsaber/synthesis.py": "ed1dad03ffc26177d4b956a9be0b607fb5bb6abdd3fc1f96efc80e108200209f",
+    "cemm_lightsaber/transitions.py": "82e693db2e7ef2f7f1936d46c2aa8d5b208261072d94ac3825eea4c6a0e44f4c",
+    "cemm_lightsaber/validation.py": "1a154f015c121c80e43b877deab00ee6151006885412f28b9717f3b72e673b26",
+    "checks/lightsaber/contract_roles.py": "64b3122ed51317f45704a6bb36954bd82fc29dc4e3879ab7876c5c44fff91015",
+    "checks/lightsaber/experiments/role_positions.py": "c251b79146c56d264511aeb3d381eec0b56ac2e2adbd8484094d9f126de34ab5",
+    "checks/lightsaber/role_snapshots.py": "1fbe58d9fd6aa9c52c4bf39525b1390287079c85322f7f309fb19d42185f2439",
+    "checks/lightsaber/role_trace.py": "9f6e6e9943809d2cc2177a1cc627d8f2ef6bf4148c524b8624f3465d29626c2a",
+    "checks/lightsaber/roles/atomic.json": "c49e7a736258e2ac39c19346e1268dbf0929d7d0cf8dc75c0d74f9d60e80f1c9",
+    "checks/lightsaber/roles/audit.json": "26665bcaedea8247bae940e3148eac28282c49e3ada05a19b166f6c1ff45633b",
+    "checks/lightsaber/roles/deltas.json": "21491d49518f42262870b2312c9355b87d74e562fa1e08e57fea0f42f62c98c7",
+    "checks/lightsaber/roles/fourway.json": "e3b663c912c60ea9c064d6ee6ceb65f823ca86671af001e103c06038e9255046",
+    "checks/lightsaber/roles/positions.json": "b2e3c3692f26e3a288d30370187b0b5509d7ddf6664c1a8aeb96c277690acbe0",
+    "checks/lightsaber/roles/protocol.json": "6c5ff7acd63e5ad67ecb3ba43db8dfdb9cc28fbacd386a5202c3c4f13a63abaf",
+    "checks/lightsaber/roles/reachability.json": "ca472581253112ef40d0443df74b6d1acf93917d14cc9e149994504c35356cdf",
+    "checks/lightsaber/roles/reserved.json": "7343132cd8333eb57f6d3e8a3d2efbc1d38efba6dc81f990346ee21ec4a957c5",
+    "checks/lightsaber/roles/synthesis.json": "cad89bf4f1ad45c74a8c463f902cbea346c527dfb18d6ae9f1844f48598e3f3e",
+    "checks/lightsaber/roles/trace.json": "53940dee1ace075fe4fc15b484bd5d9e653d1d98ab578ca6834ce9aa32ea964f",
+    "checks/lightsaber/roles_eval.py": "fb802bf10ee1dfa99a8ecd491bc4481e2a1a305ad13980bdcdd4f0acbd98f765"
+  },
+  "funnel": {
+    "em": 0.0417,
+    "f1": 0.0547,
+    "n": 240,
+    "stages": {
+      "covered_decide_hypothesis": 7,
+      "covered_decide_supported": 21,
+      "covered_decide_unresolved": 8,
+      "executed_but_audit_fails": 12,
+      "no_plan": 26,
+      "plan_no_execution": 166
+    }
+  },
+  "orders": "1440 native order/noise combinations passed",
+  "panel_manifest_sha256": "6f7a00b9eb39bd54b2c1057db02576e34bd57f211a576fe9a550b5735f969841",
+  "passed": 979,
+  "prior_passed": 967,
+  "prior_verifications": {
+    "change_eval": "cc2a7eb5807dc14b6d9bb09daf1ac1098cc1fe16f404c3702e5f20d7813cf033",
+    "composition_eval": "a17f136f2df8427c1eb7b3c37db11fd2885a8c0e774833ee578f6107a290484f",
+    "correspondence_eval": "d45061d8b7099143b1548fdfe692c3b62888ac5e22b039b27f2ee229f165b121",
+    "discourse": "964bac606749a4ec59901fbb09db6a0485e06e895f28629a3b8cf9f646ebb9b9",
+    "discovery_eval": "2dd39849a017b035cb445a753cd1d1cf7137a62bcaf7fe9c8895185e6b1a8802",
+    "fourway": "41576b462414f7d46a703f5c9cc992a1c37f3314476abf960548f8fc4ef68d47",
+    "recurrence_eval": "9341364ed784bcad82a0a81f1da744235dd5f013e9d4a182fb07a99ce704f9bb",
+    "synthesis_eval": "f3f1023be54b2de0700d53bcb1a479f8575e64a4273a38531789ff49c739901e",
+    "verify_development": "fbe72237e6f9ba74e06403f48d85f98598f07280643e232074f1c0dbf0377b57"
+  },
+  "role_accuracy": {
+    "cases": 44,
+    "correct": 123,
+    "misses": [],
+    "recall": 1.0,
+    "triples": 123
+  },
+  "tests": {
+    "acceptance": {
+      "before": 58,
+      "before_cases_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2",
+      "cases_sha256": "84cb3949147b02702314671155aa14fbadfa57df234a0a814dde93570d95c4c2",
+      "passed": 58
+    },
+    "checks": {
+      "before": 439,
+      "before_cases_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676",
+      "cases_sha256": "1e4200cd777dcb533755511def4d03bb7612dabe81b8838318417b48525a9676",
+      "passed": 439
+    },
+    "lightsaber": {
+      "before": 187,
+      "before_cases_sha256": "622acc1fd05d39340ebaf5a684c6743353037729061dea02e6610efcfadcc53f",
+      "cases_sha256": "7bd45b58893240d2b6a7130f990130c25440dcff8fdcfb096a2e20e3743304b7",
+      "passed": 199
+    },
+    "tests": {
+      "before": 283,
+      "before_cases_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819",
+      "cases_sha256": "70c0146d3df2960c4302fc64ac252b7f7ce7ad8cfcef4828b1d7efecccbe8819",
+      "passed": 283
+    }
+  },
+  "verified": {
+    "change_eval": "cc2a7eb5807dc14b6d9bb09daf1ac1098cc1fe16f404c3702e5f20d7813cf033",
+    "composition_eval": "a17f136f2df8427c1eb7b3c37db11fd2885a8c0e774833ee578f6107a290484f",
+    "correspondence_eval": "d45061d8b7099143b1548fdfe692c3b62888ac5e22b039b27f2ee229f165b121",
+    "discovery_eval": "2dd39849a017b035cb445a753cd1d1cf7137a62bcaf7fe9c8895185e6b1a8802",
+    "experiments.role_positions": "8165786c7a6275b983749fd89acb21415af44935e65703c938f6251a4617934a",
+    "fourway": "e3b663c912c60ea9c064d6ee6ceb65f823ca86671af001e103c06038e9255046",
+    "recurrence_eval": "9341364ed784bcad82a0a81f1da744235dd5f013e9d4a182fb07a99ce704f9bb",
+    "role_trace": "0b8b939e53fd86558702cec6afa24ece698561e825c11578336878fa9724ef97",
+    "roles_eval": "890bc04108318827b1c51f18b750a20cf0672a7940bd7e4397a54a4918dfab55",
+    "synthesis_eval": "f3f1023be54b2de0700d53bcb1a479f8575e64a4273a38531789ff49c739901e"
+  },
+  "wheel": {
+    "filename": "cemm_sapiens-1.5.0a22-py3-none-any.whl",
+    "isolated_checks": [
+      "graph",
+      "withdrawal",
+      "prior-cut replay"
+    ],
+    "sha256": "b539e4184f501c36721c0f68ade74fc425b2e3ef00b3b53ce56c50c445cd8645"
+  }
+}

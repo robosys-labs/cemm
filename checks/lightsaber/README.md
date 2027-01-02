@@ -1,5 +1,7 @@
 # Lightsaber development contracts
 
+[Shared roles across clauses](ROLES.md) measures which new answers depend on another mention and which survive comparisons with word position.
+
 [Graph discovery and four-way diagnosis](SYNTHESIS.md) covers the 504 paired comparisons, direct and inverse synthesis, work limits and the remaining transfer gap.
 
 [Event correspondence and chance](CORRESPONDENCE.md) covers the earlier 504-question audit, the original false predictions, positional controls and evidence interventions.

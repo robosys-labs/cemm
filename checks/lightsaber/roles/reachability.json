@@ -1,0 +1,93 @@
+{
+  "active": [
+    [
+      "evaluation/mc160_open_test.json",
+      "mc160.test.24",
+      0,
+      1,
+      0,
+      1,
+      0
+    ]
+  ],
+  "totals": {
+    "0": [
+      {
+        "complete": 47,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 504,
+        "shape_overlaps": 34,
+        "stories": 116,
+        "tested": 0,
+        "with_earlier_rules": 0,
+        "with_local_paths": 96
+      },
+      {
+        "complete": 72,
+        "inverse": 1,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 504,
+        "shape_overlaps": 234,
+        "stories": 116,
+        "tested": 0,
+        "with_earlier_rules": 0,
+        "with_local_paths": 96
+      }
+    ],
+    "1": [
+      {
+        "complete": 46,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 491,
+        "shape_overlaps": 5,
+        "stories": 113,
+        "tested": 0,
+        "with_earlier_rules": 23,
+        "with_local_paths": 43
+      },
+      {
+        "complete": 59,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 491,
+        "shape_overlaps": 104,
+        "stories": 113,
+        "tested": 0,
+        "with_earlier_rules": 41,
+        "with_local_paths": 65
+      }
+    ],
+    "2": [
+      {
+        "complete": 49,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 478,
+        "shape_overlaps": 2,
+        "stories": 110,
+        "tested": 0,
+        "with_earlier_rules": 32,
+        "with_local_paths": 34
+      },
+      {
+        "complete": 55,
+        "inverse": 0,
+        "matched": 0,
+        "proposed": 0,
+        "questions": 478,
+        "shape_overlaps": 54,
+        "stories": 110,
+        "tested": 0,
+        "with_earlier_rules": 53,
+        "with_local_paths": 46
+      }
+    ]
+  }
+}
