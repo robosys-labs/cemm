@@ -1,0 +1,10 @@
+{
+  "base": "a687f9b43c01ffb4fc96f2218ac2dab0f399b601",
+  "previous": "identity/audit.json",
+  "inputs": "composition/protocol.json",
+  "exposure": "Unmodified 116 source passages, 504 questions. No extra teaching documents. Independent cold and historical runs, unchanged scoring. These are development panels previously inspected, including preliminary comparisons of repeated spans. No claim of blinded generalization.",
+  "units": "The ordered windows actually consumed by the reader. One question-free journal per story. Freeze the forecast at the end of each triggering window, verify by rereading that raw prefix. Score the immediately following window. Keep misses and ambiguous calls visible. Report pending forecasts separately. No duplication across questions.",
+  "transfer": "Require an earlier completed action and report, a distinct later action, prior and new fillers disjoint, and a prediction that disappears when prior observations are removed. A new value may not be recovered by looking at the later report or question. Report agreement with fixed role position and surrounding frame separately from predictions of a property of an identified entity. Do not promote a matched role to proof of action meaning, causation or world change.",
+  "structure": "Align repeated local context around substituted operands in different wording. Compare preserved context with unmatched material after the substitution. Report weak candidates separately. For a completely changed action learn the flow among the previous value, target and result from varying observed assignments. Include persistence, conflicting examples, source withdrawal and ambiguity controls.",
+  "qa": "Repeat all questions with and without the new projection. Report affected distributions, answers, gains, losses, exact and event-supported answers separately. Keep all prior regression gates and the legacy funnel."
+}
