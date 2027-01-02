@@ -26,6 +26,18 @@
   "descriptions": "The courier wore amber. Lio wore amber. The courier carried a lantern. Lio carried a lantern.",
   "arrival": "The courier waited near home. Lio travelled to Riga. Riga now hosted the courier.",
   "probe": "The musician waited near campus. Ema travelled to Accra. The musician waited near what?",
+  "link": "The musician played bass. Ema played bass. The musician rented studio. Ema rented studio.",
   "place": "Accra",
+  "disjoint": "a4 p0 old4. a4 g0 new4. new4 q0 a4.",
+  "reversed": "a4 p0 old4. a4 g0 new4. old4 q0 a4.",
+  "withheld": "old2 q0 a2. a2 g0 new2.",
+  "withheld_probe": "t0 q0 a2?",
+  "withheld_outcome": "a2 p0 new2.",
+  "op_map": "k7 g0 v7. v7 h0 k7. k8 g0 v8. v8 h0 k8.",
+  "op_probe": "a2 p0 old2. new2 h0 a2. a2 p0 t0?",
+  "prose": "The crate stood in storage. Mara sent the crate to Dakar. Dakar received the crate. The chest stood in customs. Leon sent the chest to Lagos. Lagos received the chest.",
+  "prose_transfer": "London received the parcel. Omar sent the parcel to Nairobi.",
+  "prose_result": "The parcel stood in Nairobi.",
+  "prose_expected": "Nairobi",
   "roles": "The parcel rested inside the locker. Dana moved the parcel to storage. Storage now held the parcel."
 }

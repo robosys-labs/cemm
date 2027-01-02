@@ -128,12 +128,58 @@ class Identity(unittest.TestCase):
             self.assertNotEqual(r.ask(D['query']).estimate,D['next'])
         self.assertFalse(train('partial').state_changes())
 
+    def test_action_identity_from_reversed_pairs(self):
+        r = train('first','event','effect')
+        self.assertNotEqual(r.ask(D['op_probe']).estimate,D['next'])
+        r.ingest(D['op_map'],root='operation',family='other')
+        p = r.ask(D['op_probe'])
+        self.assertEqual(p.estimate,D['next'])
+        self.assertIsNone(p.best)
+        self.assertTrue({'one','operation'}<=p.observation_roots)
+        r.retract('operation')
+        self.assertNotEqual(r.ask(D['op_probe']).estimate,D['next'])
+
+    def test_two_transitions_can_align_a_new_initial_field(self):
+        initial = ('first','event','effect')
+        q = text('withheld','withheld_probe')
+        for extra in ((),initial,('reversed',)):
+            r = train(*initial,*extra)
+            self.assertNotEqual(r.ask(q).estimate,D['next'])
+        r = train(*initial,'disjoint')
+        prior, = r.transition_forecasts(D['withheld'])
+        self.assertEqual(prior.prediction,D['next'])
+        p = r.ask(q)
+        self.assertEqual(p.estimate,D['next'])
+        self.assertIsNone(p.best)
+        self.assertEqual(len(prior.rows),2)
+        self.assertEqual(p.validation,validate(r.snapshot(),p.request,p.solution,p.binding))
+        r.ingest(text('withheld','withheld_outcome'),root='new',family='g')
+        t = r.transition_events()[-1]
+        self.assertEqual(t.forecast.prediction,t.actual)
+        self.assertEqual(t.forecast.prior,prior.prior)
+        r.correct('one',text(*initial,'reversed'),new_root='change')
+        self.assertIsNone(r.transition_events()[-1].forecast.prediction)
+
+    def test_plain_event_discovery_without_paired_descriptions(self):
+        r = train('prose')
+        f, = r.transition_forecasts(D['prose_transfer'])
+        self.assertEqual(f.prediction,D['prose_expected'])
+        r.ingest(text('prose_transfer','prose_result'),root='other',family='g')
+        event = r.transition_events()[-1]
+        self.assertEqual(event.forecast.prediction,event.actual)
+        self.assertEqual(f.prior,event.forecast.prior)
+        self.assertTrue(all(e.owner=='one' for e in f.inputs))
+        r.retract('one')
+        self.assertIsNone(r.transition_events()[-1].forecast.prediction)
+
     def test_plain_and_transliterated_prose(self):
-        story,probe = text('descriptions','arrival'),D['probe']
+        story,probe = text('descriptions','arrival'),text('link','probe')
         for n in (0,172):
             m = {ord(c):0x5000+n+ord(c.casefold()) for c in story+probe if c.isalnum()} if n else {}
             r = train()
             r.ingest(story.translate(m),root='r',family='f')
+            without_identity = r.ask(D['probe'].translate(m))
+            self.assertNotEqual(without_identity.estimate,D['place'].translate(m))
             p = r.ask(probe.translate(m))
             self.assertEqual(p.estimate,D['place'].translate(m))
             self.assertIsNone(p.best)
